@@ -1,5 +1,12 @@
 # Research outputs
 
-此目录目前没有已完成的模型阅读或实验结果。
-接手任务按 `../../docs/CODEX_START.md` 写入产物。
-所有主张通过 `evidence_ledger.csv` 的证据 ID 追溯；空白结果不得用模拟数字补齐。
+本轮研究入口：[RESEARCH_DECISION.md](RESEARCH_DECISION.md)。主诊断C1、备选C2，尚无算法或实验结果。
+
+- 三篇核心阅读卡：[papers/](papers/)。
+- 48条证据与11行机制比较：[evidence_ledger.csv](evidence_ledger.csv)、[failure_matrix.csv](failure_matrix.csv)。
+- 固定源码审查：[code_audit.md](code_audit.md)、[code_manifest.json](code_manifest.json)。
+- 六篇相邻工作：[related_work_overlap.md](related_work_overlap.md)、[search_log.md](search_log.md)。
+- [候选方向](candidate_directions.md)、[最小pilot](pilot_protocol.md)、[公平协议](comparison_protocol.md)。
+- [源文件哈希](source_manifest.json)、[版本差分说明](version_comparison.md)、[原课程核验](course_source_audit.md)、[旧说法处置](claims_disposition.md)。
+
+所有pilot为PLANNED；VERIFIED是来源支持，不代表独立复现。PDF、第三方源码、checkpoint、数据不随研究产出提交。

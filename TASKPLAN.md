@@ -8,29 +8,29 @@
 | ID | 任务 | 依赖 | 当前状态 | 验收产物 |
 |---|---|---|---|---|
 | R00 | 建立研究范围与证据规范 | 无 | DONE（初始化包） | README、AGENTS、scope、任务书 |
-| R01 | 创建私人远程仓库并核验推送 | 授权 CLI | BLOCKED（当前会话无写入接口） | 实际 repo URL、main/dev SHA |
-| R02 | 核验课程原件及所用版本 | 原始 PDF | TODO | course source hash、页码、歧义清单 |
-| R10 | 精读 AnomalyDINO 正文/补充材料 | R00 | TODO | papers/anomalydino.md |
-| R11 | 精读 AnomalyCLIP 正文/补充材料 | R00 | TODO | papers/anomalyclip.md |
-| R12 | 精读 ReMP-AD 正文/补充材料 | R00 | TODO | papers/remp_ad.md，特别记录全文获取状况 |
-| R13 | 三模型官方代码静态审查 | R10–R12，可交错 | TODO | code_audit.md、固定 commit、接口证据 |
-| R20 | 相关工作检索与新颖性重叠检查 | R10–R12 | TODO | related_work_overlap.md、检索记录 |
-| R21 | 建立跨模型失败机制矩阵 | R10–R13 | TODO | failure_matrix.csv、evidence_ledger.csv |
-| R30 | 提出至多三个可证伪候选方向 | R20–R21 | TODO | candidate_directions.md |
-| R31 | 设计最小诊断实验与公平协议 | R30、R02 | TODO | pilot_protocol.md、comparison_protocol.md |
-| R32 | 给出主方向/备选与适用边界 | R30–R31 | TODO | RESEARCH_DECISION.md |
+| R01 | 创建私人远程仓库并核验推送 | 授权 CLI | DONE | [真实仓库](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection)，private/main；main与dev初始化SHA7bbeea5ceedce229b6b5b0d9da122a88a7973391 |
+| R02 | 核验课程原件及所用版本 | 原始 PDF | DONE（deadline待通知） | research/outputs/course_source_audit.md |
+| R10 | 精读 AnomalyDINO 正文/补充材料 | R00 | DONE | research/outputs/papers/anomalydino.md |
+| R11 | 精读 AnomalyCLIP 正文/补充材料 | R00 | DONE（OpenReview原件边界见卡） | research/outputs/papers/anomalyclip.md、version_comparison.md |
+| R12 | 精读 ReMP-AD 正文/补充材料 | R00 | DONE（first-public date待核） | research/outputs/papers/remp_ad.md；正文+supp已取得 |
+| R13 | 三模型官方代码静态审查 | R10–R12，可交错 | DONE（未运行） | research/outputs/code_audit.md、code_manifest.json |
+| R20 | 相关工作检索与新颖性重叠检查 | R10–R12 | DONE（有界六篇审查） | research/outputs/related_work_overlap.md、search_log.md |
+| R21 | 建立跨模型失败机制矩阵 | R10–R13 | DONE（假设未验证） | research/outputs/failure_matrix.csv、evidence_ledger.csv |
+| R30 | 提出至多三个可证伪候选方向 | R20–R21 | DONE（3候选） | research/outputs/candidate_directions.md |
+| R31 | 设计最小诊断实验与公平协议 | R30、R02 | DONE（仅设计PLANNED） | research/outputs/pilot_protocol.md、comparison_protocol.md |
+| R32 | 给出主方向/备选与适用边界 | R30–R31 | DONE（诊断选择，不批准算法） | research/outputs/RESEARCH_DECISION.md |
 
-R01 阻塞不妨碍在本地执行 R10–R32。不得把本初始化包误计为文献研究已经完成。
+R01已解除阻塞；研究在从dev建立的research/literature-audit分支。R10–R32为本轮文献/设计产物，不代表E1–E5实验完成。
 
 ## 研究闸门
 
 ### Gate A：证据是否足以讨论方向？
 
-- [ ] 三个核心模型都有完整阅读记录；无法取得的内容准确标为 BLOCKED。
-- [ ] 动机、已解决问题、剩余问题分栏记录。
-- [ ] 每个主要剩余问题都有具体原文/图表/代码定位；推测则明确标为假设。
+- [x] 三个核心模型都有完整阅读记录；无法取得的内容准确标为 BLOCKED。
+- [x] 动机、已解决问题、剩余问题分栏记录。
+- [x] 每个主要剩余问题都有具体原文/图表/代码定位；推测则明确标为假设。
 - [ ] 训练数据、目标参考预算、辅助异常监督、权重来源已审查。
-- [ ] 已核对候选机制在原版中是否已经实现。
+- [x] 已核对候选机制在原版中是否已经实现。
 
 ### Gate B：是否值得做共享模块？
 
@@ -58,3 +58,11 @@ Gate B 未满足时，允许推荐受限适用范围或单模型方向；不得�
 
 DONE 必须链接到已存在产物。实验 DONE 必须链接配置、日志和真实结果。
 任何 scope 改变都在 `docs/DECISIONS.md` 记录理由和证据。
+
+
+## 2026-10-20 研究交接
+
+研究主方向C1为AnomalyDINO reference rotation的语义风险诊断；备选C2为small-defect的local→image路线审查。证据AD04/ADC01与AC03/ACC01；H01/H02尚未验证。
+Gate A的监督来源已审查，但实际checkpoint lineage/样本manifest/大backboneSHA待固定，因此训练预算checkbox不全勾。
+Gate B未通过：没有共享机制或跨模型迁移实证，不批准通用模块。P1/P2/P3全部PLANNED，未训练/未推理/未启动GPU。
+未决事项见research/outputs/RESEARCH_DECISION.md；OpenReview原件、ReMP首次日期、权重/硬件/VisA数据manifest为后续核验项。

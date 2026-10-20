@@ -2,9 +2,9 @@
 
 **当前阶段：文献核验与失败机制诊断。尚未确定新方法，也没有实验结果。**
 
-拟用仓库：`kaigeliang/aiaa3201-few-shot-anomaly-detection`。
+实际私人仓库：[kaigeliang/aiaa3201-few-shot-anomaly-detection](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection)。
 开发阶段采用私人仓库；课程最终交付要求公开代码，发布前单独审查许可证、数据和敏感信息。
-本初始化包不表示 GitHub 远程仓库已经创建；创建与推送后应在交接结果中提供实际 URL 和 commit SHA。
+2026-10-20已核验private、默认main和main/dev推送；初始化SHA为`7bbeea5ceedce229b6b5b0d9da122a88a7973391`。研究分支为`research/literature-audit`。
 
 ## 研究问题
 
@@ -41,7 +41,7 @@
 4. 至多三个候选方向，分别列明反例、成本、可证伪的最小实验。
 5. 一份研究决策：推荐一个主方向与一个备选，或解释证据为何仍不足。
 
-详细输出契约见 `docs/CODEX_START.md`。目前这些研究产出均未完成。
+详细输出契约见 `docs/CODEX_START.md`。本轮审查与设计已写入[研究决策](research/outputs/RESEARCH_DECISION.md)；主诊断C1、备选C2，全部pilot仍PLANNED。
 
 ## 建库
 
@@ -54,7 +54,7 @@ bash scripts/create_github_repo.sh
 ```
 
 脚本的在线创建/推送需在具备授权的环境执行；本初始化包仅做了静态检查和隔离模拟测试，
-没有在用户 GitHub 上执行这一步。
+该静态验证为历史记录；本次已执行真实建库与推送。
 
 ## 后续开发约定
 
