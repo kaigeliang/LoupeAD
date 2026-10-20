@@ -1,0 +1,39 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netrc
+credentials*
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# Datasets, downloaded papers, third-party working copies and checkpoints
+/data/
+/datasets/
+/checkpoints/
+/weights/
+/third_party/
+/papers_downloaded/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+# Raw experiment artifacts: track summaries explicitly under research/outputs instead
+/cache/
+/runs/
+/wandb/
+# Local files and course documents (redistribution not presumed)
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+.DS_Store
+Thumbs.db
