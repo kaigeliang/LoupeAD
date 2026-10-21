@@ -1,60 +1,61 @@
 # TASKPLAN
 
-更新：2026-10-20。负责人：项目组 / 接手研究的 Codex。
-截止日期、硬件预算尚未确认；本文件不采用前期聊天中未经确认的 21 天排期。
+更新：2026-10-22。截止：2026-12-11 23:59。进度展示：11/18、11/25。
+**目前没有任何实验结果；下表中 DONE 只指文档/仓库工作。**
 
-## 状态
+## Phase 1 · 课程必做
 
-| ID | 任务 | 依赖 | 当前状态 | 验收产物 |
+| ID | 任务 | 依赖 | 状态 | 验收产物 |
 |---|---|---|---|---|
-| R00 | 建立研究范围与证据规范 | 无 | DONE（初始化包） | README、AGENTS、scope、任务书 |
-| R01 | 创建私人远程仓库并核验推送 | 授权 CLI | BLOCKED（当前会话无写入接口） | 实际 repo URL、main/dev SHA |
-| R02 | 核验课程原件及所用版本 | 原始 PDF | TODO | course source hash、页码、歧义清单 |
-| R10 | 精读 AnomalyDINO 正文/补充材料 | R00 | TODO | papers/anomalydino.md |
-| R11 | 精读 AnomalyCLIP 正文/补充材料 | R00 | TODO | papers/anomalyclip.md |
-| R12 | 精读 ReMP-AD 正文/补充材料 | R00 | TODO | papers/remp_ad.md，特别记录全文获取状况 |
-| R13 | 三模型官方代码静态审查 | R10–R12，可交错 | TODO | code_audit.md、固定 commit、接口证据 |
-| R20 | 相关工作检索与新颖性重叠检查 | R10–R12 | TODO | related_work_overlap.md、检索记录 |
-| R21 | 建立跨模型失败机制矩阵 | R10–R13 | TODO | failure_matrix.csv、evidence_ledger.csv |
-| R30 | 提出至多三个可证伪候选方向 | R20–R21 | TODO | candidate_directions.md |
-| R31 | 设计最小诊断实验与公平协议 | R30、R02 | TODO | pilot_protocol.md、comparison_protocol.md |
-| R32 | 给出主方向/备选与适用边界 | R30–R31 | TODO | RESEARCH_DECISION.md |
+| R00 | 研究范围与证据规范 | 无 | DONE | README、AGENTS、scope |
+| R01 | 创建远程仓库并推送 | 授权 CLI | DONE | GitHub 仓库 main |
+| R02 | 核对课程原件并记录 SHA-256、类别键名映射 | 原始 PDF | TODO | COURSE_REQUIREMENTS 更新 |
+| C00 | 算力：TA 在线额度 | 申请已发出 | PENDING（待批复） | 批复记录 |
+| E1 | 数据 manifest、参考抽样种子、normal-only 阈值协议 | R02 | TODO | 配置 + 说明 |
+| E2 | 统一评估：image AUROC/AP/FPR@normal-only 阈值；pixel AUROC/AP/AUPRO；效率计时与显存 | E1 | TODO | 评估代码 + 单元测试 |
+| P1a | Part 1：配准/手工差分基线 | E2 | TODO | 6 类结果表 |
+| P1b | Part 1：conv autoencoder（仅正常图训练） | E2 | TODO | 6 类结果表 |
+| P2a | CPU smoke run：AnomalyDINO 少量类别/图片跑通 | E2 | TODO | 日志 |
+| P2b | AnomalyDINO + DINOv2：6 类 × 1/2/4/8-shot × 3 次抽样，mean ± std | P2a、C00 | TODO | 结果表 + 配置 + 日志 |
+| P2c | AnomalyCLIP zero-shot 对照 | E2、C00 | TODO | 结果表 |
+| P2d | 基线失败分析：FP/FN 分类、按缺陷面积分组的 recall | P2b | TODO | failure_analysis.md |
 
-R01 阻塞不妨碍在本地执行 R10–R32。不得把本初始化包误计为文献研究已经完成。
+## Gate P3（约 2026-11-11）：选定 Part 3 方向
 
-## 研究闸门
+依据 P2d 的真实数字决定，不再要求事先通过文献证据闸门。
 
-### Gate A：证据是否足以讨论方向？
+- 若小缺陷漏检显著（按面积分组 recall/PRO 明显偏低）→ 主候选：小缺陷诊断与多尺度改进。
+- 若结果主要随参考抽样大幅波动 → 备选：参考数量固定的 normal-only 参考选择。
+- 两者都不明显 → 记录原因，选最可分析的一个，并保证有受控消融与失败分析。
 
-- [ ] 三个核心模型都有完整阅读记录；无法取得的内容准确标为 BLOCKED。
-- [ ] 动机、已解决问题、剩余问题分栏记录。
-- [ ] 每个主要剩余问题都有具体原文/图表/代码定位；推测则明确标为假设。
-- [ ] 训练数据、目标参考预算、辅助异常监督、权重来源已审查。
-- [ ] 已核对候选机制在原版中是否已经实现。
+在 `docs/DECISIONS.md` 新增决策条目记录选择与证据。
 
-### Gate B：是否值得做共享模块？
+## Phase 2 · Part 3 扩展
 
-- [ ] 至少两种模型存在机制层面的证据，而非只共享 FP/FN 表象。
-- [ ] 给出模块所需信息：score-only、feature-access、reference-dependent 等。
-- [ ] 不通过偷加目标数据或更多算力制造不公平收益。
-- [ ] 与最近的已有模块有可描述的实质差异。
-- [ ] 最小实验有明确的失败/放弃条件。
+| ID | 任务 | 依赖 | 状态 |
+|---|---|---|---|
+| X1 | 诊断：信号丢在 patch 分辨率还是打分/上采样/平滑/top-k 聚合 | Gate P3 | TODO |
+| X2 | 改进：多尺度匹配融合 + 聚合方式改动（仅推理） | X1 | TODO |
+| X3 | 公平对照：同成本下“参考图翻倍”；报告计算成本 | X2 | TODO |
+| X4 | 消融 + 扩展至 VisA 全 12 类 + 效率 | X3 | TODO |
+| D1 | 报告、Demo、公开仓库、Release | 全部 | TODO |
 
-Gate B 未满足时，允许推荐受限适用范围或单模型方向；不得硬写通用性贡献。
-文献只能支持假设，跨模型有效性最终仍需真实干预实验确认。
+## 逐周时间表
 
-## 后续阶段（保留但当前不执行）
-
-| 阶段 | 工作 |
+| 周 | 目标 |
 |---|---|
-| E1 | 数据 manifest、reference seeds、normal-only 校准协议和统一评估单元测试 |
-| E2 | Part 1 classical/reconstruction baselines；Part 2 官方方法复现 |
-| E3 | 在隔离开发数据上运行诊断 pilot，作 go/no-go 决策 |
-| E4 | 实现通过诊断的 Part 3 改进；做消融、强简单基线和迁移测试 |
-| E5 | VisA 全 12 类确认实验、误差分类、效率与鲁棒性分析 |
-| D1 | 6–8 页报告、引用审核、Demo、公开代码和固定 Release |
+| 10/19–10/25 | 仓库计划更新；E1 数据与协议；开始 E2 评估代码 |
+| 10/26–11/01 | E2 完成；Part 1 两个经典方法；AnomalyDINO CPU smoke run |
+| 11/02–11/08 | （算力到位）AnomalyDINO 全部 shot × 种子基线；AnomalyCLIP 对照；P2d 失败分析 |
+| 11/09–11/15 | **Gate P3（~11/11）**定方向；X1 诊断；准备第一次进度展示 |
+| 11/16–11/22 | **11/18 进度展示 1**（Part 1/2 结果 + 方向）；X2 初步结果 |
+| 11/23–11/29 | **11/25 进度展示 2**；X3 公平对照、消融 |
+| 11/30–12/06 | X4 扩至 12 类、效率、≥20 个分类 FP/FN；报告初稿 |
+| 12/07–12/11 | 定稿 CVPR 报告并上传 arXiv；公开仓库；`anomaly_demo.zip`；**12/11 23:59 提交** |
+
+若算力批复延迟，P2b/P2c 顺延，Gate P3 相应推迟，但 11/18 展示至少带 Part 1 与 CPU 小规模结果。
 
 ## 更新规则
 
-DONE 必须链接到已存在产物。实验 DONE 必须链接配置、日志和真实结果。
-任何 scope 改变都在 `docs/DECISIONS.md` 记录理由和证据。
+DONE 必须链接到已存在产物；实验 DONE 必须链接配置、日志和真实结果。
+scope 改变在 `docs/DECISIONS.md` 记录理由。
