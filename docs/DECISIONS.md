@@ -83,3 +83,11 @@ ReMP官方仓库完整tree/README/branches/tags/releases/issues及有目标web�
 新增依赖仅本地.venv并冻结版本；原P116项CPU检查与当前统一接口检查分别留日志。真实encoder调用、GPU作业、训练更新、检测指标均未执行。资产/来源/限制见research/outputs/three_model_cpu_prep/。
 
 验证补充：统一接口17项与P116项分进程通过；OMP/BLAS线程受限时合并33项通过。最初未限线程的组合进程发生原生segfault，具体根因未确认，保留combined_process_failure.log；默认验证器隔离进程并限制线程。未放宽科学断言或执行真实encoder。
+
+
+## 2026-10-21 · D016：ReMP-AD 作者入口与HF/补充材料扩展检索仍无权重
+
+用户要求继续找官方投影权重，并重申不训练、GPU等命令。查通讯作者Guanglei Yang个人/HIT主页及Projects/Publications、合作者Wangmeng Zuo/Debin Zhao的HIT公开正文、Yanli Ji主页、作者页所链GitHub公开repo列表、HF models/datasets/spaces公开API（ReMP-AD/ReMP_AD/ReMPAD/cshcma及宽泛词）、CVF HTML/正文/补充PDF与ICCV会议列表。
+CVF公开文件普通HTTPS取得且与既有固定SHA一致；正文仅原GitHub文字URL，supp无URL，两个PDF均0嵌入附件。Guanglei项目页仍Coming soon；对应公开论文页最新栏目2023。没有查到官方checkpoint下载入口。
+结论仅为本次有界公开检索未找到，不声称作者从未发布；作者页链接的IIL实验室站返回502，内容未核验。缺失的是MVTec辅助训练后用于VisA的trainable_linearlayer，不接受CLIP backbone、AnomalyCLIP prompt或随机投影替代。
+保持TM-C03/BLOCKED；不改变已冻结模型资产和未推理状态。完整URL/HTTP/哈希/范围/排除记录见research/outputs/remp_weight_search_20261021/。本轮未联系作者、不补训、不启动或排队GPU。

@@ -103,3 +103,14 @@ AnomalyDINO P1资产保留；AnomalyCLIP/ReMP-AD权重缺失只查官方，不�
 当前研究入口以TM计划为准，不再按P1失败后才进入P2的串行主备顺序；不自动扩大到全量训练或12类确认实验。详见D014–D015。
 
 TM-C04验收：统一接口17项、P1回归16项分进程通过；限制OMP/BLAS线程后合并33项通过。首个无该限制的合并进程原生崩溃保留日志；默认CPU验证入口已隔离进程。不是实际模型诊断结果。
+
+
+## 2026-10-21 ReMP-AD 官方投影权重扩展查找
+
+|ID|任务|状态|回执|
+|---|---|---|---|
+|TM-C05|作者主页/HF公开目录/论文与补充材料下载入口检索|DONE_BOUNDED_SEARCH_NO_CHECKPOINT|research/outputs/remp_weight_search_20261021/README.md、source_checks.json、pdf_link_audit.json|
+
+公开入口范围内仍未找到可核验的MVTec-trained ReMP投影；TM-C03整体运行前置条件保持BLOCKED。
+补充材料3页无文字URL/URL annotation/附件；正文只有原GitHub URL。HF三种ReMP命名变体在models/datasets/spaces均0结果；没有将同名作者或无关checkpoint当官方资产。
+IIL实验室主页HTTP502是剩余访问限制，不声称覆盖其不可访问内容。未联系作者、未补训、未新增真实encoder/GPU调用。见D016。
