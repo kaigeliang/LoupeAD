@@ -1,6 +1,6 @@
 # Reproducing the course Part 1/2 benchmark
 
-The active experiment is defined by `research/course/protocol.json`, the frozen six-category manifest, official source-file hashes, and the runtime lock. The full objective is still in progress; an implementation or smoke receipt is not a completed benchmark.
+The active experiment is defined by `research/course/protocol.json`, the frozen six-category manifest, official source-file hashes, and the runtime lock. The recorded six-class P1/P2 benchmark has passed model, metric and report-artifact verification; see research/outputs/course_p1p2/REPORT_READY.md and its requirement-level receipts. The earlier pilot and smoke checks remain separate evidence.
 
 ## Clean Linux CUDA installation
 

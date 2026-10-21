@@ -4,27 +4,27 @@
 
 在新服务器完成Part 1配准/差分与normal-only AE、Part 2 AD六类四shot三seed及AC对照，生成可写报告的完整指标、均值/标准差、效率、图和至少20个已审查FP/FN，适时推送。当前协议已冻结：research/course/protocol.json；六类manifest位于research/outputs/course_p1p2/manifest.json。960官方测试图；每类100正常校准、64正常验证，AE正常训练共2261图。主比较common448；原版AD448短边与AC518单列，披露几何差异。
 
-当前阶段（2026-10-22 03:13 实查）：RGB缓存、模板/ECC及no-alignment、AD common448/native_ad448全K/seed、AC common448/native_ac518、六类AE正常训练与全部预测已完成。CPU评估仍在运行，pipeline等待同一评估锁完成汇总。尚需全量指标核验、隔离效率测试、固定光照/位移敏感性、图和至少20个FP/FN逐例视觉审查及报告结果包。当前不以评分完成代替报告可用验收。
+当前阶段（D033，2026-10-22）：六类P1/P2模型、全部29配置/174类别指标、三reference seeds的shot曲线、78类别成本配置/624计时query、576条固定扰动记录、20个已视觉审查FP/FN及报告素材均已完成。全量45240预测/数组哈希与28080嵌套bank图/分数检查通过（image指标独立重算误差0，monotonic violation0）；报告/表/案例与原始记录对应检查通过。结果入口research/outputs/course_p1p2/REPORT_READY.md；最后本地/远端哈希和推送回执见completion_receipt.json。旧报告/99项保护文件保持原样。
 
 更新：2026-10-22（D030）。当前优先完成课程Part 1、统一评估和Part 2；依据真实基线失败再选Part 3。用户已要求先整合并开始必做工作，本次首先完成计划整合与原件回核。
 
-已完成：22篇综述/CPU接口，以及D027四类AD单seed五臂pilot。尚未完成：课程六类全shot/seeds基线与Part 1；不得重置为“无任何代码/实验结果”，也不得把pilot当完整课程实验。
+D030整合时快照：当时已有22篇综述/CPU接口及D027四类AD pilot，课程六类完整基线尚未开始；该历史状态已由D031/D033完整执行结果更新，pilot仍单独保留。
 
 ## 当前必做任务
 
 | ID | 任务 | 状态/验收 |
 |---|---|---|
-| INT01 | 合并origin/main e46d168与研究分支、保护本地成果 | DONE_PRESERVED；正常merge与保护快照，已有分支里程碑推送；最终哈希复核待收尾 |
+| INT01 | 合并origin/main e46d168与研究分支、保护本地成果 | DONE_PRESERVED；正常merge与保护快照，99项保护哈希最终不变 |
 | R02 | PDF原件/六类类别键映射 | DONE_VERIFIED；2026-10-22回核SHA与pp.3–5；见docs/REQUIRED_P1_P2.md |
-| C01 | 新服务器接入与资源 | DONE_RUNTIME_VERIFIED；隔离Python3.11.14/63包兼容，1×A6000，setup回执与真实CUDA检查 |
-| E1 | 六类课程manifest、normal-only训练/校准、K1/2/4/8与seeds17/29/43、旧开发/确认隔离 | DONE_FROZEN；protocol.json与manifest.json，960测试/600正常校准/384正常验证/2261正常fit；保留prior_role |
-| E2 | 统一image/pixel指标、区域积分限制、FPR、计时/显存与缓存协议 | RUNNING_FULL_METRICS；独立image指标与pixel bin-doubling；精确子集oracle和隔离成本待完成 |
-| P1a | 配准/手工差分 | SCORED_ALL_6；ECC+RGB残差与no-alignment已完整导出；正式指标与失败审查待完成 |
-| P1b | normal-only卷积autoencoder | TRAINED_AND_SCORED_ALL_6；normal-val checkpoint与训练曲线已保存；六类指标/诊断待验收 |
-| P2a | 官方路径单样本/小范围smoke | DONE_REAL_GPU_PARITY；DINO FAISS与Torch NN核对，AC双轨六类评分路径误差0；setup回执 |
-| P2b | AD六类×K1/2/4/8×至少三次reference selection | SCORED_ALL_144_CLASS_CONFIGS；六类×4shot×3seed×2输入轨；mean/std/shot曲线待全量指标 |
-| P2c | AC zero-shot对照 | SCORED_ALL_12_CLASS_CONFIGS；MVTec-trained prompt，global/local独立，common448/native518分列 |
-| P2d | 基线失败/面积分组与跨模型阶段诊断 | INCOMPLETE；复用AD诊断，补其他方法；至少20个分类FP/FN、输入/GT/map/二值图 |
+| C01 | 新服务器接入与资源 | DONE_RUNTIME_VERIFIED；隔离Python3.11.14/63包，A6000；真实CUDA/来源回执 |
+| E1 | 六类课程manifest、normal-only训练/校准、K1/2/4/8与seeds17/29/43、旧开发/确认隔离 | DONE_FROZEN；manifest、protocol、数据暴露/重复审计与4805个原始文件SHA核验通过 |
+| E2 | 统一image/pixel指标、区域积分限制、FPR、计时/显存与缓存协议 | DONE_VERIFIED；29配置/174类别完整image/pixel指标，42个exact像素子集oracle及全部raw记录核对 |
+| P1a | 配准/手工差分 | DONE_VERIFIED；六类ECC/无配准对照、固定形态学操作mask、配准/扰动/失败与成本分析 |
+| P1b | normal-only卷积autoencoder | DONE_VERIFIED；六类normal-only AE、正常val选checkpoint、训练曲线/预算/150 epoch cap及完整评分 |
+| P2a | 官方路径单样本/小范围smoke | DONE_REAL_GPU_PARITY；AD双轨逐类FAISS误差<2e-5，AC双轨逐类同encoded评分误差0 |
+| P2b | AD六类×K1/2/4/8×至少三次reference selection | DONE_VERIFIED；六类×K1/2/4/8×seeds17/29/43，common/native双轨；mean±SD/逐类/shot曲线 |
+| P2c | AC zero-shot对照 | DONE_VERIFIED；AC双轨全六类，披露MVTec辅助监督、global/local head与额外正常校准预算 |
+| P2d | 基线失败/面积分组与跨模型阶段诊断 | DONE_FOR_COURSE_BASELINES；20例六类四方法已视觉审查、原始GT面积分组/GT缩放审计、global/local差异表；不宣称ReMP推理或共享因果机制完成 |
 
 六类为candle/capsules/cashew/chewinggum/fryum/pipe_fryum。DINOv2是AD骨干，不另计一个detector；ReMP完整推理缺权重，不阻塞课程基线。完整要求见[必做清单](docs/REQUIRED_P1_P2.md)。
 
@@ -32,7 +32,7 @@
 
 origin/main的新计划要求约11/11依据基线失败设Gate P3；11/18和11/25展示、12/11 23:59提交（日期来源为远端计划，本次未回核LMS通知）。逐周原文见[远端计划快照](docs/REMOTE_REQUIRED_PLAN_20261022.md)。
 
-主候选小缺陷阶段诊断，备选正常参考选择；具体改进依据真实失败决定。D028当前AD/AnyUp接法负结果保留，不自动复跑或扩臂。跨模型诊断继续服务于必做基线与后续选题，不以通用插件成立作为课程Part 1/2的前提。
+六类基线现已就绪，可依据REPORT_READY与RESULT_INTERPRETATION讨论Gate P3；本目标不自动实施候选。主候选小缺陷阶段诊断，备选正常参考选择；具体改进依据真实失败决定。D028当前AD/AnyUp接法负结果保留，不自动复跑或扩臂。跨模型诊断继续服务于必做基线与后续选题，不以通用插件成立作为课程Part 1/2的前提。
 
 本次仅整合计划/回核原件，未启动新GPU、训练、下载或confirmation解码。用户“开始必做工作”覆盖后续必要基线实现/normal-only AE任务；不得将早期仅限D027的授权叙述误作永久禁止必做工作。新课程测试split/协议先完成记录，不以计划整合为旧confirmation解码回执。保留报告/写作原样，不自动同步Overleaf、导出PDF、公开或提交。
 

@@ -1,6 +1,7 @@
-# 当前接手入口：D031持续完成课程P1/P2
+# 当前接手入口：D033课程P1/P2已完成
 
-用户已授权在新服务器完成P1/P2到可写报告并阶段推送。先读TASKPLAN、docs/REQUIRED_P1_P2.md和research/outputs/course_p1p2/README.md。2026-10-22六类模板/no-alignment、AE训练/评分、AD四shot三seed双轨和AC双轨评分已完成；CPU全量评估仍运行。隔离成本、独立pixel oracle、图、至少20例实际视觉审查、REPORT_READY结果说明和最终核验仍需完成，不以评分完成结项。当前分支work/required-p1-p2；旧报告/写作/归档/pins受保护，不自动开展Part3、发布或提交。历史D027限制不覆盖D031新目标；数据暴露身份与旧回执不改。复现入口docs/COURSE_REPRODUCTION.md，日志与原始map在新服务器runs/course_p1p2_v1。以下为历史设计与pilot记录。
+D031持续目标已经完成模型/指标/报告素材验收，完整结果research/outputs/course_p1p2/REPORT_READY.md、逐项证据REQUIREMENTS_AUDIT.md与verification_receipt.json。六类P1模板/ECC和AE、AD四shot三seed双轨、AC双轨、全部指标/成本/图/20例实际视觉审查已齐。代码与产物分支work/required-p1-p2；最终推送和跨机器SHA见completion_receipt.json及Git分支。旧报告/写作/归档/pins/99项保护文件保持原样。后续Part3、新模型训练、ReMP补训、发布/提交须按用户新任务执行；当前不自动续跑GPU。复现命令docs/COURSE_REPRODUCTION.md；原始map/checkpoint/log在新服务器runs/course_p1p2_v1。以下为历史设计与pilot记录。
+
 
 先读[跨模型共同诊断](COMMON_DIAGNOSIS.md)。用户最新澄清整体范围仍是跨模型共同诊断；“先AD”只限定首个pilot。下一项是其他可运行模型的原生阶段诊断与共同失败比较，AC原生诊断不依赖AD上采样成功。下文D026–D028为已完成pilot的设计/授权/结果记录，不再把“AC仅后续迁移”当总体任务顺序；历史旋转/扩模型实验参数也不自动恢复。本次范围纠正未启动新GPU。
 

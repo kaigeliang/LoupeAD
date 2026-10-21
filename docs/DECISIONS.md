@@ -155,3 +155,11 @@ D028的NO_GO仅约束当前AD的M2接法，不能推出所有模型共享该失�
 服务器pipeline已完成模板/no-alignment六类、AD两轨全部K/seed、AC common448/native518与六类AE训练/预测。所有AE达到预定150 epoch cap，按normal-val MSE选checkpoint，累计训练wall1079.67秒；不以达到上限宣称收敛，也不根据测试表现追加训练。AC两轨六类同encoded-tensor评分核对最大误差0，AD两轨逐类FAISS一致性回执保留。正式全量CPU指标仍运行，隔离成本、exact pixel子集核对、20例视觉审查和REPORT_READY未完成；本条不是完成声明。
 
 固定48正常图合成敏感性：ECC的clean/translation FPR均2/48，无配准从3/48升至14/48；dim/bright时ECC26/48和21/48，AE40/48和42/48。只能解释此固定合成扰动，不是自然分布泛化或Part3独立验证。所有clean-normal阈值和模型固定。图经实际视觉检查；REPORT_METHODS记录预算、训练上限、原生/共同输入和指标近似边界。旧报告及99项保护哈希本次复核不变；10个课程实现测试通过，文献/旧资产来源校验通过。
+
+## 2026-10-22 · D033：P1/P2六类全部完成至可写报告
+
+实际完成29全数据配置/174类别配置，AD common/native每档三随机reference、AC双轨、模板ECC/no-align与六类normal-only AE。全部image/pixel指标、mean±SD、效率78类别配置624计时query、576条固定光照/位移诊断及20例逐例视觉审阅已齐全。结果入口REPORT_READY.md/REPORT_METHODS.md/RESULT_INTERPRETATION.md，逐项证据REQUIREMENTS_AUDIT.md。
+
+全量45240预测与数组身份/哈希、normal-only阈值、独立image指标重算、macro aggregation和28080次嵌套bank图/score不增检查通过；image误差0、monotonic violation0。像素42个exact子集误差最大0.0002380574，主65536-bin与131072-bin敏感性均通过。报告审计在90510个base输入stat不变时复用已成功的全量内容审计，另核对CSV/表/成本/20例与原记录及最终PNG哈希；不是省略第一次全量核对。旧报告及99项保护哈希、旧D027与来源审计保持。最后跨机器SHA与Git推送见completion_receipt.json。
+
+主要结果：共同448 AD K4 I-AUROC95.58±1.06%、P-AP48.59±0.42%、PRO@.30=95.62±0.10%；AC89.13%/31.26%/90.36%；AE84.86%/9.68%/63.00%；ECC69.53%/17.01%/46.12%。保留不同预算、150 epoch cap、native几何/平滑差异、实际FPR、GT364/2078区域缩放消失及48已暴露/912旧reserved身份边界。P1/P2完成不等于Part3、ReMP推理/共享因果机制、整篇报告/公开/提交完成；不自动启动下一轮GPU。

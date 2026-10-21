@@ -1,12 +1,14 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-当前优先级（D031）：**先完成课程Part 1、统一评估与Part 2基线，再按失败分析选择Part 3。** 已整合origin/main e46d168的必做优先计划；研究分支既有代码、22篇综述和D027 pilot保留。
+当前阶段（D033）：**课程Part 1/Part 2六类基线及报告素材已完成验收。** Part3改进依据这些真实失败另定。
 
-- Part 1：配准/手工差分 + normal-only卷积autoencoder。
-- Part 2：AnomalyDINO/DINOv2六类×1/2/4/8-shot×至少三次抽样，纳入AnomalyCLIP对照。
-- 验收见[Part 1/2必做清单](docs/REQUIRED_P1_P2.md)与[当前计划](TASKPLAN.md)。完整课程结果尚未完成。
+- Part1：正常模板选择/ECC差分及无配准对照，六类normal-only卷积AE。
+- Part2：AnomalyDINO/DINOv2六类×1/2/4/8-shot×三随机参考选择，AnomalyCLIP对照；共同448与原生轨分列。
+- 全部image/pixel指标、mean±SD、效率、图、固定扰动及20例已视觉审查FP/FN已齐全；45240预测哈希/指标和28080嵌套bank检查通过。
+- 结果入口：[报告结果包](research/outputs/course_p1p2/REPORT_READY.md)、[结果解释](research/outputs/course_p1p2/RESULT_INTERPRETATION.md)、[方法与预算](research/outputs/course_p1p2/REPORT_METHODS.md)、[逐项验收](research/outputs/course_p1p2/REQUIREMENTS_AUDIT.md)、[复现命令](docs/COURSE_REPRODUCTION.md)。
 
-[跨模型共同诊断](docs/COMMON_DIAGNOSIS.md)继续服务于基线失败分析；不以AD插件成功作为其他模型原生诊断的前置。新服务器1×RTX A6000上的六类模板/no-alignment、AE训练与预测、AD全部shot/seed双轨、AC双轨评分已完成；CPU全量评估仍在运行，效率、图与20例视觉审查待验收。阶段产物见[课程结果目录](research/outputs/course_p1p2/README.md)，[方法与预算说明](research/outputs/course_p1p2/REPORT_METHODS.md)，[复现命令](docs/COURSE_REPRODUCTION.md)。评分完成不等于报告验收完成。
+共同448的AD K4 image AUROC95.58±1.06%、pixel AP48.59±0.42%；AC分别89.13%/31.26%。指标、不同训练预算、实测FPR和限制在结果包中完整披露。[跨模型共同诊断](docs/COMMON_DIAGNOSIS.md)继续服务于Part3；本次未声称ReMP完整推理或共享机制成立。旧报告源文件与历史实验保留原样。
+
 
 已有pilot：**D027的AnomalyDINO五臂HPC最小验证已完成；D028结论是当前AnyUp query-only接法开发集NO_GO。**
 四类K=4/seed17，96开发query+128正常校准；AUPRO@5%由原版88.11%降至AnyUp 75.00%，image AUROC由91.15%降至82.81%。同W score-map的Pixel AP更好，但image指标与误报仍有取舍；不自动扩大到AC或全量实验。
@@ -18,7 +20,7 @@
 
 | 入口 | 内容 |
 |---|---|
-| [课程P1/P2结果](research/outputs/course_p1p2/README.md) | 冻结数据协议、真实执行回执、固定敏感性诊断与报告素材；完整验收仍在进行 |
+| [课程P1/P2结果](research/outputs/course_p1p2/README.md) | 冻结数据协议、真实执行回执、固定敏感性诊断与报告素材；完整验收已完成 |
 | [统一文献综述](research/outputs/literature_review/README.md) | 基础概念、十篇基础阅读卡与整体脉络 |
 | [十二篇扩展分析](research/outputs/literature_review/extended_review.md) | 补充模型、失败证据、跨路线比较、通用插件已有重叠 |
 | [主备方向与最小诊断](research/outputs/literature_review/direction_selection.md) | 选择理由、近邻区别、信息预算、强简单控制和停止条件；AD首个pilot已运行 |

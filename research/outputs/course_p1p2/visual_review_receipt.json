@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "reviewed_at": "2026-10-21T19:57:22.736957+00:00",
+  "reviewer": "Codex actual visual inspection through view_image; no separate human sign-off claimed",
+  "case_count": 20,
+  "unique_images": 20,
+  "cases_sha256": "6a75314271f3ac5176e8fa9f3e8e6866f9b93d7a696832ee2bc9d424e8249bcb",
+  "methods": {
+    "template_common448": 8,
+    "ae_common448": 5,
+    "ad_common448_k4_s17": 4,
+    "ac_common448": 3
+  },
+  "classes": {
+    "chewinggum": 5,
+    "candle": 7,
+    "capsules": 2,
+    "cashew": 2,
+    "fryum": 1,
+    "pipe_fryum": 3
+  },
+  "outcomes": {
+    "FP": 5,
+    "FN": 15
+  },
+  "categories": {
+    "FP_normal_appearance_response": 5,
+    "FN_large_low_contrast_surface": 2,
+    "FN_structural_defect_response_below_threshold": 5,
+    "FN_reconstruction_retains_anomalous_appearance": 1,
+    "FN_fine_surface_defect_weak_response": 6,
+    "FN_multi_instance_small_defect_not_distinct": 1
+  },
+  "reviewed_artifacts": {
+    "figures/baseline_pipeline.png": "1ca19619662959472e67b39eb13db0951a71f98abfc3585ca4276bbfa62876c4",
+    "figures/ae_learning_curves.png": "1f4eeaa77d0bb8b55aa8fee68df91ca938251d0cab682dcd15a85ffe21868ef2",
+    "figures/p1_normal_stress.png": "f386421bcea41e599fef2579b648ebc3da16edae324437c76bbef5c1e564f746",
+    "figures/efficiency.png": "967f87c9528d26c2ad083d822440281b5f963cb859dd086dadc2e796970b6da1",
+    "figures/six_class_qualitative.png": "1d2be67f07a5741ff2e0b58c2b4624ee15a2e6a44329e4e05193c0037c122806",
+    "figures/ad_shot_curves.png": "ab45a670ee8706d818204c2dea080d6ecea311754acf323f5b584119a05672a5",
+    "figures/failures/failure_page_03.png": "9cf6ad0abf8451a700f3a9390a5f9d000c1d772c800ad9fb56a7fc5457a22afb",
+    "figures/failures/failure_page_02.png": "8c21cc58fb81486ebdbda7205c46a42e727d9ab0deb4c1772f32cf0365344907",
+    "figures/failures/failure_page_01.png": "8fc4d6055c6bad6be215f3fb4232edc73043779fa9007e49bc486e3c9faaea79",
+    "figures/failures/failure_page_05.png": "e454c79639d41881d47809a5631dd78ed003a8a03f3e10f81d88a85376f91df8",
+    "figures/failures/failure_page_04.png": "864f5fda7819196f799c67c2b517d054aa7b27920cfc1561d2d0d3a2841724d3",
+    "figures/failure_diagnostics/C04_reconstruction.png": "cf47bcfba23ed51c0f16d69b65fcaa34a03eef266d7251089e9fd1e1ad1a6ce4",
+    "figures/failure_diagnostics/C19_reconstruction.png": "5488eed3ff32c2b5e7d420caa7dbbf7e0c6352b6681c91fdfac12deadff2eb18",
+    "figures/failure_diagnostics/C11_reconstruction.png": "30f338905e2f19af40b43d31625308b9ebc8a5ced0bfa62661dcea3def5d0a65",
+    "figures/failure_diagnostics/C15_reconstruction.png": "b09f6db535b0e89756bab8e06b5db174b54974d7604cc356adae6e45c3450e2a",
+    "figures/failure_diagnostics/C08_reconstruction.png": "c9b97c3c4b45da1a0db0fe6ad2a99316ca33e1f1dfdf46732a8d2a9718aa6067"
+  },
+  "qa": "All five final failure pages and six-class comparison inspected; non-overlapping captions and legible diagnostic axes corrected; fixed map/normal-threshold scale [0,2], correct GT, raw versus template-closing masks, source attribution. Curves, stress, pipeline and cost figures visually inspected. AE PNG diagnostics inspected in the gallery panels. SVG companions share the plotting source and are separately content-hashed.",
+  "limitations": "Post-hoc class/method coverage and large-margin selection, 5 FP/15 FN; explanatory sample, not prevalence estimate. Uncertain causes retained as hypotheses."
+}
