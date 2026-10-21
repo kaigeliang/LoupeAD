@@ -25,21 +25,30 @@ def init(stage,track):
     torch.backends.cudnn.benchmark=False
     RUN.mkdir(parents=True,exist_ok=True)
     p,m=protocol()
-    save(RUN/f'execution_{stage}_{track}.json',dict(protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),torch=torch.__version__,cuda=torch.version.cuda,gpu=torch.cuda.get_device_name(0),host=__import__('socket').gethostname(),training_scope='compact normal-only AE',source_hashes={str(x.relative_to(ROOT)):sha(x) for x in (ROOT/'research/course').glob('*.py')},runner_sha256=sha(Path(__file__))))
+    save(RUN/f'execution_{stage}_{track}.json',dict(protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),torch=torch.__version__,cuda=torch.version.cuda,gpu=torch.cuda.get_device_name(0),host=__import__('socket').gethostname(),training_scope='compact normal-only AE',artifact_format='stored NPZ; earlier compressed NPZ retained after serialization-only optimization',source_hashes={str(x.relative_to(ROOT)):sha(x) for x in (ROOT/'research/course').glob('*.py')},runner_sha256=sha(Path(__file__))))
     return p,m
 
 
-def output_exists(cid,cls,image):return (RUN/'predictions'/cid/cls/f'{key(image)}.json').exists()
+def output_exists(cid,cls,image):
+    base=RUN/'predictions'/cid/cls/key(image)
+    meta=base.with_suffix('.json');arr=base.with_suffix('.npz')
+    if not meta.exists():return False
+    if not arr.exists() or sha(arr)!=read(meta)['map_sha256']:
+        raise RuntimeError(f'Corrupt existing prediction artifact: {base}')
+    return True
 
 
 def export(cid,sample,amap,score,timing,extra=None,native=None):
     assert sample['role'] in ['calibration','test']
+    if output_exists(cid,sample['class_name'],sample['image']):return
     folder=RUN/'predictions'/cid/sample['class_name'];folder.mkdir(parents=True,exist_ok=True)
     dest=folder/key(sample['image'])
     amap=np.asarray(amap,dtype=np.float32);assert amap.shape==(448,448) and np.isfinite(amap).all()
     payload={'map':amap}
     if native is not None:payload['native']=np.asarray(native,dtype=np.float32)
-    np.savez_compressed(str(dest)+'.npz',**payload)
+    tmp=Path(str(dest)+'.npz.tmp')
+    with tmp.open('wb') as f:np.savez(f,**payload)
+    os.replace(tmp,Path(str(dest)+'.npz'))
     save(str(dest)+'.json',dict(image=sample['image'],class_name=sample['class_name'],role=sample['role'],configuration=cid,score=float(score),timing=timing,map_sha256=sha(str(dest)+'.npz'),extra=extra or {}))
 
 
@@ -141,7 +150,8 @@ def run_ae(p,m):
 def run_ad(p,m,track):
     wrapper=load_dino();start=time.monotonic();feature_dir=RUN/'features'/track;feature_dir.mkdir(parents=True,exist_ok=True)
     from src.utils import rotate_image,dists2map
-    native=track=='native_ad448';parity=[]
+    native=track=='native_ad448'
+    parity_path=RUN/f'ad_{track}_parity.json';parity=read(parity_path) if parity_path.exists() else []
     def extract(image,angle=0):
         path=feature_dir/f'{key(image+"|"+str(angle))}.npz';meta=path.with_suffix('.json')
         if path.exists() and meta.exists():
@@ -181,6 +191,7 @@ def run_ad(p,m,track):
                 faiss.omp_set_num_threads(6)
                 r=refs[0];bb=banks[r].cpu().numpy();qq=q.cpu().numpy();index=faiss.IndexFlatL2(bb.shape[1]);index.add(bb);d,_=index.search(qq,1)
                 error=float(np.abs(d[:,0]/2-distances[r]).max());assert error<2e-5,error
+                parity=[r for r in parity if r['class_name']!=cls]
                 parity.append(dict(class_name=cls,reference=r,image=s['image'],faiss_vs_torch_max_abs=error,tolerance=2e-5));save(RUN/f'ad_{track}_parity.json',parity)
             for k,seed,cid in configs:
                 chosen=spec['references'][str(seed)][str(k)]

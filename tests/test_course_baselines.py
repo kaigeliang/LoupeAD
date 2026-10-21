@@ -61,3 +61,12 @@ def test_registration_warps_reference_into_query_frame():
     aligned,rho,warp,failure=align_template(ref,query)
     assert failure is None
     assert np.mean((aligned-query)**2)<.05*np.mean((ref-query)**2)
+
+
+def test_artifact_storage_change_preserves_exact_array_values(tmp_path):
+    rng=np.random.default_rng(21)
+    data={'map':rng.random((448,448),dtype=np.float32),'native':rng.random((32,32),dtype=np.float32)}
+    np.savez_compressed(tmp_path/'compressed.npz',**data)
+    np.savez(tmp_path/'stored.npz',**data)
+    with np.load(tmp_path/'compressed.npz') as a,np.load(tmp_path/'stored.npz') as b:
+        for name in data:assert np.array_equal(a[name],b[name])

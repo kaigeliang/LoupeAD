@@ -21,7 +21,7 @@ def summarize(rows):
 
 
 def main(method,track):
-    p,m=protocol();torch.set_num_threads(4);cv2.setNumThreads(2);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.deterministic=True
+    p,m=protocol();torch.set_num_threads(4);cv2.setNumThreads(2);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.deterministic=(method=='ae')
     start=time.perf_counter();model=None;text=None
     if method=='ad':model=load_dino();from src.utils import rotate_image,dists2map
     elif method=='ac':
