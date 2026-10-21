@@ -1,8 +1,14 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-整体任务是[跨模型共同诊断](docs/COMMON_DIAGNOSIS.md)（D029）：AD只是首个pilot；AC原生诊断待跑，ReMP完整推理缺任务权重。下一步补齐原生阶段比较，再识别共享失败；不以AD插件成功作为其他模型诊断的前置。
+当前优先级（D030）：**先完成课程Part 1、统一评估与Part 2基线，再按失败分析选择Part 3。** 已整合origin/main e46d168的必做优先计划；研究分支既有代码、22篇综述和D027 pilot保留。
 
-当前阶段：**D027的AnomalyDINO五臂HPC最小验证已完成；D028结论是当前AnyUp query-only接法开发集NO_GO。**
+- Part 1：配准/手工差分 + normal-only卷积autoencoder。
+- Part 2：AnomalyDINO/DINOv2六类×1/2/4/8-shot×至少三次抽样，纳入AnomalyCLIP对照。
+- 验收见[Part 1/2必做清单](docs/REQUIRED_P1_P2.md)与[当前计划](TASKPLAN.md)。完整课程结果尚未完成。
+
+[跨模型共同诊断](docs/COMMON_DIAGNOSIS.md)继续服务于基线失败分析；不以AD插件成功作为其他模型原生诊断的前置。新服务器已验证一张RTX A6000 48GB，运行环境尚待部署；本次整合未开始新实验。
+
+已有pilot：**D027的AnomalyDINO五臂HPC最小验证已完成；D028结论是当前AnyUp query-only接法开发集NO_GO。**
 四类K=4/seed17，96开发query+128正常校准；AUPRO@5%由原版88.11%降至AnyUp 75.00%，image AUROC由91.15%降至82.81%。同W score-map的Pixel AP更好，但image指标与误报仍有取舍；不自动扩大到AC或全量实验。
 [完整结果与独立核验](research/outputs/ad_upsampling_d027/README.md)包含五臂指标、逐类诊断、源码/数据/权重与Slurm回执。GPU13249485与CPU13249486均COMPLETED/0:0；没有训练或confirmation解码。这是开发pilot点估计，不是独立确认、跨seed或通用收益结论。22篇综述与原有CPU准备保持，报告未同步/导出。
 
@@ -40,6 +46,6 @@ python3 scripts/validate_research_audit.py  # 只校验已归档的旧审查资�
 python3 scripts/diagnostics/preflight.py --preflight  # 只校验已有准备，不运行模型
 ```
 
-D027已授权HPC单GPU最小推理；其他模型、全量实验、训练与confirmation仍需新命令。
+用户已要求开始课程必做工作；实施范围与当前协议任务见D030/TASKPLAN，历史D027只描述已完成pilot。confirmation、发布和提交边界保留。
 没有向 Overleaf 同步本轮文件，没有导出本地报告 PDF，没有提交 Canvas/arXiv。
 历史建库脚本仅供追溯，现有仓库无需再次执行。禁止提交论文全文、课程 PDF、数据、权重和秘密。

@@ -1,5 +1,39 @@
 # TASKPLAN
 
+更新：2026-10-22（D030）。当前优先完成课程Part 1、统一评估和Part 2；依据真实基线失败再选Part 3。用户已要求先整合并开始必做工作，本次首先完成计划整合与原件回核。
+
+已完成：22篇综述/CPU接口，以及D027四类AD单seed五臂pilot。尚未完成：课程六类全shot/seeds基线与Part 1；不得重置为“无任何代码/实验结果”，也不得把pilot当完整课程实验。
+
+## 当前必做任务
+
+| ID | 任务 | 状态/验收 |
+|---|---|---|
+| INT01 | 合并origin/main e46d168与研究分支、保护本地成果 | 本次整合；保留D027、22篇文献、旧pins与报告；逐文件哈希检查 |
+| R02 | PDF原件/六类类别键映射 | DONE_VERIFIED；2026-10-22回核SHA与pp.3–5；见docs/REQUIRED_P1_P2.md |
+| C01 | 新服务器接入与资源 | SSH验证通过；1×RTX A6000 48GB；Python运行环境尚未部署，未开始新实验 |
+| E1 | 六类课程manifest、normal-only训练/校准、K1/2/4/8与seeds17/29/43、旧开发/确认隔离 | NEXT；新协议不覆盖旧清单；不得把已用开发图重新标为独立确认 |
+| E2 | 统一image/pixel指标、区域积分限制、FPR、计时/显存与缓存协议 | PARTIAL_CPU_INTERFACE；已有接口和AD pilot评估可复用，须核对六类正式协议与全量指标成本 |
+| P1a | 配准/手工差分 | NOT_IMPLEMENTED；六类结果+配准/光照/纹理/结构失败分析 |
+| P1b | normal-only卷积autoencoder | NOT_IMPLEMENTED；正常数据预算/训练配置/checkpoint+六类结果；不训练新foundation模型或补ReMP权重 |
+| P2a | 官方路径单样本/小范围smoke | AD已有原生四类数值核查；新服务器环境待验证；AC真实路径NOT_RUN |
+| P2b | AD六类×K1/2/4/8×至少三次reference selection | NOT_RUN_FULL；72配置、逐类/总体mean±std与shot曲线 |
+| P2c | AC zero-shot对照 | NOT_RUN；官方checkpoint、全局/局部分支、native与受控几何差异披露 |
+| P2d | 基线失败/面积分组与跨模型阶段诊断 | INCOMPLETE；复用AD诊断，补其他方法；至少20个分类FP/FN、输入/GT/map/二值图 |
+
+六类为candle/capsules/cashew/chewinggum/fryum/pipe_fryum。DINOv2是AD骨干，不另计一个detector；ReMP完整推理缺权重，不阻塞课程基线。完整要求见[必做清单](docs/REQUIRED_P1_P2.md)。
+
+## Part 3与时间表
+
+origin/main的新计划要求约11/11依据基线失败设Gate P3；11/18和11/25展示、12/11 23:59提交（日期来源为远端计划，本次未回核LMS通知）。逐周原文见[远端计划快照](docs/REMOTE_REQUIRED_PLAN_20261022.md)。
+
+主候选小缺陷阶段诊断，备选正常参考选择；具体改进依据真实失败决定。D028当前AD/AnyUp接法负结果保留，不自动复跑或扩臂。跨模型诊断继续服务于必做基线与后续选题，不以通用插件成立作为课程Part 1/2的前提。
+
+本次仅整合计划/回核原件，未启动新GPU、训练、下载或confirmation解码。用户“开始必做工作”覆盖后续必要基线实现/normal-only AE任务；不得将早期仅限D027的授权叙述误作永久禁止必做工作。新课程测试split/协议先完成记录，不以计划整合为旧confirmation解码回执。保留报告/写作原样，不自动同步Overleaf、导出PDF、公开或提交。
+
+---
+
+# D026–D029任务记录（历史pilot范围）
+
 **D029范围纠正：整体任务是[跨模型共同诊断](docs/COMMON_DIAGNOSIS.md)，AD五臂只是首个pilot。下一项是补齐其他可运行模型的原生诊断并作同样本/组件/阶段比较；AC原生诊断不以AD上采样有效为前提。当前共同比较未完成，D028不构成整个研究的NO_GO。下列D026–D028限定描述首个pilot，不替代总体范围。**
 
 更新：2026-10-21。22篇统一综述和原有spatial阶段/几何/固定控制合成CPU检查已完成；D027五臂已在HPC运行并完成CPU评估；D028判当前M2接法开发集NO_GO。

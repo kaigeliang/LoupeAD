@@ -1,5 +1,7 @@
 # 当前研究产物
 
+D030：先完成课程Part 1/2与统一评估，见[必做清单](../../docs/REQUIRED_P1_P2.md)和[任务计划](../../TASKPLAN.md)。当前目录保留文献/历史准备/AD pilot成果，不把它们重置为未完成，也不据此称课程完整基线已完成。
+
 当前总体任务见[跨模型共同诊断（D029）](../../docs/COMMON_DIAGNOSIS.md)：AD五臂是首个pilot；其他模型的原生诊断不以AD上采样有效为前提，跨模型共同结论尚未形成。
 
 唯一当前入口：[统一文献综述](literature_review/README.md)，包含十篇基础与[十二篇扩展分析](literature_review/extended_review.md)。
