@@ -38,6 +38,13 @@ def diagnostic_tables():
             alignment.append(dict(class_name=cls,test_images=len(rows),identity_fallbacks=sum(bool(r['extra'].get('ecc_failure')) for r in rows),normal_identity_fallbacks=sum(bool(r['extra'].get('ecc_failure')) for r in normals),anomaly_identity_fallbacks=sum(bool(r['extra'].get('ecc_failure')) for r in anomalies),mean_ecc_correlation=float(np.mean([r['extra']['ecc_rho'] for r in rows if r['extra'].get('ecc_rho') is not None])) if any(r['extra'].get('ecc_rho') is not None for r in rows) else None))
     write_csv(tables/'error_counts_and_global_local.csv',errors)
     write_csv(tables/'registration_diagnostics.csv',alignment)
+    mask_audit=read(OUT/'mask_resolution_audit.json');by_class=defaultdict(list)
+    for row in mask_audit['images']:by_class[row['class_name']].append(row)
+    mask_rows=[]
+    for cls,rows in sorted(by_class.items()):
+        value=dict(class_name=cls,anomaly_images=len(rows),**{n:sum(r[n] for r in rows) for n in ['original_regions','represented_original_regions_448','lost_original_regions_448','binary_regions_448']})
+        value['fraction_original_regions_lost']=value['lost_original_regions_448']/value['original_regions'];mask_rows.append(value)
+    write_csv(tables/'mask_resolution_summary.csv',mask_rows)
     save(OUT/'failure_analysis_summary.json',dict(status='DESCRIPTIVE_POST_HOC_ANALYSIS',protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),area_groups='<=196, 197..784, >784 pixels; original-GT groups use equivalent area at448; any-pixel sensitivity and mean region coverage are separate, threshold from calibration-normal map maxima',global_local='Global image score and local map maxima have separately calibrated thresholds; disagreements are operational observations, not proof of a causal model defect',tables=[p.name for p in tables.glob('*.csv')]))
 
 
