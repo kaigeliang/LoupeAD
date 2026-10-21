@@ -88,7 +88,7 @@ def render():
             axs[0].imshow(source);axs[0].set_title(f'{row["case_id"]}: {SHORT[row["configuration"]]} — {row["result"]}\n{row["class_name"]} / {Path(row["image"]).name}\nscore {row["score"]:.4f}, threshold {row["threshold"]:.4f}',fontsize=9)
             axs[1].imshow(source);axs[1].imshow(np.ma.masked_where(~gt,gt),cmap='Reds',alpha=.7,vmin=0,vmax=1);axs[1].set_title('Official GT (red)')
             axs[2].imshow(a/max(row['map_threshold'],1e-12),cmap='inferno',vmin=0,vmax=2);axs[2].set_title('Map / normal map threshold\nfixed display range [0, 2]')
-            axs[3].imshow(operating_mask(a,row['map_threshold'],row['configuration']),cmap='gray',vmin=0,vmax=1);axs[3].set_title('Operating mask\n3x3 closing for templates')
+            axs[3].imshow(operating_mask(a,row['map_threshold'],row['configuration']),cmap='gray',vmin=0,vmax=1);axs[3].set_title('Operating mask\n'+('3x3 closing' if row['configuration'].startswith('template') else 'Raw normal-only threshold'))
             if row['configuration'].startswith('template'):
                 ref=rgb(row['extra']['reference']).astype(np.float32)/255
                 if not row['extra']['ecc_failure']:ref=cv2.warpAffine(ref,np.asarray(row['extra']['warp'],np.float32),(448,448),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT_101)
@@ -106,7 +106,7 @@ def render():
             for ax in axs:ax.title.set_fontsize(9)
         fig.suptitle('Post-hoc FP/FN audit — '+('VISUALLY REVIEWED' if all(r['review_status']=='VISUALLY_REVIEWED' for r in subset) else 'PENDING VISUAL REVIEW'),fontsize=12)
         fig.text(.5,.004,'Images/GT: VisA (Zou et al., SPot-the-Difference, ECCV2022), CC BY4.0. Maps/diagnostics: this experiment.',ha='center',fontsize=8)
-        fig.subplots_adjust(left=.01,right=.99,bottom=.025,top=.94,wspace=.06,hspace=.35);fig.savefig(folder/f'failure_page_{page+1:02d}.png',dpi=180);plt.close(fig)
+        fig.subplots_adjust(left=.01,right=.99,bottom=.025,top=.94,wspace=.14,hspace=.35);fig.savefig(folder/f'failure_page_{page+1:02d}.png',dpi=180);plt.close(fig)
     # Same six deterministic anomaly images, all primary methods, no best-case search.
     p,m=protocol();rows=read(OUT/'predictions.json');lookup={(r['configuration'],r['image']):r for r in rows};by_image={s['image']:s for s in m['samples']}
     fig,axes=plt.subplots(6,6,figsize=(15,15))
