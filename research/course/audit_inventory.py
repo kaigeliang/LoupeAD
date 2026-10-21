@@ -33,8 +33,9 @@ def capture(pid):
     assert b'scripts/course/verify_results.py' in command and b'--report-only' not in command
     receipt=ROOT/'research/outputs/course_p1p2/verification_receipt.json'
     source=RUN/'base_auditor_source.py';source.write_bytes((ROOT/'scripts/course/verify_results.py').read_bytes())
-    save(RUN/'base_audit_input_snapshot.json',dict(status='INPUTS_PINNED_DURING_LIVE_FULL_AUDIT',captured_unix=time.time(),base_process_pid=pid,base_process_command_sha256=hashlib.sha256(command).hexdigest(),base_auditor_source_sha256=sha(source),prior_receipt_sha256=sha(receipt) if receipt.exists() else None,protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),inventory=inventory()))
-    print('Pinned full-audit inputs',inventory()['files'])
+    value=inventory()
+    save(RUN/'base_audit_input_snapshot.json',dict(status='INPUTS_PINNED_DURING_LIVE_FULL_AUDIT',captured_unix=time.time(),base_process_pid=pid,base_process_command_sha256=hashlib.sha256(command).hexdigest(),base_auditor_source_sha256=sha(source),prior_receipt_sha256=sha(receipt) if receipt.exists() else None,protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),inventory=value))
+    print('Pinned full-audit inputs',value['files'])
 
 
 if __name__=='__main__':
