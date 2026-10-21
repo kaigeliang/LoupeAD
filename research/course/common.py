@@ -41,3 +41,11 @@ def progress(stage, **kwargs):
     value = {'stage': stage, 'updated_unix': time.time(), **kwargs}
     save(RUN / f'{stage}_progress.json', value)
     print(json.dumps(value, ensure_ascii=False), flush=True)
+
+
+def cpu_jobs(worker, jobs, workers=4):
+    """Only independent CPU postprocessing/I/O jobs; callers join before next query."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures=[pool.submit(worker,*args) for args in jobs]
+        return [future.result() for future in futures]

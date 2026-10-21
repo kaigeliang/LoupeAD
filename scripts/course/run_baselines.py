@@ -15,7 +15,7 @@ from scipy.ndimage import gaussian_filter
 import torch
 from torch.nn import functional as F
 from torchvision.transforms import functional as TF
-from research.course.common import DATA,MANIFEST,PROTOCOL,RUN,config_id,key,protocol,save,read,sha,progress
+from research.course.common import DATA,MANIFEST,PROTOCOL,RUN,config_id,key,protocol,save,read,sha,progress,cpu_jobs
 from research.course.models import ConvAE,load_dino,load_ac,rgb,top_score,verify_sources,align_template
 
 
@@ -200,15 +200,20 @@ def run_ad(p,m,track):
                 error=float(np.abs(d[:,0]/2-distances[r]).max());assert error<2e-5,error
                 parity=[r for r in parity if r['class_name']!=cls]
                 parity.append(dict(class_name=cls,reference=r,image=s['image'],faiss_vs_torch_max_abs=error,tolerance=2e-5));save(RUN/f'ad_{track}_parity.json',parity)
-            for k,seed,cid in configs:
-                chosen=spec['references'][str(seed)][str(k)]
-                d=np.stack([distances[r] for r in chosen]).min(0).reshape(grid)
-                d=np.where(keep,d,0).astype(np.float64);score=top_score(d);t=time.perf_counter()
+            def finish_configuration(cid,chosen,d,score):
+                t=time.perf_counter()
                 if native:
                     post=dists2map(d,tuple(meta['original_hw'])+(3,));amap=cv2.resize(post,(448,448),interpolation=cv2.INTER_LINEAR)
                 else:amap=dists2map(d,(448,448,3))
                 post_s=time.perf_counter()-t
                 export(cid,s,amap,score,dict(**{x:meta[x] for x in ['encoder_seconds','preprocess_seconds']},mask_seconds=mask_s,nn_reference_decomposed_seconds=sum(nn_times[r] for r in chosen),post_seconds=post_s,gpu_peak_bytes=max(peak,meta['gpu_peak_bytes']),bank_bytes=sum(info[r]['bytes'] for r in chosen),bank_items=sum(info[r]['items'] for r in chosen)),dict(reference_ids=chosen,mask_kept_fraction=float(keep.mean()),cost_note='reference-wise exact minima amortized over K/seeds; peak includes shared resident bank union; isolated benchmark required'),native=d)
+            jobs=[]
+            for k,seed,cid in configs:
+                chosen=spec['references'][str(seed)][str(k)]
+                d=np.stack([distances[r] for r in chosen]).min(0).reshape(grid)
+                d=np.where(keep,d,0).astype(np.float64);score=top_score(d)
+                jobs.append((cid,chosen,d,score))
+            cpu_jobs(finish_configuration,jobs,workers=4)
             if i%10==0:progress('ad_'+track,class_name=cls,completed=i+1,total=len(selected(m,cls)))
         del banks,q;torch.cuda.empty_cache()
     save(RUN/f'ad_{track}_complete.json',dict(status='COMPLETE',elapsed_seconds=time.monotonic()-start,parity=parity))
@@ -217,6 +222,8 @@ def run_ad(p,m,track):
 def run_ac(p,m,track):
     start=time.monotonic();model,prompt=load_ac();size=448 if track=='common448' else 518;cid=config_id('ac',track)
     from AnomalyCLIP_lib import compute_similarity,get_similarity_map
+    from research.diagnostics.adapters import anomalyclip_encoded
+    parity_path=RUN/f'ac_{track}_parity.json';parity=read(parity_path) if parity_path.exists() else {}
     with torch.inference_mode():
         prompts,tokenized,compound=prompt(cls_id=None);text=model.encode_text_learn(prompts,tokenized,compound).float();text=torch.stack(torch.chunk(text,2,0),dim=1);text=F.normalize(text,dim=-1)
         save(RUN/f'ac_{track}_text.json',dict(shape=list(text.shape),text_encoder_calls=1,prompt_checkpoint='official MVTec-trained',image_head='global independent probability'))
@@ -226,20 +233,27 @@ def run_ac(p,m,track):
                 t=time.perf_counter();source=cached_rgb(s['image']) if size==448 else rgb(s['image'],518,native=True)
                 image=TF.normalize(TF.to_tensor(source),(.48145466,.4578275,.40821073),(.26862954,.26130258,.27577711))[None];prep=time.perf_counter()-t
                 def forward():
-                    g,patches=model.encode_image(image.cuda(),[24],DPAM_layer=20);g=F.normalize(g,dim=-1)
+                    g,patches=model.encode_image(image.cuda(),[24],DPAM_layer=20);raw_global=g;g=F.normalize(g,dim=-1)
                     score=((g@text.permute(0,2,1))/.07).softmax(-1)[0,0,1]
                     pp=[];native=[]
                     for patch in patches:
                         sim,_=compute_similarity(F.normalize(patch,dim=-1),text[0]);sm=get_similarity_map(sim[:,1:,:],size)
                         pp.append((sm[...,1]+1-sm[...,0])/2);ss=sim[:,1:,:];hw=int((ss.shape[1])**.5);native.append(((ss[...,1]+1-ss[...,0])/2).reshape(hw,hw))
-                    return float(score),torch.stack(pp).sum(0)[0].cpu().numpy(),torch.stack(native).sum(0).cpu().numpy()
+                    raw_map=torch.stack(pp).sum(0)[0].cpu().numpy();native_map=torch.stack(native).sum(0).cpu().numpy()
+                    if cls not in parity:
+                        record=anomalyclip_encoded(s['image'],raw_global,patches,text,{'input_hw':[size,size]},image_size=size,sigma=4)
+                        errors=dict(image_score_abs=abs(float(score)-record.image_scores['official']),native_map_abs_max=float(np.abs(native_map-record.maps['native']).max()),prepost_map_abs_max=float(np.abs(raw_map-record.maps['prepost']).max()),post_map_abs_max=float(np.abs(gaussian_filter(raw_map,4)-record.maps['post']).max()))
+                        assert max(errors.values())<2e-5,errors
+                        parity[cls]=dict(image=s['image'],errors=errors,tolerance=2e-5,oracle='independently prepared pinned official-scoring adapter on same encoded tensors')
+                        save(parity_path,parity)
+                    return float(score),raw_map,native_map
                 (score,raw,native_map),seconds,peak=timed(forward)
                 t=time.perf_counter();amap=gaussian_filter(raw,sigma=4)
                 if size!=448:amap=cv2.resize(amap,(448,448),interpolation=cv2.INTER_LINEAR)
                 post=time.perf_counter()-t
                 export(cid,s,amap,score,dict(preprocess_seconds=prep,encoder_scoring_transfer_seconds=seconds,post_seconds=post,gpu_peak_bytes=peak,bank_bytes=0),dict(input_size=size,global_readout=True,target_references=0,extra_normal_calibration_only_for_threshold=True),native=native_map)
                 if i%20==0:progress('ac_'+track,class_name=cls,completed=i+1,total=len(selected(m,cls)))
-    save(RUN/f'ac_{track}_complete.json',dict(status='COMPLETE',elapsed_seconds=time.monotonic()-start))
+    save(RUN/f'ac_{track}_complete.json',dict(status='COMPLETE',elapsed_seconds=time.monotonic()-start,parity=parity))
 
 
 if __name__=='__main__':

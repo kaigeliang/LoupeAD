@@ -1,6 +1,6 @@
 """Generate report-ready tables/figures from verified complete benchmark exports."""
 from pathlib import Path
-import argparse,csv,sys
+import argparse,csv,sys,gzip
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 import numpy as np
 import matplotlib
@@ -20,6 +20,16 @@ def main(partial=False):
     p,m=protocol();metrics=read(OUT/'metrics_by_class.json');summary=read(OUT/'summary.json');receipt=read(OUT/'evaluation_receipt.json')
     if not partial:assert receipt['status']=='ALL_CONFIGURATIONS_EVALUATED' and not receipt['binning_review_required']
     tables=OUT/'tables';figs=OUT/'figures';tables.mkdir(exist_ok=True);figs.mkdir(exist_ok=True)
+    # Full per-image/region metadata is retained on server; portable compressed
+    # CSVs are tracked instead of very large pretty-printed JSON intermediates.
+    for source,filename in [('predictions.json','per_image_predictions.csv.gz'),('original_components.json','original_component_sensitivity.csv.gz')]:
+        path=OUT/source
+        if not path.exists():continue
+        values=read(path)
+        if not values:continue
+        columns=[k for k in values[0] if k not in ['timing','extra']]
+        with gzip.open(tables/filename,'wt',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=columns,extrasaction='ignore');writer.writeheader();writer.writerows(values)
     raw=[]
     for cid,classes in metrics.items():
         for cls,v in classes.items():raw.append(dict(configuration=cid,class_name=cls,**{n:v[n] for n in METRICS},fpr_ci_low=v['fpr_wilson95'][0],fpr_ci_high=v['fpr_wilson95'][1],normal_test_images=v['normal_images'],anomaly_test_images=v['anomaly_images'],normal_calibration_images=v['calibration_normals'],image_threshold=v['threshold'],pixel_threshold=v['map_threshold'],histogram_bins=v['histogram_bins']))
@@ -52,12 +62,12 @@ def main(partial=False):
                 per_class.append(r)
     if per_class:write_csv(tables/'ad_per_class_mean_std.csv',per_class,list(per_class[0]))
     # LaTeX snippet is separate from protected report sources.
-    lines=[r'\begin{tabular}{lrrrrrr}',r'\toprule',r'Method & I-AUROC & I-AP & P-AUROC & P-AP & PRO@.30 & FPR \\',r'\midrule']
+    lines=[r'\begin{tabular}{lrrrrrrr}',r'\toprule',r'Method & I-AUROC & I-AP & P-AUROC & P-AP & PRO@.30 & FPR & Recall \\',r'\midrule']
     for r in rows:
         if r['track']!='common448' or r['method']=='ad' and r['shot']!=4:continue
         title={'template':'Template + ECC (K=4)','template_noalign':'Template, no alignment (K=4)','ae':'Conv. autoencoder','ac':'AnomalyCLIP','ad':'AnomalyDINO (K=4)'}[r['method']]
         values=[]
-        for n in ['image_auroc','image_ap','pixel_auroc','pixel_ap','aupro_030','fpr']:
+        for n in ['image_auroc','image_ap','pixel_auroc','pixel_ap','aupro_030','fpr','recall']:
             value=f'{100*r[n+"_mean"]:.2f}'
             if r[n+'_std'] is not None:value+=r' $\pm$ '+f'{100*r[n+"_std"]:.2f}'
             values.append(value)

@@ -41,7 +41,7 @@ def original_regions(sample):
     binary,n448=label(projected>0,np.ones((3,3)))
     assert np.array_equal(projected>0,gt(sample))
     info=dict(image=sample['image'],class_name=sample['class_name'],original_hw=list(raw.shape),original_regions=n,represented_original_regions_448=represented,lost_original_regions_448=n-represented,binary_regions_448=n448,anomaly_pixels_original=int(raw.sum()),anomaly_pixels_448=int((projected>0).sum()))
-    np.savez_compressed(array,components=cc.astype(np.uint16));save(meta,info)
+    np.savez_compressed(array,components=cc.astype(np.int32));save(meta,info)
     return cc,info
 
 

@@ -91,3 +91,16 @@ def test_resume_completed_ad_class_needs_no_model_or_raw_images(tmp_path,monkeyp
     runner.run_ad({'shots':[1],'seeds':[17]}, {'classes':{'candle':{}},'samples':[{'class_name':'candle','role':'test','image':image}]}, 'common448')
     result=json.loads((tmp_path/'ad_common448_complete.json').read_text())
     assert result['status']=='COMPLETE'
+
+
+def test_parallel_official_postprocessing_is_bitwise_identical():
+    import importlib.util,cv2
+    from research.course.common import cpu_jobs
+    root=Path(__file__).resolve().parents[1]
+    spec=importlib.util.spec_from_file_location('official_utils_cpu_parallel_test',root/'third_party/AnomalyDINO/src/utils.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    rng=np.random.default_rng(22);jobs=[(rng.random((32,42)),) for _ in range(8)]
+    def work(d):return cv2.resize(module.dists2map(d,(901,1234,3)),(448,448))
+    expected=[work(*args) for args in jobs]
+    actual=cpu_jobs(work,jobs,4)
+    assert all(np.array_equal(a,b) for a,b in zip(actual,expected))

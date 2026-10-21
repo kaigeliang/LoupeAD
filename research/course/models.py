@@ -49,7 +49,7 @@ def load_ac():
     prompt.load_state_dict(torch.load(checkpoint,map_location='cpu',weights_only=True)['prompt_learner'],strict=True)
     prompt.eval().requires_grad_(False)
     model.visual.DAPM_replace(DPAM_layer=20)
-    return model.to('cuda'),prompt.to('cuda')
+    return model.eval().requires_grad_(False).to('cuda'),prompt.to('cuda')
 
 
 class ConvAE(nn.Module):
