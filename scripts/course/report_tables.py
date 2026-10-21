@@ -81,7 +81,7 @@ def main(partial=False):
             rr=[r for r in rows if r['method']=='ad' and r['track']==track]
             if not rr:continue
             x=np.array([r['shot'] for r in rr]);y=np.array([r[n+'_mean']*100 for r in rr]);std=np.array([r[n+'_std']*100 for r in rr])
-            ax.plot(x,y,'o-',color=color,label=f'AD {track}');ax.fill_between(x,y-std,y+std,color=color,alpha=.15)
+            ax.plot(x,y,'o-',color=color,label='AD, shared 448x448' if track=='common448' else 'AD, official short edge448');ax.fill_between(x,np.clip(y-std,0,100),np.clip(y+std,0,100),color=color,alpha=.15)
         ax.set_xticks(p['shots']);ax.set_xlabel('Normal reference images (K)');ax.set_ylabel(label);ax.grid(alpha=.2)
     axes[0,0].legend();fig.suptitle('Six-class VisA: three random reference selections (mean ± sample SD)'+(' — PARTIAL' if partial else ''));fig.tight_layout();fig.savefig(figs/'ad_shot_curves.png');fig.savefig(figs/'ad_shot_curves.svg');plt.close(fig)
     curves=[]

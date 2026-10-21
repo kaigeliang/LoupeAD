@@ -104,3 +104,11 @@ def test_parallel_official_postprocessing_is_bitwise_identical():
     expected=[work(*args) for args in jobs]
     actual=cpu_jobs(work,jobs,4)
     assert all(np.array_equal(a,b) for a,b in zip(actual,expected))
+
+
+def test_classical_morphology_fills_holes_without_changing_ranking_map():
+    from research.course.operating import operating_mask
+    heat=np.zeros((12,12),np.float32);heat[3:9,3:9]=1;heat[5,5]=0;original=heat.copy()
+    classical=operating_mask(heat,.5,'template_common448');modern=operating_mask(heat,.5,'ad_common448_k4_s17')
+    assert classical[5,5] and not modern[5,5]
+    assert np.array_equal(heat,original)

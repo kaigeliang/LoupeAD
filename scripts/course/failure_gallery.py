@@ -10,6 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from research.course.common import DATA,RUN,read,save,key,protocol,sha
 from research.course.models import rgb,align_template,top_score
+from research.course.operating import operating_mask
 OUT=ROOT/'research/outputs/course_p1p2'
 IDS=['template_common448','ae_common448','ad_common448_k4_s17','ac_common448']
 SHORT={'template_common448':'Template + ECC','ae_common448':'Conv. AE','ad_common448_k4_s17':'AD K4 seed17','ac_common448':'AnomalyCLIP'}
@@ -84,7 +85,7 @@ def render():
             axs[0].imshow(source);axs[0].set_title(f'{row["case_id"]}: {SHORT[row["configuration"]]} — {row["result"]}\n{row["class_name"]} / {Path(row["image"]).name}\nscore {row["score"]:.4f}, threshold {row["threshold"]:.4f}',fontsize=9)
             axs[1].imshow(source);axs[1].imshow(np.ma.masked_where(~gt,gt),cmap='Reds',alpha=.7,vmin=0,vmax=1);axs[1].set_title('Official GT (red)')
             axs[2].imshow(a/max(row['map_threshold'],1e-12),cmap='inferno',vmin=0,vmax=2);axs[2].set_title('Map / normal map threshold\nfixed display range [0, 2]')
-            axs[3].imshow(a>row['map_threshold'],cmap='gray',vmin=0,vmax=1);axs[3].set_title('Thresholded localization')
+            axs[3].imshow(operating_mask(a,row['map_threshold'],row['configuration']),cmap='gray',vmin=0,vmax=1);axs[3].set_title('Operating mask\n3x3 closing for templates')
             if row['configuration'].startswith('template'):
                 ref=rgb(row['extra']['reference']).astype(np.float32)/255
                 if not row['extra']['ecc_failure']:ref=cv2.warpAffine(ref,np.asarray(row['extra']['warp'],np.float32),(448,448),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT_101)

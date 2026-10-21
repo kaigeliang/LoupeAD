@@ -1,6 +1,6 @@
 """Isolated warm per-image benchmarks without union reference banks or feature caches."""
 from pathlib import Path
-import argparse,os,sys,time
+import argparse,os,sys,time,subprocess,csv
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));os.environ['XFORMERS_DISABLED']='1'
 import cv2,numpy as np,torch
 from PIL import Image
@@ -9,11 +9,24 @@ from torch.nn import functional as F
 from torchvision.transforms import functional as TF
 from research.course.common import DATA,RUN,PROTOCOL,MANIFEST,read,save,sha,protocol,config_id,progress
 from research.course.models import rgb,top_score,load_dino,load_ac,ConvAE,align_template
+from research.course.operating import operating_mask
 
 
 def gpu(fn):
     torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats();t=time.perf_counter();value=fn();torch.cuda.synchronize()
     return value,time.perf_counter()-t,torch.cuda.max_memory_allocated()
+
+
+def resource_snapshot():
+    proc=subprocess.run(['nvidia-smi','--query-compute-apps=pid,used_gpu_memory','--format=csv,noheader,nounits'],capture_output=True,text=True,check=True)
+    others=[]
+    for row in csv.reader(proc.stdout.splitlines()):
+        if len(row)<2:continue
+        pid=int(row[0].strip())
+        if pid==os.getpid():continue
+        mem=row[1].strip();others.append({'pid':pid,'used_memory_mib':int(mem) if mem.isdigit() else None})
+    gpu_info=subprocess.run(['nvidia-smi','--query-gpu=name,driver_version,memory.total,utilization.gpu','--format=csv,noheader,nounits'],capture_output=True,text=True,check=True).stdout.strip()
+    return dict(other_compute_process_count=len(others),other_compute_processes=others,device_status_csv=gpu_info,observed_unix=time.time())
 
 
 def summarize(rows):
@@ -57,6 +70,7 @@ def main(method,track):
             bank_build_seconds=time.perf_counter()-t
             class_model_load_seconds=bank_build_seconds if method=='ae' else 0
             if method=='ae':bank_build_seconds=0
+            point_threshold=read(ROOT/'research/outputs/course_p1p2/metrics_by_class.json')[cid][cls]['map_threshold']
             def predict(image):
                 torch.cuda.synchronize();t=time.perf_counter()
                 if method=='ad':
@@ -80,6 +94,7 @@ def main(method,track):
                     x=TF.to_tensor(rgb(image))[None];amap,extract_seconds,peak=gpu(lambda:(model(x.cuda())-x.cuda()).square().mean(1)[0].cpu().numpy());amap=gaussian_filter(amap,4);score=top_score(amap);score_s=0
                 else:
                     q=rgb(image).astype(np.float32)/255;idx=int(np.argmin(((descriptors-cv2.resize(q,(56,56)))**2).mean((1,2,3))));r=align_template(templates[idx],q)[0] if method=='template' else templates[idx];amap=gaussian_filter(np.abs(q-r).mean(2),4);score=top_score(amap);extract_seconds=None;score_s=None;peak=0
+                operating_mask(amap,point_threshold,cid)
                 torch.cuda.synchronize()
                 e2e_seconds=time.perf_counter()-t
                 expected_path=RUN/'predictions'/cid/cls/f'{__import__("hashlib").sha256(image.encode()).hexdigest()[:20]}.json'
@@ -87,9 +102,10 @@ def main(method,track):
                 error=abs(float(score)-expected)
                 if error>2e-5:raise RuntimeError(f'Benchmark score mismatch {cid} {image}: {error}')
                 return dict(image=image,formal_score_abs_error=error,e2e_seconds=e2e_seconds,feature_or_reconstruction_seconds=extract_seconds,scoring_kernel_seconds=score_s,gpu_peak_bytes=peak,score=score)
+            resource_before=resource_snapshot()
             with torch.inference_mode():
                 predict(ids[0]);predict(ids[1]);rows=[predict(image) for image in ids]
-            r=dict(configuration=cid,class_name=cls,summary=summarize(rows),samples=rows,reference_ids=refs,bank_build_seconds=bank_build_seconds,reference_encoder_seconds=reference_encoder_seconds,class_model_load_seconds=class_model_load_seconds,bank_bytes=bank_bytes,bank_items=bank_items,model_load_seconds=model_load_seconds)
+            r=dict(configuration=cid,class_name=cls,resource_before=resource_before,resource_after=resource_snapshot(),summary=summarize(rows),samples=rows,reference_ids=refs,bank_build_seconds=bank_build_seconds,reference_encoder_seconds=reference_encoder_seconds,class_model_load_seconds=class_model_load_seconds,bank_bytes=bank_bytes,bank_items=bank_items,model_load_seconds=model_load_seconds)
             results.append(r);save(RUN/f'benchmark_{method}_{track}.json',dict(status='RUNNING',results=results));progress('benchmark',configuration=cid,class_name=cls,mean_e2e_ms=r['summary']['mean_e2e_ms'])
             del bank
             if method=='ae':del model;model=None

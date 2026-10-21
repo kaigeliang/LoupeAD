@@ -4,7 +4,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 import cv2,numpy as np,torch
 from scipy.ndimage import gaussian_filter
-from research.course.common import RUN,PROTOCOL,read,save,sha,protocol,config_id
+from research.course.common import RUN,PROTOCOL,read,save,sha,protocol,config_id,key
 from research.course.models import rgb,top_score,align_template,ConvAE
 from research.course.metrics import wilson
 OUT=ROOT/'research/outputs/course_p1p2'
@@ -31,6 +31,9 @@ def main():
                     maps=[gaussian_filter(np.abs(q-aligned).mean(2),4),gaussian_filter(np.abs(q-ref).mean(2),4),gaussian_filter(err,4)]
                     for cid,amap in zip(settings['methods'],maps):
                         score=top_score(amap);threshold=full_metrics[cid][cls]['threshold']
+                        if condition=='clean':
+                            expected=read(RUN/'predictions'/cid/cls/f'{key(image)}.json')['score']
+                            assert abs(score-expected)<2e-5
                         rows.append(dict(configuration=cid,class_name=cls,image=image,condition=condition,score=score,threshold=threshold,false_alarm=bool(score>threshold),ecc_failure=failure if cid=='template_common448' else None))
             del model;torch.cuda.empty_cache()
     summary=[]

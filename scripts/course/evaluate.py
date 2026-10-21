@@ -10,6 +10,7 @@ from PIL import Image
 from scipy.ndimage import label
 from research.course.common import DATA,RUN,PROTOCOL,MANIFEST,config_id,key,protocol,save,read,sha,progress
 from research.course.metrics import threshold,image_metrics,PixelHistogram
+from research.course.operating import operating_mask
 
 
 def configurations(p):
@@ -74,13 +75,13 @@ def evaluate(allow_partial=False):
             hist=PixelHistogram(lo,hi,65536);fine=PixelHistogram(lo,hi,131072)
             local_predictions=[];local_components=[]
             for s in test:
-                a,meta=load_map(cid,s);g=gt(s);hist.add(a,g);fine.add(a,g);cc,n=label(g,np.ones((3,3)))
+                a,meta=load_map(cid,s);point_mask=operating_mask(a,mt,cid);g=gt(s);hist.add(a,g);fine.add(a,g);cc,n=label(g,np.ones((3,3)))
                 pred=meta['score']>image['threshold']
                 code='TP' if pred and s['label'] else 'FP' if pred else 'FN' if s['label'] else 'TN'
-                local_predictions.append(dict(configuration=cid,class_name=cls,image=s['image'],label=s['label'],score=meta['score'],threshold=image['threshold'],prediction=int(pred),result=code,mask=s['mask'],gt_fraction=float(g.mean()),map_threshold=mt,thresholded_pixel_fraction=float((a>mt).mean()),timing=meta['timing'],extra=meta['extra'],prior_role=s.get('prior_role')))
+                local_predictions.append(dict(configuration=cid,class_name=cls,image=s['image'],label=s['label'],score=meta['score'],threshold=image['threshold'],prediction=int(pred),result=code,mask=s['mask'],gt_fraction=float(g.mean()),map_threshold=mt,thresholded_pixel_fraction=float((a>mt).mean()),operating_mask_pixel_fraction=float(point_mask.mean()),timing=meta['timing'],extra=meta['extra'],prior_role=s.get('prior_role')))
                 for c in range(1,n+1):
-                    region=cc==c;area=int(region.sum());coverage=float((a[region]>mt).mean())
-                    local_components.append(dict(configuration=cid,class_name=cls,image=s['image'],component_id=c,area=area,area_fraction=area/g.size,size_group='<=1patch' if area<=196 else '<=4patches' if area<=784 else '>4patches',detected_any=bool(coverage>0),coverage=coverage,peak=float(a[region].max()),map_threshold=mt))
+                    region=cc==c;area=int(region.sum());coverage=float((a[region]>mt).mean());operating_coverage=float(point_mask[region].mean())
+                    local_components.append(dict(configuration=cid,class_name=cls,image=s['image'],component_id=c,area=area,area_fraction=area/g.size,size_group='<=1patch' if area<=196 else '<=4patches' if area<=784 else '>4patches',detected_any=bool(coverage>0),coverage=coverage,operating_coverage=operating_coverage,operating_detected_any=bool(operating_coverage>0),peak=float(a[region].max()),map_threshold=mt))
             pixel=hist.result();fpixel=fine.result();names=['pixel_auroc','pixel_ap','aupro_005','aupro_030'];delta={n:abs(pixel[n]-fpixel[n]) for n in names}
             # The finer result is reported if the coarse approximation differs materially.
             chosen=fpixel if max(delta.values())>.001 else pixel
@@ -112,7 +113,7 @@ def evaluate(allow_partial=False):
     save(out/'metrics_by_class.json',metrics);save(out/'summary.json',summary);save(out/'predictions.json',predictions);save(out/'components.json',components);save(out/'original_components.json',original_components)
     audits=[read(path) for path in (RUN/'gt_audit').glob('*.json')]
     save(out/'mask_resolution_audit.json',dict(evaluation_hw=[448,448],images=audits,totals={name:sum(row[name] for row in audits) for name in ['original_regions','represented_original_regions_448','lost_original_regions_448','binary_regions_448','anomaly_pixels_original','anomaly_pixels_448']},note='Main pixel metrics use nearest-resized official masks. Original-resolution component sensitivity also reported, preserving tiny components even if absent on448 mask.'))
-    save(out/'evaluation_receipt.json',dict(status='PARTIAL' if incomplete else 'ALL_CONFIGURATIONS_EVALUATED',evaluator_sha256=evaluator_sha,metric_kernel_sha256=metric_kernel_sha,protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),expected_configurations=len(configurations(p)),complete_macro_configurations=len(summary),missing_class_configurations=incomplete,elapsed_seconds=time.monotonic()-start,gt_used_for='metrics and post-hoc analysis only; no hyperparameters/threshold selection',report_readiness='requires figures, failure review, isolated efficiency benchmark and final verification',binning_review_required=[(cid,c) for cid,cs in metrics.items() for c,v in cs.items() if v['approximation_status'].startswith('REVIEW')]))
+    save(out/'evaluation_receipt.json',dict(status='PARTIAL' if incomplete else 'ALL_CONFIGURATIONS_EVALUATED',evaluator_sha256=evaluator_sha,metric_kernel_sha256=metric_kernel_sha,operating_mask_protocol_sha256=sha(ROOT/'research/course/p1_operating_mask_protocol.json'),protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),expected_configurations=len(configurations(p)),complete_macro_configurations=len(summary),missing_class_configurations=incomplete,elapsed_seconds=time.monotonic()-start,gt_used_for='metrics and post-hoc analysis only; no hyperparameters/threshold selection',report_readiness='requires figures, failure review, isolated efficiency benchmark and final verification',binning_review_required=[(cid,c) for cid,cs in metrics.items() for c,v in cs.items() if v['approximation_status'].startswith('REVIEW')]))
     if incomplete and not allow_partial:raise RuntimeError(f'{len(incomplete)} class/configurations incomplete')
 
 
