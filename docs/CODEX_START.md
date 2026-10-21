@@ -1,6 +1,7 @@
 # 当前接手入口：基础与扩展文献综述
 
 用户最新要求：完成 Guide to Start 的十篇基础阅读后，把前期扩展文章与模型重新阅读并加入统一综述。当前为 22 篇 primary papers，supplement / 版本不重复计数。
+随后用户授权主备方向选择与最小诊断设计，建议见 `research/outputs/literature_review/direction_selection.md`；仍禁止启动 GPU。
 这是对当前工作顺序的调整；不是批准此前三模型/五模型推理计划或新算法。
 
 1. 阅读 `AGENTS.md`、`docs/COURSE_REQUIREMENTS.md`、`TASKPLAN.md` 和 `docs/DECISIONS.md`。
@@ -8,7 +9,7 @@
 3. 逐篇区分：研究问题、监督/数据预算、方法与评分路径、作者实验、作者明确局限、我们的推测。
 4. 综述应讲清 normal-only learning、patch embeddings、nearest-neighbor anomaly scoring、image/pixel metrics，比较技术路线，而非堆砌摘要或跨设置排行榜。
 5. 识别已有 masking/rotation/coreset/synthesis/local-global fusion/calibration，不能直接重命名成创新。
-6. 通用插件目标保留；机制、模型池和主备方向在后续诊断后选择。本轮不实现算法。
+6. 建议主方向局部异常证据保留、备选参考增强准入；先按设计验证机制是否存在。候选算法/最终模型池需诊断后决定，不恢复旧计划，本轮不实现算法。
 7. 旧计划/审查/模型筛选已归档，记录原路径及哈希；已有准备代码和资产保留原位置，不自动恢复执行。
 
 不真实 encoder forward，不训练，不启动/排队 GPU，不扩大 confirmation，不自动导出报告 PDF。

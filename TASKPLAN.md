@@ -1,6 +1,6 @@
 # TASKPLAN
 
-更新：2026-10-21。当前阶段为课程十篇基础 + 前期扩展文献的统一 Literature Review。
+更新：2026-10-21。22 篇统一综述已完成；当前为通用插件主备方向与最小诊断设计。
 用户要求先回顾文献并清理仓库；旧三模型/五模型执行计划暂缓，通用插件目标保留。
 
 | ID | 工作 | 状态 | 验收 |
@@ -14,9 +14,10 @@
 | EX01 | 重新定位前期扩展论文/模型并核对原文 | DONE_WITH_EXPLICIT_READING_SCOPE | 12 篇扩展 + PatchCore supplement，不重复计数 |
 | EX02 | 更新统一综述/证据/来源/比较与重叠边界 | DONE_REVIEW_ONLY | 不恢复旧推理或模型准备计划 |
 | EX03 | 完整性验证、保护已有报告并提交 | DONE | 22 primary / 27 sources / 73 evidence；46 archive + 18 report hashes不变；无 GPU/训练/真实 forward |
+| DS01 | 根据22篇选择主方向/备选，明确近邻与停止条件 | DONE_DESIGN_ONLY | direction_selection.md；LR-H04/H05均UNVERIFIED；不宣称新颖性成立 |
 | NEXT01 | 在文献框架下核对 AnomalyDINO/AnomalyCLIP 原版 demo 与评分路径 | PLANNED_STATIC_ONLY | 尚未重新执行模型 |
-| NEXT02 | 最小真实诊断、强简单基线、是否需要插件 | WAIT_FOR_USER_GPU_COMMAND | 尚无真实特征或检测指标 |
-| NEXT03 | 选定机制后设计插件、确认重叠并冻结迁移协议 | NOT_STARTED | 不预定方法名/模型数量/收益 |
+| NEXT02 | 主方向：AD/AC固定样本逐阶段对照原版/无平滑/弱平滑等 | WAIT_FOR_USER_GPU_COMMAND | 仅设计；先确认是否有共享可恢复损害；原生image heads保持独立 |
+| NEXT03 | 主方向满足门槛后才设计候选；不满足时评估参考增强备选 | DIRECTION_SELECTED_IMPLEMENTATION_NOT_STARTED | 正常预算/强简单控制/未见方法迁移/独立确认分开；新增PR-Net等仅检索线索 |
 
 ## 保留的真实准备状态
 
@@ -31,6 +32,6 @@
 ## 当前边界与后续课程任务
 
 真实图像/文本 encoder forward、推理、训练、GPU 启动/排队全部不执行。
-通用插件是长期目标；当前没有共享失败机制、跨模型收益或创新成立的实验结论。
+通用插件是长期目标；已建议主备研究优先级，当前没有共享失败机制、跨模型收益或创新成立的实验结论。
 后续仍需满足课程三个 Part、VisA 1/2/4/8-shot 至少三次参考选择、完整指标/误差分析与成本记录。
 截止日期/硬件尚未确认，不自设排期。旧完整任务表和写作交付记录见归档的 TASKPLAN.md。

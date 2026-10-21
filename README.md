@@ -1,8 +1,8 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-当前阶段：**课程十篇基础 + 前期十二篇扩展的统一 Literature Review。**
+当前阶段：**22 篇文献综述已完成，进入主备方向选择与最小诊断设计。**
 现有准备资产保留；此前主方向、三模型和五模型执行计划暂缓。没有运行真实模型推理或训练，没有算法效果结果。
-通用改进插件仍是研究目标；具体机制、支持模型和创新性尚未决定。
+通用改进插件仍是研究目标；建议主方向为局部异常证据保留、备选为参考增强准入，机制/收益与创新性均待诊断验证。
 
 私人仓库：[kaigeliang/aiaa3201-few-shot-anomaly-detection](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection)。
 
@@ -12,6 +12,7 @@
 |---|---|
 | [统一文献综述](research/outputs/literature_review/README.md) | 基础概念、十篇基础阅读卡与整体脉络 |
 | [十二篇扩展分析](research/outputs/literature_review/extended_review.md) | 补充模型、失败证据、跨路线比较、通用插件已有重叠 |
+| [主备方向与最小诊断](research/outputs/literature_review/direction_selection.md) | 选择理由、近邻区别、信息预算、强简单控制和停止条件；未运行 |
 | [证据台账](research/outputs/literature_review/evidence_ledger.csv) | 主张类型、原文位置、适用范围与核验状态 |
 | [来源与阅读范围](research/outputs/literature_review/source_manifest.json) | 作者、版本、首次公开时间、PDF SHA256、实际阅读页码 |
 | [当前计划](TASKPLAN.md) | 本轮完成项、后续阶段及 GPU 闸门 |

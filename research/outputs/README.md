@@ -1,6 +1,7 @@
 # 当前研究产物
 
 唯一当前入口：[统一文献综述](literature_review/README.md)，包含十篇基础与[十二篇扩展分析](literature_review/extended_review.md)。
+本轮建议与诊断协议见[主备方向选择](literature_review/direction_selection.md)，两个新假设未验证，实验 NOT_RUN。
 
 - [证据台账](literature_review/evidence_ledger.csv)、[横向比较](literature_review/comparison.csv)。
 - [来源与阅读范围](literature_review/source_manifest.json)、[阅读记录](literature_review/reading_log.json)。

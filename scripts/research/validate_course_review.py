@@ -103,6 +103,7 @@ def main():
     active_docs += list(OUT.glob('*.md'))
     local_links = 0
     for path in active_docs:
+        assert set(re.findall(r'LR-[A-Z]+\d+', path.read_text())) <= ids, str(path)
         for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
             if target.startswith(('http:', 'https:', 'mailto:', '#')):
                 continue
