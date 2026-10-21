@@ -26,6 +26,25 @@ def load_map(cid,s,verify=False):
     return a,meta
 
 
+def original_regions(sample):
+    """Preserve original component IDs; quantify mask attrition at evaluation size."""
+    if not sample['mask']:return None,{'original_regions':0,'represented_original_regions_448':0,'lost_original_regions_448':0,'binary_regions_448':0}
+    folder=RUN/'gt_audit';folder.mkdir(exist_ok=True)
+    base=folder/key(sample['image']);meta=base.with_suffix('.json');array=base.with_suffix('.npz')
+    if meta.exists():
+        with np.load(array) as z:cc=z['components'].copy()
+        return cc,read(meta)
+    raw=np.asarray(Image.open(DATA/sample['mask']).convert('L'))>0
+    cc,n=label(raw,np.ones((3,3)))
+    projected=np.asarray(Image.fromarray(cc.astype(np.int32)).resize((448,448),Image.Resampling.NEAREST))
+    represented=len(set(np.unique(projected))-{0})
+    binary,n448=label(projected>0,np.ones((3,3)))
+    assert np.array_equal(projected>0,gt(sample))
+    info=dict(image=sample['image'],class_name=sample['class_name'],original_hw=list(raw.shape),original_regions=n,represented_original_regions_448=represented,lost_original_regions_448=n-represented,binary_regions_448=n448,anomaly_pixels_original=int(raw.sum()),anomaly_pixels_448=int((projected>0).sum()))
+    np.savez_compressed(array,components=cc.astype(np.uint16));save(meta,info)
+    return cc,info
+
+
 def gt(s):
     if not s['mask']:return np.zeros((448,448),dtype=bool)
     raw=Image.open(DATA/s['mask']).convert('L')
@@ -33,7 +52,7 @@ def gt(s):
 
 
 def evaluate(allow_partial=False):
-    p,m=protocol();start=time.monotonic();out=ROOT/'research/outputs/course_p1p2';metrics={};predictions=[];components=[];incomplete=[]
+    p,m=protocol();start=time.monotonic();out=ROOT/'research/outputs/course_p1p2';metrics={};predictions=[];components=[];incomplete=[];evaluator_sha=sha(Path(__file__));metric_kernel_sha=sha(ROOT/'research/course/metrics.py')
     samples={c:[s for s in m['samples'] if s['class_name']==c and s['role']=='test'] for c in m['classes']}
     for cid in configurations(p):
         metrics[cid]={}
@@ -43,7 +62,9 @@ def evaluate(allow_partial=False):
                 incomplete.append([cid,cls]);continue
             result_path=RUN/'metrics'/cid/f'{cls}.json'
             if result_path.exists():
-                r=read(result_path);assert r['protocol_sha256']==sha(PROTOCOL);metrics[cid][cls]=r['metrics'];continue
+                r=read(result_path);assert r['protocol_sha256']==sha(PROTOCOL)
+                if r.get('evaluator_sha256')==evaluator_sha and r.get('metric_kernel_sha256')==metric_kernel_sha:
+                    metrics[cid][cls]=r['metrics'];continue
             normal=[];normal_max=[];scores=[];lo=float('inf');hi=-float('inf')
             for s in cal:
                 a,meta=load_map(cid,s,True);normal.append(meta['score']);normal_max.append(float(a.max()))
@@ -68,19 +89,30 @@ def evaluate(allow_partial=False):
                 chosen['approximation_status']='REVIEW_REQUIRED_BIN_SENSITIVITY'
             else:chosen['approximation_status']='BIN_DOUBLING_DELTA_LE_0.001'
             chosen['bin_doubling_abs_delta']=delta
+            original_components=[]
+            for sample in test:
+                cc,info=original_regions(sample)
+                if cc is None:continue
+                amap,meta=load_map(cid,sample);original_map=cv2.resize(amap,(cc.shape[1],cc.shape[0]),interpolation=cv2.INTER_LINEAR)
+                for region_id in range(1,info['original_regions']+1):
+                    region=cc==region_id;area=int(region.sum());fraction=area/region.size;eq_area=fraction*448*448
+                    coverage=float((original_map[region]>mt).mean())
+                    original_components.append(dict(configuration=cid,class_name=cls,image=sample['image'],original_component_id=region_id,original_area=area,original_area_fraction=fraction,equivalent_area_448=eq_area,size_group='<=1patch' if eq_area<=196 else '<=4patches' if eq_area<=784 else '>4patches',detected_any=bool(coverage>0),coverage=coverage,peak=float(original_map[region].max()),map_threshold=mt))
             value={**image,**chosen,'map_threshold':mt,'threshold_calibration_track':'100 independent target normal images; separate from K references'}
             metrics[cid][cls]=value;predictions.extend(local_predictions);components.extend(local_components)
-            save(result_path,dict(protocol_sha256=sha(PROTOCOL),metrics=value,predictions=local_predictions,components=local_components))
+            save(result_path,dict(protocol_sha256=sha(PROTOCOL),evaluator_sha256=evaluator_sha,metric_kernel_sha256=metric_kernel_sha,metrics=value,predictions=local_predictions,components=local_components,original_components=original_components))
             progress('evaluate',configuration=cid,class_name=cls,image_auroc=value['image_auroc'],pixel_ap=value['pixel_ap'],aupro_030=value['aupro_030'])
         if not metrics[cid]:del metrics[cid]
     # Read cached complete rows as well; no partial result is called a full benchmark.
-    predictions=[];components=[]
+    predictions=[];components=[];original_components=[]
     for cid,by_class in metrics.items():
         for cls in by_class:
-            r=read(RUN/'metrics'/cid/f'{cls}.json');predictions.extend(r['predictions']);components.extend(r['components'])
+            r=read(RUN/'metrics'/cid/f'{cls}.json');predictions.extend(r['predictions']);components.extend(r['components']);original_components.extend(r['original_components'])
     summary={cid:{n:float(np.mean([v[n] for v in classes.values()])) for n in ['image_auroc','image_ap','pixel_auroc','pixel_ap','aupro_005','aupro_030','fpr','recall']} for cid,classes in metrics.items() if len(classes)==6}
-    save(out/'metrics_by_class.json',metrics);save(out/'summary.json',summary);save(out/'predictions.json',predictions);save(out/'components.json',components)
-    save(out/'evaluation_receipt.json',dict(status='PARTIAL' if incomplete else 'ALL_CONFIGURATIONS_EVALUATED',protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),expected_configurations=len(configurations(p)),complete_macro_configurations=len(summary),missing_class_configurations=incomplete,elapsed_seconds=time.monotonic()-start,gt_used_for='metrics and post-hoc analysis only; no hyperparameters/threshold selection',report_readiness='requires figures, failure review, isolated efficiency benchmark and final verification',binning_review_required=[(cid,c) for cid,cs in metrics.items() for c,v in cs.items() if v['approximation_status'].startswith('REVIEW')]))
+    save(out/'metrics_by_class.json',metrics);save(out/'summary.json',summary);save(out/'predictions.json',predictions);save(out/'components.json',components);save(out/'original_components.json',original_components)
+    audits=[read(path) for path in (RUN/'gt_audit').glob('*.json')]
+    save(out/'mask_resolution_audit.json',dict(evaluation_hw=[448,448],images=audits,totals={name:sum(row[name] for row in audits) for name in ['original_regions','represented_original_regions_448','lost_original_regions_448','binary_regions_448','anomaly_pixels_original','anomaly_pixels_448']},note='Main pixel metrics use nearest-resized official masks. Original-resolution component sensitivity also reported, preserving tiny components even if absent on448 mask.'))
+    save(out/'evaluation_receipt.json',dict(status='PARTIAL' if incomplete else 'ALL_CONFIGURATIONS_EVALUATED',evaluator_sha256=evaluator_sha,metric_kernel_sha256=metric_kernel_sha,protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),expected_configurations=len(configurations(p)),complete_macro_configurations=len(summary),missing_class_configurations=incomplete,elapsed_seconds=time.monotonic()-start,gt_used_for='metrics and post-hoc analysis only; no hyperparameters/threshold selection',report_readiness='requires figures, failure review, isolated efficiency benchmark and final verification',binning_review_required=[(cid,c) for cid,cs in metrics.items() for c,v in cs.items() if v['approximation_status'].startswith('REVIEW')]))
     if incomplete and not allow_partial:raise RuntimeError(f'{len(incomplete)} class/configurations incomplete')
 
 

@@ -148,8 +148,7 @@ def run_ae(p,m):
 
 
 def run_ad(p,m,track):
-    wrapper=load_dino();start=time.monotonic();feature_dir=RUN/'features'/track;feature_dir.mkdir(parents=True,exist_ok=True)
-    from src.utils import rotate_image,dists2map
+    wrapper=None;start=time.monotonic();feature_dir=RUN/'features'/track;feature_dir.mkdir(parents=True,exist_ok=True)
     native=track=='native_ad448'
     parity_path=RUN/f'ad_{track}_parity.json';parity=read(parity_path) if parity_path.exists() else []
     def extract(image,angle=0):
@@ -168,6 +167,14 @@ def run_ad(p,m,track):
         info=dict(encoder_seconds=seconds,preprocess_seconds=prep,gpu_peak_bytes=peak,original_hw=list(source.shape[:2]),angle=angle,image=image)
         save(meta,info);return f,grid,info
     for cls,spec in m['classes'].items():
+        configs=[(k,seed,config_id('ad',track,k,seed)) for k in p['shots'] for seed in p['seeds']]
+        if all(output_exists(cid,cls,s['image']) for s in selected(m,cls) for k,seed,cid in configs):
+            progress('ad_'+track,class_name=cls,status='REUSED_COMPLETE_VERIFIED_CLASS')
+            continue
+        if wrapper is None:
+            wrapper=load_dino()
+            from src.utils import rotate_image,dists2map
+        q=None
         refs=sorted({x for seed in spec['references'].values() for x in seed['8']})
         banks={};info={}
         for r in refs:

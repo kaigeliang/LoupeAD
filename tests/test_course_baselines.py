@@ -70,3 +70,24 @@ def test_artifact_storage_change_preserves_exact_array_values(tmp_path):
     np.savez(tmp_path/'stored.npz',**data)
     with np.load(tmp_path/'compressed.npz') as a,np.load(tmp_path/'stored.npz') as b:
         for name in data:assert np.array_equal(a[name],b[name])
+
+
+def test_resume_completed_ad_class_needs_no_model_or_raw_images(tmp_path,monkeypatch):
+    # Reproduce the live resume failure: every query is already exported, so no
+    # q tensor exists and no encoder/bank work should run at all.
+    import importlib.util,hashlib
+    root=Path(__file__).resolve().parents[1]
+    spec=importlib.util.spec_from_file_location('course_runner_resume_test',root/'scripts/course/run_baselines.py')
+    runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)
+    monkeypatch.setattr(runner,'RUN',tmp_path)
+    monkeypatch.setattr(runner,'progress',lambda *a,**k:None)
+    def unexpected_model():raise AssertionError('Completed class must not load a model')
+    monkeypatch.setattr(runner,'load_dino',unexpected_model)
+    image='candle/Data/Images/Normal/example.JPG';cid='ad_common448_k1_s17'
+    folder=tmp_path/'predictions'/cid/'candle';folder.mkdir(parents=True)
+    stem=hashlib.sha256(image.encode()).hexdigest()[:20]
+    array=folder/f'{stem}.npz';np.savez(array,map=np.zeros((448,448),np.float32))
+    (folder/f'{stem}.json').write_text(json.dumps({'map_sha256':hashlib.sha256(array.read_bytes()).hexdigest()}))
+    runner.run_ad({'shots':[1],'seeds':[17]}, {'classes':{'candle':{}},'samples':[{'class_name':'candle','role':'test','image':image}]}, 'common448')
+    result=json.loads((tmp_path/'ad_common448_complete.json').read_text())
+    assert result['status']=='COMPLETE'
