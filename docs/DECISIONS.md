@@ -149,3 +149,9 @@ D028的NO_GO仅约束当前AD的M2接法，不能推出所有模型共享该失�
 目标包括完整课程官方测试评估所需图片/mask读取，旧confirmation文件仍受保护，旧开发sample保持已暴露身份；含它们的课程benchmark不可作为Part3独立确认。阈值finite-sample normal order statistic，FPR带Wilson区间；主图像指标精确，像素使用65536-bin streaming并与131072-bin核对（差异>0.001必须进一步审查），不冒充exact。三随机reference报告sample std。
 
 环境安装在用户目录，失败记录：系统venv缺ensurepip；初选uv旧版本无3.11.17资产，采用官方Python3.11.14 standalone；服务器外网慢，改传本地缓存并验SHA。旧报告、归档、pins和D027结果保留。本决策是授权与协议记录，不是实验效果或完成证明。
+
+## 2026-10-22 · D032：全配置评分完成，保留固定敏感性与未完成验收
+
+服务器pipeline已完成模板/no-alignment六类、AD两轨全部K/seed、AC common448/native518与六类AE训练/预测。所有AE达到预定150 epoch cap，按normal-val MSE选checkpoint，累计训练wall1079.67秒；不以达到上限宣称收敛，也不根据测试表现追加训练。AC两轨六类同encoded-tensor评分核对最大误差0，AD两轨逐类FAISS一致性回执保留。正式全量CPU指标仍运行，隔离成本、exact pixel子集核对、20例视觉审查和REPORT_READY未完成；本条不是完成声明。
+
+固定48正常图合成敏感性：ECC的clean/translation FPR均2/48，无配准从3/48升至14/48；dim/bright时ECC26/48和21/48，AE40/48和42/48。只能解释此固定合成扰动，不是自然分布泛化或Part3独立验证。所有clean-normal阈值和模型固定。图经实际视觉检查；REPORT_METHODS记录预算、训练上限、原生/共同输入和指标近似边界。旧报告及99项保护哈希本次复核不变；10个课程实现测试通过，文献/旧资产来源校验通过。

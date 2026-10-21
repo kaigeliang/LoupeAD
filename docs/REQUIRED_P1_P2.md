@@ -31,7 +31,9 @@
 | 图与失败 | 输入、GT、anomaly map、thresholded prediction；项目整体至少20个分类整理的FP/FN |
 | 可复现 | 源码/模型/数据版本、split、分辨率/预处理、超参数、阈值与全部test-time refinement、配置/日志/结果 |
 
-## 当前缺口
+## D030整合时的历史缺口
+
+下列是整合时快照，不是D031当前运行状态；最新评分与验收见[TASKPLAN](../TASKPLAN.md)及[课程结果目录](../research/outputs/course_p1p2/README.md)。
 
 - 已完成的是AD四类K4/seed17的D027 pilot；其中pcb1、macaroni1不在共同六类中，不能当成六类课程基线完成。
 - Part 1两种经典方法尚无实现/正式结果；Part 2完整shot/seed/六类结果尚未完成，AC真实诊断尚未跑。
