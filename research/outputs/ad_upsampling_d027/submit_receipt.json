@@ -1,0 +1,30 @@
+{
+  "status": "GPU_AND_DEPENDENT_CPU_SUBMITTED",
+  "gpu_job_id": "13249485",
+  "root": "/hpc2ssd/JH_DATA/spooler/aiaa4220_015/aiaa3201-ad-minimal",
+  "command": [
+    "/opt/slurm/bin/sbatch",
+    "--parsable",
+    "scripts/diagnostics/ad_upsampling_gpu.sbatch"
+  ],
+  "submitted_utc": "2026-10-21T11:26:06.498828+00:00",
+  "script_sha256": "ca281b11664cea1533ddd486fbaf7240e419da5bc5fa8e6b9f0f7cd710b76fbd",
+  "source_hashes": {
+    "scripts/diagnostics/run_ad_upsampling.py": "783788354949baa24a895e9982aa46b2cf68ecb01b1eef42d774754208968cdc",
+    "scripts/diagnostics/analyze_ad_upsampling.py": "d552b5ad1568ec7f56c2a8c0895922a679c2eaa625677520d09c37ed5eb9f5bb",
+    "research/diagnostics/ad_upsampling.py": "f3dfa6cb949df52b84e883b455db4428759f327ba7bf52833c44cfe988f3211e"
+  },
+  "cpu_evaluation_job_id": "13249486",
+  "evaluation_command": [
+    "/opt/slurm/bin/sbatch",
+    "--parsable",
+    "--dependency=afterok:13249485",
+    "scripts/diagnostics/ad_upsampling_eval.sbatch"
+  ],
+  "cancelled_pending_jobs": [
+    "13249471",
+    "13249472"
+  ],
+  "requested_gpu": "a800:1",
+  "reason": "Queue availability; protocol/model/data unchanged"
+}

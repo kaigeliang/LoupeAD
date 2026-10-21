@@ -206,7 +206,7 @@ AA-CLIP / AdaptCLIP / TokenCLIP 已覆盖轻量 adapter、上下文与残差、t
 
 “通用”至少有三层：接口可接入、冻结后可迁移、作用于同一失败机制。统一输出格式最多证明第一层。若一个模块依赖正常 reference bank，它就不能在保持严格 target-data-free 预算的同时直接套到 AnomalyCLIP 上；加目标参考后可以研究，但必须换信息预算声明。
 
-当前可保留“score/map 层”与“feature/reference 层”的两种接口可能性，尚不选择其一。先用 AnomalyDINO 与 AnomalyCLIP 的不同评分路径建立理解，后续由诊断决定扩展到哪类方法。若未来用某些模型开发插件，应冻结参数再评价其他方法；看过其他方法结果再调参，就需要新的独立确认对象。[LR-H02]
+D026当前选择AnomalyDINO单宿主、固定bank的query特征重分配最小验证，并用同W score-map控制检验feature层介入的必要性；不要求AnomalyCLIP共同开发或共同失败。仅在AD初步有效并冻结规则后才考虑AC迁移；看过迁移结果再调参，应记为新开发并保留新的独立确认边界。[LR-H02, LR-H06]
 
 扩展方法帮助辨别“通用”的证据强度：MuSc RsCIN 已跨检索/重建等方法，但依赖测试 cohort 与全局特征；SPDL 迁移集中在 CLIP 家族且有额外 DINO / normal bank 预算；SubspaceAD 是不同的正常子空间评分，适合作为未来机制迁移的候选对照，不是现成的共享故障证据。既有插件同样有指标下降和失败案例，后续应比较净收益与正常损害。[LR-MS02–04, LR-SP02–04, LR-SA01–03]
 
@@ -215,11 +215,11 @@ AA-CLIP / AdaptCLIP / TokenCLIP 已覆盖轻量 adapter、上下文与残差、t
 ## 六、下一步与未解决问题
 
 当前完成的是基础十篇与扩展十二篇的统一 Literature Review，以及此前的可恢复仓库整理。真实特征、异常匹配来源、检测指标、插件收益与跨模型迁移仍未运行。
-用户随后要求选择主备方向：建议以正常校准的局部异常证据保留为主，来源可追踪的参考增强准入为备选；详见[选择理由、重叠与最小诊断](direction_selection.md)。这是优先级选择，不恢复旧旋转主线或执行计划，LR-H04/H05 仍未验证。
+最新D026收敛为AnomalyDINO K4/seed17最小验证：固定原生bank、query-only ×2，M0–M4比较native、bilinear-query、AnyUp-query、same-W-score与672原版高分辨率；详见[当前协议与停止规则](direction_selection.md)。LR-H06是条件性假设，仍未验证；后处理回退和参考增强备选暂缓，不恢复旧执行计划。
 后续已完成[阶段接口、固定基线与合成CPU检查](../spatial_cpu_prep/README.md)，没有真实推理或候选算法。PR-Net本地未找到全文后按用户指示跳过精读，详见[预览级重叠边界](prnet_overlap.md)，不增加已读论文计数。
 
-- 静态下一步：对照原版 AnomalyDINO/AnomalyCLIP 代码，把前处理、特征、评分、image head 和预算对应到文献；保留此前 CPU 资产，不重下或补训。
-- GPU 下一步：等待用户新的明确命令，再开展受控诊断。不能把旧命令模板或准备完成视为授权。
+- 静态下一步：补完D026的AD/AnyUp权重与许可、RGB/normalize/mask/几何、同W桥及成本规格；源码核对见[固定版本记录](feature_upsampling_review.json)。AC/LOO/L2/L3后置；不下载大权重、不实现候选，保留此前CPU资产。
+- GPU执行：D027已完成HPC AD五臂最小验证，D028为当前M2接法开发集NO_GO，回执见[执行记录](../ad_upsampling_d027/README.md)；AC、全量E0、训练与confirmation不在本次范围。
 - 仍未决：哪个失败机制在 VisA 上存在、是否共享、简单基线是否足够、插件应依赖何种输入、额外正常预算与实际设备。
 - 文献边界：MVTec AD / ReMP / SubspaceAD 首次公开日期未独立核验；部分长文附录未全部读；部分在线入口受限，使用声明版本的本地原文。扩展源码未全部审计，权重可用性的历史快照不等于当前可运行。完整来源、哈希和访问情况见 [source_manifest.json](source_manifest.json) 与[扩展准备边界](extended_review.md#六从文献角色到实验角色仍有一道验证)。
 

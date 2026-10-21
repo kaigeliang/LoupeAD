@@ -1,67 +1,102 @@
 # 通用插件主备方向与最小诊断
 
-日期：2026-10-21。用户本轮要求：结合 22 篇综述选择一个主方向和一个备选，说明重叠及最小诊断；不启动 GPU。
-同日调整（用户要求写入）：插件输出从 pixel map 扩展到 image readout 与 OK/NG/UNCERTAIN；增加严格 K 预算变体与 Part 1 宿主；诊断设时间上限。执行顺序再调整：诊断只依赖开发子集原生运行（E0a），Part 2 全量运行（E0）及其数据闸门与诊断并行。见下文 §二A–二C 与 §四；与旧文冲突处以这些小节为准。
-再次调整（D025，用户要求写入）：主方向改为 §〇 的特征层上采样，跟进 AnomalyDINO 提出的后续方向；原后处理主方向（§二–§二C）降为对照与回退方案。与 §一–§二C 冲突处以 §〇 和 §四 为准。
+日期：2026-10-21。设计版本D026；最新执行授权D027：“你去hpc跑一下gpu看看吧”。允许在HPC补齐接线并运行已定AD开发集M0–M4；不训练、不跑全量E0、不解码confirmation。
+设计沿革：D021选主备；D023/D024扩展三层并拆分开发/全量；D025转向特征层上采样。**D026以§〇和§四取代冲突执行设计**；§一–§三仅为历史/暂缓草案，不自动触发双宿主、LOO、L2/L3或备选。
+**当前主方向：AnomalyDINO 单宿主、固定bank的图像引导query特征上采样最小验证（§〇，M0–M4）。后处理回退与参考增强备选均暂缓，不自动接续。**
+这是研究优先级，不是已经验证的新算法。三个核心假设（LR-H04/H05/H06）均为 `OUR_HYPOTHESIS / UNVERIFIED`；D027现已有开发实验，当前M2接法NO_GO；未有独立confirmation、跨seed或跨模型实验。旧旋转主线不自动恢复，旧 GPU 配额/配置也不构成本轮执行授权。
 
-**当前主方向：特征层上采样，跟进 AnomalyDINO 后续方向（§〇）。对照与回退：正常数据校准的局部证据保留（§二–§二C）。备选：来源可追踪的参考增强准入（DEFERRED）。**
-这是研究优先级，不是已经验证的新算法。三个核心假设（LR-H04/H05/H06）均为 `OUR_HYPOTHESIS / UNVERIFIED`；实际实验为 `NOT_RUN`。先诊断问题与强简单控制，再决定具体模块。旧旋转主线不自动恢复，旧 GPU 配额/配置也不构成本轮执行授权。
+## 当前总体任务：跨模型共同诊断（D029）
 
-## 〇、当前主方向：特征层上采样（跟进 AnomalyDINO 后续方向）
+用户澄清“先AD”是首个pilot顺序，整体仍是跨模型共同诊断。当前以[共同诊断计划](../../../docs/COMMON_DIAGNOSIS.md)为总体范围：各模型原生阶段输出→同样本/组件比较→共享与特有失败→受控干预。AC原生诊断不以AD插件有效为前提；后文AC冻结迁移的条件只约束插件迁移，不约束原生诊断。D028只约束当前AD/AnyUp接法，不是整体NO_GO。下文保留D026的pilot设计和历史草案，不代表已完成跨模型诊断。
 
-### 依据：先来自课程必读论文
+## 〇、首个pilot：AnomalyDINO 特征层上采样最小验证（D026，已完成）
 
-| 证据 | 原文要点 | 对本方向的作用 |
+**设计状态：D026；执行状态：D027_COMPLETED，D028_NO_GO_CURRENT_M2。** 五臂已完成：原版AUPRO@5%88.11%，AnyUp query-only75.00%，四类均下降；image AUROC91.15→82.81。当前接法停止扩展，M3只有定位取舍，未获整体收益结论。负结果仅限本开发pilot，不否定所有上采样。D027允许必要公开AnyUp权重与本最小范围真实推理，当前结果见[执行回执入口](../ad_upsampling_d027/README.md)。不训练、不扩模型/arm、不跑全量E0、不解码confirmation。
+D026 取代 D025 的双开发宿主、A0–A5 执行表与旧 GO 条件。§一–§三保留选择历史、后处理回退与备选设计；其中双宿主 gates、LOO、L2/L3、自动回退不属于本次最小验证，也不会自动启动。
+
+### 研究问题与证据边界
+
+保留 LR-AD05–07 的动机：AnomalyDINO 作者报告较高输入分辨率在 VisA 上更有利，并提出研究 FeatUp 等方法的开放方向。LR-AD06 不证明“缺陷已在特征层丢失”，也未验证我们选择的介入位置。
+
+**LR-H06（D026 修订，OUR_HYPOTHESIS / UNVERIFIED）：** 当粗特征仍含可利用的异常差异、RGB 提供有用空间结构时，图像引导的 query 特征重分配，可能在固定原生 reference bank 下改善小缺陷定位，并在正常误报与端到端成本上形成有意义的折中。必须检验是否超过同一引导权重的 score-map refinement；不预设能恢复已消失的信息。
+
+新增静态证据与推导单独登记在 [D026 审查记录](feature_upsampling_review.json)，含固定 commit、文件、SHA256、访问日和阅读范围，不增加 22 篇全文阅读计数：
+
+| 审查 ID | 类型 / 状态 | 已知或待验证内容 |
 |---|---|---|
-| LR-AD06 | AnomalyDINO 作者在后续方向中提出：把简单 upsampling + smoothing 换成 FeatUp 等方法，并说明尚不知能否改善检测与定位 | 本方向就是跟进这个开放问题，报告中按此定位 |
-| LR-AD05 | 同文：672 比 448 的定位优势在 VisA 更明显，作者归因于更小的异常区域（更小的有效 patch size 有益） | 小缺陷受 token 粒度限制的直接动机；也给出最强简单对照 |
-| LR-AD07 | 同文：448 是性能与时间的最好折中，更高分辨率可得更高 AUROC | 必须计算量对齐地比较 |
-| LR-M204, LR-M203 | MVTec AD 2：提高输入尺寸可使 AU-PRO_0.05 约翻倍，但时间与内存增加一个数量级以上；呼吁研究高效的 tiling / multi-scale | 效率是主指标之一，不是附带 |
-| LR-PC05 | PatchCore：局部邻域聚合不损失空间分辨率；增大 stride 降低分辨率并降低性能 | 特征空间分辨率是检索式方法的关键变量 |
-| LR-DI04 | DINOv2：密集评测中 token 经双线性上采样，+ms 另用更大分辨率与多尺度 TTA | 双线性上采样即基线 |
+| UP-C01 | CODE_OBSERVATION / VERIFIED | AnyUp 输入为 RGB image 与 coarse features，attention values 为原始 coarse features；不是仅靠 token 的超分辨率解码器 |
+| UP-C02 | CODE_OBSERVATION / VERIFIED | AnyUp 原版 attention 以共享权重加权原始 values，可用同一次权重对 native scores 重采样；匹配对照尚未实现 |
+| UP-C03 | CODE_OBSERVATION / VERIFIED | 官方入口提供 DINOv2 ViT-S/14 训练的 `anyup` 与 checkpoint URL；仓库 LICENSE 为 CC BY 4.0。未下载/验权重哈希、未核清权重及依赖的全部许可，未验证运行兼容 |
+| UP-C04 | CODE_OBSERVATION / VERIFIED | AnomalyDINO 在检索前对 reference/query 做 L2 normalization；分数、mask 与输出图几何须分别固定 |
+| UP-C05 | CODE_OBSERVATION / VERIFIED | FeatUp 的公开 `clip` 是 ViT-B/16；不能据名称推定兼容 AC 的 ViT-L/14 + DPAM |
+| UP-C06 | CODE_OBSERVATION / VERIFIED | 当前 AC 配置为 `features_list=[24]`、输入518；336px是backbone权重名称。其global image head独立于local map |
+| UP-H01 | OUR_HYPOTHESIS / UNVERIFIED | bank 插值可能扩张正常特征覆盖并压低异常距离；query/bank 相同操作不保证距离关系保持 |
+| UP-H02 | OUR_HYPOTHESIS / UNVERIFIED | native score 不可分可能来自特征、评分、reference、mask等；不能单凭score定位信息丢失层 |
+| UP-H03 | OUR_HYPOTHESIS / UNVERIFIED | 更密的特征可能只改善边界、也可能稀释缺陷；通用语义任务上的结果不是工业AD收益证据 |
+| UP-H04 | OUR_HYPOTHESIS / UNVERIFIED | exact NN 的配对计算量按 Nq×Nb×D 增长；这是复杂度推导，不是实测时间 |
 
-课程外近邻只用来划定新颖性边界，见 [direction_neighbor_screening.json](direction_neighbor_screening.json) 的 `feature_upsampling_screening`。其中 FBFT 讨论部分同样把 FeatUp 列为未来方向；TinyAD、DCP-SFR、HiAD、MRF-AD、Tiled Ensemble、Fast-ZSAD 已覆盖小缺陷动机、高分辨率 / 切块、由粗到细细化与自适应计算。它们没有本地哈希全文，未写入证据台账。
+### 固定范围与接入规格
 
-### 假设与干预点
+- **唯一开发宿主**：AnomalyDINO，DINOv2 ViT-S/14；K=4、seed17，reference IDs、原版旋转设置与原生 masking 策略沿用已有冻结清单。96 query（48 normal +48 anomaly）和128 calibration normals仍限 pcb1 / macaroni1 / capsules / cashew；不重选有利图、不扩大开发数据。2066 confirmation 继续封存。
+- **先固定 bank**：M0–M3 全部使用同一个原生、已 L2-normalize 的 bank；只加密 query。reference 各旋转视图的ID/特征/顺序仍需缓存，但首轮不生成 dense reference bank。这是隔离变量的选择，不声称双侧上采样无价值。
+- **RGB guidance**：使用和448 backbone输入严格对齐的、保比例 resize 后裁至 patch14 整数倍的 RGB；448 指短边，不强制448×448。不取原分辨率额外细节，不再中心裁剪；从同一RGB分别生成规范化输入，AnyUp用ImageNet mean/std，不能直接复用CLIP normalization。记录resize/crop、native网格、原图坐标与padding；当前尚无真实缓存。
+- **候选固定一个版本**：优先核对官方 `anyup` paper checkpoint、固定commit，原版attention（`use_natten=False`）、eval/no-grad，输出尺寸严格为native网格的(2h,2w)。不自动切multi-backbone、FeatUp/JAFAR/LoftUp或×4；若不可用记 BLOCKED。checkpoint哈希、许可/依赖、dtype、chunk参数须在接入时、看开发标签前冻结；本轮不下载或加载。
+- **顺序固定**：原始未作检索L2归一化的query tokens → bilinear或AnyUp → 各输出位置L2 normalization → 对同一原生bank做原版cosine 1NN。M0走原版顺序。AnyUp内部用于keys的normalize保留官方实现，不能与外部检索normalize混为一谈；不额外加ChannelNorm或重拟合PCA。
+- **mask隔离**：缓存原生PCA mask及pre-mask scores；M1–M3仅把同一native mask用nearest投影到2h×2w，在评分后应用，不在dense features上重算PCA。原生mask前的所有coarse特征/分数都保留，不能先删掉位置再送AnyUp。记录跨mask混合和被mask删掉的组件，不归因于上采样或Gaussian。
+- **几何和末端处理**：M0–M3采用同一原版map输出路径和原图单位σ=4；原版裁边后拉伸的几何与NOT_COVERED分母单列，不能只在候选上修正几何而称上采样收益。GT保留原图，不缩小到native后重建组件。小缺陷按原图component ID及native occupancy分组；占据面积≤1 token不等于只涉及1格或token只看该区域，另报occupied cells和覆盖状态。
 
-**LR-H06：** 在 few-shot 检索式 AD 中，用特征层上采样（FeatUp / AnyUp 等）替换简单上采样，或可在计算量对齐时恢复小于 token 的缺陷证据，而不把缺陷“补”成正常。现在没有项目实验支持这一假设。
+### 五个核心对照（M0–M4；旧 A 编号不再用于当前执行）
 
-干预点在冻结 backbone 的 patch tokens 与最近邻打分之间：reference bank 与 query 用同一种加密操作，之后沿用原生打分、聚合与后处理。不训练 backbone，不改打分规则；上采样器只用公开预训练权重，不在目标数据上训练。
+设原始query特征为F、固定原生bank为B，d(F,B)为原版cosine 1NN分数。W由M2对同一RGB与F计算，为原版多头平均attention；不能在把score当feature重新送入AnyUp后声称权重相同。
 
-### 对照臂（同一编码缓存，看结果前冻结）
-
-| arm | 操作 | 作用 |
+| arm | 操作 | 隔离的问题 |
 |---|---|---|
-| A0 native | 原版 448 输入，token 网格打分后 bilinear + σ4 | 基线 |
-| A1 bilinear-feature | patch 特征先双线性 ×2，再打分 | 区分“网格变密”与“上采样器学到的细节” |
-| A2 shift-stitch ×2 | 输入平移 0 / 7 px（x、y 组合，共 4 次前向）后交错 | 无学习的真实亚 token 证据；4 倍编码 |
-| A3 learned upsampler | FeatUp / AnyUp / JAFAR / LoftUp 中有可用权重者，×2（必要时 ×4） | 主干预 |
-| A4 higher resolution | 672 与约 896 输入，至少一档与 A2 / A3 计算量对齐 | 最强简单对照 [LR-AD05, LR-M204] |
-| A5 best map control | spatial_cpu_prep 七个固定控制中开发集最好者 | 后处理对照（原主方向） |
+| M0 native | 原生448短边特征与bank、mask、native top1% image score；原版score插值与σ4 | 原版锚点；接线后须先逐值一致 |
+| M1 bilinear-query | 仅query原始特征bilinear ×2，再L2-normalize、对B打分 | 普通特征插值是否已足够 |
+| M2 AnyUp-query | 仅query特征由固定AnyUp产生WF，×2，再L2-normalize、对B打分 | 图像引导的特征重分配是否有净收益 |
+| M3 same-W-score | 缓存M2完全相同的W，计算W d(F,B)，再施加同一放大mask及末端处理；不重建bank | 相同RGB引导直接细化score是否已能解释收益 |
+| M4 higher-resolution | 默认短边672，原版编码/评分/后处理，reference/query均在该输入尺度原生提取；K、IDs、增强、mask算法不变 | 真实增加编码空间采样的强简单控制；不是同缓存消融 |
 
-所有 arm 报告 memory bank 大小、特征提取 / 打分时间与峰值显存。加密后 bank 约 ×4，最近邻成本随之上升；另设一个把 bank 子采样到与 A0 同规模的对照（PatchCore 式 coreset [LR-PC01]），以区分“更密”与“更大 bank”。
+M0–M3共享448编码缓存；M2/M3在配对分析中共享W。M4必须新编码reference/query，其bank更大、mask结果可能变化，必须披露，不能称纯query变量消融。首轮只保留672这一档；不在看精度后追加896或shift-stitch寻找有利对照。若接入前仅依无标签成本profiling预注册替换分辨率，另记决策、原因和所有profiling成本；不能承诺672恰好等成本。
 
-### 评估、宿主与预算
+M2/M3的代数对照是 `d(normalize(WF),B)` 与 `W d(normalize(F),B)`，由于normalize和nearest-neighbor非线性，二者通常不等价。若M3已解释收益，不支持“必须介入特征层”的主张。AnyUp attention读取/缓存桥尚未实现；将来须在不改变输出的前提下验证W非负、行和约1及WF一致性，可逐chunk累积而不落盘完整W。不能用另一种guided filter替代M3后仍称匹配对照。
 
-- **指标**：课程规定指标全部保留；另按缺陷大小报告累积四分位 AUPRO@30% / @5% 与鲁棒性 ρ（借用 FBFT 的定义并引用），在原分辨率 GT 上计算，不做 center crop。组件另按 token 足迹分组（≤1 token、1–4、>4）。AD 原生 image score 为 native grid top1%，加密后在加密 grid 上用同一规则计算，并在表中标明。
-- **宿主**：AD（DINOv2 ViT-S/14）与 AC（CLIP ViT-L/14-336，逐层 local features）为开发宿主。AC 的局部图来自多层与 DPAM，加密需在每个所用层上进行，成本单列。PatchCore 在上采样器支持 CNN 特征时作冻结迁移候选。Part 1 模板差分 / AE 没有 ViT patch 特征，只作 baseline，不作本方向宿主。
-- **预算**：加密本身不使用额外目标正常图，主方法天然属于 strict-K；阈值与 FPR 仍按“K reference +32 calibration”轨。上采样器的预训练数据属于外部辅助数据，与 AC 的辅助监督一样单列披露。
+### 成本、指标与正常预算
 
-### 诊断与 go / no-go（E1，只用 E0a）
+exact NN 的配对工作量约为 O(Nq Nb D)：每轴×2时完整query网格数量×4，**相同有效mask比例与检索范围下，首轮query-only配对量约×4**；若未来query/bank都加密则约×16、bank存储×4；每轴×4的双侧方案约×256。若为pre-mask或同W诊断计算完整网格，而原生部署只搜索mask内位置，实际增量可能更大，须分开报诊断与部署成本。分块只降低峰值存储，不消除配对工作量；这些不是实测加速/减速比。[UP-H04]
 
-E1 的问题改为“证据丢在哪一层”：对每个缺陷组件，比较 native grid、平滑前 U 与平滑后 V 上的组件内响应与正常背景分位，按 token 足迹分组；现有 `spatial/geometry.py` 已记录 native fractional occupancy。
+报告reference编码/建库一次性成本、query backbone时间、RGB guidance/upsampling时间、NN时间、末端处理时间、端到端延迟、峰值显存、bank项数/字节、缓存及W的大小。记录dtype、设备、同步方式、预热、batch/chunk和样本数。共享缓存/W只用于配对分析，部署成本表不能给M2或M3免费计算；M3单独运行也须计guidance/attention与native NN，且披露AnyUp是否仍执行无用feature输出。M4纳入reference重编码成本并单列摊销，按同硬件精度—时间—显存折中比较；成本未匹配时不声称同预算胜出。
 
-- **GO（进入 E2）**：两宿主各至少 5 个 ≤1 token 足迹的组件、覆盖至少两类，在 native grid 上已与正常背景不可分。损失发生在特征层，特征层加密有依据。
-- **PIVOT**：native grid 上有信号、主要损失发生在平滑，转 §二 的后处理对照方案（及 §二A 决策层）。
-- **GO 不等于上采样有效**：E2 必须在计算量对齐时赢 A4 才称收益；赢不了时写成精度 / 效率权衡分析或负结果，课程接受。
-- **时间上限**：仍为 3 个工作日（证据定位 2 天、后处理对照 1 天），到期给出 GO / PIVOT / NO-GO 并记入 DECISIONS。
+- **主开发定位指标**：四类等权宏平均 AUPRO@0.05；同时报告各类Pixel AP、AUPRO@0.30、课程Pixel AUROC，以及逐图/组件的恢复与损害。积分上限和归一化固定；小样本差异不作显著性证明。
+- **大小分析**：按原图GT和固定native几何报≤1、1–4、>4 token面积足迹、occupied cells和NOT_COVERED；多组件同图不作独立重复。以类别分层、图片为单位重采样；组件和类别子表都是探索结果，不挑最好子组作主表。FBFT累计四分位/ρ留为后续可选分析，不成为首轮新增工作依赖。
+- **image readout**：M0保留原生masked-full-grid top1%；M1–M3同规则作用于各自评分网格，记录网格、top1%取整和实际选中数量，标成intervention readout。M3不是原生image head；另保留每张图M0原生score用于归因。面积比例相同不保证相关性或有限格数行为相同，不把网格点数当独立证据。
+- **正常误报与阈值**：所有arm同用现有每类32校准图；按既有hash切16 fit/16 threshold，阈值仅由threshold normals定，目标FPR=10%。每类12张开发normal的单次FP为8.33个百分点，报告分子/分母和区间；同时报缺陷召回、图外泄漏，不能只展示更锐利热图。不根据异常GT调阈值。没有可靠的1% FPR或selective保证。
+- **预算表述**：仅K reference评分与“K reference +32 calibration”决策分开；开发标签用于选方向/方法必须披露，不能称完全无标签适配。首轮不运行LOO、不开发L2/L3或UNCERTAIN。上采样器外部预训练数据及其可查范围另列；不因backbone冻结便声称无辅助学习。
 
-### 风险与不能声称的内容
+### E1 诊断与 E2 继续 / 停止条件
 
-- 上采样器对 DINOv2 ViT-S/14 与 CLIP ViT-L/14-336 是否有可用权重、许可证是否允许，均 `NOT_CHECKED`；AnyUp 声称不需按编码器重训，是首选核对对象。
-- 上采样器在自然图像上训练、目标是保持语义，可能把细小异常平滑掉；这正是要测的问题，E2 另比较 GT 组件处 A2 与 A3 的特征差异。
-- 平移输入可能与 DINOv2 的位置嵌入伪影相互作用（DVT 已报告网格伪影），需检查 A2 的正常图误报。
-- 不能声称“首个高分辨率 AD”“首个由粗到细细化”或“首个通用插件”。可声称的范围：在 few-shot 检索式 AD 中，按计算量对齐、按缺陷大小分层，系统检验 AnomalyDINO 提出的开放方向。
+E1只作问题定位，按pre-mask native → masked native → U（插值未平滑）→ V（原版末端）追踪同一组件，并报告正常背景。区分：
+
+1. **覆盖/mask问题**：GT被裁出或PCA mask删掉，单列NOT_COVERED/mask损害，不当作特征上采样的动机证据。
+2. **有粗分数信号、空间处理损害**：支持继续比较M2与M3；不能预定只有旧后处理方案能解决。
+3. **native score较弱或不可分**：原因未定，不能宣称特征信息丢失、也不自动GO；保留给M0–M4配对检验。M4改善仅支持输入尺度相关解释，仍需检查其mask/表示/bank变化，不能证明唯一因果。
+
+删除“两宿主各5个组件、两类native不可分即GO”的规则；AC不参与首轮gate。E1进入E2的条件为：原生一致性通过、ID/几何/评分可追踪、各类覆盖分母清楚、W桥和资源配置可用。无足够可分析的小缺陷则记 INCONCLUSIVE；不新选图补足计数。进入E2只是允许完成预先限定的探索比较，不是机制成立。
+
+E2解释规则在看结果前固定：
+
+- **GO_AD（探索性）**：M2相对M0/M1/M3的主定位指标有正向净收益，至少两类方向一致；Pixel AP、正常FP计数/召回及成本同时给出，无明确恶化的折中才建议继续。不以5个漂亮组件或单一峰值变化判胜；不确定性大、指标冲突或M4成本无法对齐时记 INCONCLUSIVE/TRADEOFF，不能升级为普遍有效结论。
+- **PIVOT_MAP**：M3达到相近或更好效果，特征层必要性不成立；只保留图像引导map细化结论。若M1已足够，采用简单插值，不继续堆上采样器。
+- **NO_GO / NEGATIVE**：M2损害正常误报、主要压低异常距离、无实质净收益或成本劣于强简单控制，保留负结果并结束本轮；不自动转LOO、决策层、另一上采样器或另一模型。
+- **有限工作量**：从E0a原生缓存及一致性检查就绪起，E1+E2合计最多3个工作日（定位1天、固定五臂比较与归因2天；按资源可提前结束）。到期仍缺权重/桥/运行资源记BLOCKED，证据不足记INCONCLUSIVE；不靠追加控制、样本或模型延长。当前未启动计时，不承诺真实运行时长。
+
+### 仅在 AD 初步有效后的后续阶段
+
+先冻结上采样器、×2倍率、normalize/mask/readout、阈值协议与指标。确需研究bank扩张时，另作query native/dense × bank native/dense的2×2消融，统一K、IDs、旋转、度量，并配同容量bank抽样/coreset控制及自身选择成本；不与首轮五臂同时铺开。
+
+AnomalyCLIP移至冻结规则后的迁移候选，首轮不编码或调参：沿用已冻结ViT-L/14-336px checkpoint、实际输入518与`features_list=[24]`，不能把默认多层或336输入当现状；AnyUp兼容DPAM特征尚未验证。若改层/几何/上采样器等，记新开发，不能称冻结迁移。local-only介入不应改变独立global image head；若新readout，另列changed head。PatchCore更后置；Part 1方法只作课程baseline。[UP-C05–06]
+
+只有方法和规则冻结、获得新执行/数据授权后才一次性评估confirmation。shift-stitch、×4、其他上采样器、strict-K阈值/LOO、L2/L3和共享机制验证均DEFERRED。本方案允许报告受控负结果，不宣称首个高分辨率AD、首个通用插件或从无信息恢复真实缺陷。
 
 ## 一、原主备选择理由（D021，保留作记录）
 
@@ -80,7 +115,7 @@ E1 的问题改为“证据丢在哪一层”：对每个缺陷组件，比较 n
 
 ## 二、对照与回退方案：正常校准的局部异常证据保留（原主方向）
 
-D025 起本节不再是主方向：其七个固定控制作为 §〇 的 A5 对照；E1 判为 PIVOT（损失主要发生在平滑而非特征层）时，按本节与 §二A–二C 继续。下文保留原设计，以便回退时直接使用。
+D026 起本节仅保留D021–D025的回退草案，当前M0–M4不包含旧A5七控制全量搜索。下文旧E1、双宿主、LOO和L2/L3规则不用于首轮，不因PIVOT_MAP自动启动；当前判据见§〇。
 
 ### 假设与可研究的操作
 
@@ -210,20 +245,22 @@ LOO 的 K−1 bank 比 K bank 小，正常分数偏高、阈值偏保守；必�
 
 ## 四、执行顺序、CPU-only 现状与未来执行闸门
 
-### 执行顺序（2026-10-21 调整）
+### 执行顺序（D026：先完成 AD 最小验证设计，当前均不执行）
 
-原生运行拆成两段。E0a 只编码已冻结的开发子集，不触及 confirmation，也不需要新的校准清单，因此 E1 诊断只依赖 E0a，可在 GPU 授权、接线和一致性检查通过后立即开始。E0 全量运行是课程必交的 baseline 与 12 类 few-shot 稳定性结果；它要等下方两个数据闸门，并与 E1 并行，不阻塞诊断。每一步仍需用户明确的 GPU / 数据授权，本文不构成执行授权。
+D027已明确授权HPC最小执行及必要接线/公开AnyUp权重；E0a–E2不依赖E0全量，不扩大confirmation。E0是独立课程baseline工作流，只在获准后可并行，不由最小验证自动触发。
 
-| 步骤 | 内容 | 前置条件 | 产出 |
+| 步骤 | 内容 | 前置条件 / 状态 | 产出 |
 |---|---|---|---|
-| E0a | 开发子集原生运行：4 类（pcb1 / macaroni1 / capsules / cashew）的 96 开发 query 与 128 校准图；AD K=4 / seed17（原版旋转），另对这 4 张 reference 做 leave-one-out 评分供 strict-K 轨；AC 一次（0 reference）。同时缓存 AD 与 AC 的 native patch tokens（reference 与 query，AC 为所用各层），供 E2 离线加密 | GPU 授权；runner 接线到 `spatial/stages.py`；原生一致性 smoke 通过 | 开发子集的 native / prepost / post maps、原生 image score、native patch tokens；LOO 正常分数；编码时间与峰值显存 |
-| E0 | Part 2 全量原生运行：AD 12 类 × K∈{1,2,4,8} × seeds{17,29,43}；AC 12 类各一次（0 reference）。query 特征与 K 无关，只提取一次并缓存；reference 按 K / seed 提取。与 E1 并行 | GPU 授权；下方 E0 数据闸门两项；与 E0a 相同的 runner 与一致性检查 | 12 类 test 图与正常校准图的原生 image score 和 maps；特征提取 / 评分时间、峰值显存、memory-bank 大小。全分辨率 U / V 导出量大，导出范围按存储预算在 E0 授权时确定，至少覆盖 E3 要评估的配置 |
-| E0′ | Part 1 模板差分与 AE 实现，导出同样的 U / V 阶段 | AE 训练授权与训练预算登记 | Part 1 baseline 结果；只在回退方案中作 §二C 迁移宿主 |
-| E1 | 证据丢失定位（§〇），只用 E0a 的 4 类 96 开发 query 与 128 校准图；后处理对照为辅 | 只依赖 E0a 缓存；时间上限 3 个工作日 | GO / PIVOT / NO-GO 记录 |
-| E2 | GO 时在开发集上跑 §〇 的 A0–A5 及同规模 bank 对照，冻结上采样器选择与倍率；PIVOT 时按 §二 回退方案设计候选 | E1 结论；上采样器权重与许可证核对通过；A2 / A4 的额外编码需 GPU 授权 | 冻结的方法与超参数；开发集计算量对齐对照表 |
-| E3 | 冻结后迁移到 PatchCore（若适用），再在 confirmation 上一次性评估；Part 1 方法只作 baseline | E2 冻结；confirmation 评估授权 | 迁移与独立确认结果；按缺陷大小分层的结果；≥20 FP/FN 分类 |
+| S0 | 固定AnyUp源码/权重/许可、RGB与特征接口、同W导出规格、成本及五臂表 | SOURCE_STATIC_CHECKED_WEIGHTS_AND_BRIDGE_PENDING；只静态查看获准 | 接入规范；权重/执行仍待授权 |
+| E0a | 仅AD，4类96 query+128 calibration；K4/seed17原版旋转；缓存原始native tokens、各reference视图、RGB重建信息、pre-mask/masked/U/V与native image score | WAIT_FOR_USER_GPU_COMMAND；runner接线、原生一致性与资源核验待做；不含AC/LOO | 可追踪的AD原生开发缓存 |
+| E1 | AD覆盖、mask、native score和空间处理诊断；不从native不可分推断信息丢失 | PLANNED_AFTER_E0A；与E2合计≤3工作日 | 分阶段案例/分母及未决原因 |
+| E2 | 固定bank，M0 native / M1 bilinear-query / M2 AnyUp-query / M3 same-W-score / M4 672原版高分辨率 | WAIT_FOR_SEPARATE_EXECUTION_AUTHORIZATION；W桥、权重及成本设置冻结；E1可追踪 | 配对指标、误报/召回、成本、GO_AD/PIVOT_MAP/NO_GO/INCONCLUSIVE |
+| E2b | 如AD初步有效且确需解释bank效应，再做query/bank 2×2及等容量控制 | DEFERRED；新范围和执行授权 | 特征重分配与bank容量归因 |
+| E3 | 先冻结AD规则，再核对AC迁移；最终独立confirmation一次性评估 | DEFERRED；兼容/运行/解码另获授权；不在AC上改参数后冒称迁移 | 迁移与confirmation-only结果 |
+| E0 | Part 2全量原版：AD 12类×K1/2/4/8×seeds17/29/43；AC 12类各一次 | WAIT_FOR_USER_GPU_COMMAND_AND_DATA_GATES；独立任务，非E1/E2前置 | 课程baseline/稳定性/效率；不用于插件开发 |
+| E0′ | Part 1模板差分与normal-only AE | PLANNED；AE训练与数据预算另获授权 | 课程Part 1 baseline |
 
-E0 全量结果中 4 个开发类的 AD K=4 / seed17 与 AC 行，应与 E0a 逐值一致（同 runner、同权重、同几何）；不一致时先查原因，不混用两次运行的缓存。E1 期间 E0 只产出原生 baseline，插件诊断不读取 E0 中开发子集以外的逐图结果。
+若未来E0与E0a分别运行，开发类AD K4/seed17必须在相同runner/权重/几何下逐值一致；AC不属于当前E0a，不能虚构其一致性结果。E1/E2只读冻结开发集合的逐图数据。已有Part 1、全量few-shot稳定性和最终交付要求仍保留。
 
 **E0 数据闸门**（需用户决定；只阻塞 E0 全量，不阻塞 E0a / E1）：
 
@@ -231,10 +268,10 @@ E0 全量结果中 4 个开发类的 AD K=4 / seed17 与 AC 行，应与 E0a 逐
 2. **其余 8 类的正常校准图**：目前只有 4 个开发类各 32 张。阈值与 +32 轨需要另 8 类各 32 张，拟从 official train normals 中按 `SHA256('P2-direction-v1|' + sample_id)` 排序选取，排除各 seed 的 reference 候选池；清单需在解码任何 query 前冻结。
 3. 失败分析图库：E3 之前只从开发集取样；报告要求的 ≥20 个 FP/FN 分类在规则冻结后再从 confirmation 补足。
 
-### CPU-only 现状
+### CPU-only 现状与未完成项
 
-本轮已完成：22篇证据交叉检查、相邻工作的补充检索、现有接口静态定位、数据预算回核、主备选择、对照/测量/停止条件的文档化。没有生成真实特征、maps、GPU脚本或候选算法实现；没有重分配/解码任何图片，没有新增模型权重。
+22篇综述、原有阶段输出/几何/七个固定控制的合成CPU准备已存在；它们不包含D026的真实token/RGB缓存、AnyUp接入、同W score控制或高分辨率五臂runner。当前这些均为设计，不把旧29项合成检查当成新方案实现或效果验证。
 
-后续用户已授权的CPU准备：阶段输出、GT几何、固定简单基线与报表字段已经补齐，见[CPU交接](../spatial_cpu_prep/README.md)。PR-Net本地未找到全文后按用户指示跳过，仅保留[预览级重叠审查](prnet_overlap.md)；精确新颖性仍未排除。备选增强近邻全文/代码尚未补读。现有接口仍未覆盖PatchCore/SubspaceAD，也未覆盖 native patch token 缓存、§〇 的 A1–A4 加密臂、Part 1 宿主、L2 readout、L3 决策层和 strict-K 的 LOO 统计；这些都只是本文的设计，不能把设计接口说成实现完成。
+D026仅完成文档/静态来源，LR-H06仍UNVERIFIED。D027开始新增接线、核验公开AnyUp权重并建立HPC运行环境；实时完成/失败和指标以[执行回执](../ad_upsampling_d027/README.md)为准，不把设计或排队当结果。历史CPU回执/固定源码、数据/权重清单及报告不变；不修改或同步Overleaf，不导出报告PDF。
 
-未来收到明确 GPU 命令后，先审核指定主机、平台依赖、原生路径数值一致性、逐模型编码次数/文本编码/峰值显存/时间预算，再给受限诊断执行；任何旧 runner、旧600/608张预算或命令模板都不自动启动/扩展。首轮即 E0a 开发子集原生缓存与简单控制，暂不运行新插件；E0 全量另等数据闸门，AE 训练另等 E0′ 授权。E0 数据闸门获批前，独立confirmation继续封存。
+D027已完成指定硬件/权重/dtype/几何/W桥及原生数值核查并运行；D028停止扩展当前M2接法，不自动启动新的GPU阶段。全量E0另等原数据闸门，AE训练、AC迁移和confirmation各保留独立授权边界。三工作日是未来E0a就绪后的E1+E2工作量上限，本轮没有开始计时。

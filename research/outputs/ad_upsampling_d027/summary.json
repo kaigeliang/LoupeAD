@@ -1,0 +1,100 @@
+{
+  "status": "DEVELOPMENT_PILOT_EVALUATED",
+  "evidence_class": "OUR_EXPERIMENT",
+  "decision": "EXPLORATORY_RESULTS_REQUIRE_REVIEW_NO_UNIVERSAL_BENEFIT_CLAIM",
+  "macro": {
+    "M0": {
+      "pixel_auroc": 0.9458518843606897,
+      "pixel_ap": 0.3205178332196201,
+      "aupro_005": 0.8811401547769537,
+      "aupro_030": 0.9570606140432903,
+      "image_auroc": 0.9114583333333334,
+      "image_ap": 0.9065516234174322,
+      "false_positive_images": 2,
+      "normal_images": 48,
+      "true_positive_images": 30,
+      "anomaly_images": 48,
+      "instrumented_e2e_mean_seconds": 0.21941860365283597
+    },
+    "M1": {
+      "pixel_auroc": 0.9290681722439301,
+      "pixel_ap": 0.2866955403160734,
+      "aupro_005": 0.8340593560526156,
+      "aupro_030": 0.9433591651068935,
+      "image_auroc": 0.8663194444444444,
+      "image_ap": 0.8761022984368572,
+      "false_positive_images": 1,
+      "normal_images": 48,
+      "true_positive_images": 29,
+      "anomaly_images": 48,
+      "instrumented_e2e_mean_seconds": 0.19544764237798518
+    },
+    "M2": {
+      "pixel_auroc": 0.931953314860898,
+      "pixel_ap": 0.3291792471826006,
+      "aupro_005": 0.7499951055430604,
+      "aupro_030": 0.9254119350858226,
+      "image_auroc": 0.828125,
+      "image_ap": 0.8479748090222035,
+      "false_positive_images": 3,
+      "normal_images": 48,
+      "true_positive_images": 23,
+      "anomaly_images": 48,
+      "instrumented_e2e_mean_seconds": 0.29725084207893815
+    },
+    "M3": {
+      "pixel_auroc": 0.945907635753858,
+      "pixel_ap": 0.3875912144570532,
+      "aupro_005": 0.8804761913532455,
+      "aupro_030": 0.9597982872365738,
+      "image_auroc": 0.8732638888888888,
+      "image_ap": 0.8793665108075905,
+      "false_positive_images": 3,
+      "normal_images": 48,
+      "true_positive_images": 29,
+      "anomaly_images": 48,
+      "instrumented_e2e_mean_seconds": 0.29920326090117066
+    },
+    "M4": {
+      "pixel_auroc": 0.9340875583481829,
+      "pixel_ap": 0.3395359076572081,
+      "aupro_005": 0.8689325448796607,
+      "aupro_030": 0.9545151855344187,
+      "image_auroc": 0.9253472222222222,
+      "image_ap": 0.9227110273985274,
+      "false_positive_images": 6,
+      "normal_images": 48,
+      "true_positive_images": 34,
+      "anomaly_images": 48,
+      "instrumented_e2e_mean_seconds": 0.2548332303607216
+    }
+  },
+  "scoring": {
+    "status": "GPU_SCORING_COMPLETE_AWAITING_EVALUATION",
+    "records": 1120,
+    "dino_forwards": 704,
+    "anyup_forwards": 224,
+    "elapsed_seconds": 686.0965622218791,
+    "training_updates": 0,
+    "confirmation_decodes": 0,
+    "gt_mask_decodes": 0
+  },
+  "classes": [
+    "capsules",
+    "cashew",
+    "macaroni1",
+    "pcb1"
+  ],
+  "development_queries": 96,
+  "calibration_normals": 128,
+  "gt_mask_decodes": 48,
+  "confirmation_decodes": 0,
+  "training_updates": 0,
+  "primary_metric": "four-class equal macro AUPRO@0.05; original-resolution GT",
+  "pixel_bootstrap": "NOT_COMPUTED_IN_FIRST_BOUNDED_RUN; point estimates are exploratory",
+  "uncertainty": "FPR Wilson intervals per class; no pixels/components treated as independent trials",
+  "geometry": "original AD resize/crop-to-patch then stretch to original for all arms; coverage and masks separately recorded",
+  "high_resolution_control": "672 input; native larger bank and changed mask. Cost NOT matched a priori.",
+  "efficiency": "instrumented run on one allocated GPU; no warm steady-state claim; M3 pays shared AnyUp computation",
+  "evaluation_elapsed_seconds": 180.9733167886734
+}

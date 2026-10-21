@@ -64,9 +64,59 @@ README、RESEARCH_SCOPE、CODEX_START、AGENTS、research/outputs/README 的状�
 证据：课程四篇新增 LR-AD05–07、LR-M204、LR-PC05、LR-DI04 与假设 LR-H06，DINOv2 阅读页补 p.15。FBFT、TinyAD 等没有本地哈希全文，按台账规则记入 direction_neighbor_screening.json 的 feature_upsampling_screening，未入台账。检索时 WebSearch 与 shell 网络不可用，经浏览器完成，以摘要为主，非穷尽。
 未决：上采样器权重与许可证未核对；TinyAD 论文未找到。本决策不构成 GPU、训练、下载或解码授权，没有实现或运行任何内容。
 
+## 2026-10-21 · D026：收敛为 AnomalyDINO 最小验证，修正机制与对照
+
+用户授权：“按你说的把方案改一下，先做 AnomalyDINO 的最小验证，把这些问题和对照补进文档，暂时不跑 GPU。”本轮仅文档与静态来源核查，不实现或执行验证。
+
+D026取代D025的双开发宿主、A0–A5与native不可分即GO；更早双宿主/LOO/L2/L3顺序仅保留历史。主问题收窄为LR-H06：粗特征仍有可利用差异时，RGB引导的query特征重分配能否改善小缺陷定位与成本折中。native score不能定位信息丢失层，作者开放方向也不保证我们介入位置有效；不预设恢复消失信息。
+
+首轮固定AD K4/seed17和四类既有开发/校准ID，reference bank保持原生、query-only ×2。五臂为M0 native、M1 bilinear-query、M2 AnyUp-query、M3与M2完全同W的score-map refinement、M4短边672原版高分辨率。固定RGB几何/normalization、特征上采样后L2归一化、native mask投影和末端σ4；记录top1%网格/取整、原图GT覆盖和NOT_COVERED。M4是端到端强控制，bank/mask等差异披露，不冒充单变量同缓存消融。
+
+同W控制用于判断是否真需要介入feature层；不能换成另一种guided filter。优先核对官方AnyUp paper checkpoint及原版attention，不自动切其他权重/上采样器或倍率。静态固定源码与6条观察见feature_upsampling_review.json（UP-C01–06）；bank扩张风险、弱score多重解释与O(Nq Nb D)成本仅作假设/推导（UP-H01–04）。代码仓LICENSE/权重URL已找到，不等于已下载、验哈希或核清全部权重/依赖许可；不增加22篇全文阅读计数。
+
+E0a仅AD，不含AC/LOO；E1只定位阶段，不以若干组件不可分证明机制，E2完成预注册五臂。E1+E2在未来E0a缓存及一致性就绪后合计≤3工作日；到期不足则BLOCKED/INCONCLUSIVE，不扩大样本/对照。以定位主指标、Pixel AP、正常FP/召回和成本联合判断GO_AD/PIVOT_MAP/NO_GO；M3已解释收益则降低feature层必要性主张。
+
+只有AD初步有效后才考虑bank的2×2及同容量消融；冻结规则后再考虑AC迁移。AC实际配置为518输入/[24]，336px是权重名；不将其DPAM特征兼容性或global image head改善视为已知。shift-stitch、×4、其他上采样器、LOO/strict-K阈值和L2/L3暂缓。全量E0与Part 1仍为独立课程工作，不阻塞或由本最小验证自动启动。
+
+同步direction_selection、TASKPLAN、README、CODEX_START、AGENTS、RESEARCH_SCOPE及当前产物入口，收窄证据台账LR-H06。保留报告、归档与旧CPU/资产回执。所有效果NOT_RUN；未真实forward、未启动/排队GPU、未下载权重、未训练或解码confirmation。后续执行仍等待用户新命令。
+
+## 2026-10-21 · D027：用户授权在 HPC 运行 AD 开发集最小验证
+
+用户新命令：“你去hpc跑一下gpu看看吧”。本命令覆盖D026中“暂不跑GPU/不实现接线”的阶段边界，允许完成必要接线、核验公开AnyUp权重、建立隔离环境，并执行已定M0–M4；不要求用户重复批准同一范围。仍不训练、不跑AC/全量E0/LOO，不触碰confirmation或现有DDQ/其他作业。
+
+HPC隔离根为`/hpc2ssd/JH_DATA/spooler/aiaa4220_015/aiaa3201-ad-minimal`，SSH别名hpc-diag-long。新建Python3.11/PyTorch2.5.1 CUDA12.1环境以满足AnyUp原生API，不修改共享DDQ环境、不替换RMSNorm或改第三方源码。只上传已冻结的开发资产与对应源码，传输包SHA256为`bc9f7e4079d82be21789d2d66b2362bc10badf0c9192deed1fa8dbf6b680935e`；后续自有runner修订另记源码哈希。
+
+首轮单张A800、Slurm分配、30分钟上限；DINO最多720图像forward（预期704），AnyUp最多230次（预期224），内部推理wallclock上限1500秒。debug分区当时受root账户MaxJobsPerAccount限制；常规A40申请13249471因Priority且无启动预测，连同依赖评估13249472在运行前撤回。改用可申请的emergency_gpu/QOS同名、单张A800（13249485，CPU评估13249486）；只根据队列调整硬件，看GT前五臂固定，不更改配额或既有作业。CPU指标评估独立afterok依赖作业，避免评估时继续占用GPU。
+
+实现新增独立ad_upsampling模块及run/analyze入口，原有pinned代码和资产回执不变。M3使用M2同一次attention；合成checkpoint/桥检查输出变化0，四项CPU不变量检查通过，向量化exact tied-score指标在合成有ties/连续分数上与旧评估器一致。AnyUp paper checkpoint来自作者release，3540612字节，SHA256 `9d035c0f27114a6f32bdd3d8ed93b6cd39dad4b8f8bf94e69fddbfbf022901b2`；CC BY 4.0项目许可记录于固定源码。
+
+实现按每类首图通过原生数值smoke后，对冻结全部开发/校准范围一次性导出五臂；E1覆盖/mask诊断与E2收益归因在全部评分后CPU统一进行，不根据GT挑图或更改方法。
+
+正式推理前核对原生分数/图与官方FAISS/末端处理的数值误差，每类首张图容差2e-5；每张检查W行和、非负与特征重建。候选、指标及分辨率看GT前固定。高分辨率控制不预称成本匹配；首轮像素指标仅点估计，像素bootstrap尚未计算，不能宣称显著性或通用收益。实时作业号、环境、完成/失败、指标与核验回执放入research/outputs/ad_upsampling_d027/；未有完成回执前不得标实验成功。
+
+## 2026-10-21 · D028：D027完成，当前M2接法开发集NO_GO
+
+证据为OUR_EXPERIMENT，技术执行/文件核验VERIFIED；效果只限本次四类、K4/seed17开发pilot，像素bootstrap未计算，不是独立确认或全VisA结论。详见[完整结果](../research/outputs/ad_upsampling_d027/README.md)与verification_receipt.json。
+
+GPU 13249485与CPU 13249486均COMPLETED/0:0；单张A800分配11分31秒，CPU评估3分3秒。704 DINO +224 AnyUp forward，1120评分记录；训练0、confirmation解码0。四类官方路径数值检查和224次同W重建均通过，主结果JSON已与远端SHA256比对。
+
+M2的macro AUPRO@5%由M0 88.11%降至75.00%，四类均下降；image AUROC由91.15%降至82.81%。Pixel AP由32.05%升至32.92%，不足以抵消主指标/读出损害；FP由2/48至3/48，TP由30/48至23/48。固定原生bank已核验，不能把本轮下降归因为bank扩张；M1也下降，尚不能分清feature混合/normalize/度量或AnyUp权重的各自贡献。
+
+M3的Pixel AP为38.76%，AUPRO@5%为88.05%（与M0点估计接近），但image AUROC为87.33%、FP3/48、TP29/48；只有定位取舍，未支持整体收益或部署。M4 image AUROC92.53%、TP34/48，但FP6/48，AUPRO@5%86.89%，同样非无条件胜者。成本为首次带检查的原型时序，未预匹配且显存含共同驻留项，不据此宣称效率优势。
+
+本轮结论：NO_GO_CURRENT_M2_ON_FROZEN_DEVELOPMENT_SUBSET。停止扩展当前AnyUp query-only接法，不自动启动AC迁移、bank扩张、其他倍率/上采样器、全量E0或新GPU作业。M3保留为定位线索，不自动改成新主线。LR-H06不升级为成立，也不把单次负结果推广为所有特征上采样无效。原有报告/归档/CPU准备回执保持原样。
+
 ## 不变的约束
 
-GPU 推理等用户新命令，不真实 encoder forward、不训练、不补训缺失权重、不扩大 confirmation。
+D027授权范围外的GPU任务仍等新命令；不训练、不补训缺失投影、不扩大或解码confirmation。
+
+## 2026-10-21 · D029：纠正整体范围，继续跨模型共同诊断
+
+用户澄清：“我们现在不是做全部模型的共同诊断吗”。D026的“先做AnomalyDINO最小验证”仅指定首个pilot，不是把整体研究改成AD单模型项目。此前将AC仅列为AD有效后的冻结迁移，混淆了原生诊断与插件迁移，收窄过度；此依赖只适用于插件迁移，不适用于其他模型原生诊断。D029覆盖当前入口中把AD最小验证等同整体目标的表述；D026–D028实验记录和负结果保留。
+
+整体顺序改正为：各模型原生路径诊断→同样本/原图component/阶段比较→区分共享与特有失败→受控干预和通用改进检验。已有接口覆盖AD、AC、ReMP；历史扩展候选与22篇综述不自动等于已准备的运行池，具体状态见[共同诊断计划](COMMON_DIAGNOSIS.md)。AD四类单seed输出已完成；AC真实推理NOT_RUN；本次本地核对AC权重文件存在，ReMP约定任务权重文件仍缺失，其完整推理保持BLOCKED。缺权重不阻塞其他可运行模型，也不自行补训。
+
+D028的NO_GO仅约束当前AD的M2接法，不能推出所有模型共享该失败、所有特征上采样无效或整体诊断结束。本次更新任务范围和依赖，没有启动新GPU作业、修改已有回执/报告、训练或解码confirmation。
 不自动导出本地报告 PDF，不修改 Overleaf，不提交 Canvas/arXiv，不改仓库可见性/账号/权限，不 force push。
 
 ## 未决事项

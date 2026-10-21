@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "evidence_class": "OUR_EXPERIMENT",
+  "verification_status": "VERIFIED",
+  "meaning": "Files, coverage, numeric implementation checks and terminal scheduler state verified; NOT general efficacy proof",
+  "gpu_job_id": "13249485",
+  "cpu_job_id": "13249486",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "remote_sha256_matched": {
+    "summary.json": "d3c46f60c2760e5324e049191716c1f5eb4dff27a3f8e37813c772f4f390b31a",
+    "metrics_by_class.json": "e146ae8c7cc3e119cf9c2c55be33546d58165f1bdba306d692f5de16ba85f051",
+    "completion.json": "dc6ee4ff6bd4ed46a8840c89f4ce1c1f87af1a8e36f7f19a7dc56aeaf6353dd2"
+  },
+  "source_hashes_matched": {
+    "scripts/diagnostics/run_ad_upsampling.py": "783788354949baa24a895e9982aa46b2cf68ecb01b1eef42d774754208968cdc",
+    "research/diagnostics/ad_upsampling.py": "f3dfa6cb949df52b84e883b455db4428759f327ba7bf52833c44cfe988f3211e",
+    "scripts/diagnostics/analyze_ad_upsampling.py": "d552b5ad1568ec7f56c2a8c0895922a679c2eaa625677520d09c37ed5eb9f5bb"
+  },
+  "score_records": 1120,
+  "development_queries": 96,
+  "calibration_normals": 128,
+  "classes": [
+    "capsules",
+    "cashew",
+    "macaroni1",
+    "pcb1"
+  ],
+  "dino_forwards": 704,
+  "anyup_forwards": 224,
+  "native_checks": 4,
+  "native_nn_max_error": 1.0728836059570312e-06,
+  "attention_pairs_checked": 224,
+  "max_attention_feature_error": 0.0,
+  "max_attention_row_sum_error": 2.384185791015625e-07,
+  "bank_fixed_M0_M3": true,
+  "confirmation_decodes": 0,
+  "training_updates": 0,
+  "gt_mask_decodes": 48,
+  "pixel_bootstrap": "NOT_COMPUTED; exploratory point estimates only",
+  "decision": "NO_GO_CURRENT_M2_ON_FROZEN_DEVELOPMENT_SUBSET",
+  "hypothesis_scope": "One K=4/seed17, four classes; does not refute all feature upsampling methods",
+  "delta_M2_minus_M0_pp": {
+    "aupro_005": -13.114504923389337,
+    "pixel_ap": 0.8661413962980535,
+    "image_auroc": -8.333333333333337
+  }
+}

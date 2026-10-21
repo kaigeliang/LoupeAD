@@ -181,6 +181,20 @@
         "role_in_plan": "Cite as prior art for sub-token densification once verified; shift-and-stitch (OverFeat/FCN) likewise NOT_CHECKED_THIS_SESSION."
       }
     ],
-    "summary": "Motivation, high-resolution/tiling and coarse-to-fine refinement are heavily covered. Remaining gap in this bounded screening: plugging learned feature upsamplers into few-shot retrieval AD, which AnomalyDINO (LR-AD06) and FBFT both list as future work."
+    "summary": "Motivation, high-resolution/tiling and coarse-to-fine refinement are heavily covered. Remaining gap in this bounded screening: plugging learned feature upsamplers into few-shot retrieval AD, which AnomalyDINO (LR-AD06) and FBFT both list as future work.",
+    "d026_followup": {
+      "decision": "D026",
+      "scope": "STATIC_CODE_ONLY_NOT_ADDED_TO_22_PAPER_COUNT",
+      "record": "feature_upsampling_review.json",
+      "primary": "AnomalyDINO query-only AnyUp minimal validation; same-W score control",
+      "deferred": [
+        "AC transfer",
+        "two-sided bank densification",
+        "shift-stitch",
+        "other upsamplers"
+      ],
+      "weight_downloads": 0,
+      "runtime_validation": "NOT_RUN"
+    }
   }
 }

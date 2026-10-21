@@ -1,12 +1,14 @@
 # TASKPLAN
 
-更新：2026-10-21。22 篇统一综述和主备选择已完成；主方向CPU接口与合成检查完成，真实诊断等待GPU命令。
-同日调整：插件扩展为 map / image readout / OK-NG-UNCERTAIN 三层，增加 strict-K 轨与 Part 1 宿主；开发诊断（E1）只依赖开发子集原生运行（E0a），设 3 个工作日上限；Part 2 全量运行（E0）及其数据闸门与 E1 并行。详见 [direction_selection.md](research/outputs/literature_review/direction_selection.md) §二A–二C、§四。
-再次调整（D025）：主方向改为特征层上采样，跟进 AnomalyDINO 提出的后续方向（direction_selection.md §〇）；原后处理方向降为对照（A5）与回退方案。
-用户要求先回顾文献并清理仓库；旧三模型/五模型执行计划暂缓，通用插件目标保留。
+**D029范围纠正：整体任务是[跨模型共同诊断](docs/COMMON_DIAGNOSIS.md)，AD五臂只是首个pilot。下一项是补齐其他可运行模型的原生诊断并作同样本/组件/阶段比较；AC原生诊断不以AD上采样有效为前提。当前共同比较未完成，D028不构成整个研究的NO_GO。下列D026–D028限定描述首个pilot，不替代总体范围。**
+
+更新：2026-10-21。22篇统一综述和原有spatial阶段/几何/固定控制合成CPU检查已完成；D027五臂已在HPC运行并完成CPU评估；D028判当前M2接法开发集NO_GO。
+**已完成的首个pilot设计D026（执行授权D027）：AnomalyDINO K4/seed17单宿主、固定原生bank、query-only ×2；五臂M0–M4见[当前方案](research/outputs/literature_review/direction_selection.md) §〇/§四。E0a不含AC/LOO，E1+E2在未来缓存就绪后合计≤3工作日。**
+D023–D025为设计沿革；与D026冲突的双宿主GO、A0–A5及LOO/决策层顺序不再执行。AC插件迁移、bank双侧扩张、shift-stitch后置；共同原生诊断继续作为整体任务，不自动恢复归档实验参数。全量课程E0保持独立、非最小验证前置；D027已获单张A800/30分钟的HPC最小推理授权，GPU13249485与CPU13249486均COMPLETED/0:0；结果见research/outputs/ad_upsampling_d027/，当前M2接法NO_GO。
 
 | ID | 工作 | 状态 | 验收 |
 |---|---|---|---|
+| CD01 | 补齐可运行模型原生诊断与同样本/component/阶段比较 | INCOMPLETE | AD已有四类单seed输出；AC真实推理NOT_RUN；ReMP缺任务权重BLOCKED；不以AD插件成功作前置，见D029 |
 | LR01 | 清单、原文版本、作者与来源哈希核对 | DONE | research/outputs/literature_review/source_manifest.json |
 | LR02 | 十篇论文的方法/实验/局限阅读与关键图表查看 | DONE_WITH_EXPLICIT_READING_SCOPE | 综述十份内嵌阅读卡；reading_log.json 列实际页码，非全部附录逐行精读 |
 | LR03 | 概念解释、横向比较、已有工作与待验证问题 | DONE_REVIEW_ONLY | research/outputs/literature_review/README.md、comparison.csv、evidence_ledger.csv |
@@ -24,15 +26,17 @@
 | DS03 | E1 改为只依赖开发子集 E0a；E0 全量与数据闸门并行 | DONE_DESIGN_ONLY | direction_selection.md §四；D024 |
 | DS04 | 主方向改为特征层上采样（跟进 AnomalyDINO 后续方向）；后处理降为对照与回退 | DONE_DESIGN_ONLY | direction_selection.md §〇；LR-AD05–07、LR-M204、LR-PC05、LR-DI04、LR-H06；近邻表 feature_upsampling_screening；D025 |
 | LR04 | 针对新方向回读课程四篇相关段落，读 FBFT 全文（arXiv v2 HTML）与 TinyAD 推理代码 | DONE_WITH_EXPLICIT_READING_SCOPE | 课程四篇写入证据台账（DINOv2 新增 p.15）；FBFT / TinyAD 及其余近邻只有摘要或代码级覆盖，记入近邻表，未入台账 |
-| NEXT01 | 在文献框架下核对 AnomalyDINO/AnomalyCLIP 原版 demo 与评分路径 | STATIC_SCORE_PATH_CHECKED_REAL_DEMO_NOT_RUN | synthetic adapter bridge已核对；尚未运行真实demo |
-| NEXT02a | E0a：开发子集原生运行。4类96 query+128校准；AD K=4/seed17（原版旋转）及4张 reference 的 LOO 评分；AC 一次；导出 native/prepost/post 与原生 image score，并缓存 AD/AC 的 native patch tokens 供 E2 离线加密 | WAIT_FOR_USER_GPU_COMMAND | 前置：GPU授权、runner接线到 spatial/stages.py、原生一致性smoke；不解码 confirmation，不需新校准清单 |
-| NEXT02 | E0：Part 2 全量原生运行。AD 12类×K1/2/4/8×seeds17/29/43，AC 12类各一次；记录时间/显存/bank 大小；与 E1 并行 | WAIT_FOR_USER_GPU_COMMAND_AND_DATA_GATES | 数据闸门两项需用户决定（confirmation 只读聚合指标的解码规则；另8类各32张校准清单在解码query前冻结）；开发类同配置须与 E0a 逐值一致；U/V 导出范围按存储预算定 |
-| NEXT03 | E0′：Part 1 模板差分与 normal-only AE 实现，导出 U/V 阶段 | PLANNED | AE 训练另需授权并单列训练预算；用了 K 以外正常图则不进 strict-K 轨 |
-| NEXT04 | E1：证据丢失定位（只用 E0a）：按 token 足迹分组比较 native grid / U / V 上的组件信号；后处理对照为辅 | PLANNED_AFTER_E0A | E0a 缓存就绪后最多3个工作日（证据定位2天、后处理对照1天），到期记 GO/PIVOT/NO-GO 至 DECISIONS；GO=两宿主各≥5个≤1 token 组件、≥2类在 native grid 已不可分；PIVOT 转后处理回退方案 |
-| NEXT08 | 核对上采样器（AnyUp 优先，FeatUp/JAFAR/LoftUp）对 DINOv2 ViT-S/14 与 CLIP ViT-L/14-336 的可用权重与许可证 | PLANNED_STATIC_ONLY | 只读代码与模型卡，不下载大权重、不运行；E2 前置条件 |
-| NEXT05 | E2：GO 时在开发集跑 A0–A5（native、bilinear 特征、shift-stitch×2、上采样器、672/≈896 输入、最佳后处理控制）及同规模 bank 对照；PIVOT 时按后处理回退方案设计候选 | PLANNED | 须在计算量对齐时赢 A4 才称收益；报告 bank 大小、时间、显存；按缺陷大小的累积四分位 AUPRO 与 ρ（引用 FBFT）；A2/A4 额外编码需 GPU 授权 |
-| NEXT06 | E3：冻结后迁移到 PatchCore（若上采样器支持），再一次性评估 confirmation；补足 ≥20 FP/FN 分类 | PLANNED | Part 1 方法只作 baseline；confirmation 评估另需授权；报告 full test 与 confirmation-only 两套数字 |
-| NEXT07 | 备选参考增强准入 | DEFERRED | 仅主方向与后处理回退均 no-go 且剩余时间允许时启动，不与主方向并行 |
+| NEXT01 | 在文献框架下核对 AnomalyDINO/AnomalyCLIP 原版 demo 与评分路径 | AD_NATIVE_RUN_AC_NOT_RUN | AD四类原生数值检查已通过；AC仍只有静态/合成接口核对 |
+| DS05 | 按审查收敛AD最小验证，补因果边界、同W对照、bank/normalize/几何/成本与停止规则 | DONE_DESIGN_ONLY | D026；D026时仅设计，随后由D027完成；LR-H06未获支持 |
+| NEXT08 | 固定AnyUp原版源码、checkpoint/许可及RGB/token/同W接入规格 | DONE_FOR_D027_RUN | 固定源码/3.5MB权重SHA及隔离环境；合成和224次真实同W检查通过，不等于工业AD有效 |
+| NEXT02a | E0a：仅AD K4/seed17，四类96 query+128校准；原生bank/旋转/pre-mask/masked/U/V、原始tokens和RGB几何；不含AC/LOO | DONE_HPC_DEVELOPMENT | 4类原生数值检查通过，完整缓存与ID/几何已导出；confirmation解码0 |
+| NEXT04 | E1：覆盖/mask/native/空间处理定位；native不可分不等于特征丢失或GO | DONE_CPU_STAGE_DIAGNOSIS | component_stages.json；覆盖/mask/阶段数据保留，未把弱score归因为特征丢失 |
+| NEXT05 | E2：固定原生bank，M0 native / M1 bilinear-query / M2 AnyUp-query / M3 same-W-score / M4 672原版高分辨率 | DONE_DEVELOPMENT_NO_GO_M2 | AUPRO@5% 88.11→75.00；image AUROC91.15→82.81；完整结果与取舍见D028，不自动扩arm |
+| NEXT09 | E2b：必要时query/bank 2×2与等容量bank控制 | DEFERRED | 仅AD初步有效后另定范围，计入coreset选择成本 |
+| NEXT06 | E3：冻结AD规则后核对AC迁移，再独立confirmation一次性评估 | DEFERRED | AC沿用实际518/[24]与global head边界；修改规则算新开发；运行/解码另获授权 |
+| NEXT02 | E0：Part 2全量原版AD 12类×K1/2/4/8×seeds17/29/43，AC各一次 | WAIT_FOR_USER_GPU_COMMAND_AND_DATA_GATES | 独立课程任务；原confirmation规则和另8类校准闸门保留；不为E1/E2前置，不自动并行启动 |
+| NEXT03 | E0′：Part 1模板差分与normal-only AE | PLANNED | AE训练另获授权、单列预算；只作课程baseline |
+| NEXT07 | 后处理回退、参考增强备选、shift-stitch、×4、其他上采样器、LOO/L2/L3 | DEFERRED | 最小验证结束后再决策，不因NO_GO/PIVOT_MAP自动启动 |
 
 ## 保留的真实准备状态
 
@@ -46,7 +50,7 @@
 
 ## 当前边界与后续课程任务
 
-真实图像/文本 encoder forward、推理、训练、GPU 启动/排队全部不执行。
-通用插件是长期目标；已建议主备研究优先级，当前没有共享失败机制、跨模型收益或创新成立的实验结论。
+D027只允许HPC上的AD开发集M0–M4接线与推理/评估；训练、AC/其他模型、全量E0与confirmation继续不执行。
+跨模型共同诊断是当前总体任务，通用插件是待诊断支持的改进目标；当前仅有D027单宿主开发结果，没有共享机制、跨模型收益或创新成立结论。后续不自动启动新GPU任务。
 后续仍需满足课程三个 Part、VisA 1/2/4/8-shot 至少三次参考选择、完整指标/误差分析与成本记录。
-截止日期/硬件尚未确认，不自设日历排期；E1 的3个工作日是相对 E0a 缓存就绪的工作量上限；粗估从 GPU 授权到 GO/NO-GO 约3.5–5个工作日（接线与一致性1–1.5天、E0a 编码不到半天、E1 至多3天），未在真实环境验证，截止日确认后按剩余时间等比压缩。旧完整任务表和写作交付记录见归档的 TASKPLAN.md。
+截止日期/硬件尚未确认，不自设日历排期或未经实测的GPU耗时估计。D026的3个工作日是未来E0a缓存及一致性就绪后E1+E2合计工作量上限，D027已于当日完成评分与评估，无需用满该上限；到期按BLOCKED/INCONCLUSIVE/实际结论收尾，不加样本/模型延长。旧完整任务表和写作交付记录见归档的TASKPLAN.md。
