@@ -7,7 +7,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'research/outputs'
+OUT = ROOT / 'research/archive/20261021-before-course-review/research/outputs'
 required = ['papers/anomalydino.md', 'papers/anomalyclip.md', 'papers/remp_ad.md',
             'evidence_ledger.csv', 'failure_matrix.csv', 'code_audit.md',
             'related_work_overlap.md', 'search_log.md', 'comparison_protocol.md',

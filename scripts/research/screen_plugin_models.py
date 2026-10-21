@@ -8,7 +8,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/outputs/model_screening_20261021'
+OUT = ROOT / 'research/archive/20261021-before-course-review/research/outputs/model_screening_20261021'
 CACHE = ROOT / 'cache/model_screening_20261021'
 REPOS = ['CLendering/SubspaceAD', 'gaobb/AdaptCLIP', 'xuhai-chen/VAND-APRIL-GAN',
          'Mwxinnn/AA-CLIP', 'amazon-science/patchcore-inspection', 'xrli-U/MuSc',

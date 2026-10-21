@@ -1,64 +1,39 @@
-# AIAA 3201 P2 · Few-Shot Industrial Visual Anomaly Detection
+# AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-**当前阶段：文献核验与失败机制诊断。尚未确定新方法，也没有实验结果。**
+当前阶段：**回到课程 Section 4 的十篇推荐文献，先完成 Literature Review。**
+现有准备资产保留；此前主方向、三模型和五模型执行计划暂缓。没有运行真实模型推理或训练，没有算法效果结果。
+通用改进插件仍是研究目标；具体机制、支持模型和创新性尚未决定。
 
-实际私人仓库：[kaigeliang/aiaa3201-few-shot-anomaly-detection](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection)。
-开发阶段采用私人仓库；课程最终交付要求公开代码，发布前单独审查许可证、数据和敏感信息。
-2026-10-20已核验private、默认main和main/dev推送；初始化SHA为`7bbeea5ceedce229b6b5b0d9da122a88a7973391`。研究分支为`research/literature-audit`。
+私人仓库：[kaigeliang/aiaa3201-few-shot-anomaly-detection](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection)。
 
-## 研究问题
+## 从这里阅读
 
-先分别阅读 AnomalyDINO、AnomalyCLIP、ReMP-AD 的正文、补充材料和官方实现，区分：
-
-- 作者提出该方法之前，已有方法有什么问题；
-- 该方法已经解决或缓解了什么；
-- 该方法仍然失败在哪里，证据来自什么设置；
-- 哪些失败机制值得在 VisA 上验证，以及是否真的被不同模型共享。
-
-**不从“我们要做一个通用模块”倒推研究动机。**
-通用性应是解决共同机制后得到的实验结论，而不是预先写好的贡献。
-
-## 从这里开始
-
-| 文件 | 用途 |
+| 入口 | 内容 |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Codex/研究助手的工作约束与证据标准 |
-| [TASKPLAN.md](TASKPLAN.md) | 当前任务、依赖和验收条件 |
-| [研究范围](docs/RESEARCH_SCOPE.md) | 本轮要回答的问题、排除项、选题标准 |
-| [Codex 任务书](docs/CODEX_START.md) | 可直接执行的文献研究与静态代码审查任务 |
-| [课程约束](docs/COURSE_REQUIREMENTS.md) | 根据用户提供的 P2 原始任务书整理 |
-| [决策记录](docs/DECISIONS.md) | 已决定、暂缓与尚未决定的事项 |
-| [文献入口](research/papers.json) | 核心论文、官方代码入口及核验状态 |
-| [待核验说法](research/CLAIMS_TO_VERIFY.md) | 前期讨论留下的检索线索，不是已证实结论 |
+| [十篇文献综述](research/outputs/literature_review/README.md) | 概念、逐篇方法与局限、横向比较、已有工作与待验证问题 |
+| [证据台账](research/outputs/literature_review/evidence_ledger.csv) | 主张类型、原文位置、适用范围与核验状态 |
+| [来源与阅读范围](research/outputs/literature_review/source_manifest.json) | 作者、版本、首次公开时间、PDF SHA256、实际阅读页码 |
+| [当前计划](TASKPLAN.md) | 本轮完成项、后续阶段及 GPU 闸门 |
+| [课程要求](docs/COURSE_REQUIREMENTS.md) | VisA、三个 Part、shot/seeds、指标与最终交付 |
+| [当前决策](docs/DECISIONS.md) | 本次范围调整与保留规则 |
 
-## 本轮必须交付
+## 仓库结构
 
-将结果写入 `research/outputs/`，不是只在聊天里口头汇报：
+- `research/outputs/literature_review/`：当前研究产物。
+- `research/archive/20261021-before-course-review/`：旧决策、模型扩展、ReMP 检索与原计划，可恢复；不是当前执行入口。
+- `research/outputs/p1_cpu_prep/`、`three_model_cpu_prep/`：已有准备回执，保留原路径以保证代码和哈希有效。
+- `research/p1/`、`research/diagnostics/`、`scripts/p1/`、`scripts/diagnostics/`、`tests/`：已有 CPU 准备与诊断代码，暂不执行真实 encoder。
+- `report/`、`research/outputs/writing_20261020/`：已有报告草稿及来源记录，保留原样；实验章节仍待完成。
+- 本地 `data/`、`weights/`、`third_party/`、`papers_downloaded/`、`cache/`、`.venv/`：忽略提交的资产，未清除。
 
-1. 三份核心模型阅读记录，以及证据定位完整的跨模型失败矩阵。
-2. 官方实现审查：现成模块、训练信息、接口、权重和可复现性。
-3. 最近邻相关工作的重叠检查，避免把已有 masking/TTA/fusion/propagation 换名。
-4. 至多三个候选方向，分别列明反例、成本、可证伪的最小实验。
-5. 一份研究决策：推荐一个主方向与一个备选，或解释证据为何仍不足。
-
-详细输出契约见 `docs/CODEX_START.md`。本轮审查与设计已写入[研究决策](research/outputs/RESEARCH_DECISION.md)；主诊断C1、备选C2，全部pilot仍PLANNED。
-
-## 建库
-
-此包提供 `scripts/create_github_repo.sh`。它需要本机已有 `git`、`gh`，且 GitHub CLI
-当前登录账号为 `kaigeliang`，并已配置 Git 提交身份。脚本创建私人仓库并推送 `main` 和 `dev`。
-它不会覆盖已有远程仓库，不会强制推送，不会更改账号、全局 Git 身份或仓库可见性。
+## 验证
 
 ```bash
-bash scripts/create_github_repo.sh
+python3 scripts/research/validate_course_review.py
+python3 scripts/validate_research_audit.py  # 只校验已归档的旧审查资料
+python3 scripts/diagnostics/preflight.py --preflight  # 只校验已有准备，不运行模型
 ```
 
-脚本的在线创建/推送需在具备授权的环境执行；本初始化包仅做了静态检查和隔离模拟测试，
-该静态验证为历史记录；本次已执行真实建库与推送。
-
-## 后续开发约定
-
-`main` 保持可审查的稳定状态；`dev` 用于集成；研究工作使用 `research/literature-audit`
-等独立分支。最终使用 tag/Release 固定交付版本，Release 不是名为 `releases/v1.0.0` 的文件夹。
-禁止提交数据集、模型权重、令牌、账号配置和无权再分发的课程/论文 PDF。
-本项目的 LICENSE 尚未决定；引用第三方代码前先检查原许可证，不默认套用 MIT。
+本轮不启动真实图像/文本 encoder、GPU 推理、训练或排队作业；等待用户新的明确命令。
+没有向 Overleaf 同步本轮文件，没有导出本地报告 PDF，没有提交 Canvas/arXiv。
+历史建库脚本仅供追溯，现有仓库无需再次执行。禁止提交论文全文、课程 PDF、数据、权重和秘密。

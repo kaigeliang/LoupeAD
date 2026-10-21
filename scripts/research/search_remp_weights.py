@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/outputs/remp_weight_search_20261021'
+OUT = ROOT / 'research/archive/20261021-before-course-review/research/outputs/remp_weight_search_20261021'
 CACHE = ROOT / 'cache/remp_weight_search_20261021'
 
 
@@ -113,7 +113,7 @@ def main():
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = list(pool.map(fetch, specs))
     pdf_audits = []
-    source_manifest = json.loads((ROOT / 'research/outputs/source_manifest.json').read_text())
+    source_manifest = json.loads((ROOT / 'research/archive/20261021-before-course-review/research/outputs/source_manifest.json').read_text())
     for label, source_id in [('cvf_paper', 'remp'), ('cvf_supp', 'remp_supp')]:
         row = next(r for r in rows if r['label'] == label)
         if row['status'] != 200:

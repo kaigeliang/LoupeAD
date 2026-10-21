@@ -1,30 +1,129 @@
 {
-  "registry_date": "2026-10-20",
-  "status_note": "Core full-text/supplement and fixed-code static audit completed; source-supported findings only. No model experiments. See research/outputs/RESEARCH_DECISION.md.",
+  "registry_date": "2026-10-21",
+  "scope": "Course Section 4 ten recommended readings; prior model expansion paused",
+  "experiment_status": "NOT_RUN",
   "papers": [
     {
-      "id": "anomalydino",
-      "priority": "CORE",
-      "title": "AnomalyDINO: Boosting Patch-based Few-shot Anomaly Detection with DINOv2",
+      "id": "mvtec",
+      "title": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
       "authors": [
-        "Simon Damm",
-        "Mike Laszkiewicz",
-        "Johannes Lederer",
-        "Asja Fischer"
+        "Paul Bergmann",
+        "Michael Fauser",
+        "David Sattlegger",
+        "Carsten Steger"
       ],
-      "venue": "WACV 2025",
-      "paper_url": "https://arxiv.org/abs/2405.14529",
-      "version_observed": "v3, 2025-03-13",
-      "official_code_seed": "https://github.com/dammsi/AnomalyDINO",
-      "metadata_status": "VERIFIED_PRIMARY",
-      "full_text_audit": "READ_WITH_VERSION_BOUNDARIES",
-      "code_audit": "STATIC_FIXED_COMMIT",
-      "note": "Audit conference version and appendix; all failure claims need exact evidence.",
-      "review_path": "research/outputs/papers/anomalydino.md"
+      "venue": "CVPR 2019",
+      "publication_year": "2019",
+      "first_public_date": "NOT_INDEPENDENTLY_VERIFIED",
+      "version": "CVF conference PDF",
+      "role": "DATASET",
+      "url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf"
+    },
+    {
+      "id": "padim",
+      "title": "PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization",
+      "authors": [
+        "Thomas Defard",
+        "Aleksandr Setkov",
+        "Angelique Loesch",
+        "Romaric Audigier"
+      ],
+      "venue": "ICPR 2020 workshop proceedings (published 2021)",
+      "publication_year": "2021",
+      "first_public_date": "2020-11-17",
+      "version": "arXiv v1, 2020-11-17",
+      "role": "DETECTOR",
+      "url": "https://arxiv.org/pdf/2011.08785v1"
+    },
+    {
+      "id": "patchcore",
+      "title": "Towards Total Recall in Industrial Anomaly Detection",
+      "authors": [
+        "Karsten Roth",
+        "Latha Pemula",
+        "Joaquin Zepeda",
+        "Bernhard Schölkopf",
+        "Thomas Brox",
+        "Peter Gehler"
+      ],
+      "venue": "CVPR 2022",
+      "publication_year": "2022",
+      "first_public_date": "2021-06-15",
+      "version": "CVF conference PDF",
+      "role": "DETECTOR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.pdf"
+    },
+    {
+      "id": "draem",
+      "title": "DRAEM – A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection",
+      "authors": [
+        "Vitjan Zavrtanik",
+        "Matej Kristan",
+        "Danijel Skočaj"
+      ],
+      "venue": "ICCV 2021",
+      "publication_year": "2021",
+      "first_public_date": "2021-08-17",
+      "version": "CVF conference PDF",
+      "role": "DETECTOR",
+      "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Zavrtanik_DRAEM_-_A_Discriminatively_Trained_Reconstruction_Embedding_for_Surface_Anomaly_ICCV_2021_paper.pdf"
+    },
+    {
+      "id": "cutpaste",
+      "title": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization",
+      "authors": [
+        "Chun-Liang Li",
+        "Kihyuk Sohn",
+        "Jinsung Yoon",
+        "Tomas Pfister"
+      ],
+      "venue": "CVPR 2021",
+      "publication_year": "2021",
+      "first_public_date": "2021-04-08",
+      "version": "CVF conference PDF",
+      "role": "DETECTOR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Li_CutPaste_Self-Supervised_Learning_for_Anomaly_Detection_and_Localization_CVPR_2021_paper.pdf"
+    },
+    {
+      "id": "dinov2",
+      "title": "DINOv2: Learning Robust Visual Features without Supervision",
+      "authors": [
+        "Maxime Oquab",
+        "Timothée Darcet",
+        "Théo Moutakanni",
+        "Huy V. Vo",
+        "Marc Szafraniec",
+        "Vasil Khalidov",
+        "Pierre Fernandez",
+        "Daniel Haziza",
+        "Francisco Massa",
+        "Alaaeldin El-Nouby",
+        "Mahmoud Assran",
+        "Nicolas Ballas",
+        "Wojciech Galuba",
+        "Russell Howes",
+        "Po-Yao Huang",
+        "Shang-Wen Li",
+        "Ishan Misra",
+        "Michael Rabbat",
+        "Vasu Sharma",
+        "Gabriel Synnaeve",
+        "Hu Xu",
+        "Hervé Jégou",
+        "Julien Mairal",
+        "Patrick Labatut",
+        "Armand Joulin",
+        "Piotr Bojanowski"
+      ],
+      "venue": "TMLR (paper banner 01/2024)",
+      "publication_year": "2024",
+      "first_public_date": "2023-04-14",
+      "version": "arXiv v2, 2024-02-02",
+      "role": "BACKBONE",
+      "url": "https://arxiv.org/pdf/2304.07193v2"
     },
     {
       "id": "anomalyclip",
-      "priority": "CORE",
       "title": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection",
       "authors": [
         "Qihang Zhou",
@@ -34,114 +133,61 @@
         "Jiming Chen"
       ],
       "venue": "ICLR 2024",
-      "paper_url": "https://arxiv.org/abs/2310.18961",
-      "version_observed": "v12, 2026-01-01",
-      "official_code_seed": "https://github.com/zqhang/AnomalyCLIP",
-      "metadata_status": "VERIFIED_PRIMARY",
-      "full_text_audit": "READ_WITH_VERSION_BOUNDARIES",
-      "code_audit": "STATIC_FIXED_COMMIT",
-      "note": "Later arXiv revision is not automatically identical to ICLR camera-ready. Check auxiliary supervision and target-data-free definition.",
-      "review_path": "research/outputs/papers/anomalyclip.md"
+      "publication_year": "2024",
+      "first_public_date": "2023-10-29",
+      "version": "arXiv v8, 2024-03-16 (ICLR 2024 banner)",
+      "role": "DETECTOR",
+      "url": "https://arxiv.org/pdf/2310.18961v8"
     },
     {
-      "id": "remp_ad",
-      "priority": "CORE",
-      "title": "ReMP-AD: Retrieval-enhanced Multi-modal Prompt Fusion for Few-Shot Industrial Visual Anomaly Detection",
+      "id": "anomalydino",
+      "title": "AnomalyDINO: Boosting Patch-Based Few-Shot Anomaly Detection with DINOv2",
       "authors": [
-        "Hongchi Ma",
-        "Guanglei Yang",
-        "Debin Zhao",
-        "Yanli Ji",
-        "Wangmeng Zuo"
+        "Simon Damm",
+        "Mike Laszkiewicz",
+        "Johannes Lederer",
+        "Asja Fischer"
       ],
-      "venue": "ICCV 2025",
-      "paper_url": "https://openaccess.thecvf.com/content/ICCV2025/html/Ma_ReMP-AD_Retrieval-enhanced_Multi-modal_Prompt_Fusion_for_Few-Shot_Industrial_Visual_Anomaly_ICCV_2025_paper.html",
-      "official_code_seed": "https://github.com/cshcma/ReMP-AD",
-      "metadata_status": "VERIFIED_PRIMARY_PDF_AND_CODE; FIRST_PUBLIC_DATE_PENDING",
-      "full_text_audit": "READ_WITH_VERSION_BOUNDARIES",
-      "code_audit": "STATIC_FIXED_COMMIT",
-      "note": "CVF accepted paper and supplement obtained. Exact first-public date unverified.",
-      "review_path": "research/outputs/papers/remp_ad.md"
+      "venue": "WACV 2025",
+      "publication_year": "2025",
+      "first_public_date": "2024-05-23",
+      "version": "CVF conference PDF",
+      "role": "DETECTOR",
+      "url": "https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf"
     },
     {
-      "id": "tokenclip",
-      "priority": "RELATED_CANDIDATE",
-      "title": "TokenCLIP: Token-wise Prompt Learning for Zero-shot Anomaly Detection",
-      "paper_url": "https://arxiv.org/abs/2510.21171",
-      "metadata_status": "VERIFIED_PRIMARY_PDF",
-      "full_text_audit": "READ_MECHANISM_FOCUSED",
-      "code_audit": "NOT_AUDITED_RELATED_WORK",
-      "note": "Confirm version and venue before citation; check both diagnosis of previous methods and own failure cases.",
-      "review_path": "research/outputs/related_work_overlap.md",
-      "version_observed": "v4, 2026-02-27"
-    },
-    {
-      "id": "spdl",
-      "priority": "RELATED_CANDIDATE",
-      "title": "Semantic-Preserving Dense Localization via DINO-Guided Refinement of CLIP Anomaly Maps",
+      "id": "efficientad",
+      "title": "EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies",
       "authors": [
-        "Hanhoon Park"
+        "Kilian Batzner",
+        "Lars Heckler",
+        "Rebecca König"
       ],
-      "venue": "Electronics 2026, 15(15), 3309",
-      "first_publication_observed": "2026-07-27",
-      "paper_url": "https://www.mdpi.com/2079-9292/15/15/3309",
-      "doi": "10.3390/electronics15153309",
-      "metadata_status": "VERIFIED_PUBLISHER_SEARCH_RESULT",
-      "full_text_audit": "READ_MECHANISM_FOCUSED",
-      "code_audit": "NOT_AUDITED_RELATED_WORK",
-      "note": "Do not assume code is available; verify propagation/normal-memory budgets, overlap, failure figures and protocol.",
-      "review_path": "research/outputs/related_work_overlap.md"
+      "venue": "WACV 2024",
+      "publication_year": "2024",
+      "first_public_date": "2023-03-25",
+      "version": "CVF conference PDF",
+      "role": "DETECTOR",
+      "url": "https://openaccess.thecvf.com/content/WACV2024/papers/Batzner_EfficientAD_Accurate_Visual_Anomaly_Detection_at_Millisecond-Level_Latencies_WACV_2024_paper.pdf"
     },
     {
-      "id": "logsad",
-      "priority": "RELATED_LEAD_UNVERIFIED",
-      "title": "Towards Training-free Anomaly Detection with Vision and Language Foundation Models",
-      "paper_url": "https://arxiv.org/abs/2503.18325",
-      "metadata_status": "VERIFIED_PRIMARY_PDF",
-      "full_text_audit": "READ_MECHANISM_FOCUSED",
-      "code_audit": "NOT_AUDITED_RELATED_WORK",
-      "review_path": "research/outputs/related_work_overlap.md",
-      "version_observed": "v1, 2025-03-24"
-    },
-    {
-      "id": "anomalydino_calibration_lead",
-      "priority": "RELATED_LEAD_UNVERIFIED",
-      "title": "Adversarially Robust Few-Shot Anomaly Detection with Vision Foundation Models",
-      "paper_url": "https://arxiv.org/abs/2510.13643",
-      "metadata_status": "VERIFIED_PRIMARY_PDF",
-      "full_text_audit": "READ_MECHANISM_FOCUSED",
-      "code_audit": "NOT_AUDITED_RELATED_WORK",
-      "review_path": "research/outputs/related_work_overlap.md",
-      "version_observed": "v2, 2026-08-08",
-      "note": "Current v2 is PS+FP adversarial defense; not assumed labelled calibration."
-    },
-    {
-      "id": "patchcore",
-      "priority": "FOUNDATION",
-      "title": "Towards Total Recall in Industrial Anomaly Detection",
-      "venue": "CVPR 2022",
-      "metadata_status": "COURSE_READING_LIST_ONLY_PRIMARY_SOURCE_TO_VERIFY",
-      "full_text_audit": "READ_MECHANISM_FOCUSED",
-      "code_audit": "NOT_AUDITED_RELATED_WORK",
-      "review_path": "research/outputs/related_work_overlap.md"
-    },
-    {
-      "id": "contamination",
-      "priority": "RELATED_MECHANISM",
-      "title": "When More References Hurt: Contamination-Aware DINOv2 Memory Banks for Few-Shot Steel Defect Detection",
+      "id": "mvtecad2",
+      "title": "The MVTec AD 2 Dataset: Advanced Scenarios for Unsupervised Anomaly Detection",
       "authors": [
-        "Hannaneh Kalantary",
-        "Javad Khoramdel"
+        "Lars Heckler-Kram",
+        "Jan-Hendrik Neudeck",
+        "Ulla Scheler",
+        "Rebecca König",
+        "Carsten Steger"
       ],
-      "paper_url": "https://arxiv.org/abs/2608.22082v1",
-      "version_observed": "v1, 2026-08-22",
-      "full_text_audit": "READ_MECHANISM_FOCUSED",
-      "review_path": "research/outputs/related_work_overlap.md"
+      "venue": "IJCV 134, article 175; published 2026-03-09",
+      "publication_year": "2026",
+      "first_public_date": "2025-03-27",
+      "version": "final publisher article, DOI 10.1007/s11263-026-02743-0",
+      "role": "DATASET",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11263-026-02743-0.pdf"
     }
   ],
-  "bootstrap_command_documentation": [
-    "https://cli.github.com/manual/gh_repo_create",
-    "https://cli.github.com/manual/gh_api"
-  ],
-  "audit_date": "2026-10-20"
+  "review": "research/outputs/literature_review/README.md",
+  "historical_registry": "research/archive/20261021-before-course-review/research/papers.json"
 }

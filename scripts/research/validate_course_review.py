@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Validate literature provenance and reversible cleanup; no model imports or execution."""
+from pathlib import Path
+import csv
+import hashlib
+import json
+import re
+import sys
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'research/outputs/literature_review'
+ARCHIVE = ROOT / 'research/archive/20261021-before-course-review'
+EXPECTED = {'mvtec', 'padim', 'patchcore', 'draem', 'cutpaste', 'dinov2',
+            'anomalyclip', 'anomalydino', 'efficientad', 'mvtecad2'}
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        h = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def main():
+    sources = read_json(OUT / 'source_manifest.json')['sources']
+    primary = {row['id'] for row in sources} - {'anomalydino_supp'}
+    assert primary == EXPECTED
+    assert {p['id'] for p in read_json(ROOT / 'research/papers.json')['papers']} == EXPECTED
+    checked_hashes = 0
+    missing_cache = []
+    for row in sources:
+        assert row['url'].startswith('https://')
+        assert len(row['sha256']) == 64
+        assert row['text_pages_reviewed'] and row['reading_scope']
+        assert not row['independently_reproduced']
+        if 'pages' in row:
+            assert all(1 <= p <= row['pages'] for p in row['text_pages_reviewed'])
+        pdf = Path(row['local_cache'])
+        if pdf.exists():
+            assert digest(pdf) == row['sha256'], row['id']
+            checked_hashes += 1
+        else:
+            missing_cache.append(row['id'])
+        if row.get('text_sha256') and Path(row['text_cache']).exists():
+            assert digest(Path(row['text_cache'])) == row['text_sha256']
+    if '--require-local-sources' in sys.argv:
+        assert not missing_cache, missing_cache
+    evidence = list(csv.DictReader((OUT / 'evidence_ledger.csv').open()))
+    ids = {row['evidence_id'] for row in evidence}
+    assert len(ids) == len(evidence)
+    assert {row['paper_id'] for row in evidence} - {'anomalydino_supp'} == EXPECTED
+    for row in evidence:
+        assert row['evidence_type'] in {'AUTHOR_RESULT', 'AUTHOR_LIMITATION', 'OUR_HYPOTHESIS'}
+        assert row['verification_status'] == ('UNVERIFIED' if row['evidence_type'] == 'OUR_HYPOTHESIS' else 'VERIFIED')
+        assert row['location'] and row['setting']
+    comparisons = list(csv.DictReader((OUT / 'comparison.csv').open()))
+    assert len(comparisons) == 10
+    for row in comparisons:
+        assert set(row['evidence_ids'].split(';')) <= ids
+    bibkeys = set(re.findall(r'@\w+\{([^,]+),', (OUT / 'references.bib').read_text()))
+    assert bibkeys == EXPECTED, bibkeys
+    review = (OUT / 'README.md').read_text()
+    assert len(re.findall(r'^### \d+\.', review, re.M)) == 14  # Four concepts + ten reading cards.
+    assert set(re.findall(r'LR-[A-Z]+\d+', review)) <= ids
+    archive = read_json(ARCHIVE / 'archive_manifest.json')
+    for row in archive['records']:
+        target = ROOT / row['archived']
+        assert target.is_file() and digest(target) == row['sha256'], row['original']
+        if row['action'] == 'move':
+            assert not (ROOT / row['original']).exists(), row['original']
+    receipt = read_json(OUT / 'cleanup_receipt.json')
+    protected = receipt['protected_file_hashes']
+    missing_protected = []
+    checked_protected = 0
+    for row in protected:
+        path = ROOT / row['path']
+        if not path.exists():
+            missing_protected.append(row['path'])
+            continue
+        assert path.is_file() and digest(path) == row['sha256'], row['path']
+        checked_protected += 1
+    if '--require-protected-local-files' in sys.argv:
+        assert not missing_protected, missing_protected
+    # Check active navigation, not immutable historical Markdown's old relative paths.
+    active_docs = [ROOT / p for p in ['README.md', 'AGENTS.md', 'TASKPLAN.md',
+                   'docs/CODEX_START.md', 'docs/RESEARCH_SCOPE.md', 'docs/DECISIONS.md',
+                   'docs/COURSE_REQUIREMENTS.md', 'research/outputs/README.md']]
+    active_docs += list(OUT.glob('*.md'))
+    local_links = 0
+    for path in active_docs:
+        for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
+            if target.startswith(('http:', 'https:', 'mailto:', '#')):
+                continue
+            dest = (path.parent / unquote(target.split('#')[0])).resolve()
+            assert dest.exists(), (str(path.relative_to(ROOT)), target)
+            local_links += 1
+    log = read_json(OUT / 'reading_log.json')
+    assert log['figure_inspection_complete']
+    assert all(log[k] == 0 for k in ['new_encoder_forwards', 'new_gpu_jobs',
+                                     'new_training_updates', 'new_confirmation_decodes'])
+    print(json.dumps({'status': 'PASS', 'primary_papers': len(primary), 'source_hashes_checked': checked_hashes,
+                      'missing_optional_local_pdfs': missing_cache, 'evidence_rows': len(evidence),
+                      'hypotheses_unverified': sum(r['evidence_type'] == 'OUR_HYPOTHESIS' for r in evidence),
+                      'comparison_rows': len(comparisons), 'bibliography_entries': len(bibkeys),
+                      'archive_files_verified': len(archive['records']),
+                      'protected_report_files_verified': checked_protected,
+                      'missing_optional_protected_files': missing_protected,
+                      'active_local_links_checked': local_links,
+                      'scope': 'artifact provenance and cleanup integrity only; no scientific reproduction'}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,147 @@
+{
+  "registry_date": "2026-10-20",
+  "status_note": "Core full-text/supplement and fixed-code static audit completed; source-supported findings only. No model experiments. See research/outputs/RESEARCH_DECISION.md.",
+  "papers": [
+    {
+      "id": "anomalydino",
+      "priority": "CORE",
+      "title": "AnomalyDINO: Boosting Patch-based Few-shot Anomaly Detection with DINOv2",
+      "authors": [
+        "Simon Damm",
+        "Mike Laszkiewicz",
+        "Johannes Lederer",
+        "Asja Fischer"
+      ],
+      "venue": "WACV 2025",
+      "paper_url": "https://arxiv.org/abs/2405.14529",
+      "version_observed": "v3, 2025-03-13",
+      "official_code_seed": "https://github.com/dammsi/AnomalyDINO",
+      "metadata_status": "VERIFIED_PRIMARY",
+      "full_text_audit": "READ_WITH_VERSION_BOUNDARIES",
+      "code_audit": "STATIC_FIXED_COMMIT",
+      "note": "Audit conference version and appendix; all failure claims need exact evidence.",
+      "review_path": "research/outputs/papers/anomalydino.md"
+    },
+    {
+      "id": "anomalyclip",
+      "priority": "CORE",
+      "title": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection",
+      "authors": [
+        "Qihang Zhou",
+        "Guansong Pang",
+        "Yu Tian",
+        "Shibo He",
+        "Jiming Chen"
+      ],
+      "venue": "ICLR 2024",
+      "paper_url": "https://arxiv.org/abs/2310.18961",
+      "version_observed": "v12, 2026-01-01",
+      "official_code_seed": "https://github.com/zqhang/AnomalyCLIP",
+      "metadata_status": "VERIFIED_PRIMARY",
+      "full_text_audit": "READ_WITH_VERSION_BOUNDARIES",
+      "code_audit": "STATIC_FIXED_COMMIT",
+      "note": "Later arXiv revision is not automatically identical to ICLR camera-ready. Check auxiliary supervision and target-data-free definition.",
+      "review_path": "research/outputs/papers/anomalyclip.md"
+    },
+    {
+      "id": "remp_ad",
+      "priority": "CORE",
+      "title": "ReMP-AD: Retrieval-enhanced Multi-modal Prompt Fusion for Few-Shot Industrial Visual Anomaly Detection",
+      "authors": [
+        "Hongchi Ma",
+        "Guanglei Yang",
+        "Debin Zhao",
+        "Yanli Ji",
+        "Wangmeng Zuo"
+      ],
+      "venue": "ICCV 2025",
+      "paper_url": "https://openaccess.thecvf.com/content/ICCV2025/html/Ma_ReMP-AD_Retrieval-enhanced_Multi-modal_Prompt_Fusion_for_Few-Shot_Industrial_Visual_Anomaly_ICCV_2025_paper.html",
+      "official_code_seed": "https://github.com/cshcma/ReMP-AD",
+      "metadata_status": "VERIFIED_PRIMARY_PDF_AND_CODE; FIRST_PUBLIC_DATE_PENDING",
+      "full_text_audit": "READ_WITH_VERSION_BOUNDARIES",
+      "code_audit": "STATIC_FIXED_COMMIT",
+      "note": "CVF accepted paper and supplement obtained. Exact first-public date unverified.",
+      "review_path": "research/outputs/papers/remp_ad.md"
+    },
+    {
+      "id": "tokenclip",
+      "priority": "RELATED_CANDIDATE",
+      "title": "TokenCLIP: Token-wise Prompt Learning for Zero-shot Anomaly Detection",
+      "paper_url": "https://arxiv.org/abs/2510.21171",
+      "metadata_status": "VERIFIED_PRIMARY_PDF",
+      "full_text_audit": "READ_MECHANISM_FOCUSED",
+      "code_audit": "NOT_AUDITED_RELATED_WORK",
+      "note": "Confirm version and venue before citation; check both diagnosis of previous methods and own failure cases.",
+      "review_path": "research/outputs/related_work_overlap.md",
+      "version_observed": "v4, 2026-02-27"
+    },
+    {
+      "id": "spdl",
+      "priority": "RELATED_CANDIDATE",
+      "title": "Semantic-Preserving Dense Localization via DINO-Guided Refinement of CLIP Anomaly Maps",
+      "authors": [
+        "Hanhoon Park"
+      ],
+      "venue": "Electronics 2026, 15(15), 3309",
+      "first_publication_observed": "2026-07-27",
+      "paper_url": "https://www.mdpi.com/2079-9292/15/15/3309",
+      "doi": "10.3390/electronics15153309",
+      "metadata_status": "VERIFIED_PUBLISHER_SEARCH_RESULT",
+      "full_text_audit": "READ_MECHANISM_FOCUSED",
+      "code_audit": "NOT_AUDITED_RELATED_WORK",
+      "note": "Do not assume code is available; verify propagation/normal-memory budgets, overlap, failure figures and protocol.",
+      "review_path": "research/outputs/related_work_overlap.md"
+    },
+    {
+      "id": "logsad",
+      "priority": "RELATED_LEAD_UNVERIFIED",
+      "title": "Towards Training-free Anomaly Detection with Vision and Language Foundation Models",
+      "paper_url": "https://arxiv.org/abs/2503.18325",
+      "metadata_status": "VERIFIED_PRIMARY_PDF",
+      "full_text_audit": "READ_MECHANISM_FOCUSED",
+      "code_audit": "NOT_AUDITED_RELATED_WORK",
+      "review_path": "research/outputs/related_work_overlap.md",
+      "version_observed": "v1, 2025-03-24"
+    },
+    {
+      "id": "anomalydino_calibration_lead",
+      "priority": "RELATED_LEAD_UNVERIFIED",
+      "title": "Adversarially Robust Few-Shot Anomaly Detection with Vision Foundation Models",
+      "paper_url": "https://arxiv.org/abs/2510.13643",
+      "metadata_status": "VERIFIED_PRIMARY_PDF",
+      "full_text_audit": "READ_MECHANISM_FOCUSED",
+      "code_audit": "NOT_AUDITED_RELATED_WORK",
+      "review_path": "research/outputs/related_work_overlap.md",
+      "version_observed": "v2, 2026-08-08",
+      "note": "Current v2 is PS+FP adversarial defense; not assumed labelled calibration."
+    },
+    {
+      "id": "patchcore",
+      "priority": "FOUNDATION",
+      "title": "Towards Total Recall in Industrial Anomaly Detection",
+      "venue": "CVPR 2022",
+      "metadata_status": "COURSE_READING_LIST_ONLY_PRIMARY_SOURCE_TO_VERIFY",
+      "full_text_audit": "READ_MECHANISM_FOCUSED",
+      "code_audit": "NOT_AUDITED_RELATED_WORK",
+      "review_path": "research/outputs/related_work_overlap.md"
+    },
+    {
+      "id": "contamination",
+      "priority": "RELATED_MECHANISM",
+      "title": "When More References Hurt: Contamination-Aware DINOv2 Memory Banks for Few-Shot Steel Defect Detection",
+      "authors": [
+        "Hannaneh Kalantary",
+        "Javad Khoramdel"
+      ],
+      "paper_url": "https://arxiv.org/abs/2608.22082v1",
+      "version_observed": "v1, 2026-08-22",
+      "full_text_audit": "READ_MECHANISM_FOCUSED",
+      "review_path": "research/outputs/related_work_overlap.md"
+    }
+  ],
+  "bootstrap_command_documentation": [
+    "https://cli.github.com/manual/gh_repo_create",
+    "https://cli.github.com/manual/gh_api"
+  ],
+  "audit_date": "2026-10-20"
+}

@@ -8,7 +8,7 @@ import subprocess
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/outputs/model_screening_20261021'
+OUT = ROOT / 'research/archive/20261021-before-course-review/research/outputs/model_screening_20261021'
 CACHE = ROOT / 'cache/model_screening_20261021'
 PAPERS = ROOT / 'papers_downloaded'
 
