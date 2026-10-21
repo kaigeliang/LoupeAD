@@ -1,9 +1,9 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-当前阶段：**22 篇综述与主备选择已完成；主方向最小诊断接口及合成CPU检查已补齐；插件与执行顺序已调整（D023/D024），真实诊断待GPU授权。**
+当前阶段：**22 篇综述与主备选择已完成；主方向最小诊断接口及合成CPU检查已补齐；主方向已改为特征层上采样（D025），真实诊断待GPU授权。**
 现有准备资产保留；此前旋转主方向、三模型和五模型执行计划暂缓。没有运行真实模型推理或训练，没有算法效果结果。
-通用改进插件仍是研究目标；建议主方向为局部异常证据保留，作用于 map / image readout / OK-NG-UNCERTAIN 三层，另设只用 K 张 reference 的 strict-K 轨，Part 1 方法与 PatchCore 作冻结规则迁移宿主；备选参考增强准入暂缓。机制/收益与创新性均待诊断验证。
-下一步：GPU 授权后先跑开发子集原生运行（E0a），诊断（E1）只依赖它，最多3个工作日；Part 2 全量运行（E0）等 confirmation 解码规则和另8类校准清单两项数据闸门，与诊断并行。
+通用改进插件仍是研究目标；当前主方向为特征层上采样，跟进 AnomalyDINO 提出的后续方向：在冻结 backbone 的 patch tokens 与最近邻打分之间加密特征，与计算量对齐的更高分辨率输入等对照比较，宿主为 AD 与 AC。原局部证据保留（后处理）方向降为对照与回退方案；备选参考增强准入暂缓。机制/收益与创新性均待诊断验证。
+下一步：静态核对上采样器权重与许可证；GPU 授权后先跑开发子集原生运行（E0a，含 patch token 缓存），证据丢失定位（E1）只依赖它，最多3个工作日；Part 2 全量运行（E0）等 confirmation 解码规则和另8类校准清单两项数据闸门，与诊断并行。
 
 私人仓库：[kaigeliang/aiaa3201-few-shot-anomaly-detection](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection)。
 

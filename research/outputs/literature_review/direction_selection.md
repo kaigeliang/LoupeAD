@@ -2,11 +2,68 @@
 
 日期：2026-10-21。用户本轮要求：结合 22 篇综述选择一个主方向和一个备选，说明重叠及最小诊断；不启动 GPU。
 同日调整（用户要求写入）：插件输出从 pixel map 扩展到 image readout 与 OK/NG/UNCERTAIN；增加严格 K 预算变体与 Part 1 宿主；诊断设时间上限。执行顺序再调整：诊断只依赖开发子集原生运行（E0a），Part 2 全量运行（E0）及其数据闸门与诊断并行。见下文 §二A–二C 与 §四；与旧文冲突处以这些小节为准。
+再次调整（D025，用户要求写入）：主方向改为 §〇 的特征层上采样，跟进 AnomalyDINO 提出的后续方向；原后处理主方向（§二–§二C）降为对照与回退方案。与 §一–§二C 冲突处以 §〇 和 §四 为准。
 
-**建议主方向：正常数据校准的局部异常证据保留，作用于 map → image score → 决策三层。备选：来源可追踪的参考增强准入。**
-这是研究优先级，不是已经验证的新算法。两个核心假设均为 `OUR_HYPOTHESIS / UNVERIFIED`；实际实验为 `NOT_RUN`。先诊断问题与强简单控制，再决定具体模块。旧旋转主线不自动恢复，旧 GPU 配额/配置也不构成本轮执行授权。
+**当前主方向：特征层上采样，跟进 AnomalyDINO 后续方向（§〇）。对照与回退：正常数据校准的局部证据保留（§二–§二C）。备选：来源可追踪的参考增强准入（DEFERRED）。**
+这是研究优先级，不是已经验证的新算法。三个核心假设（LR-H04/H05/H06）均为 `OUR_HYPOTHESIS / UNVERIFIED`；实际实验为 `NOT_RUN`。先诊断问题与强简单控制，再决定具体模块。旧旋转主线不自动恢复，旧 GPU 配额/配置也不构成本轮执行授权。
 
-## 一、为什么这样选
+## 〇、当前主方向：特征层上采样（跟进 AnomalyDINO 后续方向）
+
+### 依据：先来自课程必读论文
+
+| 证据 | 原文要点 | 对本方向的作用 |
+|---|---|---|
+| LR-AD06 | AnomalyDINO 作者在后续方向中提出：把简单 upsampling + smoothing 换成 FeatUp 等方法，并说明尚不知能否改善检测与定位 | 本方向就是跟进这个开放问题，报告中按此定位 |
+| LR-AD05 | 同文：672 比 448 的定位优势在 VisA 更明显，作者归因于更小的异常区域（更小的有效 patch size 有益） | 小缺陷受 token 粒度限制的直接动机；也给出最强简单对照 |
+| LR-AD07 | 同文：448 是性能与时间的最好折中，更高分辨率可得更高 AUROC | 必须计算量对齐地比较 |
+| LR-M204, LR-M203 | MVTec AD 2：提高输入尺寸可使 AU-PRO_0.05 约翻倍，但时间与内存增加一个数量级以上；呼吁研究高效的 tiling / multi-scale | 效率是主指标之一，不是附带 |
+| LR-PC05 | PatchCore：局部邻域聚合不损失空间分辨率；增大 stride 降低分辨率并降低性能 | 特征空间分辨率是检索式方法的关键变量 |
+| LR-DI04 | DINOv2：密集评测中 token 经双线性上采样，+ms 另用更大分辨率与多尺度 TTA | 双线性上采样即基线 |
+
+课程外近邻只用来划定新颖性边界，见 [direction_neighbor_screening.json](direction_neighbor_screening.json) 的 `feature_upsampling_screening`。其中 FBFT 讨论部分同样把 FeatUp 列为未来方向；TinyAD、DCP-SFR、HiAD、MRF-AD、Tiled Ensemble、Fast-ZSAD 已覆盖小缺陷动机、高分辨率 / 切块、由粗到细细化与自适应计算。它们没有本地哈希全文，未写入证据台账。
+
+### 假设与干预点
+
+**LR-H06：** 在 few-shot 检索式 AD 中，用特征层上采样（FeatUp / AnyUp 等）替换简单上采样，或可在计算量对齐时恢复小于 token 的缺陷证据，而不把缺陷“补”成正常。现在没有项目实验支持这一假设。
+
+干预点在冻结 backbone 的 patch tokens 与最近邻打分之间：reference bank 与 query 用同一种加密操作，之后沿用原生打分、聚合与后处理。不训练 backbone，不改打分规则；上采样器只用公开预训练权重，不在目标数据上训练。
+
+### 对照臂（同一编码缓存，看结果前冻结）
+
+| arm | 操作 | 作用 |
+|---|---|---|
+| A0 native | 原版 448 输入，token 网格打分后 bilinear + σ4 | 基线 |
+| A1 bilinear-feature | patch 特征先双线性 ×2，再打分 | 区分“网格变密”与“上采样器学到的细节” |
+| A2 shift-stitch ×2 | 输入平移 0 / 7 px（x、y 组合，共 4 次前向）后交错 | 无学习的真实亚 token 证据；4 倍编码 |
+| A3 learned upsampler | FeatUp / AnyUp / JAFAR / LoftUp 中有可用权重者，×2（必要时 ×4） | 主干预 |
+| A4 higher resolution | 672 与约 896 输入，至少一档与 A2 / A3 计算量对齐 | 最强简单对照 [LR-AD05, LR-M204] |
+| A5 best map control | spatial_cpu_prep 七个固定控制中开发集最好者 | 后处理对照（原主方向） |
+
+所有 arm 报告 memory bank 大小、特征提取 / 打分时间与峰值显存。加密后 bank 约 ×4，最近邻成本随之上升；另设一个把 bank 子采样到与 A0 同规模的对照（PatchCore 式 coreset [LR-PC01]），以区分“更密”与“更大 bank”。
+
+### 评估、宿主与预算
+
+- **指标**：课程规定指标全部保留；另按缺陷大小报告累积四分位 AUPRO@30% / @5% 与鲁棒性 ρ（借用 FBFT 的定义并引用），在原分辨率 GT 上计算，不做 center crop。组件另按 token 足迹分组（≤1 token、1–4、>4）。AD 原生 image score 为 native grid top1%，加密后在加密 grid 上用同一规则计算，并在表中标明。
+- **宿主**：AD（DINOv2 ViT-S/14）与 AC（CLIP ViT-L/14-336，逐层 local features）为开发宿主。AC 的局部图来自多层与 DPAM，加密需在每个所用层上进行，成本单列。PatchCore 在上采样器支持 CNN 特征时作冻结迁移候选。Part 1 模板差分 / AE 没有 ViT patch 特征，只作 baseline，不作本方向宿主。
+- **预算**：加密本身不使用额外目标正常图，主方法天然属于 strict-K；阈值与 FPR 仍按“K reference +32 calibration”轨。上采样器的预训练数据属于外部辅助数据，与 AC 的辅助监督一样单列披露。
+
+### 诊断与 go / no-go（E1，只用 E0a）
+
+E1 的问题改为“证据丢在哪一层”：对每个缺陷组件，比较 native grid、平滑前 U 与平滑后 V 上的组件内响应与正常背景分位，按 token 足迹分组；现有 `spatial/geometry.py` 已记录 native fractional occupancy。
+
+- **GO（进入 E2）**：两宿主各至少 5 个 ≤1 token 足迹的组件、覆盖至少两类，在 native grid 上已与正常背景不可分。损失发生在特征层，特征层加密有依据。
+- **PIVOT**：native grid 上有信号、主要损失发生在平滑，转 §二 的后处理对照方案（及 §二A 决策层）。
+- **GO 不等于上采样有效**：E2 必须在计算量对齐时赢 A4 才称收益；赢不了时写成精度 / 效率权衡分析或负结果，课程接受。
+- **时间上限**：仍为 3 个工作日（证据定位 2 天、后处理对照 1 天），到期给出 GO / PIVOT / NO-GO 并记入 DECISIONS。
+
+### 风险与不能声称的内容
+
+- 上采样器对 DINOv2 ViT-S/14 与 CLIP ViT-L/14-336 是否有可用权重、许可证是否允许，均 `NOT_CHECKED`；AnyUp 声称不需按编码器重训，是首选核对对象。
+- 上采样器在自然图像上训练、目标是保持语义，可能把细小异常平滑掉；这正是要测的问题，E2 另比较 GT 组件处 A2 与 A3 的特征差异。
+- 平移输入可能与 DINOv2 的位置嵌入伪影相互作用（DVT 已报告网格伪影），需检查 A2 的正常图误报。
+- 不能声称“首个高分辨率 AD”“首个由粗到细细化”或“首个通用插件”。可声称的范围：在 few-shot 检索式 AD 中，按计算量对齐、按缺陷大小分层，系统检验 AnomalyDINO 提出的开放方向。
+
+## 一、原主备选择理由（D021，保留作记录）
 
 | 比较项 | 主方向：局部证据保留 | 备选：参考增强准入 |
 |---|---|---|
@@ -21,7 +78,9 @@
 
 不优先再做 prompt / adapter 堆叠、DINO+CLIP 融合或一般图传播：AA-CLIP / AdaptCLIP / TokenCLIP、ReMP / WinCLIP+ / APRIL-GAN、MuSc / SPDL 已有密集近邻；额外权重、训练和预算也增加归因困难。[LR-AA01, LR-AT01, LR-TK01, LR-RM03, LR-WC01, LR-AP01, LR-MS02, LR-SP01–04]
 
-## 二、主方向：正常校准的局部异常证据保留
+## 二、对照与回退方案：正常校准的局部异常证据保留（原主方向）
+
+D025 起本节不再是主方向：其七个固定控制作为 §〇 的 A5 对照；E1 判为 PIVOT（损失主要发生在平滑而非特征层）时，按本节与 §二A–二C 继续。下文保留原设计，以便回退时直接使用。
 
 ### 假设与可研究的操作
 
@@ -107,6 +166,8 @@ LOO 的 K−1 bank 比 K bank 小，正常分数偏高、阈值偏保守；必�
 
 ## 二C、宿主扩展：Part 1 方法作为迁移宿主
 
+本节只适用于回退方案；§〇 主方向的宿主见 §〇“评估、宿主与预算”。
+
 | 宿主 | U（处理前） | V（原 pipeline 输出） | 原生 image score | 角色 |
 |---|---|---|---|---|
 | AnomalyDINO | 插值后未平滑 | 原版 Gaussian 后 | native grid top1% | 开发 |
@@ -155,12 +216,12 @@ LOO 的 K−1 bank 比 K bank 小，正常分数偏高、阈值偏保守；必�
 
 | 步骤 | 内容 | 前置条件 | 产出 |
 |---|---|---|---|
-| E0a | 开发子集原生运行：4 类（pcb1 / macaroni1 / capsules / cashew）的 96 开发 query 与 128 校准图；AD K=4 / seed17（原版旋转），另对这 4 张 reference 做 leave-one-out 评分供 strict-K 轨；AC 一次（0 reference） | GPU 授权；runner 接线到 `spatial/stages.py`；原生一致性 smoke 通过 | 开发子集的 native / prepost / post maps、原生 image score；LOO 正常分数；编码时间与峰值显存 |
+| E0a | 开发子集原生运行：4 类（pcb1 / macaroni1 / capsules / cashew）的 96 开发 query 与 128 校准图；AD K=4 / seed17（原版旋转），另对这 4 张 reference 做 leave-one-out 评分供 strict-K 轨；AC 一次（0 reference）。同时缓存 AD 与 AC 的 native patch tokens（reference 与 query，AC 为所用各层），供 E2 离线加密 | GPU 授权；runner 接线到 `spatial/stages.py`；原生一致性 smoke 通过 | 开发子集的 native / prepost / post maps、原生 image score、native patch tokens；LOO 正常分数；编码时间与峰值显存 |
 | E0 | Part 2 全量原生运行：AD 12 类 × K∈{1,2,4,8} × seeds{17,29,43}；AC 12 类各一次（0 reference）。query 特征与 K 无关，只提取一次并缓存；reference 按 K / seed 提取。与 E1 并行 | GPU 授权；下方 E0 数据闸门两项；与 E0a 相同的 runner 与一致性检查 | 12 类 test 图与正常校准图的原生 image score 和 maps；特征提取 / 评分时间、峰值显存、memory-bank 大小。全分辨率 U / V 导出量大，导出范围按存储预算在 E0 授权时确定，至少覆盖 E3 要评估的配置 |
-| E0′ | Part 1 模板差分与 AE 实现，导出同样的 U / V 阶段 | AE 训练授权与训练预算登记 | Part 1 baseline 结果；§二C 迁移宿主 |
-| E1 | 主方向开发诊断，只用 E0a 的 4 类 96 开发 query 与 128 校准图；L1 → L2 / L3 | 只依赖 E0a 缓存；时间上限 3 个工作日 | GO / PIVOT / NO-GO 记录 |
-| E2 | GO 时设计候选并在开发集上与固定对照比较；+32 轨与 strict-K 轨并列 | E1 = GO | 冻结的算法与超参数 |
-| E3 | 冻结规则迁移到 Part 1 宿主与 PatchCore；再在 confirmation 上一次性评估 | E2 冻结；confirmation 评估授权 | 迁移与独立确认结果；≥20 FP/FN 分类 |
+| E0′ | Part 1 模板差分与 AE 实现，导出同样的 U / V 阶段 | AE 训练授权与训练预算登记 | Part 1 baseline 结果；只在回退方案中作 §二C 迁移宿主 |
+| E1 | 证据丢失定位（§〇），只用 E0a 的 4 类 96 开发 query 与 128 校准图；后处理对照为辅 | 只依赖 E0a 缓存；时间上限 3 个工作日 | GO / PIVOT / NO-GO 记录 |
+| E2 | GO 时在开发集上跑 §〇 的 A0–A5 及同规模 bank 对照，冻结上采样器选择与倍率；PIVOT 时按 §二 回退方案设计候选 | E1 结论；上采样器权重与许可证核对通过；A2 / A4 的额外编码需 GPU 授权 | 冻结的方法与超参数；开发集计算量对齐对照表 |
+| E3 | 冻结后迁移到 PatchCore（若适用），再在 confirmation 上一次性评估；Part 1 方法只作 baseline | E2 冻结；confirmation 评估授权 | 迁移与独立确认结果；按缺陷大小分层的结果；≥20 FP/FN 分类 |
 
 E0 全量结果中 4 个开发类的 AD K=4 / seed17 与 AC 行，应与 E0a 逐值一致（同 runner、同权重、同几何）；不一致时先查原因，不混用两次运行的缓存。E1 期间 E0 只产出原生 baseline，插件诊断不读取 E0 中开发子集以外的逐图结果。
 
@@ -174,6 +235,6 @@ E0 全量结果中 4 个开发类的 AD K=4 / seed17 与 AC 行，应与 E0a 逐
 
 本轮已完成：22篇证据交叉检查、相邻工作的补充检索、现有接口静态定位、数据预算回核、主备选择、对照/测量/停止条件的文档化。没有生成真实特征、maps、GPU脚本或候选算法实现；没有重分配/解码任何图片，没有新增模型权重。
 
-后续用户已授权的CPU准备：阶段输出、GT几何、固定简单基线与报表字段已经补齐，见[CPU交接](../spatial_cpu_prep/README.md)。PR-Net本地未找到全文后按用户指示跳过，仅保留[预览级重叠审查](prnet_overlap.md)；精确新颖性仍未排除。备选增强近邻全文/代码尚未补读。现有接口仍未覆盖PatchCore/SubspaceAD，也未覆盖 Part 1 宿主、L2 readout、L3 决策层和 strict-K 的 LOO 统计；这些都只是本文的设计，不能把设计接口说成实现完成。
+后续用户已授权的CPU准备：阶段输出、GT几何、固定简单基线与报表字段已经补齐，见[CPU交接](../spatial_cpu_prep/README.md)。PR-Net本地未找到全文后按用户指示跳过，仅保留[预览级重叠审查](prnet_overlap.md)；精确新颖性仍未排除。备选增强近邻全文/代码尚未补读。现有接口仍未覆盖PatchCore/SubspaceAD，也未覆盖 native patch token 缓存、§〇 的 A1–A4 加密臂、Part 1 宿主、L2 readout、L3 决策层和 strict-K 的 LOO 统计；这些都只是本文的设计，不能把设计接口说成实现完成。
 
 未来收到明确 GPU 命令后，先审核指定主机、平台依赖、原生路径数值一致性、逐模型编码次数/文本编码/峰值显存/时间预算，再给受限诊断执行；任何旧 runner、旧600/608张预算或命令模板都不自动启动/扩展。首轮即 E0a 开发子集原生缓存与简单控制，暂不运行新插件；E0 全量另等数据闸门，AE 训练另等 E0′ 授权。E0 数据闸门获批前，独立confirmation继续封存。

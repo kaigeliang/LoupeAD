@@ -10,6 +10,7 @@ MVTec AD、PaDiM、PatchCore、DRAEM、CutPaste、DINOv2、AnomalyCLIP、Anomaly
 用户最新要求已授权选择主方向/备选并设计最小诊断；建议优先级见 `research/outputs/literature_review/direction_selection.md`。优先级不等于机制成立或运行授权，当前仍不实现候选算法、不启动 GPU。
 随后授权补齐阶段导出、固定简单基线与评估接口，用合成数据做CPU检查；输出 `research/outputs/spatial_cpu_prep/`，不修改旧固定源码/资产回执。PR-Net本地未找到全文时按用户指示跳过全文审读，只记录公开预览支持的重叠与未知项。
 最新用户要求只调整研究设计（D023/D024）：插件扩展为 map / image readout / OK-NG-UNCERTAIN 三层，增加 strict-K 轨与 Part 1 迁移宿主；诊断 E1 只依赖开发子集原生运行 E0a，设3个工作日上限；Part 2 全量 E0 与其数据闸门并行。E0a / E0 / AE 训练 / confirmation 解码都仍需用户逐项明确授权。
+随后 D025 把主方向改为特征层上采样，跟进 AnomalyDINO 后续方向（direction_selection.md §〇），后处理降为对照与回退；上采样器权重核对只限静态查看，下载大权重、运行加密臂仍需授权。
 旧三模型/扩模型/旋转主方向计划已归档，不自动恢复执行。
 
 ## 权限边界

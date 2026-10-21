@@ -56,6 +56,14 @@ E0a 包含 AD K=4/seed17 与4张 reference 的 LOO 评分、AC 一次；E0 全�
 开发集上 L2/L3 只判断“无明显损害、方向一致”，正式结论留到 E3；L1 逐组件分析是 E1 的主要依据。
 README、RESEARCH_SCOPE、CODEX_START、AGENTS、research/outputs/README 的状态描述同步到 D023/D024。仍无 GPU、训练、解码授权，没有实现或运行任何内容。
 
+## 2026-10-21 · D025：主方向改为特征层上采样，跟进 AnomalyDINO 后续方向
+
+用户要求：按跟进 AnomalyDINO 后续方向的定位，把特征层上采样写进计划，把读到的证据写进证据台账与近邻表，后处理降为对照。
+原因：用户希望干预进入模型而非只做后处理；针对性查重显示小缺陷动机、高分辨率 / 切块、由粗到细细化已被 FBFT、TinyAD、DCP-SFR、HiAD、MRF-AD、Tiled Ensemble、Fast-ZSAD 等覆盖，剩余空白是把特征上采样器接入 few-shot 检索式 AD。课程必读的 AnomalyDINO 已把“用 FeatUp 替换简单 upsampling + smoothing”列为后续方向（LR-AD06），并把 VisA 上 672 优于 448 归因于小异常区域（LR-AD05）。
+设计：在冻结 backbone 的 patch tokens 与最近邻打分之间加密特征；A0–A5 对照（native、bilinear 特征、shift-stitch×2、上采样器、672/≈896 输入、最佳后处理控制）加同规模 bank 对照；须在计算量对齐时赢更高分辨率输入才称收益。宿主为 AD 与 AC；PatchCore 视上采样器支持作冻结迁移；Part 1 方法只作 baseline。E1 改为证据丢失定位，PIVOT 时回退到后处理方案。
+证据：课程四篇新增 LR-AD05–07、LR-M204、LR-PC05、LR-DI04 与假设 LR-H06，DINOv2 阅读页补 p.15。FBFT、TinyAD 等没有本地哈希全文，按台账规则记入 direction_neighbor_screening.json 的 feature_upsampling_screening，未入台账。检索时 WebSearch 与 shell 网络不可用，经浏览器完成，以摘要为主，非穷尽。
+未决：上采样器权重与许可证未核对；TinyAD 论文未找到。本决策不构成 GPU、训练、下载或解码授权，没有实现或运行任何内容。
+
 ## 不变的约束
 
 GPU 推理等用户新命令，不真实 encoder forward、不训练、不补训缺失权重、不扩大 confirmation。
