@@ -22,6 +22,9 @@ def array(row):
 
 
 def select():
+    previous=OUT/'failure_cases.json'
+    if previous.exists() and any(r.get('review_status')=='VISUALLY_REVIEWED' for r in read(previous)['cases']):
+        raise RuntimeError('Reviewed cases preserved; do not overwrite review notes when resuming reporting. Run only the remaining stages.')
     p,m=protocol();rows=read(OUT/'predictions.json');components=read(OUT/'original_components.json')
     errors=[r for r in rows if r['configuration'] in IDS and r['result'] in ['FP','FN']]
     for r in errors:r['normalized_operating_margin']=abs(r['score']-r['threshold'])/max(abs(r['threshold']),1e-12)
@@ -101,7 +104,8 @@ def render():
             for ax in axs[:4]:ax.axis('off')
             if row['configuration']!='ac_common448':axs[4].axis('off')
         fig.suptitle('Post-hoc FP/FN audit — '+('VISUALLY REVIEWED' if all(r['review_status']=='VISUALLY_REVIEWED' for r in subset) else 'PENDING VISUAL REVIEW'),fontsize=12)
-        fig.tight_layout();fig.savefig(folder/f'failure_page_{page+1:02d}.png',dpi=180);plt.close(fig)
+        fig.text(.5,.004,'Images/GT: VisA (Zou et al., SPot-the-Difference, ECCV2022), CC BY4.0. Maps/diagnostics: this experiment.',ha='center',fontsize=8)
+        fig.tight_layout(rect=(0,.015,1,1));fig.savefig(folder/f'failure_page_{page+1:02d}.png',dpi=180);plt.close(fig)
     # Same six deterministic anomaly images, all primary methods, no best-case search.
     p,m=protocol();rows=read(OUT/'predictions.json');lookup={(r['configuration'],r['image']):r for r in rows};by_image={s['image']:s for s in m['samples']}
     fig,axes=plt.subplots(6,6,figsize=(15,15))
@@ -111,7 +115,7 @@ def render():
         for ax,cid in zip(axs[2:],IDS):
             row=lookup[cid,image];ax.imshow(array(row)/max(row['map_threshold'],1e-12),cmap='inferno',vmin=0,vmax=2);ax.set_title(f'{SHORT[cid]}\n{row["result"]}: {row["score"]:.3f}/{row["threshold"]:.3f}',fontsize=8)
         for ax in axs:ax.axis('off')
-    fig.suptitle('First official anomaly ID per class — same images, common448, normal-threshold-scaled maps');fig.tight_layout();fig.savefig(OUT/'figures/six_class_qualitative.png',dpi=180);plt.close(fig)
+    fig.suptitle('First official anomaly ID per class — same images, common448, normal-threshold-scaled maps');fig.text(.5,.005,'Images/GT: VisA (Zou et al., SPot-the-Difference, ECCV2022), CC BY4.0. Maps: this experiment.',ha='center',fontsize=9);fig.tight_layout(rect=(0,.015,1,1));fig.savefig(OUT/'figures/six_class_qualitative.png',dpi=180);plt.close(fig)
 
 
 if __name__=='__main__':

@@ -62,7 +62,7 @@ def main():
 
 指标为百分数，六类等权macro mean。只有AD的±表示三次随机参考选择的sample SD（ddof1），先按类平均再跨seed统计；其他方法是固定配置单次结果。AE使用2261张正常fit图及384张正常validation图，不是K-shot同预算。模板固定K4/seed17；AD K4的主表平均seeds17/29/43。AC使用MVTec辅助监督训练的prompt，目标reference=0；其FPR/Recall阈值轨额外使用每类100张目标正常校准图，不能称为完全target-data-free部署。
 
-所有方法每类用100张互斥正常校准图的第96顺位分数定阈值，严格score>threshold为NG。FPR与Recall是该固定阈值下的实际测试结果，5%是校准目标。逐类Wilson区间、阈值、FP/FN计数在 [完整类别表](tables/per_class_all_configurations.csv) 与 [误差/全局局部表](tables/error_counts_and_global_local.csv)。主表LaTeX为 [primary_comparison.tex](tables/primary_comparison.tex)。
+所有方法每类用100张互斥正常校准图的第96顺位分数定阈值，严格score>threshold为NG。FPR与Recall是该固定阈值下的实际测试结果，5%是校准目标。逐类Wilson区间、阈值、FP/FN计数在 [完整类别表](tables/per_class_all_configurations.csv) 与 [误差/全局局部表](tables/error_counts_and_global_local.csv)。主表LaTeX为 [primary_comparison.tex](tables/primary_comparison.tex)。最终结果解释见 [RESULT_INTERPRETATION.md](RESULT_INTERPRETATION.md)。
 
 ## Shot稳定性与原生设置
 
@@ -70,7 +70,7 @@ def main():
 
 {ac_table}
 
-共同448是统一bilinear square RGB帧；AD原生轨是bicubic短边448/crop-to14，AC原生轨是bicubic square518，统一映射到448评估。原生轨包含几何、插值、token数及算力差异，不能从其差值单独推断某个组件的因果作用。随机参考嵌套无放回；更多参考使同一query的nearest-normal距离不增，但排序指标、校准阈值及固定点Recall不保证单调。原始逐seed结果和逐类mean/std保留在tables/中。
+共同448是统一bilinear square RGB帧；AD原生轨是bicubic短边448/crop-to14，AC原生轨是bicubic square518，统一映射到448评估。AD原生map在原图大小上做sigma4平滑后再到448，AC原生在518上平滑后再到448；主轨sigma4在448上进行。原生轨包含几何、插值、token数、平滑尺度及算力差异，不能从其差值单独推断某个组件的因果作用。随机参考嵌套无放回；更多参考使同一query的nearest-normal距离不增，但排序指标、校准阈值及固定点Recall不保证单调。原始逐seed结果和逐类mean/std保留在tables/中。
 
 ![AD shot curves](figures/ad_shot_curves.png)
 

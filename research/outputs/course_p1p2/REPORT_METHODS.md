@@ -22,7 +22,7 @@ The current official-test benchmark contains 48 images previously used in a labe
 
 ## Common preprocessing and native supplemental tracks
 
-For the primary comparison, all methods receive the same bilinearly resized 448x448 RGB frame. Backbone-specific input normalization is retained. Official binary ground-truth masks are resized with nearest-neighbour interpolation to 448x448. We additionally evaluate AnomalyDINO at its official bicubic short-edge448/crop-to-patch14 geometry and AnomalyCLIP at its official bicubic square518 geometry. Their output maps are mapped to the common448 evaluation frame. Native tracks are reported separately because image geometry, interpolation, token count and computation differ; they do not establish an equal-input causal comparison.
+For the primary comparison, all methods receive the same bilinearly resized 448x448 RGB frame. Backbone-specific input normalization is retained. Official binary ground-truth masks are resized with nearest-neighbour interpolation to 448x448. We additionally evaluate AnomalyDINO at its official bicubic short-edge448/crop-to-patch14 geometry and AnomalyCLIP at its official bicubic square518 geometry. Their output maps are mapped to the common448 evaluation frame. For AD native postprocessing, the patch map is resized to the original image size, smoothed with sigma4 original-image pixels, then resized to448; AC native smoothing uses sigma4 on518 before resizing to448. Primary smoothing uses sigma4 on448. Native tracks are reported separately because image geometry, interpolation, token count, smoothing scale and computation differ; they do not establish an equal-input causal comparison.
 
 ## Part 1: classical normality models
 

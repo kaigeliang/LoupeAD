@@ -61,7 +61,9 @@ The equivalent individual stages, useful for resuming a failed reporting stage:
 "$TASK_PYTHON" scripts/course/failure_gallery.py render
 "$TASK_PYTHON" scripts/course/collect_receipts.py
 "$TASK_PYTHON" scripts/course/verify_results.py
-# Only after specific visual review notes, REPORT_READY.md and all final QA:
+# Only after specific visual review notes and a bound visual_review_receipt.json:
+"$TASK_PYTHON" scripts/course/write_report.py
+# After the complete report pack is reviewed:
 "$TASK_PYTHON" scripts/course/verify_results.py --final
 ```
 
@@ -69,7 +71,7 @@ Timing uses batch1, two warmup images, eight fixed evenly spaced test IDs per cl
 
 Image ranking is exact. Pixel metrics use 65536 bins with a 131072-bin sensitivity check (not a formal error bound); AUPRO is equal-weight 8-connected regions with normalized .05 and .30 FPR limits. The original-mask audit records components disappearing after nearest448 resize; supplementary original-resolution component sensitivity preserves those component identities. Normal-only thresholds use the ceil((n+1)(1-alpha)) order statistic and strict score>threshold, with observed test FPR/recall and Wilson intervals.
 
-The gallery selects 20 distinct FP/FN images for class/method coverage and large relative operating margins. Suggested categories are observations, not verified causal mechanisms. Inspect every example, record specific review notes, and retain ambiguous cases; these are explanatory examples rather than estimates of failure prevalence. The deterministic six-class comparison uses the first official anomaly ID per class. Synthetic lighting/translation stress is separately predeclared and never tunes the baseline or clean calibration thresholds.
+Do not rerun gallery selection over reviewed cases: the script preserves existing review notes and asks you to resume only the remaining reporting stages. The gallery selects 20 distinct FP/FN images for class/method coverage and large relative operating margins. Suggested categories are observations, not verified causal mechanisms. Inspect every example, record specific review notes, and retain ambiguous cases; these are explanatory examples rather than estimates of failure prevalence. The deterministic six-class comparison uses the first official anomaly ID per class. Synthetic lighting/translation stress is separately predeclared and never tunes the baseline or clean calibration thresholds.
 
 ## Citations and permissions
 

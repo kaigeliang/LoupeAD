@@ -102,7 +102,7 @@ def verify(final=False):
             assert row['result']==value['result'] and abs(float(row['score'])-value['score'])<1e-12
         with gzip.open(OUT/'tables/original_component_sensitivity.csv.gz','rt',newline='') as f:
             original_rows=list(csv.DictReader(f))
-        assert len(original_rows)==sum(read(OUT/'mask_resolution_audit.json')['totals']['original_regions'] for _ in configs)
+        assert len(original_rows)==read(OUT/'mask_resolution_audit.json')['totals']['original_regions']*len(configs)
         for name in ['template_common448','template_noalign_common448','ae_common448','ad_common448','ad_native_ad448','ac_common448','ac_native_ac518']:
             bench=read(RUN/f'benchmark_{name}.json');assert bench['status']=='COMPLETE' and bench['protocol_sha256']==sha(PROTOCOL)
             expected=24 if name.startswith('ad_') else 6;assert len(bench['results'])==expected
