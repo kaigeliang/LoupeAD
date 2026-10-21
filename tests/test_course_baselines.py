@@ -1,0 +1,63 @@
+import json
+from pathlib import Path
+import numpy as np
+import pytest
+from sklearn.metrics import roc_auc_score,average_precision_score
+from research.course.metrics import threshold,PixelHistogram
+from research.course.models import ConvAE
+
+
+def test_normal_order_threshold_has_declared_rank():
+    # n=100, alpha=.05 -> 96th order statistic, strict > leaves 4/100.
+    normal=np.arange(100,dtype=float)
+    t=threshold(normal)
+    assert t==95 and (normal>t).sum()==4
+    with pytest.raises(ValueError):threshold([1,2],.05)
+
+
+def test_pixel_metrics_match_independent_ranking_oracles_with_ties():
+    scores=np.array([[.1,.3,.7,.9],[.1,.3,.7,.9]])
+    gt=np.array([[0,0,1,1],[0,1,0,1]],dtype=bool)
+    metric=PixelHistogram(0,1,65536);metric.add(scores,gt);r=metric.result()
+    assert abs(r['pixel_auroc']-roc_auc_score(gt.ravel(),scores.ravel()))<1e-12
+    assert abs(r['pixel_ap']-average_precision_score(gt.ravel(),scores.ravel()))<1e-12
+
+
+def test_perfect_localization_has_unit_pro_even_with_zero_fpr_vertical_segment():
+    gt=np.zeros((8,8),bool);gt[1,1]=1;gt[5:7,5:7]=1
+    h=PixelHistogram(0,1);h.add(gt.astype(float),gt);r=h.result()
+    assert r['regions']==2
+    assert abs(r['aupro_005']-1)<1e-12 and abs(r['aupro_030']-1)<1e-12
+
+
+def test_manifest_disjoint_and_nested_reference_budgets():
+    root=Path(__file__).resolve().parents[1]
+    m=json.loads((root/'research/outputs/course_p1p2/manifest.json').read_text())
+    for cls,s in m['classes'].items():
+        pools=[set(s[x]) for x in ['train','validation','calibration','test']]
+        assert sum(map(len,pools))==len(set.union(*pools))
+        assert len(s['calibration'])==100 and len(s['validation'])==64
+        for seed,refs in s['references'].items():
+            for k in [1,2,4,8]:
+                assert len(refs[str(k)])==k and set(refs[str(k)])<=set(s['train'])
+                assert refs[str(k)]==refs['8'][:k]
+
+
+def test_reconstruction_baseline_preserves_spatial_frame():
+    import torch
+    model=ConvAE().eval()
+    with torch.no_grad():y=model(torch.zeros(1,3,448,448))
+    assert y.shape==(1,3,448,448) and torch.isfinite(y).all()
+
+
+def test_registration_warps_reference_into_query_frame():
+    import cv2
+    from research.course.models import align_template
+    rng=np.random.default_rng(18)
+    ref=np.zeros((448,448,3),np.float32)
+    ref[80:340,100:320]=rng.random((260,220,3),dtype=np.float32)
+    ref=cv2.GaussianBlur(ref,(11,11),2)
+    query=cv2.warpAffine(ref,np.array([[1,0,10],[0,1,-6]],np.float32),(448,448),borderMode=cv2.BORDER_REFLECT_101)
+    aligned,rho,warp,failure=align_template(ref,query)
+    assert failure is None
+    assert np.mean((aligned-query)**2)<.05*np.mean((ref-query)**2)

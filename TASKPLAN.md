@@ -1,5 +1,11 @@
 # TASKPLAN
 
+## 持续执行目标（D031，2026-10-22）
+
+在新服务器完成Part 1配准/差分与normal-only AE、Part 2 AD六类四shot三seed及AC对照，生成可写报告的完整指标、均值/标准差、效率、图和至少20个已审查FP/FN，适时推送。当前协议已冻结：research/course/protocol.json；六类manifest位于research/outputs/course_p1p2/manifest.json。960官方测试图；每类100正常校准、64正常验证，AE正常训练共2261图。主比较common448；原版AD448短边与AC518单列，披露几何差异。
+
+当前阶段：环境和资产部署、完整runner与统一评估实现；尚无本轮正式结果。实现检查包括正常阈值秩、像素指标独立oracle、PRO积分、数据预算/分区和AE几何。服务器外网慢，改用经哈希冻结的本地缓存传输；初次uv请求3.11.17不可用，已改为官方standalone3.11.14隔离解释器。后续完成接入/原生数值验证后才启动正式串行pipeline。完整完成条件见docs/REQUIRED_P1_P2.md；当前不会以准备/排队代替完成。
+
 更新：2026-10-22（D030）。当前优先完成课程Part 1、统一评估和Part 2；依据真实基线失败再选Part 3。用户已要求先整合并开始必做工作，本次首先完成计划整合与原件回核。
 
 已完成：22篇综述/CPU接口，以及D027四类AD单seed五臂pilot。尚未完成：课程六类全shot/seeds基线与Part 1；不得重置为“无任何代码/实验结果”，也不得把pilot当完整课程实验。

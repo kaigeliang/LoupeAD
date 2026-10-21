@@ -139,3 +139,13 @@ D028的NO_GO仅约束当前AD的M2接法，不能推出所有模型共享该失�
 原件本次全文提取并视觉查看pp.3–5，SHA与旧记录一致。课程允许替代roadmap，但当前选原推荐路线；AC在原件叫Zero-Shot Alternative，本组计划纳入，不能冒充原件独立强制评分条款。既有四类开发不等于课程六类；新manifest不覆盖旧数据分区或将开发图重标为独立确认。
 
 当前完成计划整合/原件核查；尚无新服务器模型环境、六类正式结果、AE训练或新GPU运行。本次未改报告/历史pins/归档，也未解码confirmation、同步Overleaf或提交/公开任何内容。详见docs/REQUIRED_P1_P2.md和TASKPLAN.md。
+
+## 2026-10-22 · D031：用户授权持续完成新服务器P1/P2与阶段推送
+
+目标原文：“在前面给的服务器上完成p1和2的所有内容并达到可以写进报告的标准 适时进行推送”。覆盖原有pilot以外的必要GPU推理、normal-only紧凑AE训练、六类数据与公开既定权重部署、完整评估/图表和当前分支推送。Part3、ReMP补训、发布/提交仍不属于此目标。
+
+冻结新六类协议与manifest：官方1cls.csv，训练/正常验证/正常校准/测试分离；每类100校准+64验证；AE训练总2261，测试960。AD四shot×三seed，random reference嵌套无放回，主轨统一448square；另保留官方AD短边448与AC518原生轨，禁止混称同分辨率。P1固定4正常模板和normal-onlyAE，正常验证MSE选checkpoint，测试标签不调参；AC披露辅助异常训练及独立global head，校准100图作为额外预算轨。
+
+目标包括完整课程官方测试评估所需图片/mask读取，旧confirmation文件仍受保护，旧开发sample保持已暴露身份；含它们的课程benchmark不可作为Part3独立确认。阈值finite-sample normal order statistic，FPR带Wilson区间；主图像指标精确，像素使用65536-bin streaming并与131072-bin核对（差异>0.001必须进一步审查），不冒充exact。三随机reference报告sample std。
+
+环境安装在用户目录，失败记录：系统venv缺ensurepip；初选uv旧版本无3.11.17资产，采用官方Python3.11.14 standalone；服务器外网慢，改传本地缓存并验SHA。旧报告、归档、pins和D027结果保留。本决策是授权与协议记录，不是实验效果或完成证明。
