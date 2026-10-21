@@ -1,0 +1,70 @@
+{
+  "status": "ENVIRONMENT_AND_REAL_NORMAL_SAMPLE_CHECKS_PASS_PIPELINE_RUNNING",
+  "date": "2026-10-22",
+  "python": "3.11.14",
+  "torch": "2.5.1+cu121",
+  "gpu": "RTX A6000 48GB",
+  "packages_checked": 63,
+  "pip_check": "all installed packages compatible",
+  "official_archive_sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+  "materialized_files": 4805,
+  "images": 4205,
+  "gt_masks": 600,
+  "initial_setup_failures": [
+    "system Python venv lacked ensurepip; isolated standalone Python used",
+    "uv0.9.7 has no Python3.11.17 asset; fixed at official3.11.14",
+    "server external downloads slow; stopped only our downloads and transferred existing hash-verified caches",
+    "first smoke attempted before raw materialization; failed before image forward; materialized assets then both real CUDA smokes passed"
+  ],
+  "smokes": {
+    "dino": {
+      "model": "dino",
+      "image": "candle/Data/Images/Normal/0410.JPG",
+      "protocol_sha256": "440a147db2604f0bd9a88a956db01bdebf27f9b2316ddb48da865c959fff4e26",
+      "manifest_sha256": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+      "gpu": "NVIDIA RTX A6000",
+      "torch": "2.5.1+cu121",
+      "features_shape": [
+        1024,
+        384
+      ],
+      "faiss_vs_torch_max_abs": 9.5367431640625e-07,
+      "status": "PASS",
+      "elapsed_seconds": 2.2146305450005457
+    },
+    "ac": {
+      "model": "ac",
+      "image": "candle/Data/Images/Normal/0410.JPG",
+      "protocol_sha256": "440a147db2604f0bd9a88a956db01bdebf27f9b2316ddb48da865c959fff4e26",
+      "manifest_sha256": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+      "gpu": "NVIDIA RTX A6000",
+      "torch": "2.5.1+cu121",
+      "global_shape": [
+        1,
+        768
+      ],
+      "patch_shapes": [
+        [
+          1,
+          1370,
+          768
+        ]
+      ],
+      "text_shape": [
+        1,
+        2,
+        768
+      ],
+      "normal_image_score": 0.9095639586448669,
+      "status": "PASS",
+      "elapsed_seconds": 12.204349913001352
+    }
+  },
+  "setup_files_sha256": {
+    "smoke_ac.json": "a6a8881abf5a7acda3af2e61aafbf9960dca439efb52825979489f96a343cd9f",
+    "environment.freeze.txt": "6cf2dd1f04b2238d532fad21f27b7dcd4cd5bd68f36900356b3576c93e904515",
+    "smoke_dino.json": "d5bbcb2eb8b41c9906c29a8b0444d1fb2f934b3a5c6790cb57a121e28fb79888"
+  },
+  "python_archive_sha256": "e261fdcf5ccaa48fa4c287122008375f74e4c1427367a66a1c22cb3c5cf5fa7b",
+  "protocol_and_efficacy": "960-image full benchmark not complete; no baseline performance claimed"
+}

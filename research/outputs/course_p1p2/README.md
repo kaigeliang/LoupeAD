@@ -1,6 +1,6 @@
 # Course Part 1 / Part 2 execution
 
-状态：PROTOCOL_FROZEN_IMPLEMENTATION_TESTED，正式推理/训练结果尚未生成；不能据此写效果结论。
+状态：FULL_PIPELINE_RUNNING。环境、DINO/AC真实正常样本与AE CUDA反向检查通过；模板差分六类已导出，AD全配置正在评分；完整指标、AE训练、成本/图与失败审查尚未完成，不能据此宣称课程基线完成。
 
 - 完整目标：六类VisA，经典配准/差分与normal-only卷积AE，AD四shot×三seed，AC对照，完整图像/像素指标、成本、图和至少20个分类审查FP/FN。
 - 冻结协议：`research/course/protocol.json`；本目录`manifest.json`是官方1cls split和固定正常数据分区/参考ID。
@@ -21,3 +21,5 @@ bash scripts/course/run_pipeline.sh
 ```
 
 pipeline和单阶段均可恢复：协议/ID不改变，已完成的原子导出记录可复用，AE保存正常val checkpoint与optimizer/RNG。检查实际tmux/PID、progress与完成回执，不能只依据lock文件判断运行状态。
+
+配准诊断元数据：若ecc_failure不为None，实际使用identity fallback；warp字段记录尝试的ECC变换，不应把该失败变换当作实际应用的变换。

@@ -91,6 +91,7 @@ class RGBDataset(torch.utils.data.Dataset):
 
 
 def run_ae(p,m):
+    torch.backends.cudnn.deterministic=True
     settings=p['ae'];cid=config_id('ae');start=time.monotonic()
     for cls,spec in m['classes'].items():
         folder=RUN/'ae'/cls;folder.mkdir(parents=True,exist_ok=True)
@@ -123,7 +124,7 @@ def run_ae(p,m):
                 save(folder/'learning_curve.json',history)
                 progress('ae_train',class_name=cls,epoch=epoch+1,train_mse=loss_sum/n,normal_val_mse=value,best_normal_val_mse=best,stale_epochs=stale)
                 if epoch+1>=settings['min_epochs'] and stale>=settings['patience']:break
-            save(folder/'training_complete.json',dict(status='COMPLETE',epochs=len(history),best_normal_validation_mse=best,training_images=len(spec['train']),validation_images=len(spec['validation']),wall_seconds=time.monotonic()-training_start,trainable_parameters=sum(x.numel() for x in model.parameters()),checkpoint_sha256=sha(best_path),selection='normal validation MSE; no test image/mask loaded'))
+            save(folder/'training_complete.json',dict(status='COMPLETE',epochs=len(history),best_normal_validation_mse=best,training_images=len(spec['train']),validation_images=len(spec['validation']),wall_seconds=time.monotonic()-training_start,trainable_parameters=sum(x.numel() for x in model.parameters()),checkpoint_sha256=sha(best_path),cudnn_deterministic=True,selection='normal validation MSE; no test image/mask loaded'))
         state=torch.load(best_path,map_location='cpu',weights_only=True);model.load_state_dict(state['model']);model.eval().requires_grad_(False)
         for i,s in enumerate(selected(m,cls)):
             if output_exists(cid,cls,s['image']):continue
