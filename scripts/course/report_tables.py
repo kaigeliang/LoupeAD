@@ -20,6 +20,7 @@ def main(partial=False):
     p,m=protocol();metrics=read(OUT/'metrics_by_class.json');summary=read(OUT/'summary.json');receipt=read(OUT/'evaluation_receipt.json')
     if not partial:assert receipt['status']=='ALL_CONFIGURATIONS_EVALUATED' and not receipt['binning_review_required']
     tables=OUT/'tables';figs=OUT/'figures';tables.mkdir(exist_ok=True);figs.mkdir(exist_ok=True)
+    pipeline_diagram(figs)
     # Full per-image/region metadata is retained on server; portable compressed
     # CSVs are tracked instead of very large pretty-printed JSON intermediates.
     for source,filename in [('predictions.json','per_image_predictions.csv.gz'),('original_components.json','original_component_sensitivity.csv.gz')]:
@@ -93,8 +94,37 @@ def main(partial=False):
         for ax,(cls,history) in zip(axes.flat,curves):
             ax.plot([r['epoch'] for r in history],[r['train_mse'] for r in history],label='Train (normal)');ax.plot([r['epoch'] for r in history],[r['validation_normal_mse'] for r in history],label='Validation (normal)');ax.set_title(cls);ax.set_yscale('log');ax.set_xlabel('Epoch');ax.set_ylabel('RGB MSE')
         axes[0,0].legend();fig.tight_layout();fig.savefig(figs/'ae_learning_curves.png');fig.savefig(figs/'ae_learning_curves.svg');plt.close(fig)
+    stress_figure(figs)
     metadata=dict(status='PARTIAL_TABLES' if partial else 'TABLES_GENERATED_AWAITING_FULL_ARTIFACT_QA',protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),rows=len(rows),per_class_rows=len(raw),files={str(path.relative_to(OUT)):sha(path) for folder in [tables,figs] for path in folder.iterdir() if path.is_file()})
     save(OUT/'table_generation_receipt.json',metadata)
+
+
+def pipeline_diagram(folder):
+    from matplotlib.patches import FancyBboxPatch
+    fig,ax=plt.subplots(figsize=(14,6));ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis('off')
+    lanes=[('Template\nbaseline','#235789',['Query + 4 normal\nreference images','Nearest template\n+ ECC alignment','RGB residual\n+ Gaussian sigma4','Top1% image score\n+ operating mask']),('Convolutional\nautoencoder','#a54800',['Query + ConvAE\nfit on normals','Normal-val\ncheckpoint','Reconstruction MSE\n+ Gaussian sigma4','Top1% image score\n+ pixel heatmap']),('AnomalyDINO','#21633e',['Query + K normal\nreference images','Frozen DINOv2\n+ 8-view bank','PCA query mask\n+ cosine 1NN','Native top1% score\n+ resized heatmap']),('AnomalyCLIP','#74408e',['Query + transferred\nnormal/abnormal prompts','Frozen CLIP\nwith DPAM','Global and local\ntext similarities','Global image score\n+ local heatmap'])]
+    for y,(title,color,nodes) in zip([.79,.57,.35,.13],lanes):
+        ax.text(.005,y+.075,title,color=color,fontsize=15,weight='bold',va='center')
+        for i,text in enumerate(nodes):
+            x=.20+i*.20
+            ax.add_patch(FancyBboxPatch((x,y),.18,.15,boxstyle='round,pad=0.008',edgecolor=color,facecolor=color+'12',linewidth=1.5))
+            ax.text(x+.09,y+.075,text,fontsize=12.5,ha='center',va='center')
+            if i<3:ax.annotate('',xy=(x+.195,y+.075),xytext=(x+.182,y+.075),arrowprops=dict(arrowstyle='->',color=color,lw=1.5))
+    ax.text(.5,.035,'Shared primary RGB frame: 448 x 448. Operating thresholds: 100 disjoint normal calibration images per class.',ha='center',fontsize=12)
+    fig.tight_layout();fig.savefig(folder/'baseline_pipeline.png',dpi=220,bbox_inches='tight');fig.savefig(folder/'baseline_pipeline.svg',bbox_inches='tight');plt.close(fig)
+
+
+def stress_figure(folder):
+    path=OUT/'p1_stress.json'
+    if not path.exists():return
+    data=read(path);methods=['template_common448','template_noalign_common448','ae_common448'];conditions=['clean','dim_070','bright_130','shift_12_m8'];lookup={(r['configuration'],r['condition']):r for r in data['summary']}
+    fig,ax=plt.subplots(figsize=(9,4.3));x=np.arange(4);width=.24
+    for i,(cid,title,color) in enumerate(zip(methods,['Template + ECC','Template, no alignment','Conv. AE'],['#235789','#7a7a7a','#a54800'])):
+        values=[lookup[cid,c] for c in conditions];means=np.array([v['fpr'] for v in values])*100
+        lower=means-np.array([v['wilson95'][0] for v in values])*100;upper=np.array([v['wilson95'][1] for v in values])*100-means
+        ax.bar(x+(i-1)*width,means,width,label=title,color=color,yerr=np.stack([lower,upper]),capsize=2)
+    ax.set_xticks(x,['Clean','Brightness x0.7','Brightness x1.3','Shift (+12,-8)px']);ax.set_ylabel('False-alarm rate on 48 normal images (%)');ax.set_ylim(0,100);ax.legend();ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+    fig.suptitle('Part 1: paired synthetic sensitivity at unchanged clean-normal thresholds');fig.tight_layout();fig.savefig(folder/'p1_normal_stress.png',dpi=220);fig.savefig(folder/'p1_normal_stress.svg');plt.close(fig)
 
 
 if __name__=='__main__':

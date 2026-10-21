@@ -4,7 +4,7 @@
 
 在新服务器完成Part 1配准/差分与normal-only AE、Part 2 AD六类四shot三seed及AC对照，生成可写报告的完整指标、均值/标准差、效率、图和至少20个已审查FP/FN，适时推送。当前协议已冻结：research/course/protocol.json；六类manifest位于research/outputs/course_p1p2/manifest.json。960官方测试图；每类100正常校准、64正常验证，AE正常训练共2261图。主比较common448；原版AD448短边与AC518单列，披露几何差异。
 
-当前阶段：环境63包兼容检查及DINO/AC真实GPU单样本、AE卷积CUDA反向检查通过；4805文件物化并验哈希。统一RGB缓存、模板差分及no-alignment六类评分完成；GPU pipeline已进入AD common448（PID/进度以远端实查为准）。后续AD原生轨、AC双轨、AE训练、指标/隔离成本/图和失败审查仍未完成。实现检查包括正常阈值秩、像素指标独立oracle、PRO积分、数据预算/分区和AE几何。服务器外网慢，改用经哈希冻结的本地缓存传输；初次uv请求3.11.17不可用，已改为官方standalone3.11.14隔离解释器。原生单样本数值验证通过后已启动正式串行pipeline。完整完成条件见docs/REQUIRED_P1_P2.md；当前不会以准备/排队代替完成。
+当前阶段（2026-10-22 03:13 实查）：RGB缓存、模板/ECC及no-alignment、AD common448/native_ad448全K/seed、AC common448/native_ac518、六类AE正常训练与全部预测已完成。CPU评估仍在运行，pipeline等待同一评估锁完成汇总。尚需全量指标核验、隔离效率测试、固定光照/位移敏感性、图和至少20个FP/FN逐例视觉审查及报告结果包。当前不以评分完成代替报告可用验收。
 
 更新：2026-10-22（D030）。当前优先完成课程Part 1、统一评估和Part 2；依据真实基线失败再选Part 3。用户已要求先整合并开始必做工作，本次首先完成计划整合与原件回核。
 
@@ -14,16 +14,16 @@
 
 | ID | 任务 | 状态/验收 |
 |---|---|---|
-| INT01 | 合并origin/main e46d168与研究分支、保护本地成果 | 本次整合；保留D027、22篇文献、旧pins与报告；逐文件哈希检查 |
+| INT01 | 合并origin/main e46d168与研究分支、保护本地成果 | DONE_PRESERVED；正常merge与保护快照，已有分支里程碑推送；最终哈希复核待收尾 |
 | R02 | PDF原件/六类类别键映射 | DONE_VERIFIED；2026-10-22回核SHA与pp.3–5；见docs/REQUIRED_P1_P2.md |
-| C01 | 新服务器接入与资源 | SSH验证通过；1×RTX A6000 48GB；Python运行环境尚未部署，未开始新实验 |
-| E1 | 六类课程manifest、normal-only训练/校准、K1/2/4/8与seeds17/29/43、旧开发/确认隔离 | NEXT；新协议不覆盖旧清单；不得把已用开发图重新标为独立确认 |
-| E2 | 统一image/pixel指标、区域积分限制、FPR、计时/显存与缓存协议 | PARTIAL_CPU_INTERFACE；已有接口和AD pilot评估可复用，须核对六类正式协议与全量指标成本 |
-| P1a | 配准/手工差分 | NOT_IMPLEMENTED；六类结果+配准/光照/纹理/结构失败分析 |
-| P1b | normal-only卷积autoencoder | NOT_IMPLEMENTED；正常数据预算/训练配置/checkpoint+六类结果；不训练新foundation模型或补ReMP权重 |
-| P2a | 官方路径单样本/小范围smoke | AD已有原生四类数值核查；新服务器环境待验证；AC真实路径NOT_RUN |
-| P2b | AD六类×K1/2/4/8×至少三次reference selection | NOT_RUN_FULL；72配置、逐类/总体mean±std与shot曲线 |
-| P2c | AC zero-shot对照 | NOT_RUN；官方checkpoint、全局/局部分支、native与受控几何差异披露 |
+| C01 | 新服务器接入与资源 | DONE_RUNTIME_VERIFIED；隔离Python3.11.14/63包兼容，1×A6000，setup回执与真实CUDA检查 |
+| E1 | 六类课程manifest、normal-only训练/校准、K1/2/4/8与seeds17/29/43、旧开发/确认隔离 | DONE_FROZEN；protocol.json与manifest.json，960测试/600正常校准/384正常验证/2261正常fit；保留prior_role |
+| E2 | 统一image/pixel指标、区域积分限制、FPR、计时/显存与缓存协议 | RUNNING_FULL_METRICS；独立image指标与pixel bin-doubling；精确子集oracle和隔离成本待完成 |
+| P1a | 配准/手工差分 | SCORED_ALL_6；ECC+RGB残差与no-alignment已完整导出；正式指标与失败审查待完成 |
+| P1b | normal-only卷积autoencoder | TRAINED_AND_SCORED_ALL_6；normal-val checkpoint与训练曲线已保存；六类指标/诊断待验收 |
+| P2a | 官方路径单样本/小范围smoke | DONE_REAL_GPU_PARITY；DINO FAISS与Torch NN核对，AC双轨六类评分路径误差0；setup回执 |
+| P2b | AD六类×K1/2/4/8×至少三次reference selection | SCORED_ALL_144_CLASS_CONFIGS；六类×4shot×3seed×2输入轨；mean/std/shot曲线待全量指标 |
+| P2c | AC zero-shot对照 | SCORED_ALL_12_CLASS_CONFIGS；MVTec-trained prompt，global/local独立，common448/native518分列 |
 | P2d | 基线失败/面积分组与跨模型阶段诊断 | INCOMPLETE；复用AD诊断，补其他方法；至少20个分类FP/FN、输入/GT/map/二值图 |
 
 六类为candle/capsules/cashew/chewinggum/fryum/pipe_fryum。DINOv2是AD骨干，不另计一个detector；ReMP完整推理缺权重，不阻塞课程基线。完整要求见[必做清单](docs/REQUIRED_P1_P2.md)。

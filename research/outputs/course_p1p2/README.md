@@ -1,6 +1,6 @@
 # Course Part 1 / Part 2 execution
 
-状态：FULL_PIPELINE_RUNNING。环境、DINO/AC真实正常样本与AE CUDA反向检查通过；模板差分六类已导出，AD全配置正在评分；完整指标、AE训练、成本/图与失败审查尚未完成，不能据此宣称课程基线完成。
+状态：ALL_MODELS_SCORED_METRICS_RUNNING（2026-10-22 03:13）。模板/no-alignment、AE六类训练/预测、AD全部shot/seed双轨、AC双轨评分已完成。正式CPU指标仍在计算；效率、图、至少20例视觉审查和报告结果包待验收，整个目标尚未完成。
 
 - 完整目标：六类VisA，经典配准/差分与normal-only卷积AE，AD四shot×三seed，AC对照，完整图像/像素指标、成本、图和至少20个分类审查FP/FN。
 - 冻结协议：`research/course/protocol.json`；本目录`manifest.json`是官方1cls split和固定正常数据分区/参考ID。
