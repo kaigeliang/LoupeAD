@@ -1,7 +1,7 @@
 # TASKPLAN
 
 更新：2026-10-21。22 篇统一综述和主备选择已完成；主方向CPU接口与合成检查完成，真实诊断等待GPU命令。
-同日调整：插件扩展为 map / image readout / OK-NG-UNCERTAIN 三层，增加 strict-K 轨与 Part 1 宿主；执行顺序改为 Part 2 全量原生运行（E0）在前，开发诊断设 3 个工作日上限。详见 [direction_selection.md](research/outputs/literature_review/direction_selection.md) §二A–二C、§四。
+同日调整：插件扩展为 map / image readout / OK-NG-UNCERTAIN 三层，增加 strict-K 轨与 Part 1 宿主；开发诊断（E1）只依赖开发子集原生运行（E0a），设 3 个工作日上限；Part 2 全量运行（E0）及其数据闸门与 E1 并行。详见 [direction_selection.md](research/outputs/literature_review/direction_selection.md) §二A–二C、§四。
 用户要求先回顾文献并清理仓库；旧三模型/五模型执行计划暂缓，通用插件目标保留。
 
 | ID | 工作 | 状态 | 验收 |
@@ -19,11 +19,13 @@
 | SP01 | 补阶段导出、固定基线、几何/校准/评估/报表接口 | DONE_CPU_INTERFACE | 新spatial模块；保留旧pinned接口；无自适应插件 |
 | SP02 | 合成CPU检查与已有pins验证 | DONE_SYNTHETIC_ONLY | 29项、72缓存roundtrips；preflight仍WAIT；实际效果NOT_RUN |
 | SP03 | PR-Net全文寻找与重叠核查 | PARTIAL_PREVIEW_FULLTEXT_SKIPPED_BY_USER | 本地105份PDF首页未命中；按用户“没有就跳过”；已确认宽泛重叠，精确算法未排除 |
-| DS02 | 插件扩展到 readout / 决策层，strict-K 轨，Part 1 宿主，诊断时间上限，E0 先行 | DONE_DESIGN_ONLY | direction_selection.md §二A–二C、§四；仍无实现、无运行 |
+| DS02 | 插件扩展到 readout / 决策层，strict-K 轨，Part 1 宿主，诊断时间上限 | DONE_DESIGN_ONLY | direction_selection.md §二A–二C、§四；仍无实现、无运行 |
+| DS03 | E1 改为只依赖开发子集 E0a；E0 全量与数据闸门并行 | DONE_DESIGN_ONLY | direction_selection.md §四；D024 |
 | NEXT01 | 在文献框架下核对 AnomalyDINO/AnomalyCLIP 原版 demo 与评分路径 | STATIC_SCORE_PATH_CHECKED_REAL_DEMO_NOT_RUN | synthetic adapter bridge已核对；尚未运行真实demo |
-| NEXT02 | E0：Part 2 全量原生运行。AD 12类×K1/2/4/8×seeds17/29/43，AC 12类各一次；导出test与正常校准图的 native/prepost/post 与原生 image score；记录时间/显存/bank 大小 | WAIT_FOR_USER_GPU_COMMAND | 前置：GPU授权、runner接线与原生一致性smoke；E0 数据闸门两项需用户决定（confirmation 只读聚合指标的解码规则；另8类各32张校准清单在解码query前冻结） |
+| NEXT02a | E0a：开发子集原生运行。4类96 query+128校准；AD K=4/seed17（原版旋转）及4张 reference 的 LOO 评分；AC 一次；导出 native/prepost/post 与原生 image score | WAIT_FOR_USER_GPU_COMMAND | 前置：GPU授权、runner接线到 spatial/stages.py、原生一致性smoke；不解码 confirmation，不需新校准清单 |
+| NEXT02 | E0：Part 2 全量原生运行。AD 12类×K1/2/4/8×seeds17/29/43，AC 12类各一次；记录时间/显存/bank 大小；与 E1 并行 | WAIT_FOR_USER_GPU_COMMAND_AND_DATA_GATES | 数据闸门两项需用户决定（confirmation 只读聚合指标的解码规则；另8类各32张校准清单在解码query前冻结）；开发类同配置须与 E0a 逐值一致；U/V 导出范围按存储预算定 |
 | NEXT03 | E0′：Part 1 模板差分与 normal-only AE 实现，导出 U/V 阶段 | PLANNED | AE 训练另需授权并单列训练预算；用了 K 以外正常图则不进 strict-K 轨 |
-| NEXT04 | E1：开发诊断（4类96 query+128校准）L1 map → L2 readout → L3 决策 | PLANNED_AFTER_E0 | E0 缓存就绪后最多3个工作日（L1 2天、L2/L3 1天），到期记 GO/PIVOT/NO-GO 至 DECISIONS；L1 no-go 先转 L2/L3，不追加控制或样本 |
+| NEXT04 | E1：开发诊断（只用 E0a）L1 map → L2 readout → L3 决策 | PLANNED_AFTER_E0A | E0a 缓存就绪后最多3个工作日（L1 2天、L2/L3 1天），到期记 GO/PIVOT/NO-GO 至 DECISIONS；L1 为主要依据，L2/L3 只判“无明显损害、方向一致”；不追加控制或样本 |
 | NEXT05 | E2：GO 时设计候选，+32 轨与 strict-K 轨（K≥2 LOO，K=1 / AC 只固定参数）并列比较 | PLANNED | 需超过同预算固定对照；L3 须赢原生 score 上相同 coverage 的 UNCERTAIN 带 |
 | NEXT06 | E3：冻结规则迁移到模板差分 / AE / PatchCore，再一次性评估 confirmation；补足 ≥20 FP/FN 分类 | PLANNED | PatchCore 先过代码/资产审核；confirmation 评估另需授权；报告 full test 与 confirmation-only 两套数字 |
 | NEXT07 | 备选参考增强准入 | DEFERRED | 仅主方向 L1 与 L3 均 no-go 且剩余时间允许时启动，不与主方向并行 |
@@ -43,4 +45,4 @@
 真实图像/文本 encoder forward、推理、训练、GPU 启动/排队全部不执行。
 通用插件是长期目标；已建议主备研究优先级，当前没有共享失败机制、跨模型收益或创新成立的实验结论。
 后续仍需满足课程三个 Part、VisA 1/2/4/8-shot 至少三次参考选择、完整指标/误差分析与成本记录。
-截止日期/硬件尚未确认，不自设日历排期；E1 的3个工作日是相对 E0 缓存就绪的工作量上限，截止日确认后按剩余时间等比压缩。旧完整任务表和写作交付记录见归档的 TASKPLAN.md。
+截止日期/硬件尚未确认，不自设日历排期；E1 的3个工作日是相对 E0a 缓存就绪的工作量上限；粗估从 GPU 授权到 GO/NO-GO 约3.5–5个工作日（接线与一致性1–1.5天、E0a 编码不到半天、E1 至多3天），未在真实环境验证，截止日确认后按剩余时间等比压缩。旧完整任务表和写作交付记录见归档的 TASKPLAN.md。

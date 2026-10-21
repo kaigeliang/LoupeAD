@@ -1,7 +1,7 @@
 # 通用插件主备方向与最小诊断
 
 日期：2026-10-21。用户本轮要求：结合 22 篇综述选择一个主方向和一个备选，说明重叠及最小诊断；不启动 GPU。
-同日调整（用户要求写入）：插件输出从 pixel map 扩展到 image readout 与 OK/NG/UNCERTAIN；增加严格 K 预算变体与 Part 1 宿主；诊断设时间上限；Part 2 全量原生运行排在诊断之前。见下文 §二A–二C 与 §四；与旧文冲突处以这些小节为准。
+同日调整（用户要求写入）：插件输出从 pixel map 扩展到 image readout 与 OK/NG/UNCERTAIN；增加严格 K 预算变体与 Part 1 宿主；诊断设时间上限。执行顺序再调整：诊断只依赖开发子集原生运行（E0a），Part 2 全量运行（E0）及其数据闸门与诊断并行。见下文 §二A–二C 与 §四；与旧文冲突处以这些小节为准。
 
 **建议主方向：正常数据校准的局部异常证据保留，作用于 map → image score → 决策三层。备选：来源可追踪的参考增强准入。**
 这是研究优先级，不是已经验证的新算法。两个核心假设均为 `OUR_HYPOTHESIS / UNVERIFIED`；实际实验为 `NOT_RUN`。先诊断问题与强简单控制，再决定具体模块。旧旋转主线不自动恢复，旧 GPU 配额/配置也不构成本轮执行授权。
@@ -46,7 +46,7 @@ PR-Net 线索：[出版商页面](https://www.sciencedirect.com/science/article/
 
 ### 最小诊断：先确定有没有可恢复的问题
 
-1. **对象**：开发宿主为 AnomalyDINO 与 AnomalyCLIP。AD 先固定 K=4 / seed=17，使用现有原版旋转设置；主诊断中不同时改变 reference、mask、分辨率或层。AC 保持官方 MVTec-trained checkpoint、0 个目标 reference。ReMP 缺任务权重，不能作为本轮运行依赖。Part 1 模板差分 / AE 与 PatchCore 不参与诊断调参，只作冻结规则后的迁移宿主（§二C）。诊断所用 maps 直接取自 §四 E0 的 Part 2 全量运行缓存，不为诊断另行编码。
+1. **对象**：开发宿主为 AnomalyDINO 与 AnomalyCLIP。AD 先固定 K=4 / seed=17，使用现有原版旋转设置；主诊断中不同时改变 reference、mask、分辨率或层。AC 保持官方 MVTec-trained checkpoint、0 个目标 reference。ReMP 缺任务权重，不能作为本轮运行依赖。Part 1 模板差分 / AE 与 PatchCore 不参与诊断调参，只作冻结规则后的迁移宿主（§二C）。诊断所用 maps 只取自 §四 E0a 的开发子集缓存，不依赖 E0 全量运行；E0 全量中同配置的开发类结果须与 E0a 逐值一致。
 2. **样本**：复用冻结的 pcb1 / macaroni1 / capsules / cashew，96 开发 query（48 normal +48 anomaly）、128 独立正常校准图。不得重选有利图；2066 confirmation 只保留元数据。尚未提取真实特征。
 3. **分阶段**：native grid → 原版插值但不平滑 U → 原版 Gaussian 后 V。保持几何、裁剪、掩码、插值顺序不变。AD 对 PCA mask 之前/之后另记，避免把 mask 删掉的异常错误归因到 Gaussian。AC 保留各层，不能把相加与平均或不同 score scales 混用。
 4. **同一次编码的离线对照**：原版 sigma=4；不平滑；固定 sigma=2；U/V 各 0.5 混合；固定局部 max-preserving 控制；标准 edge-preserving 控制（bilateral，参数在看结果前固定）。所有方法得到相同校准预算。若再设计候选，与这些对照比较；不能给候选更多正常样本。
@@ -72,7 +72,8 @@ AC 没有 reference 检索不等于没有目标数据；使用32张目标正常�
 - **进入候选设计**：两模型各至少5张不同异常图、覆盖至少两类，出现可复核的处理前有信号而后处理损害定位的案例；其中至少2张同 sample/component 在两模型中出现同阶段可恢复损害。重复阈值是防止只挑漂亮图的开发门槛，不是普遍机制证明。
 - **简单控制优先**：如果无平滑、较小 sigma、固定混合或 edge-preserving 控制已达到相同的定位/误报折中，就采用简单控制并停止 map 层插件主张。若没有共享损害，或恢复峰值只能带来正常 FP，则 map 层 no-go。
 - **map 层 no-go 后先转决策层**：以开发集上最好的固定控制（或原版 V）作为 map，继续 §二A 的 readout / 决策层诊断；这两层不依赖 reference，四个宿主都能接。决策层也 no-go 时，按课程要求写受控消融与失败分析作为 Part 3 结论；参考增强备选只在剩余时间允许时启动，不与主方向并行。
-- **时间上限**：从 §四 E0 缓存就绪并通过原生一致性检查起，开发诊断最多 3 个工作日（map 层 2 天、readout / 决策层 1 天），到期必须给出 GO / PIVOT / NO-GO 之一并记入 DECISIONS。到期时证据不足按 INCONCLUSIVE 处理，转入下一层或收尾，不追加新的固定控制、样本或指标来延长诊断。这是工作量上限，不是日历排期；截止日确认后再按剩余时间等比压缩。
+- **开发集上 L2 / L3 的判断力有限**：每类 12 normal + 12 anomaly、16 张 threshold normals，image AUROC / FPR 区间很宽。E1 对 L2 / L3 只判断“无明显损害且跨两宿主方向一致”；正式结论在 E3 的 confirmation 上给出。L1 的逐组件分析不受此限，是 E1 go/no-go 的主要依据。
+- **时间上限**：从 §四 E0a 缓存就绪并通过原生一致性检查起，开发诊断最多 3 个工作日（map 层 2 天、readout / 决策层 1 天），到期必须给出 GO / PIVOT / NO-GO 之一并记入 DECISIONS。到期时证据不足按 INCONCLUSIVE 处理，转入下一层或收尾，不追加新的固定控制、样本或指标来延长诊断。这是工作量上限，不是日历排期；截止日确认后再按剩余时间等比压缩。
 - **不能从小 pilot 宣称胜出**：候选只有在 Pixel AP/AUPRO、组件级恢复、正常误报和成本同时报告后才比较；如彼此取舍、置信区间很宽，结论 INCONCLUSIVE。不能挑单一改善指标。
 - **通用性验证**：首轮 AD / AC 都属于开发诊断；已经查看的 AC 不能再称独立验证。若候选值得继续，冻结算法与超参数，以 Part 1 模板差分 / AE 和 CNN PatchCore 作为未用于调参的迁移宿主（§二C）；代码/资产审核与实际运行等后续授权。相同开发图片上的未见方法迁移，不等于未见图片的独立确认，后者仍需未来用户授权后才解封 confirmation。AD 另用新的 reference seeds 检查稳定性，但 AC 无 reference，不能伪造三次 seed 重复。不同模型可各拟合正常统计，但算法和超参数不随模型调，这叫“规则冻结、统计重拟合”，不叫零适配。
 
@@ -121,7 +122,7 @@ LOO 的 K−1 bank 比 K bank 小，正常分数偏高、阈值偏保守；必�
 ## 三、备选：来源可追踪的参考增强准入
 
 **LR-H05：** 某些变换来源对异常的“正常解释”超过了它对合法正常变化的帮助；用正常参考间/独立正常图的证据判断哪些变换可接受，有机会改善 reference-based 方法。该假设为 `UNVERIFIED`；normal-only 信息未必能区分合法变化与缺陷，特别在 K=1 时。
-优先级调整：主方向 map 层与决策层均 no-go、且剩余时间允许时才启动；它可复用 §四 E0 的 AD 缓存，但不与主方向并行。
+优先级调整：主方向 map 层与决策层均 no-go、且剩余时间允许时才启动；它可复用 §四 E0a / E0 的 AD 缓存，但不与主方向并行。
 
 候选不是“删可疑图”，而是保留原图证据，按**变换来源及匹配上下文**限制新增增强证据的使用。参考原图都是认证正常；不预设其含真实缺陷污染。候选接口可接 NN bank，也可用于正常子空间拟合前的增强准入；两者评分机制不同，需要分别验证。
 
@@ -150,17 +151,20 @@ LOO 的 K−1 bank 比 K bank 小，正常分数偏高、阈值偏保守；必�
 
 ### 执行顺序（2026-10-21 调整）
 
-Part 2 全量原生运行排在插件诊断之前：它既是课程必交的 baseline 与 12 类 few-shot 稳定性结果，也是诊断所需 maps 的唯一来源，避免为诊断单独编码一次。每一步仍需用户明确的 GPU / 数据授权，本文不构成执行授权。
+原生运行拆成两段。E0a 只编码已冻结的开发子集，不触及 confirmation，也不需要新的校准清单，因此 E1 诊断只依赖 E0a，可在 GPU 授权、接线和一致性检查通过后立即开始。E0 全量运行是课程必交的 baseline 与 12 类 few-shot 稳定性结果；它要等下方两个数据闸门，并与 E1 并行，不阻塞诊断。每一步仍需用户明确的 GPU / 数据授权，本文不构成执行授权。
 
 | 步骤 | 内容 | 前置条件 | 产出 |
 |---|---|---|---|
-| E0 | Part 2 全量原生运行：AD 12 类 × K∈{1,2,4,8} × seeds{17,29,43}；AC 12 类各一次（0 reference）。query 特征与 K 无关，只提取一次并缓存；reference 按 K / seed 提取 | GPU 授权；见下方 E0 数据闸门；原生一致性 smoke 通过 | 每张 test 图与正常校准图的 native / prepost / post maps、原生 image score；特征提取 / 评分时间、峰值显存、memory-bank 大小 |
+| E0a | 开发子集原生运行：4 类（pcb1 / macaroni1 / capsules / cashew）的 96 开发 query 与 128 校准图；AD K=4 / seed17（原版旋转），另对这 4 张 reference 做 leave-one-out 评分供 strict-K 轨；AC 一次（0 reference） | GPU 授权；runner 接线到 `spatial/stages.py`；原生一致性 smoke 通过 | 开发子集的 native / prepost / post maps、原生 image score；LOO 正常分数；编码时间与峰值显存 |
+| E0 | Part 2 全量原生运行：AD 12 类 × K∈{1,2,4,8} × seeds{17,29,43}；AC 12 类各一次（0 reference）。query 特征与 K 无关，只提取一次并缓存；reference 按 K / seed 提取。与 E1 并行 | GPU 授权；下方 E0 数据闸门两项；与 E0a 相同的 runner 与一致性检查 | 12 类 test 图与正常校准图的原生 image score 和 maps；特征提取 / 评分时间、峰值显存、memory-bank 大小。全分辨率 U / V 导出量大，导出范围按存储预算在 E0 授权时确定，至少覆盖 E3 要评估的配置 |
 | E0′ | Part 1 模板差分与 AE 实现，导出同样的 U / V 阶段 | AE 训练授权与训练预算登记 | Part 1 baseline 结果；§二C 迁移宿主 |
-| E1 | 主方向开发诊断，只用 4 类 96 开发 query 与 128 校准图；L1 → L2 / L3 | E0 缓存；时间上限 3 个工作日 | GO / PIVOT / NO-GO 记录 |
+| E1 | 主方向开发诊断，只用 E0a 的 4 类 96 开发 query 与 128 校准图；L1 → L2 / L3 | 只依赖 E0a 缓存；时间上限 3 个工作日 | GO / PIVOT / NO-GO 记录 |
 | E2 | GO 时设计候选并在开发集上与固定对照比较；+32 轨与 strict-K 轨并列 | E1 = GO | 冻结的算法与超参数 |
 | E3 | 冻结规则迁移到 Part 1 宿主与 PatchCore；再在 confirmation 上一次性评估 | E2 冻结；confirmation 评估授权 | 迁移与独立确认结果；≥20 FP/FN 分类 |
 
-**E0 数据闸门**（需用户决定）：
+E0 全量结果中 4 个开发类的 AD K=4 / seed17 与 AC 行，应与 E0a 逐值一致（同 runner、同权重、同几何）；不一致时先查原因，不混用两次运行的缓存。E1 期间 E0 只产出原生 baseline，插件诊断不读取 E0 中开发子集以外的逐图结果。
+
+**E0 数据闸门**（需用户决定；只阻塞 E0 全量，不阻塞 E0a / E1）：
 
 1. **confirmation 解码**：12 类全量 test 评估会解码现封存的 2066 张 confirmation。建议规则：E0 只读取原生 baseline 的**聚合**指标；插件规则冻结前不查看 confirmation 的逐图 maps、失败样本或逐类插件结果。最终报告同时给 full test（含 96 开发图，披露）与 confirmation-only 两套数字。
 2. **其余 8 类的正常校准图**：目前只有 4 个开发类各 32 张。阈值与 +32 轨需要另 8 类各 32 张，拟从 official train normals 中按 `SHA256('P2-direction-v1|' + sample_id)` 排序选取，排除各 seed 的 reference 候选池；清单需在解码任何 query 前冻结。
@@ -172,4 +176,4 @@ Part 2 全量原生运行排在插件诊断之前：它既是课程必交的 bas
 
 后续用户已授权的CPU准备：阶段输出、GT几何、固定简单基线与报表字段已经补齐，见[CPU交接](../spatial_cpu_prep/README.md)。PR-Net本地未找到全文后按用户指示跳过，仅保留[预览级重叠审查](prnet_overlap.md)；精确新颖性仍未排除。备选增强近邻全文/代码尚未补读。现有接口仍未覆盖PatchCore/SubspaceAD，也未覆盖 Part 1 宿主、L2 readout、L3 决策层和 strict-K 的 LOO 统计；这些都只是本文的设计，不能把设计接口说成实现完成。
 
-未来收到明确 GPU 命令后，先审核指定主机、平台依赖、原生路径数值一致性、逐模型编码次数/文本编码/峰值显存/时间预算，再给受限诊断执行；任何旧 runner、旧600/608张预算或命令模板都不自动启动/扩展。首轮即 E0 原生缓存与简单控制，暂不运行新插件；AE 训练另等 E0′ 授权。E0 数据闸门获批前，独立confirmation继续封存。
+未来收到明确 GPU 命令后，先审核指定主机、平台依赖、原生路径数值一致性、逐模型编码次数/文本编码/峰值显存/时间预算，再给受限诊断执行；任何旧 runner、旧600/608张预算或命令模板都不自动启动/扩展。首轮即 E0a 开发子集原生缓存与简单控制，暂不运行新插件；E0 全量另等数据闸门，AE 训练另等 E0′ 授权。E0 数据闸门获批前，独立confirmation继续封存。
