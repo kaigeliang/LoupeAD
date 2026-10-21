@@ -1,8 +1,9 @@
 # 通用插件主备方向与最小诊断
 
 日期：2026-10-21。用户本轮要求：结合 22 篇综述选择一个主方向和一个备选，说明重叠及最小诊断；不启动 GPU。
+同日调整（用户要求写入）：插件输出从 pixel map 扩展到 image readout 与 OK/NG/UNCERTAIN；增加严格 K 预算变体与 Part 1 宿主；诊断设时间上限；Part 2 全量原生运行排在诊断之前。见下文 §二A–二C 与 §四；与旧文冲突处以这些小节为准。
 
-**建议主方向：正常数据校准的局部异常证据保留。备选：来源可追踪的参考增强准入。**
+**建议主方向：正常数据校准的局部异常证据保留，作用于 map → image score → 决策三层。备选：来源可追踪的参考增强准入。**
 这是研究优先级，不是已经验证的新算法。两个核心假设均为 `OUR_HYPOTHESIS / UNVERIFIED`；实际实验为 `NOT_RUN`。先诊断问题与强简单控制，再决定具体模块。旧旋转主线不自动恢复，旧 GPU 配额/配置也不构成本轮执行授权。
 
 ## 一、为什么这样选
@@ -11,7 +12,8 @@
 |---|---|---|
 | 要解决的具体问题 | 空间后处理压低了已存在的缺陷响应，或让它扩散到正常区域 | 某些参考变换让真实异常更像正常，扩大了不应有的不变性 |
 | 最小接口 | 同一方法的处理前/后 score maps、几何和正常校准统计 | 正常 reference、变换 ID、patch 来源与原生评分过程 |
-| 可迁移范围 | 有可追踪空间处理的定位方法；无需增加 CLIP/DINO encoder | reference-based 方法；原生 target-data-free AnomalyCLIP 不适用 |
+| 可迁移范围 | 有可追踪空间处理的定位方法；无需增加 CLIP/DINO encoder；Part 1 模板差分 / AE 也输出 map，可作宿主 | reference-based 方法；原生 target-data-free AnomalyCLIP 不适用 |
+| 可能改变的课程指标 | 只改 V 时仅 Pixel AP / AUPRO；扩展 readout / 决策层后另有 image AUROC / AP / FPR 与 risk-coverage | 主要经 native image score 与 map 同时变化 |
 | 现有准备 | AD / AC 已有 prepost / post 导出接口，尚无真实 maps | AD 已有旋转与匹配来源追踪，尚无真实匹配结果 |
 | 创新风险 | 平滑、锐化、图细化、正常校准都已存在，必须超过简单空间控制 | 旋转副作用、augmentation 选择、coreset 都已存在，不能只自动开关旋转 |
 | 最主要的不确定性 | 默认 sigma=4 未必造成足够大的可恢复损失；正常统计未必能区分真缺陷与罕见正常尖峰 | K 很小时无法可靠推断合法不变性；禁用增强可能损害正常覆盖 |
@@ -44,7 +46,7 @@ PR-Net 线索：[出版商页面](https://www.sciencedirect.com/science/article/
 
 ### 最小诊断：先确定有没有可恢复的问题
 
-1. **对象**：AnomalyDINO 与 AnomalyCLIP。AD 先固定 K=4 / seed=17，使用现有原版旋转设置；主诊断中不同时改变 reference、mask、分辨率或层。AC 保持官方 MVTec-trained checkpoint、0 个目标 reference。ReMP 缺任务权重，不能作为本轮运行依赖。
+1. **对象**：开发宿主为 AnomalyDINO 与 AnomalyCLIP。AD 先固定 K=4 / seed=17，使用现有原版旋转设置；主诊断中不同时改变 reference、mask、分辨率或层。AC 保持官方 MVTec-trained checkpoint、0 个目标 reference。ReMP 缺任务权重，不能作为本轮运行依赖。Part 1 模板差分 / AE 与 PatchCore 不参与诊断调参，只作冻结规则后的迁移宿主（§二C）。诊断所用 maps 直接取自 §四 E0 的 Part 2 全量运行缓存，不为诊断另行编码。
 2. **样本**：复用冻结的 pcb1 / macaroni1 / capsules / cashew，96 开发 query（48 normal +48 anomaly）、128 独立正常校准图。不得重选有利图；2066 confirmation 只保留元数据。尚未提取真实特征。
 3. **分阶段**：native grid → 原版插值但不平滑 U → 原版 Gaussian 后 V。保持几何、裁剪、掩码、插值顺序不变。AD 对 PCA mask 之前/之后另记，避免把 mask 删掉的异常错误归因到 Gaussian。AC 保留各层，不能把相加与平均或不同 score scales 混用。
 4. **同一次编码的离线对照**：原版 sigma=4；不平滑；固定 sigma=2；U/V 各 0.5 混合；固定局部 max-preserving 控制；标准 edge-preserving 控制（bilateral，参数在看结果前固定）。所有方法得到相同校准预算。若再设计候选，与这些对照比较；不能给候选更多正常样本。
@@ -54,7 +56,7 @@ PR-Net 线索：[出版商页面](https://www.sciencedirect.com/science/article/
 
 已有静态接口位置：`research/diagnostics/interface.py:77–87`（AD U/V 导出），`research/diagnostics/adapters.py:24–54`（AC native/prepost/post 与独立 global head）。这是代码结构观察，不是模型结果；本轮未修改或执行它们。
 
-**重要评分边界**：AD 的官方 image score 来自 native grid top1%；AC 来自独立 global text branch。它们都不由 Gaussian 后的图直接决定。因此只改 V 时，原生 image score 应保持不变。第一轮主要验证 pixel localization；若将来研究 image readout，须单列新模块，并与原生 head、max/top1% 强控制比较，不能把 changed head 冒充原版。
+**重要评分边界**：AD 的官方 image score 来自 native grid top1%；AC 来自独立 global text branch。它们都不由 Gaussian 后的图直接决定。因此只改 V 时，原生 image score 应保持不变。map 层只验证 pixel localization；image readout 与决策层按 §二A 单列为插件的另外两层，与原生 head、max/top1% 强控制比较，不能把 changed head 冒充原版。
 
 ### 正常预算与有限样本限制
 
@@ -62,19 +64,64 @@ PR-Net 线索：[出版商页面](https://www.sciencedirect.com/science/article/
 
 16张 threshold normals 的经验尾部分辨率约为1/17，12张独立开发正常图的每次误报使该类 FPR 变化8.33个百分点。因此本次只能作**粗粒度、10%目标误报水平的开发诊断**并报告分母/区间，不能承诺可靠的1% FPR或把像素当独立校准样本。正常统计跨图聚合时按 image 分组，禁止 patch 级随机拆分造成伪独立。
 
-AD 这条轨道叫“K reference +32 calibration”；AC 叫“0 reference +32 calibration，另有辅助监督”。不称严格总预算 K-shot。只做一个全局严格单调变换通常不改善单类 ranking；有意义的候选必须改变局部证据使用，而非仅调色。低预算轨可保留无需拟合的固定控制；在 K=1 时不拿 reference 自匹配替代独立校准。
+AD 这条轨道叫“K reference +32 calibration”；AC 叫“0 reference +32 calibration，另有辅助监督”。不称严格总预算 K-shot。只做一个全局严格单调变换通常不改善单类 ranking；有意义的候选必须改变局部证据使用，而非仅调色。低预算轨可保留无需拟合的固定控制；在 K=1 时不拿 reference 自匹配替代独立校准。只用 K 张 reference 的严格轨定义见 §二B，与本轨并列报告。
 AC 没有 reference 检索不等于没有目标数据；使用32张目标正常校准后，整个系统不再是严格 target-data-free。指标不确定性按类别分层、以图片为重采样单位，不能把同图多个缺陷/patch当独立重复；小pilot的区间和计数只作探索。
 
 ### 继续 / 停止条件（设计阈值，不是统计显著性）
 
 - **进入候选设计**：两模型各至少5张不同异常图、覆盖至少两类，出现可复核的处理前有信号而后处理损害定位的案例；其中至少2张同 sample/component 在两模型中出现同阶段可恢复损害。重复阈值是防止只挑漂亮图的开发门槛，不是普遍机制证明。
-- **简单控制优先**：如果无平滑、较小 sigma、固定混合或 edge-preserving 控制已达到相同的定位/误报折中，就采用简单控制并停止新插件主张。若没有共享损害，或恢复峰值只能带来正常 FP，则该主方向 no-go。
+- **简单控制优先**：如果无平滑、较小 sigma、固定混合或 edge-preserving 控制已达到相同的定位/误报折中，就采用简单控制并停止 map 层插件主张。若没有共享损害，或恢复峰值只能带来正常 FP，则 map 层 no-go。
+- **map 层 no-go 后先转决策层**：以开发集上最好的固定控制（或原版 V）作为 map，继续 §二A 的 readout / 决策层诊断；这两层不依赖 reference，四个宿主都能接。决策层也 no-go 时，按课程要求写受控消融与失败分析作为 Part 3 结论；参考增强备选只在剩余时间允许时启动，不与主方向并行。
+- **时间上限**：从 §四 E0 缓存就绪并通过原生一致性检查起，开发诊断最多 3 个工作日（map 层 2 天、readout / 决策层 1 天），到期必须给出 GO / PIVOT / NO-GO 之一并记入 DECISIONS。到期时证据不足按 INCONCLUSIVE 处理，转入下一层或收尾，不追加新的固定控制、样本或指标来延长诊断。这是工作量上限，不是日历排期；截止日确认后再按剩余时间等比压缩。
 - **不能从小 pilot 宣称胜出**：候选只有在 Pixel AP/AUPRO、组件级恢复、正常误报和成本同时报告后才比较；如彼此取舍、置信区间很宽，结论 INCONCLUSIVE。不能挑单一改善指标。
-- **通用性验证**：首轮 AD / AC 都属于开发诊断；已经查看的 AC 不能再称独立验证。若候选值得继续，冻结算法与超参数，保留 CNN PatchCore 作为未用于调参的第三方法候选；代码/资产审核与实际运行等后续授权。相同开发图片上的未见方法迁移，不等于未见图片的独立确认，后者仍需未来用户授权后才解封 confirmation。AD 另用新的 reference seeds 检查稳定性，但 AC 无 reference，不能伪造三次 seed 重复。不同模型可各拟合正常统计，但算法和超参数不随模型调，这叫“规则冻结、统计重拟合”，不叫零适配。
+- **通用性验证**：首轮 AD / AC 都属于开发诊断；已经查看的 AC 不能再称独立验证。若候选值得继续，冻结算法与超参数，以 Part 1 模板差分 / AE 和 CNN PatchCore 作为未用于调参的迁移宿主（§二C）；代码/资产审核与实际运行等后续授权。相同开发图片上的未见方法迁移，不等于未见图片的独立确认，后者仍需未来用户授权后才解封 confirmation。AD 另用新的 reference seeds 检查稳定性，但 AC 无 reference，不能伪造三次 seed 重复。不同模型可各拟合正常统计，但算法和超参数不随模型调，这叫“规则冻结、统计重拟合”，不叫零适配。
+
+## 二A、插件输出扩展：map、image readout 与 OK/NG/UNCERTAIN
+
+只改 V 时主表 image 列与阈值处 FPR 不变（见上文评分边界）。插件因此定义为同一份正常校准局部证据上的三层输出，各层独立对照、独立 go/no-go，不能用一层的收益替另一层背书。三层都只消费宿主已导出的 U / V 与原生 image score，不重新编码、不训练。
+
+| 层 | 输出 | 固定对照（看结果前冻结） | 主要指标 |
+|---|---|---|---|
+| L1 map | 修正后 map M | 现有七个固定控制（[CPU交接](../spatial_cpu_prep/README.md)） | Pixel AP、AUPRO@0.30、组件恢复 / 损害、正常背景误报 |
+| L2 image readout | 由 M 读出的 image score | 原生 head；map-max；map top1%；normal-fit 的 median / MAD 标准化后 top1% 均值；原生 head 与该 readout 的等权 rank 平均（不学权重） | image AUROC、AP、阈值处 FPR |
+| L3 决策 | OK / NG / UNCERTAIN | 同一 score 的二值决策；原生 score 上相同 coverage 的 UNCERTAIN 带 | coverage、selective risk、固定 FPR 下 FNR、risk-coverage 曲线 |
+
+- **L2 边界**：AC 的原生 image score 来自独立 global text branch，map readout 替代它是换 head，必须与原生 head 及等权 rank 平均并列；AD 原生为 native grid top1%，readout 的对照应包含同一 top1% 在 M 上的版本，以区分“换 map”与“换读出”。表中标注 changed head。
+- **L3 规则**：NG 阈值 τ 只由 threshold normals 在目标 FPR 处确定。UNCERTAIN 带为 τ 的 image 级 bootstrap 区间（只在 threshold normals 上重采样），不读取任何异常标签。risk-coverage 曲线通过评估时扫描带宽得到，只作描述；用于主表的带宽在看开发标签前固定。
+- **L3 必须赢的简单控制**：在原生 score 上加相同 coverage 的 UNCERTAIN 带。若插件只在 coverage 更低时才有更低 FNR，不算收益。
+- **有限样本**：16 张 threshold normals 时 τ 与 bootstrap 区间都很粗（见下文“正常预算与有限样本限制”），开发结论只作 10% 目标 FPR 的粗粒度诊断；不承诺 1% FPR 或 selective guarantee，不把它写成 conformal 保证。
+- **近邻**：正常 quantile / z-score 校准已有 [LR-EF02, LR-LG01]，单纯重新缩放不是贡献；L2 / L3 的价值只在“局部证据选择后的读出”能超过同预算的原生 score + 同样校准。
+
+## 二B、严格 K 预算变体
+
+“K reference +32 calibration”轨保留。另设 **strict-K** 轨：除 K 张 reference 外不使用任何目标正常图，与前者并列报告；论文表述中的 “few-shot 插件” 只在 strict-K 轨也成立时使用，否则限定为 “K reference + calibration”。
+
+| 宿主 / K | 正常统计来源 | 阈值与决策层 |
+|---|---|---|
+| AD，K ≥ 2 | leave-one-reference-out：每张 reference 对其余 K−1 张建 bank 评分，得到 K 份正常 U / V | 同一批 LOO 分数选 τ；fit 与 threshold 无法分开，标注 `LOO_SHARED` |
+| AD，K = 1 | 无；只用在开发集冻结的固定参数 | 不可得：FPR 与 L3 标 `UNATTAINABLE`，只报 AUROC / AP / AUPRO |
+| AC（0 reference） | 无；只用固定参数 | 同上；有阈值的 AC 结果只在 +32 轨，且不再称严格 target-data-free |
+
+LOO 的 K−1 bank 比 K bank 小，正常分数偏高、阈值偏保守；必须与 +32 轨同一 K、同一 seed 并列，报告阈值和 FPR 的偏差，不能把偏差算作插件效果。K=2 时 LOO 只有两份正常分数，τ 的分辨率极低，按实际分母报告。规则（算法与超参数）在两轨间相同，只有正常统计来源不同。
+
+## 二C、宿主扩展：Part 1 方法作为迁移宿主
+
+| 宿主 | U（处理前） | V（原 pipeline 输出） | 原生 image score | 角色 |
+|---|---|---|---|---|
+| AnomalyDINO | 插值后未平滑 | 原版 Gaussian 后 | native grid top1% | 开发 |
+| AnomalyCLIP | 插值后未平滑（逐层保留） | 原版后处理后 | global text branch | 开发 |
+| 模板差分（配准 + 手工差分） | 配准后原始差分 map | 平滑 + 形态学后 | 待 Part 1 设计时定义并冻结 | 冻结迁移 |
+| normal-only AE | 原始重构误差 map | 原 pipeline 平滑后 | 待 Part 1 设计时定义并冻结 | 冻结迁移 |
+| PatchCore（候选） | 插值后未平滑 | 原版 Gaussian 后 | 原版 | 冻结迁移，代码 / 资产审核后 |
+
+- 形态学是非线性操作，模板差分的 U→V 与 Gaussian 不同类；L1 的选择规则若只适用于线性平滑，须如实写成适用范围限制，不能把迁移失败归为宿主实现问题。
+- AE 的训练图片（K 张 reference 及其增强，或更多正常图）单列预算；用了 K 以外的训练正常图时，该宿主不进入 strict-K 轨。
+- Part 1 宿主尚未实现，现有 `research/diagnostics/spatial/` 也没有对应 adapter；实现前不能称插件已覆盖它们。它们在冻结规则前不得用于任何调参或 go/no-go 判断。
 
 ## 三、备选：来源可追踪的参考增强准入
 
 **LR-H05：** 某些变换来源对异常的“正常解释”超过了它对合法正常变化的帮助；用正常参考间/独立正常图的证据判断哪些变换可接受，有机会改善 reference-based 方法。该假设为 `UNVERIFIED`；normal-only 信息未必能区分合法变化与缺陷，特别在 K=1 时。
+优先级调整：主方向 map 层与决策层均 no-go、且剩余时间允许时才启动；它可复用 §四 E0 的 AD 缓存，但不与主方向并行。
 
 候选不是“删可疑图”，而是保留原图证据，按**变换来源及匹配上下文**限制新增增强证据的使用。参考原图都是认证正常；不预设其含真实缺陷污染。候选接口可接 NN bank，也可用于正常子空间拟合前的增强准入；两者评分机制不同，需要分别验证。
 
@@ -99,10 +146,30 @@ AC 没有 reference 检索不等于没有目标数据；使用32张目标正常�
 5. 开发 gates 与主方向相同：至少跨两类/多seed的实际异常损害，且不是简单全关或固定少角度即可解决；正常信号能支持规则时才设计候选。若只是一个 orientation-sensitive 类别的特例、只有单seed优势，或只是减少全部正常覆盖，停止通用插件主张。
 6. 迁移候选优先 PatchCore（CNN NN）与 SubspaceAD（PCA），不因 ReMP 权重缺失而补训；实际运行另等授权。原生0-reference AC不适用，若改成AC+reference必须更名并另记预算，不能拿它冒充原生AC迁移。备选最多先声称“reference-based methods通用”，不声称所有detectors通用。
 
-## 四、当前 CPU-only 工作与未来执行闸门
+## 四、执行顺序、CPU-only 现状与未来执行闸门
+
+### 执行顺序（2026-10-21 调整）
+
+Part 2 全量原生运行排在插件诊断之前：它既是课程必交的 baseline 与 12 类 few-shot 稳定性结果，也是诊断所需 maps 的唯一来源，避免为诊断单独编码一次。每一步仍需用户明确的 GPU / 数据授权，本文不构成执行授权。
+
+| 步骤 | 内容 | 前置条件 | 产出 |
+|---|---|---|---|
+| E0 | Part 2 全量原生运行：AD 12 类 × K∈{1,2,4,8} × seeds{17,29,43}；AC 12 类各一次（0 reference）。query 特征与 K 无关，只提取一次并缓存；reference 按 K / seed 提取 | GPU 授权；见下方 E0 数据闸门；原生一致性 smoke 通过 | 每张 test 图与正常校准图的 native / prepost / post maps、原生 image score；特征提取 / 评分时间、峰值显存、memory-bank 大小 |
+| E0′ | Part 1 模板差分与 AE 实现，导出同样的 U / V 阶段 | AE 训练授权与训练预算登记 | Part 1 baseline 结果；§二C 迁移宿主 |
+| E1 | 主方向开发诊断，只用 4 类 96 开发 query 与 128 校准图；L1 → L2 / L3 | E0 缓存；时间上限 3 个工作日 | GO / PIVOT / NO-GO 记录 |
+| E2 | GO 时设计候选并在开发集上与固定对照比较；+32 轨与 strict-K 轨并列 | E1 = GO | 冻结的算法与超参数 |
+| E3 | 冻结规则迁移到 Part 1 宿主与 PatchCore；再在 confirmation 上一次性评估 | E2 冻结；confirmation 评估授权 | 迁移与独立确认结果；≥20 FP/FN 分类 |
+
+**E0 数据闸门**（需用户决定）：
+
+1. **confirmation 解码**：12 类全量 test 评估会解码现封存的 2066 张 confirmation。建议规则：E0 只读取原生 baseline 的**聚合**指标；插件规则冻结前不查看 confirmation 的逐图 maps、失败样本或逐类插件结果。最终报告同时给 full test（含 96 开发图，披露）与 confirmation-only 两套数字。
+2. **其余 8 类的正常校准图**：目前只有 4 个开发类各 32 张。阈值与 +32 轨需要另 8 类各 32 张，拟从 official train normals 中按 `SHA256('P2-direction-v1|' + sample_id)` 排序选取，排除各 seed 的 reference 候选池；清单需在解码任何 query 前冻结。
+3. 失败分析图库：E3 之前只从开发集取样；报告要求的 ≥20 个 FP/FN 分类在规则冻结后再从 confirmation 补足。
+
+### CPU-only 现状
 
 本轮已完成：22篇证据交叉检查、相邻工作的补充检索、现有接口静态定位、数据预算回核、主备选择、对照/测量/停止条件的文档化。没有生成真实特征、maps、GPU脚本或候选算法实现；没有重分配/解码任何图片，没有新增模型权重。
 
-后续用户已授权的CPU准备：阶段输出、GT几何、固定简单基线与报表字段已经补齐，见[CPU交接](../spatial_cpu_prep/README.md)。PR-Net本地未找到全文后按用户指示跳过，仅保留[预览级重叠审查](prnet_overlap.md)；精确新颖性仍未排除。备选增强近邻全文/代码尚未补读。现有接口仍未覆盖PatchCore/SubspaceAD，不能把设计接口说成实现完成。
+后续用户已授权的CPU准备：阶段输出、GT几何、固定简单基线与报表字段已经补齐，见[CPU交接](../spatial_cpu_prep/README.md)。PR-Net本地未找到全文后按用户指示跳过，仅保留[预览级重叠审查](prnet_overlap.md)；精确新颖性仍未排除。备选增强近邻全文/代码尚未补读。现有接口仍未覆盖PatchCore/SubspaceAD，也未覆盖 Part 1 宿主、L2 readout、L3 决策层和 strict-K 的 LOO 统计；这些都只是本文的设计，不能把设计接口说成实现完成。
 
-未来收到明确 GPU 命令后，先审核指定主机、平台依赖、原生路径数值一致性、逐模型编码次数/文本编码/峰值显存/时间预算，再给受限诊断执行；任何旧 runner、旧600/608张预算或命令模板都不自动启动/扩展。首轮原生缓存与简单控制即可，暂不运行新插件、不训练。独立confirmation继续封存。
+未来收到明确 GPU 命令后，先审核指定主机、平台依赖、原生路径数值一致性、逐模型编码次数/文本编码/峰值显存/时间预算，再给受限诊断执行；任何旧 runner、旧600/608张预算或命令模板都不自动启动/扩展。首轮即 E0 原生缓存与简单控制，暂不运行新插件；AE 训练另等 E0′ 授权。E0 数据闸门获批前，独立confirmation继续封存。

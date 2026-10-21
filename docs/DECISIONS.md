@@ -40,6 +40,14 @@ MuSc RsCIN 已有跨方法插件，SPDL 已有跨 CLIP 图细化，ReMP 已做�
 固定控制加入传统Laplacian，不冒充PR-Net EAR复现。29项合成检查、72次缓存回读通过，旧preflight/pins仍有效；真实forward、GPU、训练与confirmation解码均为0。
 PR-Net公开预览已确认正常残差统计与边界细化重叠，但完整公式/消融无法访问。用户进一步指示“看看有没有保存没有的话就跳过”：本地105份PDF首页未找到全文（2份无法提取），因此跳过全文精读，保持PARTIAL_PREVIEW，不新增已读论文计数、不宣称重叠排除或新颖性成立。
 
+## 2026-10-21 · D023：插件扩展到决策层，Part 2 全量运行先行
+
+用户要求把以下调整写入 direction_selection.md 与 TASKPLAN.md：插件扩展到 image readout 与 OK/NG/UNCERTAIN，增加严格 K 预算变体与 Part 1 宿主，诊断设时间上限，Part 2 全量运行放在前面。
+原因：只改 V 时 image 列与 FPR 不变；额外32张校准图会削弱 few-shot 表述；宿主越多、且不参与调参，通用性论证越强；Part 2 全量运行既是必交结果，也是诊断 maps 的来源。
+插件定义为 L1 map / L2 readout / L3 决策三层，各自固定对照与 go/no-go；strict-K 轨 K≥2 用 leave-one-reference-out，K=1 与 AC 只用固定参数且不报阈值类指标；模板差分 / AE / PatchCore 只作冻结规则后的迁移宿主。
+E1 开发诊断最多3个工作日，L1 no-go 先转 L2/L3，再不行则以受控消融和失败分析收尾；参考增强备选改为 DEFERRED。
+E0 需用户另行决定 confirmation 解码规则与另8类校准清单；本决策不构成 GPU、训练或解码授权，没有实现或运行任何内容。
+
 ## 不变的约束
 
 GPU 推理等用户新命令，不真实 encoder forward、不训练、不补训缺失权重、不扩大 confirmation。
