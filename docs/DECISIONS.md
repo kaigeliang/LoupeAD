@@ -91,3 +91,11 @@ ReMP官方仓库完整tree/README/branches/tags/releases/issues及有目标web�
 CVF公开文件普通HTTPS取得且与既有固定SHA一致；正文仅原GitHub文字URL，supp无URL，两个PDF均0嵌入附件。Guanglei项目页仍Coming soon；对应公开论文页最新栏目2023。没有查到官方checkpoint下载入口。
 结论仅为本次有界公开检索未找到，不声称作者从未发布；作者页链接的IIL实验室站返回502，内容未核验。缺失的是MVTec辅助训练后用于VisA的trainable_linearlayer，不接受CLIP backbone、AnomalyCLIP prompt或随机投影替代。
 保持TM-C03/BLOCKED；不改变已冻结模型资产和未推理状态。完整URL/HTTP/哈希/范围/排除记录见research/outputs/remp_weight_search_20261021/。本轮未联系作者、不补训、不启动或排队GPU。
+
+
+## 2026-10-21 · D017：通用插件扩展为9候选、建议5核心验证对象
+
+用户坚持通用插件，并要求查更多模型，而不是仅增加一个对照。静态核验8个公开仓（两个WinCLIP实现算同一家族），加已有AD/AC共9候选。建议核心保留AD/AC，新增APRIL-GAN、PatchCore-K、SubspaceAD；AdaptCLIP/WinCLIP/MuSc/AA-CLIP为条件扩展。不是9模型已运行，也不是批准实现多套新算法。
+APRIL官方仓有12.6MB MVTec-trained线性投影，固定commit匿名HEAD200，未下载加载；PatchCore官方CNN/coreset，VisA与K图轨需适配；SubspaceAD原版为DINOv2-G registers 672、30增强+正常PCA拟合，公开backbone约4.55GB，不能拿现有S14成本冒充原版。
+AdaptCLIP来源链可核验到作者HF，但gated=auto，固定文件匿名HEAD401；不能因可见文件名就称可下载。WinCLIP维护实现需明确非原作者代码；MuSc的测试cohort信息预算不与独立query混排；AA官方训练后adapter仍未找到。ReMP缺失权重状态不改变。
+提出AD/AC诊断开发→冻结插件→新增方法迁移验证，若按迁移结果调参则重新划定确认。每模型同权重/几何/样本/K-seed对照，目标normal校准与辅助异常监督分列。课程高分要求依据原件p2，不以更多名字或不公平论文数字保证分数。未实现新算法/新接口、未下载完整新模型权重、未真实推理/训练/GPU作业；详细来源与范围见research/outputs/model_screening_20261021/。

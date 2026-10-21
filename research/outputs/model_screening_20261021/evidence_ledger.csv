@@ -1,0 +1,9 @@
+evidence_id,type,status,claim,source,locator,boundary
+MS01,CODE_OBSERVATION,VERIFIED,Official MVTec-trained APRIL task checkpoint exists and HEAD200,aprilgan_access_probe.json,exps/pretrained/mvtec_pretrained.pth; test_few_shot.sh:1-6,Not downloaded or CPU loaded
+MS02,CODE_OBSERVATION,VERIFIED,PatchCore official CNN backbone and MVTec-only runner,code_sources.json,src/patchcore/backbones.py:24; bin/run_patchcore.py:19,Few-shot VisA is controlled adaptation not canonical original setting
+MS03,CODE_OBSERVATION,VERIFIED,SubspaceAD official giant-registers backbone plus PCA residual path,code_sources.json,scripts/benchmark_few_shot.sh:25-62; core/pca.py; post_process/scoring.py,No task head; expensive original setting; no PCA fit or forward run
+MS04,CODE_OBSERVATION,VERIFIED,AdaptCLIP official task file metadata visible but anonymous download gated401,adaptclip_access_probe.json,fixed HF revision e9f5c06c9abd4015b73a8bb4e0477e48b7bd7b86,Public model page is not download authorization
+MS05,CODE_OBSERVATION,VERIFIED,WinCLIP implementations available in Anomalib and zqhang repos,source_screening.json,Anomalib torch_model.py:54-55,Maintained reimplementation not original-paper-author official code
+MS06,CODE_OBSERVATION,VERIFIED,MuSc scores image subsets mutually then applies cohort RsCIN,code_sources.json,models/musc.py:201-248,Transductive cohort budget not independent-query comparison
+MS07,CODE_OBSERVATION,BLOCKED,AA-CLIP test requires image adapter checkpoint absent in checked release/tree sources,source_screening.json,test.py:162-176; official README,Do not silently use unadapted CLIP or self-train
+MS08,OUR_HYPOTHESIS,UNVERIFIED,One plugin may improve multiple modeling families after diagnostic confirmation,README.md,Proposed held-method-out validation,No model experiment or generality proof

@@ -16,3 +16,5 @@
 P1下一阶段准备：[p1_cpu_prep/README.md](p1_cpu_prep/README.md)，CPU检查完成，GPU推理等待新用户命令；无检测结果。
 
 ReMP权重扩展检索：[作者主页/Hugging Face/补充材料](remp_weight_search_20261021/README.md)；有界公开检索仍未找到官方投影，IIL站点502，保持权重阻塞，不自行训练。
+
+扩模型建议：[9候选 / 5核心模型筛选](model_screening_20261021/README.md)。新增优先APRIL-GAN、PatchCore-K、SubspaceAD；其余4模型带访问/监督/接口条件。静态筛选不等于已完成CPU准备或推理。

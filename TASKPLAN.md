@@ -114,3 +114,15 @@ TM-C04验收：统一接口17项、P1回归16项分进程通过；限制OMP/BLAS
 公开入口范围内仍未找到可核验的MVTec-trained ReMP投影；TM-C03整体运行前置条件保持BLOCKED。
 补充材料3页无文字URL/URL annotation/附件；正文只有原GitHub URL。HF三种ReMP命名变体在models/datasets/spaces均0结果；没有将同名作者或无关checkpoint当官方资产。
 IIL实验室主页HTTP502是剩余访问限制，不声称覆盖其不可访问内容。未联系作者、未补训、未新增真实encoder/GPU调用。见D016。
+
+
+## 2026-10-21 通用插件扩模型筛选（用户新要求）
+
+|ID|任务|状态|回执|
+|---|---|---|---|
+|TM-C06|查更多模型的官方代码/权重入口/VisA与统一诊断接口适用性|DONE_STATIC_SCREENING|research/outputs/model_screening_20261021/；8仓对应7新增方法家族，含现有AD/AC共9候选|
+|TM-P06|5核心方法的共同诊断与冻结插件迁移验证方案|PROPOSED_NOT_IMPLEMENTED|AD/AC + APRIL-GAN/PatchCore-K/SubspaceAD；另4条件扩展|
+|TM-C07|新增3模型的权重下载CPU加载/VisA适配/接口接线|NOT_STARTED|本轮只筛选；不把元数据/源码可见当可运行|
+
+APRIL官方MVTec-trained文件匿名HEAD200；SubspaceAD官方公开G-registers权重约4.55GB，原版672与30增强，成本另列；PatchCore原repo内置MVTec loader需接VisA。AdaptCLIP官方HF文件存在但gated401；WinCLIP实现需标注非原作者官方；MuSc须单列cohort轨；AA-CLIP任务权重未就绪。ReMP仍阻塞。
+用户目标保留通用改进插件；建议AD/AC开发后冻结，在新增方法上检验迁移，并报告负结果。课程高分明确关注12类VisA/鲁棒性/公平消融/可视化，没有模型数量阈值或高分保证。本轮不下载完整新模型权重、不真实forward、不训练、不启动GPU、不访问新confirmation。见D017。
