@@ -578,6 +578,14 @@
       "links": [],
       "remp_mentions": 0,
       "candidate_links": []
+    },
+    {
+      "label": "iil_lab_https",
+      "url": "https://en.iil.ac.cn/default.aspx",
+      "category": "author_homepage_link",
+      "fetched_at_utc": "2026-10-21T02:06:01.664611+00:00",
+      "status": "ERROR",
+      "error": "URLError: SSL UNEXPECTED_EOF_WHILE_READING"
     }
   ],
   "github": [
@@ -1819,10 +1827,10 @@
   "training_updates": 0,
   "author_messages": 0,
   "conclusion": "BLOCKED_NO_VERIFIABLE_OFFICIAL_TRAINED_PROJECTION_FOUND_IN_BOUNDED_SEARCH",
-  "manual_reviewed_at_utc": "2026-10-21T02:04:26.574447+00:00",
+  "manual_reviewed_at_utc": "2026-10-21T02:06:01.664775+00:00",
   "scope_limits": [
     "Public checked endpoints only; unindexed differently named or private assets not excluded",
-    "IIL author-linked lab homepage returned502 and was not read",
+    "IIL author-linked lab HTTP returned502; same-host HTTPS failed SSL UNEXPECTED_EOF; contents not read",
     "First-author standalone homepage not independently identified"
   ]
 }

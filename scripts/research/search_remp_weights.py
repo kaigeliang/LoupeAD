@@ -93,6 +93,7 @@ def main():
         ('guanglei_projects', 'https://ygjwd12345.github.io/projects/', 'author_homepage_link'),
         ('guanglei_publications', 'https://ygjwd12345.github.io/publications/', 'author_homepage_link'),
         ('iil_lab', 'http://en.iil.ac.cn/default.aspx', 'author_homepage_link'),
+        ('iil_lab_https', 'https://en.iil.ac.cn/default.aspx', 'author_homepage_link'),
         ('guanglei_institutional', 'https://homepage.hit.edu.cn/yangguanglei?lang=en', 'author_homepage'),
         ('wangmeng_institutional', 'https://homepage.hit.edu.cn/wangmengzuo?lang=en', 'author_homepage'),
         ('wangmeng_chinese', 'https://homepage.hit.edu.cn/wangmengzuo', 'author_homepage'),
