@@ -79,3 +79,27 @@ Gate B未通过：没有共享机制或跨模型迁移实证，不批准通用�
 
 主比较仅A0/A1；A2/A3暂缓。CPU准备不改变H01的UNVERIFIED状态，不证明no-rotation已更好。
 当前资产/预算/限制见research/outputs/p1_cpu_prep/README.md；真实检测指标仍NOT_RUN。
+
+
+## 2026-10-21 三模型联合诊断准备（新授权，覆盖旧主备执行顺序）
+
+最终研究目标：通用改进插件。先用共同数据和逐模型原生路径定位共享机制，不预先实现插件。
+当前阶段 CPU_PREPARED_WITH_REMP_TASK_WEIGHT_BLOCKER：可完成的资产、数据视图、CPU结构与合成接口检查已完成；ReMP任务权重保持阻塞。
+AnomalyDINO P1资产保留；AnomalyCLIP/ReMP-AD权重缺失只查官方，不训练。
+所有真实encoder forward/GPU推理保持WAIT_FOR_USER_GPU_COMMAND。
+进展与阻塞：research/outputs/three_model_cpu_prep/README.md。
+
+
+|ID|三模型联合诊断准备|状态|回执|
+|---|---|---|---|
+|TM-C00|调整为通用插件目标与三模型共同逐阶段诊断|DONE_PLAN_ONLY|research/outputs/three_model_cpu_prep/README.md；旧C1/C2保留为机制分支|
+|TM-C01|复用开发/校准/reference清单和官方loader兼容视图|DONE_CPU_ONLY|data_receipt.json；96开发+128校准+47参考并集，未新增/解码确认图片|
+|TM-C02|AnomalyCLIP官方backbone与MVTec-trained prompt来源及CPU严格加载|DONE_CPU_ONLY|weights_receipt.json；prompt buffer与backbone一致；未encoder forward|
+|TM-C03|ReMP-AD官方代码、backbone、投影结构与checkpoint来源检查|PARTIAL_BLOCKED_TASK_WEIGHT|official_source_search.json；无官方trained projection可取，未自行训练|
+|TM-C04|统一分阶段记录、匹配来源、离线统计与future encoder接线|DONE_CPU_SYNTHETIC_ONLY|research/diagnostics/；真实特征/CUDA一致性未验证|
+|TM-G00|指定CUDA环境、真实encoder导出与共同失败诊断|WAIT_FOR_USER_GPU_COMMAND|推理未运行，ReMP另有权重前置阻塞|
+|TM-M00|通用插件设计、创新判别与三模型效果验证|NOT_STARTED|共享机制与简单基线先验证，不能从准备或同FN推出通用性|
+
+当前研究入口以TM计划为准，不再按P1失败后才进入P2的串行主备顺序；不自动扩大到全量训练或12类确认实验。详见D014–D015。
+
+TM-C04验收：统一接口17项、P1回归16项分进程通过；限制OMP/BLAS线程后合并33项通过。首个无该限制的合并进程原生崩溃保留日志；默认CPU验证入口已隔离进程。不是实际模型诊断结果。

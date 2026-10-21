@@ -1,3 +1,5 @@
+当前执行入口：[三模型共同诊断 CPU 准备](three_model_cpu_prep/README.md)。目标为通用改进插件，尚无共享机制或算法效果实证；GPU 推理等待新命令。ReMP-AD task 权重仍 BLOCKED，其余准备状态逐项见回执。
+
 # Research outputs
 
 本轮研究入口：[RESEARCH_DECISION.md](RESEARCH_DECISION.md)。主诊断C1、备选C2，尚无算法或实验结果。

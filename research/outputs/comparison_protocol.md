@@ -1,3 +1,5 @@
+> **2026-10-21 最新执行计划**：用户已将目标明确为通用改进插件，先对 AnomalyDINO、AnomalyCLIP、ReMP-AD 做共同数据上的逐阶段诊断。旧主方向/备选顺序作为历史保留；现行计划、资产状态与权重阻塞见 [三模型 CPU 准备](three_model_cpu_prep/README.md)。当前只准备，不运行真实 encoder 或 GPU，不训练；共享机制/插件有效性仍未验证。
+
 # 公平比较与数据预算协议
 
 状态 **PLANNED / 未执行**。原任务书SHA和逐页核对见course_source_audit.md。模型实际训练和评估数据尚未准备；没有采样manifest、没有已运行指标。以下不是官方复现结果。

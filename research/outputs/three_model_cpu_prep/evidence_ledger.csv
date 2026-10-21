@@ -1,0 +1,6 @@
+evidence_id,type,status,claim,artifact,limitation
+TM-ASSET01,CODE_OBSERVATION,VERIFIED,Official CLIP URL SHA matched and both CPU backbone structures loaded,weights_receipt.json,No encoder or CUDA execution
+TM-ASSET02,CODE_OBSERVATION,VERIFIED,Official AnomalyCLIP MVTec-trained prompt strict loaded and buffers matched backbone,weights_receipt.json,Training lineage inferred from official train.sh not independently reconstructed
+TM-BLOCK01,CODE_OBSERVATION,BLOCKED,ReMP trained projection absent in checked official sources,official_source_search.json,Not proof no external author channel has weights; no training substituted
+TM-DATA01,CODE_OBSERVATION,VERIFIED,Reuse frozen 96 development queries 128 calibration normals 47 reference union,data_receipt.json,No new confirmation images decoded
+TM-H04,OUR_HYPOTHESIS,UNVERIFIED,Shared local signal loss may support a general plugin,README.md,Shared FN alone not a mechanism; no real experiment

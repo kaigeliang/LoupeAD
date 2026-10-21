@@ -67,3 +67,19 @@ prepared_files共271images+48masks；confirmation2066图仅登记路径，未解
 来源追踪记录reference ID、angle、patch坐标及逆warp中心；同时保留d0-daug和tie边界，非零angle匹配不自动视为有害。
 A2/A3暂缓；没有新算法、真实模型推理、训练、GPU作业或自动排队。CUDA主机未指定，平台环境与真实forward仍未验证。
 本次研究分支research/p1-cpu-prep。详细资产SHA/回执见research/outputs/p1_cpu_prep/。
+
+
+## 2026-10-21 · D014：通用插件目标与三模型共同诊断
+
+用户明确将通用改进插件作为目标，要求调整为AnomalyDINO、AnomalyCLIP、ReMP-AD共同诊断。D003与D011的旧主备执行顺序被本决定覆盖；原论文结论、反证要求与停止条件保留。
+共同诊断复用冻结96开发query，先保存各自原生几何/分数路径，用统一sample/component/stage接口定位信号丢失。AD旋转只是其特有控制；AC独立global与ReMP多分支融合分别记录。不能将同FP/FN当同机制，也不能提前宣布通用插件有效或实现任意模块。
+强简单基线和正常FP损害检查先于插件设计；最终三模型迁移、成本与监督预算须分列。当前只资产与CPU准备，不运行真实encoder forward、GPU推理或训练。
+
+## 2026-10-21 · D015：新增模型权重与CPU接口准备边界
+
+AnomalyCLIP/ReMP共用官方OpenAI ViT-L/14@336px，完整934088680字节下载，SHA256与官方URL一致。两官方backbone CPU严格加载；AC官方`9_12_4_multiscale_visa/epoch_15.pth`按train.sh对应MVTec辅助训练，prompt严格加载、buffers与backbone比对通过；checkpoint Git blob与固定官方commit一致。
+ReMP官方仓库完整tree/README/branches/tags/releases/issues及有目标web搜索未找到trained projection。配置需要用于VisA的MVTec-trained `trainable_linearlayer`；保持BLOCKED，未运行含训练的run_visa.sh、未补训、未随机替代或联系作者。
+统一接口保留global/native/prepost/post及可选reference来源；ReMP先插值logits后softmax、VL_seg默认dim=1归一化、cohort minmax原样记录，常数cohort明确undefined。已有编码接线保持默认锁定；合成score一致性不等于真实CUDA效果。
+新增依赖仅本地.venv并冻结版本；原P116项CPU检查与当前统一接口检查分别留日志。真实encoder调用、GPU作业、训练更新、检测指标均未执行。资产/来源/限制见research/outputs/three_model_cpu_prep/。
+
+验证补充：统一接口17项与P116项分进程通过；OMP/BLAS线程受限时合并33项通过。最初未限线程的组合进程发生原生segfault，具体根因未确认，保留combined_process_failure.log；默认验证器隔离进程并限制线程。未放宽科学断言或执行真实encoder。

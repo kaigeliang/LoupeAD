@@ -1,3 +1,13 @@
+# 2026-10-21 最新授权：三个模型共同诊断的 CPU 准备
+
+目标是研究通用改进插件；通用性尚未验证，不能预设共享失败机制或提前实现插件。
+当前准备 AnomalyDINO、AnomalyCLIP、ReMP-AD 的同一冻结开发数据、官方权重、代码与统一诊断接口。
+允许下载官方 backbone/已训练 task checkpoint，CPU 结构加载、预处理与合成张量接口检查。
+权重缺失先查官方仓库、releases、issues 与作者公开入口，准确记录阻塞，**不自行训练**。
+**不运行真实图像/文本 encoder forward，不启动或排队 GPU 作业；GPU 推理等用户新的明确命令。**
+复用 P1 的 96 开发 query、正常校准及参考清单；不扩大/解码 confirmation。
+旧 P1 范围与主备排序作为历史保留；当前联合计划以 research/outputs/three_model_cpu_prep/ 为准。
+
 # Repository instructions for research and coding agents
 
 ## 2026-10-21 当前用户授权补充
