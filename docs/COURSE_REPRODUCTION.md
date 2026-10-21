@@ -35,6 +35,14 @@ Raw maps, backbone caches, AE checkpoints, optimizer/RNG checkpoints, stage logs
 After full scoring/evaluation completes:
 
 ```bash
+# Serial resource checks, independent pixel oracle, tables and galleries.
+# Stops with pending human/agent visual review; it does not certify itself.
+bash scripts/course/run_reporting_checks.sh
+```
+
+The equivalent individual stages, useful for resuming a failed reporting stage:
+
+```bash
 # One process at a time; inspect other GPU users before interpreting timing.
 "$TASK_PYTHON" scripts/course/benchmark.py template
 "$TASK_PYTHON" scripts/course/benchmark.py template_noalign
@@ -44,10 +52,17 @@ After full scoring/evaluation completes:
 "$TASK_PYTHON" scripts/course/benchmark.py ac
 "$TASK_PYTHON" scripts/course/benchmark.py ac --track native_ac518
 "$TASK_PYTHON" scripts/course/p1_stress.py
+"$TASK_PYTHON" scripts/course/pixel_oracle.py
 "$TASK_PYTHON" scripts/course/report_tables.py
+"$TASK_PYTHON" scripts/course/analysis_tables.py diagnostics
+"$TASK_PYTHON" scripts/course/analysis_tables.py efficiency
 "$TASK_PYTHON" scripts/course/failure_gallery.py select
 "$TASK_PYTHON" scripts/course/failure_gallery.py reconstruct
 "$TASK_PYTHON" scripts/course/failure_gallery.py render
+"$TASK_PYTHON" scripts/course/collect_receipts.py
+"$TASK_PYTHON" scripts/course/verify_results.py
+# Only after specific visual review notes, REPORT_READY.md and all final QA:
+"$TASK_PYTHON" scripts/course/verify_results.py --final
 ```
 
 Timing uses batch1, two warmup images, eight fixed evenly spaced test IDs per class/configuration, fresh image decode/preprocessing, synchronized encoding/scoring, and separately reported model/bank construction. It excludes benchmark-data lookup and artifact saving. Memory reports the configured bank and PyTorch peak allocations, not the resident union banks used to amortize the multi-seed experiment; other processes and CUDA context are excluded from those allocations and concurrent device load must be reported.

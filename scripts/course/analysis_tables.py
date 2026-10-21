@@ -53,13 +53,15 @@ def efficiency_tables():
             others=max(r['resource_before']['other_compute_process_count'],r['resource_after']['other_compute_process_count'])
             values=dict(configuration=r['configuration'],class_name=r['class_name'],mean_e2e_ms=1000*float(np.mean([s['e2e_seconds'] for s in rows])),mean_encoder_or_reconstruction_gpu_ms=None if rows[0]['feature_or_reconstruction_seconds'] is None else 1000*float(np.mean([s['feature_or_reconstruction_seconds'] for s in rows])),mean_scoring_kernel_gpu_ms=None if rows[0]['scoring_kernel_seconds'] is None else 1000*float(np.mean([s['scoring_kernel_seconds'] for s in rows])),peak_allocated_mib=r['summary']['gpu_peak_allocated_bytes']/2**20,bank_mib=r['bank_bytes']/2**20,bank_items=r['bank_items'],bank_build_seconds=r['bank_build_seconds'],reference_encoder_seconds=r['reference_encoder_seconds'],class_model_load_seconds=r['class_model_load_seconds'],other_gpu_processes_at_boundaries=others)
             classes.append(values);groups[r['configuration']].append(values)
+            values['mean_scoring_and_map_ms']=1000*float(np.mean([s['scoring_and_map_seconds'] for s in rows]))
+            values['mean_registration_ms']=1000*float(np.mean([s['registration_seconds'] for s in rows]))
             for s in rows:queries.append(dict(configuration=r['configuration'],class_name=r['class_name'],**s))
     write_csv(tables/'efficiency_by_class.csv',classes);write_csv(tables/'efficiency_queries.csv',queries)
     macro=[]
     for cid,rows in groups.items():
         assert len(rows)==6
         value=dict(configuration=cid,classes=6,queries=48)
-        for n in ['mean_e2e_ms','mean_encoder_or_reconstruction_gpu_ms','mean_scoring_kernel_gpu_ms','bank_mib','bank_items','bank_build_seconds','reference_encoder_seconds','class_model_load_seconds']:
+        for n in ['mean_e2e_ms','mean_encoder_or_reconstruction_gpu_ms','mean_scoring_kernel_gpu_ms','mean_scoring_and_map_ms','mean_registration_ms','bank_mib','bank_items','bank_build_seconds','reference_encoder_seconds','class_model_load_seconds']:
             value[n]=None if rows[0][n] is None else float(np.mean([r[n] for r in rows]))
         value['max_peak_allocated_mib']=max(r['peak_allocated_mib'] for r in rows)
         value['max_other_gpu_processes_at_boundaries']=max(r['other_gpu_processes_at_boundaries'] for r in rows)

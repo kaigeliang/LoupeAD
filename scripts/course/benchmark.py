@@ -73,8 +73,9 @@ def main(method,track):
             point_threshold=read(ROOT/'research/outputs/course_p1p2/metrics_by_class.json')[cid][cls]['map_threshold']
             def predict(image):
                 torch.cuda.synchronize();t=time.perf_counter()
+                registration_seconds=0
                 if method=='ad':
-                    f,grid,source_shape,extract_seconds,ep=dino_image(image);np.random.seed(0);keep=model.compute_background_mask(f,grid,threshold=10,masking_type=True).reshape(grid);q=F.normalize(torch.from_numpy(f).cuda(),dim=1)
+                    f,grid,source_shape,extract_seconds,ep=dino_image(image);score_start=time.perf_counter();np.random.seed(0);keep=model.compute_background_mask(f,grid,threshold=10,masking_type=True).reshape(grid);q=F.normalize(torch.from_numpy(f).cuda(),dim=1)
                     d,score_s,sp=gpu(lambda:torch.cat([(1-(chunk@bank.T).max(1).values).clamp_min(0) for chunk in q.split(512)]).cpu().numpy())
                     d=np.where(keep,d.reshape(grid),0).astype(np.float64);score=top_score(d);amap=dists2map(d,source_shape if track=='native_ad448' else (448,448,3))
                     if track=='native_ad448':amap=cv2.resize(amap,(448,448))
@@ -82,6 +83,7 @@ def main(method,track):
                 elif method=='ac':
                     size=448 if track=='common448' else 518;source=rgb(image,size,native=size==518);x=TF.normalize(TF.to_tensor(source),(.48145466,.4578275,.40821073),(.26862954,.26130258,.27577711))[None]
                     (g,patches),extract_seconds,ep=gpu(lambda:model.encode_image(x.cuda(),[24],DPAM_layer=20))
+                    score_start=time.perf_counter()
                     def scoring():
                         score=((F.normalize(g,dim=-1)@text.permute(0,2,1))/.07).softmax(-1)[0,0,1];maps=[]
                         for patch in patches:
@@ -91,17 +93,18 @@ def main(method,track):
                     if size!=448:amap=cv2.resize(amap,(448,448))
                     peak=max(ep,sp)
                 elif method=='ae':
-                    x=TF.to_tensor(rgb(image))[None];amap,extract_seconds,peak=gpu(lambda:(model(x.cuda())-x.cuda()).square().mean(1)[0].cpu().numpy());amap=gaussian_filter(amap,4);score=top_score(amap);score_s=0
+                    x=TF.to_tensor(rgb(image))[None];amap,extract_seconds,peak=gpu(lambda:(model(x.cuda())-x.cuda()).square().mean(1)[0].cpu().numpy());score_start=time.perf_counter();amap=gaussian_filter(amap,4);score=top_score(amap);score_s=0
                 else:
-                    q=rgb(image).astype(np.float32)/255;idx=int(np.argmin(((descriptors-cv2.resize(q,(56,56)))**2).mean((1,2,3))));r=align_template(templates[idx],q)[0] if method=='template' else templates[idx];amap=gaussian_filter(np.abs(q-r).mean(2),4);score=top_score(amap);extract_seconds=None;score_s=None;peak=0
+                    q=rgb(image).astype(np.float32)/255;idx=int(np.argmin(((descriptors-cv2.resize(q,(56,56)))**2).mean((1,2,3))));registration_start=time.perf_counter();r=align_template(templates[idx],q)[0] if method=='template' else templates[idx];registration_seconds=time.perf_counter()-registration_start if method=='template' else 0;score_start=time.perf_counter();amap=gaussian_filter(np.abs(q-r).mean(2),4);score=top_score(amap);extract_seconds=None;score_s=None;peak=0
                 operating_mask(amap,point_threshold,cid)
                 torch.cuda.synchronize()
+                scoring_and_map_seconds=time.perf_counter()-score_start
                 e2e_seconds=time.perf_counter()-t
                 expected_path=RUN/'predictions'/cid/cls/f'{__import__("hashlib").sha256(image.encode()).hexdigest()[:20]}.json'
                 expected=read(expected_path)['score']
                 error=abs(float(score)-expected)
                 if error>2e-5:raise RuntimeError(f'Benchmark score mismatch {cid} {image}: {error}')
-                return dict(image=image,formal_score_abs_error=error,e2e_seconds=e2e_seconds,feature_or_reconstruction_seconds=extract_seconds,scoring_kernel_seconds=score_s,gpu_peak_bytes=peak,score=score)
+                return dict(image=image,formal_score_abs_error=error,e2e_seconds=e2e_seconds,feature_or_reconstruction_seconds=extract_seconds,scoring_kernel_seconds=score_s,scoring_and_map_seconds=scoring_and_map_seconds,registration_seconds=registration_seconds,gpu_peak_bytes=peak,score=score)
             # Warm filesystem pages equally, without caching decoded images/features.
             for image in ids:rgb(image)
             resource_before=resource_snapshot()

@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 TASK_ROOT="$PWD"
-mkdir -p "$HOME/.cache/aiaa3201" "$HOME/venvs"
+mkdir -p "$HOME/.cache/aiaa3201" "$HOME/venvs" "$TASK_ROOT/cache/hpc_wheels"
 if ! test -x "$HOME/.local/bin/uv"; then
     curl -fLsS --connect-timeout 20 --max-time 180 --retry 3 https://astral.sh/uv/0.9.7/install.sh -o "$HOME/.cache/aiaa3201/uv-install.sh"
     UV_NO_MODIFY_PATH=1 sh "$HOME/.cache/aiaa3201/uv-install.sh"
