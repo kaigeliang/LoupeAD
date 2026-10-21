@@ -33,6 +33,13 @@ MuSc RsCIN 已有跨方法插件，SPDL 已有跨 CLIP 图细化，ReMP 已做�
 主方向简单基线已足够、缺乏跨模型共享损害或仅增FP时停止；即使换备选也需新的诊断证据。首轮AD/AC均作开发，后续冻结超参数并留未见方法和未见图片分别验证。
 新增PR-Net、augmentation study、VisionAD只是有限检索范围的近邻线索，未冒充全文审读，不把22篇计数扩大或把新颖性审查说成穷尽。没有实现候选、真实forward、GPU作业或训练。
 
+## 2026-10-21 · D022：主方向CPU接口准备与PR-Net阅读边界
+
+用户授权阶段导出、固定简单基线、评估接口和合成CPU检查，GPU仍等命令。新增独立spatial模块，避免改写旧pins中的interface/evaluate/adapters及准备回执；不实现自适应候选。
+导出native/pre-mask/逐层/prepost/post，保留原生image head；GT仅在评估时按原图component ID接入。区分full map frame与covered诊断，NOT_COVERED不静默消失；校准fit/threshold和query分离，AUPRO等区域权重、成对图片bootstrap与有限样本状态明示。
+固定控制加入传统Laplacian，不冒充PR-Net EAR复现。29项合成检查、72次缓存回读通过，旧preflight/pins仍有效；真实forward、GPU、训练与confirmation解码均为0。
+PR-Net公开预览已确认正常残差统计与边界细化重叠，但完整公式/消融无法访问。用户进一步指示“看看有没有保存没有的话就跳过”：本地105份PDF首页未找到全文（2份无法提取），因此跳过全文精读，保持PARTIAL_PREVIEW，不新增已读论文计数、不宣称重叠排除或新颖性成立。
+
 ## 不变的约束
 
 GPU 推理等用户新命令，不真实 encoder forward、不训练、不补训缺失权重、不扩大 confirmation。

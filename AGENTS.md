@@ -1,6 +1,6 @@
 # Repository instructions
 
-## 当前用户授权：2026-10-21 基础与扩展文献统一 Literature Review
+## 当前用户授权：2026-10-21 文献审查与主方向CPU诊断准备
 
 先读 `docs/CODEX_START.md`。以截图 Section 4 的十篇推荐文献为基础：
 MVTec AD、PaDiM、PatchCore、DRAEM、CutPaste、DINOv2、AnomalyCLIP、AnomalyDINO、EfficientAD、MVTec AD 2。
@@ -8,6 +8,7 @@ MVTec AD、PaDiM、PatchCore、DRAEM、CutPaste、DINOv2、AnomalyCLIP、Anomaly
 逐篇阅读原文，再形成综述；此前聊天结论只作线索。
 通用改进插件是长期目标，不预定共享失败机制、模型数量或新算法。
 用户最新要求已授权选择主方向/备选并设计最小诊断；建议优先级见 `research/outputs/literature_review/direction_selection.md`。优先级不等于机制成立或运行授权，当前仍不实现候选算法、不启动 GPU。
+最新授权补齐阶段导出、固定简单基线与评估接口，用合成数据做CPU检查；输出 `research/outputs/spatial_cpu_prep/`，不修改旧固定源码/资产回执。PR-Net本地未找到全文时按用户指示跳过全文审读，只记录公开预览支持的重叠与未知项。
 旧三模型/扩模型/旋转主方向计划已归档，不自动恢复执行。
 
 ## 权限边界

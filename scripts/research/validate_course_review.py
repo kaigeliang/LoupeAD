@@ -101,6 +101,9 @@ def main():
                    'docs/CODEX_START.md', 'docs/RESEARCH_SCOPE.md', 'docs/DECISIONS.md',
                    'docs/COURSE_REQUIREMENTS.md', 'research/outputs/README.md']]
     active_docs += list(OUT.glob('*.md'))
+    spatial_out = ROOT / 'research/outputs/spatial_cpu_prep'
+    if (spatial_out / 'README.md').exists():
+        active_docs.append(spatial_out / 'README.md')
     local_links = 0
     for path in active_docs:
         assert set(re.findall(r'LR-[A-Z]+\d+', path.read_text())) <= ids, str(path)
@@ -135,6 +138,13 @@ def main():
     assert extension_receipt['cached_code_files_verified'] == len(cached_code)
     assert all(extension_receipt[k] == 0 for k in ['encoder_forwards', 'gpu_jobs',
                                                    'training_updates', 'confirmation_decodes'])
+    spatial = None
+    if (spatial_out / 'preparation_receipt.json').exists():
+        spatial = read_json(spatial_out / 'preparation_receipt.json')
+        for row in spatial['code_hashes']:
+            assert digest(ROOT / row['path']) == row['sha256'], row['path']
+        assert all(spatial[k] == 0 for k in ['new_encoder_forwards', 'gpu_jobs_started',
+                                            'training_updates', 'real_image_decodes', 'confirmation_decodes'])
     print(json.dumps({'status': 'PASS', 'primary_papers': len(primary), 'source_hashes_checked': checked_hashes,
                       'missing_optional_local_pdfs': missing_cache, 'evidence_rows': len(evidence),
                       'hypotheses_unverified': sum(r['evidence_type'] == 'OUR_HYPOTHESIS' for r in evidence),
@@ -145,6 +155,7 @@ def main():
                       'active_local_links_checked': local_links,
                       'cached_code_hashes_checked': code_checked,
                       'missing_optional_code_cache': missing_code,
+                      'spatial_cpu_tests': spatial['tests']['passed'] if spatial else None,
                       'scope': 'artifact provenance and cleanup integrity only; no scientific reproduction'}, indent=2))
 
 
