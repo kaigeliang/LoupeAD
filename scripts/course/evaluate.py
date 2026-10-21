@@ -118,4 +118,9 @@ def evaluate(allow_partial=False):
 
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--allow-partial',action='store_true');args=ap.parse_args();evaluate(args.allow_partial)
+    ap=argparse.ArgumentParser();ap.add_argument('--allow-partial',action='store_true');args=ap.parse_args()
+    import fcntl
+    RUN.mkdir(parents=True,exist_ok=True)
+    with (RUN/'evaluation.lock').open('a') as lock:
+        fcntl.flock(lock.fileno(),fcntl.LOCK_EX)
+        evaluate(args.allow_partial)

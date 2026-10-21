@@ -102,6 +102,8 @@ def main(method,track):
                 error=abs(float(score)-expected)
                 if error>2e-5:raise RuntimeError(f'Benchmark score mismatch {cid} {image}: {error}')
                 return dict(image=image,formal_score_abs_error=error,e2e_seconds=e2e_seconds,feature_or_reconstruction_seconds=extract_seconds,scoring_kernel_seconds=score_s,gpu_peak_bytes=peak,score=score)
+            # Warm filesystem pages equally, without caching decoded images/features.
+            for image in ids:rgb(image)
             resource_before=resource_snapshot()
             with torch.inference_mode():
                 predict(ids[0]);predict(ids[1]);rows=[predict(image) for image in ids]
@@ -110,7 +112,7 @@ def main(method,track):
             del bank
             if method=='ae':del model;model=None
             torch.cuda.empty_cache()
-    save(RUN/f'benchmark_{method}_{track}.json',dict(status='COMPLETE',protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),gpu=torch.cuda.get_device_name(0),torch=torch.__version__,dtype='float32',tf32=False,warmup_images=2,images_per_class_config=8,sample_selection='evenly spaced official test IDs, no label selection',timing='filesystem image decode and preprocessing through score/map; excludes model load and separately listed bank build; synchronized batch1',memory='torch max_memory_allocated, isolated configured bank; excludes CUDA context and other processes',results=results))
+    save(RUN/f'benchmark_{method}_{track}.json',dict(status='COMPLETE',protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),gpu=torch.cuda.get_device_name(0),torch=torch.__version__,dtype='float32',tf32=False,warmup_images=2,images_per_class_config=8,torch_cpu_threads=torch.get_num_threads(),opencv_threads=cv2.getNumThreads(),filesystem='pre-read measured files; fresh decode/preprocess on every timed query',sample_selection='evenly spaced official test IDs, no label selection',timing='filesystem image decode and preprocessing through score/map; excludes model load and separately listed bank build; synchronized batch1',memory='torch max_memory_allocated, isolated configured bank; excludes CUDA context and other processes',results=results))
 
 
 if __name__=='__main__':
