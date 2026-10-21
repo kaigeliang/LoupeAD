@@ -1,6 +1,6 @@
 # TASKPLAN
 
-更新：2026-10-21。当前阶段为课程十篇文献的 Literature Review。
+更新：2026-10-21。当前阶段为课程十篇基础 + 前期扩展文献的统一 Literature Review。
 用户要求先回顾文献并清理仓库；旧三模型/五模型执行计划暂缓，通用插件目标保留。
 
 | ID | 工作 | 状态 | 验收 |
@@ -11,6 +11,9 @@
 | CL01 | 清理前完整源码/研究/报告快照 | DONE | repo 外 project/_repo_backups/；cleanup_receipt.json |
 | CL02 | 旧计划/旧结论/扩模型资料可恢复归档，统一当前入口 | DONE | research/archive/20261021-before-course-review/archive_manifest.json |
 | CL03 | 保留资产与报告、验证链接/来源哈希/旧 preflight | DONE_READ_ONLY_VALIDATION | research/outputs/literature_review/cleanup_receipt.json |
+| EX01 | 重新定位前期扩展论文/模型并核对原文 | DONE_WITH_EXPLICIT_READING_SCOPE | 12 篇扩展 + PatchCore supplement，不重复计数 |
+| EX02 | 更新统一综述/证据/来源/比较与重叠边界 | DONE_REVIEW_ONLY | 不恢复旧推理或模型准备计划 |
+| EX03 | 完整性验证、保护已有报告并提交 | DONE | 22 primary / 27 sources / 73 evidence；46 archive + 18 report hashes不变；无 GPU/训练/真实 forward |
 | NEXT01 | 在文献框架下核对 AnomalyDINO/AnomalyCLIP 原版 demo 与评分路径 | PLANNED_STATIC_ONLY | 尚未重新执行模型 |
 | NEXT02 | 最小真实诊断、强简单基线、是否需要插件 | WAIT_FOR_USER_GPU_COMMAND | 尚无真实特征或检测指标 |
 | NEXT03 | 选定机制后设计插件、确认重叠并冻结迁移协议 | NOT_STARTED | 不预定方法名/模型数量/收益 |

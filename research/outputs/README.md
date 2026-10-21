@@ -1,6 +1,6 @@
 # 当前研究产物
 
-唯一当前入口：[课程十篇文献综述](literature_review/README.md)。
+唯一当前入口：[统一文献综述](literature_review/README.md)，包含十篇基础与[十二篇扩展分析](literature_review/extended_review.md)。
 
 - [证据台账](literature_review/evidence_ledger.csv)、[横向比较](literature_review/comparison.csv)。
 - [来源与阅读范围](literature_review/source_manifest.json)、[阅读记录](literature_review/reading_log.json)。
@@ -10,5 +10,5 @@
 以下保留作为准备/写作记录，不代表当前获准运行或已有实验结果：
 [p1_cpu_prep/](p1_cpu_prep/README.md)、[three_model_cpu_prep/](three_model_cpu_prep/README.md)、[writing_20261020/](writing_20261020/README.md)。
 
-此前三篇审查、旧主备方向、ReMP 搜索及扩模型建议在 [历史归档](../archive/20261021-before-course-review/README.md)。
+此前三篇审查、旧主备方向、ReMP 搜索及扩模型建议在 [历史归档](../archive/20261021-before-course-review/README.md)。扩展文章已重新审读并写入当前综述，原归档字节保持不变；旧执行计划仍不恢复。
 GPU 推理仍等待用户新命令，模型效果 NOT_RUN；VERIFIED 只表示来源支持。

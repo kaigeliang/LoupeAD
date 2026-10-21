@@ -1,9 +1,10 @@
 # Repository instructions
 
-## 当前用户授权：2026-10-21 回到课程 Literature Review
+## 当前用户授权：2026-10-21 基础与扩展文献统一 Literature Review
 
-先读 `docs/CODEX_START.md`。以截图 Section 4 的十篇推荐文献为当前范围：
+先读 `docs/CODEX_START.md`。以截图 Section 4 的十篇推荐文献为基础：
 MVTec AD、PaDiM、PatchCore、DRAEM、CutPaste、DINOv2、AnomalyCLIP、AnomalyDINO、EfficientAD、MVTec AD 2。
+用户进一步要求把此前扩展论文和模型重新阅读后并入综述。允许合法下载缺少的论文原文并静态核查对应代码；不恢复旧实验/扩模型准备计划。
 逐篇阅读原文，再形成综述；此前聊天结论只作线索。
 通用改进插件是长期目标，不预定共享失败机制、模型数量或新算法。
 旧三模型/扩模型/旋转主方向计划已归档，不自动恢复执行。

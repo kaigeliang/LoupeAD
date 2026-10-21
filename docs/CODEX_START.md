@@ -1,6 +1,6 @@
-# 当前接手入口：课程十篇文献综述
+# 当前接手入口：基础与扩展文献综述
 
-用户最新要求：回到 Guide to Start 的 Literature Review，阅读 Section 4 推荐清单，再清理旧内容。
+用户最新要求：完成 Guide to Start 的十篇基础阅读后，把前期扩展文章与模型重新阅读并加入统一综述。当前为 22 篇 primary papers，supplement / 版本不重复计数。
 这是对当前工作顺序的调整；不是批准此前三模型/五模型推理计划或新算法。
 
 1. 阅读 `AGENTS.md`、`docs/COURSE_REQUIREMENTS.md`、`TASKPLAN.md` 和 `docs/DECISIONS.md`。
@@ -14,4 +14,4 @@
 不真实 encoder forward，不训练，不启动/排队 GPU，不扩大 confirmation，不自动导出报告 PDF。
 不执行建库脚本：私人仓库已存在。后续更新采用正常分支提交，不覆盖或强制推送。
 
-验收：10 篇有来源/阅读范围/逐篇分析、横向比较、明确未决事项；归档能恢复；报告未提交修改保持原样；已有 preflight 有效。
+验收：10 篇基础 + 12 篇扩展均有来源/阅读范围/逐篇分析、横向比较和重叠边界；归档能恢复；报告未提交修改保持原样；已有 preflight 有效。阅读扩展不等于恢复其模型准备或执行计划。
