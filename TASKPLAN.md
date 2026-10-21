@@ -66,3 +66,16 @@ DONE 必须链接到已存在产物。实验 DONE 必须链接配置、日志和
 Gate A的监督来源已审查，但实际checkpoint lineage/样本manifest/大backboneSHA待固定，因此训练预算checkbox不全勾。
 Gate B未通过：没有共享机制或跨模型迁移实证，不批准通用模块。P1/P2/P3全部PLANNED，未训练/未推理/未启动GPU。
 未决事项见research/outputs/RESEARCH_DECISION.md；OpenReview原件、ReMP首次日期、权重/硬件/VisA数据manifest为后续核验项。
+
+
+## 2026-10-21 P1 CPU准备（用户新授权）
+
+|ID|任务|状态|回执|
+|---|---|---|---|
+|P1-C00|固定官方代码、权重与CPU依赖|DONE_CPU_ONLY|research/outputs/p1_cpu_prep/asset_pins.json、environment_receipt.json|
+|P1-C01|冻结数据/参考/query/校准/确认清单并校验选中图片|DONE_CPU_ONLY|271图+48mask；selection_manifest.json、prepared_files.json|
+|P1-C02|原版旋转/关闭旋转的来源追踪代码与CPU检查|DONE_CPU_ONLY|scripts/p1/、tests/test_p1_preparation.py；16项通过|
+|P1-G00|CUDA主机环境与真实特征/分数最小诊断|WAIT_FOR_USER_GPU_COMMAND|未运行真实模型forward，未启动或排队GPU|
+
+主比较仅A0/A1；A2/A3暂缓。CPU准备不改变H01的UNVERIFIED状态，不证明no-rotation已更好。
+当前资产/预算/限制见research/outputs/p1_cpu_prep/README.md；真实检测指标仍NOT_RUN。

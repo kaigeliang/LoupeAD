@@ -57,3 +57,13 @@ C1=AnomalyDINO reference rotation的异常语义风险（AD04、ADC01）；C2=�
 正常reference、selection、校准、适配和正常开发query全部记消费并集；有标签开发样本永久排除独立confirmation。
 严格K参考ranking与K+32 normal calibration部署轨分列，后者不称严格K-shot；AC使用目标normal定阈值后不称整个系统strict target-data-free。
 本轮只全文/静态审查与设计，无模型推理、训练、GPU作业、新算法、Demo或dataset下载。官方AC clone附带prompt checkpoint未加载；实际backbone权重SHA/硬件预算/数据manifest待后续。
+
+
+## 2026-10-21 · D013：仅完成P1的CPU资产与追踪代码准备
+
+用户授权主方向最小诊断准备，明确GPU推理等新命令。取得官方VisA传输tar并仅解包固定P1清单；取得DINOv2-S/14权重并CPU strict加载，未forward。
+A0八角度旋转与A1关闭旋转共用96开发query、reference与query mask；K1/4、seeds17/29/43、每类32normal calibration，数据角色和消费并集全部留manifest。
+prepared_files共271images+48masks；confirmation2066图仅登记路径，未解包/解码。CPU合成feature检查16项通过，原评分/原生map对齐；这不是VisA效果实验。
+来源追踪记录reference ID、angle、patch坐标及逆warp中心；同时保留d0-daug和tie边界，非零angle匹配不自动视为有害。
+A2/A3暂缓；没有新算法、真实模型推理、训练、GPU作业或自动排队。CUDA主机未指定，平台环境与真实forward仍未验证。
+本次研究分支research/p1-cpu-prep。详细资产SHA/回执见research/outputs/p1_cpu_prep/。

@@ -1,5 +1,14 @@
 # Repository instructions for research and coding agents
 
+## 2026-10-21 当前用户授权补充
+
+研究审查已完成；现在只准备 P1（原版旋转 vs 关闭旋转）的数据、权重、环境和 baseline 追踪代码。
+允许获取官方 VisA 传输归档、DINOv2-S/14 权重并在 CPU 上校验；VisA 只解包冻结清单中的样本。
+允许 CPU 图像预处理、权重结构加载与合成特征一致性检查，不实施新检测算法。
+**不运行真实模型 forward、不启动/排队 GPU 作业；必须等待用户新的明确 GPU 命令。**
+`research/outputs/p1_cpu_prep/` 是准备回执，不能当成算法效果或 pilot 已完成。
+后续“可执行命令”或 `--execute-gpu` 参数的存在不构成授权，也不能自动恢复或调度。
+
 ## 优先任务
 
 阅读 `docs/CODEX_START.md`，完成其中的文献与静态代码审查。

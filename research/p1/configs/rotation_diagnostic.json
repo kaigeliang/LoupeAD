@@ -1,0 +1,67 @@
+{
+  "schema": "p1-rotation-diagnostic-v1",
+  "status": "PREP_ONLY_WAIT_FOR_USER_GPU_COMMAND",
+  "classes": [
+    "pcb1",
+    "macaroni1",
+    "capsules",
+    "cashew"
+  ],
+  "reference_seeds": [
+    17,
+    29,
+    43
+  ],
+  "shots": [
+    1,
+    4
+  ],
+  "queries_per_class_per_label": 12,
+  "calibration_normals_per_class": 32,
+  "query_hash_prefix": "P2-development-v1|",
+  "calibration_hash_prefix": "P2-calibration-v1|",
+  "reference_sampler": "numpy-1.26.4-PCG64-permutation-of-sorted-paths-without-replacement",
+  "model": "dinov2_vits14",
+  "smaller_edge": 448,
+  "patch_size": 14,
+  "dtype": "float32",
+  "query_mask": true,
+  "mask_reference": false,
+  "pca_random_state": 0,
+  "knn_metric": "squared-L2-normalized-divided-by-2",
+  "knn_backend": "faiss-cpu-IndexFlatL2",
+  "arms": {
+    "A0_rotation": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "A1_no_rotation": [
+      0
+    ]
+  },
+  "deferred_controls": [
+    "A2_duplicate-original",
+    "A3_random-compression",
+    "A3_coreset"
+  ],
+  "image_score": "official-full-grid-floor-top-1-percent-mean-with-max-fallback",
+  "pixel_postprocess": "official-bilinear-to-original-size-then-gaussian-sigma-4",
+  "threshold_alpha": 0.05,
+  "confirmation_images_must_not_be_loaded": true,
+  "max_development_query_images": 96,
+  "max_unique_selected_reference_images_per_class": 12,
+  "training_updates": 0,
+  "max_gpu_forward_images": 608,
+  "gpu_wallclock_cap_seconds": 900,
+  "notes": [
+    "Official preprocessing/scoring; controlled random reference selections replace official sorted blocks.",
+    "PCA RNG fixed once per query; reuse the identical query features and mask across arms.",
+    "First compare only A0/A1; do not run deferred controls automatically."
+  ]
+}

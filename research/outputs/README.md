@@ -10,3 +10,5 @@
 - [源文件哈希](source_manifest.json)、[版本差分说明](version_comparison.md)、[原课程核验](course_source_audit.md)、[旧说法处置](claims_disposition.md)。
 
 所有pilot为PLANNED；VERIFIED是来源支持，不代表独立复现。PDF、第三方源码、checkpoint、数据不随研究产出提交。
+
+P1下一阶段准备：[p1_cpu_prep/README.md](p1_cpu_prep/README.md)，CPU检查完成，GPU推理等待新用户命令；无检测结果。
