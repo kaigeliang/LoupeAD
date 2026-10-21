@@ -6,13 +6,23 @@ import cv2,numpy as np,torch
 from scipy.ndimage import gaussian_filter
 from research.course.common import RUN,PROTOCOL,read,save,sha,protocol,config_id,key
 from research.course.models import rgb,top_score,align_template,ConvAE
-from research.course.metrics import wilson
+from research.course.metrics import wilson,threshold as normal_threshold
 OUT=ROOT/'research/outputs/course_p1p2'
 STRESS=ROOT/'research/course/p1_stress_protocol.json'
 
 
 def main():
-    p,m=protocol();settings=read(STRESS);full_metrics=read(OUT/'metrics_by_class.json')
+    p,m=protocol();settings=read(STRESS)
+    # Read only frozen calibration scores, so the diagnostic can run while the
+    # independent full-pixel evaluator is still streaming its results.
+    thresholds={}
+    for cid in settings['methods']:
+        thresholds[cid]={}
+        for cls in m['classes']:
+            cal=[s for s in m['samples'] if s['class_name']==cls and s['role']=='calibration']
+            assert len(cal)==100
+            scores=[read(RUN/'predictions'/cid/cls/f'{key(s["image"])}.json')['score'] for s in cal]
+            thresholds[cid][cls]=normal_threshold(scores,p['target_fpr'])
     torch.set_num_threads(4);cv2.setNumThreads(2);torch.backends.cudnn.deterministic=True;torch.backends.cudnn.benchmark=False;torch.backends.cudnn.allow_tf32=False
     samples={s['image']:s for s in m['samples']};rows=[];checkpoint_hashes={}
     with torch.inference_mode():
@@ -30,7 +40,7 @@ def main():
                     x=torch.from_numpy(q.transpose(2,0,1).copy())[None].cuda();err=(model(x)-x).square().mean(1)[0].cpu().numpy()
                     maps=[gaussian_filter(np.abs(q-aligned).mean(2),4),gaussian_filter(np.abs(q-ref).mean(2),4),gaussian_filter(err,4)]
                     for cid,amap in zip(settings['methods'],maps):
-                        score=top_score(amap);threshold=full_metrics[cid][cls]['threshold']
+                        score=top_score(amap);threshold=thresholds[cid][cls]
                         if condition=='clean':
                             expected=read(RUN/'predictions'/cid/cls/f'{key(image)}.json')['score']
                             assert abs(score-expected)<2e-5

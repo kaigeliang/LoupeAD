@@ -17,7 +17,9 @@ for task_spec in 'template common448' 'template_noalign common448' 'ae common448
     "$TASK_PYTHON" -u scripts/course/benchmark.py "$task_method" --track "$task_track" > "$TASK_RUN/logs/benchmark_${task_method}_${task_track}.log" 2>&1
     printf 'BENCHMARK_COMPLETE %s %s %s\n' "$task_method" "$task_track" "$(date -Is)"
 done
-"$TASK_PYTHON" -u scripts/course/p1_stress.py > "$TASK_RUN/logs/p1_stress.log" 2>&1
+if [[ ! -f research/outputs/course_p1p2/p1_stress.json ]]; then
+    "$TASK_PYTHON" -u scripts/course/p1_stress.py > "$TASK_RUN/logs/p1_stress.log" 2>&1
+fi
 "$TASK_PYTHON" -u scripts/course/pixel_oracle.py > "$TASK_RUN/logs/pixel_oracle.log" 2>&1
 "$TASK_PYTHON" -u scripts/course/report_tables.py
 "$TASK_PYTHON" -u scripts/course/analysis_tables.py diagnostics
