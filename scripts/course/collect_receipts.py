@@ -13,6 +13,10 @@ def main():
     sources+=[RUN/'pipeline.log']
     sources+=list((RUN/'ae').glob('*/training_complete.json'))+list((RUN/'ae').glob('*/learning_curve.json'))
     sources+=list((RUN/'banks').glob('*/*.json'))
+    sources+=[p for p in [RUN/'base_auditor_source.py',RUN/'base_audit_input_snapshot.json'] if p.exists()]
+    log_names=['rgb_common448','template_common448','ad_common448','ad_native_ad448','ac_common448','ac_native_ac518','ae_common448','evaluate','early_metrics','p1_stress','pixel_oracle','verification','reporting']
+    sources+=[RUN/'logs'/f'{name}.log' for name in log_names if (RUN/'logs'/f'{name}.log').exists()]
+    sources+=list((RUN/'logs').glob('benchmark_*.log'))
     for source in sources:
         target=dest/source.relative_to(RUN);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
     save(dest/'receipt.json',dict(status='RAW_EXECUTION_RECEIPTS_COLLECTED',protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),files={str(p.relative_to(dest)):sha(p) for p in dest.rglob('*') if p.is_file() and p.name!='receipt.json'},timing_note='Stage elapsed times may include verified cached records after scoped recovery. Use isolated benchmark tables for latency, not the last resumed stage wall time. AE learning curves include actual epoch seconds and selected normal-only validation loss. Raw pipeline.log retains earlier setup/resume errors; final status must be checked separately.'))
