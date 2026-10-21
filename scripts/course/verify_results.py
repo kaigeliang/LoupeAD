@@ -75,15 +75,46 @@ def verify(final=False):
     result=dict(status='SCORING_AND_METRICS_VERIFIED_REPORT_QA_PENDING',protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),prediction_records_and_arrays_verified=checked,macro_configurations=29,class_configurations=174,image_metric_max_abs_error=max_image_metric_error,nested_bank_map_and_score_checks=monotonic_checks,nested_bank_max_violation=max_monotonic_violation,ae_training=trained,scope='All maps and identities, calibration rank, independently recomputed image metrics, macro aggregation, nested reference monotonicity, native scoring parity, normal-only checkpoint receipts; pixel exact-oracle and visual review separate')
     if final:
         cases=read(OUT/'failure_cases.json')['cases'];assert len(cases)>=20 and len({r['image'] for r in cases})>=20
-        assert all(r['review_status']=='VISUALLY_REVIEWED' and len(r['review_note'])>=20 for r in cases)
+        assert all(r['review_status']=='VISUALLY_REVIEWED' and len(r['review_note'])>=20 and r['reviewed_category'] for r in cases)
+        predictions={(r['configuration'],r['image']):r for r in read(OUT/'predictions.json')}
+        for case in cases:
+            source=predictions[case['configuration'],case['image']]
+            for name in ['class_name','label','result','score','threshold','map_threshold']:assert case[name]==source[name]
+            assert case['result'] in ['FP','FN']
+        with (OUT/'tables/per_class_all_configurations.csv').open(newline='') as f:class_rows=list(csv.DictReader(f))
+        assert len(class_rows)==174 and len({(r['configuration'],r['class_name']) for r in class_rows})==174
+        for row in class_rows:
+            value=metrics[row['configuration']][row['class_name']]
+            for name in ['image_auroc','image_ap','pixel_auroc','pixel_ap','aupro_005','aupro_030','fpr','recall']:assert abs(float(row[name])-value[name])<1e-12
+        with (OUT/'tables/macro_mean_std.csv').open(newline='') as f:macro_rows=list(csv.DictReader(f))
+        assert len(macro_rows)==13
+        for row in macro_rows:
+            ids=[f'ad_{row["track"]}_k{row["shot"]}_s{s}' for s in p['seeds']] if row['method']=='ad' else [f'{row["method"]}_{row["track"]}']
+            for name in ['image_auroc','image_ap','pixel_auroc','pixel_ap','aupro_005','aupro_030','fpr','recall']:
+                values=[summary[cid][name] for cid in ids];assert abs(float(row[name+'_mean'])-np.mean(values))<1e-12
+                if len(values)==3:assert abs(float(row[name+'_std'])-np.std(values,ddof=1))<1e-12
+                else:assert not row[name+'_std']
+        with gzip.open(OUT/'tables/per_image_predictions.csv.gz','rt',newline='') as f:
+            exported=list(csv.DictReader(f))
+        assert len(exported)==27840 and len({(r['configuration'],r['image']) for r in exported})==27840
+        for row in exported:
+            value=predictions[row['configuration'],row['image']]
+            assert row['result']==value['result'] and abs(float(row['score'])-value['score'])<1e-12
+        with gzip.open(OUT/'tables/original_component_sensitivity.csv.gz','rt',newline='') as f:
+            original_rows=list(csv.DictReader(f))
+        assert len(original_rows)==sum(read(OUT/'mask_resolution_audit.json')['totals']['original_regions'] for _ in configs)
         for name in ['template_common448','template_noalign_common448','ae_common448','ad_common448','ad_native_ad448','ac_common448','ac_native_ac518']:
             bench=read(RUN/f'benchmark_{name}.json');assert bench['status']=='COMPLETE' and bench['protocol_sha256']==sha(PROTOCOL)
             expected=24 if name.startswith('ad_') else 6;assert len(bench['results'])==expected
             assert all(len(r['samples'])==8 and max(s['formal_score_abs_error'] for s in r['samples'])<2e-5 for r in bench['results'])
         stress=read(OUT/'p1_stress.json');assert stress['status']=='COMPLETE' and len(stress['samples'])==576
+        for row in stress['samples']:assert row['threshold']==metrics[row['configuration']][row['class_name']]['threshold']
         assert read(OUT/'pixel_oracle_validation.json')['status']=='PASS'
-        assert read(OUT/'visual_review_receipt.json')['status']=='PASS'
-        for filename in ['REPORT_READY.md','tables/primary_comparison.tex','tables/macro_mean_std.csv','tables/per_class_all_configurations.csv','tables/per_image_predictions.csv.gz','figures/ad_shot_curves.png','figures/ae_learning_curves.png','figures/six_class_qualitative.png','figures/baseline_pipeline.svg']:
+        visual=read(OUT/'visual_review_receipt.json');assert visual['status']=='PASS'
+        assert visual['case_count']==len(cases) and visual['cases_sha256']==sha(OUT/'failure_cases.json')
+        for name,expected in visual['reviewed_artifacts'].items():assert sha(OUT/name)==expected
+        assert read(OUT/'duplicate_audit.json')['status']=='PASS'
+        for filename in ['REPORT_READY.md','REPORT_METHODS.md','tables/primary_comparison.tex','tables/macro_mean_std.csv','tables/per_class_all_configurations.csv','tables/per_image_predictions.csv.gz','tables/efficiency.csv','tables/area_group_component_recall.csv','tables/mask_resolution_summary.csv','figures/ad_shot_curves.png','figures/ae_learning_curves.png','figures/six_class_qualitative.png','figures/baseline_pipeline.svg','figures/efficiency.png']:
             assert (OUT/filename).is_file() and (OUT/filename).stat().st_size>20,filename
         result['status']='SERVER_REQUIREMENTS_VERIFIED_LOCAL_QA_AND_PUSH_TO_CONFIRM'
     save(OUT/'verification_receipt.json',result);print(result['status'],checked,'prediction records')

@@ -9,7 +9,7 @@ OUT=ROOT/'research/outputs/course_p1p2'
 
 def main():
     dest=OUT/'execution';dest.mkdir(exist_ok=True);sources=[]
-    sources+=list(RUN.glob('*_complete.json'))+list(RUN.glob('*_parity.json'))
+    sources+=list(RUN.glob('*_complete.json'))+list(RUN.glob('*_parity.json'))+list(RUN.glob('execution_*.json'))
     sources+=[RUN/'pipeline.log']
     sources+=list((RUN/'ae').glob('*/training_complete.json'))+list((RUN/'ae').glob('*/learning_curve.json'))
     sources+=list((RUN/'banks').glob('*/*.json'))
