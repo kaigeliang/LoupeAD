@@ -50,8 +50,26 @@ def main():
  for i,(name,h) in enumerate(inv.items()):
   assert sha(ROOT/name)==h,name
   p=ROOT/name;meta=read(p.with_suffix('.json'))
+  with np.load(p) as z:
+   for a in ['C'+str(n) for n in range(9)]:assert np.isfinite(z[a]).all(),(name,a)
+   assert np.max(z['C1']-z['C0'])<=2e-5,name
+
   assert sha(p.with_name(p.stem+'_retained.npz'))==meta['retained_sha256']
   assert sha(p.with_suffix('.audit.json.gz'))==meta['audit_sha256']
   if i%1000==0:print('HASH',i,flush=True)
- save(OUT/'independent_verification.json',dict(status='PASS',raw_records=len(inv),files_verified=3*len(inv),oracles=oracle,NN_points=sum(r['NN_points'] for r in oracle),scope='independent float64 NN/projection spots and full region-state selection on fixed 18 queries; all raw/retained/audit hashes'))
+ from scripts.course import run_p3_af as af
+ old_inv=gzread(af.OUT/'raw_inventory.json.gz')
+ for name,h in old_inv.items():assert sha(ROOT/name)==h,name
+ old_receipt=read(af.OUT/'score_receipt.json')
+ assert sha(af.OUT/'scores.json.gz')==old_receipt['scores_sha256']
+ clean_maps=0
+ for cls,spec in m['classes'].items():
+  for seed in SEEDS:
+   for image in spec['calibration']+spec['test']:
+    path,meta=af.old_prediction(f'ad_common448_k4_s{seed}',cls,image)
+    assert sha(path)==meta['map_sha256'],str(path)
+    clean_maps+=1
+ inputs=gzread(OUT/'input_inventory.json.gz')
+ for name,h in inputs.items():assert sha(ROOT/name)==h,name
+ save(OUT/'independent_verification.json',dict(old_raw_files_rechecked=len(old_inv),old_clean_maps_rechecked=clean_maps,input_files_rechecked=len(inputs),status='PASS',raw_records=len(inv),files_verified=3*len(inv),oracles=oracle,NN_points=sum(r['NN_points'] for r in oracle),scope='independent float64 NN/projection spots and full region-state selection on fixed 18 queries; all raw/retained/audit hashes'))
 if __name__=='__main__':main()

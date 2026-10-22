@@ -135,6 +135,15 @@ def evaluate_one(cls,seed,condition):
             hits=(count>0)&visible
             pred=float(rr[image]['scores'][a])>tau[a]
             t=component[a];t['region_hits']+=int(hits.sum());t['visible_regions']+=int(visible.sum())
+            if g['gt'].any():
+                t['gt_mean_score_sum']+=float(value[g['gt']].mean());t['gt_images']+=1
+                t['gt_delta_vs_C0_sum']+=float((value-aa['C0'])[g['gt']].mean())
+                t['gt_delta_vs_C2_sum']+=float((value-aa['C2'])[g['gt']].mean())
+            bg=~g['gt']
+            if bg.any():
+                t['background_mean_score_sum']+=float(value[bg].mean());t['background_images']+=1
+                t['background_delta_vs_C0_sum']+=float((value-aa['C0'])[bg].mean())
+                t['background_delta_vs_C2_sum']+=float((value-aa['C2'])[bg].mean())
             small=(g['equivalent']<=196)&visible;large=(g['equivalent']>784)&visible
             t['small_hits']+=int((hits&small).sum());t['small_regions']+=int(small.sum())
             t['large_hits']+=int((hits&large).sum());t['large_regions']+=int(large.sum())
@@ -219,13 +228,13 @@ def summarize(rows,records,m):
                 for a in ARMS:
                     v=np.array([index[cls,seed,c,x]['scores'][a] for x in spec['test']])
                     bootstrap[c][a]+=weighted_metrics(y,v,tau[cls][str(seed)][a],weights[cls])/18
-                    for anchor in ['C0','C1','C2']:
+                    for anchor in ['C0','C1','C2','C6']:
                         b=np.array([index[cls,seed,c,x]['scores'][anchor] for x in spec['test']])>tau[cls][str(seed)][anchor];p=v>tau[cls][str(seed)][a]
                         flips.append(dict(class_name=cls,seed=seed,condition=c,arm=a,anchor=anchor,rescued_FN=int((y&~b&p).sum()),lost_TP=int((y&b&~p).sum()),added_FP=int((~y&~b&p).sum()),removed_FP=int((~y&b&~p).sum())))
     intervals=[]
     for c in CONDITIONS:
         for a in ARMS:
-            for anchor in ['C0','C1','C2']:
+            for anchor in ['C0','C1','C2','C6']:
                 row=dict(condition=c,arm=a,anchor=anchor);delta=bootstrap[c][a]-bootstrap[c][anchor]
                 for j,k in enumerate(['image_auroc','image_ap','fpr','recall']):
                     row[k+'_delta']=result[c][a][k]['mean']-result[c][anchor][k]['mean'];row[k+'_ci95_low'],row[k+'_ci95_high']=map(float,np.quantile(delta[:,j],[.025,.975]))
@@ -271,7 +280,7 @@ def gates(macro,rows,intervals):
 def main(workers):
     r=read(OUT/'score_receipt.json');assert r['status']=='SCORES_FROZEN_BEFORE_LABEL_EVALUATION'
     for name,field in [('scores.json.gz','scores_sha256'),('normal_fits.json','fits_sha256'),('thresholds.json','thresholds_sha256')]:assert sha(OUT/name)==r[field]
-    save(OUT/'evaluation_protocol.json',dict(source_sha256=sha(Path(__file__)),score_receipt_sha256=sha(OUT/'score_receipt.json'),bootstrap=2000,bootstrap_seed=20261023,scope='exposed development, no independent confirmation',pixel_precision='65536/131072 + exact subset; errors>.001 trigger full exact',started_unix=time.time()))
+    save(OUT/'evaluation_protocol.json',dict(dependency_sha256={n:sha(ROOT/n) for n in ['research/course/metrics.py','research/course/p3_readout.py','research/course/p3_af.py','scripts/course/run_p3_rhpm.py']},source_sha256=sha(Path(__file__)),score_receipt_sha256=sha(OUT/'score_receipt.json'),bootstrap=2000,bootstrap_seed=20261023,scope='exposed development, no independent confirmation',pixel_precision='65536/131072 + exact subset; errors>.001 trigger full exact',started_unix=time.time()))
     m=read(MANIFEST);jobs=[(cls,seed,c) for cls in m['classes'] for seed in SEEDS for c in CONDITIONS if not (OUT/'evaluation_parts'/f'{cls}_{seed}_{c}.json').exists()]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures=[pool.submit(evaluate_one,*j) for j in jobs]
