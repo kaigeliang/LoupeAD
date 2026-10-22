@@ -1,5 +1,41 @@
 # TASKPLAN
 
+## D043：A–F六类三个seed有限筛选完成（2026-10-22至2026-10-23）
+
+用户授权GPU并明确要求按D042执行全部六方向，完成后再选深入路线。固定实现见[执行说明](docs/P3_AF_EXECUTION.md)，不扩充normal池或K。18 banks、54 head、13320 raw预测、全部21臂×四条件×六类×三seed及F拒判评价已完成；预测/后处理pipeline均exit0。结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)。
+
+| 阶段 | 当前状态 |
+|---|---|
+| 精确协议、源SHA与必要数值检查 | DONE；execution_protocol.json及7项检查 |
+| 原图与旧缓存输入审计 | DONE；input_audit.json/input_inventory.json.gz |
+| A/B/E bank构建、压缩与C synthetic head | DONE；18 banks、54 heads；计算/内存/来源记录齐全 |
+| 六类三seed clean与三种扰动完整预测 | DONE；run_p3_af_pipeline.sh exit0 |
+| 冻结所有分数与正常阈值后独立CPU评价 | DONE；72工作项、1512主指标行、72组AD-B2强对照、576拒判行；31独立地图配置按预设精度协议用全量exact |
+| fresh成本实测 | DONE；单模型、AC、联合模型和F dispatch分开测；并发限制披露 |
+| 独立复核、案例与六方向比较 | DONE；32760旧分数、13320 raw、53280派生方程、2016 CPU NN点、六类AC oracle；24案例/22原图实际查看 |
+
+服务器A6000，其他训练进程会退出/重启，不终止其他任务。单进程allocator24%、4CPU线程、nice10；共享计时和独占状态按实测记录。额外审计1631份RGB cache与原图逐像素一致、600份GT只hash不解码通过。12份固定synthetic样例已实际查看，部分PCA proxy保留背景/边缘，不能将其视作真值前景，也不据此中途调生成器。
+
+服务器 `/data/disk1/home/kgliang033/projects/aiaa3201`，Python `/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python`。pipeline_exit/postprocess_exit均为complete/0；audit_p3_af_visibility已完成，未发现整张异常图因本次平移完全失去GT。额外数值检查通过，visual_review_receipt已记录24例真实查看，旧输入与11008新feature内容复核通过。已有结果不得直接重跑覆写；先读[复现说明](docs/P3_AF_REPRODUCTION.md)。D042的NOT_RUN为历史设计状态。
+
+方向决定：优先深入A的空间检测收益及亮光误报/成本。相对原生AD_B1，A Recall+6.11pp、Pixel AP+4.46pp、FP/FN82/375→63/265；相对强AD-P却是FP57→63、FN367→265，亮光FPR16.37% vs6.19%，尚非无代价替换。D/F保留可靠性控制，E25的75% bank压缩保留成本价值，B/C按各自局限保留负/有限结果。后续A改进或组合未运行，不自动扩大矩阵/normal池/12类/384正常审计。
+
+## D042：按课程目标完成A–F有限筛选后再选主线（2026-10-22）
+
+用户要求A–F都尝试，并重新核对报告是要求提分还是鲁棒性。原件全文/SHA及p.2/4/5实际视觉回核已完成：Part 3为Robustness & Reliable Decisions，至少一项有依据的改进；主指标未提升时须受控消融和失败案例。AUROC/AP/FPR、定位、seed与效率仍必报。此前严格涨分/替换门槛不是课程评分细则，旧失败判定保持。
+
+当前执行计划为[六方向有限筛选](docs/P3_AF_SCREENING_PLAN.md)，不再预定D或50→203校准为唯一主线。A多尺度/B前景bank过滤/C synthetic轻量head/D既有融合扰动评价/E coreset压缩/F三态拒判都须给出有上限的同条件结果，再决定深入方向。六类K4 seeds17/29/43、共同normal预算、clean与光照/平移、异常检测保留及实际成本一起评价。D041校准扩量延后保留；不覆盖旧冻结协议、结果或报告。
+
+| 步骤 | 状态 |
+|---|---|
+| 原件目标、评价与主指标不提升条款回核 | DONE |
+| A–F固定小矩阵与公平性/鲁棒性评价设计 | DONE_DESIGN |
+| 精确执行协议、数据/缓存/几何审计与实现 | NOT_RUN |
+| A–F全部有限实验、三seed、完整clean/扰动/定位/成本评价 | NOT_RUN |
+| 六方向比较后选择深入路线及12类评价 | NOT_RUN |
+
+当前仅设计完成，无新forward、GPU或head训练。A的双侧尺度、B的bank过滤、C的synthetic训练、E的压缩、F的uncertain不能分别由旧上采样/空间校正/AE/K曲线/校准分析冒充。后文D037及更早记录为历史，不覆盖本节当前范围。
+
 ## D037：P3正常热点校正固定实验完成（2026-10-22）
 
 用户授权开始下一步并允许GPU。本轮直接使用现有缓存，模型forward/训练/GPU均为0。结果见[完整报告](research/outputs/course_p3_hotspot_v1/README.md)；工程目标失败与执行完成分别记录。H明显损害召回；C未满足控制误报同时减少漏检，仅保留有限AC排序/定位收益。按预设条件停止，未追加搜索或扩大矩阵。

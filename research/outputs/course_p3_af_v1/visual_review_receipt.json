@@ -1,0 +1,370 @@
+{
+  "status": "AGENT_VISUAL_REVIEW_COMPLETE",
+  "cases": 24,
+  "unique_original_images": 22,
+  "unique_image_seed_condition": 23,
+  "pages": [
+    {
+      "path": "figures/cases_01.png",
+      "sha256": "791377468bc3299167b15e6cb678683629f15526eacfae2ca973ee30bb0182a1",
+      "case_count": 4
+    },
+    {
+      "path": "figures/cases_02.png",
+      "sha256": "baf64849f1e50473009ccb54f920511bd5b57a4353073358e65c91ff8336294c",
+      "case_count": 4
+    },
+    {
+      "path": "figures/cases_03.png",
+      "sha256": "a1493ffaee485601847442f745c34544888544e3960355ad39291e9ad66370dc",
+      "case_count": 4
+    },
+    {
+      "path": "figures/cases_04.png",
+      "sha256": "2f57a1471215c69c8ee59a0b514bd402522de0105f2ab2c8064ab0879892cb0a",
+      "case_count": 4
+    },
+    {
+      "path": "figures/cases_05.png",
+      "sha256": "894bfc391b24dec961b2874b3289aa05f0a6aa5c5407818591f942cbe975e6b0",
+      "case_count": 4
+    },
+    {
+      "path": "figures/cases_06.png",
+      "sha256": "aaef1550da0ecfb8a18b5f1d782cfa64d52dcf2e852152c73098bde6be51e829",
+      "case_count": 4
+    }
+  ],
+  "reviews": [
+    {
+      "case": 1,
+      "direction": "A",
+      "group": "rescued_FN",
+      "image": "cashew/Data/Images/Anomaly/013.JPG",
+      "seed": 43,
+      "condition": "shift_12_m8",
+      "observation": "A rescues the lower-right cashew response and produces a thresholded component near GT; the baseline pixel mask is empty.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 1,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 1
+    },
+    {
+      "case": 2,
+      "direction": "A",
+      "group": "lost_TP",
+      "image": "cashew/Data/Images/Anomaly/003.JPG",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "observation": "Both maps retain the left-lower defect response, but the fused image score falls below its threshold: a lost image TP despite local evidence.",
+      "baseline_gt_any_hit": 1,
+      "candidate_gt_any_hit": 1,
+      "baseline_region_hits": 1,
+      "candidate_region_hits": 1
+    },
+    {
+      "case": 3,
+      "direction": "A",
+      "group": "introduced_FP",
+      "image": "fryum/Data/Images/Normal/400.JPG",
+      "seed": 43,
+      "condition": "bright_130",
+      "observation": "The bright normal fryum gains an image FP while both operating pixel masks remain empty; normal contour/spoke responses remain visible.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 4,
+      "direction": "A",
+      "group": "removed_FP",
+      "image": "fryum/Data/Images/Normal/324.JPG",
+      "seed": 17,
+      "condition": "clean",
+      "observation": "The normal clean fryum image FP is removed; visible normal contour responses remain, so this is not evidence of complete spatial suppression.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 5,
+      "direction": "B",
+      "group": "rescued_FN",
+      "image": "fryum/Data/Images/Anomaly/097.JPG",
+      "seed": 43,
+      "condition": "clean",
+      "observation": "The fryum image FN is rescued by B, while thresholded localization remains empty in the panels.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 0,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 0
+    },
+    {
+      "case": 6,
+      "direction": "B",
+      "group": "lost_TP",
+      "image": "fryum/Data/Images/Anomaly/036.JPG",
+      "seed": 17,
+      "condition": "dim_070",
+      "observation": "A small central GT response remains visible in both masks, but B loses the image TP after its separately calibrated threshold.",
+      "baseline_gt_any_hit": 1,
+      "candidate_gt_any_hit": 1,
+      "baseline_region_hits": 1,
+      "candidate_region_hits": 1
+    },
+    {
+      "case": 7,
+      "direction": "B",
+      "group": "introduced_FP",
+      "image": "chewinggum/Data/Images/Normal/486.JPG",
+      "seed": 17,
+      "condition": "bright_130",
+      "observation": "Bright normal chewinggum is newly flagged; the bank-filtered map has a small bottom response beyond its pixel threshold.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 8,
+      "direction": "B",
+      "group": "removed_FP",
+      "image": "fryum/Data/Images/Normal/239.JPG",
+      "seed": 17,
+      "condition": "dim_070",
+      "observation": "B removes this normal FP even though its raw image distance increases, demonstrating the role of recalibration rather than raw score suppression.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 9,
+      "direction": "C",
+      "group": "rescued_FN",
+      "image": "cashew/Data/Images/Anomaly/055.JPG",
+      "seed": 43,
+      "condition": "bright_130",
+      "observation": "C rescues the cashew image decision and changes the central hotspot; the scattered tiny GT must be interpreted with the attached component counts.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 0,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 0
+    },
+    {
+      "case": 10,
+      "direction": "C",
+      "group": "lost_TP",
+      "image": "pipe_fryum/Data/Images/Anomaly/066.JPG",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "observation": "The shifted pipe_fryum defect remains a localized central response, but the C image score is below its threshold.",
+      "baseline_gt_any_hit": 1,
+      "candidate_gt_any_hit": 1,
+      "baseline_region_hits": 1,
+      "candidate_region_hits": 1
+    },
+    {
+      "case": 11,
+      "direction": "C",
+      "group": "introduced_FP",
+      "image": "chewinggum/Data/Images/Normal/461.JPG",
+      "seed": 43,
+      "condition": "bright_130",
+      "observation": "C creates concentrated responses on a normal chewinggum edge and an image FP under brightening.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 12,
+      "direction": "C",
+      "group": "removed_FP",
+      "image": "fryum/Data/Images/Normal/344.JPG",
+      "seed": 17,
+      "condition": "dim_070",
+      "observation": "The dim normal fryum FP is removed by C; contour responses remain visible and both pixel masks are empty.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 13,
+      "direction": "D",
+      "group": "rescued_FN",
+      "image": "cashew/Data/Images/Anomaly/008.JPG",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "observation": "D rescues the cashew image classification without changing its AD map; no new thresholded defect region is created.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 0,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 0
+    },
+    {
+      "case": 14,
+      "direction": "D",
+      "group": "lost_TP",
+      "image": "capsules/Data/Images/Anomaly/077.JPG",
+      "seed": 43,
+      "condition": "clean",
+      "observation": "D loses the capsules image TP although the AD map is identical; visible response alone does not establish GT-threshold overlap.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 0,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 0
+    },
+    {
+      "case": 15,
+      "direction": "D",
+      "group": "introduced_FP",
+      "image": "fryum/Data/Images/Normal/377.JPG",
+      "seed": 29,
+      "condition": "bright_130",
+      "observation": "D introduces an image FP on bright normal fryum with an unchanged, empty operating AD pixel mask.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 16,
+      "direction": "D",
+      "group": "removed_FP",
+      "image": "fryum/Data/Images/Normal/344.JPG",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "observation": "D removes the shifted normal fryum FP while the map is identical.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 17,
+      "direction": "E",
+      "group": "rescued_FN",
+      "image": "capsules/Data/Images/Anomaly/092.JPG",
+      "seed": 29,
+      "condition": "clean",
+      "observation": "E50 rescues a tiny capsules image anomaly with closely similar maps, but the operating pixel masks remain empty.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 0,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 0
+    },
+    {
+      "case": 18,
+      "direction": "E",
+      "group": "lost_TP",
+      "image": "cashew/Data/Images/Anomaly/076.JPG",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "observation": "E50 loses the cashew image TP after small distance and calibration changes, while a localized lower response remains in both maps.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 0,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 0
+    },
+    {
+      "case": 19,
+      "direction": "E",
+      "group": "introduced_FP",
+      "image": "fryum/Data/Images/Normal/400.JPG",
+      "seed": 43,
+      "condition": "bright_130",
+      "observation": "Compression introduces a marginal bright-normal fryum image FP; this is the same tuple also selected in direction A, not a new independent image.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 20,
+      "direction": "E",
+      "group": "removed_FP",
+      "image": "chewinggum/Data/Images/Normal/087.JPG",
+      "seed": 43,
+      "condition": "clean",
+      "observation": "E50 removes the normal chewinggum FP despite an increased raw nearest-neighbor distance; the calibrated threshold also increases.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 21,
+      "direction": "F",
+      "group": "uncertain_former_FN",
+      "image": "candle/Data/Images/Anomaly/060.JPG",
+      "seed": 43,
+      "condition": "dim_070",
+      "observation": "F sends a former candle FN with visible local evidence to UNCERTAIN. It is unresolved manual review, not a recovered TP.",
+      "baseline_gt_any_hit": 1,
+      "candidate_gt_any_hit": 1,
+      "baseline_region_hits": 1,
+      "candidate_region_hits": 1
+    },
+    {
+      "case": 22,
+      "direction": "F",
+      "group": "uncertain_former_FP",
+      "image": "capsules/Data/Images/Normal/011.JPG",
+      "seed": 43,
+      "condition": "bright_130",
+      "observation": "F sends a former bright-normal capsules FP to UNCERTAIN; it is not automatically a correct TN.",
+      "baseline_gt_any_hit": null,
+      "candidate_gt_any_hit": null,
+      "baseline_region_hits": null,
+      "candidate_region_hits": null
+    },
+    {
+      "case": 23,
+      "direction": "F",
+      "group": "retained_error",
+      "image": "cashew/Data/Images/Anomaly/077.JPG",
+      "seed": 29,
+      "condition": "dim_070",
+      "observation": "The dim cashew still receives automatic OK despite GT defects: the fixed margin rule does not catch every FN.",
+      "baseline_gt_any_hit": 0,
+      "candidate_gt_any_hit": 0,
+      "baseline_region_hits": 0,
+      "candidate_region_hits": 0
+    },
+    {
+      "case": 24,
+      "direction": "F",
+      "group": "retained_correct",
+      "image": "capsules/Data/Images/Anomaly/074.JPG",
+      "seed": 17,
+      "condition": "clean",
+      "observation": "The large upper-left capsule defect remains an automatic NG with a corresponding localized response, retaining useful automatic behavior.",
+      "baseline_gt_any_hit": 1,
+      "candidate_gt_any_hit": 1,
+      "baseline_region_hits": 1,
+      "candidate_region_hits": 1
+    }
+  ],
+  "scientific_plots": [
+    {
+      "path": "figures/robustness.png",
+      "sha256": "32979c7fec3ef16a522db7abd2833b95f99d1b446723acabae2b7308ea148e94"
+    },
+    {
+      "path": "figures/efficiency.png",
+      "sha256": "a1e0b6b8ecd475959f116feb47d51abec01c827fa540b285ad25eb10414ee18f"
+    },
+    {
+      "path": "figures/risk_coverage.png",
+      "sha256": "f32a74358a628a1646a06502754baa017f59efcc4707611baa8765f403e6b63d"
+    }
+  ],
+  "review_scope": "all6 case pages, all3 scientific plots, and separate12 synthetic examples viewed through image tool; tiny GT details limited by panel resolution",
+  "human_approval": false,
+  "causality": "explanatory fixed cases, not estimates of failure prevalence or proof of unique causal mechanisms",
+  "reviewed_unix": 1792685640.6768692
+}

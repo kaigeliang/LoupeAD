@@ -1,6 +1,10 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-更新：2026-10-22（截至D041）。**Part 1/Part 2六类基线及报告素材已完成；Part 3三轮缓存消融和后续方向诊断已完成，目前尚无通过全部预设门槛的改进方案。** 下一步为固定均值融合、扩充正常阈值校准集的受控实验，状态为 `PLANNED / NOT_RUN`。
+更新：2026-10-23（D043完成）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
+
+**下一轮研究优先A的空间收益、光照误报和成本。** 相对同预算原生AD，A的Recall79.17→85.28%、Pixel AP48.65→53.11%、FP/FN82/375→63/265；但相对较强AD-P仍多6个FP，亮光FPR16.37%也高于AD-P6.19%，尚不能无代价替换。D保留分类鲁棒性控制，E的75% bank压缩几乎不损精度，F提供明确coverage代价的拒判收益；后续组合/改进尚未运行。
+
+任务书Part 3为 **Robustness & Reliable Decisions**：针对具体失败模式实现至少一项有依据的改进；主指标未提升时需受控消融和失败分析。AUROC/AP、误报、定位和效率仍必报；已有严格工程替换门槛不等于课程评分细则。原件p.2/4/5与当前执行解释见[要求回核及A–F方案](docs/P3_AF_SCREENING_PLAN.md)。
 
 开发工作已收拢到 `dev`，保留 `main` / `dev`；冗余开发分支已归档清理。实验执行完成、指标改善和工程目标通过分别记录，负结果原样保留。
 
@@ -13,8 +17,9 @@
 | P3正常热点空间校正（D037） | `DONE / STOPPED` | C有有限AC排序/定位收益，C/H均未通过整图及稳健性目标，H明显损害召回；[第二轮结果](research/outputs/course_p3_hotspot_v1/README.md) |
 | P3 AC–AD跨模型融合（D040） | `DONE / GOALS_NOT_MET` | E-soft召回增益不足；E-mean总体更好但类别误报与划分稳健性未通过；[本轮结论](research/outputs/course_p3_crossmodel_v1/RUN_CONCLUSION.md) |
 | 后续方向诊断（D041） | `DONE_DIAGNOSTIC` | 冻结分数/尾部分析、DINO缓存盘点、24图/45点原最近邻诊断；没有新候选结果；[诊断证据](research/outputs/p3_direction_d041/README.md) |
-| E-mean校准扩量 | `PLANNED / NOT_RUN` | threshold normals由50增至203，固定分数与地图；[下一轮完整方案](docs/P3_CALIBRATION_BUDGET_PLAN.md) |
-| 384张正常图GPU误报审计 | `CONDITIONAL / NOT_RUN` | D040未达标，未触发审计；下一轮也须先通过分类与定位保护 |
+| A–F统一有限筛选（D042→D043） | `DONE_VERIFIED` | 21臂×四条件×六类×三seed，1512组主指标、72组AD-B2强对照、576组拒判结果；独立复核、31组像素精度修复、成本及24案例视觉查看完成；[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) |
+| E-mean校准扩量 | `DEFERRED / NOT_RUN` | 保留50→203的[预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md)，作为后续支线，不再是唯一下一步 |
+| 额外384张正常图GPU误报审计 | `CONDITIONAL / NOT_RUN` | 本轮使用960图的clean/扰动评价，未动用该预留正常集；A相对AD-P误报保护仍未通过 |
 | 最终报告、Demo与课程提交 | `PENDING` | 已有结果素材；旧报告草稿保持，尚未完成最终整合及交付 |
 
 ## 已完成的P1/P2与失败诊断
@@ -55,9 +60,19 @@ P1/P2为P3提供的主要问题如下；[结果解释](research/outputs/course_p
 
 **D041为诊断，不是第四轮改进实验。** 冻结分数的test-label oracle显示E-mean在FPR≤5%时Recall可达89.50%，AD-P为84.17%；该值仅说明曲线上仍有空间，不能用于部署或作为预期成绩。有限reference诊断未支持将mask删缺陷或邻域不一致直接作为当前主要解释，也未排除所有参考匹配问题。
 
-当前保留的方向是固定E-mean检验正常阈值校准的稳定性；P1亮度鲁棒性、弱局部特征及参考匹配仍未解决。前三轮负结果只限制已测试的具体做法，不代表所有融合、空间方法或上采样均无效。
+D043已完成A–F覆盖，基于整图与定位的共同收益优先深入A，并保留D/F可靠决策与E成本控制；亮光误报、局部类别退化及推理成本仍待处理。前三轮负结果保留，不代表所有融合、空间方法或上采样均无效。
 
-## 下一步任务：正常校准扩量（尚未运行）
+## 已完成：A–F有限筛选
+
+按[A–F方案](docs/P3_AF_SCREENING_PLAN.md)，固定六类、AD K4三个seed与共同正常预算：A做reference/query两侧的448+672多尺度；B做reference bank前景过滤；C以合成缺陷训练冻结DINO上的轻量head；D复用既有融合并评价扰动；E做bank压缩；F实现OK/UNCERTAIN/NG及risk–coverage。clean与固定光照/平移扰动全部完成，所有backbone保持冻结。
+
+原图/缓存/来源检查、7项必要测试、32760个旧分数复现、13320份raw预测与53280个派生方程复算通过；CPU FAISS的2016点误差≤6.56e−7、六类AC oracle误差0。额外GT可见性审计未发现整张异常图因本次平移丢失全部GT。24条案例（22张原图）和12份synthetic样例已实际agent视觉查看，不能称人工批准或独立确认。
+
+成本单独实测：A约173.21ms/图、156MiB bank，原生AD约86.47ms/48MiB；D/E-mean约231.59ms，E25只需12MiB。计时有其他GPU训练并发，小幅差异不构成稳定加速证明。F/E-mean在delta0.5的clean自动coverage92.88%、accepted风险9.76%，但需复核205个重复seed决策，uncertain不计TP。完整SD、区间和逐类权衡见结果包。
+
+A/B/C/D/E/F分别评价小缺陷、背景干扰、合成转移、模型互补、效率和拒判代价。不能把低coverage或压低全部响应当作鲁棒性改善；也不能将原AnyUp、逐位置校正、K曲线或单纯阈值校准分别充作A/B/E/F已完成。
+
+## 保留支线：正常校准扩量（延后，尚未运行）
 
 完整规则以[D041校准预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md)为准：
 
@@ -86,7 +101,11 @@ P1/P2为P3提供的主要问题如下；[结果解释](research/outputs/course_p
 | [P3第二轮空间校正](research/outputs/course_p3_hotspot_v1/README.md) | 正常划分敏感性、C/H整图与定位结果、停止决定 |
 | [P3第三轮跨模型融合](research/outputs/course_p3_crossmodel_v1/RUN_CONCLUSION.md) | E-mean/max/soft、类别与seed保护、定位退化及GPU审计未触发原因 |
 | [D041方向诊断](research/outputs/p3_direction_d041/README.md) | 固定曲线/尾部分析、缓存盘点及有限原最近邻溯源；无新候选 |
-| [下一轮校准预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md) | 固定E-mean、50→203 threshold、数据前置、完整比较与停止规则；NOT_RUN |
+| [A–F冻结筛选设计](docs/P3_AF_SCREENING_PLAN.md) | D042设计快照；原NOT_RUN为授权前历史，D043已完成执行 |
+| [A–F完整结果](research/outputs/course_p3_af_v1/README.md) | D043六类三seed clean/扰动、定位/拒判/成本全部完成，含独立核验与固定案例 |
+| [A–F方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) | A优先深入但尚不能替换AD-P；B/C/D/E/F的收益与代价分别判断 |
+| [A–F复现与核验](docs/P3_AF_REPRODUCTION.md) | 环境、固定阶段、隔离重跑及已有产物保护；不覆盖旧冻结结果 |
+| [保留的校准预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md) | 固定E-mean、50→203 threshold、额外normal预算；DEFERRED/NOT_RUN |
 | [统一文献综述](research/outputs/literature_review/README.md) | 基础概念、十篇基础阅读卡与整体脉络 |
 | [十二篇扩展分析](research/outputs/literature_review/extended_review.md) | 补充模型、失败证据、跨路线比较、通用插件已有重叠 |
 | [主备方向与最小诊断](research/outputs/literature_review/direction_selection.md) | 选择理由、近邻区别、信息预算、强简单控制和停止条件；AD首个pilot已运行 |
@@ -94,7 +113,7 @@ P1/P2为P3提供的主要问题如下；[结果解释](research/outputs/course_p
 | [PR-Net重叠边界](research/outputs/literature_review/prnet_overlap.md) | 公开预览确认的重叠；本地未找到全文，按用户指示跳过精读 |
 | [证据台账](research/outputs/literature_review/evidence_ledger.csv) | 主张类型、原文位置、适用范围与核验状态 |
 | [来源与阅读范围](research/outputs/literature_review/source_manifest.json) | 作者、版本、首次公开时间、PDF SHA256、实际阅读页码 |
-| [任务沿革](TASKPLAN.md) | P1/P2与早期P3执行记录；最新D040/D041状态以本页及对应结果/方案为准 |
+| [当前计划与任务沿革](TASKPLAN.md) | D042的A–F筛选，以及P1/P2与各轮P3执行记录 |
 | [课程要求](docs/COURSE_REQUIREMENTS.md) | VisA、三个 Part、shot/seeds、指标与最终交付 |
 | [当前决策](docs/DECISIONS.md) | 本次范围调整与保留规则 |
 
@@ -103,6 +122,7 @@ P1/P2为P3提供的主要问题如下；[结果解释](research/outputs/course_p
 - `research/outputs/course_p1p2/`：课程P1/P2正式基线与报告素材；`research/course/`和`scripts/course/`为冻结协议与执行/评估代码。
 - `research/outputs/course_p3_readout_v1/`、`course_p3_hotspot_v1/`、`course_p3_crossmodel_v1/`：三轮P3冻结代码来源、结果、案例、成本及核验回执。
 - `research/outputs/p3_direction_d041/`：后续诊断与校准扩量设计证据，尚无新候选评分结果。
+- `research/outputs/course_p3_af_v1/`：D043六方向完整表、条件区间、风险/成本图、24案例和全部来源/数值/视觉回执；raw grids/features/heads保留服务器runs目录。
 - `research/outputs/literature_review/`：文献研究产物。
 - `research/archive/20261021-before-course-review/`：旧决策、模型扩展、ReMP 检索与原计划，可恢复；不是当前执行入口。
 - `research/outputs/p1_cpu_prep/`、`three_model_cpu_prep/`：已有准备回执，保留原路径以保证代码和哈希有效。
@@ -118,6 +138,6 @@ python3 scripts/validate_research_audit.py  # 只校验已归档的旧审查资�
 python3 scripts/diagnostics/preflight.py --preflight  # 只校验已有准备，不运行模型
 ```
 
-P1/P2基线与三轮P3消融均已完成；下一轮校准扩量仍是计划。上面的命令仅核验既有资料/接口，P3各轮复现与独立核验入口见对应结果目录。课程benchmark包含旧开发及旧reserved样本；身份记录和旧回执不变，不宣称独立Part3确认。
+P1/P2、三轮缓存P3及D043 A–F有限筛选均已完成；进一步A改进/组合尚未运行。上面的命令仅核验既有资料/接口，P3各轮复现与独立核验入口见对应结果目录。课程benchmark包含旧开发及旧reserved样本；身份记录和旧回执不变，不宣称独立Part3确认。
 没有向 Overleaf 同步本轮文件，没有导出本地报告 PDF，没有提交 Canvas/arXiv。
 历史建库脚本仅供追溯，现有仓库无需再次执行。禁止提交论文全文、课程 PDF、数据、权重和秘密。

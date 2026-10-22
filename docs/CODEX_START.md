@@ -1,4 +1,18 @@
-# 当前接手入口：D037 正常热点校正固定实验已完成
+# 当前接手入口：D043 A–F有限筛选已完成（2026-10-23）
+
+用户授权的六类三个seed、四条件A–F有限矩阵已完成。先读[完整结果](../research/outputs/course_p3_af_v1/README.md)、[方向结论](../research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)与[复现说明](P3_AF_REPRODUCTION.md)。1512主指标行、72组AD-B2强对照、576拒判行、7项检查、完整数值/来源/GT可见性审计、实测成本和24例实际视觉复查齐全。pipeline和后处理均exit0，score先冻结后评价；旧结果、报告和写作不变。
+
+新输出research/outputs/course_p3_af_v1，原始数组/日志runs/course_p3_af_v1。本轮已按固定矩阵结束；不要覆写冻结结果。研究优先A，其Recall/定位明显改善，但相对强AD-P仍多6个FP、亮光误报和成本偏高，不推荐直接替换。D/F为可靠性控制、E为成本控制；后续改进和组合未运行。不要自动扩参数、normal池、模型、12类或384正常审计。原件回核与D042设计NOT_RUN为历史。
+
+## D042设计与课程目标回核（历史）
+
+先读[P3 A–F筛选方案](P3_AF_SCREENING_PLAN.md)、[README状态](../README.md)和[TASKPLAN最新节](../TASKPLAN.md)。用户要求A–F都尝试后再选择深入方向，并重新核对报告目标。原件全文/SHA与p.2/4/5实际视觉回核已完成：Part 3为Robustness & Reliable Decisions；主指标未提升也须给受控消融和失败分析，不能把旧工程涨分门槛当课程评分条款。
+
+D035/D037/D040三轮结果和D041诊断均已完成；D042新增六方向仍为NOT_RUN。当前下一步是精确执行协议及实现/审计，然后完成A多尺度、B前景bank过滤、C synthetic轻量head、D冻结融合扰动评价、E压缩、F三态拒判的有限矩阵。全部backbone冻结，C只训练轻量head；保留同normal预算、异常检测能力、定位、seed/类别及成本。D041的50→203扩量延后保留，不再作为唯一主线。不能用旧相近pilot充作A–F完成；当前没有新GPU、forward或训练回执。
+
+以下按历史阶段保留，不覆盖D042的当前范围，也不将已暴露development评价称独立确认。旧报告/写作/Overleaf及冻结结果不修改。
+
+## 历史接手入口：D037 正常热点校正固定实验已完成
 
 先读[本轮完整结果](../research/outputs/course_p3_hotspot_v1/README.md)和[复现说明](P3_HOTSPOT_REPRODUCTION.md)。用户授权执行D036且允许GPU；本轮用现有缓存完成AC与AD K4三个seed、六类、16 scalar划分及主+4空间划分，没有新forward/训练/GPU。H未达到目标，C只有有限AC排序/定位收益，均未通过整图主划分及稳健性目标；按固定停止条件结束，不自动追加参数搜索或GPU实验。
 
