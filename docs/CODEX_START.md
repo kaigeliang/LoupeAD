@@ -1,3 +1,7 @@
+# 当前接手：D046 RHPM正在执行（2026-10-23）
+
+用户已明确要求直接跑完六类三seed九臂及必要检查，GPU已授权。服务器runs/course_p3_rhpm_v1中prediction pipeline和依赖它的postprocess已启动；先读实时progress/pipeline_exit/postprocess_exit，避免重复启动。5079输入哈希、36 identity预检、六项数值检查、4544参考view前向和S0已完成；真实GT评价等待全部score冻结。后续S2/S3按原门槛，失败即停止，不追加参数。当前源代码未覆盖任何旧冻结结果。
+
 # 当前接手入口：D045查重与RHPM设计完成，实验未启动（2026-10-23）
 
 先读[查重与贡献边界](../research/outputs/literature_review/p3_novelty_20261023.md)及[区域留出光度匹配方案](P3_REGION_HELDOUT_MATCHING_PLAN.md)。有界变换匹配、正常扰动子空间与防自解释一般原则已有先例；新候选只主张具体区域外状态选择设计，尚未验证新颖性/效果。固定九臂、六类三seed、同正常预算、停止条件与成本已设计，本轮没有实现或GPU运行。旧960图是development；C7不代表NFAD完整复现，区域留出不提供DINO特征独立保证。

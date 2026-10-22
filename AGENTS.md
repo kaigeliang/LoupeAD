@@ -1,5 +1,9 @@
 # Repository instructions
 
+## D046：RHPM执行授权（2026-10-23）
+
+用户已授权实现RHPM、使用GPU并直接完成六类三个seed的九臂消融；达标后继续新扰动和384正常误报审计。以docs/P3_REGION_HELDOUT_MATCHING_PLAN.md为冻结设计，新增p3_rhpm_v1源码/输出，不覆写旧D035–D043。先输入与identity检查，全部分数冻结后评价GT。不能因暂未实现或正在运行提前结束为已完成；完成九臂后按预设门槛决定S2/S3，不扩大参数搜索，不干扰其他GPU任务。
+
 ## D045：方法查重与区域留出光度匹配设计（2026-10-23）
 
 用户本轮要求查相似方法、明确创新并设计具体方法/消融。查重见research/outputs/literature_review/p3_novelty_20261023.md；具体方案docs/P3_REGION_HELDOUT_MATCHING_PLAN.md。原有界最小变换距离及正常扰动子空间均有先例，不宣称首创。候选RHPM为每参考来源的有限光度状态、区域外选择与区域内评分；仍为DESIGN_ONLY/NOT_RUN，没有新实现/GPU任务。后续授权执行须使用新输出，固定九臂、六类三seed、同50fit/50threshold，不能把区域排除说成DINO特征独立，不能把简化投影控制冒充NFAD复现。D043及更早冻结源码/结果、report/和写作不变。

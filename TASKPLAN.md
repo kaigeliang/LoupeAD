@@ -1,5 +1,9 @@
 # TASKPLAN
 
+## D046：RHPM执行已授权，接线进行中（2026-10-23）
+
+用户授权实现D045并使用GPU，先完整九臂六类三seed，达标再S2/S3。已完成C0–C8核心及构库/评分接线、六项数值检查、5079个输入哈希验证及36个identity预检；服务器已完成71来源九状态参考构建，正在投影基底与S0/S1执行。CPU评价、2000次配对bootstrap、独立oracle/全文件hash与新鲜端到端成本脚本已接线。当前无正式结果结论，S2/S3尚未触发。新目录course_p3_rhpm_v1，旧冻结源码/结果与report/、写作保持原样。
+
 ## D045：查重、贡献边界与具体消融设计（2026-10-23）
 
 用户要求先核查相似方法再明确创新。完成[查重记录](research/outputs/literature_review/p3_novelty_20261023.md)、11项分级来源元数据和[RHPM具体方案](docs/P3_REGION_HELDOUT_MATCHING_PLAN.md)。经典tangent distance已有系数边界；FastRecon/FastRef已有受约束query适配，NFAD已有配对扰动干扰子空间及局部证据保护。原公式不作为原创，候选贡献收窄为有限光度状态的区域外选择/区域内评分，不能宣称首次或理论保证。
