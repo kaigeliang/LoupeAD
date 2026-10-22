@@ -1,0 +1,130 @@
+[
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/008.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_01.png",
+    "figure_row_1based": 1,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT为左上蜡烛内的小白点；M与C在青色GT边界附近均见局部暖色响应，H在该处仍有紫色响应，四个蜡烛的纹理也仍可见。50normal阈值下最大原GT连通域coverage M/C/H=8.4154%/0%/0%。图像P/C/H=TP/TP/FN；三者score同为3.062665，H阈值3.165040高于P的2.483980及C的2.668246，因此H丢失TP不能描述为热图完全无响应。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/010.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_01.png",
+    "figure_row_1based": 2,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT分别位于左上、左下蜡烛的上沿；M/C在上方GT附近有暖色热点，下方GT附近也有较弱连续响应，H在两处仍可见紫红响应。50normal最大GT连通域coverage M/C/H=17.8587%/10.0997%/0%。图像P/C/H=TP/TP/FN，score均2.905762，H图像阈值3.165040未通过；H map最大值18.923870也低于map阈值20.988794。这是阈值下覆盖损失，非零响应被彻底抹除。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/013.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_01.png",
+    "figure_row_1based": 3,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT在右下蜡烛上方有微小点，并沿该蜡烛左下侧形成细长边缘；M/C/H均在这些边缘附近可见响应，H左下侧暖色峰仍明显。50normal最大GT连通域coverage M/C/H仅0.7235%/0.3215%/0%。图像P/C/H=FN/FN/TP，scores=2.419465/2.614960/3.266877，H超过3.165040阈值而恢复图像检测；但H的GT coverage为0，不能把图像恢复写成缺陷定位成功。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/019.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_01.png",
+    "figure_row_1based": 4,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT是左下蜡烛底边的一小块；M/C/H在此均有局部暖色热点，C热点在青色边界附近保留，周围仍见分散纹理。50normal最大GT连通域coverage M/C/H=48.2804%/26.5873%/0.7275%。图像P/C/H=FN/TP/FN，scores=2.479874/2.938450/3.149906；C恢复图像TP但GT覆盖较M下降，H图像score略低于3.165040阈值。应报告图像收益与定位覆盖下降并存。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/029.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_01.png",
+    "figure_row_1based": 5,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT是左上蜡烛右上附近和右下蜡烛左侧的两段细边；三张图均保留四个蜡烛纹理，前一GT附近有局部紫红响应，后一GT附近较弱。50normal最大GT连通域coverage M/C/H均0，三张map最大值均低于各自map阈值。图像P/C/H=TP/FN/FN；score同为2.594101，P阈值2.483980通过，C阈值2.668246及H阈值3.165040未通过。主要是校准后的图像阈值导致TP丢失，不能仅从热图颜色推断。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/054.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_01.png",
+    "figure_row_1based": 6,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT是左下蜡烛底边极小的点，GT面板中几乎为针点；M/C在其附近呈集中暖色小峰，H同位置仍有可见但较暗的小响应，此外残留分散纹理。50normal最大GT连通域coverage M/C/H=100%/100%/0%。图像P/C/H=FN/TP/TP，scores=2.449669/3.475060/3.320872。C恢复图像并保留原GT阈值覆盖；H虽然也恢复图像，其阈值下GT coverage为0，不能等同定位恢复。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/055.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_02.png",
+    "figure_row_1based": 1,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT是右下蜡烛右缘的微小点；M/C在对应右缘均见集中暖色峰，H仍有较弱的局部紫红点，四蜡烛其他纹理响应仍在。50normal最大GT连通域coverage M/C/H=100%/99.2908%/0%。图像P/C/H=TP/TP/FN，scores=2.772994/3.739838/2.340912；H map最大值15.743895低于20.988794阈值。H丢失已有检测且没有阈值上GT覆盖，C基本保留已有定位。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/060.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_02.png",
+    "figure_row_1based": 2,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT位于左下蜡烛上部，为清楚的小白块；M/C/H均在青色GT边界内外显示集中暖色热点，而其他蜡烛以较散的紫色纹理为主。50normal最大GT连通域coverage M/C/H=67.3694%/68.8944%/44.1579%。图像P/C/H全部TP，scores=3.027628/4.275178/4.795147。C较M覆盖略增，H也保留实际GT覆盖但较M下降；该图支持C的局部保留，不能据单例推广为总体减少漏检。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "candle/Data/Images/Anomaly/092.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_02.png",
+    "figure_row_1based": 3,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT是右上蜡烛内部的小白块；M/C/H在该处及其周围均有紫红纹理响应，未形成越过各自50normal map阈值的GT覆盖，最大原GT连通域coverage均0。图像P/C/H=TP/FN/FN，score同为2.662169，略低于C阈值2.668246（P阈值2.483980）；H阈值3.165040也未通过。此例C丢失TP是极靠近校准图像阈值的变化，而非从图中可断言异常响应完全消失。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "capsules/Data/Images/Anomaly/027.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_02.png",
+    "figure_row_1based": 4,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT是中下部很小的白点；M/C/H均表现为多个胶囊轮廓和间隙的分散紫色响应，GT青色小点附近没有突出暖色峰。50normal最大原GT连通域coverage M/C/H均0，三张map最大值均低于对应阈值。图像P/C/H全为FN，score同为1.751570，分别低于阈值1.953510/3.773558/3.320974；C/H没有修复旧P相对B1丢失的图像TP。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "capsules/Data/Images/Anomaly/042.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_02.png",
+    "figure_row_1based": 5,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "GT是右中部极小的点；M/C/H在多个胶囊的边缘和物体间隙产生分散响应，青色GT小点可见但附近未见独立突出的高响应区域。50normal最大原GT连通域coverage M/C/H均0，map最大值均低于各自阈值。图像P/C/H均FN，score同为1.776810，低于1.953510/3.773558/3.320974三个图像阈值。该例仍漏检，不能将背景纹理变暗解释成检测改善。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "capsules/Data/Images/Normal/286.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_02.png",
+    "figure_row_1based": 6,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "正常图，GT面板为空；M/C/H均有胶囊轮廓与间隙的分散响应，在图像左缘上半部可见局部热点，C/H的该处相对各自色条较突出。图像P/C/H=TN/FP/FP，scores=1.517693/3.781398/4.309391；C略越过3.773558，H越过3.320974。M map最大值0.171842低于0.185069，而C=0.171625略高于0.171465，H=9.721610高于8.153933。空GT记录coverage=0不具有缺陷覆盖含义；此例是新误报。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "cashew/Data/Images/Normal/244.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_03.png",
+    "figure_row_1based": 1,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "正常腰果，GT为空；M/C在腰果轮廓和表面有较广的紫色响应，右侧图像边缘及底部亦有小响应；H显示右侧图像边界局部峰与底部少数亮点，腰果主体因H色条上限约2.63e5而接近黑色，不能据此判为无响应。图像P/C/H=TN/TN/FP，scores=1.629055/1.643142/3.333712。H map最大值100724.399高于阈值36839.414，H图像阈值1.926029也被越过；M/C map峰值未过各自阈值。空GT coverage=0非定位评价。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "chewinggum/Data/Images/Normal/352.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_03.png",
+    "figure_row_1based": 2,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "正常口香糖，GT为空；M/C均显示物体表面和方形边缘的分散响应，C仍保留轮廓；H主要显出图像底部的水平小条及右侧微弱点，主体在上限约1.55e5的色条下很暗，不能称全部响应消失。图像P/C/H=FP/TN/TN，scores=2.633913/2.126776/4.017647。M map峰0.227265略过0.223955；C峰0.165988低于0.167584，H峰49416.783低于54515.768。此例C/H修复图像误报，空GT coverage=0不表示缺陷漏检。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "chewinggum/Data/Images/Normal/482.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_03.png",
+    "figure_row_1based": 3,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "正常口香糖，GT为空；M/C仍有物体左边缘、下边缘及表面分散响应，H图在约1.55e5上限色条下近黑，仅底部可见极弱横向细线；H实际最大值9714.816并非0。图像P/C/H=FP/TN/TN，scores=2.558260/2.411449/2.025863。C虽修复图像误报，其map最大值0.175782仍高于map阈值0.167584，图像判定与map阈值应分别陈述；H峰低于54515.768。空GT coverage=0无定位含义。"
+  },
+  {
+    "configuration": "ad_common448_k4_s17",
+    "image": "fryum/Data/Images/Normal/400.JPG",
+    "figure_path": "figures/ad_common448_k4_s17_03.png",
+    "figure_row_1based": 4,
+    "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+    "review_note": "正常轮状fryum，GT为空；M/C仍显示物体外轮廓、辐条附近的紫色散点，H在上限约3.76e5的色条下近黑，但实际map最大值532.502，不能写成零响应。图像P/C/H=TN/FP/TN，score均1.745325；仅C的图像阈值1.660369被越过（P=2.431301，H=3.883958）。三张map最大值均低于各自map阈值，故C新误报来自图像校准判定而非可证明的map超阈热点。空GT coverage=0无定位含义。"
+  }
+]

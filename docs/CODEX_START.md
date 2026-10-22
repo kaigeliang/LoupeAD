@@ -1,6 +1,12 @@
-# 当前接手入口：D036 首轮已推送，下一步计划已制定
+# 当前接手入口：D037 正常热点校正固定实验已完成
 
-用户要求先更新远端再制定下一步。D035完整代码/结果已推送work/required-p1-p2（1902ece）；先读[P3下一步计划](P3_NEXT_STEP_PLAN.md)。正常热点校正与校准敏感性是下一轮设计，尚未实现/运行；不得覆盖首轮冻结源码/结果，也不将旧D034的NOT_RUN误读为首轮没做。新任务限同步与计划，没有启动新GPU或CPU候选实验。
+先读[本轮完整结果](../research/outputs/course_p3_hotspot_v1/README.md)和[复现说明](P3_HOTSPOT_REPRODUCTION.md)。用户授权执行D036且允许GPU；本轮用现有缓存完成AC与AD K4三个seed、六类、16 scalar划分及主+4空间划分，没有新forward/训练/GPU。H未达到目标，C只有有限AC排序/定位收益，均未通过整图主划分及稳健性目标；按固定停止条件结束，不自动追加参数搜索或GPU实验。
+
+AC P/C/H Recall为74.00/73.33/55.83%，AD三seed均值为79.61/77.28/65.89%。C的AC I-AUROC92.63→93.19%，macro FPR3.33→3.00%，但FP总数仍12、FN156→160；不能称控制误报下减少漏检。C的AC Pixel AP31.26→32.27%、AUPRO@.05 72.70→73.74%，同时小区域命中下降、AD区域覆盖退化。H的主要失败包括逐位置尺度过小、热点被放大/有效响应相对减弱；观察支持失败诊断，不证明唯一因果。
+
+18项测试、848640项分数/决策、3624阈值及960+2304类别臂指标独立复算通过；120份空间fit与6240对主派生图逐像素复算误差0。像素9行分桶精度失败已按原计划用全量exact排序修复，63行保留通过核验的histogram；失败记录和所有原图/分数保留。案例、保护文件、跨机器SHA和最终状态见visual_review_receipt.json、server_audit.json及completion_receipt.json。全部结果仍是已暴露development benchmark，未成为独立确认。
+
+D036设计文档和D035首轮原件保持冻结；其NOT_RUN是授权前历史，不覆盖D037结果。此前D035和D036已推送1902ece、28a6861；当前代码/结果的保存状态以Git及完成回执为准。旧report/、写作和Overleaf没有改动。
 
 先读[首轮结果](../research/outputs/course_p3_readout_v1/README.md)。按D034原定规则完成AC与AD K4三seed全六类、六臂CPU消融；旧map只读，未训练/forward/GPU。AC净少99个FN但宏FPR+1.17pp且chewinggum/fryum各+6pp；AD平均降低FPR，Recall差的CI跨0。完整独立核验、配对区间、逐类、案例、成本与回执同目录；P1/其他K迁移与备选未运行。以下D034为设计阶段历史，候选NOT_RUN描述不覆盖D035完成回执。
 

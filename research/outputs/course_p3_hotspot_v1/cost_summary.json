@@ -1,0 +1,212 @@
+{
+  "protocol": "Actual H implementation; 48 distinct test images/configuration,3 warmups and20 timed repeats/image; no disk or model time in microbenchmark.",
+  "interpretation": "Shared-host CPU warm microbenchmark measured during the fixed experiment with two CPU workers; not exclusive-machine latency or full model inference. Fit/I/O/write wall costs are separately reported. C has no separate microbenchmark.",
+  "splits": {
+    "primary": {
+      "ac_common448": {
+        "wall_seconds": 53.70184411300579,
+        "spatial_fit_seconds": 3.7214685630169697,
+        "load_hash_seconds": 15.963249758831807,
+        "spatial_readout_seconds": 1.9008015701110708,
+        "save_hash_seconds": 26.35886006525834,
+        "peak_rss_mib": 255.7109375
+      },
+      "ad_common448_k4_s17": {
+        "wall_seconds": 56.73688307599514,
+        "spatial_fit_seconds": 3.1045117100147763,
+        "load_hash_seconds": 19.17447599787556,
+        "spatial_readout_seconds": 2.0806511601258535,
+        "save_hash_seconds": 25.848570796020795,
+        "peak_rss_mib": 256.7578125
+      },
+      "ad_common448_k4_s29": {
+        "wall_seconds": 55.412001816002885,
+        "spatial_fit_seconds": 2.876873653003713,
+        "load_hash_seconds": 18.181678311695578,
+        "spatial_readout_seconds": 1.9865903727913974,
+        "save_hash_seconds": 25.700636914829374,
+        "peak_rss_mib": 256.38671875
+      },
+      "ad_common448_k4_s43": {
+        "wall_seconds": 58.70675753100659,
+        "spatial_fit_seconds": 3.808084027012228,
+        "load_hash_seconds": 19.314707212877693,
+        "spatial_readout_seconds": 2.1514394648984307,
+        "save_hash_seconds": 26.866113029333064,
+        "peak_rss_mib": 257.13671875
+      }
+    },
+    "00": {
+      "ac_common448": {
+        "wall_seconds": 28.690941422988544,
+        "spatial_fit_seconds": 3.555065635984647,
+        "load_hash_seconds": 17.64317108009709,
+        "spatial_readout_seconds": 2.251851012057159,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.01953125
+      },
+      "ad_common448_k4_s17": {
+        "wall_seconds": 24.219541535989265,
+        "spatial_fit_seconds": 2.986775735000265,
+        "load_hash_seconds": 14.363917244714685,
+        "spatial_readout_seconds": 1.9955677358666435,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 256.76171875
+      },
+      "ad_common448_k4_s29": {
+        "wall_seconds": 17.08225185799529,
+        "spatial_fit_seconds": 2.7610941720049595,
+        "load_hash_seconds": 8.886309654291836,
+        "spatial_readout_seconds": 1.803145428406424,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 256.9453125
+      },
+      "ad_common448_k4_s43": {
+        "wall_seconds": 29.080702984996606,
+        "spatial_fit_seconds": 3.1161730390012963,
+        "load_hash_seconds": 19.168536553217564,
+        "spatial_readout_seconds": 2.1968212387146195,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.23046875
+      }
+    },
+    "01": {
+      "ac_common448": {
+        "wall_seconds": 12.854614138996112,
+        "spatial_fit_seconds": 4.17109124797571,
+        "load_hash_seconds": 5.072605804176419,
+        "spatial_readout_seconds": 1.7433038460440002,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 255.59765625
+      },
+      "ad_common448_k4_s17": {
+        "wall_seconds": 15.057342369997059,
+        "spatial_fit_seconds": 2.7888694670109544,
+        "load_hash_seconds": 8.017577649006853,
+        "spatial_readout_seconds": 1.9507880351302447,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.08984375
+      },
+      "ad_common448_k4_s29": {
+        "wall_seconds": 17.05279740600963,
+        "spatial_fit_seconds": 2.544458989999839,
+        "load_hash_seconds": 9.288373993040295,
+        "spatial_readout_seconds": 1.8197629797214177,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.31640625
+      },
+      "ad_common448_k4_s43": {
+        "wall_seconds": 27.817592884995975,
+        "spatial_fit_seconds": 3.0557710779685294,
+        "load_hash_seconds": 18.36952664020646,
+        "spatial_readout_seconds": 2.226683664121083,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 256.9140625
+      }
+    },
+    "02": {
+      "ac_common448": {
+        "wall_seconds": 13.6884123320051,
+        "spatial_fit_seconds": 4.443003149979631,
+        "load_hash_seconds": 5.067860705064959,
+        "spatial_readout_seconds": 2.0638510788267013,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 256.734375
+      },
+      "ad_common448_k4_s17": {
+        "wall_seconds": 10.593152297005872,
+        "spatial_fit_seconds": 2.0809382390143583,
+        "load_hash_seconds": 5.498771554834093,
+        "spatial_readout_seconds": 1.3501950489298906,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 256.8125
+      },
+      "ad_common448_k4_s29": {
+        "wall_seconds": 13.077892861998407,
+        "spatial_fit_seconds": 2.327024649013765,
+        "load_hash_seconds": 6.62308955892513,
+        "spatial_readout_seconds": 1.9173725159635069,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.44921875
+      },
+      "ad_common448_k4_s43": {
+        "wall_seconds": 14.4710163520067,
+        "spatial_fit_seconds": 2.3135739600111265,
+        "load_hash_seconds": 8.153252524818527,
+        "spatial_readout_seconds": 1.7967536581709282,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 256.77734375
+      }
+    },
+    "03": {
+      "ac_common448": {
+        "wall_seconds": 13.981318886988447,
+        "spatial_fit_seconds": 5.76053118800337,
+        "load_hash_seconds": 4.635182618978433,
+        "spatial_readout_seconds": 1.8076211291190702,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 254.40234375
+      },
+      "ad_common448_k4_s17": {
+        "wall_seconds": 11.499419207990286,
+        "spatial_fit_seconds": 2.0782576670026174,
+        "load_hash_seconds": 6.225853928073775,
+        "spatial_readout_seconds": 1.5135548059624853,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.20703125
+      },
+      "ad_common448_k4_s29": {
+        "wall_seconds": 14.294773167988751,
+        "spatial_fit_seconds": 2.3726564469980076,
+        "load_hash_seconds": 8.043254203061224,
+        "spatial_readout_seconds": 1.714375160227064,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.03125
+      },
+      "ad_common448_k4_s43": {
+        "wall_seconds": 14.642018269005348,
+        "spatial_fit_seconds": 2.5840203569969162,
+        "load_hash_seconds": 8.165746817103354,
+        "spatial_readout_seconds": 1.7177550222113496,
+        "save_hash_seconds": 0,
+        "peak_rss_mib": 257.16015625
+      }
+    }
+  },
+  "primary_configurations": {
+    "ac_common448": {
+      "candidate_only_cpu_p50_ms": 0.730728505004663,
+      "candidate_only_cpu_p95_ms": 0.8537524947314523,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "p95_target_le_5ms": true
+    },
+    "ad_common448_k4_s17": {
+      "candidate_only_cpu_p50_ms": 0.7479054984287359,
+      "candidate_only_cpu_p95_ms": 0.8658701095555442,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "p95_target_le_5ms": true
+    },
+    "ad_common448_k4_s29": {
+      "candidate_only_cpu_p50_ms": 0.7708845005254261,
+      "candidate_only_cpu_p95_ms": 0.860144553007558,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "p95_target_le_5ms": true
+    },
+    "ad_common448_k4_s43": {
+      "candidate_only_cpu_p50_ms": 0.7685654927627183,
+      "candidate_only_cpu_p95_ms": 0.8732645488635171,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "p95_target_le_5ms": true
+    }
+  },
+  "gpu_used": false,
+  "model_forward": 0,
+  "training_steps": 0,
+  "derived_map_bytes": 20041344960,
+  "derived_map_gib": 18.664956986904144,
+  "fit_parameter_array_bytes": 578176560
+}

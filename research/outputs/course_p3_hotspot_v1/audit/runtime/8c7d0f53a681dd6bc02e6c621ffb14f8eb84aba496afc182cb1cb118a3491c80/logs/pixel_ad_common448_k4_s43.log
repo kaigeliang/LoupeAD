@@ -1,0 +1,12 @@
+pixel ad_common448_k4_s43/candle: 3 maps, full metrics + exact subset + original/448 coverage; issues=0
+pixel ad_common448_k4_s43/capsules: 3 maps, full metrics + exact subset + original/448 coverage; issues=0
+pixel ad_common448_k4_s43/cashew: 3 maps, full metrics + exact subset + original/448 coverage; issues=1
+pixel ad_common448_k4_s43/chewinggum: 3 maps, full metrics + exact subset + original/448 coverage; issues=2
+pixel ad_common448_k4_s43/fryum: 3 maps, full metrics + exact subset + original/448 coverage; issues=3
+pixel ad_common448_k4_s43/pipe_fryum: 3 maps, full metrics + exact subset + original/448 coverage; issues=3
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/projects/aiaa3201/scripts/course/evaluate_p3_hotspot_pixels.py", line 463, in <module>
+    evaluate_configuration(args.configuration)
+  File "/data/disk1/home/kgliang033/projects/aiaa3201/scripts/course/evaluate_p3_hotspot_pixels.py", line 372, in evaluate_configuration
+    raise RuntimeError(f'{cid}: {len(issues)} numerical precision checks exceed {TOLERANCE}; blocked part saved')
+RuntimeError: ad_common448_k4_s43: 3 numerical precision checks exceed 0.001; blocked part saved

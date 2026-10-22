@@ -1,0 +1,4061 @@
+{
+  "selection": "Old fixed24 recheck plus first2 image-ID-sorted H-versus-P AND C-versus-P cases per configuration and rescued_FN/introduced_FP/lost_TP; jointly deduplicated with all selection_sources and explicit candidate arm.",
+  "cases": [
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/002.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "candle002：左下蜡烛小缺陷处已有集中热响应；global略低于原阈值，local分支使图像转为NG，热图本身未改变。",
+      "old_M_100normal_max_original_component_coverage_context": 0.9410852713178295,
+      "label": 1,
+      "scores": {
+        "B0": 0.9438194632530212,
+        "B1": 0.9438194632530212,
+        "B2": 0.9788097143173218,
+        "B3": 0.592922464941174,
+        "B4": 1.8127928594729403,
+        "P": 2.388732312055124,
+        "C": 2.649756214191303,
+        "H": 4.0359743454285875
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.9788097143173218,
+      "local_C": 0.9656019839458168,
+      "local_H": 282.21744833814216,
+      "max_original_component_coverage_50normal": {
+        "M": 0.9423255813953488,
+        "C": 0.9162790697674419,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "左下蜡烛破损GT与M/C亮热点相交，原图最大覆盖0.942/0.916；H仍判异常，但H的50-normal map阈值覆盖为0。整图TP不等于缺陷定位保留。",
+      "figure_path": "figures/ac_common448_01.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "2f85fe439bcfe6cd120d84cc1fea37933d827a508549b0cf3f60ee595c87367a"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/003.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "candle003：左上蜡烛GT附近响应明显，同时存在其他正常区域响应；融合恢复整图判断，不代表边界变精确。",
+      "old_M_100normal_max_original_component_coverage_context": 1.0,
+      "label": 1,
+      "scores": {
+        "B0": 0.9481419324874878,
+        "B1": 0.9481419324874878,
+        "B2": 0.9230384230613708,
+        "B3": 0.6166168352413605,
+        "B4": 1.7791609249601632,
+        "P": 2.162772168843619,
+        "C": 2.1549090817452274,
+        "H": 3.1722285352641792
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.9230384230613708,
+      "local_C": 0.8394669145345688,
+      "local_H": 227.53218128766883,
+      "max_original_component_coverage_50normal": {
+        "M": 1.0,
+        "C": 1.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "左上蜡烛小GT落在M/C强热点内，两图覆盖均1；H图中该处只见较弱响应，阈值覆盖0，尽管H整图仍判异常。",
+      "figure_path": "figures/ac_common448_01.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "5014dd3adb81c5d2a4d133233ad48ea67d28b0c624d7caeb4b34d30a117806ac"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/007.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.9698486328125,
+        "B1": 0.9698486328125,
+        "B2": 0.978606104850769,
+        "B3": 0.7029638712270734,
+        "B4": 2.2902012867309454,
+        "P": 2.387907378237287,
+        "C": 2.340464102436172,
+        "H": 2.1924951952246032
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.978606104850769,
+      "local_C": 0.8867643401026726,
+      "local_H": 113.33754837985828,
+      "max_original_component_coverage_50normal": {
+        "M": 0.9988394584139265,
+        "C": 0.9748549323017408,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "左上蜡烛GT与M/C热点吻合，覆盖约0.999/0.975；H未越整图阈值且GT阈值覆盖0，是从P的TP变为FN。",
+      "figure_path": "figures/ac_common448_01.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "f0f1ba6f98a89d7f21785680d415b340842649534ca49febd946df0f75242ef3"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/008.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.9766983389854431,
+        "B1": 0.9766983389854431,
+        "B2": 0.969428300857544,
+        "B3": 0.7114064460912628,
+        "B4": 2.3973500819297655,
+        "P": 2.4439771121453453,
+        "C": 2.4870760879278704,
+        "H": 2.4439771121453453
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.969428300857544,
+      "local_C": 0.9241353012621403,
+      "local_H": 96.79629405179044,
+      "max_original_component_coverage_50normal": {
+        "M": 1.0,
+        "C": 1.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "左上蜡烛GT在M/C主热点内，两图覆盖1；H的GT处没有强显示热点，数值覆盖0，整图由P/C异常变H正常。不能把H大色条下的暗色解读成全零。",
+      "figure_path": "figures/ac_common448_01.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "d3becb8969348027704b96aee8eb92479cb2a03a81fc17640d1d5bbf5d271df0"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/019.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.9458910226821899,
+        "B1": 0.9458910226821899,
+        "B2": 0.7471402883529663,
+        "B3": 0.3308634136037323,
+        "B4": 1.381510683603452,
+        "P": 1.450112181701816,
+        "C": 1.747049262411473,
+        "H": 1.692064556736269
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.7471402883529663,
+      "local_C": 0.7355046537704766,
+      "local_H": 133.82039537592834,
+      "max_original_component_coverage_50normal": {
+        "M": 0.44477513227513227,
+        "C": 0.44477513227513227,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "底边细小GT对应M/C集中热点，两图覆盖同为约0.445；C整图过阈值而P/H未过，救回来自读出校准变化，未观察到覆盖增加。",
+      "figure_path": "figures/ac_common448_01.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "26e8994377df592315f6fe95dddf1f4bf7fa11e1844dabf8b10183b70c803ff2"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/021.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        },
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.9467288255691528,
+        "B1": 0.9467288255691528,
+        "B2": 0.7183091640472412,
+        "B3": 0.3294091307603131,
+        "B4": 1.3384849789537734,
+        "P": 1.3436685014079237,
+        "C": 1.6462716457536917,
+        "H": 4.36288078837276
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.7183091640472412,
+      "local_C": 0.7098167375661433,
+      "local_H": 302.914470451071,
+      "max_original_component_coverage_50normal": {
+        "M": 0.4151359294636297,
+        "C": 0.41880969875091845,
+        "H": 0.27920646583394565
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "下方细长GT在M/C/H上均有局部热点，C/H把P漏检改为异常；H覆盖0.279仍低于M0.415/C0.419，救回不等于更完整定位。",
+      "figure_path": "figures/ac_common448_01.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "003a9bd61bd32b9afd4fe17aa6459479aa8ae7860a891ab6a4f93d67c2cfcc46"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/027.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.9091883301734924,
+        "B1": 0.9091883301734924,
+        "B2": 0.7239739298820496,
+        "B3": 0.32337151853879054,
+        "B4": 0.6608246995297612,
+        "P": 1.356252535279897,
+        "C": 1.6708570039186743,
+        "H": 4.3974900593636725
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 0,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.7239739298820496,
+      "local_C": 0.7160834725946188,
+      "local_H": 305.1056442944498,
+      "max_original_component_coverage_50normal": {
+        "M": 0.29207920792079206,
+        "C": 0.30528052805280526,
+        "H": 0.32838283828382836
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "上方弧形细GT的左端有局部热点，M/C/H覆盖约0.292/0.305/0.328；C/H整图救回，但其余细长GT仍未充分覆盖。",
+      "figure_path": "figures/ac_common448_02.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "6c48743e09af766c5693ae27c8c4ac07a877cb43fd5f0e63321eba3d10bf762a"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Normal/0196.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.8771633505821228,
+        "B1": 0.8771633505821228,
+        "B2": 0.5436016917228699,
+        "B3": 0.20957901511447133,
+        "B4": -0.292455588371283,
+        "P": 0.6254654968593168,
+        "C": 0.9664690873542915,
+        "H": 3.1948965335347834
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.5436016917228699,
+      "local_C": 0.5365370775107294,
+      "local_H": 228.967332143789,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常图GT空白，M/C/H在下排蜡烛附近均有点状局部响应；P/C正常而H异常，体现空间尺度变换可把正常局部响应变为误报。",
+      "figure_path": "figures/ac_common448_02.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "e292c57e7288272d6bc44f5b0354ab3bc9e7168b26cb32f27b6b567c60d92a50"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Normal/0483.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        },
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.9038357734680176,
+        "B1": 0.9038357734680176,
+        "B2": 0.7034246325492859,
+        "B3": 0.32907747440541274,
+        "B4": 0.520938864116592,
+        "P": 1.2729960414164592,
+        "C": 1.5976345480144776,
+        "H": 3.675125806732029
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 0,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.7034246325492859,
+      "local_C": 0.6974192853085697,
+      "local_H": 259.37149242011776,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常图GT空白，右下蜡烛附近竖向响应在三图可见；P正常而C/H均异常，不能因校正后的背景更暗就判断误报受控。",
+      "figure_path": "figures/ac_common448_02.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "5bf94dc8271e3eeab7eb3535ccdba962101d088558f56f06723757997f623319"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Normal/0751.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.9493035078048706,
+        "B1": 0.9493035078048706,
+        "B2": 0.6893451809883118,
+        "B3": 0.3380977146487124,
+        "B4": 1.3270742553882222,
+        "P": 1.4381960632846227,
+        "C": 1.5558497174155146,
+        "H": 4.207524814367982
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.9490593075752258,
+        "B1": 0.9515233635902405,
+        "B2": 0.5733274817466736,
+        "B3": 0.2960331396612292,
+        "B4": 1.0417773181481076,
+        "P": 1.5196964333877319,
+        "C": 1.5196964333877319,
+        "H": 3.111111056648117
+      },
+      "map_thresholds": {
+        "M": 0.5733274817466736,
+        "C": 0.5628238099161536,
+        "H": 223.6627261768709
+      },
+      "local_max": 0.6893451809883118,
+      "local_C": 0.6867684556636959,
+      "local_H": 293.07861037932076,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常图GT空白，左下边缘热点在M/C/H均存在；C/H都越整图阈值，P未越，属于新增误报。",
+      "figure_path": "figures/ac_common448_02.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "cac111f699f0a2b77294aab4e764a97715122fc181a6f7b0f276af9d2c4e8b15"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/002.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "capsules002：小圆GT区域仅部分覆盖，其他胶囊边界也有响应；融合score略低于新阈值，丢失原本TP。",
+      "old_M_100normal_max_original_component_coverage_context": 0.35786924939467313,
+      "label": 1,
+      "scores": {
+        "B0": 0.866397500038147,
+        "B1": 0.866397500038147,
+        "B2": 0.5991648435592651,
+        "B3": 0.3337544100939129,
+        "B4": 2.864017986088153,
+        "P": 4.544360473520603,
+        "C": 5.485287071970251,
+        "H": 3.738218675446591
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.8542240262031555,
+        "B1": 0.8534530401229858,
+        "B2": 0.6095614433288574,
+        "B3": 0.28452529250743913,
+        "B4": 1.8766308447743247,
+        "P": 4.699404549274211,
+        "C": 6.3367139111412305,
+        "H": 6.0119729156898805
+      },
+      "map_thresholds": {
+        "M": 0.6095614433288574,
+        "C": 0.5757668036967516,
+        "H": 9.954007726934115
+      },
+      "local_max": 0.5991648435592651,
+      "local_C": 0.5329017844051123,
+      "local_H": 7.721859225918169,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "小点GT在胶囊群中；三地图均有大量胶囊轮廓响应，GT处响应未越对应map阈值，原图覆盖均0；P/C/H均漏检。",
+      "figure_path": "figures/ac_common448_02.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "0915d84bc965a23aa6b25ee1ab5c625164a810c8d74d13f21efe30a2fa495247"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/007.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.8584076166152954,
+        "B1": 0.8584076166152954,
+        "B2": 0.6165800094604492,
+        "B3": 0.312130020605609,
+        "B4": 2.907322223136881,
+        "P": 4.804072144748159,
+        "C": 5.685433285858687,
+        "H": 4.404510782568868
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.8542240262031555,
+        "B1": 0.8534530401229858,
+        "B2": 0.6095614433288574,
+        "B3": 0.28452529250743913,
+        "B4": 1.8766308447743247,
+        "P": 4.699404549274211,
+        "C": 6.3367139111412305,
+        "H": 6.0119729156898805
+      },
+      "map_thresholds": {
+        "M": 0.6095614433288574,
+        "C": 0.5757668036967516,
+        "H": 9.954007726934115
+      },
+      "local_max": 0.6165800094604492,
+      "local_C": 0.5429781302809715,
+      "local_H": 8.37595934889039,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "中心附近小GT周围可见响应，但不强于一些其他胶囊；三图阈值覆盖0。P整图TP变成C/H FN，不能用局部可见颜色声称有效召回。",
+      "figure_path": "figures/ac_common448_02.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "6f1a7111cd50319b49acb816e003510d874ed635d985c06f6a7e4dfb15634c3f"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/011.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "capsules011：小点GT处缺乏强集中响应，热图分散于多胶囊边界；融合后两路均不足以超过新阈值。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 1,
+      "scores": {
+        "B0": 0.8804380893707275,
+        "B1": 0.8804380893707275,
+        "B2": 0.39044615626335144,
+        "B3": 0.2735545023288309,
+        "B4": 1.4598080449096669,
+        "P": 1.487869036212102,
+        "C": 2.5626334457015942,
+        "H": 2.6658750999114518
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.8542240262031555,
+        "B1": 0.8534530401229858,
+        "B2": 0.6095614433288574,
+        "B3": 0.28452529250743913,
+        "B4": 1.8766308447743247,
+        "P": 4.699404549274211,
+        "C": 6.3367139111412305,
+        "H": 6.0119729156898805
+      },
+      "map_thresholds": {
+        "M": 0.6095614433288574,
+        "C": 0.5757668036967516,
+        "H": 9.954007726934115
+      },
+      "local_max": 0.39044615626335144,
+      "local_C": 0.38576101046055555,
+      "local_H": 6.669137668618852,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "右上方小GT不形成三图的突出热点，响应主要分布于其他胶囊轮廓；P/C/H均漏检，覆盖均0。",
+      "figure_path": "figures/ac_common448_03.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "f39b09d8462fd721cb696b8a9456ac220c140d0245c8036e58e8a56f90cc46ae"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/024.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.8621613383293152,
+        "B1": 0.8621613383293152,
+        "B2": 0.6192250847816467,
+        "B3": 0.405400759287598,
+        "B4": 2.96770792211574,
+        "P": 4.843518047020285,
+        "C": 6.2398185900379195,
+        "H": 5.8753646155329475
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.8542240262031555,
+        "B1": 0.8534530401229858,
+        "B2": 0.6095614433288574,
+        "B3": 0.28452529250743913,
+        "B4": 1.8766308447743247,
+        "P": 4.699404549274211,
+        "C": 6.3367139111412305,
+        "H": 6.0119729156898805
+      },
+      "map_thresholds": {
+        "M": 0.6095614433288574,
+        "C": 0.5757668036967516,
+        "H": 9.954007726934115
+      },
+      "local_max": 0.6192250847816467,
+      "local_C": 0.5708886161446571,
+      "local_H": 9.819899120548842,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "下部小GT附近弱响应与左侧和中央更亮的非GT热点并存；三图阈值覆盖0，C/H使P的TP变为FN。",
+      "figure_path": "figures/ac_common448_03.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "739ecf2c8cf2fd40a9df57d9186c8219b43c9881850bb76064f074b1b27d679c"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "cashew",
+      "image": "cashew/Data/Images/Normal/400.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "cashew400：正常腰果内凹边缘出现集中热点，GT为空；global为负向标准化值，新增误报由local分支主导。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.9302802681922913,
+        "B1": 0.9302802681922913,
+        "B2": 0.4829617738723755,
+        "B3": 0.21864238025005267,
+        "B4": 3.573446723531373,
+        "P": 7.513434969127845,
+        "C": 5.547101524362411,
+        "H": -0.22087507319908853
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.9658758044242859,
+        "B1": 0.9689852595329285,
+        "B2": 0.404300719499588,
+        "B3": 0.1820727861307721,
+        "B4": 3.316705752172329,
+        "P": 5.759564985686909,
+        "C": 5.5094122684876,
+        "H": 4.051942913806349
+      },
+      "map_thresholds": {
+        "M": 0.404300719499588,
+        "C": 0.39709718991070986,
+        "H": 162.76326388480237
+      },
+      "local_max": 0.4829617738723755,
+      "local_C": 0.39909324795007706,
+      "local_H": 12.745316805163293,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常腰果GT空白，M/C在上方内凹区域可见集中响应，P/C误报；H正常。H使用至693的独立色条，其暗图不能证明响应被完全消除。",
+      "figure_path": "figures/ac_common448_03.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "c591d72c32cd5b53b4d7fd9265098ae905a7b83014e6b4d5cd3f6399c9a4b095"
+    },
+    {
+      "configuration": "ac_common448",
+      "class_name": "chewinggum",
+      "image": "chewinggum/Data/Images/Normal/309.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "chewinggum309：正常物体上边缘及其附近出现小热点，GT为空；local分支超过融合阈值，引入误报。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.5724488496780396,
+        "B1": 0.5724488496780396,
+        "B2": 0.3909975588321686,
+        "B3": 0.11484998200454401,
+        "B4": 0.6767311817732446,
+        "P": 2.863643946955665,
+        "C": 2.9201688744875027,
+        "H": 1.010354025977571
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 0,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.8340113759040833,
+        "B1": 0.8432241678237915,
+        "B2": 0.32470837235450745,
+        "B3": 0.14925656771713308,
+        "B4": 1.271354055407311,
+        "P": 2.2969381657447006,
+        "C": 2.3317432267715903,
+        "H": 1.3672385416246282
+      },
+      "map_thresholds": {
+        "M": 0.32470837235450745,
+        "C": 0.31389419361948967,
+        "H": 76.08318844128611
+      },
+      "local_max": 0.3909975588321686,
+      "local_C": 0.3806002205237746,
+      "local_H": 61.021565997174584,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常口香糖GT空白，M/C在右上边缘附近有局部热点，P/C误报而H正常；H色条至465，只支持本例整图误报消除，不能由暗色推断像素全零。",
+      "figure_path": "figures/ac_common448_03.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "d5b468b1eb93ab43c89abbfd36a6e717eb703e4db4b497f4aed35f7926fd0809"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/008.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.22149362564086914,
+        "B1": 0.22149362564086914,
+        "B2": 0.2313985675573349,
+        "B3": 0.1787939711284091,
+        "B4": 2.3327295087783817,
+        "P": 3.062664826743211,
+        "C": 3.062664826743211,
+        "H": 3.062664826743211
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.2313985675573349,
+      "local_C": 0.17659702338278294,
+      "local_H": 15.326609228394851,
+      "max_original_component_coverage_50normal": {
+        "M": 0.08415398388540735,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为左上蜡烛内的小白点；M与C在青色GT边界附近均见局部暖色响应，H在该处仍有紫色响应，四个蜡烛的纹理也仍可见。50normal阈值下最大原GT连通域coverage M/C/H=8.4154%/0%/0%。图像P/C/H=TP/TP/FN；三者score同为3.062665，H阈值3.165040高于P的2.483980及C的2.668246，因此H丢失TP不能描述为热图完全无响应。",
+      "figure_path": "figures/ad_common448_k4_s17_01.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "d3becb8969348027704b96aee8eb92479cb2a03a81fc17640d1d5bbf5d271df0"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/010.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.21783952713012694,
+        "B1": 0.21783952713012694,
+        "B2": 0.2476462572813034,
+        "B3": 0.1684871249134765,
+        "B4": 2.4393338020098363,
+        "P": 2.9057617642073756,
+        "C": 2.9057617642073756,
+        "H": 2.9057617642073756
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.2476462572813034,
+      "local_C": 0.20229275524616241,
+      "local_H": 18.923869548666932,
+      "max_original_component_coverage_50normal": {
+        "M": 0.17858690940615518,
+        "C": 0.10099696575639358,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT分别位于左上、左下蜡烛的上沿；M/C在上方GT附近有暖色热点，下方GT附近也有较弱连续响应，H在两处仍可见紫红响应。50normal最大GT连通域coverage M/C/H=17.8587%/10.0997%/0%。图像P/C/H=TP/TP/FN，score均2.905762，H图像阈值3.165040未通过；H map最大值18.923870也低于map阈值20.988794。这是阈值下覆盖损失，非零响应被彻底抹除。",
+      "figure_path": "figures/ad_common448_k4_s17_01.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "7001b2b9d7d67ba54a908ff14b989dc2ab3a7f8ab020bfabad0b7c77827b9706"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/013.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.20651421546936036,
+        "B1": 0.20651421546936036,
+        "B2": 0.23930136859416962,
+        "B3": 0.1569112201843561,
+        "B4": 2.101139918538185,
+        "P": 2.4194650542190725,
+        "C": 2.6149601345017377,
+        "H": 3.2668772211139765
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.23930136859416962,
+      "local_C": 0.20243977196514606,
+      "local_H": 23.51085354357976,
+      "max_original_component_coverage_50normal": {
+        "M": 0.007234726688102894,
+        "C": 0.003215434083601286,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT在右下蜡烛上方有微小点，并沿该蜡烛左下侧形成细长边缘；M/C/H均在这些边缘附近可见响应，H左下侧暖色峰仍明显。50normal最大GT连通域coverage M/C/H仅0.7235%/0.3215%/0%。图像P/C/H=FN/FN/TP，scores=2.419465/2.614960/3.266877，H超过3.165040阈值而恢复图像检测；但H的GT coverage为0，不能把图像恢复写成缺陷定位成功。",
+      "figure_path": "figures/ad_common448_k4_s17_01.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "cc21cd6bd2fb9b889e330e3cb1af81435785b922887b9abd090c2178a6bec5d6"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/019.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.20400983095169067,
+        "B1": 0.20400983095169067,
+        "B2": 0.2699018716812134,
+        "B3": 0.158257620046254,
+        "B4": 2.3959017613556206,
+        "P": 2.4798740479065,
+        "C": 2.9384504904474444,
+        "H": 3.1499058918331526
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.2699018716812134,
+      "local_C": 0.2140291016548872,
+      "local_H": 22.99478093633135,
+      "max_original_component_coverage_50normal": {
+        "M": 0.4828042328042328,
+        "C": 0.26587301587301587,
+        "H": 0.007275132275132275
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是左下蜡烛底边的一小块；M/C/H在此均有局部暖色热点，C热点在青色边界附近保留，周围仍见分散纹理。50normal最大GT连通域coverage M/C/H=48.2804%/26.5873%/0.7275%。图像P/C/H=FN/TP/FN，scores=2.479874/2.938450/3.149906；C恢复图像TP但GT覆盖较M下降，H图像score略低于3.165040阈值。应报告图像收益与定位覆盖下降并存。",
+      "figure_path": "figures/ad_common448_k4_s17_01.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "26e8994377df592315f6fe95dddf1f4bf7fa11e1844dabf8b10183b70c803ff2"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/029.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.21058130264282227,
+        "B1": 0.21058130264282227,
+        "B2": 0.20183122158050537,
+        "B3": 0.16122297968624477,
+        "B4": 1.7616854844643686,
+        "P": 2.594101406041666,
+        "C": 2.594101406041666,
+        "H": 2.594101406041666
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 0,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.20183122158050537,
+      "local_C": 0.1638568975031376,
+      "local_H": 14.115651705496463,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是左上蜡烛右上附近和右下蜡烛左侧的两段细边；三张图均保留四个蜡烛纹理，前一GT附近有局部紫红响应，后一GT附近较弱。50normal最大GT连通域coverage M/C/H均0，三张map最大值均低于各自map阈值。图像P/C/H=TP/FN/FN；score同为2.594101，P阈值2.483980通过，C阈值2.668246及H阈值3.165040未通过。主要是校准后的图像阈值导致TP丢失，不能仅从热图颜色推断。",
+      "figure_path": "figures/ad_common448_k4_s17_01.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "2e6717e7f13d805c291ee4f928fee4fa29ab4e3f3105e25d4ff4ff941c42fdcf"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/054.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        },
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.18319467902183534,
+        "B1": 0.18319467902183534,
+        "B2": 0.26857590675354004,
+        "B3": 0.1341349566471357,
+        "B4": 1.933909332760918,
+        "P": 2.4496694419450917,
+        "C": 3.4750600117866246,
+        "H": 3.3208724307425492
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.26857590675354004,
+      "local_C": 0.23325361497700214,
+      "local_H": 23.749078147705124,
+      "max_original_component_coverage_50normal": {
+        "M": 1.0,
+        "C": 1.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是左下蜡烛底边极小的点，GT面板中几乎为针点；M/C在其附近呈集中暖色小峰，H同位置仍有可见但较暗的小响应，此外残留分散纹理。50normal最大GT连通域coverage M/C/H=100%/100%/0%。图像P/C/H=FN/TP/TP，scores=2.449669/3.475060/3.320872。C恢复图像并保留原GT阈值覆盖；H虽然也恢复图像，其阈值下GT coverage为0，不能等同定位恢复。",
+      "figure_path": "figures/ad_common448_k4_s17_01.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "4b441eba2eb7f9714bae59e8d3bfc21a4fc121c8aff89036704a12bb4a2434b0"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/055.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "candle055：右下蜡烛边缘的微小GT附近有集中热点，局部分支越过融合阈值；记录为image恢复而非新定位。",
+      "old_M_100normal_max_original_component_coverage_context": 1.0,
+      "label": 1,
+      "scores": {
+        "B0": 0.20468479990959168,
+        "B1": 0.20468479990959168,
+        "B2": 0.28276968002319336,
+        "B3": 0.15732904904492767,
+        "B4": 2.5569530730060217,
+        "P": 2.772994229628358,
+        "C": 3.7398375586285666,
+        "H": 2.340911916383685
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.28276968002319336,
+      "local_C": 0.2427395060658455,
+      "local_H": 15.743895093774674,
+      "max_original_component_coverage_50normal": {
+        "M": 1.0,
+        "C": 0.9929078014184397,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是右下蜡烛右缘的微小点；M/C在对应右缘均见集中暖色峰，H仍有较弱的局部紫红点，四蜡烛其他纹理响应仍在。50normal最大GT连通域coverage M/C/H=100%/99.2908%/0%。图像P/C/H=TP/TP/FN，scores=2.772994/3.739838/2.340912；H map最大值15.743895低于20.988794阈值。H丢失已有检测且没有阈值上GT覆盖，C基本保留已有定位。",
+      "figure_path": "figures/ad_common448_k4_s17_02.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "e1b0ff3feb43ce597d40cf67913a60151bd23a52cc19309cc70ea0d35a8a8e15"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/060.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "candle060：左下蜡烛上部GT附近热响应增强于周围；global低于原阈值，local恢复NG，仍保留较宽响应。",
+      "old_M_100normal_max_original_component_coverage_context": 0.7189952904238619,
+      "label": 1,
+      "scores": {
+        "B0": 0.2028912127017975,
+        "B1": 0.2028912127017975,
+        "B2": 0.2939479649066925,
+        "B3": 0.15983718770635502,
+        "B4": 2.645762695732977,
+        "P": 3.02762818199307,
+        "C": 4.275177861136336,
+        "H": 4.795146754654882
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.2939479649066925,
+      "local_C": 0.2619185484945774,
+      "local_H": 30.253514737582826,
+      "max_original_component_coverage_50normal": {
+        "M": 0.67369365328549,
+        "C": 0.6889437093518727,
+        "H": 0.4415788293339314
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT位于左下蜡烛上部，为清楚的小白块；M/C/H均在青色GT边界内外显示集中暖色热点，而其他蜡烛以较散的紫色纹理为主。50normal最大GT连通域coverage M/C/H=67.3694%/68.8944%/44.1579%。图像P/C/H全部TP，scores=3.027628/4.275178/4.795147。C较M覆盖略增，H也保留实际GT覆盖但较M下降；该图支持C的局部保留，不能据单例推广为总体减少漏检。",
+      "figure_path": "figures/ad_common448_k4_s17_02.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "ebf963283f39dac4b2b1982d45692214315e2fb200c44a2e7c47e22e78fcabe1"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/092.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.21216651797294617,
+        "B1": 0.21216651797294617,
+        "B2": 0.19186004996299744,
+        "B3": 0.16624302399592075,
+        "B4": 1.682150851278593,
+        "P": 2.6621688484885517,
+        "C": 2.6621688484885517,
+        "H": 2.6621688484885517
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 0,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.20317860841751098,
+        "B1": 0.20801669359207153,
+        "B2": 0.22794601321220398,
+        "B3": 0.15800487374451602,
+        "B4": 1.923082506582237,
+        "P": 2.4839798499076524,
+        "C": 2.6682463988037566,
+        "H": 3.165039713899457
+      },
+      "map_thresholds": {
+        "M": 0.22794601321220398,
+        "C": 0.19414232298731804,
+        "H": 20.98879403896105
+      },
+      "local_max": 0.19186004996299744,
+      "local_C": 0.1514482293277979,
+      "local_H": 14.579260940733327,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是右上蜡烛内部的小白块；M/C/H在该处及其周围均有紫红纹理响应，未形成越过各自50normal map阈值的GT覆盖，最大原GT连通域coverage均0。图像P/C/H=TP/FN/FN，score同为2.662169，略低于C阈值2.668246（P阈值2.483980）；H阈值3.165040也未通过。此例C丢失TP是极靠近校准图像阈值的变化，而非从图中可断言异常响应完全消失。",
+      "figure_path": "figures/ad_common448_k4_s17_02.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "7f56545897076a2762b52bb69f44a12e312197d603e61a04027ee3075a501204"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/027.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "capsules027：GT为很小点状区域，map热点分布于多个胶囊边缘；原global刚超过阈值但融合score不足。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 1,
+      "scores": {
+        "B0": 0.15940665006637572,
+        "B1": 0.15940665006637572,
+        "B2": 0.1607666313648224,
+        "B3": 0.11511776447073405,
+        "B4": 1.4521677051782507,
+        "P": 1.7515695450749527,
+        "C": 1.7515695450749527,
+        "H": 1.7515695450749527
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.15720258355140687,
+        "B1": 0.15548329949378967,
+        "B2": 0.1850685477256775,
+        "B3": 0.11533012957969707,
+        "B4": 1.6564003878038975,
+        "P": 1.9535101583869132,
+        "C": 3.7735579443189957,
+        "H": 3.320973603998013
+      },
+      "map_thresholds": {
+        "M": 0.1850685477256775,
+        "C": 0.171464741230011,
+        "H": 8.153933008362086
+      },
+      "local_max": 0.1607666313648224,
+      "local_C": 0.10933417081832886,
+      "local_H": 6.193165943068262,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是中下部很小的白点；M/C/H均表现为多个胶囊轮廓和间隙的分散紫色响应，GT青色小点附近没有突出暖色峰。50normal最大原GT连通域coverage M/C/H均0，三张map最大值均低于对应阈值。图像P/C/H全为FN，score同为1.751570，分别低于阈值1.953510/3.773558/3.320974；C/H没有修复旧P相对B1丢失的图像TP。",
+      "figure_path": "figures/ad_common448_k4_s17_02.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "14e6beb9c3affbe2b282ec00eb1a0c01c98585b2581bc7d21bf8a693116c92e0"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/042.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "capsules042：小点GT处没有旧map阈值上的覆盖，多物体边缘响应分散；重新校准后原TP转为FN。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 1,
+      "scores": {
+        "B0": 0.15983766317367554,
+        "B1": 0.15983766317367554,
+        "B2": 0.15912233293056488,
+        "B3": 0.11210430855990407,
+        "B4": 1.4376982554281819,
+        "P": 1.776810018421091,
+        "C": 1.776810018421091,
+        "H": 1.776810018421091
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.15720258355140687,
+        "B1": 0.15548329949378967,
+        "B2": 0.1850685477256775,
+        "B3": 0.11533012957969707,
+        "B4": 1.6564003878038975,
+        "P": 1.9535101583869132,
+        "C": 3.7735579443189957,
+        "H": 3.320973603998013
+      },
+      "map_thresholds": {
+        "M": 0.1850685477256775,
+        "C": 0.171464741230011,
+        "H": 8.153933008362086
+      },
+      "local_max": 0.15912233293056488,
+      "local_C": 0.11360285035334527,
+      "local_H": 6.434962634077733,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是右中部极小的点；M/C/H在多个胶囊的边缘和物体间隙产生分散响应，青色GT小点可见但附近未见独立突出的高响应区域。50normal最大原GT连通域coverage M/C/H均0，map最大值均低于各自阈值。图像P/C/H均FN，score同为1.776810，低于1.953510/3.773558/3.320974三个图像阈值。该例仍漏检，不能将背景纹理变暗解释成检测改善。",
+      "figure_path": "figures/ad_common448_k4_s17_02.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "5f9c75be1743300818db171ece0128c3a37b8d1ca2546f7bc603f5814e1d6beb"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Normal/286.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        },
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.13859060406684875,
+        "B1": 0.13859060406684875,
+        "B2": 0.17184187471866608,
+        "B3": 0.09905614476701069,
+        "B4": 1.0251292851573381,
+        "P": 1.5176933787606297,
+        "C": 3.7813982386230336,
+        "H": 4.309390990480096
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.15720258355140687,
+        "B1": 0.15548329949378967,
+        "B2": 0.1850685477256775,
+        "B3": 0.11533012957969707,
+        "B4": 1.6564003878038975,
+        "P": 1.9535101583869132,
+        "C": 3.7735579443189957,
+        "H": 3.320973603998013
+      },
+      "map_thresholds": {
+        "M": 0.1850685477256775,
+        "C": 0.171464741230011,
+        "H": 8.153933008362086
+      },
+      "local_max": 0.17184187471866608,
+      "local_C": 0.17162533370128585,
+      "local_H": 9.72161002997558,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常图，GT面板为空；M/C/H均有胶囊轮廓与间隙的分散响应，在图像左缘上半部可见局部热点，C/H的该处相对各自色条较突出。图像P/C/H=TN/FP/FP，scores=1.517693/3.781398/4.309391；C略越过3.773558，H越过3.320974。M map最大值0.171842低于0.185069，而C=0.171625略高于0.171465，H=9.721610高于8.153933。空GT记录coverage=0不具有缺陷覆盖含义；此例是新误报。",
+      "figure_path": "figures/ad_common448_k4_s17_02.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "48c0486a26edc5280f2b1ba18721a5ee964101cd3e5cc59f356f50c8547c7a93"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "cashew",
+      "image": "cashew/Data/Images/Normal/244.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.15540496706962587,
+        "B1": 0.15540496706962587,
+        "B2": 0.2044527530670166,
+        "B3": 0.11780844060086942,
+        "B4": 1.2635209679754855,
+        "P": 1.629054723213626,
+        "C": 1.643142403487796,
+        "H": 3.3337115978827256
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.18433645367622375,
+        "B1": 0.18653546571731566,
+        "B2": 0.21269862353801727,
+        "B3": 0.1525397043012539,
+        "B4": 2.0700815064690783,
+        "P": 2.214133933942305,
+        "C": 1.9930276994394331,
+        "H": 1.926029078995851
+      },
+      "map_thresholds": {
+        "M": 0.21269862353801727,
+        "C": 0.17160307243466377,
+        "H": 36839.41438794136
+      },
+      "local_max": 0.2044527530670166,
+      "local_C": 0.1661920975893736,
+      "local_H": 100724.39908981323,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常腰果，GT为空；M/C在腰果轮廓和表面有较广的紫色响应，右侧图像边缘及底部亦有小响应；H显示右侧图像边界局部峰与底部少数亮点，腰果主体因H色条上限约2.63e5而接近黑色，不能据此判为无响应。图像P/C/H=TN/TN/FP，scores=1.629055/1.643142/3.333712。H map最大值100724.399高于阈值36839.414，H图像阈值1.926029也被越过；M/C map峰值未过各自阈值。空GT coverage=0非定位评价。",
+      "figure_path": "figures/ad_common448_k4_s17_03.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "070026c3c1f52a67ad8526ff57f6b25d9ebcdfb5c3e044ef260f82cf6a221fc2"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "chewinggum",
+      "image": "chewinggum/Data/Images/Normal/352.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "chewinggum352：正常物体表面与轮廓周边均有广泛响应，局部峰超过融合阈值；GT为空，属于新增FP。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.14258068799972534,
+        "B1": 0.14258068799972534,
+        "B2": 0.22726482152938843,
+        "B3": 0.11399165008218952,
+        "B4": 1.833279316372756,
+        "P": 2.6339128684919353,
+        "C": 2.1267762424619394,
+        "H": 4.017647048479712
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.16173815131187438,
+        "B1": 0.1624858558177948,
+        "B2": 0.22395451366901398,
+        "B3": 0.129850371747719,
+        "B4": 1.7367615163687304,
+        "P": 2.542469462017069,
+        "C": 2.4624617336696266,
+        "H": 4.494138311075924
+      },
+      "map_thresholds": {
+        "M": 0.22395451366901398,
+        "C": 0.16758354101330042,
+        "H": 54515.767842531204
+      },
+      "local_max": 0.22726482152938843,
+      "local_C": 0.16598837077617645,
+      "local_H": 49416.78278738948,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常口香糖，GT为空；M/C均显示物体表面和方形边缘的分散响应，C仍保留轮廓；H主要显出图像底部的水平小条及右侧微弱点，主体在上限约1.55e5的色条下很暗，不能称全部响应消失。图像P/C/H=FP/TN/TN，scores=2.633913/2.126776/4.017647。M map峰0.227265略过0.223955；C峰0.165988低于0.167584，H峰49416.783低于54515.768。此例C/H修复图像误报，空GT coverage=0不表示缺陷漏检。",
+      "figure_path": "figures/ad_common448_k4_s17_03.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "5938970329c93a6d493ec8169a7c2477bf4999f5681be59d214454b6e164db55"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "chewinggum",
+      "image": "chewinggum/Data/Images/Normal/482.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "chewinggum482：正常物体边缘出现峰值，融合score仅略超新阈值；没有GT，不能把边界响应当缺陷。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.15833896398544312,
+        "B1": 0.15833896398544312,
+        "B2": 0.22452613711357117,
+        "B3": 0.12097669705770832,
+        "B4": 2.292061631003951,
+        "P": 2.5582598951719158,
+        "C": 2.4114490985639327,
+        "H": 2.0258633668359867
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.16173815131187438,
+        "B1": 0.1624858558177948,
+        "B2": 0.22395451366901398,
+        "B3": 0.129850371747719,
+        "B4": 1.7367615163687304,
+        "P": 2.542469462017069,
+        "C": 2.4624617336696266,
+        "H": 4.494138311075924
+      },
+      "map_thresholds": {
+        "M": 0.22395451366901398,
+        "C": 0.16758354101330042,
+        "H": 54515.767842531204
+      },
+      "local_max": 0.22452613711357117,
+      "local_C": 0.17578197456896305,
+      "local_H": 9714.816149364537,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常口香糖，GT为空；M/C仍有物体左边缘、下边缘及表面分散响应，H图在约1.55e5上限色条下近黑，仅底部可见极弱横向细线；H实际最大值9714.816并非0。图像P/C/H=FP/TN/TN，scores=2.558260/2.411449/2.025863。C虽修复图像误报，其map最大值0.175782仍高于map阈值0.167584，图像判定与map阈值应分别陈述；H峰低于54515.768。空GT coverage=0无定位含义。",
+      "figure_path": "figures/ad_common448_k4_s17_03.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "f00dfe435fbb67b9fbfc8856634a05260a1114812bcea0e1cb27ab66329118ed"
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "class_name": "fryum",
+      "image": "fryum/Data/Images/Normal/400.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.1548405408859253,
+        "B1": 0.1548405408859253,
+        "B2": 0.14299248158931732,
+        "B3": 0.11049880831320011,
+        "B4": 1.337444957680479,
+        "P": 1.74532455324754,
+        "C": 1.74532455324754,
+        "H": 1.74532455324754
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.14512826800346373,
+        "B1": 0.12957803606987,
+        "B2": 0.18102677166461945,
+        "B3": 0.10174192636685403,
+        "B4": 1.295782283455871,
+        "P": 2.4313005997599664,
+        "C": 1.6603688870543192,
+        "H": 3.883957709573598
+      },
+      "map_thresholds": {
+        "M": 0.18102677166461945,
+        "C": 0.13792150281369686,
+        "H": 30431.071296334267
+      },
+      "local_max": 0.14299248158931732,
+      "local_C": 0.11550489813089371,
+      "local_H": 532.5018263435489,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "正常轮状fryum，GT为空；M/C仍显示物体外轮廓、辐条附近的紫色散点，H在上限约3.76e5的色条下近黑，但实际map最大值532.502，不能写成零响应。图像P/C/H=TN/FP/TN，score均1.745325；仅C的图像阈值1.660369被越过（P=2.431301，H=3.883958）。三张map最大值均低于各自map阈值，故C新误报来自图像校准判定而非可证明的map超阈热点。空GT coverage=0无定位含义。",
+      "figure_path": "figures/ad_common448_k4_s17_03.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "6a20b1475d7e035227787df106808474ebc07be0530f10fc8d347f92588d492d"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/005.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "candle005：右上蜡烛的细长GT附近有广泛响应并被旧map阈值覆盖；融合新阈值更高，原TP变FN。",
+      "old_M_100normal_max_original_component_coverage_context": 1.0,
+      "label": 1,
+      "scores": {
+        "B0": 0.21136580109596254,
+        "B1": 0.21136580109596254,
+        "B2": 0.24607926607131958,
+        "B3": 0.1770607173947713,
+        "B4": 2.321781334654687,
+        "P": 2.387367862921425,
+        "C": 2.2652504775032134,
+        "H": 2.256194806387949
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.19963698387145995,
+        "B1": 0.20765774846076965,
+        "B2": 0.2799220085144043,
+        "B3": 0.15621889823250468,
+        "B4": 2.318659737301992,
+        "P": 3.2676446494887577,
+        "C": 3.1504641939911804,
+        "H": 3.3550715907297515
+      },
+      "map_thresholds": {
+        "M": 0.2799220085144043,
+        "C": 0.23840444907546043,
+        "H": 22.216408216602982
+      },
+      "local_max": 0.24607926607131958,
+      "local_C": 0.20227126963436604,
+      "local_H": 17.804646642325977,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是右上蜡烛内的一条细长区域；M和C在该位置及周边可见斑块响应，H仍可见同处弱响应，但不能直接比较不同色条的亮度。三种地图在当前map阈值下均未覆盖GT，P/C/H整图也均漏检；图上有响应不等于已达检测阈值。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_01.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "db4d13adb2b47930feb10e0f6cd88ded671dca71987ab35cff50785081bc31fc"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/007.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        },
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "candle007：左上蜡烛损伤附近仍有响应，但两路标准化值均低于融合阈值；原global判对被丢失。",
+      "old_M_100normal_max_original_component_coverage_context": 0.597678916827853,
+      "label": 1,
+      "scores": {
+        "B0": 0.22795194983482361,
+        "B1": 0.22795194983482361,
+        "B2": 0.2577652633190155,
+        "B3": 0.1839979372632759,
+        "B4": 2.7768465248405363,
+        "P": 2.8623630559619864,
+        "C": 2.8623630559619864,
+        "H": 4.055118942499549
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19963698387145995,
+        "B1": 0.20765774846076965,
+        "B2": 0.2799220085144043,
+        "B3": 0.15621889823250468,
+        "B4": 2.318659737301992,
+        "P": 3.2676446494887577,
+        "C": 3.1504641939911804,
+        "H": 3.3550715907297515
+      },
+      "map_thresholds": {
+        "M": 0.2799220085144043,
+        "C": 0.23840444907546043,
+        "H": 22.216408216602982
+      },
+      "local_max": 0.2577652633190155,
+      "local_C": 0.21500304713845253,
+      "local_H": 24.919992819204726,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.12147001934235976
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是左上蜡烛内的小块区域；M/C/H均在附近有局部热点，H热点与青色GT轮廓相邻/部分重合。H把P的FN救回，但最高原图组件覆盖仅约12.15%，M/C为0；只支持部分局部响应恢复，不能写成完整定位。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.1215（不是所有组件的平均覆盖）。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_01.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "f0f1ba6f98a89d7f21785680d415b340842649534ca49febd946df0f75242ef3"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/013.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.2038286328315735,
+        "B1": 0.2038286328315735,
+        "B2": 0.2466242015361786,
+        "B3": 0.15432027046530178,
+        "B4": 2.191139295482554,
+        "P": 2.401542070011746,
+        "C": 2.5868019938815454,
+        "H": 4.287258016118311
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19963698387145995,
+        "B1": 0.20765774846076965,
+        "B2": 0.2799220085144043,
+        "B3": 0.15621889823250468,
+        "B4": 2.318659737301992,
+        "P": 3.2676446494887577,
+        "C": 3.1504641939911804,
+        "H": 3.3550715907297515
+      },
+      "map_thresholds": {
+        "M": 0.2799220085144043,
+        "C": 0.23840444907546043,
+        "H": 22.216408216602982
+      },
+      "local_max": 0.2466242015361786,
+      "local_C": 0.21539655048400164,
+      "local_H": 25.816514495218865,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0594855305466238
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT在右下蜡烛左下缘及其上方有小而细的区域；M/C在右下物体内已有斑块，H在较大的下方GT处可见局部热点。只有H整图转为阳性，最高组件覆盖约5.95%，仍是有限覆盖，不能将分类恢复当作全部细小缺陷已定位。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0595（不是所有组件的平均覆盖）。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_01.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "cc21cd6bd2fb9b889e330e3cb1af81435785b922887b9abd090c2178a6bec5d6"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/016.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.23747005462646484,
+        "B1": 0.23747005462646484,
+        "B2": 0.2205117642879486,
+        "B3": 0.17892455937378907,
+        "B4": 2.466277323031759,
+        "P": 3.210217944498793,
+        "C": 3.210217944498793,
+        "H": 3.3659646131157723
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19963698387145995,
+        "B1": 0.20765774846076965,
+        "B2": 0.2799220085144043,
+        "B3": 0.15621889823250468,
+        "B4": 2.318659737301992,
+        "P": 3.2676446494887577,
+        "C": 3.1504641939911804,
+        "H": 3.3550715907297515
+      },
+      "map_thresholds": {
+        "M": 0.2799220085144043,
+        "C": 0.23840444907546043,
+        "H": 22.216408216602982
+      },
+      "local_max": 0.2205117642879486,
+      "local_C": 0.18630995228886604,
+      "local_H": 22.25847709597834,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT位于左上蜡烛的右上边缘，三张热图均可见其附近轮廓响应，其他蜡烛内部也有热点。C/H整图救回，但GT的阈值覆盖均为0；C与P分数同为约3.210，因C阈值3.150低于P阈值3.268而变号，不能把C救回归因于新的GT局部证据。H也仅略高于其整图阈值。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/1/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_01.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "00a89c587f366dfd0a2c751c62df7bed955743afdeeb7f4cf3b8f9a062fc0359"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/029.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.22095115184783937,
+        "B1": 0.22095115184783937,
+        "B2": 0.27625197172164917,
+        "B3": 0.1796020605134085,
+        "B4": 2.8893456841511704,
+        "P": 3.1721840584937007,
+        "C": 3.2705258018920476,
+        "H": 4.211624324110009
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19963698387145995,
+        "B1": 0.20765774846076965,
+        "B2": 0.2799220085144043,
+        "B3": 0.15621889823250468,
+        "B4": 2.318659737301992,
+        "P": 3.2676446494887577,
+        "C": 3.1504641939911804,
+        "H": 3.3550715907297515
+      },
+      "map_thresholds": {
+        "M": 0.2799220085144043,
+        "C": 0.23840444907546043,
+        "H": 22.216408216602982
+      },
+      "local_max": 0.27625197172164917,
+      "local_C": 0.24330519512295723,
+      "local_H": 25.524416989764966,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT分别沿左上蜡烛右上侧和右下蜡烛左侧呈细条；M/C/H在上方GT附近均有亮斑，下方GT附近较弱。C/H整图转阳性，但当前三个map阈值下最高组件覆盖仍为0，说明可见局部热度和整图召回不等同于有效的阈值定位。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/1/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_01.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "2e6717e7f13d805c291ee4f928fee4fa29ab4e3f3105e25d4ff4ff941c42fdcf"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Normal/0306.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.2227051079273224,
+        "B1": 0.2227051079273224,
+        "B2": 0.22027726471424103,
+        "B3": 0.15239858711217255,
+        "B4": 2.193422858530231,
+        "P": 2.6706085368788477,
+        "C": 2.6706085368788477,
+        "H": 4.217060268059169
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19963698387145995,
+        "B1": 0.20765774846076965,
+        "B2": 0.2799220085144043,
+        "B3": 0.15621889823250468,
+        "B4": 2.318659737301992,
+        "P": 3.2676446494887577,
+        "C": 3.1504641939911804,
+        "H": 3.3550715907297515
+      },
+      "map_thresholds": {
+        "M": 0.2799220085144043,
+        "C": 0.23840444907546043,
+        "H": 22.216408216602982
+      },
+      "local_max": 0.22027726471424103,
+      "local_C": 0.2135957544669509,
+      "local_H": 25.545410618730774,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；四个蜡烛的轮廓和表面均有零散M/C响应，H仍有轮廓热点，尤其上排附近可见孤立响应。P/C保持正常而H误报；这里没有GT缺陷，不能把H局部热点解释为救回异常。不同色条只能用于各图内部位置比较。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_01.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "805361432ea7bbe114946f59d700cdf10b17b4eece67d55528ab50590d147419"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Normal/0811.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.16153099536895751,
+        "B1": 0.16153099536895751,
+        "B2": 0.22330862283706665,
+        "B3": 0.11164622724531419,
+        "B4": 1.1149923006951017,
+        "P": 1.795085228379344,
+        "C": 2.370612790119783,
+        "H": 3.7130067468063417
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19963698387145995,
+        "B1": 0.20765774846076965,
+        "B2": 0.2799220085144043,
+        "B3": 0.15621889823250468,
+        "B4": 2.318659737301992,
+        "P": 3.2676446494887577,
+        "C": 3.1504641939911804,
+        "H": 3.3550715907297515
+      },
+      "map_thresholds": {
+        "M": 0.2799220085144043,
+        "C": 0.23840444907546043,
+        "H": 22.216408216602982
+      },
+      "local_max": 0.22330862283706665,
+      "local_C": 0.2065720111131668,
+      "local_H": 23.598754673956257,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C/H都可见左下蜡烛左侧边缘的孤立热点，H该处在本图内较突出。P/C正常、H新增误报，说明正常轮廓响应在新读出中仍可能过阈值；不能仅凭三张图的颜色深浅比较原始响应幅度。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_02.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "cc8a2cd13305a855d3a77e1f4e445142fa709dbe476fcd0bfa8f3699c5e02af5"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/030.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        },
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "capsules030：整图被local峰救回，但原GT区域在旧map阈值下coverage为0；这是判断恢复而非正确定位的例子。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 1,
+      "scores": {
+        "B0": 0.13461207151412963,
+        "B1": 0.13461207151412963,
+        "B2": 0.24674132466316223,
+        "B3": 0.10773844468278794,
+        "B4": 2.240767266280048,
+        "P": 4.3098539318297275,
+        "C": 4.622781102764542,
+        "H": 0.17168060073036914
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 0,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.16208717823028565,
+        "B1": 0.1660151958465576,
+        "B2": 0.2450076788663864,
+        "B3": 0.11834491559921002,
+        "B4": 3.338269158866318,
+        "P": 4.2481526111046914,
+        "C": 4.433577559316861,
+        "H": 4.051222229280719
+      },
+      "map_thresholds": {
+        "M": 0.2450076788663864,
+        "C": 0.19719056598842144,
+        "H": 9.838018863460146
+      },
+      "local_max": 0.24674132466316223,
+      "local_C": 0.20145033486187458,
+      "local_H": 4.883629278830015,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为胶囊群左上方的极小点；M/C同处附近有小热点，但最高组件阈值覆盖均为0，H在此仍可辨弱点。P/C判异常而H丢失TP；原P的分类正确本来也没有GT覆盖，因此不能把这例描述成从正确定位退化为完全无定位。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_02.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "ff763ee3a3c247dd0d2f32f0badc30e3a2d50de8e68472263c07db2ced971c33"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/036.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "capsules036：小GT对应局部响应，其他物体边缘也有热点；local分支越过阈值后整图恢复，未改变map。",
+      "old_M_100normal_max_original_component_coverage_context": 1.0,
+      "label": 1,
+      "scores": {
+        "B0": 0.16378209590911866,
+        "B1": 0.16378209590911866,
+        "B2": 0.2696356773376465,
+        "B3": 0.11156621748348582,
+        "B4": 3.6435750714913606,
+        "P": 5.124675390623421,
+        "C": 5.344446020797343,
+        "H": 5.323798043324609
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.16208717823028565,
+        "B1": 0.1660151958465576,
+        "B2": 0.2450076788663864,
+        "B3": 0.11834491559921002,
+        "B4": 3.338269158866318,
+        "P": 4.2481526111046914,
+        "C": 4.433577559316861,
+        "H": 4.051222229280719
+      },
+      "map_thresholds": {
+        "M": 0.2450076788663864,
+        "C": 0.19719056598842144,
+        "H": 9.838018863460146
+      },
+      "local_max": 0.2696356773376465,
+      "local_C": 0.21769805252552032,
+      "local_H": 11.311811235398382,
+      "max_original_component_coverage_50normal": {
+        "M": 1.0,
+        "C": 1.0,
+        "H": 1.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是胶囊群左下方的小点，M/C/H均有位置对应的紧凑热点。三种地图最高组件覆盖均为1，P/C/H均判异常，说明这一小缺陷的有效响应得到保留；这是单例保留证据，不代表所有微小缺陷都改善。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=1.0000/1.0000/1.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/1/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_02.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "4d58027b5b90c8888d4c872f1dcde7a53063f26d71af1654d46395aab1e3fdc1"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Anomaly/039.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.14111629128456116,
+        "B1": 0.14111629128456116,
+        "B2": 0.2657977044582367,
+        "B3": 0.11381680137878279,
+        "B4": 2.801830117695646,
+        "P": 4.988080016870108,
+        "C": 6.995389745165036,
+        "H": 0.6155802185211834
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 0,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.16208717823028565,
+        "B1": 0.1660151958465576,
+        "B2": 0.2450076788663864,
+        "B3": 0.11834491559921002,
+        "B4": 3.338269158866318,
+        "P": 4.2481526111046914,
+        "C": 4.433577559316861,
+        "H": 4.051222229280719
+      },
+      "map_thresholds": {
+        "M": 0.2450076788663864,
+        "C": 0.19719056598842144,
+        "H": 9.838018863460146
+      },
+      "local_max": 0.2657977044582367,
+      "local_C": 0.2548677511513233,
+      "local_H": 4.7506738604805046,
+      "max_original_component_coverage_50normal": {
+        "M": 0.6267942583732058,
+        "C": 1.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是左上胶囊上的小点；M/C在该处有清楚热点，H仍能辨认同处响应但在自己的色条下不突出。最高组件覆盖从M约62.68%、C100%变为H0，且H将P/C的TP变为FN，支持这例有效小缺陷响应未保住；不能以跨图颜色强弱作为幅度量化。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.6268/1.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_02.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "6373c2b23bd6201d4f0762ac4b4f2746542271c2d5a7ab4607d9713f878437ea"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "chewinggum",
+      "image": "chewinggum/Data/Images/Anomaly/025.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.19032806754112244,
+        "B1": 0.19032806754112244,
+        "B2": 0.20097430050373077,
+        "B3": 0.13832133884416864,
+        "B4": 2.7764123918106876,
+        "P": 2.86236951659679,
+        "C": 3.63122527972877,
+        "H": 2.86236951659679
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.15659422278404236,
+        "B1": 0.15336597561836243,
+        "B2": 0.20423370599746704,
+        "B3": 0.11820881625179872,
+        "B4": 1.9130382786494988,
+        "P": 2.818988219110385,
+        "C": 3.7243852247278295,
+        "H": 5.423319382354965
+      },
+      "map_thresholds": {
+        "M": 0.20423370599746704,
+        "C": 0.16654961369931698,
+        "H": 69810.10735034943
+      },
+      "local_max": 0.20097430050373077,
+      "local_C": 0.16459435783326626,
+      "local_H": 11290.783428984734,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为物体右下角的三角形区域；M/C在该角附近有局部响应，但都未越过各自map阈值。H色条上限约1.5e5，画面近黑只说明当前显示尺度压缩细节，不能称数值响应为零。P判异常而C/H漏检，H与P整图分数相同约2.862、阈值却更高，失去TP包含明显的阈值因素。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_02.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "64d56b13e3b3aaeda358c2613c74cc582f13ee1f25501d7a01b7a1f974b348dc"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "chewinggum",
+      "image": "chewinggum/Data/Images/Normal/284.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "chewinggum284：正常物体左边缘出现强热点，GT为空；融合由local主导并引入FP。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.13594512343406678,
+        "B1": 0.13594512343406678,
+        "B2": 0.2129679173231125,
+        "B3": 0.10796228485153157,
+        "B4": 1.7722480618164307,
+        "P": 3.163417277717498,
+        "C": 3.6156748675020043,
+        "H": 0.5097459380390967
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 0,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.15659422278404236,
+        "B1": 0.15336597561836243,
+        "B2": 0.20423370599746704,
+        "B3": 0.11820881625179872,
+        "B4": 1.9130382786494988,
+        "P": 2.818988219110385,
+        "C": 3.7243852247278295,
+        "H": 5.423319382354965
+      },
+      "map_thresholds": {
+        "M": 0.20423370599746704,
+        "C": 0.16654961369931698,
+        "H": 69810.10735034943
+      },
+      "local_max": 0.2129679173231125,
+      "local_C": 0.16426798328757286,
+      "local_H": 12413.393429866916,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C在正常物体左下侧及轮廓仍有热点。C/H把P的FP改为TN，但C图并未消除所有可见边缘响应；H采用约1.5e5的色条上限，近黑不足以证明热点被完全抹掉。该例支持判断层误报下降，不单独证明空间定位改善。 整图P/C/H=1/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_02.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "7db6ad0b627f0cf3bdb5c4edfe05c14903a81111ad902eb8b4c2f0f0ae5cad18"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "fryum",
+      "image": "fryum/Data/Images/Anomaly/010.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.16236687898635865,
+        "B1": 0.16236687898635865,
+        "B2": 0.16430528461933136,
+        "B3": 0.1279699349869646,
+        "B4": 1.2120536177955108,
+        "P": 1.4057888071039517,
+        "C": 1.4057888071039517,
+        "H": 1.4057888071039517
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.15576635003089906,
+        "B1": 0.14415310621261596,
+        "B2": 0.17531833052635193,
+        "B3": 0.1056596353598121,
+        "B4": 0.8717326545458526,
+        "P": 1.3020837412776702,
+        "C": 1.6686530944748197,
+        "H": 4.276809340822238
+      },
+      "map_thresholds": {
+        "M": 0.17531833052635193,
+        "C": 0.13918473571538925,
+        "H": 31962.882727384567
+      },
+      "local_max": 0.16430528461933136,
+      "local_C": 0.11902004852890968,
+      "local_H": 1118.8708257563462,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT沿圆环状物体左外缘呈细长条，M/C在轮廓和内部有低幅斑块，GT附近未越过map阈值。H色条上限约3.93e5导致图近黑，不能据此说无信号。P/C/H整图分数同为约1.406，P阳性而C/H阴性由不同整图阈值造成；最高组件覆盖三者均为0。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_03.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "a842b824f3f80526233e61adc8744a5f01088b04f8e99b45d956eb4f82ead9c4"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "fryum",
+      "image": "fryum/Data/Images/Normal/337.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "fryum337：正常圆环右侧边缘有局部高响应，GT为空；新融合阈值下判NG，说明正常轮廓仍可误报。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.13803161382675172,
+        "B1": 0.13803161382675172,
+        "B2": 0.21314074099063873,
+        "B3": 0.10190393931989238,
+        "B4": 1.3916858810215889,
+        "P": 2.2766268628178223,
+        "C": 2.204190969862272,
+        "H": 0.5067448992253556
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.15576635003089906,
+        "B1": 0.14415310621261596,
+        "B2": 0.17531833052635193,
+        "B3": 0.1056596353598121,
+        "B4": 0.8717326545458526,
+        "P": 1.3020837412776702,
+        "C": 1.6686530944748197,
+        "H": 4.276809340822238
+      },
+      "map_thresholds": {
+        "M": 0.17531833052635193,
+        "C": 0.13918473571538925,
+        "H": 31962.882727384567
+      },
+      "local_max": 0.21314074099063873,
+      "local_C": 0.15942814573645592,
+      "local_H": 935.5748546400291,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C在物体右侧中下部可见紧凑热点，C仍保留该热点并继续误报。H改为正常，但其色条跨约3.93e5，近黑不等于原始地图全零；应以H分数0.507低于阈值4.277说明判断变化，而非声称可见缺陷被去掉。 整图P/C/H=1/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_03.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "1faf9fb1966c8859f96b78d63658ea851b9f988b9398a355f09d54b37db595e4"
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "class_name": "fryum",
+      "image": "fryum/Data/Images/Normal/484.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.13564284443855285,
+        "B1": 0.13564284443855285,
+        "B2": 0.16233910620212555,
+        "B3": 0.0980540719096733,
+        "B4": 0.693075664151825,
+        "P": 0.9676573090954885,
+        "C": 2.235396131658247,
+        "H": 11.100454645888231
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 1,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.15576635003089906,
+        "B1": 0.14415310621261596,
+        "B2": 0.17531833052635193,
+        "B3": 0.1056596353598121,
+        "B4": 0.8717326545458526,
+        "P": 1.3020837412776702,
+        "C": 1.6686530944748197,
+        "H": 4.276809340822238
+      },
+      "map_thresholds": {
+        "M": 0.17531833052635193,
+        "C": 0.13918473571538925,
+        "H": 31962.882727384567
+      },
+      "local_max": 0.16233910620212555,
+      "local_C": 0.1606077054166235,
+      "local_H": 79095.6409913406,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C的物体左侧偏下处有热点，H在同侧仍可见孤立响应，其他区域因约3.93e5色条范围显得近黑。P为TN，C/H均变FP；这例说明空间正常化并没有稳定消除正常边缘误报，不能用H大面积暗色作为成功依据。 整图P/C/H=0/1/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s29_03.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "9300491f5b8e48d854c5b877a661990da4f37f351d5ee6571486df73871d920a"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/004.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.21472386121749878,
+        "B1": 0.21472386121749878,
+        "B2": 0.2284923493862152,
+        "B3": 0.17814374145994627,
+        "B4": 2.4669836650905093,
+        "P": 2.917845123656116,
+        "C": 2.917845123656116,
+        "H": 3.157295527805211
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.2284923493862152,
+      "local_C": 0.1728458758443594,
+      "local_H": 17.92475856616457,
+      "max_original_component_coverage_50normal": {
+        "M": 0.21650310434608452,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT在右上蜡烛靠右的局部区域，M/C/H均可见其附近响应，且其他蜡烛也有散点热点。最高组件覆盖M约21.65%、C/H为0；C仍为TP，H丢失TP。C整图正确不能替代其GT阈值覆盖已下降这一事实，H较高整图阈值也参与了漏检。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.2165/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_01.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "a78ee870594f161f86073b5983ae1f05be178009d819b4a73997f7cbc99a5ab2"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/005.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.22170532941818238,
+        "B1": 0.22170532941818238,
+        "B2": 0.2525767385959625,
+        "B3": 0.18414747349706287,
+        "B4": 2.900233798659746,
+        "P": 3.2087083961572316,
+        "C": 3.2087083961572316,
+        "H": 3.3498159281334416
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 1,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.2525767385959625,
+      "local_C": 0.20607640594244003,
+      "local_H": 18.48448710556165,
+      "max_original_component_coverage_50normal": {
+        "M": 1.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为右上蜡烛内的细长条，M/C/H图上该处均有可辨响应。M最高组件覆盖1，而C/H为0；P/C仍判异常，H漏检。因此C虽保住分类，并未保住此处阈值定位；H图不是全无响应，但其分数约3.350未达5.489阈值。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=1.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_01.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "db4d13adb2b47930feb10e0f6cd88ded671dca71987ab35cff50785081bc31fc"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/010.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "candle010：GT含边缘区域但热图主要为宽泛表面响应，旧map阈值没有覆盖；原TP经融合后丢失。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 1,
+      "scores": {
+        "B0": 0.18169596791267395,
+        "B1": 0.18169596791267395,
+        "B2": 0.20695529878139496,
+        "B3": 0.1387906883878974,
+        "B4": 1.5215997013719704,
+        "P": 1.54183067306843,
+        "C": 1.54183067306843,
+        "H": 1.54183067306843
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 1,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.20695529878139496,
+      "local_C": 0.1661805510520935,
+      "local_H": 11.873576856697472,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT位于左列上、下两个蜡烛的上沿附近；M/C/H都能看到附近的局部斑块，也有许多非GT表面响应。当前三个map阈值下最高组件覆盖均为0，三种整图判断均为FN；该例没有救回证据。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_01.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "7001b2b9d7d67ba54a908ff14b989dc2ab3a7f8ab020bfabad0b7c77827b9706"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/011.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.19252036809921264,
+        "B1": 0.19252036809921264,
+        "B2": 0.21403038501739502,
+        "B3": 0.1467477203373239,
+        "B4": 1.8316340555434278,
+        "P": 1.9927989179442067,
+        "C": 1.9927989179442067,
+        "H": 2.9103805651217245
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.21403038501739502,
+      "local_C": 0.16640950925648212,
+      "local_H": 17.206884765868683,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT沿右下蜡烛底缘呈弧形，M/C/H都可见轮廓附近响应，但没有达到各自GT覆盖阈值。P是TP，C/H变FN；C与P分数同为约1.993，C阈值2.348高于P阈值1.861，不能把这次丢失全归因于地图信号消失。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_01.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "dcc5f3a091f3235f80f5d18baf1c5b32ed5fe83c1abb0f4a2317b628aa18b772"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/014.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "lost_TP"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.19450986981391907,
+        "B1": 0.19450986981391907,
+        "B2": 0.20869415998458862,
+        "B3": 0.14381122631431517,
+        "B4": 1.8093074422793194,
+        "P": 2.0756859214729824,
+        "C": 2.0756859214729824,
+        "H": 3.9064670788734923
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.20869415998458862,
+      "local_C": 0.17986593954265118,
+      "local_H": 20.102879416330936,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT沿右上蜡烛最右侧呈细长条，M/C/H对应边缘均有局部亮带，其他部位也有响应。最高组件覆盖三者均为0。C与P分数同为约2.076，因阈值不同由TP转FN；H分数3.906也未达5.489，图中仍可见的响应并不足以保住判断。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_01.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "951eb96962971b0e673471bcf6ee9f94ba271a58f1df5f00328d7581b8730ead"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/019.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "candle019：左下蜡烛边缘附近出现热点，整图恢复；原GT最大coverage仅约5%，不能据此宣称定位准确。",
+      "old_M_100normal_max_original_component_coverage_context": 0.050595238095238096,
+      "label": 1,
+      "scores": {
+        "B0": 0.17742933034896852,
+        "B1": 0.17742933034896852,
+        "B2": 0.2242792844772339,
+        "B3": 0.14089202056729383,
+        "B4": 1.6397498188758313,
+        "P": 1.9154264404293853,
+        "C": 1.4938691516609726,
+        "H": 1.794597645104423
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.2242792844772339,
+      "local_C": 0.169420275837183,
+      "local_H": 13.962888061931256,
+      "max_original_component_coverage_50normal": {
+        "M": 0.042328042328042326,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为左下蜡烛底缘的小块，M在该处有热点，C/H仍可辨同处响应。M最高组件覆盖仅约4.23%，C/H为0，P的TP被C/H丢失；原P也只是很有限的局部覆盖，不能把其原分类正确称为完整定位。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0423/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_01.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "26e8994377df592315f6fe95dddf1f4bf7fa11e1844dabf8b10183b70c803ff2"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/022.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "lost_TP"
+        }
+      ],
+      "prior_review_note": "candle022：左下蜡烛边缘GT附近的宽泛响应未达旧map阈值，融合score也低于新阈值，原TP转FN。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 1,
+      "scores": {
+        "B0": 0.1833394706249237,
+        "B1": 0.1833394706249237,
+        "B2": 0.20153196156024933,
+        "B3": 0.14411114696014207,
+        "B4": 1.4910245225880314,
+        "P": 1.610302599532639,
+        "C": 1.610302599532639,
+        "H": 2.8006629995115757
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.20153196156024933,
+      "local_C": 0.15813161432743073,
+      "local_H": 16.887894920426486,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT在左下蜡烛左侧呈两个细小区域，M/C/H均在其附近显示局部响应，背景和其他蜡烛亦有散点。三者最高组件覆盖及整图判断均未恢复，说明可见轮廓热点仍低于当前阈值，不能从热图有颜色推断检测成功。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_02.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "a84a9a364bf527803e035d51ce8fcd8c9550aba41a38f9a5c7586f14bf56afb5"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/054.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "rescued_FN"
+        }
+      ],
+      "prior_review_note": "candle054：左下蜡烛微小标记附近出现集中热点，local越过阈值并恢复整图判断，旧map保持。",
+      "old_M_100normal_max_original_component_coverage_context": 1.0,
+      "label": 1,
+      "scores": {
+        "B0": 0.17397925853729249,
+        "B1": 0.17397925853729249,
+        "B2": 0.2562529444694519,
+        "B3": 0.12651547203030702,
+        "B4": 1.9499796148020097,
+        "P": 2.6796235884321353,
+        "C": 2.6117710895416986,
+        "H": 4.036609135507091
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 1,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.18228837847709656,
+        "B1": 0.1810103476047516,
+        "B2": 0.22198815643787384,
+        "B3": 0.14241588106040165,
+        "B4": 1.6329733674443818,
+        "P": 1.8606665689034412,
+        "C": 2.3476615396724743,
+        "H": 5.489103489971538
+      },
+      "map_thresholds": {
+        "M": 0.22198815643787384,
+        "C": 0.20630357321351767,
+        "H": 24.7041931746145
+      },
+      "local_max": 0.2562529444694519,
+      "local_C": 0.21771294064819813,
+      "local_H": 20.481250867613312,
+      "max_original_component_coverage_50normal": {
+        "M": 1.0,
+        "C": 1.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT在左下蜡烛靠下的小点处，M/C/H都可见紧凑热点。M/C最高组件覆盖均为1并保持TP，H覆盖为0且整图漏检；H热点仍清楚可见，失败是未过当前空间/整图阈值，不能说响应完全消失。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=1.0000/1.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=1/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_02.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "4b441eba2eb7f9714bae59e8d3bfc21a4fc121c8aff89036704a12bb4a2434b0"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "capsules",
+      "image": "capsules/Data/Images/Normal/303.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "capsules303：正常胶囊多处边界响应较强，local略超融合阈值；GT为空，新增加FP。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.17276741266250611,
+        "B1": 0.17276741266250611,
+        "B2": 0.23604345321655273,
+        "B3": 0.13016751587880923,
+        "B4": 2.455381432919765,
+        "P": 2.6383201779873966,
+        "C": 4.2939013830458395,
+        "H": 2.2724426878521333
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 0,
+        "B2": 1,
+        "B3": 1,
+        "B4": 0,
+        "P": 1,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.16851866245269775,
+        "B1": 0.17870150208473207,
+        "B2": 0.23081964254379272,
+        "B3": 0.1235503993249082,
+        "B4": 2.4949636977729837,
+        "P": 2.587583135574256,
+        "C": 4.098018738529173,
+        "H": 2.9549649003354395
+      },
+      "map_thresholds": {
+        "M": 0.23081964254379272,
+        "C": 0.2177176484838128,
+        "H": 8.114476222237851
+      },
+      "local_max": 0.23604345321655273,
+      "local_C": 0.22331445524469018,
+      "local_H": 6.692061181145169,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C在胶囊群上缘靠中间有明显热点，H仍可辨局部响应。P/C误报而H改为正常，支持该例判断层FP降低；不同map色条和阈值并不允许仅按颜色认定正常热点已完全消除。 整图P/C/H=1/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_02.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "d4574fdc5849a418ce73fdd1f0b71166b21637b20b7ac1f22b192cc1e10c2a41"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "cashew",
+      "image": "cashew/Data/Images/Anomaly/002.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.2028204917907715,
+        "B1": 0.2028204917907715,
+        "B2": 0.21521084010601044,
+        "B3": 0.16327318096998383,
+        "B4": 1.647639380732076,
+        "P": 1.8339872874193315,
+        "C": 1.8339872874193315,
+        "H": 1.8339872874193315
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19414021968841552,
+        "B1": 0.20281676650047303,
+        "B2": 0.2300560176372528,
+        "B3": 0.15414283678165763,
+        "B4": 1.648677763187541,
+        "P": 1.928206042351247,
+        "C": 2.2394613203782114,
+        "H": 1.8338693757055857
+      },
+      "map_thresholds": {
+        "M": 0.2300560176372528,
+        "C": 0.17140999622642994,
+        "H": 47348.97143877959
+      },
+      "local_max": 0.21521084010601044,
+      "local_C": 0.16175700351595879,
+      "local_H": 10.865527507557728,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT有上方弧形和下方小块两个区域，M/C在其附近都有响应；H使用约2.68e5的色条上限，近黑无法判断细小响应是否存在。最高组件覆盖三者均为0。P/C/H分数完全相同约1.833987，H只因阈值约1.833869较低而刚好变TP，不能当作新局部定位证据或稳定的大幅救回。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_02.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "5720374cb888b29bbbb6499237479423610b584346bc72a20e9f82b56427f6d6"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "cashew",
+      "image": "cashew/Data/Images/Anomaly/006.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.20439280271530152,
+        "B1": 0.20439280271530152,
+        "B2": 0.22684849798679352,
+        "B3": 0.1719034332345835,
+        "B4": 1.8090108594064147,
+        "P": 1.8837535769697502,
+        "C": 1.8837535769697502,
+        "H": 1.8837535769697502
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 1,
+        "B4": 1,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19414021968841552,
+        "B1": 0.20281676650047303,
+        "B2": 0.2300560176372528,
+        "B3": 0.15414283678165763,
+        "B4": 1.648677763187541,
+        "P": 1.928206042351247,
+        "C": 2.2394613203782114,
+        "H": 1.8338693757055857
+      },
+      "map_thresholds": {
+        "M": 0.2300560176372528,
+        "C": 0.17140999622642994,
+        "H": 47348.97143877959
+      },
+      "local_max": 0.22684849798679352,
+      "local_C": 0.17379063740372658,
+      "local_H": 24613.687696709352,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.06962025316455696,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT分别为腰果左部细条和右部小点，M/C在对应部位可见热点，C最高组件覆盖仅约6.96%。H色条上限约2.68e5使低幅细节难辨，H覆盖仍为0。P/C/H整图分数同为约1.883754，仅H较低阈值使其变TP；分类救回并未带来H的GT阈值覆盖。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0696/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_02.png",
+      "figure_row_1based": 5,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "0831aa04e2c6f9b29d68aa85d93152a8bc5698aeea9676d832bb8a80c0ff5682"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "cashew",
+      "image": "cashew/Data/Images/Anomaly/070.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.1736115038394928,
+        "B1": 0.1736115038394928,
+        "B2": 0.2055065929889679,
+        "B3": 0.12629145131398625,
+        "B4": 1.0715695632322617,
+        "P": 1.233665514540082,
+        "C": 2.347767468675818,
+        "H": 0.9094736119244412
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.19414021968841552,
+        "B1": 0.20281676650047303,
+        "B2": 0.2300560176372528,
+        "B3": 0.15414283678165763,
+        "B4": 1.648677763187541,
+        "P": 1.928206042351247,
+        "C": 2.2394613203782114,
+        "H": 1.8338693757055857
+      },
+      "map_thresholds": {
+        "M": 0.2300560176372528,
+        "C": 0.17140999622642994,
+        "H": 47348.97143877959
+      },
+      "local_max": 0.2055065929889679,
+      "local_C": 0.20430275046965107,
+      "local_H": 32087.381929159164,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT是腰果内部偏右的小点；M/C较突出的热点在下缘偏左，和GT小点并不重合。C把P的FN救回，但最高组件覆盖仍为0，不能声称正确定位；H图因约2.68e5范围大部分近黑，且仍判FN。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0000/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_02.png",
+      "figure_row_1based": 6,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "af46b61bf22fcf80d139251946d30310aad1858f35585ed33009e18d806112c4"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "cashew",
+      "image": "cashew/Data/Images/Normal/213.JPG",
+      "selection_sources": [
+        {
+          "source": "D035_fixed24_recheck",
+          "comparator": "B1",
+          "arm": "P",
+          "change": "introduced_FP"
+        }
+      ],
+      "prior_review_note": "cashew213：正常腰果下缘存在集中热点，融合local分支超过阈值；对正常形状的响应导致误报。",
+      "old_M_100normal_max_original_component_coverage_context": 0,
+      "label": 0,
+      "scores": {
+        "B0": 0.178702449798584,
+        "B1": 0.178702449798584,
+        "B2": 0.24593636393547058,
+        "B3": 0.1450279879188383,
+        "B4": 1.6263049640251528,
+        "P": 2.1819993000732696,
+        "C": 1.9767714236013731,
+        "H": 1.0706106279770362
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 1,
+        "B3": 0,
+        "B4": 0,
+        "P": 1,
+        "C": 0,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.19414021968841552,
+        "B1": 0.20281676650047303,
+        "B2": 0.2300560176372528,
+        "B3": 0.15414283678165763,
+        "B4": 1.648677763187541,
+        "P": 1.928206042351247,
+        "C": 2.2394613203782114,
+        "H": 1.8338693757055857
+      },
+      "map_thresholds": {
+        "M": 0.2300560176372528,
+        "C": 0.17140999622642994,
+        "H": 47348.97143877959
+      },
+      "local_max": 0.24593636393547058,
+      "local_C": 0.18719611316919327,
+      "local_H": 17021.488398313522,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C在腰果下部有明显局部热点，C没有在可视化上去掉该响应，却因自身校准后判为正常。H也修正P的误报；其约2.68e5色条下近黑不能作为地图全无响应的证据，只能结合分数和阈值确认FP转TN。 整图P/C/H=1/0/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_03.png",
+      "figure_row_1based": 1,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "9f25ab443d48e5b4f5c4e030a85c9214368715258e89327175458f8a4672eff5"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "cashew",
+      "image": "cashew/Data/Images/Normal/244.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.15363118648529053,
+        "B1": 0.15363118648529053,
+        "B2": 0.1859678328037262,
+        "B3": 0.11938740027206242,
+        "B4": 0.5262104715610398,
+        "P": 0.7753580352418789,
+        "C": 0.9396410509785266,
+        "H": 3.4696490778410745
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.19414021968841552,
+        "B1": 0.20281676650047303,
+        "B2": 0.2300560176372528,
+        "B3": 0.15414283678165763,
+        "B4": 1.648677763187541,
+        "P": 1.928206042351247,
+        "C": 2.2394613203782114,
+        "H": 1.8338693757055857
+      },
+      "map_thresholds": {
+        "M": 0.2300560176372528,
+        "C": 0.17140999622642994,
+        "H": 47348.97143877959
+      },
+      "local_max": 0.1859678328037262,
+      "local_C": 0.13937400467693806,
+      "local_H": 112577.9002904892,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C可见右侧靠画面边缘的背景响应，H在右缘出现很突出的局部热点，而物体主体在约2.68e5色条下较暗。P/C为TN，H新增FP；这直接显示正常背景热点也可能被新读出视作强异常，不能只关注主体变暗。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_03.png",
+      "figure_row_1based": 2,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "070026c3c1f52a67ad8526ff57f6b25d9ebcdfb5c3e044ef260f82cf6a221fc2"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "chewinggum",
+      "image": "chewinggum/Data/Images/Anomaly/037.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_C_vs_P",
+          "comparator": "P",
+          "arm": "C",
+          "change": "rescued_FN"
+        }
+      ],
+      "label": 1,
+      "scores": {
+        "B0": 0.15690134167671205,
+        "B1": 0.15690134167671205,
+        "B2": 0.22023449838161469,
+        "B3": 0.120694632940347,
+        "B4": 1.0984597626122827,
+        "P": 1.5952326826329135,
+        "C": 2.119581275019213,
+        "H": 0.6016868425916521
+      },
+      "decisions": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 1,
+        "H": 0
+      },
+      "thresholds": {
+        "B0": 0.19201709032058717,
+        "B1": 0.17592968940734863,
+        "B2": 0.22831407189369202,
+        "B3": 0.14002323175878387,
+        "B4": 1.317529268721765,
+        "P": 1.7689613801122486,
+        "C": 2.004783907744239,
+        "H": 4.573695970361367
+      },
+      "map_thresholds": {
+        "M": 0.22831407189369202,
+        "C": 0.1787258516997099,
+        "H": 59288.87413149653
+      },
+      "local_max": 0.22023449838161469,
+      "local_C": 0.1833361554890871,
+      "local_H": 7039.632115748873,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.035685645549318364,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT在物体左下角呈三角形，M/C在该角附近有局部响应，C最高组件覆盖约3.57%。C救回P的FN，但覆盖很有限；H色条上限约1.42e5、画面近黑不能证明信号为零，数值上H覆盖0且仍漏检。 当前50-normal地图阈值下最高原图组件覆盖M/C/H=0.0000/0.0357/0.0000（不是所有组件的平均覆盖）。 整图P/C/H=0/1/0；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_03.png",
+      "figure_row_1based": 3,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "fe73199d499805fe9e3a0848b6a883b7af314fb944f64b87a342b30dfac9e926"
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "class_name": "fryum",
+      "image": "fryum/Data/Images/Normal/484.JPG",
+      "selection_sources": [
+        {
+          "source": "D037_first2_H_vs_P",
+          "comparator": "P",
+          "arm": "H",
+          "change": "introduced_FP"
+        }
+      ],
+      "label": 0,
+      "scores": {
+        "B0": 0.15042384266853331,
+        "B1": 0.15042384266853331,
+        "B2": 0.14856019616127014,
+        "B3": 0.10340258933874762,
+        "B4": 1.0148215292927114,
+        "P": 1.1033695738488212,
+        "C": 1.9838281637320714,
+        "H": 14.46621866303999
+      },
+      "decisions": {
+        "B0": 1,
+        "B1": 1,
+        "B2": 0,
+        "B3": 0,
+        "B4": 0,
+        "P": 0,
+        "C": 0,
+        "H": 1
+      },
+      "thresholds": {
+        "B0": 0.14920220375061036,
+        "B1": 0.1476224958896637,
+        "B2": 0.17165639996528625,
+        "B3": 0.10769310329660707,
+        "B4": 1.1580054447835748,
+        "P": 1.7315754177579115,
+        "C": 2.1292016561196427,
+        "H": 11.699431975085439
+      },
+      "map_thresholds": {
+        "M": 0.17165639996528625,
+        "C": 0.1512230040389113,
+        "H": 66040.91823101044
+      },
+      "local_max": 0.14856019616127014,
+      "local_C": 0.14625032123876736,
+      "local_H": 81142.05495525085,
+      "max_original_component_coverage_50normal": {
+        "M": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+      "review_note": "GT为空；M/C在轮状物体左侧偏下可见热点，H同侧也有孤立响应，其余区域被约3.92e5显示范围压暗。P/C仍判正常而H变FP，H分数14.466高于11.699阈值；这说明大部分地图暗色并不意味着误报受到控制。 整图P/C/H=0/0/1；本条只核查这一已选开发样例。",
+      "figure_path": "figures/ad_common448_k4_s43_03.png",
+      "figure_row_1based": 4,
+      "visualization": "Continuous maps; per-class/arm full-test range shared across images. Different M/C/H color scales are explicitly shown; cyan is nearest448 GT boundary.",
+      "source_image_sha256": "9300491f5b8e48d854c5b877a661990da4f37f351d5ee6571486df73871d920a"
+    }
+  ],
+  "review_status": "VISUALLY_REVIEWED_BY_AGENT",
+  "note": "Development examples; VisA (Zou et al.,ECCV2022),CC BY4.0. Same50-normal map thresholds for M/C/H coverage; old100-normal coverage explicitly context-only.",
+  "review_scope": "Actual agent inspection of all 63 cases on12 pages; no human approval or independent confirmation. Different color scales and maximum-component coverage kept explicit."
+}

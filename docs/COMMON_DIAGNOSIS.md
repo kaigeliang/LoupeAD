@@ -1,5 +1,7 @@
 # 跨模型共同诊断（D029）
 
+D037更新：正常热点校正H和减背景C的固定缓存实验已完成，见[本轮结果](../research/outputs/course_p3_hotspot_v1/README.md)。AC P/C/H Recall74.00/73.33/55.83%，AD K4三seed平均79.61/77.28/65.89%；均不支持共同漏检改善。C仅有AC I-AUROC、Pixel AP和低FPR AUPRO的小收益，伴随小缺陷命中下降及AD区域覆盖损失。H的局部极小尺度放大与正常阈值升高是失败线索；不把某些类别或整图阈值救回当定位恢复。原始图/分数及9行分桶失败证据保留，精度修复完成不等于方法通过。以下为历史框架，不自动重启试验。
+
 D035更新：AC与AD K4三seed的P3读出干预已完成，见[首轮结果](../research/outputs/course_p3_readout_v1/README.md)。AC提高Recall但未达误报增幅门槛，AD主要降低FPR，尚无可靠Recall增益；共同漏检改善/通用收益尚未获支持。下文D034和D029为历史，当前不是P3全部NOT_RUN。
 
 D034更新（2026-10-22）：P1/P2完整六类结果已经验收。现阶段按[P3设计](P3_IMPROVEMENT_PLAN.md)对AC/AD及P1比较原生image decision与local map，不再以旧四类96图作为全部诊断范围。CSV交叉统计显示AC部分FN有缺陷区域局部响应，同时存在正常图局部误报；主候选为正常校准的global/local读出，机制和收益仍UNVERIFIED。P3候选尚未运行，旧结果/数据暴露身份保持。

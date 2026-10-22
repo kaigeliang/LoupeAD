@@ -1,0 +1,56 @@
+START freeze
+END freeze: returncode=0, seconds=0.6
+START stability_score
+END stability_score: returncode=0, seconds=13.9
+START stability_evaluate
+END stability_evaluate: returncode=0, seconds=7.6
+START score_primary_ac_common448
+START score_primary_ad_common448_k4_s17
+END score_primary_ac_common448: returncode=0, seconds=54.4
+START score_primary_ad_common448_k4_s29
+END score_primary_ad_common448_k4_s17: returncode=0, seconds=57.4
+START score_primary_ad_common448_k4_s43
+END score_primary_ad_common448_k4_s29: returncode=0, seconds=56.4
+END score_primary_ad_common448_k4_s43: returncode=0, seconds=59.4
+START assemble_primary
+END assemble_primary: returncode=0, seconds=2.1
+START pixel_ac_common448
+START score_00_ac_common448
+END score_00_ac_common448: returncode=0, seconds=29.4
+START score_01_ac_common448
+END score_01_ac_common448: returncode=0, seconds=13.5
+START score_02_ac_common448
+END score_02_ac_common448: returncode=0, seconds=14.4
+START score_03_ac_common448
+END score_03_ac_common448: returncode=0, seconds=14.8
+START pixel_ad_common448_k4_s17
+END pixel_ac_common448: returncode=0, seconds=142.6
+START score_00_ad_common448_k4_s17
+END score_00_ad_common448_k4_s17: returncode=0, seconds=24.9
+START score_01_ad_common448_k4_s17
+END score_01_ad_common448_k4_s17: returncode=0, seconds=15.6
+START score_02_ad_common448_k4_s17
+END score_02_ad_common448_k4_s17: returncode=0, seconds=11.0
+START score_03_ad_common448_k4_s17
+END score_03_ad_common448_k4_s17: returncode=0, seconds=12.0
+START pixel_ad_common448_k4_s29
+END pixel_ad_common448_k4_s17: returncode=1, seconds=154.8
+END pixel_ad_common448_k4_s29: returncode=1, seconds=147.7
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/projects/aiaa3201/scripts/course/run_p3_hotspot_pipeline.py", line 76, in <module>
+    main()
+  File "/data/disk1/home/kgliang033/projects/aiaa3201/scripts/course/run_p3_hotspot_pipeline.py", line 62, in main
+    bounded(jobs)
+  File "/data/disk1/home/kgliang033/projects/aiaa3201/scripts/course/run_p3_hotspot_pipeline.py", line 42, in bounded
+    future.result()
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/projects/aiaa3201/scripts/course/run_p3_hotspot_pipeline.py", line 31, in run
+    raise RuntimeError(f'{tag} failed; see {logs / (tag + ".log")}')
+RuntimeError: pixel_ad_common448_k4_s17 failed; see /data/disk1/home/kgliang033/projects/aiaa3201/runs/course_p3_hotspot_v1/logs/pixel_ad_common448_k4_s17.log
