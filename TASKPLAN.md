@@ -1,8 +1,12 @@
 # TASKPLAN
 
-## D046：RHPM执行已授权，接线进行中（2026-10-23）
+## D046：RHPM六类三seed九臂全部完成，NO_GO（2026-10-23）
 
-用户授权实现D045并使用GPU，先完整九臂六类三seed，达标再S2/S3。已完成C0–C8核心及构库/评分接线、六项数值检查、5079个输入哈希验证及36个identity预检；服务器已完成71来源九状态参考构建，正在投影基底与S0/S1执行。CPU评价、2000次配对bootstrap、独立oracle/全文件hash与新鲜端到端成本脚本已接线。当前无正式结果结论，S2/S3尚未触发。新目录course_p3_rhpm_v1，旧冻结源码/结果与report/、写作保持原样。
+用户授权固定九臂完整执行，已完成648行主指标、216行旧强控制、2000次成对bootstrap及实测成本。全部13320预测先封存后评价；六项测试、5079输入hash、36identity预检、1296 NN点/72投影点/18整图留出独立复算、39960原始证据hash及648×6图像指标复核通过。72像素工作项完成，647指标行通过分桶检查、1行按预设规则全量exact修复，24案例/22张原图及总览图实际查看。预测exit0，CPU评价2→4worker主动恢复后的最终exit0；原143记录保留。
+
+clean FP57→49、FN367→377、AUROC96.025→95.968；bright FP70→43、FN399→447，Recall差95% CI[−3.778,−1.556]pp。C3相对C2的clean/dim/bright平均Recall仅+0.019pp，四条件CI均跨0；C6及C8对照不支持留出/配对投影特异性贡献。p95成本1.576倍，新增5048次DINO forward、训练更新0。
+
+完整[结果](research/outputs/course_p3_rhpm_v1/README.md)、[结论](research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md)、[复现](docs/P3_RHPM_REPRODUCTION.md)。S1未达标，按设计停止RHPM v1，S2新扰动与S3预留384正常审计均NOT_RUN_PRESET_GATE_FAILED。不扩参数、不事后改选赢家；旧冻结结果、report/、writing和Overleaf保持。最终课程报告整合/提交未执行。
 
 ## D045：查重、贡献边界与具体消融设计（2026-10-23）
 

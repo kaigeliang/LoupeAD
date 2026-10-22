@@ -12,6 +12,10 @@
 6. `python scripts/course/report_p3_rhpm.py`：固定门槛判定和完整表格。
 7. `python scripts/course/render_p3_rhpm.py`：冻结评价后的案例与比较图，实际视觉审查另记回执。
 
+实际CPU评价起初使用两个worker，完成三个分片后确认12核主机空闲、内存充裕，停止本任务三个评价PID并用 `resume_p3_rhpm_evaluation.sh` 恢复为四worker。已完成分片复用，评价源码、分数、阈值和统计规则未变；GPU benchmark已完成，未重跑。原 `postprocess_exit.json` 的143是这次主动调度中断，不是方法或数值失败；最终以 `postprocess_resume_exit.json` 为准。原日志、首次evaluation_protocol和 `evaluation_resume.json` 保留供追溯。
+
+`check_p3_rhpm_image.py` 用独立weighted-ranking实现复算648行图像指标，最终与主评价的sklearn结果及FP/FN逐项核对；`analyze_p3_rhpm_states.py` 记录留出/共享选择分歧、fallback、边界状态和块边界跳变。这些诊断在分数封存后运行，不用于改参数。
+
 参考库：71张原正常source，九曝光状态×八旋转，identity继承旧缓存，新增4544个view编码。S0固定48张fit正常图、三种合成干预共144份新query前向；另有360份新鲜成本测量前向。正式S1的4440个unique query/condition特征完全复用，三seed形成13320份记录。训练更新为0。
 
 C0–C6保存完整 `[1024,4,9]` source/state距离与局部NN索引；C7/C8保存投影后的地图。每条raw记录另有区域状态/池/损失audit及压缩排序索引；排序的前floor(trim*n)项就是各状态实际保留patch。C3/C4/C5使用同一块外排序，C6单列随机排除排序；fallback另标。排序保留用于审计，不计入部署必要耗时。

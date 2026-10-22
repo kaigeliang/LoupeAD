@@ -1,6 +1,8 @@
-# 当前接手：D046 RHPM正在执行（2026-10-23）
+# 当前接手：D046 RHPM完整完成，NO_GO（2026-10-23）
 
-用户已明确要求直接跑完六类三seed九臂及必要检查，GPU已授权。服务器runs/course_p3_rhpm_v1中prediction pipeline和依赖它的postprocess已启动；先读实时progress/pipeline_exit/postprocess_exit，避免重复启动。5079输入哈希、36 identity预检、六项数值检查、4544参考view前向和S0已完成；真实GT评价等待全部score冻结。后续S2/S3按原门槛，失败即停止，不追加参数。当前源代码未覆盖任何旧冻结结果。
+先读[完整结果](../research/outputs/course_p3_rhpm_v1/README.md)、[机制结论](../research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md)、[复现说明](P3_RHPM_REPRODUCTION.md)。六类三seed九臂四条件648行、2000次配对bootstrap、24案例和全部独立核验完成。clean FP57→49但FN367→377；bright FP70→43但FN399→447。区域留出相对全图共享无可靠额外收益，按原规则停止，S2/S3未运行；不自动重启或扩大搜索。
+
+服务器预测exit0、postprocess_resume_exit complete/0；最初postprocess的143为2→4worker主动恢复，原日志保留。当前无本任务实验进程。旧D035–D043、report/、writing与Overleaf不变；原960图仍是development。以下设计阶段NOT_RUN为历史记录。
 
 # 当前接手入口：D045查重与RHPM设计完成，实验未启动（2026-10-23）
 

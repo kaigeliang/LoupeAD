@@ -1,16 +1,16 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-更新：2026-10-23（D046 RHPM执行中）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
+更新：2026-10-23（D046 RHPM九臂完成，NO_GO）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
 
 **D044已按用户要求重新开放主线选择**，新增[正常子空间、光照解耦、原型适配与正常重建等候选](research/outputs/literature_review/beyond_af_20261023.md)，目前仅研究、未运行。D043中A仍是空间收益最明显的已测方向。 相对同预算原生AD，A的Recall79.17→85.28%、Pixel AP48.65→53.11%、FP/FN82/375→63/265；但相对较强AD-P仍多6个FP，亮光FPR16.37%也高于AD-P6.19%，尚不能无代价替换。D保留分类鲁棒性控制，E的75% bank压缩几乎不损精度，F提供明确coverage代价的拒判收益；后续组合/改进尚未运行。
 
-**D045完成[相似方法查重](research/outputs/literature_review/p3_novelty_20261023.md)**：有界变换距离、正常扰动子空间及受约束适配已有先例，不作为原创。候选[区域留出光度匹配RHPM](docs/P3_REGION_HELDOUT_MATCHING_PLAN.md)用其他区域选择有限曝光状态，再评分当前区域；九臂消融、正常预算、成本和停止条件已设计，**尚未实现或运行，也未证明创新性/效果**。
+**D045完成[相似方法查重](research/outputs/literature_review/p3_novelty_20261023.md)**：有界变换距离、正常扰动子空间及受约束适配已有先例，不作为原创。候选[区域留出光度匹配RHPM](docs/P3_REGION_HELDOUT_MATCHING_PLAN.md)用其他区域选择有限曝光状态，再评分当前区域；九臂消融、正常预算、成本和停止条件随后由D046完整执行。当前结果不支持区域留出的额外贡献。
 
 任务书Part 3为 **Robustness & Reliable Decisions**：针对具体失败模式实现至少一项有依据的改进；主指标未提升时需受控消融和失败分析。AUROC/AP、误报、定位和效率仍必报；已有严格工程替换门槛不等于课程评分细则。原件p.2/4/5与当前执行解释见[要求回核及A–F方案](docs/P3_AF_SCREENING_PLAN.md)。
 
 开发工作已收拢到 `dev`，保留 `main` / `dev`；冗余开发分支已归档清理。实验执行完成、指标改善和工程目标通过分别记录，负结果原样保留。
 
-**D046已获GPU执行授权并启动RHPM九臂实验**：核心实现、六项数值检查、输入哈希与identity预检已通过，曝光参考和S0已完成，正在完整S1评分。正式结果尚未产生；新扰动及384正常审计仅在门槛通过后运行。
+**D046 RHPM六类×三个seed×九臂×四条件已完整完成并核验，结论NO_GO**。clean FP57→49但FN367→377；亮光FP70→43但FN399→447。区域留出相对整图共享的三条件平均Recall仅+0.019pp，未形成额外优势；p95成本1.576倍。648行指标、2000次配对bootstrap、24案例、完整数值/哈希核验已齐全。按原门槛停止，S2新扰动与S3预留384正常审计未运行。见[完整九臂结果](research/outputs/course_p3_rhpm_v1/README.md)、[结论与机制分析](research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md)、[复现](docs/P3_RHPM_REPRODUCTION.md)。
 
 ## 当前任务状态
 
@@ -22,9 +22,10 @@
 | P3 AC–AD跨模型融合（D040） | `DONE / GOALS_NOT_MET` | E-soft召回增益不足；E-mean总体更好但类别误报与划分稳健性未通过；[本轮结论](research/outputs/course_p3_crossmodel_v1/RUN_CONCLUSION.md) |
 | 后续方向诊断（D041） | `DONE_DIAGNOSTIC` | 冻结分数/尾部分析、DINO缓存盘点、24图/45点原最近邻诊断；没有新候选结果；[诊断证据](research/outputs/p3_direction_d041/README.md) |
 | A–F统一有限筛选（D042→D043） | `DONE_VERIFIED` | 21臂×四条件×六类×三seed，1512组主指标、72组AD-B2强对照、576组拒判结果；独立复核、31组像素精度修复、成本及24案例视觉查看完成；[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) |
-| 方法查重与RHPM设计（D045） | `DONE_DESIGN / NOT_RUN` | 排除原公式/正常扰动投影的原创主张；候选区域外选状态，九臂同预算消融；[具体方案](docs/P3_REGION_HELDOUT_MATCHING_PLAN.md) |
+| 方法查重与RHPM设计（D045） | `DONE_DESIGN` | 排除原公式/正常扰动投影的原创主张；候选区域外选状态，九臂同预算消融；[具体方案](docs/P3_REGION_HELDOUT_MATCHING_PLAN.md) |
 | E-mean校准扩量 | `DEFERRED / NOT_RUN` | 保留50→203的[预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md)，作为后续支线，不再是唯一下一步 |
-| 额外384张正常图GPU误报审计 | `CONDITIONAL / NOT_RUN` | 本轮使用960图的clean/扰动评价，未动用该预留正常集；A相对AD-P误报保护仍未通过 |
+| RHPM九臂消融（D046） | `COMPLETE_VERIFIED / NO_GO` | 降低部分误报但增加FN；区域留出未优于共享，按预设规则停止；[完整结论](research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md) |
+| 额外384张正常图GPU误报审计 | `CONDITIONAL / NOT_RUN` | RHPM未通过S1门槛，S2/S3不运行；预留正常集未动用，A的误报保护也仍未通过 |
 | 最终报告、Demo与课程提交 | `PENDING` | 已有结果素材；旧报告草稿保持，尚未完成最终整合及交付 |
 
 ## 已完成的P1/P2与失败诊断
