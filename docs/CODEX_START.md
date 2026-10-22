@@ -1,4 +1,6 @@
-# 当前接手入口：D035 P3首轮缓存消融已完成
+# 当前接手入口：D036 首轮已推送，下一步计划已制定
+
+用户要求先更新远端再制定下一步。D035完整代码/结果已推送work/required-p1-p2（1902ece）；先读[P3下一步计划](P3_NEXT_STEP_PLAN.md)。正常热点校正与校准敏感性是下一轮设计，尚未实现/运行；不得覆盖首轮冻结源码/结果，也不将旧D034的NOT_RUN误读为首轮没做。新任务限同步与计划，没有启动新GPU或CPU候选实验。
 
 先读[首轮结果](../research/outputs/course_p3_readout_v1/README.md)。按D034原定规则完成AC与AD K4三seed全六类、六臂CPU消融；旧map只读，未训练/forward/GPU。AC净少99个FN但宏FPR+1.17pp且chewinggum/fryum各+6pp；AD平均降低FPR，Recall差的CI跨0。完整独立核验、配对区间、逐类、案例、成本与回执同目录；P1/其他K迁移与备选未运行。以下D034为设计阶段历史，候选NOT_RUN描述不覆盖D035完成回执。
 

@@ -187,3 +187,13 @@ P3目标是在控制实际FPR的同时改善image recall，map保持不变，不
 OUR_EXPERIMENT：相同50-normal阈值预算下，AC B1→P I-AUROC89.13→92.63%、Recall57.50→74.00%、FPR2.17→3.33%；救回128FN但丢失29TP，新增8FP但消除5FP。Recall差CI[12.67,20.34]pp，FPR差CI[−1.11,3.39]pp；预设FPR增加≤1pp未通过，chewinggum/fryum各增加6pp。相对local-max B2，P少1pp宏FPR同时少1.67pp Recall，是明确取舍。
 
 AD三seed平均B1→P FPR7.91→5.41%、Recall79.17→79.61%、I-AUROC95.58→96.02%；Recall差CI[−0.94,1.95]pp，不宣称可靠减少漏检。单seed Recall变化−0.33/+0.33/+1.33pp全部保留。平均融合B4及top1%/local-max控制均保留，不事后替换主候选。旧100-normal阈值B0仅context，不能把校准划分变化算作方法贡献；所有指标仍是development evidence。当前首轮实验完成，但P3迁移/整篇报告/发布未完成，不自动扩到其他K、P1或备选。
+
+## 2026-10-22 · D036：推送P3首轮，设计正常热点校正
+
+用户：“你先把我们刚刚完成的内容更新上远端 然后制定下一步可以改善的计划”。先重新通过37,440个score/decision及144行指标独立复算、5个测试和完成回执SHA，再将43个相关源码/设计/结果/交接文件推送到私人仓库work/required-p1-p2：1902ece5a851c4008acdbdf6a59588a228c2f4dd。保留标准CSV的CRLF及所有冻结哈希；旧报告、写作、原始数据/权重不纳入本次提交。
+
+新设计docs/P3_NEXT_STEP_PLAN.md：固定16个normal 50/50划分只作校准敏感性诊断，不选最好split；唯一主候选H用50张fit正常地图的逐位置median/IQR及共享尺度下限校正local响应，再沿用原max融合与独立50-normal阈值。新增简单对照C只减正常位置median，其余原控制完整保留。主划分不变，另外固定4个空间划分作image敏感性；不按类/seed搜索参数。
+
+AC以H相对P提升AUROC至少0.5pp且Recall不降/FPR不升为新目标，并保留原相对B1门槛与逐类误报检查；Pixel AP/AUPRO单独判断，AD三seed只支持实测达到的迁移范围。负值派生图必须使用正确数值范围评价，原图不改、整图决策不用于gate地图。全部960test已暴露；64 validation normals没有AC/AD现成缓存，不假称独立确认或零成本验证。
+
+本次仅提交/同步完成成果与制定计划，新候选实现和实验均NOT_RUN，不启动训练、GPU、其他K/P1迁移或报告提交。

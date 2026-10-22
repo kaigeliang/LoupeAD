@@ -1,21 +1,25 @@
 # TASKPLAN
 
+## D036：推送首轮成果与下一步计划（2026-10-22）
+
+首轮实现及完整结果已推送到work/required-p1-p2，提交1902ece5a851c4008acdbdf6a59588a228c2f4dd。新设计见[P3下一步计划](docs/P3_NEXT_STEP_PLAN.md)：先诊断固定16个正常划分的校准敏感性，再以正常热点校正局部分数为唯一主候选，增加仅减背景的简单对照；仍用AC及AD K4三seed、现有缓存。计划规定完整公式、原划分加4个空间敏感性划分、排序/误报/召回及定位目标和停止条件。新实验NOT_RUN，本次只完成同步与设计。
+
 ## D035：用户授权P3首轮缓存消融（2026-10-22）
 
 按D034公式实现并执行AC common448、AD common448 K4 seeds17/29/43，全六类、B0-context/B1/B2/B3/B4/P。复用既有缓存做CPU只读核验与scalar读出；不新增模型forward、不训练、不扩到P1/其他K或备选。先冻结代码/normal split/score，再评估标签；核心目标是在控制FPR同时减少FN。本轮已完成：6240缓存/12480源文件核验、四配置六臂六类、2000次成对bootstrap和CPU成本。独立复算37440个score/decision与144类别臂指标通过，结果入口[首轮报告](research/outputs/course_p3_readout_v1/README.md)。P相对B1：AC Recall+16.50pp/FPR+1.17pp（超过预设+1pp，且两类+6pp）；AD平均Recall+0.44pp（CI跨0）/FPR−2.50pp。不宣称预设目标通过或通用漏检改善。
 
-## 当前任务：依据P1/P2设计P3（D034，2026-10-22）
+## 历史设计：依据P1/P2设计P3（D034，2026-10-22）
 
 设计交付见 [P3改进方案](docs/P3_IMPROVEMENT_PLAN.md)。主候选为同一宿主内normal-calibrated global/local image readout，固定原生score与map，正常fit50/threshold50分离，保留native/map-max/top1%/平均融合/max融合控制。AC是证据最明确的主宿主，AD全部K/seed及P1检查迁移范围；不预称共享机制或通用收益。独立备选为ECC光照归一化残差。
 
-本轮已有CSV交叉统计完成：AC218个FN中125个local+，其中113个有宽松原始GT区域命中，同时13个TN会被raw OR误报。来源哈希/逐类数与设计normal清单在research/outputs/p3_design_20261022/。候选实现/评分/效果仍NOT_RUN；不启动新GPU或训练，不更改旧结果/报告。原960测试图均属于后续P3开发证据，不重标为独立确认。
+设计阶段已有CSV交叉统计：AC218个FN中125个local+，其中113个有宽松原始GT区域命中，同时13个TN会被raw OR误报。来源哈希/逐类数与设计normal清单在research/outputs/p3_design_20261022/。随后候选实现/评分已由D035完成，状态见下表；原设计文档因已冻结而保留历史NOT_RUN标识。原960测试图均属于后续P3开发证据，不重标为独立确认。
 
 | ID | 工作 | 状态 |
 |---|---|---|
 | P3-D0 | 既有P1/P2同图FN/local+/GT-hit与FP代价重聚合 | DONE_CPU_DESCRIPTIVE |
 | P3-D1 | 具体公式、固定消融、正常预算、评价与停止规则 | DONE_DESIGN_ONLY |
-| P3-E1 | 服务器缓存核验与独立scalar特征导出 | PLANNED_NOT_RUN |
-| P3-E2 | 六类AC/AD-K4主实验与成对指标 | PLANNED_NOT_RUN |
+| P3-E1 | 服务器缓存核验与独立scalar特征导出 | DONE_VERIFIED_D035 |
+| P3-E2 | 六类AC/AD-K4主实验与成对指标 | DONE_VERIFIED_D035，未通过全部原工程目标 |
 | P3-E3 | 冻结规则后的P1迁移、AD其他shot/seed与效率 | PLANNED_NOT_RUN |
 
 ## 持续执行目标（D031，2026-10-22）

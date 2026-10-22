@@ -1,5 +1,9 @@
 # Repository instructions
 
+## 最新任务：D036（2026-10-22）
+
+用户要求先将已完成的P3内容更新远端，再制定下一步计划。D035代码/结果已推送至work/required-p1-p2，提交1902ece；下一步设计见docs/P3_NEXT_STEP_PLAN.md。计划为正常校准稳定性诊断及正常热点空间校正，仍是DESIGN_ONLY/NOT_RUN；本次不启动下一轮实验。保持D034/D035冻结源码、输入、结果与旧报告原样，后续实现使用新版本/输出目录，不以新计划覆盖首轮负结果。
+
 ## 最新用户授权与结果：D035（2026-10-22）
 
 用户已要求按D034实现P3，先用现有缓存跑AC和AD K4三个seed消融。该CPU首轮已完成，结果research/outputs/course_p3_readout_v1/README.md；公式/normal split先冻结，6240map哈希与独立分数/指标复算通过。AC漏检减少但未通过预设FPR增幅门槛，AD平均主要降低误报，不能称通用漏检改善。当前未自动扩展P1/其他K、备选、GPU/训练或独立confirmation；旧D031不再阻止本次已授权P3，旧D034设计NOT_RUN仅为历史。
