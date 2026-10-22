@@ -1,0 +1,45 @@
+{
+  "status": "UNCHANGED_ORIGINAL_AD_MAP_REFERENCES_VERIFIED",
+  "note": "No new pixel metric computation: every fusion arm uses exactly the frozen original AD map without image-decision gating. Metrics are inherited by identity, not improvements.",
+  "sources_sha256": {
+    "original_scalar_features": "09a1ffe0e08c56513f2a64c56974512bff833bacaf9aa9c22ce96b9d7c8ff402",
+    "original_pixel_macro": "c225fbdeb2e3e12f9ac3456e2d942e67f91c23cea24df24ced69d0512d8ba834"
+  },
+  "original_AD_metrics": {
+    "ad_common448_k4_s17": {
+      "pixel_auroc": 0.9860405473815903,
+      "pixel_ap": 0.48112377830420106,
+      "aupro_005": 0.8191353139907913,
+      "aupro_030": 0.957242573824861,
+      "background_pixel_fpr": 0.0038169222002738495,
+      "normal_image_pixel_fpr": 4.3912096088435374e-05,
+      "anomalous_image_background_pixel_fpr": 0.005885965386732223
+    },
+    "ad_common448_k4_s29": {
+      "pixel_auroc": 0.9865056011240689,
+      "pixel_ap": 0.4881406062350742,
+      "aupro_005": 0.8180793853381022,
+      "aupro_030": 0.9561871822759324,
+      "background_pixel_fpr": 0.003384853111821399,
+      "normal_image_pixel_fpr": 3.095769557823129e-05,
+      "anomalous_image_background_pixel_fpr": 0.00513636895204964
+    },
+    "ad_common448_k4_s43": {
+      "pixel_auroc": 0.986471054695735,
+      "pixel_ap": 0.4885045880346093,
+      "aupro_005": 0.8120036454729725,
+      "aupro_030": 0.9552519889581074,
+      "background_pixel_fpr": 0.003815198132257839,
+      "normal_image_pixel_fpr": 4.531825751133788e-05,
+      "anomalous_image_background_pixel_fpr": 0.005859969330034882
+    }
+  },
+  "fusion_arms": [
+    "E_mean",
+    "E_max",
+    "E_soft"
+  ],
+  "primary_map_reference_checks": 4680,
+  "all_split_map_reference_checks": 79560,
+  "maps_modified": 0
+}

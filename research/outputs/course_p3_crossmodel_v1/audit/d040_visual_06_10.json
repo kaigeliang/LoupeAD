@@ -1,0 +1,903 @@
+{
+  "status": "AGENT_VISUAL_REVIEW_COMPLETE",
+  "reviewer": "/root/crossmodel_core",
+  "human_approval": false,
+  "method": "Each cases_06.png through cases_10.png actually opened with view_image; observations written after visual inspection. No source maps, selections, scores or thresholds modified.",
+  "selected_cases_sha256": "88e642ddf287e6891dcf3ad63835b2f12003f686eed8aa68f5d0130a73b51c1f",
+  "render_receipt_sha256": "2a945c0b235a673cd05c30bbe0f97315600f996c25342b7eb8cde90327e8f87b",
+  "pages": [
+    {
+      "file": "figures/cases_06.png",
+      "sha256": "cb79d882df6562a0fb99741dd0851552e3cd117348ca5dd4eef8c062b9265437",
+      "actual_view_image": true,
+      "review_status": "AGENT_VISUAL_REVIEW_COMPLETE",
+      "display_observation": "Viewed full rendered page; source 1440x1950 displayed resized 1343x1819. Tiny RGB defect texture sometimes unresolved; observations use visible RGB/GT/threshold outlines and frozen numerical annotations, not cross-panel color magnitude."
+    },
+    {
+      "file": "figures/cases_07.png",
+      "sha256": "9d7083206103a970ff462930b96bc102ae0c5c93cf9c037f7c4143c4c6f45b71",
+      "actual_view_image": true,
+      "review_status": "AGENT_VISUAL_REVIEW_COMPLETE",
+      "display_observation": "Viewed full rendered page; source 1440x1950 displayed resized 1343x1819. Tiny RGB defect texture sometimes unresolved; observations use visible RGB/GT/threshold outlines and frozen numerical annotations, not cross-panel color magnitude."
+    },
+    {
+      "file": "figures/cases_08.png",
+      "sha256": "766c37180684b122ecac9bc205493674fa13df27d900158316045c7357df1f83",
+      "actual_view_image": true,
+      "review_status": "AGENT_VISUAL_REVIEW_COMPLETE",
+      "display_observation": "Viewed full rendered page; source 1440x1950 displayed resized 1343x1819. Tiny RGB defect texture sometimes unresolved; observations use visible RGB/GT/threshold outlines and frozen numerical annotations, not cross-panel color magnitude."
+    },
+    {
+      "file": "figures/cases_09.png",
+      "sha256": "782562ae342b2b8aedc4db2f05472e88bcf9ca377306acb3870fb7e051b089ed",
+      "actual_view_image": true,
+      "review_status": "AGENT_VISUAL_REVIEW_COMPLETE",
+      "display_observation": "Viewed full rendered page; source 1440x1950 displayed resized 1343x1819. Tiny RGB defect texture sometimes unresolved; observations use visible RGB/GT/threshold outlines and frozen numerical annotations, not cross-panel color magnitude."
+    },
+    {
+      "file": "figures/cases_10.png",
+      "sha256": "6784bdfc1b10d902f20e80f78a0a5a9d41ac9d8a0d20477ccea929ea54ed5cd9",
+      "actual_view_image": true,
+      "review_status": "AGENT_VISUAL_REVIEW_COMPLETE",
+      "display_observation": "Viewed full rendered page; source 1440x1950 displayed resized 1343x1819. Tiny RGB defect texture sometimes unresolved; observations use visible RGB/GT/threshold outlines and frozen numerical annotations, not cross-panel color magnitude."
+    }
+  ],
+  "cases": [
+    {
+      "case_index": 26,
+      "page": "figures/cases_06.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "cashew/Data/Images/Anomaly/057.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "腰果左上侧极小GT点在AC图有紧凑亮峰和局部白轮廓；AD较强响应偏向表面右侧，GT处无白轮廓。三融合臂图像均救回，但最终AD原map在固定阈值下仍未命中GT。微小缺陷形态在本页尺度无法可靠辨认。",
+      "observation_class": "IMAGE_RESCUED_AD_GT_MISS",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.5572519083969466,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 27,
+      "page": "figures/cases_06.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "cashew/Data/Images/Anomaly/046.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "腰果左侧较大GT与右侧小点可见；AC主要峰偏右，左侧GT缺少明显白轮廓，AD左侧GT有部分白色覆盖。图像从AD_P正常翻为异常，保留的是部分定位，不能将0.271的最大组件覆盖称为完整缺陷恢复。",
+      "observation_class": "IMAGE_RESCUED_PARTIAL_AD_GT_HIT",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.27090779127948533,
+      "ac_original_max_GT_component_coverage": 0.033707865168539325,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 28,
+      "page": "figures/cases_06.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "cashew/Data/Images/Normal/400.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常腰果无GT，RGB为完整弯曲轮廓和正常表面；AC在凹口下方表面产生紧凑超阈值热点，AD只有较分散表面响应并保持正常。三个融合臂均新增FP。",
+      "observation_class": "FP_NORMAL_SURFACE_RESPONSE",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 29,
+      "page": "figures/cases_06.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "pipe_fryum/Data/Images/Anomaly/058.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "管状零食右下侧很小GT处，AD有清楚的白色超阈值轮廓；AC对应位置仅弱响应且无白轮廓。AD_P原为异常，三个融合臂全部变正常；这是丢掉有原AD定位支持的TP。",
+      "observation_class": "LOCALIZED_AD_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 1.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 30,
+      "page": "figures/cases_06.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "candle/Data/Images/Anomaly/007.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "四枚蜡烛中左上蜡烛的小GT区域在AC图有强峰与近完整白轮廓；AD在邻近区域有颜色响应但没有固定阈值白轮廓。E_mean/E_soft救回图像，E_max仍漏检，最终AD定位仍未命中该GT。",
+      "observation_class": "IMAGE_RESCUED_AD_GT_MISS",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.9988394584139265,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 31,
+      "page": "figures/cases_07.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "pipe_fryum/Data/Images/Anomaly/069.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "管状零食下部小GT处AD有超阈值白轮廓，AC无阈值命中；AD还存在非GT结构响应。三个融合臂全部丢失AD已有TP，原AD对GT的支持只是部分覆盖。",
+      "observation_class": "LOCALIZED_AD_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.6240822320117474,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 32,
+      "page": "figures/cases_07.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Normal/023.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常轮状零食的AC亮响应沿多个辐条和内孔附近分布，AD响应也沿正常物体结构分布，未见GT。两个原P均为0，而E_mean仅以+0.108越过自身阈值新增FP，E_max/E_soft仍为0。",
+      "observation_class": "FP_CONTINUOUS_MEAN_NORMAL_STRUCTURE",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 33,
+      "page": "figures/cases_07.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "chewinggum/Data/Images/Normal/487.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常口香糖表面整体平整，AC在物体内部出现多个孤立白轮廓峰，AD为分散表面响应并保持正常。E_mean以约+0.020的很小余量新增FP；max/soft仍正常。",
+      "observation_class": "FP_NORMAL_SURFACE_RESPONSE",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 34,
+      "page": "figures/cases_07.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "cashew/Data/Images/Anomaly/089.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "腰果右上侧横向GT形状在AD图内有明显重叠的亮响应和白轮廓，AC未达到GT阈值；三个融合臂全部变正常。原AD覆盖约0.793，是有较强但非完整定位支持的TP损失。",
+      "observation_class": "LOCALIZED_AD_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.7931034482758621,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 35,
+      "page": "figures/cases_07.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Anomaly/031.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "轮状零食左上辐条的极小GT点与AC紧凑强峰重合；AD同处也有颜色响应，但无固定阈值白轮廓。三个融合臂均救回图像，AD原图仍无GT阈值覆盖，不能记成定位救回。微缺陷类型看不清。",
+      "observation_class": "IMAGE_RESCUED_AD_GT_MISS",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.9759036144578314,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 36,
+      "page": "figures/cases_08.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Anomaly/066.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "GT位于轮状零食右下内孔附近；AD白色超阈值峰在左上侧、与GT明显分离，AC也没有GT阈值命中。E_max/E_soft丢失原AD图像TP，E_mean保留；该原TP本来没有正确定位支持。",
+      "observation_class": "UNLOCALIZED_AD_IMAGE_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 37,
+      "page": "figures/cases_08.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "capsules/Data/Images/Anomaly/011.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "胶囊中上部小圆GT可见，两模型主要响应沿多个胶囊结构分布，AD较亮峰偏右上而GT无白轮廓。三个融合臂全部丢失原AD图像TP；两个原图对GT的阈值覆盖均为0。RGB局部缺陷类型不能确定。",
+      "observation_class": "UNLOCALIZED_AD_IMAGE_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 38,
+      "page": "figures/cases_08.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "candle/Data/Images/Anomaly/067.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "右上蜡烛较大GT区域与AC强峰及部分白轮廓重合；AD也在同区域偏亮，但未越过其固定map阈值。图像被融合救回而最终AD原map的GT命中仍为0；AC约0.749组件覆盖不是完整定位。",
+      "observation_class": "IMAGE_RESCUED_AD_GT_MISS",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.7490314973892538,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 39,
+      "page": "figures/cases_08.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Normal/272.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常轮状零食完整且无GT，AC在上部辐条/内缘附近有超阈值白色小峰，AD保持正常。三融合臂均新增FP，视觉上支持正常结构热点进入整图决策的解释，不能据图断言唯一因果。",
+      "observation_class": "FP_NORMAL_STRUCTURE_RESPONSE",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 40,
+      "page": "figures/cases_08.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Anomaly/010.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "GT为轮状零食左外缘的一条细长区域；AD邻近亮响应与细GT相邻，但没有白色阈值覆盖。原AD_P刚高于阈值，融合后均判正常，选择来源列E_mean。两模型GT覆盖原本均0，不能称丢失完整定位。",
+      "observation_class": "UNLOCALIZED_AD_IMAGE_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 41,
+      "page": "figures/cases_09.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "chewinggum/Data/Images/Normal/384.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常口香糖无GT，AC几乎全暗，唯一显著白色热点位于整张图右边界的背景、明显不在口香糖上；AD的物体响应保持正常。E_max/E_soft新增FP而E_mean为0，是清楚的边界背景热点例。",
+      "observation_class": "FP_IMAGE_BORDER_BACKGROUND_RESPONSE",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 0,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 42,
+      "page": "figures/cases_09.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Normal/377.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常轮状零食无GT，AC上部辐条与内孔边缘有多处亮峰及白轮廓，AD仅正常结构响应。三个融合臂均新增FP；高亮更像正常结构/反光相关响应，缺少异常标注支持。",
+      "observation_class": "FP_NORMAL_STRUCTURE_RESPONSE",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 43,
+      "page": "figures/cases_09.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Normal/013.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常轮状零食上部辐条在AC图偏亮，AD响应沿环形外缘分散；两个原P都正常且无GT。E_mean以约+0.094新增FP，max/soft仍正常，说明平均连续分数的重新阈值可产生原二值OR没有的FP。",
+      "observation_class": "FP_CONTINUOUS_MEAN_NORMAL_STRUCTURE",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 44,
+      "page": "figures/cases_09.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "chewinggum/Data/Images/Anomaly/032.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "口香糖GT沿左侧边缘及几个角部；AC唯一明显白峰在物体内部、离这些GT轮廓有距离，AD边缘颜色响应也没有GT阈值覆盖。E_mean仅约+0.049救回图像，但AC和AD的GT覆盖均0，不能解释为定位成功。",
+      "observation_class": "IMAGE_RESCUED_BOTH_MAPS_GT_MISS",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 45,
+      "page": "figures/cases_09.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "fryum/Data/Images/Normal/130.JPG",
+      "label": 0,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "正常轮状零食无GT，AC上部中心两侧辐条出现两个小白色超阈值峰，AD仍判正常。三个融合臂均新增FP，正常物体结构响应是可见现象；不推断实际材料缺陷。",
+      "observation_class": "FP_NORMAL_STRUCTURE_RESPONSE",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 46,
+      "page": "figures/cases_10.png",
+      "configuration": "ad_common448_k4_s29",
+      "image": "capsules/Data/Images/Anomaly/016.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "左上方一枚胶囊上的小GT点与AC局部白轮廓有部分重合；AD同处有亮色但无超阈值白轮廓。融合图像救回，AD最终map仍无GT阈值命中；AC最大组件覆盖约0.233，仅为局部命中。",
+      "observation_class": "IMAGE_RESCUED_AD_GT_MISS",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.2330749354005168,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 47,
+      "page": "figures/cases_10.png",
+      "configuration": "ad_common448_k4_s43",
+      "image": "fryum/Data/Images/Anomaly/092.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "轮状零食顶部外缘的缺口/形变GT在RGB可见，AD白色响应覆盖其一部分，AC没有GT阈值命中。三个融合臂全部丢掉原AD图像TP；AD覆盖约0.432，应称部分定位支持而非完整缺陷。",
+      "observation_class": "LOCALIZED_AD_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.4325,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 48,
+      "page": "figures/cases_10.png",
+      "configuration": "ad_common448_k4_s43",
+      "image": "capsules/Data/Images/Anomaly/075.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "右下方明显变形胶囊为较大GT区域，AD内部白轮廓覆盖约三分之一，AC虽颜色很亮但无固定阈值白轮廓。E_mean保留异常，E_max/E_soft变正常，丢失原AD已有的部分定位支持。",
+      "observation_class": "LOCALIZED_AD_TP_LOST",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "ad_original_max_GT_component_coverage": 0.33193903752174275,
+      "ac_original_max_GT_component_coverage": 0.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 49,
+      "page": "figures/cases_10.png",
+      "configuration": "ad_common448_k4_s43",
+      "image": "pipe_fryum/Data/Images/Anomaly/033.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "管状零食右边缘小GT点与AC紧凑白峰重合，AD也有明显部分白轮廓；原AD_P略低于整图阈值，三个融合臂均救回。此例有原AD地图的实际GT支持，约0.856最大组件覆盖，不能扩大为全图所有缺陷均正确定位。",
+      "observation_class": "IMAGE_RESCUED_WITH_AD_GT_HIT",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.8555858310626703,
+      "ac_original_max_GT_component_coverage": 1.0,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    },
+    {
+      "case_index": 50,
+      "page": "figures/cases_10.png",
+      "configuration": "ad_common448_k4_s43",
+      "image": "cashew/Data/Images/Anomaly/057.JPG",
+      "label": 1,
+      "actual_visual_review": true,
+      "annotation_consistency": "Visible decision margins and GT/threshold overlays consistent with selected_cases; selection_sources are selection provenance, not an exhaustive list of every decision change.",
+      "observation_zh": "与#26相同腰果图但AD seed43：AC左上GT点仍有部分白色命中，AD最亮响应偏向右侧表面、GT无白轮廓。三个融合臂救回图像，但保留的AD原map仍未命中该小GT。微小缺陷形态无法可靠辨认。",
+      "observation_class": "IMAGE_RESCUED_AD_GT_MISS",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "frozen_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "ad_original_max_GT_component_coverage": 0.0,
+      "ac_original_max_GT_component_coverage": 0.5572519083969466,
+      "scope": "Maximum component coverage is not image-wide localization accuracy; normal-case zero is absence of GT, not localization performance."
+    }
+  ],
+  "limitations": [
+    "Display heatmap color scales are per panel; colors cannot compare absolute scores across models.",
+    "Tiny RGB defects are not always identifiable at page scale; their annotation positions are visible.",
+    "GT any-hit and maximum component coverage do not establish complete localization.",
+    "This is agent visual review, not human approval or independent test evidence."
+  ]
+}

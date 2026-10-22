@@ -1,0 +1,914 @@
+{
+  "status": "AGENT_VISUAL_REVIEW_COMPLETE_NOT_HUMAN_APPROVAL",
+  "reviewer": "/root/crossmodel_verify",
+  "pages_reviewed": [
+    {
+      "file": "research/outputs/course_p3_crossmodel_v1/figures/cases_01.png",
+      "sha256": "c52c418f7eacf063ec9678c1c37245943c9aa9e56cd50153c67de07c79192550",
+      "actual_view_image_called": true,
+      "case_indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "file": "research/outputs/course_p3_crossmodel_v1/figures/cases_02.png",
+      "sha256": "ab53be8112f53518b370657019a248c9647d732fd9bcd285a3015f1b0861f1ad",
+      "actual_view_image_called": true,
+      "case_indices": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "file": "research/outputs/course_p3_crossmodel_v1/figures/cases_03.png",
+      "sha256": "43847f80a2829c6129f7178c2c552dddae25d8dd3434f2d28ecc86b884dbc277",
+      "actual_view_image_called": true,
+      "case_indices": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "file": "research/outputs/course_p3_crossmodel_v1/figures/cases_04.png",
+      "sha256": "479be3b7b80b94427ecfa2048a17b6dba6dcbef1ee960a00c7a2b27c03b99ab6",
+      "actual_view_image_called": true,
+      "case_indices": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "file": "research/outputs/course_p3_crossmodel_v1/figures/cases_05.png",
+      "sha256": "5700597b03d82b3d642dee248e5f1e671ab1b93d3434cb168132dd204df70516",
+      "actual_view_image_called": true,
+      "case_indices": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "cases_reviewed": [
+    {
+      "case_index": 1,
+      "configuration": "ad_common448_k4_s17",
+      "image": "fryum/Data/Images/Anomaly/092.JPG",
+      "label": 1,
+      "page": "cases_01.png",
+      "observation": "GT 位于轮状 fryum 顶部边缘；AC 主要响应轮辐结构，AD 顶部局部响应触及 GT 但覆盖仅部分。AD 原判断阳性，E_max/E_soft 变阴性，不能把此下降解释为去除无关背景。",
+      "limitations": "顶部缺陷很小，接触表面细节在整页图中不完全可辨；0.198 是最大组件覆盖，不是完整定位。",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.1975
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 2,
+      "configuration": "ad_common448_k4_s17",
+      "image": "chewinggum/Data/Images/Anomaly/028.JPG",
+      "label": 1,
+      "page": "cases_01.png",
+      "observation": "GT 标在 chewinggum 左上和右下角；AC 响应很弱，AD 在角部和内部都有响应，但标注的原阈值 GT 覆盖均为 0。E_mean 丢失 AD 原有整图 TP，E_max/E_soft 仍为阳性。",
+      "limitations": "角部实体缺损很小，无法由整页 RGB 独立确认其性质；热图亮不等于超过固定阈值。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 3,
+      "configuration": "ad_common448_k4_s17",
+      "image": "candle/Data/Images/Anomaly/027.JPG",
+      "label": 1,
+      "page": "cases_01.png",
+      "observation": "GT 位于右上 candle 的上缘；AC 有集中热点并触及标记，AD 在多支蜡烛上响应更分散。E_mean 整图救回，而保留输出的 AD map 在固定阈值下 GT 覆盖为 0。",
+      "limitations": "只能称整图救回；AC 的局部命中不转移为 AD 输出地图的定位改善。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.29207920792079206,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 4,
+      "configuration": "ad_common448_k4_s17",
+      "image": "cashew/Data/Images/Anomaly/057.JPG",
+      "label": 1,
+      "page": "cases_01.png",
+      "observation": "cashew 左侧表面有极小 GT 点，AC 对此有集中白色热点；AD 的更显著响应偏向中部/右侧且 GT 覆盖为 0。三个融合臂均救回整图 FN。",
+      "limitations": "小点本身难以辨认；融合输出仍用 AD map，因此整图救回没有同时得到阈值定位。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.5572519083969466,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 5,
+      "configuration": "ad_common448_k4_s17",
+      "image": "cashew/Data/Images/Normal/400.JPG",
+      "label": 0,
+      "page": "cases_01.png",
+      "observation": "正常 cashew 的凹口/内缘附近出现 AC 强白色热点；RGB 可见自然表面和轮廓，无 GT 标记。AD 判正常，三个融合臂都引入 FP。",
+      "limitations": "这是标注正常图上的误报案例；不能仅从热图给出唯一物理成因。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 6,
+      "configuration": "ad_common448_k4_s17",
+      "image": "candle/Data/Images/Anomaly/019.JPG",
+      "label": 1,
+      "page": "cases_02.png",
+      "observation": "candle 左下圆柱的底缘有 GT，AC 和 AD 均有白色响应触及该处。AD 整图分数略低于阈值，E_mean/E_soft 转阳性，E_max 仍阴性。",
+      "limitations": "两图均仅覆盖部分 GT；此例支持整图读出变化，定位地图本身没有改变。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.44477513227513227,
+        "AD": 0.4828042328042328
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 7,
+      "configuration": "ad_common448_k4_s17",
+      "image": "capsules/Data/Images/Anomaly/002.JPG",
+      "label": 1,
+      "page": "cases_02.png",
+      "observation": "多颗 capsules 中左下附近的一颗有很小 GT 圈；AD 局部白色热点触及它，AC 也有热响应但未过原地图阈值。E_max/E_soft 丢失原 AD TP，E_mean 保持阳性。",
+      "limitations": "不能从小图分辨圈内实际缺陷形态；AD 命中为部分组件覆盖。",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.27409200968523
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 8,
+      "configuration": "ad_common448_k4_s17",
+      "image": "pipe_fryum/Data/Images/Anomaly/027.JPG",
+      "label": 1,
+      "page": "cases_02.png",
+      "observation": "pipe_fryum 右下角有缺口状 GT，AC 白色响应沿该角；AD 相同区域虽在显示上较亮，但固定阈值 GT 覆盖是 0。三个融合臂都救回图像判断。",
+      "limitations": "图像检出提升不意味着所保留 AD map 定位已恢复。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.673848439821694,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 9,
+      "configuration": "ad_common448_k4_s17",
+      "image": "capsules/Data/Images/Anomaly/088.JPG",
+      "label": 1,
+      "page": "cases_02.png",
+      "observation": "capsules 的 GT 在偏左中上的一颗表面；AC 最强白色热点出现在更靠左上、未标记的另一处，AD 响应较分散。三个融合臂均救回，但 AC/AD 原阈值 GT 覆盖都为 0。",
+      "limitations": "此例不能计为已恢复缺陷定位；需要保留背景/其它正常结构触发的可能性。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 10,
+      "configuration": "ad_common448_k4_s17",
+      "image": "capsules/Data/Images/Anomaly/005.JPG",
+      "label": 1,
+      "page": "cases_02.png",
+      "observation": "上部一颗 capsule 上有极小 GT 圈；AD 白色热点与其重叠且有部分覆盖，AC 该处未超过原阈值。三个融合臂全部把 AD 原 TP 变为漏检。",
+      "limitations": "GT 的实体细节被小尺度及轮廓线限制；存在真实定位响应被整图重新校准丢掉的现象。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.505938242280285
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 11,
+      "configuration": "ad_common448_k4_s17",
+      "image": "chewinggum/Data/Images/Normal/487.JPG",
+      "label": 0,
+      "page": "cases_03.png",
+      "observation": "正常 chewinggum 表面可见浅色纹理，AC 在物体内部出现多个白色局部热点；AD 原判断正常。三个融合臂均引入 FP，GT 列没有异常标记。",
+      "limitations": "只能观察到正常表面局部响应，不能仅凭本图断言是某种照明或纹理的因果影响。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 12,
+      "configuration": "ad_common448_k4_s17",
+      "image": "cashew/Data/Images/Anomaly/089.JPG",
+      "label": 1,
+      "page": "cases_03.png",
+      "observation": "cashew 中部偏右有条状 GT 标记，AD 白色响应覆盖该标记，AC 对该处弱。AD 原 TP 被三个融合臂全部丢失。",
+      "limitations": "标注显示最大 GT 组件覆盖 1.000，不应泛化为所有图像/所有组件完整定位。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 1.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 13,
+      "configuration": "ad_common448_k4_s17",
+      "image": "fryum/Data/Images/Anomaly/031.JPG",
+      "label": 1,
+      "page": "cases_03.png",
+      "observation": "轮状 fryum 左上轮辐附近有极小 GT 点；AC 有白色热点，AD 在同处显示亮响应但未达到原阈值。三个融合臂均整图救回，AD GT 覆盖为 0。",
+      "limitations": "微小缺陷性质不可从整页 RGB 确认；输出地图不变，不能把 AC 命中计为 AD 定位恢复。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.9759036144578314,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 14,
+      "configuration": "ad_common448_k4_s17",
+      "image": "pipe_fryum/Data/Images/Anomaly/089.JPG",
+      "label": 1,
+      "page": "cases_03.png",
+      "observation": "pipe_fryum 中右部有斜向、细碎 GT 区域，AD 的较宽响应覆盖标记，AC 响应不足。E_max/E_soft 丢失原 AD TP，E_mean 仍阳性。",
+      "limitations": "细纹理在叠加 GT 后难看清；最大组件覆盖 1.000 不等于所有异常轮廓都被正确重建。",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 1.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 15,
+      "configuration": "ad_common448_k4_s17",
+      "image": "candle/Data/Images/Anomaly/002.JPG",
+      "label": 1,
+      "page": "cases_03.png",
+      "observation": "左下 candle 表面偏左有 GT，AC 白色热点与其相合；AD 在附近有响应但原阈值 GT 覆盖为 0。所示三个融合判断均阳性，选中来源记录为 E_max 救回。",
+      "limitations": "图像读出救回与 AD 固定定位缺失并存；不把 selection_sources 当作所有臂变化的穷举。",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.9423255813953488,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 16,
+      "configuration": "ad_common448_k4_s17",
+      "image": "fryum/Data/Images/Normal/272.JPG",
+      "label": 0,
+      "page": "cases_04.png",
+      "observation": "正常轮状 fryum 的 AC 强响应沿上部轮辐/孔洞边缘，AD 显示边缘与表面弱响应。仅 E_mean 引入 FP，E_max/E_soft 保持正常。",
+      "limitations": "无 GT 标记；不能仅凭正常图局部高响应把该处称作缺陷。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 17,
+      "configuration": "ad_common448_k4_s17",
+      "image": "fryum/Data/Images/Normal/400.JPG",
+      "label": 0,
+      "page": "cases_04.png",
+      "observation": "正常 fryum 的两图响应主要分布在轮辐和外轮廓，未显示对应 GT；AC/AD 原整图均正常。E_mean 略越过阈值引入 FP，其余两臂仍正常。",
+      "limitations": "此例提示中等结构响应的联合抬升也会产生误报，视觉上无法确定唯一成因。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 18,
+      "configuration": "ad_common448_k4_s17",
+      "image": "chewinggum/Data/Images/Normal/384.JPG",
+      "label": 0,
+      "page": "cases_04.png",
+      "observation": "正常 chewinggum 的 AC 极强白色热点位于画面右上侧边界、明显远离主体；AD 主要在主体内响应并判正常。E_max/E_soft 引入 FP，E_mean 仍正常。",
+      "limitations": "这是清楚的主体外响应传播到整图误报案例；没有异常 GT。",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 0,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 19,
+      "configuration": "ad_common448_k4_s17",
+      "image": "pipe_fryum/Data/Images/Anomaly/065.JPG",
+      "label": 1,
+      "page": "cases_04.png",
+      "observation": "pipe_fryum 左侧内部有很小 GT 圈，AD 对应白色局部热点，AC 未超过原阈值。E_mean 丢失 AD 原 TP，E_max/E_soft 保持阳性。",
+      "limitations": "RGB 上具体点状缺陷难以直接看清；1.000 是该最大 GT 组件覆盖。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 1.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 20,
+      "configuration": "ad_common448_k4_s17",
+      "image": "chewinggum/Data/Images/Anomaly/032.JPG",
+      "label": 1,
+      "page": "cases_04.png",
+      "observation": "chewinggum 的 GT 集中于左边缘与上角；AC 最强白色热点位于内部、偏离这些边缘，AD 显示左边响应但未过阈值。三个融合臂均整图救回，双方原 map 的 GT 覆盖都为 0。",
+      "limitations": "不应将此例称作缺陷区域恢复；图像阳性可能由 GT 外响应推动。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 21,
+      "configuration": "ad_common448_k4_s17",
+      "image": "chewinggum/Data/Images/Normal/309.JPG",
+      "label": 0,
+      "page": "cases_05.png",
+      "observation": "正常 chewinggum 的 AC 有一个集中白色热点，位置在主体上缘附近；AD 响应较分散并判正常。仅 E_max 引入 FP，E_mean/E_soft 保持正常。",
+      "limitations": "没有异常 GT；对热点是否由边缘或表面纹理造成只能作描述，不能作因果结论。",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 0,
+        "E_max": 1,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 22,
+      "configuration": "ad_common448_k4_s17",
+      "image": "candle/Data/Images/Normal/0617.JPG",
+      "label": 0,
+      "page": "cases_05.png",
+      "observation": "四支正常 candle 中，左上蜡烛上缘附近 AC/AD 都有较强热点，另有烛芯/表面响应；二者原整图仍正常。E_mean 引入 FP，E_max/E_soft 没有。",
+      "limitations": "正常轮廓热点的重合不构成异常证据；未见 GT 标记。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "introduced_FP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 23,
+      "configuration": "ad_common448_k4_s29",
+      "image": "chewinggum/Data/Images/Anomaly/028.JPG",
+      "label": 1,
+      "page": "cases_05.png",
+      "observation": "与前页同一 chewinggum/028 图在 seed29 下，GT 仍在左上和右下角；AD 左上局部有阈上响应，覆盖为 0.169。三个融合臂均丢失原 AD TP。",
+      "limitations": "这是参考 seed 改变后的不同决策，不是新的独立图像；角部细节依然很小。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "lost_TP"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 0,
+        "AD_P": 1,
+        "E_mean": 0,
+        "E_max": 0,
+        "E_soft": 0
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.0,
+        "AD": 0.1690340909090909
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 24,
+      "configuration": "ad_common448_k4_s29",
+      "image": "pipe_fryum/Data/Images/Anomaly/033.JPG",
+      "label": 1,
+      "page": "cases_05.png",
+      "observation": "pipe_fryum 右侧边缘有极小 GT，AC 白色热点覆盖该处，AD 响应显示较亮但固定阈值覆盖 0。三个融合臂都救回整图 FN。",
+      "limitations": "图像检出与所保留 AD map 的阈值定位不一致；很小的边缘损伤细节不完全可辨。",
+      "selection_sources": [
+        {
+          "arm": "E_mean",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 1,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 1.0,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    },
+    {
+      "case_index": 25,
+      "configuration": "ad_common448_k4_s29",
+      "image": "capsules/Data/Images/Anomaly/014.JPG",
+      "label": 1,
+      "page": "cases_05.png",
+      "observation": "左中部 capsule 表面有小 GT 圈，AC 白色热点与其有部分重叠，AD 未过阈值。E_max/E_soft 整图救回，E_mean 仍阴性，AD GT 覆盖 0。",
+      "limitations": "只能确认热图/标记对应，不能从整页 RGB 确认微缺陷类型；不是 AD 定位提升。",
+      "selection_sources": [
+        {
+          "arm": "E_max",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        },
+        {
+          "arm": "E_soft",
+          "comparator": "AD_P",
+          "change": "rescued_FN"
+        }
+      ],
+      "displayed_decisions": {
+        "AC_P": 1,
+        "AD_P": 0,
+        "E_mean": 0,
+        "E_max": 1,
+        "E_soft": 1
+      },
+      "frozen_max_GT_component_coverage": {
+        "AC": 0.15971814445096888,
+        "AD": 0.0
+      },
+      "review_status": "ACTUALLY_VIEWED_AGENT_REVIEW"
+    }
+  ],
+  "selected_cases_sha256": "88e642ddf287e6891dcf3ad63835b2f12003f686eed8aa68f5d0130a73b51c1f",
+  "render_receipt_sha256": "2a945c0b235a673cd05c30bbe0f97315600f996c25342b7eb8cde90327e8f87b",
+  "viewing_note": "All five full contact sheets were actually inspected with view_image. Per-panel heatmap scaling is display-only, so visual brightness across models is not an absolute score comparison. Lime is GT; white denotes original fixed-normal-threshold exceedance. Small defects may be obscured at contact-sheet resolution.",
+  "summary": "Cases include original AD TPs lost after fusion, new false positives on normal structures/background, and image-level rescues whose retained AD map has zero original-threshold GT coverage. These observations do not claim a unique physical cause or complete localization.",
+  "frozen_files_modified": false,
+  "human_approval": false
+}
