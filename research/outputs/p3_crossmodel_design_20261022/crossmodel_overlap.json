@@ -1,0 +1,1451 @@
+{
+  "status": "READ_ONLY_DESCRIPTIVE_EXISTING_PREDICTIONS",
+  "baseline_git_commit": "4ef7cb34da37211871f37ba8ed2e8b8c851a3934",
+  "script_sha256": "9144b773e4b1aaee5050c564e19e62e621b92900af433c9e47d22b378dc647f7",
+  "input_sha256": {
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "research/outputs/course_p3_hotspot_v1/scores/primary.json.gz": "97cde346745f212f7285b5f2ae4c8aae76ef096b2f2a397fd535d97c07d4c866",
+    "research/outputs/course_p3_hotspot_v1/pixel_components.csv.gz": "5475829140378b8d7af3732572529a3e5206943027c6d08d60c82350efdc8a71",
+    "research/outputs/course_p3_readout_v1/scores.json.gz": "9e118f84fb2e0e1d045387d5a290e310b3f36b52d27e023c33b8724e0cc1916e"
+  },
+  "scope": "Cross-tabulation of frozen D035 decisions verified identical in D037 primary. No candidate score, fit, threshold, rule selection, forward or training. Shared exposed960 development images; GT only labels retrospective opportunity and cannot be used by a runtime verifier. Seed consensus is not an approved method, an independent replicate or free computation/reference budget.",
+  "checks": {
+    "test_images_per_configuration": 960,
+    "anomaly_images": 600,
+    "normal_images": 360,
+    "configurations": 4,
+    "classes": 6,
+    "original_score_decision_parity_checks": 37440,
+    "unique_original_GT_components": 2078,
+    "original_M_component_rows": 8312,
+    "source_bytes_equal_baseline_commit": true,
+    "frozen_inputs_unchanged": true
+  },
+  "AC_P_confusion": {
+    "FN": 156,
+    "TP": 444,
+    "TN": 348,
+    "FP": 12
+  },
+  "pairwise": {
+    "P": {
+      "ad_common448_k4_s17": {
+        "AC_FN_AD_TP": 106,
+        "AC_TN_AD_FP": 22,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 34,
+        "both_FN": 50,
+        "both_FP": 1,
+        "both_TP": 410,
+        "both_TN": 326,
+        "AD_confusion": {
+          "FN": 84,
+          "TP": 516,
+          "TN": 337,
+          "FP": 23
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 20,
+            "AC_TN_AD_FP": 6,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 5,
+            "both_FN": 18,
+            "both_FP": 0,
+            "both_TP": 57,
+            "both_TN": 90
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 33,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 2,
+            "both_FN": 9,
+            "both_FP": 0,
+            "both_TP": 56,
+            "both_TN": 57
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 17,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 18,
+            "both_FN": 14,
+            "both_FP": 0,
+            "both_TP": 51,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 5,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 2,
+            "both_FP": 1,
+            "both_TP": 92,
+            "both_TN": 41
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 12,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 7,
+            "both_FN": 7,
+            "both_FP": 0,
+            "both_TP": 74,
+            "both_TN": 46
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 19,
+            "AC_TN_AD_FP": 6,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 0,
+            "both_FP": 0,
+            "both_TP": 80,
+            "both_TN": 44
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 106,
+          "AC_any_GT_region_hit": 8,
+          "AD_any_GT_region_hit": 87,
+          "same_GT_component_hit_both": 6,
+          "AD_any_GT_component_coverage_ge_10pct": 78,
+          "AD_any_GT_component_coverage_ge_50pct": 58
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 34,
+          "AC_any_GT_region_hit": 26,
+          "AD_any_GT_region_hit": 4,
+          "same_GT_component_hit_both": 4,
+          "AD_any_GT_component_coverage_ge_10pct": 1,
+          "AD_any_GT_component_coverage_ge_50pct": 1
+        }
+      },
+      "ad_common448_k4_s29": {
+        "AC_FN_AD_TP": 69,
+        "AC_TN_AD_FP": 13,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 72,
+        "both_FN": 87,
+        "both_FP": 0,
+        "both_TP": 372,
+        "both_TN": 335,
+        "AD_confusion": {
+          "FN": 159,
+          "TP": 441,
+          "TN": 347,
+          "FP": 13
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 3,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 21,
+            "both_FN": 35,
+            "both_FP": 0,
+            "both_TP": 41,
+            "both_TN": 94
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 14,
+            "AC_TN_AD_FP": 0,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 9,
+            "both_FN": 28,
+            "both_FP": 0,
+            "both_TP": 49,
+            "both_TN": 60
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 18,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 22,
+            "both_FN": 13,
+            "both_FP": 0,
+            "both_TP": 47,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 5,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 2,
+            "both_FP": 0,
+            "both_TP": 92,
+            "both_TN": 41
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 12,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 3,
+            "both_FN": 7,
+            "both_FP": 0,
+            "both_TP": 78,
+            "both_TN": 44
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 17,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 16,
+            "both_FN": 2,
+            "both_FP": 0,
+            "both_TP": 65,
+            "both_TN": 48
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 69,
+          "AC_any_GT_region_hit": 2,
+          "AD_any_GT_region_hit": 53,
+          "same_GT_component_hit_both": 1,
+          "AD_any_GT_component_coverage_ge_10pct": 48,
+          "AD_any_GT_component_coverage_ge_50pct": 35
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 72,
+          "AC_any_GT_region_hit": 60,
+          "AD_any_GT_region_hit": 7,
+          "same_GT_component_hit_both": 5,
+          "AD_any_GT_component_coverage_ge_10pct": 3,
+          "AD_any_GT_component_coverage_ge_50pct": 1
+        }
+      },
+      "ad_common448_k4_s43": {
+        "AC_FN_AD_TP": 89,
+        "AC_TN_AD_FP": 20,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 57,
+        "both_FN": 67,
+        "both_FP": 1,
+        "both_TP": 387,
+        "both_TN": 328,
+        "AD_confusion": {
+          "FN": 124,
+          "TP": 476,
+          "TN": 339,
+          "FP": 21
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 26,
+            "AC_TN_AD_FP": 7,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 5,
+            "both_FN": 12,
+            "both_FP": 0,
+            "both_TP": 57,
+            "both_TN": 89
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 25,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 7,
+            "both_FN": 17,
+            "both_FP": 0,
+            "both_TP": 51,
+            "both_TN": 58
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 13,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 27,
+            "both_FN": 18,
+            "both_FP": 0,
+            "both_TP": 42,
+            "both_TN": 47
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 2,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 5,
+            "both_FP": 1,
+            "both_TP": 92,
+            "both_TN": 42
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 13,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 3,
+            "both_FN": 6,
+            "both_FP": 0,
+            "both_TP": 78,
+            "both_TN": 45
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 10,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 14,
+            "both_FN": 9,
+            "both_FP": 0,
+            "both_TP": 67,
+            "both_TN": 47
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 89,
+          "AC_any_GT_region_hit": 11,
+          "AD_any_GT_region_hit": 62,
+          "same_GT_component_hit_both": 7,
+          "AD_any_GT_component_coverage_ge_10pct": 52,
+          "AD_any_GT_component_coverage_ge_50pct": 34
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 57,
+          "AC_any_GT_region_hit": 46,
+          "AD_any_GT_region_hit": 5,
+          "same_GT_component_hit_both": 4,
+          "AD_any_GT_component_coverage_ge_10pct": 4,
+          "AD_any_GT_component_coverage_ge_50pct": 1
+        }
+      }
+    },
+    "B1": {
+      "ad_common448_k4_s17": {
+        "AC_FN_AD_TP": 103,
+        "AC_TN_AD_FP": 31,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 29,
+        "both_FN": 53,
+        "both_FP": 1,
+        "both_TP": 415,
+        "both_TN": 317,
+        "AD_confusion": {
+          "FN": 82,
+          "TP": 518,
+          "TN": 328,
+          "FP": 32
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 18,
+            "AC_TN_AD_FP": 6,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 5,
+            "both_FN": 20,
+            "both_FP": 0,
+            "both_TP": 57,
+            "both_TN": 90
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 33,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 3,
+            "both_FN": 9,
+            "both_FP": 0,
+            "both_TP": 55,
+            "both_TN": 56
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 16,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 19,
+            "both_FN": 15,
+            "both_FP": 0,
+            "both_TP": 50,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 4,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 3,
+            "both_FP": 1,
+            "both_TP": 92,
+            "both_TN": 41
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 14,
+            "AC_TN_AD_FP": 10,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 0,
+            "both_FN": 5,
+            "both_FP": 0,
+            "both_TP": 81,
+            "both_TN": 37
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 18,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 1,
+            "both_FP": 0,
+            "both_TP": 80,
+            "both_TN": 45
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 103,
+          "AC_any_GT_region_hit": 7,
+          "AD_any_GT_region_hit": 79,
+          "same_GT_component_hit_both": 5,
+          "AD_any_GT_component_coverage_ge_10pct": 71,
+          "AD_any_GT_component_coverage_ge_50pct": 52
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 29,
+          "AC_any_GT_region_hit": 23,
+          "AD_any_GT_region_hit": 6,
+          "same_GT_component_hit_both": 6,
+          "AD_any_GT_component_coverage_ge_10pct": 3,
+          "AD_any_GT_component_coverage_ge_50pct": 2
+        }
+      },
+      "ad_common448_k4_s29": {
+        "AC_FN_AD_TP": 74,
+        "AC_TN_AD_FP": 22,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 79,
+        "both_FN": 82,
+        "both_FP": 1,
+        "both_TP": 365,
+        "both_TN": 326,
+        "AD_confusion": {
+          "FN": 161,
+          "TP": 439,
+          "TN": 337,
+          "FP": 23
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 11,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 15,
+            "both_FN": 27,
+            "both_FP": 0,
+            "both_TP": 47,
+            "both_TN": 91
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 26,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 8,
+            "both_FN": 16,
+            "both_FP": 0,
+            "both_TP": 50,
+            "both_TN": 57
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 17,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 21,
+            "both_FN": 14,
+            "both_FP": 0,
+            "both_TP": 48,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 6,
+            "AC_TN_AD_FP": 7,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 1,
+            "both_FP": 1,
+            "both_TP": 92,
+            "both_TN": 39
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 11,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 8,
+            "both_FP": 0,
+            "both_TP": 80,
+            "both_TN": 42
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 3,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 33,
+            "both_FN": 16,
+            "both_FP": 0,
+            "both_TP": 48,
+            "both_TN": 49
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 74,
+          "AC_any_GT_region_hit": 4,
+          "AD_any_GT_region_hit": 35,
+          "same_GT_component_hit_both": 1,
+          "AD_any_GT_component_coverage_ge_10pct": 30,
+          "AD_any_GT_component_coverage_ge_50pct": 19
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 79,
+          "AC_any_GT_region_hit": 67,
+          "AD_any_GT_region_hit": 23,
+          "same_GT_component_hit_both": 20,
+          "AD_any_GT_component_coverage_ge_10pct": 19,
+          "AD_any_GT_component_coverage_ge_50pct": 15
+        }
+      },
+      "ad_common448_k4_s43": {
+        "AC_FN_AD_TP": 84,
+        "AC_TN_AD_FP": 25,
+        "AC_FP_AD_TN": 10,
+        "AC_TP_AD_FN": 60,
+        "both_FN": 72,
+        "both_FP": 2,
+        "both_TP": 384,
+        "both_TN": 323,
+        "AD_confusion": {
+          "FN": 132,
+          "TP": 468,
+          "TN": 333,
+          "FP": 27
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 27,
+            "AC_TN_AD_FP": 8,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 2,
+            "both_FN": 11,
+            "both_FP": 0,
+            "both_TP": 60,
+            "both_TN": 88
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 22,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 9,
+            "both_FN": 20,
+            "both_FP": 0,
+            "both_TP": 49,
+            "both_TN": 59
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 12,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 27,
+            "both_FN": 19,
+            "both_FP": 0,
+            "both_TP": 42,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 4,
+            "AC_TN_AD_FP": 8,
+            "AC_FP_AD_TN": 2,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 3,
+            "both_FP": 2,
+            "both_TP": 92,
+            "both_TN": 38
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 14,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 3,
+            "both_FN": 5,
+            "both_FP": 0,
+            "both_TP": 78,
+            "both_TN": 43
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 5,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 18,
+            "both_FN": 14,
+            "both_FP": 0,
+            "both_TP": 63,
+            "both_TN": 47
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 84,
+          "AC_any_GT_region_hit": 10,
+          "AD_any_GT_region_hit": 49,
+          "same_GT_component_hit_both": 6,
+          "AD_any_GT_component_coverage_ge_10pct": 41,
+          "AD_any_GT_component_coverage_ge_50pct": 27
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 60,
+          "AC_any_GT_region_hit": 47,
+          "AD_any_GT_region_hit": 17,
+          "same_GT_component_hit_both": 12,
+          "AD_any_GT_component_coverage_ge_10pct": 16,
+          "AD_any_GT_component_coverage_ge_50pct": 13
+        }
+      }
+    },
+    "B2": {
+      "ad_common448_k4_s17": {
+        "AC_FN_AD_TP": 104,
+        "AC_TN_AD_FP": 20,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 34,
+        "both_FN": 52,
+        "both_FP": 1,
+        "both_TP": 410,
+        "both_TN": 328,
+        "AD_confusion": {
+          "FN": 86,
+          "TP": 514,
+          "TN": 339,
+          "FP": 21
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 22,
+            "AC_TN_AD_FP": 7,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 4,
+            "both_FN": 16,
+            "both_FP": 0,
+            "both_TP": 58,
+            "both_TN": 89
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 31,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 2,
+            "both_FN": 11,
+            "both_FP": 0,
+            "both_TP": 56,
+            "both_TN": 58
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 17,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 16,
+            "both_FN": 14,
+            "both_FP": 0,
+            "both_TP": 53,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 3,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 2,
+            "both_FN": 4,
+            "both_FP": 1,
+            "both_TP": 91,
+            "both_TN": 43
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 12,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 9,
+            "both_FN": 7,
+            "both_FP": 0,
+            "both_TP": 72,
+            "both_TN": 46
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 19,
+            "AC_TN_AD_FP": 6,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 0,
+            "both_FP": 0,
+            "both_TP": 80,
+            "both_TN": 44
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 104,
+          "AC_any_GT_region_hit": 9,
+          "AD_any_GT_region_hit": 92,
+          "same_GT_component_hit_both": 8,
+          "AD_any_GT_component_coverage_ge_10pct": 82,
+          "AD_any_GT_component_coverage_ge_50pct": 60
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 34,
+          "AC_any_GT_region_hit": 25,
+          "AD_any_GT_region_hit": 0,
+          "same_GT_component_hit_both": 0,
+          "AD_any_GT_component_coverage_ge_10pct": 0,
+          "AD_any_GT_component_coverage_ge_50pct": 0
+        }
+      },
+      "ad_common448_k4_s29": {
+        "AC_FN_AD_TP": 60,
+        "AC_TN_AD_FP": 10,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 76,
+        "both_FN": 96,
+        "both_FP": 0,
+        "both_TP": 368,
+        "both_TN": 338,
+        "AD_confusion": {
+          "FN": 172,
+          "TP": 428,
+          "TN": 350,
+          "FP": 10
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 2,
+            "AC_TN_AD_FP": 0,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 25,
+            "both_FN": 36,
+            "both_FP": 0,
+            "both_TP": 37,
+            "both_TN": 96
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 10,
+            "AC_TN_AD_FP": 0,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 13,
+            "both_FN": 32,
+            "both_FP": 0,
+            "both_TP": 45,
+            "both_TN": 60
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 16,
+            "AC_TN_AD_FP": 0,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 21,
+            "both_FN": 15,
+            "both_FP": 0,
+            "both_TP": 48,
+            "both_TN": 49
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 4,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 3,
+            "both_FP": 0,
+            "both_TP": 92,
+            "both_TN": 41
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 11,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 5,
+            "both_FN": 8,
+            "both_FP": 0,
+            "both_TP": 76,
+            "both_TN": 44
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 17,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 11,
+            "both_FN": 2,
+            "both_FP": 0,
+            "both_TP": 70,
+            "both_TN": 48
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 60,
+          "AC_any_GT_region_hit": 1,
+          "AD_any_GT_region_hit": 53,
+          "same_GT_component_hit_both": 1,
+          "AD_any_GT_component_coverage_ge_10pct": 48,
+          "AD_any_GT_component_coverage_ge_50pct": 35
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 76,
+          "AC_any_GT_region_hit": 64,
+          "AD_any_GT_region_hit": 0,
+          "same_GT_component_hit_both": 0,
+          "AD_any_GT_component_coverage_ge_10pct": 0,
+          "AD_any_GT_component_coverage_ge_50pct": 0
+        }
+      },
+      "ad_common448_k4_s43": {
+        "AC_FN_AD_TP": 75,
+        "AC_TN_AD_FP": 18,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 57,
+        "both_FN": 81,
+        "both_FP": 0,
+        "both_TP": 387,
+        "both_TN": 330,
+        "AD_confusion": {
+          "FN": 138,
+          "TP": 462,
+          "TN": 342,
+          "FP": 18
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 19,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 8,
+            "both_FN": 19,
+            "both_FP": 0,
+            "both_TP": 54,
+            "both_TN": 91
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 18,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 10,
+            "both_FN": 24,
+            "both_FP": 0,
+            "both_TP": 48,
+            "both_TN": 58
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 12,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 27,
+            "both_FN": 19,
+            "both_FP": 0,
+            "both_TP": 42,
+            "both_TN": 47
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 2,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 5,
+            "both_FP": 0,
+            "both_TP": 92,
+            "both_TN": 42
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 13,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 3,
+            "both_FN": 6,
+            "both_FP": 0,
+            "both_TP": 78,
+            "both_TN": 45
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 11,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 8,
+            "both_FN": 8,
+            "both_FP": 0,
+            "both_TP": 73,
+            "both_TN": 47
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 75,
+          "AC_any_GT_region_hit": 9,
+          "AD_any_GT_region_hit": 63,
+          "same_GT_component_hit_both": 7,
+          "AD_any_GT_component_coverage_ge_10pct": 53,
+          "AD_any_GT_component_coverage_ge_50pct": 34
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 57,
+          "AC_any_GT_region_hit": 47,
+          "AD_any_GT_region_hit": 0,
+          "same_GT_component_hit_both": 0,
+          "AD_any_GT_component_coverage_ge_10pct": 0,
+          "AD_any_GT_component_coverage_ge_50pct": 0
+        }
+      }
+    },
+    "B4": {
+      "ad_common448_k4_s17": {
+        "AC_FN_AD_TP": 107,
+        "AC_TN_AD_FP": 26,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 31,
+        "both_FN": 49,
+        "both_FP": 1,
+        "both_TP": 413,
+        "both_TN": 322,
+        "AD_confusion": {
+          "FN": 80,
+          "TP": 520,
+          "TN": 333,
+          "FP": 27
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 22,
+            "AC_TN_AD_FP": 7,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 4,
+            "both_FN": 16,
+            "both_FP": 0,
+            "both_TP": 58,
+            "both_TN": 89
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 34,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 2,
+            "both_FN": 8,
+            "both_FP": 0,
+            "both_TP": 56,
+            "both_TN": 57
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 15,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 21,
+            "both_FN": 16,
+            "both_FP": 0,
+            "both_TP": 48,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 5,
+            "AC_TN_AD_FP": 7,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 2,
+            "both_FP": 1,
+            "both_TP": 92,
+            "both_TN": 39
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 12,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 2,
+            "both_FN": 7,
+            "both_FP": 0,
+            "both_TP": 79,
+            "both_TN": 43
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 19,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 0,
+            "both_FP": 0,
+            "both_TP": 80,
+            "both_TN": 46
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 107,
+          "AC_any_GT_region_hit": 9,
+          "AD_any_GT_region_hit": 91,
+          "same_GT_component_hit_both": 8,
+          "AD_any_GT_component_coverage_ge_10pct": 81,
+          "AD_any_GT_component_coverage_ge_50pct": 60
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 31,
+          "AC_any_GT_region_hit": 23,
+          "AD_any_GT_region_hit": 5,
+          "same_GT_component_hit_both": 5,
+          "AD_any_GT_component_coverage_ge_10pct": 3,
+          "AD_any_GT_component_coverage_ge_50pct": 2
+        }
+      },
+      "ad_common448_k4_s29": {
+        "AC_FN_AD_TP": 74,
+        "AC_TN_AD_FP": 14,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 68,
+        "both_FN": 82,
+        "both_FP": 0,
+        "both_TP": 376,
+        "both_TN": 334,
+        "AD_confusion": {
+          "FN": 150,
+          "TP": 450,
+          "TN": 346,
+          "FP": 14
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 9,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 17,
+            "both_FN": 29,
+            "both_FP": 0,
+            "both_TP": 45,
+            "both_TN": 94
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 20,
+            "AC_TN_AD_FP": 0,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 9,
+            "both_FN": 22,
+            "both_FP": 0,
+            "both_TP": 49,
+            "both_TN": 60
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 19,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 20,
+            "both_FN": 12,
+            "both_FP": 0,
+            "both_TP": 49,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 5,
+            "AC_TN_AD_FP": 5,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 2,
+            "both_FP": 0,
+            "both_TP": 92,
+            "both_TN": 41
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 12,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 2,
+            "both_FN": 7,
+            "both_FP": 0,
+            "both_TP": 79,
+            "both_TN": 43
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 9,
+            "AC_TN_AD_FP": 2,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 19,
+            "both_FN": 10,
+            "both_FP": 0,
+            "both_TP": 62,
+            "both_TN": 48
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 74,
+          "AC_any_GT_region_hit": 4,
+          "AD_any_GT_region_hit": 44,
+          "same_GT_component_hit_both": 1,
+          "AD_any_GT_component_coverage_ge_10pct": 39,
+          "AD_any_GT_component_coverage_ge_50pct": 28
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 68,
+          "AC_any_GT_region_hit": 56,
+          "AD_any_GT_region_hit": 8,
+          "same_GT_component_hit_both": 6,
+          "AD_any_GT_component_coverage_ge_10pct": 4,
+          "AD_any_GT_component_coverage_ge_50pct": 3
+        }
+      },
+      "ad_common448_k4_s43": {
+        "AC_FN_AD_TP": 86,
+        "AC_TN_AD_FP": 22,
+        "AC_FP_AD_TN": 10,
+        "AC_TP_AD_FN": 51,
+        "both_FN": 70,
+        "both_FP": 2,
+        "both_TP": 393,
+        "both_TN": 326,
+        "AD_confusion": {
+          "FN": 121,
+          "TP": 479,
+          "TN": 336,
+          "FP": 24
+        },
+        "per_class": {
+          "candle": {
+            "AC_FN_AD_TP": 27,
+            "AC_TN_AD_FP": 7,
+            "AC_FP_AD_TN": 4,
+            "AC_TP_AD_FN": 5,
+            "both_FN": 11,
+            "both_FP": 0,
+            "both_TP": 57,
+            "both_TN": 89
+          },
+          "capsules": {
+            "AC_FN_AD_TP": 21,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 9,
+            "both_FN": 21,
+            "both_FP": 0,
+            "both_TP": 49,
+            "both_TN": 59
+          },
+          "cashew": {
+            "AC_FN_AD_TP": 14,
+            "AC_TN_AD_FP": 1,
+            "AC_FP_AD_TN": 1,
+            "AC_TP_AD_FN": 24,
+            "both_FN": 17,
+            "both_FP": 0,
+            "both_TP": 45,
+            "both_TN": 48
+          },
+          "chewinggum": {
+            "AC_FN_AD_TP": 3,
+            "AC_TN_AD_FP": 6,
+            "AC_FP_AD_TN": 2,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 4,
+            "both_FP": 2,
+            "both_TP": 92,
+            "both_TN": 40
+          },
+          "fryum": {
+            "AC_FN_AD_TP": 14,
+            "AC_TN_AD_FP": 4,
+            "AC_FP_AD_TN": 3,
+            "AC_TP_AD_FN": 1,
+            "both_FN": 5,
+            "both_FP": 0,
+            "both_TP": 80,
+            "both_TN": 43
+          },
+          "pipe_fryum": {
+            "AC_FN_AD_TP": 7,
+            "AC_TN_AD_FP": 3,
+            "AC_FP_AD_TN": 0,
+            "AC_TP_AD_FN": 11,
+            "both_FN": 12,
+            "both_FP": 0,
+            "both_TP": 70,
+            "both_TN": 47
+          }
+        },
+        "potential_rescue_original_GT_diagnostic": {
+          "images": 86,
+          "AC_any_GT_region_hit": 11,
+          "AD_any_GT_region_hit": 58,
+          "same_GT_component_hit_both": 7,
+          "AD_any_GT_component_coverage_ge_10pct": 48,
+          "AD_any_GT_component_coverage_ge_50pct": 31
+        },
+        "potential_veto_TP_original_GT_diagnostic": {
+          "images": 51,
+          "AC_any_GT_region_hit": 41,
+          "AD_any_GT_region_hit": 5,
+          "same_GT_component_hit_both": 4,
+          "AD_any_GT_component_coverage_ge_10pct": 4,
+          "AD_any_GT_component_coverage_ge_50pct": 2
+        }
+      }
+    }
+  },
+  "AD_seed_pattern_order": [
+    "ad_common448_k4_s17",
+    "ad_common448_k4_s29",
+    "ad_common448_k4_s43"
+  ],
+  "AD_patterns_conditioned_on_AC_P": {
+    "P": {
+      "AC_FN": {
+        "000": 38,
+        "001": 8,
+        "010": 1,
+        "011": 3,
+        "100": 13,
+        "101": 28,
+        "110": 15,
+        "111": 50
+      },
+      "AC_TP": {
+        "000": 26,
+        "001": 2,
+        "010": 2,
+        "011": 4,
+        "100": 18,
+        "101": 26,
+        "110": 11,
+        "111": 355
+      },
+      "AC_TN": {
+        "000": 314,
+        "001": 6,
+        "010": 4,
+        "011": 2,
+        "100": 9,
+        "101": 6,
+        "110": 1,
+        "111": 6
+      },
+      "AC_FP": {
+        "000": 10,
+        "001": 1,
+        "100": 1
+      }
+    },
+    "B1": {
+      "AC_FN": {
+        "000": 37,
+        "001": 9,
+        "010": 4,
+        "011": 3,
+        "100": 23,
+        "101": 13,
+        "110": 8,
+        "111": 59
+      },
+      "AC_TP": {
+        "000": 25,
+        "001": 3,
+        "010": 1,
+        "100": 24,
+        "101": 27,
+        "110": 10,
+        "111": 354
+      },
+      "AC_TN": {
+        "000": 303,
+        "001": 7,
+        "010": 5,
+        "011": 2,
+        "100": 12,
+        "101": 4,
+        "110": 3,
+        "111": 12
+      },
+      "AC_FP": {
+        "000": 10,
+        "001": 1,
+        "111": 1
+      }
+    },
+    "B2": {
+      "AC_FN": {
+        "000": 46,
+        "001": 4,
+        "010": 1,
+        "011": 1,
+        "100": 23,
+        "101": 23,
+        "110": 11,
+        "111": 47
+      },
+      "AC_TP": {
+        "000": 25,
+        "001": 3,
+        "011": 6,
+        "100": 21,
+        "101": 27,
+        "110": 11,
+        "111": 351
+      },
+      "AC_TN": {
+        "000": 318,
+        "001": 5,
+        "010": 4,
+        "011": 1,
+        "100": 7,
+        "101": 8,
+        "110": 1,
+        "111": 4
+      },
+      "AC_FP": {
+        "000": 11,
+        "100": 1
+      }
+    },
+    "B4": {
+      "AC_FN": {
+        "000": 37,
+        "001": 5,
+        "010": 2,
+        "011": 5,
+        "100": 23,
+        "101": 17,
+        "110": 8,
+        "111": 59
+      },
+      "AC_TP": {
+        "000": 25,
+        "001": 2,
+        "010": 3,
+        "011": 1,
+        "100": 16,
+        "101": 25,
+        "110": 7,
+        "111": 365
+      },
+      "AC_TN": {
+        "000": 314,
+        "001": 5,
+        "010": 1,
+        "011": 2,
+        "100": 9,
+        "101": 6,
+        "110": 2,
+        "111": 9
+      },
+      "AC_FP": {
+        "000": 10,
+        "001": 1,
+        "101": 1
+      }
+    }
+  },
+  "AD_pattern_group_descriptions": {
+    "P": {
+      "AD_all3_positive": {
+        "AC_FN_AD_TP": 50,
+        "AC_TN_AD_FP": 6,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 89,
+        "both_FN": 106,
+        "both_FP": 0,
+        "both_TP": 355,
+        "both_TN": 342
+      },
+      "AD_any_positive": {
+        "AC_FN_AD_TP": 118,
+        "AC_TN_AD_FP": 34,
+        "AC_FP_AD_TN": 10,
+        "AC_TP_AD_FN": 26,
+        "both_FN": 38,
+        "both_FP": 2,
+        "both_TP": 418,
+        "both_TN": 314
+      },
+      "AD_majority_positive": {
+        "AC_FN_AD_TP": 96,
+        "AC_TN_AD_FP": 15,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 48,
+        "both_FN": 60,
+        "both_FP": 0,
+        "both_TP": 396,
+        "both_TN": 333
+      }
+    },
+    "B1": {
+      "AD_all3_positive": {
+        "AC_FN_AD_TP": 59,
+        "AC_TN_AD_FP": 12,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 90,
+        "both_FN": 97,
+        "both_FP": 1,
+        "both_TP": 354,
+        "both_TN": 336
+      },
+      "AD_any_positive": {
+        "AC_FN_AD_TP": 119,
+        "AC_TN_AD_FP": 45,
+        "AC_FP_AD_TN": 10,
+        "AC_TP_AD_FN": 25,
+        "both_FN": 37,
+        "both_FP": 2,
+        "both_TP": 419,
+        "both_TN": 303
+      },
+      "AD_majority_positive": {
+        "AC_FN_AD_TP": 83,
+        "AC_TN_AD_FP": 21,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 53,
+        "both_FN": 73,
+        "both_FP": 1,
+        "both_TP": 391,
+        "both_TN": 327
+      }
+    },
+    "B2": {
+      "AD_all3_positive": {
+        "AC_FN_AD_TP": 47,
+        "AC_TN_AD_FP": 4,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 93,
+        "both_FN": 109,
+        "both_FP": 0,
+        "both_TP": 351,
+        "both_TN": 344
+      },
+      "AD_any_positive": {
+        "AC_FN_AD_TP": 110,
+        "AC_TN_AD_FP": 30,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 25,
+        "both_FN": 46,
+        "both_FP": 1,
+        "both_TP": 419,
+        "both_TN": 318
+      },
+      "AD_majority_positive": {
+        "AC_FN_AD_TP": 82,
+        "AC_TN_AD_FP": 14,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 49,
+        "both_FN": 74,
+        "both_FP": 0,
+        "both_TP": 395,
+        "both_TN": 334
+      }
+    },
+    "B4": {
+      "AD_all3_positive": {
+        "AC_FN_AD_TP": 59,
+        "AC_TN_AD_FP": 9,
+        "AC_FP_AD_TN": 12,
+        "AC_TP_AD_FN": 79,
+        "both_FN": 97,
+        "both_FP": 0,
+        "both_TP": 365,
+        "both_TN": 339
+      },
+      "AD_any_positive": {
+        "AC_FN_AD_TP": 119,
+        "AC_TN_AD_FP": 34,
+        "AC_FP_AD_TN": 10,
+        "AC_TP_AD_FN": 25,
+        "both_FN": 37,
+        "both_FP": 2,
+        "both_TP": 419,
+        "both_TN": 314
+      },
+      "AD_majority_positive": {
+        "AC_FN_AD_TP": 89,
+        "AC_TN_AD_FP": 19,
+        "AC_FP_AD_TN": 11,
+        "AC_TP_AD_FN": 46,
+        "both_FN": 67,
+        "both_FP": 1,
+        "both_TP": 398,
+        "both_TN": 329
+      }
+    }
+  },
+  "spatial_diagnostic_scope": "Existing D037 original-resolution8-connected GT components, original M maps only; map-max thresholds use the frozen50-normal threshold split. Original component IDs and geometry are matched across configurations. Coverage is the fraction of a GT component hit by above-threshold map pixels after the frozen original-resolution evaluation projection. Any-hit is coverage>0 and is a permissive diagnostic. Image counts at10%/50% mean at least one component reaches that coverage, not average image coverage. Shared component hit means both methods touch the same annotated component, not that their predicted pixels intersect. No new masks are decoded."
+}
