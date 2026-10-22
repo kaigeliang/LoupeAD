@@ -1,5 +1,19 @@
 # TASKPLAN
 
+## D045：查重、贡献边界与具体消融设计（2026-10-23）
+
+用户要求先核查相似方法再明确创新。完成[查重记录](research/outputs/literature_review/p3_novelty_20261023.md)、11项分级来源元数据和[RHPM具体方案](docs/P3_REGION_HELDOUT_MATCHING_PLAN.md)。经典tangent distance已有系数边界；FastRecon/FastRef已有受约束query适配，NFAD已有配对扰动干扰子空间及局部证据保护。原公式不作为原创，候选贡献收窄为有限光度状态的区域外选择/区域内评分，不能宣称首次或理论保证。
+
+| 工作 | 状态 |
+|---|---|
+| 经典/近期主来源查重及反例审查 | DONE_RESEARCH；全文方法核读与摘要线索分别标记，缺失哈希/日期显式列出 |
+| 离散状态、每source共享、区域留出公式与失效边界 | DONE_DESIGN |
+| 同预算九臂、六类三seed四条件648主配置及条件性后续 | DONE_DESIGN；固定S0/S1/S2/S3及停止规则 |
+| 新实现/新reference forward/GPU/新分数与真实评价 | NOT_RUN |
+| 新扰动验证、384正常审计、未暴露数据确认 | CONDITIONAL / NOT_RUN；正常审计不能证明异常召回 |
+
+复核现有K4 reference并集71张，七状态加宽范围九状态最多4544次参考view编码；需新特征，不能称全缓存。query缓存先核hash后复用，部署成本必须包含多状态检索。新候选不覆盖D043强对照及负结果。
+
 ## D044：开放A–F之外的机制筛选（2026-10-23）
 
 用户要求继续寻找更好的方向，不局限既有六方向。本轮完成主来源检索、代码可用性核查与本地失败证据复核，见[新方向研究](research/outputs/literature_review/beyond_af_20261023.md)。当前为RESEARCH_COMPLETE / EXPERIMENTS_NOT_RUN；没有新GPU、模型、评分或训练。建议先检验正常子空间/局部统计几何及正常光照变化解耦；FastRef有实现前置，Dinomaly2正常重建为较高成本独立备选。原始RGB细节、中间层、reference代表性与组件关系另列。重新开放主线选择，A保留强对照，未宣称任何新方向胜过A或AD-P。

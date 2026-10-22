@@ -1,5 +1,13 @@
 # 当前决策记录
 
+## D045：不将已有有界匹配包装成创新；设计区域留出光度选择（2026-10-23）
+
+用户：“那你先查一下有没有人做过类似的方法，明确我们真正的创新点，再把具体方法和消融实验方案设计出来。”本轮仅研究与设计。主来源核读证实tangent distance已有变换系数范围约束、FastRecon/FastRef已有分布约束query适配、NFAD已有正常配对扰动子空间和空间选择性保留。因此撤回将此前有界最小残差公式或正常扰动投影视为原创的可能表述，不将“反事实”当因果识别。
+
+保留待证伪候选RHPM：K4每source的七档曝光族，四象限外trim75%选择共享状态，区域内评分；不能让被评分patch逐点挑最优状态。DINO全局attention仍存在，区域外距离拟合不等于信息独立。固定九臂对照区分bank扩充、共享选择、区域留出、稳健损失、范围与子空间；C7只为简化投影控制，非NFAD完整复现。若完整法不胜全图共享，则撤销区域留出贡献，不另选臂改名。
+
+具体公式、同50fit/50threshold、每臂clean阈值重校准、648主配置、71source/最多4544参考view编码、条件性新扰动/384正常审计、误报漏检/定位/成本门槛见[P3_REGION_HELDOUT_MATCHING_PLAN](P3_REGION_HELDOUT_MATCHING_PLAN.md)。查重与版本/阅读范围见[研究记录](../research/outputs/literature_review/p3_novelty_20261023.md)。状态RESEARCH_COMPLETE / DESIGN_ONLY / NOT_RUN；无新实现、训练、GPU或性能结果。旧源码/回执/结果、report/、写作与Overleaf均未修改。
+
 ## D044：开放A–F之外的机制筛选（2026-10-23）
 
 用户要求继续寻找更好的方向，不局限既有六方向。本轮完成主来源检索、代码可用性核查与本地失败证据复核，见[新方向研究](../research/outputs/literature_review/beyond_af_20261023.md)。当前为RESEARCH_COMPLETE / EXPERIMENTS_NOT_RUN；没有新GPU、模型、评分或训练。建议先检验正常子空间/局部统计几何及正常光照变化解耦；FastRef有实现前置，Dinomaly2正常重建为较高成本独立备选。原始RGB细节、中间层、reference代表性与组件关系另列。重新开放主线选择，A保留强对照，未宣称任何新方向胜过A或AD-P。

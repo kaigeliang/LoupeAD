@@ -1,5 +1,9 @@
 # Repository instructions
 
+## D045：方法查重与区域留出光度匹配设计（2026-10-23）
+
+用户本轮要求查相似方法、明确创新并设计具体方法/消融。查重见research/outputs/literature_review/p3_novelty_20261023.md；具体方案docs/P3_REGION_HELDOUT_MATCHING_PLAN.md。原有界最小变换距离及正常扰动子空间均有先例，不宣称首创。候选RHPM为每参考来源的有限光度状态、区域外选择与区域内评分；仍为DESIGN_ONLY/NOT_RUN，没有新实现/GPU任务。后续授权执行须使用新输出，固定九臂、六类三seed、同50fit/50threshold，不能把区域排除说成DINO特征独立，不能把简化投影控制冒充NFAD复现。D043及更早冻结源码/结果、report/和写作不变。
+
 ## D044：开放A–F之外的机制筛选（2026-10-23）
 
 用户要求继续寻找更好的方向，不局限既有六方向。本轮完成主来源检索、代码可用性核查与本地失败证据复核，见[新方向研究](research/outputs/literature_review/beyond_af_20261023.md)。当前为RESEARCH_COMPLETE / EXPERIMENTS_NOT_RUN；没有新GPU、模型、评分或训练。建议先检验正常子空间/局部统计几何及正常光照变化解耦；FastRef有实现前置，Dinomaly2正常重建为较高成本独立备选。原始RGB细节、中间层、reference代表性与组件关系另列。重新开放主线选择，A保留强对照，未宣称任何新方向胜过A或AD-P。
