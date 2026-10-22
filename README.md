@@ -2,7 +2,7 @@
 
 更新：2026-10-23（D043完成）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
 
-**下一轮研究优先A的空间收益、光照误报和成本。** 相对同预算原生AD，A的Recall79.17→85.28%、Pixel AP48.65→53.11%、FP/FN82/375→63/265；但相对较强AD-P仍多6个FP，亮光FPR16.37%也高于AD-P6.19%，尚不能无代价替换。D保留分类鲁棒性控制，E的75% bank压缩几乎不损精度，F提供明确coverage代价的拒判收益；后续组合/改进尚未运行。
+**D044已按用户要求重新开放主线选择**，新增[正常子空间、光照解耦、原型适配与正常重建等候选](research/outputs/literature_review/beyond_af_20261023.md)，目前仅研究、未运行。D043中A仍是空间收益最明显的已测方向。 相对同预算原生AD，A的Recall79.17→85.28%、Pixel AP48.65→53.11%、FP/FN82/375→63/265；但相对较强AD-P仍多6个FP，亮光FPR16.37%也高于AD-P6.19%，尚不能无代价替换。D保留分类鲁棒性控制，E的75% bank压缩几乎不损精度，F提供明确coverage代价的拒判收益；后续组合/改进尚未运行。
 
 任务书Part 3为 **Robustness & Reliable Decisions**：针对具体失败模式实现至少一项有依据的改进；主指标未提升时需受控消融和失败分析。AUROC/AP、误报、定位和效率仍必报；已有严格工程替换门槛不等于课程评分细则。原件p.2/4/5与当前执行解释见[要求回核及A–F方案](docs/P3_AF_SCREENING_PLAN.md)。
 

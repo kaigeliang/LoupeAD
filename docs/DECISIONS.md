@@ -1,5 +1,9 @@
 # 当前决策记录
 
+## D044：开放A–F之外的机制筛选（2026-10-23）
+
+用户要求继续寻找更好的方向，不局限既有六方向。本轮完成主来源检索、代码可用性核查与本地失败证据复核，见[新方向研究](../research/outputs/literature_review/beyond_af_20261023.md)。当前为RESEARCH_COMPLETE / EXPERIMENTS_NOT_RUN；没有新GPU、模型、评分或训练。建议先检验正常子空间/局部统计几何及正常光照变化解耦；FastRef有实现前置，Dinomaly2正常重建为较高成本独立备选。原始RGB细节、中间层、reference代表性与组件关系另列。重新开放主线选择，A保留强对照，未宣称任何新方向胜过A或AD-P。
+
 ## 2026-10-22 · D043：授权执行A–F六类三个seed有限矩阵
 
 用户明确：“按这个方案开始跑A-F，可以使用GPU，先完成六类三个seed的有限筛选，重点比较鲁棒性、误报漏检和成本，跑完再决定深入哪个方向。” 执行细化与固定预算见[P3_AF_EXECUTION](P3_AF_EXECUTION.md)，协议/代码/输入先冻结，新目录course_p3_af_v1。只训练C的24705参数head，foundation冻结；不扩K/normal池/模型，不因为中途结果追加候选或只留D。

@@ -1,4 +1,6 @@
-# 当前接手入口：D043 A–F有限筛选已完成（2026-10-23）
+# 当前接手入口：D044新方向研究完成，实验未启动（2026-10-23）
+
+用户要求不局限A–F继续寻找方向；最新见[研究记录](../research/outputs/literature_review/beyond_af_20261023.md)。优先候选为正常子空间/局部统计几何、正常光照变化解耦，FastRef与正常重建另列条件。A保留强对照，尚未选定新实验。以下D043结果继续有效。
 
 用户授权的六类三个seed、四条件A–F有限矩阵已完成。先读[完整结果](../research/outputs/course_p3_af_v1/README.md)、[方向结论](../research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)与[复现说明](P3_AF_REPRODUCTION.md)。1512主指标行、72组AD-B2强对照、576拒判行、7项检查、完整数值/来源/GT可见性审计、实测成本和24例实际视觉复查齐全。pipeline和后处理均exit0，score先冻结后评价；旧结果、报告和写作不变。
 

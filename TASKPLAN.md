@@ -1,5 +1,9 @@
 # TASKPLAN
 
+## D044：开放A–F之外的机制筛选（2026-10-23）
+
+用户要求继续寻找更好的方向，不局限既有六方向。本轮完成主来源检索、代码可用性核查与本地失败证据复核，见[新方向研究](research/outputs/literature_review/beyond_af_20261023.md)。当前为RESEARCH_COMPLETE / EXPERIMENTS_NOT_RUN；没有新GPU、模型、评分或训练。建议先检验正常子空间/局部统计几何及正常光照变化解耦；FastRef有实现前置，Dinomaly2正常重建为较高成本独立备选。原始RGB细节、中间层、reference代表性与组件关系另列。重新开放主线选择，A保留强对照，未宣称任何新方向胜过A或AD-P。
+
 ## D043：A–F六类三个seed有限筛选完成（2026-10-22至2026-10-23）
 
 用户授权GPU并明确要求按D042执行全部六方向，完成后再选深入路线。固定实现见[执行说明](docs/P3_AF_EXECUTION.md)，不扩充normal池或K。18 banks、54 head、13320 raw预测、全部21臂×四条件×六类×三seed及F拒判评价已完成；预测/后处理pipeline均exit0。结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)。

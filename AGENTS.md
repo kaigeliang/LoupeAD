@@ -1,5 +1,9 @@
 # Repository instructions
 
+## D044：开放A–F之外的机制筛选（2026-10-23）
+
+用户要求继续寻找更好的方向，不局限既有六方向。本轮完成主来源检索、代码可用性核查与本地失败证据复核，见[新方向研究](research/outputs/literature_review/beyond_af_20261023.md)。当前为RESEARCH_COMPLETE / EXPERIMENTS_NOT_RUN；没有新GPU、模型、评分或训练。建议先检验正常子空间/局部统计几何及正常光照变化解耦；FastRef有实现前置，Dinomaly2正常重建为较高成本独立备选。原始RGB细节、中间层、reference代表性与组件关系另列。重新开放主线选择，A保留强对照，未宣称任何新方向胜过A或AD-P。
+
 ## 最新执行授权：D043（2026-10-22）
 
 用户明确要求按D042开始A–F，允许GPU，先完成六类三个seed有限筛选，比较鲁棒性、误报漏检与成本，跑完再决定深入方向。执行细化见docs/P3_AF_EXECUTION.md；新输出course_p3_af_v1、runs/course_p3_af_v1。允许固定矩阵所需新DINO/AC forward、正常reference的合成缺陷及冻结DINO上的轻量head训练；不训练foundation、不扩K/normal池/模型/方向参数，不因中途结果提前只留一个方向。先冻结精确源码/协议、核验输入，再统一导出分数后评价真实GT。实时GPU占用/并发计时与共享feature成本须披露，不能影响或终止别的任务。旧D027–D041源码/产物/报告原样保持；当前状态以TASKPLAN的D043与新回执为准。
