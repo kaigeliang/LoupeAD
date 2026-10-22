@@ -1,5 +1,23 @@
 # TASKPLAN
 
+## D035：用户授权P3首轮缓存消融（2026-10-22）
+
+按D034公式实现并执行AC common448、AD common448 K4 seeds17/29/43，全六类、B0-context/B1/B2/B3/B4/P。复用既有缓存做CPU只读核验与scalar读出；不新增模型forward、不训练、不扩到P1/其他K或备选。先冻结代码/normal split/score，再评估标签；核心目标是在控制FPR同时减少FN。本轮已完成：6240缓存/12480源文件核验、四配置六臂六类、2000次成对bootstrap和CPU成本。独立复算37440个score/decision与144类别臂指标通过，结果入口[首轮报告](research/outputs/course_p3_readout_v1/README.md)。P相对B1：AC Recall+16.50pp/FPR+1.17pp（超过预设+1pp，且两类+6pp）；AD平均Recall+0.44pp（CI跨0）/FPR−2.50pp。不宣称预设目标通过或通用漏检改善。
+
+## 当前任务：依据P1/P2设计P3（D034，2026-10-22）
+
+设计交付见 [P3改进方案](docs/P3_IMPROVEMENT_PLAN.md)。主候选为同一宿主内normal-calibrated global/local image readout，固定原生score与map，正常fit50/threshold50分离，保留native/map-max/top1%/平均融合/max融合控制。AC是证据最明确的主宿主，AD全部K/seed及P1检查迁移范围；不预称共享机制或通用收益。独立备选为ECC光照归一化残差。
+
+本轮已有CSV交叉统计完成：AC218个FN中125个local+，其中113个有宽松原始GT区域命中，同时13个TN会被raw OR误报。来源哈希/逐类数与设计normal清单在research/outputs/p3_design_20261022/。候选实现/评分/效果仍NOT_RUN；不启动新GPU或训练，不更改旧结果/报告。原960测试图均属于后续P3开发证据，不重标为独立确认。
+
+| ID | 工作 | 状态 |
+|---|---|---|
+| P3-D0 | 既有P1/P2同图FN/local+/GT-hit与FP代价重聚合 | DONE_CPU_DESCRIPTIVE |
+| P3-D1 | 具体公式、固定消融、正常预算、评价与停止规则 | DONE_DESIGN_ONLY |
+| P3-E1 | 服务器缓存核验与独立scalar特征导出 | PLANNED_NOT_RUN |
+| P3-E2 | 六类AC/AD-K4主实验与成对指标 | PLANNED_NOT_RUN |
+| P3-E3 | 冻结规则后的P1迁移、AD其他shot/seed与效率 | PLANNED_NOT_RUN |
+
 ## 持续执行目标（D031，2026-10-22）
 
 在新服务器完成Part 1配准/差分与normal-only AE、Part 2 AD六类四shot三seed及AC对照，生成可写报告的完整指标、均值/标准差、效率、图和至少20个已审查FP/FN，适时推送。当前协议已冻结：research/course/protocol.json；六类manifest位于research/outputs/course_p1p2/manifest.json。960官方测试图；每类100正常校准、64正常验证，AE正常训练共2261图。主比较common448；原版AD448短边与AC518单列，披露几何差异。
@@ -32,7 +50,7 @@ D030整合时快照：当时已有22篇综述/CPU接口及D027四类AD pilot，�
 
 origin/main的新计划要求约11/11依据基线失败设Gate P3；11/18和11/25展示、12/11 23:59提交（日期来源为远端计划，本次未回核LMS通知）。逐周原文见[远端计划快照](docs/REMOTE_REQUIRED_PLAN_20261022.md)。
 
-六类基线现已就绪，可依据REPORT_READY与RESULT_INTERPRETATION讨论Gate P3；本目标不自动实施候选。主候选小缺陷阶段诊断，备选正常参考选择；具体改进依据真实失败决定。D028当前AD/AnyUp接法负结果保留，不自动复跑或扩臂。跨模型诊断继续服务于必做基线与后续选题，不以通用插件成立作为课程Part 1/2的前提。
+六类基线现已就绪，D034已依据REPORT_READY、RESULT_INTERPRETATION和同图交叉统计形成[P3设计](docs/P3_IMPROVEMENT_PLAN.md)。当前主候选为正常校准的global/local读出；小缺陷空间处理、参考选择保持未启动。D028当前AD/AnyUp接法负结果保留，不自动复跑或扩臂。跨模型诊断继续服务于后续验证，不以通用插件成立作为课程Part 1/2的前提。
 
 本次仅整合计划/回核原件，未启动新GPU、训练、下载或confirmation解码。用户“开始必做工作”覆盖后续必要基线实现/normal-only AE任务；不得将早期仅限D027的授权叙述误作永久禁止必做工作。新课程测试split/协议先完成记录，不以计划整合为旧confirmation解码回执。保留报告/写作原样，不自动同步Overleaf、导出PDF、公开或提交。
 

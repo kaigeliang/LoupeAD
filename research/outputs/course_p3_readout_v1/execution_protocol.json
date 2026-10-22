@@ -1,0 +1,52 @@
+{
+  "version": "p3-readout-v1",
+  "decision": "D035",
+  "configs": [
+    "ac_common448",
+    "ad_common448_k4_s17",
+    "ad_common448_k4_s29",
+    "ad_common448_k4_s43"
+  ],
+  "arms": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "P"
+  ],
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "alpha": 0.05,
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 20261022,
+  "normal_fit": 50,
+  "normal_threshold": 50,
+  "threshold_rank": 49,
+  "source_sha256": {
+    "research/course/p3_readout.py": "48c1a8cc6862bef7f9ce7cb390c1466eee1858bcdb8a3923c4130372e1ce4712",
+    "scripts/course/run_p3_readout.py": "576a0ad5071fa06a92de66a6f7db1dddc11c70790908d693ce3803edf975594b",
+    "docs/P3_IMPROVEMENT_PLAN.md": "e87590a6d4253bf7f16ef231d9130a54ae62e0b2b6ef4d837260c6bcbe134456",
+    "research/course/protocol.json": "440a147db2604f0bd9a88a956db01bdebf27f9b2316ddb48da865c959fff4e26",
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "research/outputs/course_p1p2/metrics_by_class.json": "53c2d4869b0f02a927b880a3006284d78281accb6813b2848a623efe513a3f22",
+    "research/outputs/course_p1p2/tables/per_image_predictions.csv.gz": "04f46f10d471555ac347105bffe25d4af694a1a93adffb00bc92635eb00084de",
+    "research/outputs/p3_design_20261022/normal_split_design.json": "3cb5226d7b6fa34399321db79227a7b6242d3f2c2604c07c8f27f685b5313198"
+  },
+  "scope": "AC/common448 and AD/common448 K4 seeds17/29/43; CPU caches only; development evidence",
+  "started_utc": "2026-10-22T02:14:06Z",
+  "runtime": {
+    "python": "3.11.14 (main, Oct 28 2025, 12:11:26) [Clang 20.1.4 ]",
+    "numpy": "1.26.4",
+    "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.35",
+    "cpu_threads": "1"
+  },
+  "no_new_model_forward": true,
+  "pixel_maps": "Read-only; baseline map thresholds retained, no image-score gating"
+}

@@ -1,0 +1,34 @@
+{
+  "protocol": "CPU candidate-only: map max + scalar normalization/max/decision,48 evenly spaced images/config,3 warmups20 repeats; no disk/model time",
+  "scope": "Warm microbenchmark, not end-to-end model latency; extraction I/O timings in verification receipt",
+  "configurations": {
+    "ac_common448": {
+      "candidate_only_cpu_p50_ms": 0.03496100180200301,
+      "candidate_only_cpu_p95_ms": 0.05223104526521638,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "normal_fit_and_threshold_total_ms": 3.7181349980528466
+    },
+    "ad_common448_k4_s17": {
+      "candidate_only_cpu_p50_ms": 0.03517699951771647,
+      "candidate_only_cpu_p95_ms": 0.04910655334242619,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "normal_fit_and_threshold_total_ms": 3.5588470054790378
+    },
+    "ad_common448_k4_s29": {
+      "candidate_only_cpu_p50_ms": 0.03524649946484715,
+      "candidate_only_cpu_p95_ms": 0.0458920512755867,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "normal_fit_and_threshold_total_ms": 3.371193008206319
+    },
+    "ad_common448_k4_s43": {
+      "candidate_only_cpu_p50_ms": 0.034840999433072284,
+      "candidate_only_cpu_p95_ms": 0.04868115320277863,
+      "measured_calls": 960,
+      "distinct_images": 48,
+      "normal_fit_and_threshold_total_ms": 3.51167702319799
+    }
+  }
+}

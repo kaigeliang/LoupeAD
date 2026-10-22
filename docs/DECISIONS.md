@@ -163,3 +163,27 @@ D028的NO_GO仅约束当前AD的M2接法，不能推出所有模型共享该失�
 全量45240预测与数组身份/哈希、normal-only阈值、独立image指标重算、macro aggregation和28080次嵌套bank图/score不增检查通过；image误差0、monotonic violation0。像素42个exact子集误差最大0.0002380574，主65536-bin与131072-bin敏感性均通过。报告审计在90510个base输入stat不变时复用已成功的全量内容审计，另核对CSV/表/成本/20例与原记录及最终PNG哈希；不是省略第一次全量核对。旧报告及99项保护哈希、旧D027与来源审计保持。最后跨机器SHA与Git推送见completion_receipt.json。
 
 主要结果：共同448 AD K4 I-AUROC95.58±1.06%、P-AP48.59±0.42%、PRO@.30=95.62±0.10%；AC89.13%/31.26%/90.36%；AE84.86%/9.68%/63.00%；ECC69.53%/17.01%/46.12%。保留不同预算、150 epoch cap、native几何/平滑差异、实际FPR、GT364/2078区域缩放消失及48已暴露/912旧reserved身份边界。P1/P2完成不等于Part3、ReMP推理/共享因果机制、整篇报告/公开/提交完成；不自动启动下一轮GPU。
+
+## 2026-10-22 · D034：依据P1/P2结果设计P3读出改进
+
+用户：“根据p12结果设计P3的改进方案”。本轮完成方案设计和已有portable CSV的CPU交叉重聚合，不解释为候选执行或GPU命令。详见[P3_IMPROVEMENT_PLAN](P3_IMPROVEMENT_PLAN.md)。
+
+同图统计：AC218个image FN中125个local-positive，其中113个至少触及一个原始GT区域；13个image TN也local-positive。raw OR使Recall63.67→84.50%，但macro FPR5.33→8.78%；它是未重新校准的事后逻辑计算，不是候选效果。AD K4三seed也有15/44/23个FN且local-positive/GT-hit；P1对应信号更少。来源SHA、逐类数据、正常划分设计见research/outputs/p3_design_20261022/。
+
+建议主候选固定原生score与final map，使用50正常fit对global/local-max做median/IQR标准化，取max融合；另50正常threshold按第49顺位校准。native、map-max、top1%、平均融合为强简单控制，全部同阈值预算；旧100正常阈值结果原样保留仅作context。AC主验证、AD全K/seed和AE/ECC检验边界；公式冻结后各宿主重新拟合正常统计，不宣称同参数数值或未见图片确认。预算为K+100（AC也使用target-normal adaptation），不冒充strict-K/zero-shot ranking。
+
+P3目标是在控制实际FPR的同时改善image recall，map保持不变，不能声称pixel定位改善。若简单局部读出已足够或仅AC获益，按实际边界报告；不扩大为通用新算法结论。旧AnyUp负结果保留。ECC光照归一化残差为独立备选，需要保留颜色缺陷召回与clean性能，不自动运行。现有960图全部属于P3开发证据，不重新分割包装成独立测试。
+
+本轮未改旧P1/P2协议/结果、report/写作、历史pins或Overleaf；无候选分数、模型forward、训练、GPU、发布/提交。方法实现与效果状态均NOT_RUN。
+
+## 2026-10-22 · D035：授权P3首轮缓存消融实现与执行
+
+用户要求按方案实现P3，先用现有缓存跑AC和AD K4三个seed消融，观察控制误报下的漏检变化。覆盖normal-only拟合/校准、CPU缓存核验/读出、六类固定臂、成对bootstrap/案例与成本；本轮限定四配置，不自动迁移P1或其他K、备选、GPU、新训练或独立confirmation。D034设计原件保持，执行协议独立绑定源文件SHA；100正常分成50 fit/50 threshold，原生100阈值仅作context。候选test结果不选择超参，全部960图片维持development身份。
+
+### D035执行结果：完整固定消融，保留未通过门槛
+
+6240缓存map内容哈希、12480源文件stat不变通过；先冻结score，再进行四配置×六类×六臂评价。5个针对性测试通过；独立Python分位数/公式复算37440个分数与决策、144类别臂sklearn指标，最大score误差0。2000次同图跨arm/seed配对bootstrap完成。无新forward/训练/GPU，旧P1/P2与D027/报告受保护。
+
+OUR_EXPERIMENT：相同50-normal阈值预算下，AC B1→P I-AUROC89.13→92.63%、Recall57.50→74.00%、FPR2.17→3.33%；救回128FN但丢失29TP，新增8FP但消除5FP。Recall差CI[12.67,20.34]pp，FPR差CI[−1.11,3.39]pp；预设FPR增加≤1pp未通过，chewinggum/fryum各增加6pp。相对local-max B2，P少1pp宏FPR同时少1.67pp Recall，是明确取舍。
+
+AD三seed平均B1→P FPR7.91→5.41%、Recall79.17→79.61%、I-AUROC95.58→96.02%；Recall差CI[−0.94,1.95]pp，不宣称可靠减少漏检。单seed Recall变化−0.33/+0.33/+1.33pp全部保留。平均融合B4及top1%/local-max控制均保留，不事后替换主候选。旧100-normal阈值B0仅context，不能把校准划分变化算作方法贡献；所有指标仍是development evidence。当前首轮实验完成，但P3迁移/整篇报告/发布未完成，不自动扩到其他K、P1或备选。

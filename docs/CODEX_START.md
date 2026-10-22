@@ -1,4 +1,8 @@
-# 当前接手入口：D033课程P1/P2已完成
+# 当前接手入口：D035 P3首轮缓存消融已完成
+
+先读[首轮结果](../research/outputs/course_p3_readout_v1/README.md)。按D034原定规则完成AC与AD K4三seed全六类、六臂CPU消融；旧map只读，未训练/forward/GPU。AC净少99个FN但宏FPR+1.17pp且chewinggum/fryum各+6pp；AD平均降低FPR，Recall差的CI跨0。完整独立核验、配对区间、逐类、案例、成本与回执同目录；P1/其他K迁移与备选未运行。以下D034为设计阶段历史，候选NOT_RUN描述不覆盖D035完成回执。
+
+用户要求“根据p12结果设计P3的改进方案”。先读 [P3_IMPROVEMENT_PLAN.md](P3_IMPROVEMENT_PLAN.md)：正常校准的global/local image readout为主候选，AC主验证、AD及P1迁移；ECC光照归一化残差为独立备选。现有CSV的CPU交叉统计与normal-fit/threshold设计清单在research/outputs/p3_design_20261022/，不是候选结果。新算法实现、候选推理/训练、GPU、独立确认均未执行。后文D026–D033是历史和已完成基线，出现AC NOT_RUN等旧描述时不得覆盖D033真实结果。
 
 D031持续目标已经完成模型/指标/报告素材验收，完整结果research/outputs/course_p1p2/REPORT_READY.md、逐项证据REQUIREMENTS_AUDIT.md与verification_receipt.json。六类P1模板/ECC和AE、AD四shot三seed双轨、AC双轨、全部指标/成本/图/20例实际视觉审查已齐。代码与产物分支work/required-p1-p2；最终推送和跨机器SHA见completion_receipt.json及Git分支。旧报告/写作/归档/pins/99项保护文件保持原样。后续Part3、新模型训练、ReMP补训、发布/提交须按用户新任务执行；当前不自动续跑GPU。复现命令docs/COURSE_REPRODUCTION.md；原始map/checkpoint/log在新服务器runs/course_p1p2_v1。以下为历史设计与pilot记录。
 

@@ -1,5 +1,9 @@
 # Repository instructions
 
+## 最新用户授权与结果：D035（2026-10-22）
+
+用户已要求按D034实现P3，先用现有缓存跑AC和AD K4三个seed消融。该CPU首轮已完成，结果research/outputs/course_p3_readout_v1/README.md；公式/normal split先冻结，6240map哈希与独立分数/指标复算通过。AC漏检减少但未通过预设FPR增幅门槛，AD平均主要降低误报，不能称通用漏检改善。当前未自动扩展P1/其他K、备选、GPU/训练或独立confirmation；旧D031不再阻止本次已授权P3，旧D034设计NOT_RUN仅为历史。
+
 ## 当前持续目标：D031（2026-10-22）
 
 用户明确要求在所给服务器完成Part 1和Part 2全部内容至可写报告的标准，并适时推送。允许必要环境/数据/既定公开权重部署、六类正式推理、normal-only紧凑AE训练、评估/可视化/失败与效率分析及当前分支推送；不再等待D027以外GPU授权。先冻结research/course/protocol.json与六类manifest；测试标签只用于导出后的评估和分析，禁止用于调参或阈值。新任务包含官方测试基准的必要解码（含与旧confirmation重叠的样本），但不得修改旧清单、重标已用开发样本或将本次含旧开发样本的课程benchmark宣称独立确认；旧pilot文件/回执/报告/写作仍保持原样。当前只完成P1/P2，Part3新插件、新foundation训练、ReMP补训、公开仓库、提交Canvas/arXiv均不由此自动启动。使用现有TASKPLAN维护完整目标，不能以跑通小样本替代全六类与shot/seed结果。
