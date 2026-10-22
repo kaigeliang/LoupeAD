@@ -1,0 +1,475 @@
+{
+  "status": "SELECTION_FROZEN_BEFORE_DIAGNOSTIC",
+  "scope": "AD common448 K4 seed17 only; original-method mechanism description; no candidate scores",
+  "hash_prefix": "p3-reference-diagnostic-v1|",
+  "selection_rule": "Per class x FP/FN/TP/TN choose hash-minimum image; omit empty group; no replacement",
+  "patch_rule": {
+    "primary": "row-major first argmax of ORIGINAL masked native map for every selected image",
+    "secondary_anomaly": "row-major first max GT-pixel occupancy 14x14 patch, diagnostic index only",
+    "secondary_normal": "fixed row=16,col=16 center patch",
+    "deduplicate_identical_patches": true
+  },
+  "context_rule": "At the original center 1NN match, report mean cosine distance on valid 8 neighbors with same grid offsets; no alternative match, pooling, score, decision, or threshold generated",
+  "permitted": [
+    "all feature-file integrity inventory",
+    "recompute original PCA mask only",
+    "original 1NN source trace at <=2 predeclared patches per selected image",
+    "GT/mask overlap and original native parity",
+    "RGB/GT file readability and hash"
+  ],
+  "forbidden": [
+    "forward",
+    "GPU",
+    "candidate score",
+    "alternative matching search",
+    "threshold fitting",
+    "other seeds"
+  ],
+  "source_sha256": {
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "research/outputs/course_p3_crossmodel_v1/scores/primary.json.gz": "47895af6cf6f34160ecc95150dccd65e47213d9dae18efadf9c007779ca114b6"
+  },
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "cases": [
+    {
+      "image": "candle/Data/Images/Normal/0952.JPG",
+      "class_name": "candle",
+      "group": "FP",
+      "label": 0,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "01a6b8f4de30ee330bb5c9c38b8837d3cfe5fc51d7f2f4db3cec5fe711b14b7b",
+      "pool_size": 6,
+      "original_prediction_npz_sha256": "ff35650bb28cf3268f7489e661bbf9a76c21d7d65be06c4f5ea869aecdc4a45a",
+      "references": [
+        "candle/Data/Images/Normal/0148.JPG",
+        "candle/Data/Images/Normal/0262.JPG",
+        "candle/Data/Images/Normal/0741.JPG",
+        "candle/Data/Images/Normal/0723.JPG"
+      ]
+    },
+    {
+      "image": "candle/Data/Images/Anomaly/051.JPG",
+      "class_name": "candle",
+      "group": "FN",
+      "label": 1,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "candle/Data/Masks/Anomaly/051.png",
+      "selection_hash": "0976e09222daa65d3cd17095839a05ee6689da001fb707613e487c0d29255998",
+      "pool_size": 23,
+      "original_prediction_npz_sha256": "cc2c16243a5d93185514f96fae65568e7ee13d600b60e36e69c22e72e35c85ec",
+      "references": [
+        "candle/Data/Images/Normal/0148.JPG",
+        "candle/Data/Images/Normal/0262.JPG",
+        "candle/Data/Images/Normal/0741.JPG",
+        "candle/Data/Images/Normal/0723.JPG"
+      ]
+    },
+    {
+      "image": "candle/Data/Images/Anomaly/005.JPG",
+      "class_name": "candle",
+      "group": "TP",
+      "label": 1,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "candle/Data/Masks/Anomaly/005.png",
+      "selection_hash": "0e507f91b63d0573c3c1642e5041f9ed82403dae9d58b9717bbfba0e25b67981",
+      "pool_size": 77,
+      "original_prediction_npz_sha256": "bb61335d225061acc3e0919afbdb5c635f844bf1e42ba8307506cba7d745e242",
+      "references": [
+        "candle/Data/Images/Normal/0148.JPG",
+        "candle/Data/Images/Normal/0262.JPG",
+        "candle/Data/Images/Normal/0741.JPG",
+        "candle/Data/Images/Normal/0723.JPG"
+      ]
+    },
+    {
+      "image": "candle/Data/Images/Normal/0892.JPG",
+      "class_name": "candle",
+      "group": "TN",
+      "label": 0,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "01120baa37b0baa937a2432c927fba7fcedf7dcf653bb15df6c589cbdc8de735",
+      "pool_size": 94,
+      "original_prediction_npz_sha256": "3c5fb8a7e0de15a6eaaf9d2d45f58c44b63f9c3d7321455f74575cb52a5bf2ab",
+      "references": [
+        "candle/Data/Images/Normal/0148.JPG",
+        "candle/Data/Images/Normal/0262.JPG",
+        "candle/Data/Images/Normal/0741.JPG",
+        "candle/Data/Images/Normal/0723.JPG"
+      ]
+    },
+    {
+      "image": "capsules/Data/Images/Normal/303.JPG",
+      "class_name": "capsules",
+      "group": "FP",
+      "label": 0,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "3efde82b53e6b4463e709dff86428f49603efe963453b3810b51459962c7fbfa",
+      "pool_size": 3,
+      "original_prediction_npz_sha256": "90ec0307fae82e83b91da680fbf3a04f00e83d13fa9ef969524b530ce5a2d945",
+      "references": [
+        "capsules/Data/Images/Normal/110.JPG",
+        "capsules/Data/Images/Normal/445.JPG",
+        "capsules/Data/Images/Normal/047.JPG",
+        "capsules/Data/Images/Normal/177.JPG"
+      ]
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/092.JPG",
+      "class_name": "capsules",
+      "group": "FN",
+      "label": 1,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "capsules/Data/Masks/Anomaly/092.png",
+      "selection_hash": "1663706997b4ab4a9d9cdbfd835ff3ed1de3205fb9592ecacc96e63b1213d813",
+      "pool_size": 11,
+      "original_prediction_npz_sha256": "43134cc91861c629b3d897b39daf463ca4d1836976bcf2a38ce27ac03971f054",
+      "references": [
+        "capsules/Data/Images/Normal/110.JPG",
+        "capsules/Data/Images/Normal/445.JPG",
+        "capsules/Data/Images/Normal/047.JPG",
+        "capsules/Data/Images/Normal/177.JPG"
+      ]
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/024.JPG",
+      "class_name": "capsules",
+      "group": "TP",
+      "label": 1,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "capsules/Data/Masks/Anomaly/024.png",
+      "selection_hash": "006052797b3e3c8359cc9f39592e1151ca68d0371037bd97fd1ed5c3b193d96c",
+      "pool_size": 89,
+      "original_prediction_npz_sha256": "e22f77a023152667854b8d8dac9e82859e9bf8a09ac0cf2fa0a00d7a7d754a0b",
+      "references": [
+        "capsules/Data/Images/Normal/110.JPG",
+        "capsules/Data/Images/Normal/445.JPG",
+        "capsules/Data/Images/Normal/047.JPG",
+        "capsules/Data/Images/Normal/177.JPG"
+      ]
+    },
+    {
+      "image": "capsules/Data/Images/Normal/294.JPG",
+      "class_name": "capsules",
+      "group": "TN",
+      "label": 0,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "0041ae7f82a4615e5752aedb6e6272835a2841133ba6e20d09681bf77c8f7e69",
+      "pool_size": 57,
+      "original_prediction_npz_sha256": "9efa8a882a0bc4c1438c071c88c6b49f25f264d0d0b1449861d4e4a5cae63ea1",
+      "references": [
+        "capsules/Data/Images/Normal/110.JPG",
+        "capsules/Data/Images/Normal/445.JPG",
+        "capsules/Data/Images/Normal/047.JPG",
+        "capsules/Data/Images/Normal/177.JPG"
+      ]
+    },
+    {
+      "image": "cashew/Data/Images/Normal/367.JPG",
+      "class_name": "cashew",
+      "group": "FP",
+      "label": 0,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "d289bbe3c4e239fc2f5650fc6cff0151f981421fa5a455bfc27298d6a9fb06fa",
+      "pool_size": 1,
+      "original_prediction_npz_sha256": "ad4b25332ac0cb7118da9dcda681570e116fca255f3dada1747a1661c9a6934b",
+      "references": [
+        "cashew/Data/Images/Normal/243.JPG",
+        "cashew/Data/Images/Normal/116.JPG",
+        "cashew/Data/Images/Normal/100.JPG",
+        "cashew/Data/Images/Normal/192.JPG"
+      ]
+    },
+    {
+      "image": "cashew/Data/Images/Anomaly/080.JPG",
+      "class_name": "cashew",
+      "group": "FN",
+      "label": 1,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "cashew/Data/Masks/Anomaly/080.png",
+      "selection_hash": "00fb5d2b8a533c01882d7a0cc8f4e9668aa38a11b6e980554f2456ac5c3b1eda",
+      "pool_size": 32,
+      "original_prediction_npz_sha256": "527d62cce555a2e9b8914a006221aae71a5eb1baf5c3dc29d076ed53f08c93d5",
+      "references": [
+        "cashew/Data/Images/Normal/243.JPG",
+        "cashew/Data/Images/Normal/116.JPG",
+        "cashew/Data/Images/Normal/100.JPG",
+        "cashew/Data/Images/Normal/192.JPG"
+      ]
+    },
+    {
+      "image": "cashew/Data/Images/Anomaly/082.JPG",
+      "class_name": "cashew",
+      "group": "TP",
+      "label": 1,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "cashew/Data/Masks/Anomaly/082.png",
+      "selection_hash": "0009b32ea2092c612b5fef33881e9749964aca24c5e19781c09e6c77ab5788ee",
+      "pool_size": 68,
+      "original_prediction_npz_sha256": "1007a2eaff59435a754400662efccbbdd7a5a7338b62fdc559e2e718958c8a63",
+      "references": [
+        "cashew/Data/Images/Normal/243.JPG",
+        "cashew/Data/Images/Normal/116.JPG",
+        "cashew/Data/Images/Normal/100.JPG",
+        "cashew/Data/Images/Normal/192.JPG"
+      ]
+    },
+    {
+      "image": "cashew/Data/Images/Normal/337.JPG",
+      "class_name": "cashew",
+      "group": "TN",
+      "label": 0,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "0b946ce0c3a94a961dc3b10348c5e2893d17a6cf0f4a5ba13d3a6af4c294a357",
+      "pool_size": 49,
+      "original_prediction_npz_sha256": "ef0c0aed7538208077968a6e1c792cafba6de5363c19c1d7c1248b09b716843c",
+      "references": [
+        "cashew/Data/Images/Normal/243.JPG",
+        "cashew/Data/Images/Normal/116.JPG",
+        "cashew/Data/Images/Normal/100.JPG",
+        "cashew/Data/Images/Normal/192.JPG"
+      ]
+    },
+    {
+      "image": "chewinggum/Data/Images/Normal/352.JPG",
+      "class_name": "chewinggum",
+      "group": "FP",
+      "label": 0,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "06062ae1a01fbc0637480c1068e6d25c70279a2c4f7efa58a394ad0aa0da9135",
+      "pool_size": 6,
+      "original_prediction_npz_sha256": "a867625db0da3768036f327a706cb379e3540392ca5bc649c423f493db386902",
+      "references": [
+        "chewinggum/Data/Images/Normal/205.JPG",
+        "chewinggum/Data/Images/Normal/372.JPG",
+        "chewinggum/Data/Images/Normal/072.JPG",
+        "chewinggum/Data/Images/Normal/277.JPG"
+      ]
+    },
+    {
+      "image": "chewinggum/Data/Images/Anomaly/033.JPG",
+      "class_name": "chewinggum",
+      "group": "FN",
+      "label": 1,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "chewinggum/Data/Masks/Anomaly/033.png",
+      "selection_hash": "0a844382a14da09ba03d3b381c9d057afd081bddffa4e4f3e69c3ae43189255a",
+      "pool_size": 3,
+      "original_prediction_npz_sha256": "dfa8708c314924b9a7e11252a698a1cd2797cc08e75ba96eb5842a3d24f085a1",
+      "references": [
+        "chewinggum/Data/Images/Normal/205.JPG",
+        "chewinggum/Data/Images/Normal/372.JPG",
+        "chewinggum/Data/Images/Normal/072.JPG",
+        "chewinggum/Data/Images/Normal/277.JPG"
+      ]
+    },
+    {
+      "image": "chewinggum/Data/Images/Anomaly/066.JPG",
+      "class_name": "chewinggum",
+      "group": "TP",
+      "label": 1,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "chewinggum/Data/Masks/Anomaly/066.png",
+      "selection_hash": "0367593b6b53cd7c7c4f003acb5738679987af1ba39123ab603e2d8837f590be",
+      "pool_size": 97,
+      "original_prediction_npz_sha256": "41d7c10d4896101cde90cc47667d5411d5cc5c425dc84ea481f48ade540fd793",
+      "references": [
+        "chewinggum/Data/Images/Normal/205.JPG",
+        "chewinggum/Data/Images/Normal/372.JPG",
+        "chewinggum/Data/Images/Normal/072.JPG",
+        "chewinggum/Data/Images/Normal/277.JPG"
+      ]
+    },
+    {
+      "image": "chewinggum/Data/Images/Normal/244.JPG",
+      "class_name": "chewinggum",
+      "group": "TN",
+      "label": 0,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "087c49273116abb5e015369684efaf289c29a9928373429ed31a142e54fcd69c",
+      "pool_size": 44,
+      "original_prediction_npz_sha256": "fced452b766c32aa294f8c7f182ae0aa56ac0b28f7b063c6b40c31097f94cd59",
+      "references": [
+        "chewinggum/Data/Images/Normal/205.JPG",
+        "chewinggum/Data/Images/Normal/372.JPG",
+        "chewinggum/Data/Images/Normal/072.JPG",
+        "chewinggum/Data/Images/Normal/277.JPG"
+      ]
+    },
+    {
+      "image": "fryum/Data/Images/Normal/337.JPG",
+      "class_name": "fryum",
+      "group": "FP",
+      "label": 0,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "e24bf7f8dc81efac911023e85c6cac194d962c1cf76c8f346345ed87fcbb741c",
+      "pool_size": 1,
+      "original_prediction_npz_sha256": "ce498745dc60fb817b3c874ac1633c65c25d6294f65d2046d517ab5e87997a98",
+      "references": [
+        "fryum/Data/Images/Normal/336.JPG",
+        "fryum/Data/Images/Normal/107.JPG",
+        "fryum/Data/Images/Normal/419.JPG",
+        "fryum/Data/Images/Normal/204.JPG"
+      ]
+    },
+    {
+      "image": "fryum/Data/Images/Anomaly/060.JPG",
+      "class_name": "fryum",
+      "group": "FN",
+      "label": 1,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "fryum/Data/Masks/Anomaly/060.png",
+      "selection_hash": "27b48e9ee4fef9034d4069651c0dea3cbb945a1b8be6daaa35f279e333394be6",
+      "pool_size": 14,
+      "original_prediction_npz_sha256": "24f2048cff050ba48578893eed3b9338295b53bf468182face9abcabd3640184",
+      "references": [
+        "fryum/Data/Images/Normal/336.JPG",
+        "fryum/Data/Images/Normal/107.JPG",
+        "fryum/Data/Images/Normal/419.JPG",
+        "fryum/Data/Images/Normal/204.JPG"
+      ]
+    },
+    {
+      "image": "fryum/Data/Images/Anomaly/063.JPG",
+      "class_name": "fryum",
+      "group": "TP",
+      "label": 1,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "fryum/Data/Masks/Anomaly/063.png",
+      "selection_hash": "0088aa6ebb468c8591f1dcadd10ee41644629a1852f82a67be933afb2cd81c6f",
+      "pool_size": 86,
+      "original_prediction_npz_sha256": "af4f50ed62aa17c2b672deda79729b7c87f6357d34b41dfec57692c217742b4c",
+      "references": [
+        "fryum/Data/Images/Normal/336.JPG",
+        "fryum/Data/Images/Normal/107.JPG",
+        "fryum/Data/Images/Normal/419.JPG",
+        "fryum/Data/Images/Normal/204.JPG"
+      ]
+    },
+    {
+      "image": "fryum/Data/Images/Normal/342.JPG",
+      "class_name": "fryum",
+      "group": "TN",
+      "label": 0,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "013b5b06ddc264f08b67f8a2d3e771bd0a51827179216cac5a29c0571ba13ec5",
+      "pool_size": 49,
+      "original_prediction_npz_sha256": "2c4968aebf9caf861fd6516335d2be63f07e6b4255fe7e644a4b2a727dcd6b8e",
+      "references": [
+        "fryum/Data/Images/Normal/336.JPG",
+        "fryum/Data/Images/Normal/107.JPG",
+        "fryum/Data/Images/Normal/419.JPG",
+        "fryum/Data/Images/Normal/204.JPG"
+      ]
+    },
+    {
+      "image": "pipe_fryum/Data/Images/Normal/400.JPG",
+      "class_name": "pipe_fryum",
+      "group": "FP",
+      "label": 0,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "0c990a0ef92e3c2bef1d90b8945eed25252c268646e62c402b140b0e356a1243",
+      "pool_size": 6,
+      "original_prediction_npz_sha256": "fc2b360164305f614f10fa85219f3108487bddcebcb5fb0388140c294537b148",
+      "references": [
+        "pipe_fryum/Data/Images/Normal/457.JPG",
+        "pipe_fryum/Data/Images/Normal/300.JPG",
+        "pipe_fryum/Data/Images/Normal/103.JPG",
+        "pipe_fryum/Data/Images/Normal/381.JPG"
+      ]
+    },
+    {
+      "image": "pipe_fryum/Data/Images/Anomaly/027.JPG",
+      "class_name": "pipe_fryum",
+      "group": "FN",
+      "label": 1,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/027.png",
+      "selection_hash": "75d2e16afb6f12c7128e02eeb9b64b90e921d6aab10a5f9ba2e69f0c6c97c5aa",
+      "pool_size": 1,
+      "original_prediction_npz_sha256": "7669fc039ee223783dc817ab5183388591ac8a3bc61a4ec421940f88e8a1f8b6",
+      "references": [
+        "pipe_fryum/Data/Images/Normal/457.JPG",
+        "pipe_fryum/Data/Images/Normal/300.JPG",
+        "pipe_fryum/Data/Images/Normal/103.JPG",
+        "pipe_fryum/Data/Images/Normal/381.JPG"
+      ]
+    },
+    {
+      "image": "pipe_fryum/Data/Images/Anomaly/061.JPG",
+      "class_name": "pipe_fryum",
+      "group": "TP",
+      "label": 1,
+      "AD_P_decision": 1,
+      "configuration": "ad_common448_k4_s17",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/061.png",
+      "selection_hash": "028369f57d75ebb8ad2b14c4b23c28b557add83cb19d8fe299d13063cc674cec",
+      "pool_size": 99,
+      "original_prediction_npz_sha256": "9a4290cdc4777c5839a6cc926cda196fc96b6589f897f06372c5748318cb3006",
+      "references": [
+        "pipe_fryum/Data/Images/Normal/457.JPG",
+        "pipe_fryum/Data/Images/Normal/300.JPG",
+        "pipe_fryum/Data/Images/Normal/103.JPG",
+        "pipe_fryum/Data/Images/Normal/381.JPG"
+      ]
+    },
+    {
+      "image": "pipe_fryum/Data/Images/Normal/148.JPG",
+      "class_name": "pipe_fryum",
+      "group": "TN",
+      "label": 0,
+      "AD_P_decision": 0,
+      "configuration": "ad_common448_k4_s17",
+      "mask": null,
+      "selection_hash": "1b49abcecf07d862e2129fb59694da9d8193f725d5539070218a3d6918ab2de9",
+      "pool_size": 44,
+      "original_prediction_npz_sha256": "8f99ad33838ffe6c36ad68b23387133650ea323b0423162409c8c5aa86372f5c",
+      "references": [
+        "pipe_fryum/Data/Images/Normal/457.JPG",
+        "pipe_fryum/Data/Images/Normal/300.JPG",
+        "pipe_fryum/Data/Images/Normal/103.JPG",
+        "pipe_fryum/Data/Images/Normal/381.JPG"
+      ]
+    }
+  ],
+  "missing_groups": []
+}
