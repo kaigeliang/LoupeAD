@@ -15,7 +15,7 @@
 |---|---|
 | 六类 P1/P2 结果与报告素材 | [REPORT_READY](research/outputs/course_p1p2/REPORT_READY.md) / [复现](docs/COURSE_REPRODUCTION.md) |
 | P3 各轮结果、停止结论与复现入口 | [TASKPLAN 实验索引](TASKPLAN.md#实验索引) |
-| 当前 DPM 设计与固定执行协议 | [设计](docs/P3_DEFECT_PRESERVING_METRIC_PLAN.md) / [执行](docs/P3_DPM_EXECUTION.md) / [复现](docs/P3_DPM_REPRODUCTION.md) |
+| DPM 结果、设计与固定执行协议 | [结果](research/outputs/course_p3_dpm_v1/RUN_CONCLUSION.md) / [设计](docs/P3_DEFECT_PRESERVING_METRIC_PLAN.md) / [执行](docs/P3_DPM_EXECUTION.md) / [复现](docs/P3_DPM_REPRODUCTION.md) |
 | 文献与证据 | [基础综述](research/outputs/literature_review/README.md) / [扩展综述](research/outputs/literature_review/extended_review.md) / [证据台账](research/outputs/literature_review/evidence_ledger.csv) |
 | 范围决策与历史记录 | [决策索引](docs/DECISIONS.md) / [文档整理前快照](research/archive/20261023-doc-navigation/README.md) |
 | Git 分支历史 | [分支归档记录](docs/BRANCH_ARCHIVE_20261022.md) |

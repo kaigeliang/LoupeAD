@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-更新：2026-10-23。这里是项目当前状态的唯一维护入口；成员分工和 GitHub 规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。状态来自已有仓库记录；本次文档整理没有核对服务器实时进程，也没有启动新实验。运行进度必须按负责人最新回执更新。
+更新：2026-10-23。这里是项目当前状态的唯一维护入口；成员分工和 GitHub 规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。D050状态已由负责人依据服务器退出记录、模型哈希和独立结果重建核对；其他任务保持各负责人记录，不推断额外实验已运行。
 
 ## 当前工作
 
 | 工作 | 状态 | 负责人 / 下一步 |
 |---|---|---|
-| DPM D050 | RUNNING_S0；identity 数值检查修复后已恢复 | A：沿下方原授权和检查点继续，按阶段门槛交付完整结果 |
+| DPM D050 | COMPLETE_DIAGNOSTIC / NO_GO；谱范数审计FAIL | A：已完成固定S0和独立标量重建，按门槛停止；[完整结论](research/outputs/course_p3_dpm_v1/RUN_CONCLUSION.md) |
 | VisA 十二类数据/协议 | PLANNED | B：独立分支做 manifest、历史暴露、正常池分离和 CPU 检查；A 复核 |
 | VisA 新增六类 P1/P2 | NOT_RUN | B：协议通过后补齐基线；旧六类仅在源码/配置/输入一致时复用 |
 | VisA 十二类 P3 | PLANNED | A：先确定冻结候选和关键对照；不把尚未通过资格的 DPM 预定为主方法 |
@@ -15,7 +15,7 @@
 
 ## 最近待办
 
-1. A 核对 DPM 回执和 GPU/自动推送归属，继续当前固定阶段；不因新成员接入重复启动。
+1. A/B 复核DPM完整负结果及实现局限；S1/S2/S3未运行，不重启当前版本或将其预定为扩类方法。
 2. B 同步最新 origin/dev，从 `data/visa12-protocol` 开始；先核对数据位置/权限，缺项单列，不虚构审计完成。
 3. B 提交十二类协议 PR，A 复核后安排新增六类基线的 GPU 时段；AD 2 的 CPU 准备可穿插进行。
 4. A 根据完整已有证据确定 P3 扩类候选；结果分别列原六类、新增六类及十二类，保留种子/类别和成本。
@@ -25,15 +25,15 @@
 
 ## D050：DPM执行授权（2026-10-23）
 
-用户授权实现D049，使用GPU先完成正常/未见合成S0，通过后六类三seed八臂，达标后新扰动及384正常审计；允许使用全部空闲显存。独立course_p3_dpm_v1，先冻结实现、normal来源/生成器和固定步数，不能读取真实test选参数。40训练+10源留出属于原50fit的用途调整，另50threshold独立。S0失败即停止后续阶段，但完整报告S0所有预定配置；不把未运行的真实八臂报告为完成。旧结果、report/、writing保持。已完成实现、7项测试、输入与批量特征核验、合成案例查看，S0六学习臂固定1000步训练进行中；真实八臂尚未运行。执行细化见docs/P3_DPM_EXECUTION.md。
+用户授权实现D049，使用GPU先完成正常/未见合成S0，通过后六类三seed八臂，达标后新扰动及384正常审计；允许使用全部空闲显存。独立course_p3_dpm_v1，先冻结实现、normal来源/生成器和固定步数，不能读取真实test选参数。40训练+10源留出属于原50fit的用途调整，另50threshold独立。S0失败即停止后续阶段，但完整报告S0所有预定配置；不把未运行的真实八臂报告为完成。旧结果、report/、writing保持。已完成实现、7项测试、输入与批量特征核验、合成案例查看及全部固定S0训练/评价；真实八臂按S0门槛未运行。执行细化见docs/P3_DPM_EXECUTION.md。
 
-### D050持续执行检查点
+### D050最终检查点
 
-截至本次实时核验，candle 三个 seed 的六臂各1000步均完成，checkpoint SHA 保持。切换 capsules 时旧 identity 标准化绝对容差触发退出；保留失败日志和原源码后，完成六类三个seed、900次正常图重放：原/选中参考后端差为0，原生距离最大差9.48e-6、特征最大差1.61e-5，均通过既有2e-5检查。5次标准化误差超出旧2e-4，仅修复 identity 检查为实际原生误差经固定IQR传播的界，并逐图复核独立重放；科学定义/门槛/步数不变，丢弃更新0。见[修复回执](research/outputs/course_p3_dpm_v1/identity_guard_resume.json)与[复现说明](docs/P3_DPM_REPRODUCTION.md)。
+18个类别×seed配置、108个适配器均完成1000步；126行指标、30,240行合成读出、12,600行正常分数的独立重建通过。固定资格仅3/6类通过，S0为NO_GO；其中三类因identity标准化q90非正而比值不可辨识，不能等同真实性能恶化。另8/108个谱范数超过原0.250001检查界（最大0.250001779155），原审计FAIL保留，未放宽界或改模型。最终身份为 **COMPLETE_DIAGNOSTIC / NO_GO / CONSTRAINT_AUDIT_FAILED**，不是全部实现合规。
 
-当前由 `resume_p3_dpm_identity.py` 接续，训练PID822350已进入capsules_17，日志 `train_identity.log`；后续完整训练→S0评价→独立审计仍自动顺序执行。最终以 `s0_selected_exit.json` 和18份training回执为准，不能仅凭PID或进度判完成。已完成3/18配置，S0结论和真实S1均尚未产生。
+M5相对identity正常误报13→14/360、copy合成漏检197→193/2880；相对普通一致性M7误报相同、仅少2次合成漏检，区间跨0，未建立核心配对贡献。真实S1八臂、新扰动S2、384正常审计S3均为NOT_RUN_S0_GATE_FAILED，无真实AUROC/Pixel AP结论。
 
-本线程每15分钟heartbeat id=dpm（DPM 完成与结果核验）负责后续检查、必要工程修复、条件性S1/S2/S3及最终完整结果。正常训练不重复通知；全部结果核验并提交推送dev后停用。若S0失败，交付完整S0负结果且S1/S2/S3明确未运行。S1脚本已准备，只完成导入和门槛拒绝检查；GO后仍需正常数值核验再封存真实分数。TAI四卡正在同步训练，当前不在那里启动任务。保持冻结源、旧输出、report及writing不变。
+[完整结论](research/outputs/course_p3_dpm_v1/RUN_CONCLUSION.md) / [七臂及逐类seed表](research/outputs/course_p3_dpm_v1/README.md) / [独立重建](research/outputs/course_p3_dpm_v1/independent_S0_audit.json) / [谱约束失败](research/outputs/course_p3_dpm_v1/S0_constraint_audit.json) / [完成回执](research/outputs/course_p3_dpm_v1/completion_receipt.json)。原identity修复与调度无损接续、原最终审计失败、模型和日志均保留，见复现说明。最终结果推送并交付后删除本线程dpm heartbeat；不因已有失败结果启动S1或追加调参。
 
 
 ## 实验索引
@@ -49,6 +49,7 @@
 | 后续方向诊断 D041 | DONE_DIAGNOSTIC，无新候选效果 | [证据](research/outputs/p3_direction_d041/README.md) |
 | A–F 筛选 D043 | DONE_VERIFIED；A 有收益及误报/成本代价 | [结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) / [复现](docs/P3_AF_REPRODUCTION.md) |
 | RHPM D046 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md) / [复现](docs/P3_RHPM_REPRODUCTION.md) |
+| DPM D050 | S0诊断完成 / NO_GO；谱约束审计FAIL，S1/S2/S3未运行 | [结论](research/outputs/course_p3_dpm_v1/RUN_CONCLUSION.md) / [结果](research/outputs/course_p3_dpm_v1/README.md) / [复现](docs/P3_DPM_REPRODUCTION.md) |
 | RDR D048 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md) / [复现](docs/P3_RDR_REPRODUCTION.md) |
 | E-mean 校准扩量 | DEFERRED / NOT_RUN | [冻结预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md) |
 | AnyUp D027 pilot | 当前接法开发集 NO_GO，不泛化为所有上采样 | [结果](research/outputs/ad_upsampling_d027/README.md) |
