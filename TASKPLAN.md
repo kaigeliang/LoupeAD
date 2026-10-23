@@ -27,7 +27,7 @@
 | `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断、#3 数据审计、#4 基线实现/恢复修复及 #5 裁块研究交接 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
 | `exp/visa12-baselines` | B 的实验仍在运行；PR #4 已合入，远端分支保留供后续结果交付 | 服务器保持 `43b8a2d` 不更新；完整结果另行核验交付，负责人不再使用后清理分支 |
 | `research/crop-boundary-handoff` | PR #5 已合并；原分支仅保留交接引用，确认负责人不再使用后清理 | B已在独立分支接续并正常同步dev，不动原交接分支 |
-| `research/crop-boundary-b` | B本机独立clone；起点`e0635e6`，已正常merge最新dev `9da75a1` | CPU审计、B1/B2结果和重建静态适配；PR→dev由A复核；服务器baseline未操作 |
+| `research/crop-boundary-b` | B：[Draft PR #6](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/6) → dev；本机起点`e0635e6`，规则冻结`6c9f99d`，已正常merge dev `9da75a1` | CPU审计、B1/B2结果和重建静态适配已push；A复核NO_GO/缺项；服务器baseline未操作 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
