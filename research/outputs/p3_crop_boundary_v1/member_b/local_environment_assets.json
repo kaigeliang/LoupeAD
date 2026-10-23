@@ -1,0 +1,3813 @@
+{
+  "evidence_id": "CBB-LOCAL-001",
+  "evidence_type": "OUR_EXPERIMENT",
+  "verification_status": "VERIFIED",
+  "utc": "2026-10-23T13:03:50.284065+00:00",
+  "source_sha256": "5d0930d6943e4e0996c6ca9f5200a4fce7c4836d8c4f2727fda116e89d43ad0b",
+  "handoff_commit": "e0635e6f9d33eff81086d9a40507fd5ec0766f2c",
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.11.9 (v3.11.9:de54cf5be3, Apr  2 2024, 07:12:50) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "executable": "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+    "versions": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "Pillow": "12.2.0",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "opencv-python": "4.13.0.92",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": null,
+      "faiss-cpu": null,
+      "pytest": "9.1.1"
+    },
+    "hardware": {
+      "exit_code": 0,
+      "stdout": "34359738368\n10\nMac17,2",
+      "stderr": ""
+    },
+    "displays": {
+      "exit_code": 0,
+      "stdout": "Graphics/Displays:\n\n    Apple M5:\n\n      Chipset Model: Apple M5\n      Type: GPU\n      Bus: Built-In\n      Total Number of Cores: 10\n      Vendor: Apple (0x106b)\n      Metal Support: Metal 4\n      Displays:\n        Color LCD:\n          Display Type: Built-in Liquid Retina XDR Display\n          Resolution: 3024 x 1964 Retina\n          Main Display: Yes\n          Mirror: Off\n          Online: Yes\n          Automatically Adjust Brightness: Yes\n          Connection Type: Internal\n        BenQ RD280UA:\n          Resolution: 3840 x 2560\n          UI Looks like: 1920 x 1280 @ 60.00Hz\n          Mirror: Off\n          Online: Yes\n          Rotation: Supported",
+      "stderr": ""
+    },
+    "disk_free_bytes": 549651066880,
+    "torch_cuda_compiled": null,
+    "cuda_available": false,
+    "mps_built": true,
+    "mps_available": true,
+    "nvidia_smi": null,
+    "nvcc": null
+  },
+  "bundle": {
+    "path": "/private/tmp/aiaa3201-crop-boundary-b/cache/crop_boundary_assets/bundle.tar.gz",
+    "bytes": 155802045,
+    "sha256": "3fcf120a07c38950965f080be99017870996ab2a07ef51a44441a6b3a8100f03"
+  },
+  "assets_root": "/private/tmp/aiaa3201-crop-boundary-b/cache/crop_boundary_assets/diagnostic",
+  "rgb_files_verified_and_decoded": 534,
+  "class_counts": {
+    "capsules": 272,
+    "chewinggum": 262
+  },
+  "shape_counts": {
+    "1500x1000": 272,
+    "1342x1118": 262
+  },
+  "export_auxiliary_hashes": {
+    "chewinggum_clean_keep.npz": "4614eb52354ca5b3868796b98d548d956f8b300a8334b5161b679e6cbc5bff05",
+    "selected_index.json": "dc64c14035743c2bf661413e8b095508ec41c349e9d7885a33b160ffc615d109",
+    "hotspot_metrics.csv": "b592ad57e220bd7110ae87673fd0dab59e1a58c324630976de7928555906c915",
+    "selected_rawmaps.npz": "3a8b3f680b3e52c2c32a66e47ab00fa743537651c2b47d1a094bb7adb4bf9c7c",
+    "manifest.json": "f0a68d63e8bf23aa3dab3ad69f80ff14a441b34ac936a66bcd8ede2631e29c27",
+    "capsules_clean_keep.npz": "b1aa2e870ee9399815331d1a2d4465aa9b616a3699242999ceabed7d68d0a4ea"
+  },
+  "rgb_inventory": [
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/000.JPG",
+      "bytes": 239946,
+      "sha256": "c7e81efefcdb31b22bf6087ad74575446013eb2f3925c0e3265d467a2caaad7c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/001.JPG",
+      "bytes": 252601,
+      "sha256": "76dd4a2f47089db32cc3c386be0efcdeb48c8b1858512a4272d698ccbb6e9d1c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/002.JPG",
+      "bytes": 246334,
+      "sha256": "0915d84bc965a23aa6b25ee1ab5c625164a810c8d74d13f21efe30a2fa495247",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/003.JPG",
+      "bytes": 237540,
+      "sha256": "331958377f275154a5399966ecc536fd4304b619a68ee483b9cfb332eab2d6cd",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/004.JPG",
+      "bytes": 241766,
+      "sha256": "ef6c0b8b14447ca8e1ae5b1b51ff1543d406a8c80549f432c4b08a5dece865c2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/005.JPG",
+      "bytes": 234610,
+      "sha256": "346bfc5d4b32ab6a9632da37a7f01b6219fe57380a4044061cf5c90e38e49108",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/006.JPG",
+      "bytes": 245612,
+      "sha256": "1f6ec527fd0bfd2c7e3bf7777d631e27fa7859f4cb66289aa8c71579930c51ba",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/007.JPG",
+      "bytes": 249125,
+      "sha256": "6f1a7111cd50319b49acb816e003510d874ed635d985c06f6a7e4dfb15634c3f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/008.JPG",
+      "bytes": 230076,
+      "sha256": "c15544699cdf81bd9a368d057608600fe81b02051181280ecdc739313a657406",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/009.JPG",
+      "bytes": 237573,
+      "sha256": "4375fdeea646b9587119cff1a0cd9418d83eaa33a703f93f07fc3d6955ce8501",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/010.JPG",
+      "bytes": 253002,
+      "sha256": "23b383e42c111073db810a753681b898ee65a23629966e9caaafc0ab09a63175",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/011.JPG",
+      "bytes": 244937,
+      "sha256": "f39b09d8462fd721cb696b8a9456ac220c140d0245c8036e58e8a56f90cc46ae",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/012.JPG",
+      "bytes": 237791,
+      "sha256": "b2b441e65c25ba93a679fada3d6d5a6b23ab34c6eeb1350aed71320254ad1412",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/013.JPG",
+      "bytes": 236737,
+      "sha256": "8fcbc279c06651fd0932058a46b49495dbc1b9df6fb8d17997f0bf0289a23a1e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/014.JPG",
+      "bytes": 253524,
+      "sha256": "5c7383ecac2b11abef39f3d7b6f6869c61a01d6b4d78a59aa0b0a7f5beb0ff82",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/015.JPG",
+      "bytes": 237567,
+      "sha256": "a6fad688d6836629503c33155726186405bcdb8ddf78e1e1c91e4d4cb69498b0",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/016.JPG",
+      "bytes": 244277,
+      "sha256": "40f05bf3d8cc92d8407f179e431cfff67e0a8024be01deea2075795dffd4cfd2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/017.JPG",
+      "bytes": 232328,
+      "sha256": "4a7e36eeec1866061f88fddcab1592bba11ee54f5e5d9a228f88831733bbf3b7",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/018.JPG",
+      "bytes": 234837,
+      "sha256": "12a23cd8a5118870d1a1663b34697aba00e6c06661b5e9bd05a481bfa2bee8a7",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/019.JPG",
+      "bytes": 254687,
+      "sha256": "094f90fda64be342bd38b8e43d8aeea5e7a6b02d266e5e41cfc8a448d62c0c01",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/020.JPG",
+      "bytes": 250103,
+      "sha256": "275532f2cbe28d92bf32b925602c174d56af798ce6963bcfa1fbc913f8cdf80e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/021.JPG",
+      "bytes": 243824,
+      "sha256": "13f43715cc4b07259b601c4a74a8af5a821ed55d5d4b62c0da93b8dfecc8fa5c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/022.JPG",
+      "bytes": 233035,
+      "sha256": "5da525a2fe0324f3a0905ae1bdc12b62347b703d8381ea40731ecf3835f578c2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/023.JPG",
+      "bytes": 238767,
+      "sha256": "9f6e79263e9be5b417221cd142d58377655fe4bcc2c97698d9e0167ad76340ea",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/024.JPG",
+      "bytes": 244261,
+      "sha256": "739ecf2c8cf2fd40a9df57d9186c8219b43c9881850bb76064f074b1b27d679c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/025.JPG",
+      "bytes": 230401,
+      "sha256": "00bba28d1061cdd0d886838edb2a0ea5035311406172cb0f4bad63d5d09b5248",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/026.JPG",
+      "bytes": 242956,
+      "sha256": "35cb43650e44dbaa2814e61d661ba35633be8872d27e1120cf1e2544ac07af8e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/027.JPG",
+      "bytes": 233615,
+      "sha256": "14e6beb9c3affbe2b282ec00eb1a0c01c98585b2581bc7d21bf8a693116c92e0",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/028.JPG",
+      "bytes": 248294,
+      "sha256": "37b50385e68acff20b0e374810b25e66561e50cbfd9a00dad3e050aebba47837",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/029.JPG",
+      "bytes": 250579,
+      "sha256": "588533c0f13ff59f2f955428527de165373afcebf11b164b004f984ea1bd845d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/030.JPG",
+      "bytes": 247242,
+      "sha256": "ff763ee3a3c247dd0d2f32f0badc30e3a2d50de8e68472263c07db2ced971c33",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/031.JPG",
+      "bytes": 246146,
+      "sha256": "ef710c089e5b07763e0f90bee9c7fb04d8b49b5c575e0077ad8d5737b6e67fd5",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/032.JPG",
+      "bytes": 236058,
+      "sha256": "ba1ee75364a775c80741ed5da128808a1ba25a7748a88a0448b828e1a9652877",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/033.JPG",
+      "bytes": 246433,
+      "sha256": "4d4ffbf45fe49281e541ed9077f17009b1365b15977ce118bd7d0f958115b180",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/034.JPG",
+      "bytes": 253219,
+      "sha256": "d42e14742264bb9e9393ae9044aac2fb325c03fd35e9846faad7f63d865e825c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/035.JPG",
+      "bytes": 249590,
+      "sha256": "78c0678463ccbbb28f078b5d1a95e95f40e229ff042d3592310bcb5e6cbcc7a8",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/036.JPG",
+      "bytes": 240522,
+      "sha256": "4d58027b5b90c8888d4c872f1dcde7a53063f26d71af1654d46395aab1e3fdc1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/037.JPG",
+      "bytes": 233037,
+      "sha256": "477326dc4d161a22010c257bccf3354ce4ae63e6165c436708f2374821eabc6e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/038.JPG",
+      "bytes": 246452,
+      "sha256": "23110f3f90c401597b6d7e359a7752838384329020e749a3477e0f4c19674a25",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/039.JPG",
+      "bytes": 254788,
+      "sha256": "6373c2b23bd6201d4f0762ac4b4f2746542271c2d5a7ab4607d9713f878437ea",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/040.JPG",
+      "bytes": 242361,
+      "sha256": "a9517e77449b0b3a8e3737e2ebf7ad4873529ef302c53260becd173b8f6968d8",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/041.JPG",
+      "bytes": 253748,
+      "sha256": "59916f127c25aeeb12f0e5b94360bd776b7491589324234ef310ca4ef490a4dc",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/042.JPG",
+      "bytes": 239249,
+      "sha256": "5f9c75be1743300818db171ece0128c3a37b8d1ca2546f7bc603f5814e1d6beb",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/043.JPG",
+      "bytes": 242459,
+      "sha256": "c767485985d70abe07c42d3aa49b7a31050e62f78f11b02d9155137b1cada759",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/044.JPG",
+      "bytes": 246237,
+      "sha256": "be23570070a7a65a3dfadecdf98b4bfe20be58484fbc5dcce8e975dc8a0c4b2b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/045.JPG",
+      "bytes": 250275,
+      "sha256": "6d2f67dc7cc17c79172550dc6fb84b80757cee712d70f65fa6e4dc2a78f0169c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/046.JPG",
+      "bytes": 247690,
+      "sha256": "9462d9ad0e7ecbbca7d97a629e6d14d217cd743c967b32a0ceb0fb6197d776fa",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/047.JPG",
+      "bytes": 231893,
+      "sha256": "ed621b3292e0326458d71de5ac7b624c1b14f254ea05baf4fb3e2f8b89f2c957",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/048.JPG",
+      "bytes": 239336,
+      "sha256": "7b1df57f25011aaaccc56911509223876ccdb6cfba6270ac28ef3e6d62953c21",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/049.JPG",
+      "bytes": 277414,
+      "sha256": "99fc0acd5a3daed14b5f5b9a9eeaa98a1db6408198fcfce1627cf284cd6a48dc",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/050.JPG",
+      "bytes": 187296,
+      "sha256": "6614ef2928b01223b464c239a93f4916b811705ba925b6f95ef4e0b8af5d0b25",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/051.JPG",
+      "bytes": 260501,
+      "sha256": "4b5bc576fa6609ec503eb65e290426669eb09a5dcf41f0ca24118057b6fda38c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/052.JPG",
+      "bytes": 256122,
+      "sha256": "e93de2b43fc2282467c1628ec1eaad604da8b2d1620ab9d232a644c0b06408a1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/053.JPG",
+      "bytes": 268059,
+      "sha256": "af38242ba24b20e9045993eb9c121e0bb57cf63fe8504fcd2eced715e147a800",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/054.JPG",
+      "bytes": 238292,
+      "sha256": "abc2970a2fd4a34c56a9a1f7b3ca801cbcb112cc7dbb8fc9f51a1b34f38aae05",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/055.JPG",
+      "bytes": 262686,
+      "sha256": "06ff4d2a60a8e57c7781117977eac56f7a4ffb972b81ff6629ed8f27adf1579c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/056.JPG",
+      "bytes": 248885,
+      "sha256": "b04a27e2687de5cc064b577c418b5b120a4c8bc008a1f458a28aa5d3d9fe459e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/057.JPG",
+      "bytes": 227593,
+      "sha256": "4efb10990752e9d977868622ac32900c5b8e0665da3215b34046375508c22916",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/058.JPG",
+      "bytes": 232495,
+      "sha256": "5ef3aafc7e9b071d297fdd1acbbcb0fa2f7471fe21d7919f5ad462af74ab17c6",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/059.JPG",
+      "bytes": 234444,
+      "sha256": "2fa0865fc5ac79efb3c88371d54ae25730691b034e660a91bbf0ed950012d214",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/060.JPG",
+      "bytes": 264871,
+      "sha256": "77a9eaaa87bb50b557867fef7aa7269ec4e85d9ea0b54b06e85ca69f996c79c3",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/061.JPG",
+      "bytes": 259043,
+      "sha256": "38c15fd3a362fb4b3418fb8e2a03411456b629a86c54513684a21bda4683a67e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/062.JPG",
+      "bytes": 263482,
+      "sha256": "29e84c1b22952c55ce0fed2cf5fd6443f208ee512e00b8d579c832c70ec37653",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/063.JPG",
+      "bytes": 261112,
+      "sha256": "e7d8c88a62302a82fb47198517011d6bb32e3fa3f14651f5b986daae9ea74f3a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/064.JPG",
+      "bytes": 267036,
+      "sha256": "15a1c80ccbaa75008975068a8c446e72afedffd0da5147a561bc02090abb3401",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/065.JPG",
+      "bytes": 257385,
+      "sha256": "b187f63252dae6f092717e726f4cea868e6e953ab8e940cf31f9e939ce394a3d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/066.JPG",
+      "bytes": 262348,
+      "sha256": "c0327d7b78707d85a747b2e98c0ae3b40b7409153376cf8bc78ecedde5825723",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/067.JPG",
+      "bytes": 270795,
+      "sha256": "3c5da00df0014d0b27b53bc3032326a0051db3d8a306b0537d9666da6dbd9bdd",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/068.JPG",
+      "bytes": 304797,
+      "sha256": "61d7916813999df6043a73a62ebeef1685c65d83f54a329ff42a9830896beb67",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/069.JPG",
+      "bytes": 231036,
+      "sha256": "6ab09dd08c87a5ff2eee97b1076b2a957f5d9b65582eb6805979f8a598dd9c13",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/070.JPG",
+      "bytes": 262680,
+      "sha256": "9d8ad2e2898abbd3283b541b0b8dfcc7c24994d0922f3c56d3acf9322e9ee0f2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/071.JPG",
+      "bytes": 270640,
+      "sha256": "6f28513e3dd8069baafd338e4f0af276d1dfd462f3ab659d48f798a82d2a599e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/072.JPG",
+      "bytes": 273838,
+      "sha256": "6bea7a677e3c5e56d56036157a8b3ba41f6b2efbcc15ce93f684189132e4d3fc",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/073.JPG",
+      "bytes": 267163,
+      "sha256": "0d893a967f30bedac4ad6002562c1a654dca879f7afef9122c1ea7f465cecbe9",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/074.JPG",
+      "bytes": 265568,
+      "sha256": "7db1d4238ebff533bc79c1d87054b0754e0639a0e6880b40708f61fb4902d2a1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/075.JPG",
+      "bytes": 261459,
+      "sha256": "1ee79ebe1aec99b7105dad329ec84f26fb62e7707fd9327a3fbe4594a9659215",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/076.JPG",
+      "bytes": 267764,
+      "sha256": "b2be8c55a6dfdd7aeba2c80b8047c61191fd1144592298e12e0b591668ad6b6a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/077.JPG",
+      "bytes": 278827,
+      "sha256": "78ca6ff1e4287b30b73565e4dbec4f256b20789845377e61706f0769d858f9a8",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/078.JPG",
+      "bytes": 272382,
+      "sha256": "b3c1b1fedf36d02400870262131441de04d23a29b241cf20a8f0a85ac8c1b1b6",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/079.JPG",
+      "bytes": 257051,
+      "sha256": "93e28352764cb141dc3334e329545159679327e7ac0bd2747fe7f4e01163ba74",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/080.JPG",
+      "bytes": 258465,
+      "sha256": "f036a5bda334fa194f7d1d5d111d2e35891c2af1949bd1deff40b55fa10aa0c4",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/081.JPG",
+      "bytes": 267793,
+      "sha256": "4f22c697b3483a9344e5561816fc52411a6840095874ac29d8c03171de70352d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/082.JPG",
+      "bytes": 274000,
+      "sha256": "020cea550724ee8f140f82c2f81ba057243a619fd64e0273f243dd8a35dcd90f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/083.JPG",
+      "bytes": 206764,
+      "sha256": "af8c3e826281c71ed827439badc3bc81fd9c3af8ad66e2da4be98c167be9e722",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/084.JPG",
+      "bytes": 268190,
+      "sha256": "15e81fff9b11c9956d404faa5bfd506a15b00ea6c7bf87d4be1cd79677240e3d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/085.JPG",
+      "bytes": 244603,
+      "sha256": "ff810da5c6c696a2f42239db2742c9d2513bd8c2654a0f7c2ed230735728037d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/086.JPG",
+      "bytes": 235671,
+      "sha256": "d12967391cce5638f33f916f4ae4af44bf85b96ca7071d9a42152716094f007b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/087.JPG",
+      "bytes": 241965,
+      "sha256": "a6273f99e167646bf0ff921906bb039bd2eaaee6d8f8875e22c43239e32308d4",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/088.JPG",
+      "bytes": 252438,
+      "sha256": "000c61ee91bad1f9336c0fb88eb56996fb5d4cfb18c6e99d38744c864936db6e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/089.JPG",
+      "bytes": 246424,
+      "sha256": "1cb3d5f9e42bc6f5bf131a32f5ea83938d4ac59d981f336da03b70b7dfd52c9e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/090.JPG",
+      "bytes": 242995,
+      "sha256": "fd79c15f6c4c5091c18ab4b3ce17bac476395f8eef4a99554dbcf212323fc3f9",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/091.JPG",
+      "bytes": 244554,
+      "sha256": "a72cd62313b77312a70ad945f0f18455da59387726b5a2c63ab83c70669f134b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/092.JPG",
+      "bytes": 258706,
+      "sha256": "cdeed72e5f7ea009261a76799c72c3840a88e2570a3d4a7a0698c08fe58fae67",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/093.JPG",
+      "bytes": 244744,
+      "sha256": "f91d517ae70c6a2943c6451994027fa7df8e4624dbc9f6e4fd0993ae3861885b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/094.JPG",
+      "bytes": 239619,
+      "sha256": "9e74ef0a4565b813328c0b1699277af7010d4873ce81184108b1f374bb4fc6e4",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/095.JPG",
+      "bytes": 242597,
+      "sha256": "32ca86baad672a890dc7f48fcb9a362199526a5b5353673034a19da0c3dd201a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/096.JPG",
+      "bytes": 253225,
+      "sha256": "ba8356b2dc4ec8953cd367512f04696edceca633321b232ad55103e9faec5536",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/097.JPG",
+      "bytes": 247527,
+      "sha256": "2a7b934aaf13389f95caa5b9b3244742a086785f607e7d7b64d777a7046d7f81",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/098.JPG",
+      "bytes": 238267,
+      "sha256": "e1f6ba25bab3922a17c5a0f495041805296433c0000acea8fc800efc93429a85",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Anomaly/099.JPG",
+      "bytes": 239936,
+      "sha256": "8405239c9f0c8f84ed2a99e7e7b3ff66c9a590739dcb9681aa77e96ac8dc4a51",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/011.JPG",
+      "bytes": 244824,
+      "sha256": "f5bbabfeef8e263ea8bbb99fef0c3cd9837558022b493f8b7eb4bd28c455123f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/013.JPG",
+      "bytes": 243702,
+      "sha256": "155b574c3f51e9a610f393877b3443a8e15e59e54f9cc3efa60dcb014404d3d7",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/014.JPG",
+      "bytes": 250269,
+      "sha256": "dca033753d7bb9f675d986401e37c08c94f98f0656fec807a06b7992d4ee1303",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/015.JPG",
+      "bytes": 232819,
+      "sha256": "85b862cdd0ec2dc1ed0fcac3a91248cb10fb6d0904920677590dce7cfd74313c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/016.JPG",
+      "bytes": 248162,
+      "sha256": "01a4cc23717deebbf1d861ff8e896447cff5a693e26281569c7d7e022dd472fb",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/019.JPG",
+      "bytes": 260477,
+      "sha256": "7ee04cb99ef7303f2bc0ef62b7a737a886edafaf6754bcb568fc03b620fce438",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/024.JPG",
+      "bytes": 237119,
+      "sha256": "1b3651720330967edb1c43c81504162f3bf38d63c2afc8fb0aa3934df1a12652",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/026.JPG",
+      "bytes": 261363,
+      "sha256": "502194aba34449f5ad1b599f1dd97ce901abe54f5955d2fe965a5ade4c5bf268",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/027.JPG",
+      "bytes": 248632,
+      "sha256": "24b8c30b448d90427c8b52ece05b3c777ffbb48fb23e1904953aee87a042340a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/028.JPG",
+      "bytes": 234175,
+      "sha256": "168aab9300f5934ef735d96cf693b5c04c1b594391786e713a2c92c1b99bde32",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/029.JPG",
+      "bytes": 205644,
+      "sha256": "3ce61b048f70b66778fdee17e78e8b72d9822415f53db17896390acbb5308148",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/038.JPG",
+      "bytes": 237612,
+      "sha256": "6f9622bf0e1a89d275374355c1ab3122636f1036b0e105cfe08826f4366de4e6",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/046.JPG",
+      "bytes": 245382,
+      "sha256": "73cb77a20a1be8204e214cf766c7e0a2bb6bb78d88c69fa7ae7555f8ce86b67b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/047.JPG",
+      "bytes": 245161,
+      "sha256": "34722bfa452e964435d9d9330fdef0f8e2f09d4d2a35fd949b705dd818acfb8e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/062.JPG",
+      "bytes": 223692,
+      "sha256": "dc7bbd3eeff5e5f71ce6a0b0fcf9ca89cfa46c3f44ec362d6493b8a7b746a1c1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/064.JPG",
+      "bytes": 247813,
+      "sha256": "ababb631ae366ab26de92bfe08694eaedd9a06bb4a044835c425cc64cce0b823",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/072.JPG",
+      "bytes": 241059,
+      "sha256": "b8e29331f43bba59cdc2b86585d5fa957588ae71d95d01f5e84cd44f64af94ab",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/077.JPG",
+      "bytes": 255796,
+      "sha256": "3ab0c1c0411433ddf43d44800bc7fb09f16e928c3aa9c5bb2c24740de205c731",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/078.JPG",
+      "bytes": 223819,
+      "sha256": "261f70c87604f12f39f3758f8e0c47a1a61a0a4d129c97194947d778275e5505",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/080.JPG",
+      "bytes": 250358,
+      "sha256": "58e534ef598627c3f9f927acea6826ba3264fa04885edae4678653906400a7ac",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/085.JPG",
+      "bytes": 262656,
+      "sha256": "fb4dc056b9dabc12502fa3d7d736ddb4bbe82e60697b93915393060f985be09d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/090.JPG",
+      "bytes": 261473,
+      "sha256": "c1befaa5659d571123972111d9e0b3af30b7a8616e76cb4536fc0dae0f70b863",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/093.JPG",
+      "bytes": 240573,
+      "sha256": "61dcf4d742d77941f157341f62073000eaeed2165ac749bb84ff56360cecfd16",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/098.JPG",
+      "bytes": 241220,
+      "sha256": "937466535cca23e72261eae9da98faa3ad6c2bef3f4d78ac3f3355852f7e20d3",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/100.JPG",
+      "bytes": 263702,
+      "sha256": "ca5e203826164e0e7b8c2909c68ab3dea2c4af4162d97b482f0dcb6385530740",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/102.JPG",
+      "bytes": 242111,
+      "sha256": "9aca2b3824351f9e6dcb88a312ef402cadc337ba5f5c239447cd65ac879a6c32",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/103.JPG",
+      "bytes": 243579,
+      "sha256": "adbb5b4ca31230bccf21152610279c457abec51d602dac7563f880f928e2be3f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/105.JPG",
+      "bytes": 263760,
+      "sha256": "4245a1182d55e5a1f106c1164a9013ba73beeb2d41baba7001aee9a4fe9ed04b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/107.JPG",
+      "bytes": 244229,
+      "sha256": "24519452f2e3589af9cd228227eda595a494c5747e9290615ce5add27e561bc4",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/108.JPG",
+      "bytes": 244965,
+      "sha256": "635a814b87fa64995f6a8ef98de6e0e80b923026625f53919f6d4cf465508caa",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/110.JPG",
+      "bytes": 262242,
+      "sha256": "c33b92b3761fbe05bf933fc412b643cb01c76d4f165ecc0235516c50923fb724",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/113.JPG",
+      "bytes": 242102,
+      "sha256": "1fed987f6e61dbb584c62899cae3fc9a72744a4dca4eaf081b60f28ed28b93d8",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/121.JPG",
+      "bytes": 239786,
+      "sha256": "0abf6e81f08ee54595269c3588177e5718213e55f4e347e36e9da3b4c21a166f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/129.JPG",
+      "bytes": 250921,
+      "sha256": "a2d0cc434a15bfa6a68fce267a329f4fb2e0357bc3954f02485e8b79b654abea",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/138.JPG",
+      "bytes": 245108,
+      "sha256": "6850189df5b290a576655b516de2c49f0de4f5eaf38144b5ae33fcbbaf11c880",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/142.JPG",
+      "bytes": 242736,
+      "sha256": "9d44652f337257318737894bc25375584c3bbb66dbe0ebe715a4d24bc79a4102",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/152.JPG",
+      "bytes": 262776,
+      "sha256": "968f1d014cc3d6d807da045bdfa353e731f6b0079a475dc1950e88c2f22845f2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/156.JPG",
+      "bytes": 246079,
+      "sha256": "7412cce03a9d592c3e2fae2272012d7c39077adbdd06afb4b5c6d3167676ed3e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/159.JPG",
+      "bytes": 242397,
+      "sha256": "9b68f522bd7fd5411b9053f0d979e281a8cf5ed3392dc1ffa0541b35349b9a0b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/168.JPG",
+      "bytes": 242642,
+      "sha256": "c9ed9efece13bdda34d13774237f3bd786c71170f1d07ec69fa56c4ce05f3b03",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/170.JPG",
+      "bytes": 255089,
+      "sha256": "4ea2687eab569afa36eac067780b339418032b62217aebf1bce27ee7edaf89c2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/171.JPG",
+      "bytes": 254134,
+      "sha256": "58cc19738a5a0c8e398cc8bd32a9c8d82c69eaa48acb06f294746d79d4762231",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/172.JPG",
+      "bytes": 243498,
+      "sha256": "e4782290d3911d15fcb8f06180ce98b9e63b2ec60deebd9a40fc50270292f9b5",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/173.JPG",
+      "bytes": 259492,
+      "sha256": "3ab3534521e2eb55cb07fa23af2b89dd44dfd68e1475acc7681155e8bbebc145",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/174.JPG",
+      "bytes": 247762,
+      "sha256": "e7aa4f1fd5ce326ae06fc9944050ee58e2bc4d31a56dfac39f757b75282034e6",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/175.JPG",
+      "bytes": 244579,
+      "sha256": "49e759541c693153c5300a501d1ed26f408497fab3e2bae75bce8f30f592c8d6",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/177.JPG",
+      "bytes": 260052,
+      "sha256": "abff7765164fa61a75209e422928574cfcca9c38ee403ddc1b6cebecdaaae87d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/178.JPG",
+      "bytes": 261319,
+      "sha256": "d86eeb6a5f962e9306e42513b50e0d2120884219a7eb58eb5c59924c9bf171f9",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/179.JPG",
+      "bytes": 239158,
+      "sha256": "f7ede2371eea009e6428ffb2a3b41ccc0b2500a46926826dc7a9b0c87fd06ccc",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/181.JPG",
+      "bytes": 244029,
+      "sha256": "6fdb9c91e44a9010d4f8a32e22917b3df4afc5ff02f5a0060d2a370dcf2bcf52",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/184.JPG",
+      "bytes": 249194,
+      "sha256": "73d9ee3e59b1e3c881a3faec756860ad1eb404efa10cf654f9349e9baf43ca7b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/186.JPG",
+      "bytes": 240766,
+      "sha256": "f703c4e44a9ba5aafe4003c141f89a19078d484b2cb5d426ddbadc28aa9bba29",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/187.JPG",
+      "bytes": 251992,
+      "sha256": "68501194d95477565f7977766e34c8a83842fcba8e0e7f7cfb3d3f7032fde5e9",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/196.JPG",
+      "bytes": 241856,
+      "sha256": "c2bddb1df001e5929f90067e2912e2aedaea4ddaf83a8b988b90c2404b7d2dc2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/199.JPG",
+      "bytes": 249913,
+      "sha256": "906a466ea7b102455f0537f7a84c917254c13bc64a07fedb181d098cc68a3365",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/208.JPG",
+      "bytes": 237690,
+      "sha256": "e2d40db957d6df882a1ca8261a00d6c731181b56e19092347e839f153b03818a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/211.JPG",
+      "bytes": 242296,
+      "sha256": "3f296266eb3f479ceb8717f89b726881d1070d49d3bcf7fcb059c9f0d3bc6555",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/214.JPG",
+      "bytes": 252560,
+      "sha256": "3c7b6589131b4c1d928cb4b30e187b60ed82dc3d7affac09cddeb74f33180e5e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/215.JPG",
+      "bytes": 250131,
+      "sha256": "e9ebf4393da354d4c9e4f3f799b1fc1abce941d3926b2a2d64c4b3e12d159c41",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/221.JPG",
+      "bytes": 241692,
+      "sha256": "7078c8032e0a0f8740fa65bc4191407763ee2b0b5843b088d8f2c6493ca22bf4",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/222.JPG",
+      "bytes": 234070,
+      "sha256": "455fc3a9534377a279edff4f163d63b38079b134e06a29077b5541e5e3fff478",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/224.JPG",
+      "bytes": 246785,
+      "sha256": "674e521e6812788acbe90e04c534d8ea048cc4beb79b539b11cf862b8bc00f7a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/227.JPG",
+      "bytes": 232214,
+      "sha256": "88f595caab0ba011a36aa7bd0c5fc4f9abb8628528030a02c015e9640d22dcfb",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/228.JPG",
+      "bytes": 232600,
+      "sha256": "3fda7c5b31a47eedc9ffc4dc25fb603abf10b8c1fc7c871ac77cf2115a687d20",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/234.JPG",
+      "bytes": 229351,
+      "sha256": "88e0b21042281f89f17ccdd60a89d95e724d1a299d19f97b782dec250e34b203",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/237.JPG",
+      "bytes": 231542,
+      "sha256": "fec4b496c94cb78df6015bbef44728b50757c04a71781cf519147a4047cbec16",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/240.JPG",
+      "bytes": 234434,
+      "sha256": "3842ae719968508bcdcc6354d67c77fb0b85ed47964f5cf9e8ec291addab36fa",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/245.JPG",
+      "bytes": 238167,
+      "sha256": "eae9dcb5726613f6373767cdf7fba17328b335d4ba2549606c4a7d781b06725c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/248.JPG",
+      "bytes": 228058,
+      "sha256": "dd428c0f8ad6722a4dd68d8d494089a1adb965dd3cfcacba7dacd8b19b48716c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/250.JPG",
+      "bytes": 243557,
+      "sha256": "131d6fd9f056e59a08a2b4594b95030502d7d89c6e8aa512372da2b1e9a4efab",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/257.JPG",
+      "bytes": 240772,
+      "sha256": "2e1147bc3321482f52464eaac36ec5c8ed84bfbce143e936950d4ad8bdcb5705",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/261.JPG",
+      "bytes": 256300,
+      "sha256": "a815c0425a61085a2b3bc90ba7f88cf7cf5885ffb86d378cf182a7fc77f606ab",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/265.JPG",
+      "bytes": 250260,
+      "sha256": "999c28044b2dc50fd275f4025ab74d1fdc3fcf02dda993dec2dc4a3292bb6629",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/267.JPG",
+      "bytes": 239577,
+      "sha256": "b0938e7e76bb7e5839c0f574cbb45228ebe41a0b2fd5dcf3b6b96ce7b752f706",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/268.JPG",
+      "bytes": 234434,
+      "sha256": "4068584cb961745bcf1b30ba642206d4ddb41a34287bc40a50c8f897787b5004",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/273.JPG",
+      "bytes": 261390,
+      "sha256": "9e8d9fbebb600da387c812847a7a2d5a7318ee14e0c14369c85f4af2748645b6",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/276.JPG",
+      "bytes": 241855,
+      "sha256": "7aba11872316032fd906afcb549ab9af4c87f3396b09e9f3d369bdee747c57fc",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/278.JPG",
+      "bytes": 234346,
+      "sha256": "19175f55c566d2447e4225f9d7af0c9f487f8cdd3167fea7351247e717a1ca45",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/280.JPG",
+      "bytes": 240023,
+      "sha256": "2c913296abea35d1710b8965e334f6e33a751871be4eef2aa1bce3e84e7246c0",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/283.JPG",
+      "bytes": 245144,
+      "sha256": "d24162e7c26c31aeaf08d4c8576aa3c2cdabaa177469bb8ef812e4f145903bf1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/284.JPG",
+      "bytes": 253790,
+      "sha256": "a3f568dd53e755428823c2494133824940b88707c6c1574f67a3006f67a10a12",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/286.JPG",
+      "bytes": 242921,
+      "sha256": "48c0486a26edc5280f2b1ba18721a5ee964101cd3e5cc59f356f50c8547c7a93",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/288.JPG",
+      "bytes": 231941,
+      "sha256": "37cb113aa8827eea32926c3994ea1af8c57272278f8161a2689c211b37d8822c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/292.JPG",
+      "bytes": 222954,
+      "sha256": "3615c6e65c3a150de5d0f13ba3a2d2114937ba6d459940505cd4d275ca06f5fb",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/294.JPG",
+      "bytes": 230985,
+      "sha256": "7bb88078e3e2f88aa520550bb4e2095c415430c2b03af6a495e5301ae112981e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/295.JPG",
+      "bytes": 245616,
+      "sha256": "293de9066c074d8191562444e26e33f77239874117b26f3ae2a771c3727e4543",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/297.JPG",
+      "bytes": 236901,
+      "sha256": "9d68120139f9312bef4198d901a4383a688f1762d9186701c373cb3ff40b1e1e",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/302.JPG",
+      "bytes": 209215,
+      "sha256": "6a4b0b1516c983930426e0ec67f3f88c64cdfb6a9479cff77b6cc48eba08463c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/303.JPG",
+      "bytes": 238462,
+      "sha256": "d4574fdc5849a418ce73fdd1f0b71166b21637b20b7ac1f22b192cc1e10c2a41",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/306.JPG",
+      "bytes": 215761,
+      "sha256": "9dd588d2018d2e2c5ee9830189e10996d73950eb12e70cbd181c52ffe4312e81",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/308.JPG",
+      "bytes": 237492,
+      "sha256": "eae23f25a939d1b07e8146ba1d0e4d94c20c69e9b8c4c91541038eaf56bc625f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/314.JPG",
+      "bytes": 226645,
+      "sha256": "ce408b685812f14cc572f50af7d5bf8c6f8699cd2ddc7fbb8a3c604574a4ef57",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/320.JPG",
+      "bytes": 258781,
+      "sha256": "64a6720bea00b89cde2e0ad99be9203e124042524605d3f5cb139c3af55c7d3f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/324.JPG",
+      "bytes": 230883,
+      "sha256": "e8523c5ea86392a2980ed7bad9788d5bf71e10114667c3e09137c6fa7faffc2c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/333.JPG",
+      "bytes": 239283,
+      "sha256": "a666857b8914069cac611288dbbf49aca38c14fc1720dbae8a5b3505ee778e00",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/334.JPG",
+      "bytes": 245701,
+      "sha256": "2d9a9b6fc7182afec2add0966a33c983a8408702f81a8779a880e93aaa45cf91",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/341.JPG",
+      "bytes": 237357,
+      "sha256": "57db104d49b8ac7f2f448146922b537c6a5811bfebb1015eb488bdb1efe9c905",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/343.JPG",
+      "bytes": 245637,
+      "sha256": "21b8a1f610e34f1da2865a77ce4ccebdc6127abc5a533c4897a70856012ef04c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/344.JPG",
+      "bytes": 250874,
+      "sha256": "bef801a82dd08a9ffa4ed5f46312b77d97d57b5b92d7080c7cb6a2dc9ad2bdc6",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/355.JPG",
+      "bytes": 243309,
+      "sha256": "5c1574e49f79f4ffabad5ab09a4ff9ce8e301c716de25d6cdb545a84ac86d7dd",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/359.JPG",
+      "bytes": 247391,
+      "sha256": "de433c2ed68757111ba35b8a2b5ca638f8717d994e6fe01e2b72b77bbc46dc52",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/363.JPG",
+      "bytes": 252343,
+      "sha256": "3b7e1e0836f88e264c805bb7714d639daea242bfcdb8b30626465d6e8050b00b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/367.JPG",
+      "bytes": 253763,
+      "sha256": "27bfc309de00830faeb6716e3d04aeec194544b92711f7e64fca1e61c6fd5776",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/374.JPG",
+      "bytes": 243238,
+      "sha256": "e6b63fccafd391c85abd243f726b3c3ae7c13e51a8fbce8d59bf104853e0f4c9",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/377.JPG",
+      "bytes": 259564,
+      "sha256": "9154131dd5541bc188aff81559d90e11bb266fa6adaca29094d9ff3ef1b62a96",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/382.JPG",
+      "bytes": 235939,
+      "sha256": "ba17fc2be8d743f9c1cf46c83bf54a65cd179709d89983a9c8f30ed64b4da50b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/394.JPG",
+      "bytes": 257249,
+      "sha256": "da4a388004bd44e953b429b3cb522967f5915c40af2c346bbf870dfa94dcb5e5",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/397.JPG",
+      "bytes": 255133,
+      "sha256": "4263e2ecfe22d9883054e1e3c1375f22b809062c63d7cd7f79808c8c91aa6342",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/398.JPG",
+      "bytes": 248348,
+      "sha256": "233ed2fd5596bddb8cede756696c5e6fdc842286b6ce91c9872fa0562253254b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/399.JPG",
+      "bytes": 245639,
+      "sha256": "d8c81908f1cb4a2327d17851bceae8684c6990c35509ac7a9c8841d71eebb678",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/400.JPG",
+      "bytes": 244546,
+      "sha256": "8580aa67f5f9c5f6bd7ed94af114eaf5dcd261b032e7fd746ecec3caa5f0d7dd",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/401.JPG",
+      "bytes": 253965,
+      "sha256": "d0af4df3c8b6241bbf37202cb634aa66e2e0c49a8d4fa7f7b8022689402f5fef",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/402.JPG",
+      "bytes": 253842,
+      "sha256": "df020fdea1995f9a0bd2f9c8685bc87be0609a0482e3e3147d053da4d5dc7deb",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/417.JPG",
+      "bytes": 249962,
+      "sha256": "01d258ca9aa999e2ba1476f689ac26fd73b712070c3d20ae77202c276bd79978",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/419.JPG",
+      "bytes": 230461,
+      "sha256": "99322c312f91cdbeeba643c1f392e4fb84ec9766d9921c48ff2c67ae8c7bbd6d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/420.JPG",
+      "bytes": 237521,
+      "sha256": "eef8e91307b734999ad777ceb5dacd1ba9fb5d83410124f44b87b2a1d10e13b1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/423.JPG",
+      "bytes": 245478,
+      "sha256": "47432e92d9c7a4c6e0196fbb91118b2a6f4c4582573a09298950783f3b69d09a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/424.JPG",
+      "bytes": 225371,
+      "sha256": "0a50933c9c311bf1f0b64014d5b3ca2c509dce9ba2baa41a46b3ef9529e9eab1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/426.JPG",
+      "bytes": 234169,
+      "sha256": "788bc775a61322dd8cedbdb55d3c0bb96d45a538a38beb49c021a2aceac86807",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/427.JPG",
+      "bytes": 241448,
+      "sha256": "23eed70030856cc8bdb3bc7302914a4043a7d8bbefe2fd1463e146e50dab1216",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/428.JPG",
+      "bytes": 216092,
+      "sha256": "9c8610084c9e3420f4cc2860a3b7a45e08de640b30ecb801c509443909a4ce6b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/430.JPG",
+      "bytes": 246025,
+      "sha256": "8c824f50be98098e4dc3df2449186ce1f45a6a471d15e623199e6e66e820c7ed",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/433.JPG",
+      "bytes": 233664,
+      "sha256": "fd32174e556bbf76802110398537aefd40d96dc366692c450253787aee624834",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/435.JPG",
+      "bytes": 250512,
+      "sha256": "7dea3186846694e49d163ae2efccb2a14853214d9c9c1b8136cdd4bd010ce262",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/436.JPG",
+      "bytes": 252424,
+      "sha256": "13c4ff881f08829be9d83cc565bf2bbc3312387e2674863d9569c8f33dc79e47",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/441.JPG",
+      "bytes": 246453,
+      "sha256": "12113008ba45eebb2ffd45b369cbd690c7f91ed4531bd99034737834ade89ab7",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/445.JPG",
+      "bytes": 244901,
+      "sha256": "1cc0a487bb7e309b7a32fa65eabb548af9fefe27074e858db1cead4b76c15d66",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/452.JPG",
+      "bytes": 238164,
+      "sha256": "46dc563bd2ccc940aca0ce8f4762baf79c33b80713c5a49949bf73fb953f945c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/457.JPG",
+      "bytes": 239549,
+      "sha256": "7886014e60447f10dbdbbb2f4b7c3e9bee4a21fc61ec73f00e574221eac9adc1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/461.JPG",
+      "bytes": 237889,
+      "sha256": "92330a8110a2224b8de88b314806fad0146e298915136f01336853ecacf3c5e1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/466.JPG",
+      "bytes": 245623,
+      "sha256": "a1561eadb4e8d05116a1f0fd5969eb20a94078bbc291f0ee57dab07e8d96ba9f",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/469.JPG",
+      "bytes": 254718,
+      "sha256": "d8c68ec434dedefc34356cad4eefdaa58c6d982245ed4aa898ed894499f7e108",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/473.JPG",
+      "bytes": 241453,
+      "sha256": "16a64df0d7e6490904a285b4b3a7de13f2b976f033a5490d946fbab392d4e440",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/476.JPG",
+      "bytes": 243007,
+      "sha256": "b9bfc7045be9aac730fa52cf133e9879221e26d9c6ae228ec9a476ce6c9a65b3",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/479.JPG",
+      "bytes": 239462,
+      "sha256": "7d9415feb393cf52578e861d1bcf2b35a50eb76870c3d955904aab0f26e0a0bd",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/483.JPG",
+      "bytes": 263307,
+      "sha256": "7ce7658e3ee79af8f0ca735a53d5fdef06bce02d623f45ca27d78547d5af6c28",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/484.JPG",
+      "bytes": 244746,
+      "sha256": "90f77b8f1b21032c2169e9a4bcc3d4f3c5f45a3f7558e0a493dfb326413a6638",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/488.JPG",
+      "bytes": 240515,
+      "sha256": "aee1c269ac0ccca27bead78bc466eca75eb7e9d515b738df24c2bc6c421afc6d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/490.JPG",
+      "bytes": 240023,
+      "sha256": "4f99fb08067e9b26930057d507b0e0ac0852a5fcdb35e041ad4d6503e3137204",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/493.JPG",
+      "bytes": 253789,
+      "sha256": "ab1e88b7bbf1a78c95b23b21049862d65b4778325fbf225e3a16426d065ed228",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/501.JPG",
+      "bytes": 219745,
+      "sha256": "157dc047c4bc2b37d087b1cb7b46ec7adfbf1ad4a416599c1b61cfa27d2e027c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/503.JPG",
+      "bytes": 240865,
+      "sha256": "18f54daf177052570b33a29105c40dec9e6e72c834c64afbba24531bac5e1d10",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/514.JPG",
+      "bytes": 237125,
+      "sha256": "c570ee58e85ecefb7d08ce5cabf87078b2bf0f395765163c956d21a50b369d43",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/518.JPG",
+      "bytes": 231511,
+      "sha256": "36e23399ee5098747cdbd9f42575510e9ecaa6354e2194a314f60129b2c8fa13",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/519.JPG",
+      "bytes": 240035,
+      "sha256": "13959db669e9470c7b0742ddd5572e69d83317fa73a56df9d9cf506f19b3856d",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/520.JPG",
+      "bytes": 249834,
+      "sha256": "12431a9dc788743dd4d5903b0177eca35996726158e3e2f3b9087f6d9e3532d4",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/523.JPG",
+      "bytes": 244080,
+      "sha256": "958dea8a4bada4ffc8d48975232e9ba28b0677f3d40aeaaf255927b2b4327a45",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/525.JPG",
+      "bytes": 251825,
+      "sha256": "d75088d42ca70d2f73234b3ab6b46bc872a897d8b3db8f642f5fe26ed47a1f21",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/526.JPG",
+      "bytes": 252706,
+      "sha256": "4b650275a9731de2408451e85242658e7eda18d09dbc5cf4bbc145e376d04d60",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/529.JPG",
+      "bytes": 244565,
+      "sha256": "af48b3f83591b265f5250635ad8485a9ee99f7eebbf6dd813f69af3b7c7f7d0c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/538.JPG",
+      "bytes": 241181,
+      "sha256": "90f785d2f1c164142690ad1ca3f6cd27676d6a94e6d2b8d53cfe5cfa1e662e81",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/539.JPG",
+      "bytes": 241737,
+      "sha256": "a274a7b6d8d164727a693dc6b0f5b70e76911b411af24f8b91cdad3d80cb6493",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/545.JPG",
+      "bytes": 244757,
+      "sha256": "f70a708a041861fa838a6c6a778ba9139c9f018b082c0198807184db097da257",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/552.JPG",
+      "bytes": 242045,
+      "sha256": "7d306ca5c9ba6a8ebfe528b3f06496ab3c40c7047804ced444ac69d8338c41ed",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/555.JPG",
+      "bytes": 262364,
+      "sha256": "a90743b60ef3230e23bc4b4b455aa31226854229d769d2c1e0ec71ad59be6d8a",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/556.JPG",
+      "bytes": 244973,
+      "sha256": "a24879cf44c1a32765106c5b51e3bb122f9c89241f85feb82a5ab80230c81a28",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/565.JPG",
+      "bytes": 240276,
+      "sha256": "105bc3d239d566d3a4eb54c546f67935b2a486173c20e77daaea9341dbfbd90c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/566.JPG",
+      "bytes": 234619,
+      "sha256": "f8f2ada7e098ab24ead8ec56ccce728f1fb578923dd69e3c693c266bfb52d127",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/569.JPG",
+      "bytes": 242075,
+      "sha256": "31fa3d6d967a7bb1c13b59625a5c8eb5c6d17c8866d48dbe9f74b326aafd406b",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/572.JPG",
+      "bytes": 239286,
+      "sha256": "a784a7fa80cdaa4bbf99216c49c965a8389074c68aac39ee1c467cf7494f5721",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/573.JPG",
+      "bytes": 241691,
+      "sha256": "afb5c2bbf1dffba35f0e88fb814b12dc8abd5aab56b477066779354e69204b88",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/574.JPG",
+      "bytes": 252456,
+      "sha256": "3fb2f3523ffb7a612c6a7adfe9bd8f4784a01ecd45c118994932bb482e998db5",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/576.JPG",
+      "bytes": 244283,
+      "sha256": "b2972ce9c9616620fb725a4d01288a73737cdb8e081137684f8fba72947cacf3",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/578.JPG",
+      "bytes": 241725,
+      "sha256": "e6b162d0befab565e775db9a3f5cefdf9b4c1826f44ba5131508e0565f34b3f1",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/580.JPG",
+      "bytes": 241558,
+      "sha256": "bf6a10c86cf9eda179ae057a49cbd71e4103dd628c937f9812222bada2a17f4c",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/586.JPG",
+      "bytes": 240601,
+      "sha256": "ae85f6f2170ee21a014862d01f971693e30d82b8f02eec8bb8d7088043a24c38",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/587.JPG",
+      "bytes": 235136,
+      "sha256": "57e8cd0fc8fa09d662ea1ded97ad0871db167ef1b32d75f99e2193e875e661f8",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/588.JPG",
+      "bytes": 238643,
+      "sha256": "d403900c0f52654d14537a4b6fa29e6b862b37032ca8931134ff709e3170ef94",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/590.JPG",
+      "bytes": 236565,
+      "sha256": "70002327f746103e370c67c079eb033b08094921a103bceafcb0b7b44b9c27ac",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/592.JPG",
+      "bytes": 236815,
+      "sha256": "6901dbec3c5fefec8366e4521037daf162bbd97d57fe1e616c2e3b5b1d844c24",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/594.JPG",
+      "bytes": 240135,
+      "sha256": "eb5487c6445536537b7fd185cb177dbbfdc562e8224cab9547c5eb5026bb4dc2",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/capsules/Data/Images/Normal/601.JPG",
+      "bytes": 231271,
+      "sha256": "507137069b0bfb40e67272449a56ffd5a911fc9eed6f626dc0af5d2ec978a063",
+      "width": 1500,
+      "height": 1000
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/000.JPG",
+      "bytes": 135853,
+      "sha256": "cf54dc3b8aee8cc4c60b83553a5934d847e9f8fcf94406c359fe2fea17810dd9",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/001.JPG",
+      "bytes": 139911,
+      "sha256": "e47e6d72e8f55160d0d47273ae6f7670b5b308e53c1ccf601726b4daf2d24ada",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/002.JPG",
+      "bytes": 142332,
+      "sha256": "f0d4830cb1dd27f9d77414c6fb8319eb2e67477ac19c0e6f176afc69e0b92b23",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/003.JPG",
+      "bytes": 146065,
+      "sha256": "b0cec5aacc5d50c470f62af1a463556a3eba279c4d08e39681332a75075e1029",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/004.JPG",
+      "bytes": 143586,
+      "sha256": "7e4273f341bf58d008036ac9f187d4835ea628560e597872f95c34b1e3bc292f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/005.JPG",
+      "bytes": 145570,
+      "sha256": "0926c26d4c1fe7d469bab6377c6e10b0d4b17e453b202cf3f7247713771b98ce",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/006.JPG",
+      "bytes": 145812,
+      "sha256": "b81a85941ba79e2767f90bf712c6b6a09871dc960a78b1e7030aaae82d6c4320",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/007.JPG",
+      "bytes": 148186,
+      "sha256": "57f4b52a9b4c21091c9721ef57a4bff32492d883301f7af62919537f50eaca8e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/008.JPG",
+      "bytes": 140763,
+      "sha256": "fa13eeaa151cdf492ca4081e669d4e1c977b7323e8c126499893fc891cd5dc4d",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/009.JPG",
+      "bytes": 138771,
+      "sha256": "b507be60980e0ea3fdd190b40ada3a34e8156014bf4009f846a85b0d4144d874",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/010.JPG",
+      "bytes": 139563,
+      "sha256": "a0b0c3b9b754bfd769b60e3b32eba021d4950bfd1e0ea1eb5ff9b0bcb916c4db",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/011.JPG",
+      "bytes": 142656,
+      "sha256": "eb48b31101be60e052eea1d8a0960d54858b0643baa0c8ae08b927c3c5f7b507",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/012.JPG",
+      "bytes": 137410,
+      "sha256": "9abf3e797963cd1085a50ba4d9e5df311867ecd0ad1972641550b83aba8fd7ac",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/013.JPG",
+      "bytes": 140782,
+      "sha256": "3328d59953cbb9ed64c24ab5a1e9053613e4cb349549785196aa7546e4ce6e43",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/014.JPG",
+      "bytes": 143020,
+      "sha256": "46261ca099c0d8a150e7a616704391462e2b3c04f084a29d80d837dc83b46e91",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/015.JPG",
+      "bytes": 144548,
+      "sha256": "00831be0b21b0f48f9c09950caf0811e0fa245e229ad548fda3b8008fcfa77f8",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/016.JPG",
+      "bytes": 145171,
+      "sha256": "438435e9c59aa0c69157eaf3b529130455281675012d992b8aedbc2c31ac8ad1",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/017.JPG",
+      "bytes": 141084,
+      "sha256": "7ec1939dc343044ad21dafea4f7ab051e9c13956a18038099e2b20683e645263",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/018.JPG",
+      "bytes": 147329,
+      "sha256": "9a62bbfa7d7804cb640157976fffc2c45fa85a83d2e249f250b6a4f786a4c53c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/019.JPG",
+      "bytes": 150890,
+      "sha256": "f68f48bc074475956b0342aefa919bce077ba1185cda8bd84abeb186991dd095",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/020.JPG",
+      "bytes": 147000,
+      "sha256": "9615ceccb567682c8b69fa87bea18b6bee42f195eb3c43bea836ace7bc47cd9a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/021.JPG",
+      "bytes": 139577,
+      "sha256": "9d9ef290f8a3b70806fa8cfdb443cc826a712bf814695ccd10e6235bf97442e5",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/022.JPG",
+      "bytes": 135147,
+      "sha256": "ead0183f4d239e83567f8652215cdbbf822211ae43841d84f78acf63d03a8395",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/023.JPG",
+      "bytes": 141975,
+      "sha256": "5a52df5b316fb675c809223d8438e9b1ac836919b8e4a6bad5931bf2ef1ab56a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/024.JPG",
+      "bytes": 141326,
+      "sha256": "e2c005d8f51d5a3656a540acec32bfe1f91edb287356b57b6bed47c015acd05c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/025.JPG",
+      "bytes": 147279,
+      "sha256": "64d56b13e3b3aaeda358c2613c74cc582f13ee1f25501d7a01b7a1f974b348dc",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/026.JPG",
+      "bytes": 137315,
+      "sha256": "cc69846dfd4e39d84dc2c4423b07917888766de76588ee8cdc9d903242091ee9",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/027.JPG",
+      "bytes": 137766,
+      "sha256": "97e7c5d9177751241147ebdba09ae3b4e5bc86bd3eec2ea719c79b22f99e44bf",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/028.JPG",
+      "bytes": 138628,
+      "sha256": "5743dc16f7dc1f1539d4902c4c9670f2c695e4b9a407e6cdc5b014abcc619649",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/029.JPG",
+      "bytes": 137636,
+      "sha256": "f00d91a16624ab3b4fd485f5f91cd99213f4dbc519c3db4a9446ba43bee36e09",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/030.JPG",
+      "bytes": 142325,
+      "sha256": "9d6aa064a227c44d22c90340a7b2adbad19236fffccccd9a80df0e1e158119f9",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/031.JPG",
+      "bytes": 143253,
+      "sha256": "8b7ebfd7420c3946bc78ed8632e79a557177c0d55277175cb45aa24255e229ff",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/032.JPG",
+      "bytes": 140414,
+      "sha256": "e2d478026faeb2436c97d55adf37db0a96ddafcca630ff1af604e3557946b691",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/033.JPG",
+      "bytes": 144044,
+      "sha256": "9c0b8e16d180e75546c9adc9615ae010850ed22e8e0af6057c85f7b653c20ea7",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/034.JPG",
+      "bytes": 143914,
+      "sha256": "0af3af1b6af3f46de86317a5efc27a6fc1be1a55faf05a9cb08d4cb7b287a22d",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/035.JPG",
+      "bytes": 142363,
+      "sha256": "fc7654bb37811246aba72b99656b5bffb0791e490246dec337c5edce6ff02371",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/036.JPG",
+      "bytes": 143471,
+      "sha256": "e82da6e617eb4f5df0f9a427e5ab89d9ec262b85acde9980665d9fb36f6726a2",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/037.JPG",
+      "bytes": 135172,
+      "sha256": "fe73199d499805fe9e3a0848b6a883b7af314fb944f64b87a342b30dfac9e926",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/038.JPG",
+      "bytes": 135649,
+      "sha256": "f0f1bd1c13831abb4a85936dd68541d72465cd9e4ee3bb7356b8c482db573ece",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/039.JPG",
+      "bytes": 135989,
+      "sha256": "f1a314b3e79b4d67f3642e832975cfd9480324ee847176b727ccd79a6e40021f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/040.JPG",
+      "bytes": 143635,
+      "sha256": "d2f4a72a58458b620e8e53a95dfc864cf86cde86f7978eb5427a01348cc0d6b8",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/041.JPG",
+      "bytes": 142612,
+      "sha256": "b77823a8c8ae83f3ffaa046b0b081c34addc03a930ff5bc5d78b98dad4754437",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/042.JPG",
+      "bytes": 147075,
+      "sha256": "5e3fac552fb22e2f69d4afe594c02a1e9e447699ab91c54630d7326cf8787797",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/043.JPG",
+      "bytes": 142921,
+      "sha256": "85068e102eb56f46bf5e67355e8e1321f2140458764ae8facea516c0a8adc834",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/044.JPG",
+      "bytes": 144421,
+      "sha256": "6d350930cc9c57921ea06534f229b53dc9d6e760df15515fc0e6ca94e158e0a7",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/045.JPG",
+      "bytes": 150126,
+      "sha256": "bfdc5e2c0592dd805680c7955a7180538f1cdc2429e833207cffcbb89447ae27",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/046.JPG",
+      "bytes": 149276,
+      "sha256": "52a6616b73d87632ade0cb57942c8b56ce30ee18e6cb8cc590a3222fb120469f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/047.JPG",
+      "bytes": 146781,
+      "sha256": "780ca71c967832799575a1365c22fe884cbd8fa2f698c1b3392e5eee08115b13",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/048.JPG",
+      "bytes": 137005,
+      "sha256": "e69dfd1fd8e12537fd45955109f4309100da4a327c3c20b5bdbff2fd0ede1f78",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/049.JPG",
+      "bytes": 136745,
+      "sha256": "ce697f14ebf94ff7ab68aafd1c0fd033893021c53504051de8595a2a952dbafa",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/050.JPG",
+      "bytes": 139400,
+      "sha256": "42fed712555376761b8c14182c0aa99cc6a307a3d0d06864ecb34f413261d60c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/051.JPG",
+      "bytes": 143254,
+      "sha256": "9564167c70caabef9bf3415b153c0e885d23b1b283ec8d8885b2c368a378cbd6",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/052.JPG",
+      "bytes": 138877,
+      "sha256": "a92b025d0e1a5a6bb6aebf951077601708fc56b97b8e4baf301a1f08c0d02d4b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/053.JPG",
+      "bytes": 142212,
+      "sha256": "1f490f56a701b58080fc5af12e2a7ec901e61b46ac2d98d1edccc78d50db1d2b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/054.JPG",
+      "bytes": 142050,
+      "sha256": "65f4be0362b2ca3fae482efa598fd409c38fb7665f71bb0f1101a6c9a0c6acaa",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/055.JPG",
+      "bytes": 143645,
+      "sha256": "51c61c33f78c060c638a401560950116a50015f7aa823139f3f335af793e9b6f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/056.JPG",
+      "bytes": 144643,
+      "sha256": "87b3161d7f9e7d318610d841b8917ce370f2a49783594646b6396f9c83cbacfb",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/057.JPG",
+      "bytes": 140703,
+      "sha256": "70cb1c721caa548b359a865b6860196ff108e691f36a8aab396c54deb0a18974",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/058.JPG",
+      "bytes": 146654,
+      "sha256": "aee76fb8b46988be09be5958cba31785124377041c96e59472552f8ae88773ef",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/059.JPG",
+      "bytes": 145800,
+      "sha256": "a2fbde5fe940480bf703d59ba3ceedeb138e7e20414eab75293187e2f8f5f5f5",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/060.JPG",
+      "bytes": 147872,
+      "sha256": "0e0cfa7aff1a0df18f343620224fb8e7c135d53395cccc4d7e095ee16164be09",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/061.JPG",
+      "bytes": 140700,
+      "sha256": "1a0749f79e85a552d78da9ca9d3b04bf788d5d87d483b62658841a9529ae7831",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/062.JPG",
+      "bytes": 133314,
+      "sha256": "8c5e1096fc23386468c52a2e5b8453d829dd5a3dfc9b3ec824f78f4d1dfc7064",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/063.JPG",
+      "bytes": 140624,
+      "sha256": "0b4104eb712b377a298b49f3d4add85167d68158fddfdcfb618ad9afbd6360d0",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/064.JPG",
+      "bytes": 141128,
+      "sha256": "2a1350c2f8f91d44b06273df91c2839e8ab3d3c5e5a2471bc8e7fddb6948ae67",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/065.JPG",
+      "bytes": 138786,
+      "sha256": "2e75e13a34c8921e5f8c786d46254793747cfe662e192d7f0fea44051c19349d",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/066.JPG",
+      "bytes": 139779,
+      "sha256": "cdef8cf2b6b64aa36e7763f019f45a9b2e085da7777f1fa5f47fec3af6fac0ca",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/067.JPG",
+      "bytes": 142370,
+      "sha256": "68818c27ae66bcd4aee993b0bb19cf12226efb77e54114ac4af69295f44df886",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/068.JPG",
+      "bytes": 144679,
+      "sha256": "3ce0f3e42125d6cc3a08e8c9333cd9c7d3075c504ac41cb88fa58f5bc7752a67",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/069.JPG",
+      "bytes": 138077,
+      "sha256": "4e168af94bc17da900449a8658e4cfcb589b5752a6b8178f4afeeb16ebb2eaf0",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/070.JPG",
+      "bytes": 145760,
+      "sha256": "085bf1931c80651ce31c066b7415e9e41bd93a153eca5c875204280d0f1ec4ee",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/071.JPG",
+      "bytes": 142186,
+      "sha256": "557259b07037152af53c8c6976950dde121bdee9f116aecefd1e7f8ff14910ec",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/072.JPG",
+      "bytes": 144037,
+      "sha256": "c0bc30c58f0985f8e30b34ac4284deed8a85d52b45689551ec81a77a3002ec83",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/073.JPG",
+      "bytes": 141358,
+      "sha256": "3c11d989b5c84b4606235ea80a98044c9658333b494d17b073a3c74665ac2bbd",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/074.JPG",
+      "bytes": 140447,
+      "sha256": "8765af5e09c593b0fd56d1f5100e66d641a7e8fd294673dfa714aec58a820823",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/075.JPG",
+      "bytes": 137852,
+      "sha256": "1d854e719dbbc7c5bba8f9b0bd93022c956fd1b4daf34ffcdc12ab3f562732fc",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/076.JPG",
+      "bytes": 147565,
+      "sha256": "914bce5b250e3928e16f147374f8e55629caf63082a972ce5cf773e0c0676783",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/077.JPG",
+      "bytes": 149842,
+      "sha256": "13e84be859a6e4a3e197cb0e2e355701151226259bee8b9f6dc42c3d00369493",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/078.JPG",
+      "bytes": 146480,
+      "sha256": "35754241b659ceef9e3e6827099627fd829707a81433eeb930cad8869df39dda",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/079.JPG",
+      "bytes": 139805,
+      "sha256": "8b6d6b310c17712bfb382439ca7d3ce5183d8a1cfbac3b098d338c7ef4ae5689",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/080.JPG",
+      "bytes": 136443,
+      "sha256": "0db8450ef6a7cd4dd9a7d6755bc847a01b775a92cb59f366b1e963496c2c1670",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/081.JPG",
+      "bytes": 140823,
+      "sha256": "0705521994f3d32442b63ad6be7d4bb1f8ed2c74ebf98223c7462946ecc9e33b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/082.JPG",
+      "bytes": 140378,
+      "sha256": "3ab16eea64147181e8d950da802ca0d8181838f6b08f3b77fb74dfbf9cce3a21",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/083.JPG",
+      "bytes": 136800,
+      "sha256": "ad2e4d173597fc1bc09dd4c73b99a766c1a52aa78b8ab77ca5f8f4d9958c5714",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/084.JPG",
+      "bytes": 140843,
+      "sha256": "7542b60ea6425c2ec12682ed6b6f5ee291926682cdf7152e13bef0d83159752e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/085.JPG",
+      "bytes": 141745,
+      "sha256": "138ce067f8b2cf9b7d06f35734d26ae165567bf99cf39795384a02d48ef1ed7a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/086.JPG",
+      "bytes": 143645,
+      "sha256": "1b4a1879acb4ebc6cd5fe22072cc2df6341ebc8caf1db866c3872de5782cf4fa",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/087.JPG",
+      "bytes": 145098,
+      "sha256": "efe20cfc65a60f70a157fc5710d42f708797163869c51de6b834c62268863526",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/088.JPG",
+      "bytes": 143861,
+      "sha256": "cf3a3d78b9f97639927063ffdd832b2b9beb2e7c7dc5cb25b12ecade4ad60762",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/089.JPG",
+      "bytes": 144521,
+      "sha256": "1dbd72c588de4510c6acc5ba5cf2e237c205e6022cca07bb110573c20ffad622",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/090.JPG",
+      "bytes": 142173,
+      "sha256": "c3a9e70314569e89ac5cb5e96e8db1396cb641f39d913238d6c427806d44c535",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/091.JPG",
+      "bytes": 138636,
+      "sha256": "e6247fcf3929002695cf0dceccc3ca050db4d2f9a3263b4d706f1c527b59033c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/092.JPG",
+      "bytes": 134928,
+      "sha256": "9224d618fea6d292ca9c4f959303751304d32a63a2cd56465534a2f15452fb54",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/093.JPG",
+      "bytes": 144100,
+      "sha256": "a930873aae6d225aad123d8079b750e3669cdb3e3056c7bd3d4e3d5201fc31c2",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/094.JPG",
+      "bytes": 141277,
+      "sha256": "835a3ea99474bbba90d0f07cf5cf4cbddb2906fb6d8e17e914aaadfc9b4588d1",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/095.JPG",
+      "bytes": 138904,
+      "sha256": "6d49de58c1b72093cd959dcb4605bcb342ecf9781dd208ece15fd375a86fd62f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/096.JPG",
+      "bytes": 137412,
+      "sha256": "f6ab9b92c6df04961f07c9ca1865736360f1b435cebf1f5fabbbe109a0034439",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/097.JPG",
+      "bytes": 139886,
+      "sha256": "88709f2b9550041f51e9ea3b321a5aa39242306f336eee934e988c4503a28b42",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/098.JPG",
+      "bytes": 143266,
+      "sha256": "7d1f3f7d39fabb1075fcaf806eb317b01d5062038294b462a90fe7b18284d9fb",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Anomaly/099.JPG",
+      "bytes": 143629,
+      "sha256": "2714d0b0e4eee98f8e4419c8f7f4b476469d7b207d219308cc9b6c57dcb740a6",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/003.JPG",
+      "bytes": 136683,
+      "sha256": "bf8fa3cca6331ff2bfd64101ab0f612c063d7096865fcd60e059c150d61e5250",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/004.JPG",
+      "bytes": 132869,
+      "sha256": "293cf2d646f7292abe2697b4a9be9cef6ddcd32647cfdd6904028b8d0aa5c19a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/006.JPG",
+      "bytes": 131705,
+      "sha256": "0744bba52b948a7f30051e1633bb2b1e1e88e11c56c8c24acd5fac347a165172",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/012.JPG",
+      "bytes": 137250,
+      "sha256": "e4cd61bf9e689c6cc1ca6cf148a93db0afdb3db045ebe8db4a6a643cb403aaae",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/013.JPG",
+      "bytes": 139462,
+      "sha256": "5ae0cd4a9c6badd03709f2b9f567474f5069f003b9b073ed6b00c93aaf48118e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/016.JPG",
+      "bytes": 135439,
+      "sha256": "418ff474d10e2a862b6a89f70d1ade6afa352ebfb30dcf0d199ee5a09d4ea9fb",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/022.JPG",
+      "bytes": 134060,
+      "sha256": "cbf50724ee607c8c6ff632a6b8606aa26337781cbe71f7c59e0fbc196f7e65e2",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/028.JPG",
+      "bytes": 131752,
+      "sha256": "53d364940d8725e07f7a7135724fbf5ebd8459d4a9a69a6de0e804f2bb816360",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/032.JPG",
+      "bytes": 141251,
+      "sha256": "33dcb65c1a08f11f9ee3ba903d510cf99e6f4eb497b570cfca3d2319964d053f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/036.JPG",
+      "bytes": 133462,
+      "sha256": "a4e72e95b9c64c38da247efd7cff7c5364be76d6d8dc38e8561c89fadbcb7b48",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/038.JPG",
+      "bytes": 135039,
+      "sha256": "826eeb3d4d84919404d7684df6494ab44e1f4d8495b9a0813072ca0d0a042eb5",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/050.JPG",
+      "bytes": 133551,
+      "sha256": "ad96d1884c9368807caa57a36880abb7c0de37f76a54281109c881546bc80a8f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/061.JPG",
+      "bytes": 143744,
+      "sha256": "027f1e4d7db107e507611bfc7a225aa8c735be6d5d4eab540e3fd6db251cdee5",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/063.JPG",
+      "bytes": 131750,
+      "sha256": "2be6859e3d3b441c0502f16c3f28de7a2cbd856fba261548e86b2bd403130666",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/072.JPG",
+      "bytes": 142357,
+      "sha256": "4a9a266d660f37b8d9acd3617bfe675b28aa3bd3a1df67853a6930fe4ae3f326",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/073.JPG",
+      "bytes": 143100,
+      "sha256": "501aec6acb6dedfc8576bd7ee6cece8aac1c1a428b24f8ef310169e67f20ee12",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/074.JPG",
+      "bytes": 139375,
+      "sha256": "535c548060205a13df5f0c941407a4a5cdf6274c424f29c82c9f98db738d97b3",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/076.JPG",
+      "bytes": 132544,
+      "sha256": "f5ccb4c432a3216db8c763f9aff9a1e64e4865bdbf18bf5eeb271720c6af28a9",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/082.JPG",
+      "bytes": 139180,
+      "sha256": "e247bffa3458cafa457837a844929161644ffa71adcd64e9daed1617557c475b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/084.JPG",
+      "bytes": 141381,
+      "sha256": "3e75aa4a0e911a836e66d28f9a3ba2500d8f5da7d5b523f4755b30af0998198a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/087.JPG",
+      "bytes": 138664,
+      "sha256": "0dd3b78b0bf61d37423cb5a27d87754b7c8ce3b8e4b63208a0736f86b3b57593",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/089.JPG",
+      "bytes": 132050,
+      "sha256": "1282286569ec48920d9edb7de48f956435f45b83372a2b224f154cc9eafd5b53",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/091.JPG",
+      "bytes": 135057,
+      "sha256": "08a1a4f8d31c4d9679f3c92ed33a28da107883228b22803eb7aef670f1379c30",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/092.JPG",
+      "bytes": 134836,
+      "sha256": "c0c033ced2dd862a7cea31e5917a9ac354aa39ef268a759db490f0dab4ff968c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/093.JPG",
+      "bytes": 137245,
+      "sha256": "b712b34d4ab2d25e9bbad1e8d4421b6f1d180380a2b4c2b797fc48264006565b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/095.JPG",
+      "bytes": 138882,
+      "sha256": "b9432177bced05d91ad78da4cdc1d9dd2c05d9ed9ef17ce2c8fe27267909a04b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/096.JPG",
+      "bytes": 140283,
+      "sha256": "ba741e077efcac7ce0e4ea17146978c46614a35be9ac8f930db37e3ebb7606fd",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/098.JPG",
+      "bytes": 144939,
+      "sha256": "44cf4c303f26252acff7b0b36a8fd8409bf708574dd109db6f8324afc62b4ca5",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/101.JPG",
+      "bytes": 133511,
+      "sha256": "dfa30142714670422f5eeccb2c35f7962676994c2752202b85a6c134b217b5cc",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/104.JPG",
+      "bytes": 137322,
+      "sha256": "2e89b017c354dc39555f646dbb26dad298f8e4dbd1ae14193ac11b970fd9e0ac",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/105.JPG",
+      "bytes": 131854,
+      "sha256": "f8783c80607b185fa1c966b2902ff081acec6d096652f4446d4246316741cc46",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/106.JPG",
+      "bytes": 132149,
+      "sha256": "da82684e9c55d12d5f03f50544787bfb960845fe95e53f94687a4d8fd7e46761",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/118.JPG",
+      "bytes": 138789,
+      "sha256": "6c235bae60cef0b047946c8291349bc5acb6398cbd9dd49cd6ee928bdc4eef4e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/127.JPG",
+      "bytes": 135983,
+      "sha256": "6588810b8f7cb531875d4f033fb9f374099c38a8b0eaaac938e4fe56069d4204",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/130.JPG",
+      "bytes": 141393,
+      "sha256": "08f28f520c7e2bbec8353c84a3fb569756b9c304999854ae56983fd753f595e2",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/132.JPG",
+      "bytes": 141711,
+      "sha256": "cccf7777926a5cf2c22319aa81ceb8a41a3675d98de481734571e27b8fa8c212",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/137.JPG",
+      "bytes": 133340,
+      "sha256": "a24fb27869bfa018e4399216afb2bbbe0b1f3d40cff744e348b74f99fb8cfe48",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/143.JPG",
+      "bytes": 140373,
+      "sha256": "e251e8c621362e598b33a3f031ac024c8cf5bfa0b33ae17331490fe79db5a0f7",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/148.JPG",
+      "bytes": 134704,
+      "sha256": "7a640f61d9ea9ec28e6eda5f70bd4dc7a965f1cb7de24f7a894c64ebb98c5127",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/152.JPG",
+      "bytes": 134204,
+      "sha256": "28c3e07d8527b69d243c15fcadb085460005fa05bdd4667e4ea55a38b6c2e638",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/156.JPG",
+      "bytes": 144531,
+      "sha256": "6f60ad687a7f5dd8f6b88674d9a02e38ef26be0f02e7a0e13ee9793a7fb149af",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/160.JPG",
+      "bytes": 143114,
+      "sha256": "4b9521c18d50021d2046fd2f036a1bf74a63b8e86fb9db87bc1c13f62980bf78",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/162.JPG",
+      "bytes": 143911,
+      "sha256": "a57b538fd4a690131fefe8f494fd5e5fe69a878cb2450e950aa4c5bd621caf7a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/163.JPG",
+      "bytes": 135738,
+      "sha256": "38f19f0469d31b68c6168763c41b95859f4c41f1fde09e3f95b6113e8c326b58",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/166.JPG",
+      "bytes": 136873,
+      "sha256": "21676fef1e8a79ab0f51946b099ccb96842ecf04c2019d95d4cbca0d99a5154f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/168.JPG",
+      "bytes": 130956,
+      "sha256": "fc332cddc2d253244284e84f62c32bf5f2918cc542d1721ef37a6a69da77dd2b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/177.JPG",
+      "bytes": 143993,
+      "sha256": "b0ced0542059eb87074ade0aa167e8016556caad17ea5972b08c3cf4d117d6ba",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/181.JPG",
+      "bytes": 132387,
+      "sha256": "9ec1c1dbde155ac70c1fd83cc3708253daa20c4d152e38d1c4d6a95844bde006",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/183.JPG",
+      "bytes": 135949,
+      "sha256": "367204eea5b502159587286c3cf23c4dc64f087fdf9efde53f5c3ade81ec5049",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/184.JPG",
+      "bytes": 134661,
+      "sha256": "895def7444633cfea405b4ea5c87cc841bda8b5e3cc5602e47fb6ca31105e84d",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/193.JPG",
+      "bytes": 143087,
+      "sha256": "7bee4bcec9cbfe956d437dba532fbcd1eb458efe77c1c2688acacbb70eb452d9",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/194.JPG",
+      "bytes": 139978,
+      "sha256": "2cbaadcb8e67fd61341c6e0cffa886cdb5f1e98e95a32479f071d1f62591de4e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/201.JPG",
+      "bytes": 137041,
+      "sha256": "46ca4b637fdd1c3192eec6f189cc7f7f40f99cfa02c0e71c952c84fe621f64dd",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/205.JPG",
+      "bytes": 138925,
+      "sha256": "02695b55c245e872753bb0cb7c461a2d57639898ebee7748eaec23b0715ab231",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/206.JPG",
+      "bytes": 141434,
+      "sha256": "47a17d1892f4897b3c3b3bdca56b92f57c728427d3b13317d34a9c0828321c72",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/208.JPG",
+      "bytes": 138763,
+      "sha256": "e413d0028767c2cfdd1763d2cbdedd3914b8ee5cbeddc5b589a78355ea985e0a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/209.JPG",
+      "bytes": 138345,
+      "sha256": "8e492c1c5b820bbcae17183e80cb32c3edf7099af6f6f6ea0f5ba6e5f6bb60cd",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/210.JPG",
+      "bytes": 130515,
+      "sha256": "4291f33c64409bcc5f3688c992c49ba7ad73a0389b7c175d9c0ef393611e73c4",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/212.JPG",
+      "bytes": 137117,
+      "sha256": "ceeba477122397c38ebad9468b51bc16a8eb3ab17287672de4119295901ce420",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/213.JPG",
+      "bytes": 133637,
+      "sha256": "a13cf904a0b3f42ebb3817f4dcfe521f2de4fbfb8232c4681d946fb7337d8a19",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/214.JPG",
+      "bytes": 133403,
+      "sha256": "0ad1e76137ca16b7baf5e2988ba6008e52d54319664359383446ba6aee9426af",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/216.JPG",
+      "bytes": 138750,
+      "sha256": "cd32c59b6450160a9a14d15a036008e57a773204022da7dbb08fa25d44d653e0",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/217.JPG",
+      "bytes": 135630,
+      "sha256": "7e2ada223161c741fc8c2908199734fefa8bbf63b835de6c655c9d1518639c12",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/218.JPG",
+      "bytes": 143325,
+      "sha256": "1a9901a0785686e548e8906055df96070d78e3f7638bcd614d377463413ca7c0",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/219.JPG",
+      "bytes": 142051,
+      "sha256": "8bf7c041cc6cd899d25432cfcb0e49a1367eccd9026276a0984061097e63d13a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/224.JPG",
+      "bytes": 141016,
+      "sha256": "0e00ed8acdeb6d6aabf9ec795ad7f7a2a13a4baef3bf9ba06e46d33851946060",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/227.JPG",
+      "bytes": 131935,
+      "sha256": "9b7869461ca0217d45a32e54d5135ba0f014888c65b099d74fbbeb0761b060d9",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/228.JPG",
+      "bytes": 134789,
+      "sha256": "e6c078d64db157dc6e510b92ca9a3f8785de01944549f292aa747d1f636e1aff",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/234.JPG",
+      "bytes": 140624,
+      "sha256": "4f2d55dc26f4c13615731271a76a18eb1015e94cdcef52e84918a2ed1866850c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/237.JPG",
+      "bytes": 142071,
+      "sha256": "dd615fa3d9c75aa5b7969408fdc1f33df71d290a0a4b99b67f5acf07221f46f1",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/239.JPG",
+      "bytes": 143478,
+      "sha256": "a347df192e85044046e36c6c74045565772c2b4f6b4db6027826d06681e1dce5",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/240.JPG",
+      "bytes": 141767,
+      "sha256": "1e3de45a6b37dc549df96c7661b145d2aa63cea301f8a722612c80c82810f1da",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/243.JPG",
+      "bytes": 139392,
+      "sha256": "daf7717561a63043cedca85415806700bc93ef7199126d4d8d3a1f5c8283ba7a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/244.JPG",
+      "bytes": 132670,
+      "sha256": "ac5b7d0f06023c833e904a8a4ce645dc9cc1ff0a901eae1699ace803da9fde8b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/245.JPG",
+      "bytes": 135476,
+      "sha256": "7a4ce420e43e6d332b7779e5164590e1c29c5dff9b93423b2dce2a6684cfb832",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/251.JPG",
+      "bytes": 140028,
+      "sha256": "03af5493fec34e74be356826c8e345d29ae04a8ee7af6a546a119568012778ab",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/253.JPG",
+      "bytes": 141450,
+      "sha256": "fe2797edb7f3b84ff147b915cf5455044029d3c12753402753eac6a8c3b7ee74",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/257.JPG",
+      "bytes": 140742,
+      "sha256": "2f636c4f18bcc4f765276984f7e8bf169743bc78e0e848011baa7449ebc5807a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/260.JPG",
+      "bytes": 138465,
+      "sha256": "25ca6b9e7dacb933246ebcb8667bdc88c9df266cb0860815bb5c5c8f50d43afe",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/262.JPG",
+      "bytes": 137326,
+      "sha256": "ab8e2f9a44c39b60a12f07b21ef7eece2028ebc0eed43fda0d6563361364b35b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/269.JPG",
+      "bytes": 145186,
+      "sha256": "3b0999e050cf8eae22d28dcf75e34c5876c36173714745b8c0ae5eb000e29c67",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/271.JPG",
+      "bytes": 143821,
+      "sha256": "271af2b42a503cc3fc8acb69ea7d101eec7d93f2737a301ba2ca86b13a3406e8",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/272.JPG",
+      "bytes": 139841,
+      "sha256": "d89e021e1a8469aea05baecc51f98ec95b509f2a9e85bad56714d269b78a0881",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/276.JPG",
+      "bytes": 135189,
+      "sha256": "e8532143b4bce4c4aa7298fa3c664bd1c439130d6f7ee7dc359f1630a7a52251",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/277.JPG",
+      "bytes": 134445,
+      "sha256": "7902181c23a45b1b717de584cacb90f32bc51458373826495532b322e1b57092",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/283.JPG",
+      "bytes": 140698,
+      "sha256": "7383676de35eb43ccf37a71fdd9bc832f25412a1286a585c81f492618736c437",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/284.JPG",
+      "bytes": 143424,
+      "sha256": "7db6ad0b627f0cf3bdb5c4edfe05c14903a81111ad902eb8b4c2f0f0ae5cad18",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/292.JPG",
+      "bytes": 133681,
+      "sha256": "93d068e335428b1bbc223e9ac5ca5d584350549f6ef2bd37e88f4a484b6d6878",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/298.JPG",
+      "bytes": 144731,
+      "sha256": "f01c2b2f41a7c75c7965fb5db5bbd6029d0b85bbc370620d71531ba3191921c1",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/303.JPG",
+      "bytes": 134560,
+      "sha256": "58297282990fbfd963a7b1fe404cb809601e861ca5079e32272df41a379f6b9c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/306.JPG",
+      "bytes": 133442,
+      "sha256": "becdc7f9e215ac0807fde24f867de749882c7b7aedc47af0f30c50781d0baa7b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/307.JPG",
+      "bytes": 142492,
+      "sha256": "8f57745f329ef7ba6bea29dcbcbcf18a309b4b96f7d9a448e55b42b1090ba269",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/308.JPG",
+      "bytes": 142626,
+      "sha256": "50b339591111ff9afc124952ca62980f30062a2a55195b7db5dc8b2324797997",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/309.JPG",
+      "bytes": 142242,
+      "sha256": "d5b468b1eb93ab43c89abbfd36a6e717eb703e4db4b497f4aed35f7926fd0809",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/315.JPG",
+      "bytes": 133830,
+      "sha256": "601e18901da193b41f884e5c9d273c69ac754fc528c2b7d07fb80fb7a082e350",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/316.JPG",
+      "bytes": 132953,
+      "sha256": "c66b2cc09049a95014f46dbea077c6a6359951b37231b45ec070e91457e98719",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/317.JPG",
+      "bytes": 137535,
+      "sha256": "f07f8ef18a129f940bc83ed5889b1903cc316c1ec44381e225c6f96e69961046",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/319.JPG",
+      "bytes": 136017,
+      "sha256": "194673e4c5c5c4461b1489f55a9567ee84ac8a20a8a76baf58bfa28e3ba2d659",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/320.JPG",
+      "bytes": 135245,
+      "sha256": "6a76b64eecf7fa3e508c882b5f2975e49e6f14c6e7754352a3d17f49e611ffbe",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/322.JPG",
+      "bytes": 141610,
+      "sha256": "c3da48c1cafb698dcb8e780f44ecb51768a9b562abf380afcb90448eb2d92f02",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/324.JPG",
+      "bytes": 142176,
+      "sha256": "0cf0fd704c149c068e8c029f3a6adcb0bcecb07aa5c8f4f82ad53b4d83a986d9",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/327.JPG",
+      "bytes": 144038,
+      "sha256": "47257924a4349af5028aee18197c7a5fbc647738dccbe3ca21f913dcf637006b",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/331.JPG",
+      "bytes": 140377,
+      "sha256": "dd7f02f8adc2f8ca8bafc147a50307e154ba1864f0bb4cd666f05818389e3edb",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/337.JPG",
+      "bytes": 140509,
+      "sha256": "86cee199031d50236be6ebb2e3a4d73d0f2a9509ac498ef41bd01566b7d8f83f",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/338.JPG",
+      "bytes": 144184,
+      "sha256": "09d72d666ee4fdf721d6f25949004185d36dbaa0a3cc3065dff266527282034c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/341.JPG",
+      "bytes": 144523,
+      "sha256": "cef39c6011d1afd6cf370f4acea8e625fc904c78fff4da1578ac16258e2b5fc7",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/342.JPG",
+      "bytes": 146348,
+      "sha256": "ff1818f5d5f95c4d8d36064026dcf9bf9ea6a4978a433df3ebe2f468e2723eb1",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/344.JPG",
+      "bytes": 142939,
+      "sha256": "9a4d2854c7cc57bd1698af5ad8dd73fdce70e85bc9d6cf80c93216c4dff040ed",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/345.JPG",
+      "bytes": 139011,
+      "sha256": "96b4dbceb6c888524764214f6373810aa025a5c62e008e1a1d08a30557fc3b86",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/352.JPG",
+      "bytes": 137679,
+      "sha256": "5938970329c93a6d493ec8169a7c2477bf4999f5681be59d214454b6e164db55",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/367.JPG",
+      "bytes": 141638,
+      "sha256": "389eb645e2357cb669aeb56401dda0707dfc2ea1053d2d31e6896bb2c71da274",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/368.JPG",
+      "bytes": 140672,
+      "sha256": "cbbacad9c0c0556db90fa29aa45f7092fd5416b3ddc58f41a2424489e9559ae8",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/369.JPG",
+      "bytes": 141334,
+      "sha256": "e8206305849dd893128e0e0b8517926098f41398d133776282e29d41e73d4d05",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/371.JPG",
+      "bytes": 143205,
+      "sha256": "66e31babf8d3775cfc4b3fc99c45b5434cf239b4b6e3da9302ea829e61109ca8",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/372.JPG",
+      "bytes": 142579,
+      "sha256": "96498b577408b03c94d9d5b7518c14f9850051e8de62b47b88b5de968dcbc31e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/375.JPG",
+      "bytes": 138614,
+      "sha256": "e7790ce5cd0466bd9079c3545e2f83d5889ff170002030947ee3d09058e3f9e8",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/377.JPG",
+      "bytes": 140896,
+      "sha256": "46cbf6cdf0ddf607d53914918aeed4d6a8e3a3c44c2f30b06aa88fd477065dee",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/378.JPG",
+      "bytes": 136372,
+      "sha256": "4f9b3ae3172c774a34df0b0fcbec5319fb87fe9ae44d36d3b2203861de7a3d1e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/381.JPG",
+      "bytes": 135022,
+      "sha256": "2dbfe62cda51ab2c8103f876ad0d767cbd61317d35dc4eb501a7f7b35e92a65c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/384.JPG",
+      "bytes": 138079,
+      "sha256": "295baff280c681719e9360bbc1dc9e0a088ff95f51299a6d42e35c833593557d",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/387.JPG",
+      "bytes": 143229,
+      "sha256": "ab37609ef141476436f247b38e9ab57b133f0cf9d39602d3701a3cd54ecb2731",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/388.JPG",
+      "bytes": 133776,
+      "sha256": "b405f41ea64a6c799d275af622aa61c0bc99f36f8f8da858cd126ff1d6003fdd",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/389.JPG",
+      "bytes": 134582,
+      "sha256": "30034185675972e867710dff5435fd5ae3786e50823f9e657f1814e138a5f5a4",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/392.JPG",
+      "bytes": 133652,
+      "sha256": "f2212df1ec02a4c8662418832cfaa713904e5150231f84d7a7f9ba7e82dfb6fa",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/394.JPG",
+      "bytes": 140417,
+      "sha256": "92c8c9f4f44bf2129de7f9812253c0f8ed89b6d80adc5259912218c8d73ac763",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/395.JPG",
+      "bytes": 143758,
+      "sha256": "83acb2ba81a8a11a7b9823bccbd0fc763afd7f9a002c992116f0a99dd661ab1e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/398.JPG",
+      "bytes": 139937,
+      "sha256": "f5de8448fb721942d5bcb90aef60e19be4945f1c2fd986f8344c33163554baf1",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/400.JPG",
+      "bytes": 143267,
+      "sha256": "7bddf632a183542c7e39d073e946e67ddf436e2d3b8a2f198fc40d7f7388ce93",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/401.JPG",
+      "bytes": 139101,
+      "sha256": "2753facf27b47bd4829599cb6584f629d452fa905b25a6729686ab73e0cd6a8d",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/402.JPG",
+      "bytes": 133023,
+      "sha256": "64c6fe0b36f6e80749157b4b9fce15fa198b8e1cae7e609d84971c5745f57826",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/403.JPG",
+      "bytes": 139722,
+      "sha256": "2f9b603a9afe02b8051c79355f94c43d7e8c9310747f969c859e9cb776008c4a",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/404.JPG",
+      "bytes": 135300,
+      "sha256": "cdb6a327409959f43ea630d9016abd4246346e9d3a748342485cdf5defaef5b0",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/405.JPG",
+      "bytes": 136856,
+      "sha256": "e435eb83acd21b69044f75debfcb789d6a33a8e54106a11be8fae51dc4b3f716",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/406.JPG",
+      "bytes": 139685,
+      "sha256": "a13f17a69a78e37a7f680c8a52c1e4369cdd275d00ec4fa161d876a50506b3ce",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/411.JPG",
+      "bytes": 144196,
+      "sha256": "e646c163135d84f874f07dd9fcd023d53d7bfb2e23f3db6212e78203fde193a5",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/417.JPG",
+      "bytes": 142597,
+      "sha256": "c7674a15bce4c6744b12084d262d7505a1d4f4d4918da3b93a423b715df52442",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/419.JPG",
+      "bytes": 138794,
+      "sha256": "1d67896573eccbd200b01e5c7496ecf1b7befa4963bf6eeeb880e3cb82c634ca",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/420.JPG",
+      "bytes": 140872,
+      "sha256": "7adc47b92fe9ee71341ab7e5f4358d955c76eda65b48536e5edf680f73f85110",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/423.JPG",
+      "bytes": 137747,
+      "sha256": "5d459a65eda029b86356a54fd797b9cd7021c70a8fc9c0f1a97d746dcf20e512",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/424.JPG",
+      "bytes": 133959,
+      "sha256": "348669bbd2a25e395b4f280ff235980f0d752605e2eb3a6689134c48977b75bb",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/435.JPG",
+      "bytes": 140706,
+      "sha256": "cfc212a26d172ee355322392902312fa44cd5d07b11462421ef9c04d68b7e2dd",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/437.JPG",
+      "bytes": 138002,
+      "sha256": "96d29b72cdd7f189f07c814d6acdf6f454fcd39311b127ad0d4234ad1ba796d3",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/439.JPG",
+      "bytes": 139198,
+      "sha256": "0ff111b51eb6c3630bd93a4b4b8c57edca12dbd7fc93df52923ea2146ef1ca17",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/440.JPG",
+      "bytes": 142484,
+      "sha256": "538a346e96eca356539b0104f489008fccf0e52df880f9858640565f14bc59b8",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/443.JPG",
+      "bytes": 141903,
+      "sha256": "4becdab6a705beb9378aaabf46bf8849fe6fbec8a51a5b59f08603a43e70beeb",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/446.JPG",
+      "bytes": 140856,
+      "sha256": "64931256a7a59938ba32cd826fdea9be9c7a4bef4f2569e741e7ba47e44b6c2e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/448.JPG",
+      "bytes": 130743,
+      "sha256": "5dabfb1e5bfcf54f48de504fcf12004696eb6c088ae589c65ae41b494fdbb498",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/452.JPG",
+      "bytes": 134460,
+      "sha256": "252e533d91647eb8bcd8992ff2bce4fcd419ab2a59a7a34ddf282113004bb47e",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/453.JPG",
+      "bytes": 138227,
+      "sha256": "e15b4aa88677b833b0f824d4a1276f817ba37d189ba1807832153338a08502f2",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/454.JPG",
+      "bytes": 141794,
+      "sha256": "537ce09fe9091888a53ae684dadf9c52696d76d4858e4391e1356e1122ef2ccd",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/460.JPG",
+      "bytes": 135107,
+      "sha256": "0d674d7823a28c5d158dcd5b82955a369008aebfe45e7d5252155e38443b9677",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/461.JPG",
+      "bytes": 140005,
+      "sha256": "29250e8cd7e863cf1efcc7b3347f4ec9b6ffc93a435f17a0aecadf92e1a30807",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/465.JPG",
+      "bytes": 139528,
+      "sha256": "fb7d14815a5dfc869866ab37b066ac913228bd919ec695b18b3fd1c6c549b3c6",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/467.JPG",
+      "bytes": 146857,
+      "sha256": "90d914badc4d3adfde5792ad0824c1292b2a1b987199b30bfcc680add4d5c801",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/474.JPG",
+      "bytes": 135712,
+      "sha256": "80123c1b4417983008d5cc3202fca46861c72ac65bc7e944aa2cc7250e195885",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/479.JPG",
+      "bytes": 147309,
+      "sha256": "2910ac3ffb20d4532054b82f9198e6bb02603be201383ef95b19c9e37f10717c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/482.JPG",
+      "bytes": 141480,
+      "sha256": "f00dfe435fbb67b9fbfc8856634a05260a1114812bcea0e1cb27ab66329118ed",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/486.JPG",
+      "bytes": 138545,
+      "sha256": "3095ae3e77e23cc58a1a819d14e488748d0a0288c32d57e2675b70f6c674e70c",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/487.JPG",
+      "bytes": 142031,
+      "sha256": "04e2e3e6ee06f9a68d732a51af67127f3f37d251bb373509df594a40e2aafe72",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/489.JPG",
+      "bytes": 147450,
+      "sha256": "34bedeba82beda1d8df85c7b14d200c50283c8c55c6a7b0ad86a7da03f541823",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/494.JPG",
+      "bytes": 146427,
+      "sha256": "230c9a6399d7e03119ae49bcb0bdb1b053431d08b808bc011ec38bcb13df6bac",
+      "width": 1342,
+      "height": 1118
+    },
+    {
+      "path": "rgb/chewinggum/Data/Images/Normal/497.JPG",
+      "bytes": 141052,
+      "sha256": "c96aed53c80301e222173839973b5a44f6ccd37c47ce923e42ae3a37c188a526",
+      "width": 1342,
+      "height": 1118
+    }
+  ],
+  "cuda_rebuild": "BLOCKED: CUDA unavailable; MPS support is not CUDA producer compatibility. No model benchmark or forward executed.",
+  "limitations": [
+    "Small diagnostic slices are selected development cases, not complete per-seed maps.",
+    "Original archive and remaining six-class originals not copied locally.",
+    "Foundation weight and official model source absent locally; their required hashes remain pinned by handoff; unused large assets not downloaded."
+  ],
+  "server_operations": "Read-only handoff listing and one small bundle download; baseline directories/processes not operated."
+}

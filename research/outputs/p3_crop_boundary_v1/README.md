@@ -124,6 +124,51 @@ B负责在自己的本机继续这条方向的CPU探索及已授权的一次缓�
 
 若误报下降主要来自退回whole、召回/边缘定位损失、seed不稳定或低细节对照已解释收益，就如实保留负结果，不改原门槛。旧六类继续作为development；任何“未见确认”先核对样本历史与十二类共同协议。现阶段不重启DPM/RHPM/RDR，不自动扩十二类P3或AD2正式评价。
 
+### B 本机接手：复核与固定执行顺序
+
+本机接手起点为 `e0635e6`。 [CPU重放回执](member_b/cpu_audit.json)（CBB-CPU-001，OUR_EXPERIMENT / VERIFIED）核对369份冻结文件；7,728项边界检查、1,260项FPR自检通过，17份输出逐字节一致。这只独立重放compact分数/派生计数，不冒充原始地图或GT重算。
+
+[环境与小包核验](member_b/local_environment_assets.json)（CBB-LOCAL-001，OUR_EXPERIMENT / VERIFIED）记录Apple M5、32GiB统一内存、约512GiB可用磁盘、Python3.11.9、PyTorch2.13及完整CPU依赖版本。MPS可用，CUDA编译/runtime及nvcc均缺失；原CUDA producer尚不能在本机执行。约156MB小包SHA与交接一致，其中534张RGB及6份附件均通过内容哈希，RGB全部可解码；这不是收到完整三seed热图。权重和官方model source尚未下载到本机，不为无CUDA的阻塞任务先搬大资产。
+
+按用户顺序先冻结[B1协议](member_b/b1_protocol.json)，执行capsules五臂逐seed/四条件的compact图像指标和可得的独立/端到端边缘计数；完整PixelAP/AUPRO、Lo像素及FP pixel负担缺地图时明确BLOCKED。再执行[B2协议](member_b/b2_protocol.json)：保留原Otsu/质心，25 clean正常拟合、25内部validation，单一候选为contrast/(gray P95−P05)，质量下限仍为0.8×fit最小值；area/touch规则保持。验证原四条件并作预定3亮度×9位移正常stress，不扫描参数。每cell同时报误差、拒绝和目标覆盖代理；覆盖代理来自平移后的clean估计前景，未经产品GT证实，几何通过不等于检测有效。
+
+[两类重建协议](member_b/rebuild_protocol.json)与[实际预检](member_b/rebuild_preflight.json)（CBB-REBUILD-PREFLIGHT-001，OUR_EXPERIMENT / BLOCKED）核算：534张原图、1,440个query-condition共享三seed、4,320条输出记录、14,692次image forward（含4次正常feature probe）；W/H/L约9.69GiB，normal parity副本另约1.35GiB，输出至少预留16GiB。737份必要资产已核535份，缺202份约109.24MB（权重、198份官方源码、两类clean baseline与parity.npz）。[静态适配核验](member_b/rebuild_static_audit.json)保留旧数值函数与校验身份，用新的两类矩阵和全部200正常图/6组旧分数阈值parity替代旧六类CLI依赖；13项CPU安全/身份测试通过，GPU路径仍NOT_GPU_VALIDATED。正常parity未运行，不声称地图等价。本机时间无法给出有效CUDA预算；历史A6000的10–20卡分钟仅作设备不同的先验。
+
+**冻结后B1结果。** [逐cell图像表](member_b/b1_results/image_metrics.csv)、[独立/端到端计数](member_b/b1_results/localization_counts.csv)、[062](member_b/b1_results/case_062.csv)与[验收](member_b/b1_results/acceptance.json)保存三seed四条件全表（CBB-B1-RESULT-001，OUR_EXPERIMENT / VERIFIED，仅compact范围）。以下为位移三seed均值，百分数；端到端指标包含判正常后不输出地图的漏检：
+
+| capsules arm | Recall | FPR | 端到端边缘像素Recall | 端到端边缘any-hit |
+|---|---:|---:|---:|---:|
+| HiFusion | 87.33 | 16.67 | 8.14 | 33.33 |
+| BoundaryWhole | 83.67 | 3.33 | 5.39 | 29.17 |
+| BoundaryDetect_HiMap | 83.67 | 3.33 | 8.14 | 33.33 |
+| whole同读出 | 81.67 | 5.00 | 1.98 | 12.50 |
+| LoFusion | 87.00 | 6.67 | BLOCKED | BLOCKED |
+
+混合方案在这12个cell的端到端边缘计数与HF相同，062 seed17位移保留2个edge TP，原Boundary为0；这由实际计数核对，不能推广为任何image gate都不损定位。检测仍继承Boundary：位移Recall为92/91/68%；7/12cell召回低于whole或Lo，seed17 bright的FPR由HF的1.67%升至3.33%。预设门槛NO_GO。完整PixelAP/AUPRO、connected-region、normal/background FP pixel负担和Lo像素缺三seed完整地图，均BLOCKED；没有用小包切片冒充全集。[独立审计](member_b/b1_results/independent_audit.json)1,280项通过，最大误差2.22e-16。
+
+**冻结后B2结果。** [逐seed/27cell表](member_b/b2_results/geometry_by_seed_cell.csv)、[回执](member_b/b2_results/receipt.json)、[失败图](member_b/b2_results/normal_failure_cases.png)记录50张正常图产生的1,350个变换观察，三seed只重复相同几何，不能把8,100行当独立样本（CBB-B2-001，OUR_EXPERIMENT / VERIFIED，正常几何范围）。25fit+25validation与12个独立reference合计62张正常图，threshold/test未使用。
+
+| chewinggum validation条件 | 原规则拒绝率 | 归一化拒绝率 | 两规则共同质心误差p95 / max (px) | 14px扩张框的最小coverage proxy |
+|---|---:|---:|---:|---:|
+| clean | 0% | 0% | 0 / 0 | 100% |
+| dim_070 | 100% | 0% | 0.293 / 0.360 | 100% |
+| bright_130 | 0% | 0% | 5.493 / 8.160 | 100% |
+| shift_12_m8 | 0% | 0% | 0.165 / 0.276 | 100% |
+
+归一化规则解除本轮dim全部回退，但bright及其9个stress cell仍超≤1px门槛，整体几何未通过；不改阈值重新追分。coverage proxy仅是可见的平移clean Otsu support，不能证明真实产品完整覆盖；coverage高也不保证中心正确。最差图按冻结排序集中为Normal/401.JPG的bright变换。[独立复核与补充统计](member_b/b2_validation_review.json)对324cells作3,240检查，数值差0；[accepted-only/fallback表](member_b/b2_validation_accepted.csv)不把whole-only fallback赋成0中心误差，其值为NOT_DEFINED。原脚本对empty/all-foreground会中止而非逐行记reject，当前1,350条未触发，现有数值不受影响；若复用到新数据须先补完整invalid统计，不能删掉失败样本后称通过。没有检测有效性结论。
+
+本机CPU复现（结果目录必须全新；示例路径不是覆盖命令）：
+
+```sh
+python3 scripts/crop_boundary_b/audit_handoff.py --help
+python3 scripts/crop_boundary_b/evaluate_b1.py --freeze-commit 6c9f99d --out cache/b1_repeat --details-out cache/b1_repeat_details
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/crop_boundary_b/study_b2.py \
+  --assets cache/crop_boundary_assets/diagnostic --out cache/b2_repeat --raw-out cache/b2_repeat_raw
+python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
+```
+
+完整原始行和小包留ignored `cache/`，由回执记录SHA；不上传大地图或模型权重。B1已知门槛失败、B2仅dim改善而bright失败，均保持development身份。后续先由A复核这些负结果与缺项，再决定是否需要新的正常定位规则或新方法实验；本轮不自动重编码移动crop。
+
 ## 5. 分支、推送与简洁维护
 
 发布与接手分支由TASKPLAN登记。B在自己的本机独立clone/worktree，取得包含本交接包的最新dev后创建`research/crop-boundary-b`；已经从旧交接分支开始的工作用正常merge同步dev。不要在运行中的baseline目录切分支，不直接push dev，不force push。
