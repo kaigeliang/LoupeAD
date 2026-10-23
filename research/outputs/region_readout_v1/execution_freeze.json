@@ -1,0 +1,107 @@
+{
+  "source_sha256": {
+    "research/course/p3_region_readout.py": "bafd2985f6ca72712bd1019347a8e0e0a1c6df613ae28373e768daf10154c673",
+    "scripts/research/validate_region_readout.py": "842d601b9b08901c81f2fa4ef24513f99388f32294bf65b6713c93f9e22f0aff",
+    "scripts/research/export_region_readout_cache.py": "2fa43004fcb5f6c93529728f0aa4b0851a34083a71c2c375ea60c699e76e5964",
+    "research/outputs/region_readout_v1/protocol.json": "9bc0964e135477126172bb9df6a321752582c16dbd30f9c9de0c4daf9cdaaca4",
+    "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+    "research/outputs/p3_design_20261022/normal_split_design.json": "3cb5226d7b6fa34399321db79227a7b6242d3f2c2604c07c8f27f685b5313198",
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "cache/region_readout_v1/bundle.npz": "af28e93a6fb0257cefbe41482721c50cfe33282707768d6635bcf1890770bcbe",
+    "cache/region_readout_v1/index.json": "30ba6a0a0dc381611ec73f08ec7559dc567b1e4ab53c8692df1f0c509492f53e",
+    "cache/region_readout_v1/receipt.json": "56f6b17b4d00db18b204416972c6007a6dbfc038e8e244d900f12e947207a74d"
+  },
+  "created_unix": 1792742547.803968,
+  "stage": "BEFORE_SCORING",
+  "protocol": {
+    "version": "region-readout-v1",
+    "scope": "CPU-only clean old-six-class development feasibility; not independent confirmation",
+    "classes": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "reference_k": 4,
+    "input": "immutable AF clean AD native float32 32x32 grids, same as P1P2 native",
+    "normal_fit": 50,
+    "normal_threshold": 50,
+    "alpha": 0.05,
+    "sizes": [
+      1,
+      2,
+      4
+    ],
+    "stride": 1,
+    "padding": "valid only",
+    "fit": "pool all valid window means per scale across 50 independent normal-fit images; median and unscaled MAD",
+    "epsilon": 1e-06,
+    "candidate": "max standardized window mean; localization=max score of every containing window",
+    "controls": [
+      "native_top1_floor",
+      "native_max",
+      "unconnected_topk_same_scale_fit",
+      "historical_AD_P"
+    ],
+    "control_k": "s*s for s in sizes; top-k mean standardized using same region normal-fit statistics",
+    "threshold": "49th ascending of 50 normal-threshold image scores; strict greater-than",
+    "stage_order": [
+      "mathematical tests",
+      "verified cache extraction",
+      "freeze implementation and input hashes",
+      "score without test labels or masks",
+      "seal scores",
+      "evaluate clean detection and diagnostic localization"
+    ],
+    "image_metrics": [
+      "AUROC",
+      "AP",
+      "recall",
+      "FPR",
+      "FP",
+      "FN",
+      "per_class_seed",
+      "seed_macro_sd"
+    ],
+    "localization": "candidate L and native map-max control: exact piecewise-constant 14x14 projection to common448, P1P2 PIL Image.Resampling.NEAREST448 GT, no smoothing; diagnostic geometry not comparable to historical smoothed-map metrics",
+    "pixel_metrics": [
+      "AUROC",
+      "AP",
+      "AUPRO@.05",
+      "normal_image_pixel_FPR",
+      "anomalous_image_background_FPR",
+      "component_any_hit",
+      "component_mean_coverage",
+      "small_common448_component_any_hit_area_le196"
+    ],
+    "mechanism_checks": [
+      "winning scale frequencies",
+      "MAD floor usage",
+      "score to localization max equality",
+      "top1 parity with immutable old scores",
+      "conformal pvalue and strict threshold equality"
+    ],
+    "promotion_rule": "No automatic expansion. Candidate must have higher macro recall than EACH native_top1/native_max/unconnected control with no higher macro FPR, and must not lower macro diagnostic Pixel AP or AUPRO@.05 versus native_max. Otherwise HOLD/NO_GO for this version, retain all results. This is an engineering screen, not significance or course grading.",
+    "budgets": {
+      "new_GPU_hours": 0,
+      "new_encoder_calls": 0,
+      "new_training": 0,
+      "CPU_threads": 1
+    },
+    "prohibited": [
+      "test-label parameter selection",
+      "changing formula after seeing results",
+      "new-six-class evaluation",
+      "DPM mutation",
+      "new crop features",
+      "claiming novelty or accuracy from mathematical consistency"
+    ]
+  }
+}

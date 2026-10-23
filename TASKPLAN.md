@@ -10,7 +10,7 @@
 | VisA 十二类数据/协议 | PLANNED | B：独立分支做 manifest、历史暴露、正常池分离和 CPU 检查；A 复核 |
 | VisA 新增六类 P1/P2 | NOT_RUN | B：协议通过后补齐基线；旧六类仅在源码/配置/输入一致时复用 |
 | VisA 十二类 P3 | PLANNED | A：先确定冻结候选和关键对照；不把尚未通过资格的 DPM 预定为主方法 |
-| P3 参考稳定性 / 小缺陷定位研究 | REVIEW_READY / CANDIDATES_NOT_RUN | A：[旧案例、论文与两条独立候选](docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)；CPU描述性重放完成，下一步先冻结来源级诊断范围；不修改运行中的DPM |
+| P3 参考稳定性 / 小缺陷定位研究 | REGION_V1_COMPLETE / NO_GO；R与原图裁块未运行 | A：[研究与CPU区域读出结果](docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)；旧六类clean三seed已验证，未通过检测/定位筛选，不扩十二类；GPU新增0，DPM不改 |
 | MVTec AD 2 | PREPARATION_PLANNED | B：来源、manifest、loader 与正常图 CPU 检查；正式评价/提交未运行 |
 | 最终报告 / Demo / 课程提交 | PENDING | A/B 分工见协作文档；现有报告草稿保持 |
 
