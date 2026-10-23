@@ -1,0 +1,49 @@
+{
+  "evidence_id": "CBS2-SUPPORT-001",
+  "type": "OUR_EXPERIMENT",
+  "verification": "VERIFIED",
+  "status": "COMPLETE_NORMAL_ONLY_DESCRIPTIVE_AUDIT",
+  "scientific_claim": "Association only; input-support mechanism remains OUR_HYPOTHESIS/UNVERIFIED.",
+  "unique_exposed_development_normals": 60,
+  "normal_map_arm_records": 1440,
+  "regional_records": 5760,
+  "abnormal_map_slices_read": 0,
+  "anomaly_mask_archive_loaded": false,
+  "new_model_forwards": 0,
+  "thresholds_selected": 0,
+  "max_normal_score_error": 0.0,
+  "source_sha256": "6864dfe7a207967a3e031b1b9bb90a837f65eb9e23a337e44b774067af6fa07b",
+  "protocol_sha256": "1061b54c3014b47382474aeb17016176842d8fdbc32918de50098d41d252c01b",
+  "freeze_commit": "2eb0cf6839abf01ba0b8d00a7d17e8fc0a423d93",
+  "run_rebuild_receipt_sha256": "d41de6641ca59b9e967b51550b757f92da8f4e7eb9cb672a02ee7a209c35c5ad",
+  "input_sha256": {
+    "scripts/crop_boundary_server_v2/evaluate_b1.py": "8b5d4a6378d02da31c77a848e897209f0f58dccf3f49c1e03c3bccb86f1419b9",
+    "scripts/crop_boundary_b/evaluate_b1.py": "39d7c3822320eb0148a39a7c9b4ffe476225dcd830cc3eb8bad76c64ec7a97bb",
+    "research/outputs/p3_crop_boundary_v1/member_b/server_v2/b1_full_protocol.json": "8a6542ad641feb6a63bb397954597ad6c8c7821962488d517cec6a5d1cffd350",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/geometry.py": "424aaf1250198e1cdac8374798fbc46240cba6ff2a64dc1b7a7722407c1a498f",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluation/index.json": "234a54e3796511011999ff47a01347b0878acf23c7c3aca34efd90140294a75a",
+    "research/outputs/p3_crop_boundary_v1/member_b/b1_protocol.json": "42f8c8f5b68d26856a5807a2494830f3ecc2265a9c683dd6fbe1489a4af13259"
+  },
+  "seconds": 31.017878154991195,
+  "numpy": "1.26.4",
+  "opencv": "4.10.0",
+  "pillow": "11.0.0",
+  "limitations": [
+    "Spatial association cannot prove reflection is the unique cause: no padding counterfactual and no saved exact shift PCA keep.",
+    "Patch context, attention, crop resampling, PCA masking and Gaussian rendering can spread responses beyond source support.",
+    "Clean control uses same coordinates, not aligned object coordinates; pixel association is not a causal intervention.",
+    "Fractional ties avoid coordinate preference; high enrichment is not itself detection improvement.",
+    "Regional absolute response scales differ across arms and seeds; compare paired within-arm/seed and use dimensionless shares/enrichment cautiously.",
+    "Prediction-defined FP subsets are descriptive and cannot establish unbiased generalization; main cohort is all60 development normals.",
+    "No new anomaly detection or localization result; existing B1 NO_GO remains unchanged."
+  ],
+  "integrity_scope": "Full-cache SHA and prior score-parity authentication accesses artifact bytes/metadata; spatial analysis slices only the 60 listed normal IDs. No abnormal heatmap statistics.",
+  "outputs": {
+    "region_summary.csv": "e33078bd49a587e30197c2b14cd5feb5dbf0a8c99dfdbe282278410da5da142a",
+    "map_readout_ties.csv": "66fd5e2495ef7a8cbe0296945a2bf5fec90512bb472976118a2018acf4270c9c",
+    "input_authentication.json": "eb36a46dbbe3074fa364fc418b3c7b7753ecfe7023c3e7698b316116884ddc8c",
+    "normal_identity.csv": "83fec521e04d1cc972d0231f28b7221193dc9a4163982d7c3d65abe144938ad7",
+    "region_per_image.csv": "f591b5bb84de74b3cd845bc931f0037eeb72d523180b15c1d82ae41998aaa73b",
+    "paired_changes.csv": "1b77d9440beb7f2edc5d4cec2d58319e267bcbbd5369a69744fbfcc6fca0bbff"
+  }
+}
