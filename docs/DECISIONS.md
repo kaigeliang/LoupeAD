@@ -4,7 +4,7 @@
 
 ## 2026-10-23：两人协作与数据扩展
 
-用户确定先将 VisA 扩展至十二类，并让 MVTec AD 2 先做数据接入准备。A 负责方法/当前 DPM 与集成，B 负责十二类数据/基线及 AD 2 接入；具体预算、顺序、分支和交接以 [TEAM_WORKFLOW](TEAM_WORKFLOW.md) 为准。
+用户确定先将 VisA 扩展至十二类，并让 MVTec AD 2 先做数据接入准备。A 负责方法与集成，B 负责十二类数据/基线及 AD 2 接入；具体预算、顺序、分支和交接以 [TEAM_WORKFLOW](TEAM_WORKFLOW.md) 为准。
 
 新范围取代历史“仅六类”的后续任务限制，但不改写已有六类冻结实验，不使尚未通过资格的候选自动进入后续阶段。AD 2 当前不做正式模型评价或官方提交；GPU 使用需核对当前任务归属和排期。
 
@@ -13,25 +13,21 @@
 用户要求整理仓库，并在文档中写明适时推送、适时清理旧内容、保持简洁。
 
 - README 只导航；AGENTS 保留长期规则；TASKPLAN 维护当前状态/待办；TEAM_WORKFLOW 维护分工和 Git；本文件维护决策。CODEX_START/RESEARCH_SCOPE 保留为短入口，兼容已有引用。
-- 整理前七份入口的完整原文、路径、基准 commit 与 SHA256 存入 [文档归档](../research/archive/20261023-doc-navigation/README.md)，可恢复；D050 授权和检查点原文仍保留在 TASKPLAN。
+- 整理前七份入口的完整原文、路径、基准 commit 与 SHA256 存入 [文档归档](../research/archive/20261023-doc-navigation/README.md)，可恢复；D050 授权和检查点在后续收敛时转为 Git 原件恢复，入口见下文。
 - 冻结设计、脚本、协议、实验结果/回执和报告草稿保持原位；活动导航精简不修改旧哈希记录，不删除负结果。
 - 完成可复核里程碑或交接时提交/push 自己负责的分支；每次里程碑/PR 合入检查重复状态、过时待办和临时内容。具体维护边界见 [AGENTS](../AGENTS.md) 与 [TEAM_WORKFLOW](TEAM_WORKFLOW.md)。
-
-## 2026-10-23：十二类 P3 共同协议先行，候选延后
-
-用户要求 A 先整理十二类 P3 对比协议和已有实验结论，不用 GPU，等 DPM 结果后再确定候选，完成可复核里程碑后 push。[共同协议](P3_VISA12_COMPARISON_PROTOCOL.md)固定共享对照、数据预算、分组指标和候选审议条件；候选特有消融、成本上限及 B 的数据清单仍需冻结。
-
-本轮只做历史 CSV 的 CPU 重聚合和文档准备，不改动 D050 授权、冻结实现或运行检查点，不把旧六类结果写成十二类结果。后续修订集中在同一协议文件，由任务分支交另一成员复核，避免重复计划。
 
 ## 历史决策
 
 [整理前完整 DECISIONS](../research/archive/20261023-doc-navigation/DECISIONS.before.md) 保留 D050 及更早的逐项记录，内容未改写。按标题中的 D 编号搜索；文中历史 NOT_RUN/权限描述只适用于当时阶段。
 
-| 主题 | 入口 |
-|---|---|
-| D050 DPM 当前执行授权 | [TASKPLAN](../TASKPLAN.md) / [执行协议](P3_DPM_EXECUTION.md) |
-| D049 DPM 机制设计 | [冻结设计](P3_DEFECT_PRESERVING_METRIC_PLAN.md) |
-| D047–D048 RDR | [设计](P3_REFERENCE_DETAIL_RESPONSE_PLAN.md) / [结论](../research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md) |
-| D045–D046 RHPM | [设计](P3_REGION_HELDOUT_MATCHING_PLAN.md) / [结论](../research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md) |
-| D042–D043 A–F | [设计](P3_AF_SCREENING_PLAN.md) / [结论](../research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) |
-| 更早基线、诊断与文献 | [实验索引](../TASKPLAN.md#实验索引) / [历史全文](../research/archive/20261023-doc-navigation/DECISIONS.before.md) |
+各轮科学方案/结果不在本页重复列目录，统一见[实验结果索引](../research/outputs/README.md)。
+
+## 2026-10-23：即时归位与单一实验入口
+
+用户再次要求收敛文档。此前规则已存在，但仍保留重复目录、过时“当前方向”和完成任务的长交接；本次在原入口直接清理，而非新增一套说明。
+
+- 当前状态和分支/PR 只维护 TASKPLAN；完成实验只维护一个总索引，每轮一个首读入口，旧冻结附件按需展开。
+- 普通方案、执行、结论与复现默认同页；确需独立冻结或机器引用才拆出。文档改动当次归位，提交前核对链接、重复状态、旧待办和保护文件。
+- 不再复制第二套 Markdown 快照；整理前版本由 Git 保留，[恢复记录](../research/archive/20261023-doc-navigation/convergence_recovery.json)记录基准 commit、原路径/blob 与 SHA256。旧归档/实验哈希不回写。
+- 本次未合并研究 PR、删除任务分支、改变候选授权或运行实验。实际分支/审阅顺序见 [TASKPLAN](../TASKPLAN.md#分支与待审-pr)。
