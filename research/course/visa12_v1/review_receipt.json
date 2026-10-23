@@ -1,0 +1,80 @@
+{
+  "schema": "visa12-pr3-review-v1",
+  "reviewed_delivery_commit": "96f360a0430ee32986b25c3f2b1f1a112fc8c46a",
+  "reviewer": "Codex for member A under user authorization; not an additional human review",
+  "reviewed_utc": "2026-10-23T11:11:15.640479+00:00",
+  "disposition": "ACCEPT_CPU_DATA_AUDIT_AND_P1P2_PARTITION_ONLY",
+  "input_sha256": {
+    "research/course/visa12_v1/audit.py": "45e0f95fbc24b761c7006b9a90f8d4e2436e4e9577bc5e268217dc71353b35b1",
+    "research/course/visa12_v1/loader.py": "47dee9aae781fac98caebb3884bdb5160ddbcd16e7fa51085c23d3ff0fae14a1",
+    "research/course/visa12_v1/checks.py": "7816c626a27942c3a396eff737fcfd8070587ffa1e9651ec828a40d59291bc23",
+    "research/course/visa12_v1/selfcheck.py": "72dd5848c5bec1df30e14c2523c65f221f8bdf0c45d0736792f28b7905930ba1",
+    "research/course/visa12_v1/protocol.json": "62ddf090548dfc21cba64199bcbd1b7cb3f923befe25385e701261578a4f93c9",
+    "research/course/visa12_v1/manifest.json": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "research/course/visa12_v1/audit.json": "f2aaa32017c4040cc258ce676f19108000aa248efc94cbff628d1fe027890b5c",
+    "research/course/visa12_v1/checks.json": "bb4fc6fce14e9b97712c7749dc858b231f6dc4905814fe86f234418146a923bb",
+    "research/course/visa12_v1/history_review.json": "e757ace2fb1651084bd5e851465d10c060e96e4ea25739cbecafea383031fcd0",
+    "research/course/visa12_v1/baseline_plan.json": "7b76d968498017409e2cf1f7afb137dcc3b72b6f912a9801ed42736f051e07be"
+  },
+  "official_split_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
+  "checks": {
+    "official_image_rows": 10821,
+    "decoded_archive_assets": 12021,
+    "official_masks": 1200,
+    "classes": 12,
+    "path_role_overlap": 0,
+    "encoded_image_duplicate_groups": 0,
+    "decoded_rgb_duplicate_groups": 0,
+    "old_six_specs_and_p3_splits_exact": true,
+    "nested_reference_seeds": [
+      17,
+      29,
+      43
+    ],
+    "nested_shots": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "calibration_per_class": 100,
+    "ae_validation_per_class": 64,
+    "p3_fit_per_class": 50,
+    "p3_threshold_per_class": 50,
+    "historical_source_hashes": 18,
+    "historical_image_hash_matches": 271,
+    "historical_mask_hash_matches": 48,
+    "loader_smoke_samples": 24,
+    "loader_failure_guards": 5,
+    "author_receipts_match_server_copies": true,
+    "independent_synthetic_selfcheck": "PASS",
+    "new_six_counts_match_plan": true
+  },
+  "budget_resolution": {
+    "reference_AE_fit_overlap": "intentional and disclosed",
+    "AD_threshold_unique_normals": "K+100",
+    "AC_threshold_target_normals": 100,
+    "AE_unique_normals": "all official normal train, includes fit+64 validation+100 calibration",
+    "P3_K4_unique_normals": 104,
+    "primary_image_and_pixel_threshold": "same 50 threshold IDs; rank49; strict >; common protocol section4 controls all arms",
+    "legacy100_pixel_threshold": "historical context only, not accepted as twelve-class primary",
+    "original_data_proposal_json": "preserved byte-for-byte for audit provenance; advisory P3 threshold wording is superseded by the accepted common protocol, not executable approval"
+  },
+  "exposure": {
+    "old_six": "development",
+    "pcb1_macaroni1": "24 labelled development test images each,12 normal+12 anomalous",
+    "other_new_ids": "no use found in reviewed records, not certified unseen",
+    "source_group": "UNKNOWN for all samples",
+    "near_duplicate_group_isolation": "UNVERIFIED; required before claiming P3 source-group separation or independent confirmation"
+  },
+  "remaining_execution_gates": [
+    "materialize new six or wire archive loader in isolated runner",
+    "audit old result reuse lineage and weights",
+    "adapt twelve-class runner/cache/aggregation and verify parity",
+    "freeze P3 candidate and resolve source/near-duplicate group qualification",
+    "separate GPU authorization and resource scheduling"
+  ],
+  "new_gpu_jobs": 0,
+  "new_model_scores": 0,
+  "validation_scope": "Independently recomputed all metadata/role/hash joins and duplicate groups from the CPU audit; inspected audit and loader code and replayed synthetic fixture. Full archive decode is the verified author run, not a second full independent decode."
+}

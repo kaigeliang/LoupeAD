@@ -1,0 +1,163 @@
+{
+  "version": "course-visa12-v1",
+  "decision": "Member B CPU audit and protocol proposal 2026-10-23",
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "authorization": "CPU data integrity and protocol preparation only; GPU/training/evaluation NOT_RUN",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "shots": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "reference_sampling": "nested random without replacement; class/seed keyed Python Random",
+  "normal_calibration_per_class": 100,
+  "normal_validation_per_class": 64,
+  "target_fpr": 0.05,
+  "geometry": {
+    "primary": "square448 RGB bilinear all methods; backbone-specific normalization",
+    "evaluation": "square448; official binary mask nearest; original component attrition counted",
+    "ad_native": "official bicubic short-edge448 then crop bottom/right to patch14 multiple",
+    "ac_native": "official square518; CLIP normalization; layer24 DPAM20"
+  },
+  "tracks": [
+    "common448",
+    "native_ad448",
+    "native_ac518"
+  ],
+  "ad": {
+    "backbone": "dinov2_vits14",
+    "preprocess": "agnostic",
+    "angles": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "mask_pca_threshold": 10,
+    "pca_seed": 0,
+    "image_readout": "masked native full-grid top1% floor minimum1",
+    "sigma": 4,
+    "normalize": "unit L2 features; 1NN normalized squared L2 /2"
+  },
+  "ac": {
+    "backbone": "ViT-L/14@336px",
+    "features_list": [
+      24
+    ],
+    "dpam_layer": 20,
+    "n_ctx": 12,
+    "depth": 9,
+    "t_n_ctx": 4,
+    "sigma": 4,
+    "image_readout": "independent global normal/abnormal prompt probability",
+    "auxiliary_training": "official MVTec-trained prompts transferred to VisA",
+    "target_references": 0,
+    "calibration": "extra100 target normals only for threshold track; raw ranking target-data-free"
+  },
+  "template": {
+    "k": 4,
+    "seed": 17,
+    "registration": "ECC Euclidean, grayscale downsample224, max60 eps1e-5; identity fallback",
+    "map": "mean absolute RGB residual; Gaussian sigma4",
+    "readout": "top1% map mean",
+    "normalization": "RGB [0,1]"
+  },
+  "ae": {
+    "seed": 17,
+    "input_size": 448,
+    "channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "latent_channels": 8,
+    "batch_size": 16,
+    "max_epochs": 150,
+    "min_epochs": 30,
+    "patience": 20,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "loss": "mean squared RGB reconstruction",
+    "checkpoint_selection": "minimum held-out normal validation MSE only",
+    "map": "mean squared RGB residual; Gaussian sigma4",
+    "readout": "top1% map mean",
+    "augmentations": "none"
+  },
+  "evaluation": {
+    "image": [
+      "AUROC",
+      "AP",
+      "FPR",
+      "recall",
+      "FPR Wilson95"
+    ],
+    "pixel": [
+      "AUROC",
+      "AP",
+      "AUPRO@0.05",
+      "AUPRO@0.30"
+    ],
+    "region_connectivity": 8,
+    "aupro": "histogram approximation 65536 uniform score bins; bound checks and exact toy comparison",
+    "threshold": "finite-sample normal order statistic ceil((n+1)*(1-alpha)); strict score > threshold",
+    "pixel_threshold": "same order statistic on calibration normal map maxima",
+    "reported_std": "sample std ddof1 across three reference selections",
+    "no_test_label_tuning": true
+  },
+  "prior_exposure": "Old six benchmark developed; pcb1/macaroni1 historical pilot. Remaining IDs: no use found only within reviewed records, not independently certified holdout. Integrity-only decode of all masks in this CPU audit is logged and does not authorize model/parameter selection.",
+  "source_pins": "research/course/source_snapshots.json",
+  "training_scope": "normal-only compact AE; foundation weights frozen; no ReMP",
+  "hardware_policy": "single GPU; serial model jobs; separate CPU metrics; no third-party jobs terminated",
+  "baseline_protocol_sha256": "440a147db2604f0bd9a88a956db01bdebf27f9b2316ddb48da865c959fff4e26",
+  "partition_namespace": "course-p1p2-v1",
+  "partition_rule": "Preserve old six class specs exactly; new classes reuse partition17 algorithm and historical normal calibration IDs. Official train only; fail closed if 100+64+8 unavailable.",
+  "p3": {
+    "state": "DATA_ROLES_ONLY_CANDIDATE_PENDING_A_REVIEW",
+    "fit_normals_per_class": 50,
+    "threshold_normals_per_class": 50,
+    "reference_k": 4,
+    "geometry": "common448; further candidate geometry not approved",
+    "threshold": "image strict > order statistic rank49 of 50 normals at alpha=.05; unchanged-map pixel threshold may retain legacy100, any changed map needs explicit frozen candidate rule",
+    "budget": "K refs from fit train +50 fit +50 threshold; no additional normals approved",
+    "reuse_boundary": "Do not compare legacy P1/P2 100-normal image threshold as an attribution control for a 50-normal threshold candidate; rescore controls with matching threshold split. No historical failed candidate rerun."
+  },
+  "target_normal_budgets": {
+    "AD_ranking": "K refs; selected from common training pool, no normal validation consumed for hyperparameters",
+    "AD_threshold": "K refs +100 calibration",
+    "AC_ranking": "0 target images; official MVTec-trained prompts (auxiliary supervision)",
+    "AC_threshold": "100 calibration target normals; not strict target-data-free",
+    "template": "4 refs(seed17)+100 calibration",
+    "AE": "all train fit +64 validation+100 calibration; refs overlap AE training, not extra unique images",
+    "normal_validation_policy": "64 reserved for AE early stopping; any additional usage must be separately declared"
+  },
+  "output_paths": {
+    "manifest": "research/course/visa12_v1/manifest.json",
+    "run": "runs/course_p1p2_visa12_v1",
+    "results": "research/outputs/course_p1p2_visa12_v1",
+    "p3_results": "research/outputs/course_p3_visa12_v1"
+  }
+}
