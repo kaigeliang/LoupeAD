@@ -9,7 +9,7 @@
 | VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 P1/P2 runner 已接入下行基线任务；P3 来源/近重复组资格未通过 |
 | VisA 新增六类 P1/P2 | RUNNING；实现与恢复修复已由 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 合入 dev | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，PID `839626`，源码 `43b8a2d`；独立数据/权重及AD/AC四轨normal-only parity已通过；正式矩阵已启动，后续CPU评价与旧六类数值复核自动串行；[启动快照](research/outputs/course_p1p2_visa12_v1/launch_receipt.json) |
 | VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/执行接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：承接已核验清单，补齐来源组资格、候选与执行条件 |
-| 原图裁块/边界与前景方向 | B本机CPU交接审计通过；B1/B2协议已冻结，待执行；CUDA重建受阻 | [唯一入口](research/outputs/p3_crop_boundary_v1/README.md)：[CPU审计](research/outputs/p3_crop_boundary_v1/member_b/cpu_audit.json)17份重放逐字节一致；[本机/资产](research/outputs/p3_crop_boundary_v1/member_b/local_environment_assets.json)核验534张图；依冻结规则先做B1 compact/E2E，再做B2正常几何；完整地图缺失项不报通过 |
+| 原图裁块/边界与前景方向 | B本机CPU复核及B1/B2有限研究完成；B1 NO_GO、B2 bright几何失败；完整地图评价/重建BLOCKED | [唯一入口](research/outputs/p3_crop_boundary_v1/README.md)：[CPU审计](research/outputs/p3_crop_boundary_v1/member_b/cpu_audit.json)17份重放逐字节一致；[本机/资产](research/outputs/p3_crop_boundary_v1/member_b/local_environment_assets.json)核验534张图；[B1验收](research/outputs/p3_crop_boundary_v1/member_b/b1_results/acceptance.json)及[B2回执](research/outputs/p3_crop_boundary_v1/member_b/b2_results/receipt.json)保留负结果；A复核后决定下一版，不扫参；缺CUDA与202份重建资产 |
 | 本线程 BNET 候选 | DISCUSSION_ONLY / NOT_RUN | 聊天提出的假设，尚未实现/冻结；候选取舍应纳入已有研究入口，不另铺一套计划文档 |
 | MVTec AD 2 | PREPARATION_PLANNED | B：来源、manifest、loader 与正常图 CPU 检查；正式评价/提交未运行 |
 | 最终报告 / Demo / 课程提交 | PENDING | 现有草稿保持；整合和外部提交另行安排 |
@@ -26,7 +26,7 @@
 | `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断、#3 数据审计及 #4 基线实现/恢复修复 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
 | `exp/visa12-baselines` | B 的实验仍在运行；PR #4 已合入，远端分支保留供后续结果交付 | 服务器保持 `43b8a2d` 不更新；完整结果另行核验交付，负责人不再使用后清理分支 |
 | `research/crop-boundary-handoff` | A；[PR #5](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/5)，已推送研究交接；全量迁移已停止；有效副本与缺项已登记，B转为本机按需重算 | B在独立目录从该分支创建`research/crop-boundary-b`；未合入前不能只拉dev |
-| `research/crop-boundary-b` | B本机独立clone；起点`e0635e6`，承接尚未合入的PR #5 | CPU审计与B1/B2协议冻结；完成里程碑push本分支，PR→dev由A复核；不操作服务器baseline |
+| `research/crop-boundary-b` | B本机独立clone；起点`e0635e6`，承接尚未合入的PR #5 | CPU审计、B1/B2结果和重建静态适配；PR→dev由A复核；服务器baseline未操作 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
