@@ -167,7 +167,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/crop_boundary_b/study_b
 python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 ```
 
-完整原始行和小包留ignored `cache/`，由回执记录SHA；不上传大地图或模型权重。B1已知门槛失败、B2仅dim改善而bright失败，均保持development身份。后续先由A复核这些负结果与缺项，再决定是否需要新的正常定位规则或新方法实验；本轮不自动重编码移动crop。
+完整原始行和小包留ignored `cache/`，由回执记录SHA；不上传大地图或模型权重。B1已知门槛失败、B2仅dim改善而bright失败，均保持development身份。用户已复核这些负结果并授权服务器接续；下一版见下节，仍不把缓存复现混作移动crop重编码。
 
 ### 复核后 server-v2：先解释失败，再补证据
 
@@ -184,13 +184,15 @@ python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 
 执行顺序：先服务器实际import/737资产身份检查与固定CPU诊断；再在共同GPU锁内一次复现capsules/chewinggum、K4、三seed、原四条件。先全部200正常parity与4feature probes，benchmark估算总时长<1800秒后才编码test；预算14,692 image forwards、地图9.69GiB+正常副本1.35GiB，至少16GiB磁盘。历史A6000粗估10–20分钟不代替这次实测。新地图单独seal，不能写回旧SHA。[完整B1评价协议](member_b/server_v2/b1_full_protocol.json)额外保留原B1更严的score<1e-5、pixelτ<1e-6及原逐图GT/TP完全一致门禁，不因重建通过2e-4就声称可直接评价。
 
-[B2冻结协议](member_b/server_v2/b2_protocol.json)只允许一个新正常候选：25 clean-fit原Otsu bright occupancy中位数决定固定quantile；其余448几何、component/centroid及正常quality规则保持。原25validation与12reference仍是已暴露development，分别记录光照误差、平移等变误差与总误差、invalid/reject、accepted-only及support proxy。逐27cells沿用p95≤1px、reject≤5%、coverage proxy≥99%；任何失败即NO_GO，不扫occupancy，不进入移动crop重编码。关于它可能稳定光照支持区域的期待为 **CBS2-B2-HYP-001 / OUR_HYPOTHESIS / UNVERIFIED**，几何通过仍不等于检测有效。
+[B2冻结协议](member_b/server_v2/b2_protocol.json)只允许一个新正常候选：25 clean-fit原Otsu bright occupancy中位数决定固定quantile；其余448几何、component/centroid及正常quality规则保持。原25validation与12reference仍是已暴露development，分别记录光照误差、平移等变误差与总误差、invalid/reject、accepted-only及support proxy。逐27cells沿用p95≤1px、reject≤5%、coverage proxy≥99%；任何失败即NO_GO，不扫occupancy，不进入移动crop重编码。[正常反射支撑诊断](member_b/server_v2/support_protocol.json)另固定capsules原60张已暴露test-normal、三seed、clean/shift与四臂，只统计top2007响应落在实际反射源条带的比例及面积enrichment，以同位置clean对照；cutoff ties统一fractional inclusion，不按坐标拆分。它既不修改地图也不选阈值；patch context/平滑仍可能扩散响应，空间关联不能代替padding反事实因果实验。
+
+关于它可能稳定光照支持区域的期待为 **CBS2-B2-HYP-001 / OUR_HYPOTHESIS / UNVERIFIED**，几何通过仍不等于检测有效。
 
 ## 5. 分支、推送与简洁维护
 
-发布与接手分支由TASKPLAN登记。B在自己的本机独立clone/worktree，取得包含本交接包的最新dev后创建`research/crop-boundary-b`；已经从旧交接分支开始的工作用正常merge同步dev。不要在运行中的baseline目录切分支，不直接push dev，不force push。
+发布与接手分支由TASKPLAN登记。B在自己的独立clone/worktree接续；本机阶段分支为`research/crop-boundary-b`；已经从旧交接分支开始的工作用正常merge同步dev。不要在运行中的baseline目录切分支，不直接push dev，不force push。
 
-可复核小里程碑完成就显式暂存本任务代码/协议/摘要/回执，push自己的分支并开指向dev的PR，由A复核集成。大数组留B本机的Git外目录或既有服务器缓存，用manifest/hash交接，不为交接自动上传全部数组。负结果保留；临时调试和重复状态不塞入Git。后续普通进展与方案写本入口的对应章节，实际状态只改TASKPLAN；不要为每次讨论新建一份README。原冻结附件不为改链接或清理而重写；它们的旧绝对链接按publication_manifest的原路径解释，代表图从本入口进入：
+可复核小里程碑完成就显式暂存本任务代码/协议/摘要/回执，push自己的分支并开指向dev的PR，由A复核集成。大数组留独立工作目录的Git外路径或服务器缓存，用manifest/hash交接，不为交接自动上传全部数组。负结果保留；临时调试和重复状态不塞入Git。后续普通进展与方案写本入口的对应章节，实际状态只改TASKPLAN；不要为每次讨论新建一份README。原冻结附件不为改链接或清理而重写；它们的旧绝对链接按publication_manifest的原路径解释，代表图从本入口进入：
 
 - [capsules位移热点](evidence/crop6_shift_cpu_preflight_v1/plots/capsules_402.png)、[chewinggum位移热点](evidence/crop6_shift_cpu_preflight_v1/plots/chewinggum_377.png)
 - [正常前景定位验证图](evidence/crop6_boundary_foreground_v1/chewinggum_localization.png)、[相同FPR比较](evidence/crop6_fpr_analysis_v1/plots/equal_fpr_recall_overview.png)
