@@ -53,3 +53,11 @@ S0的60个留出正常来源、多个编辑、两个视图和三个参考seed不
 `run_p3_dpm_s1.py`的prepare/score/finalize及`evaluate_p3_dpm_s1.py --workers 4`均要求S0 GO；预测阶段还要求独立S0审计PASS。M0/M1沿用冻结AD-P/A，七路identity+学习特征推理中的identity逐图核验旧AD/A672；六学习臂各自用原50fit重拟合两个尺度统计，再用独立50threshold的同一rank规则校准。所有真实预测封存后才启动GT评估。接口已导入检查并确认在S0缺失时拒绝准备，但尚无真实S1结果或端到端数值核验。
 
 机制门槛落实为M5相对M3/M6/M7三条件平均Recall至少+1pp、配对区间下界>0且至少两seed同向；四条件FP与Pixel AP均不退化。M4去尾部对照要求四条件FP不增加且至少一项下降、Pixel AP不降、三条件平均Recall下降不超过0.5pp。尾部分数比较使用S0留出正常的固定训练坐标q90均值，避免S1各臂重拟合尺度后直接比较不一致的原始分数。该定义在S0最终结果产生前记录；不会从结果选择更有利坐标或条件。
+
+## 选中参考的梯度重算与持续接续
+
+`dpm_selected_reference_backend.py`继续用全部参考向量做同一FP32最近邻搜索，但仅对选中参考重算同一pointwise adapter的梯度，避免先创建整个bank的反向图再scatter梯度。六类×六臂×8个正常视图的检查中地图差为0、梯度最大差约4.1e-9，预检耗时比masked版减少约21%–39%；实际训练速度另从日志统计。源码与数值证据封存在`selected_reference_preflight.json`。
+
+`resume_p3_dpm_selected.py`在candle_29完成并保存后切换，保留candle_17与candle_29两个模型，原masked退出另存`masked_pipeline_exit.json`。成功接续以`selected_scheduling_resume.json`为准，不因脚本已准备就声称完成。后续依次训练剩余配置、评价S0、运行独立复核；最终退出为`runs/course_p3_dpm_v1/s0_selected_exit.json`。日志为train_selected.log、s0_evaluation.log、s0_independent_audit.log。之后运行`report_p3_dpm_s0.py`并人工审查其生成内容，再完成结论与完成回执。
+
+用户要求完成后提供完整结果，本线程已创建每15分钟的heartbeat“DPM 完成与结果核验”（id=dpm）接续剩余核验与条件性实验；正常训练无须重复报告。只有全部应执行阶段完成、结果核验、dev推送和完整交付后才停用。它不会把单纯作业退出当作整轮完成。

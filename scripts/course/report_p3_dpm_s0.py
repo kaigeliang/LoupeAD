@@ -1,0 +1,122 @@
+"""Build the complete S0 report only after independent reconstruction passes."""
+import csv,json,time
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+import numpy as np
+from research.course.common import read,save,sha
+OUT=ROOT/'research/outputs/course_p3_dpm_v1';WORK=ROOT/'runs/course_p3_dpm_v1'
+def rows(n):
+    with (OUT/n).open() as f:return list(csv.DictReader(f))
+def table(headers,values):
+    return '\n'.join(['| '+' | '.join(headers)+' |','|'+'|'.join(['---']*len(headers))+'|']+['| '+' | '.join(map(str,r))+' |' for r in values])
+def pct(x):return f'{100*float(x):.2f}%'
+def ratio(x):return '不可辨识' if x is None else f'{x:.3f}'
+def main():
+    audit=read(OUT/'independent_S0_audit.json');assert audit['status']=='PASS'
+    resume=read(OUT/'selected_scheduling_resume.json');assert resume['discarded_gradient_updates']==0
+    assert set(resume['preserved_checkpoint_sha256'])=={'candle_17','candle_29'}
+    for n,h in audit['input_sha256'].items():assert sha(OUT/n)==h
+    gate=read(OUT/'S0_gate.json');metrics=rows('S0_metrics.csv');macro=rows('S0_macro.csv');pairs=rows('S0_paired_comparisons.csv');families=rows('S0_by_family.csv')
+    coverage=read(OUT/'synthetic_input_audit.json')['coverage'];cost=read(OUT/'preparation_cost.json')
+    receipts=[read(p) for p in sorted((OUT/'training').glob('*.json'))];assert len(receipts)==18
+    cost.update(training_seconds_sum=sum(r['training_seconds'] for r in receipts),teacher_and_identity_seconds_sum=sum(r['teacher_seconds'] for r in receipts),
+        completed_class_seed_configs=18,learned_arms=6,updates_per_arm_config=1000,total_per_arm_updates=108000,
+        max_training_allocated_bytes=max(r['peak_gpu_bytes'] for r in receipts),
+        note_training='Shared GPU wall seconds; sum includes six-arm parallel training, not six times wall time; no deployment latency claim')
+    ownpids={p.stem.split('_')[1] for p in WORK.glob('resource_*.json') if p.stem.split('_')[-1].isdigit()};samples=[]
+    if (WORK/'resource_timeline.jsonl').exists():
+        for line in (WORK/'resource_timeline.jsonl').read_text().splitlines():
+            r=json.loads(line);mem=0
+            for proc in r['processes']['stdout'].splitlines():
+                parts=proc.split(',')
+                if len(parts)>=3 and parts[0].strip() in ownpids:mem+=int(parts[-1].strip().split()[0])
+            samples.append(mem)
+    cost['sampled_max_own_gpu_process_memory_MiB']=max(samples) if samples else None
+    cost['resource_timeline_scope']='Partial timeline from first configuration onward; includes overlapping own preflights; not full encoder peak'
+    save(OUT/'cost.json',cost)
+    descriptions={'M1':'identity A（S0固定40源坐标）','M2':'普通ranking','M3':'正常一致性＋尾部','M4':'配对保护，无尾部','M5':'完整DPM','M6':'打乱配对','M7':'普通异常一致性'}
+    rr=[]
+    for r in macro:
+        rr.append([r['arm'],descriptions[r['arm']],f"{r['normal_FP']}/{r['normal_N']}",pct(float(r['normal_FP'])/float(r['normal_N'])),pct(r['unseen_detection']),f"{float(r['normal_q90_ratio_mean']):.3f}"])
+    arm_table=table(['臂','定义','留出正常FP/决策数','正常FPR','未见copy检出率','平均q90/identity'],rr)
+    rr=[]
+    for c in gate['classes']:
+        name=c['class_name'];old=sum(int(r['normal_FP']) for r in metrics if r['class_name']==name and r['arm']=='M1');new=sum(int(r['normal_FP']) for r in metrics if r['class_name']==name and r['arm']=='M5')
+        rr.append([name,f'{old}→{new}',ratio(c['normal_q90_ratio'])]+[ratio(c['retention'][f'bin{b}_local_delta_median'])+'/'+ratio(c['retention'][f'bin{b}_global_delta_median']) for b in range(3)]+[f"{c['unseen_detection_change']*100:+.2f}pp",'通过' if c['passed'] else '未通过'])
+    class_table=table(['类别','正常FP（3seed）','q90比值','小面积增量保留 L/G','中面积 L/G','大面积 L/G','copy检出变化','联合条件'],rr)
+    rr=[]
+    for r in pairs:
+        rr.append([r['anchor'],f"{float(r['normal_fpr_delta'])*100:+.2f} [{float(r['normal_fpr_ci95_low'])*100:+.2f}, {float(r['normal_fpr_ci95_high'])*100:+.2f}]",f"{float(r['synthetic_detection_delta'])*100:+.2f} [{float(r['synthetic_detection_ci95_low'])*100:+.2f}, {float(r['synthetic_detection_ci95_high'])*100:+.2f}]"])
+    pair_table=table(['M5减去对照','正常FPR差及95%CI（pp）','copy检出率差及95%CI（pp）'],rr)
+    rr=[]
+    for fam in ['phase','color','copy']:
+        for arm in ['M1','M5']:
+            f=[r for r in families if r['family']==fam and r['arm']==arm and r['bin']=='all']
+            detection=sum(int(r['detected_decisions']) for r in f)/sum(int(r['decisions']) for r in f)
+            rr.append([fam,arm,pct(detection),pct(np.mean([float(r['delta_local_clean_nonpositive_fraction']) for r in f])),pct(np.mean([float(r['delta_global_clean_nonpositive_fraction']) for r in f]))])
+    family_table=table(['编辑族（均为源图留出）','臂','两视图检出率','clean局部增量≤0占比','clean整图增量≤0占比'],rr)
+    rr=[]
+    index={(r['class_name'],r['seed'],r['arm']):r for r in metrics}
+    for name in coverage:
+        for seed in ['17','29','43']:
+            a=index[name,seed,'M1'];b=index[name,seed,'M5'];ratios=[]
+            for bin_id in range(3):
+                for level in ['local','global']:
+                    k=f'bin{bin_id}_{level}_delta_median';old=float(a[k]);ratios.append(float(b[k])/old if old>0 else None)
+            rr.append([name,seed,f"{a['normal_FP']}→{b['normal_FP']}",f"{float(b['normal_q90'])/float(a['normal_q90']):.3f}",pct(a['unseen_detection'])+'→'+pct(b['unseen_detection']),ratio(min(ratios)) if all(x is not None for x in ratios) else '至少一项不可辨识'])
+    seed_table=table(['类别','seed','正常FP/20','q90比值','copy检出率','六项最小保留比'],rr)
+    status='S0_COMPLETE_VERIFIED / NO_GO' if gate['status']=='NO_GO' else 'S0_COMPLETE_VERIFIED / GO_S1_PENDING'
+    stage_note='S1真实六类三seed八臂、S2新扰动及S3预留384正常审计均未运行，原因是预设S0资格门槛失败。' if gate['status']=='NO_GO' else 'S0已通过；还必须运行S1真实六类三seed八臂，整轮任务尚未完成。S2/S3仍由S1系统及机制门槛决定。'
+    text=f'''# D050 DPM v1：完整S0结果
+
+**状态：{status}。** 六类×三个seed×六个学习臂全部完成最终1000步，另评identity M1，共126行S0主指标、30,240行合成图组读出、12,600行正常分数。独立阈值/增量/指标/门槛复算及108个适配器谱范数检查通过。M5满足联合条件的类别为{gate['passed_classes']}/6（要求≥5/6）。
+
+{stage_note} **本页没有真实异常FP/FN、AUROC或Pixel AP提升结论。** 配对增量保护是否优于普通一致性只能先看下列合成资格诊断，不能由此声称真实机制有效。
+
+## 七臂S0总览
+
+{arm_table}
+
+正常为60张源图×两视图×三seed=360次重复决策；copy为480个编辑实例×两视图×三seed=2880次重复决策。全部来自每类10张留出来源，不能当作数百/数千张独立图。各臂S0阈值独立由40训练正常clean分数的第39顺序统计量、严格大于规则确定。q90比值总览平均每类每seed比值；门槛按每类三seed均值之比判断。
+
+S0固定训练坐标使用40源identity统计；S1的50fit重拟合尚未发生。identity逐值回放旧A另用原50fit统计验证，二者不能混用历史分数。
+
+## 预设资格门槛逐类结果
+
+{class_table}
+
+正常q90比值≤0.90、各面积档局部/整图增量保留≥0.80且sham新增高分率≤2pp，至少5类满足；任一类copy检出下降不能超过5pp。teacher增量中位数≤0标为不可辨识并判未通过，不用epsilon制造保留比。sham为字节完全相同，新增高分率严格0，不能作为学到有效sham约束的证据。
+
+## 配对保护与控制臂
+
+{pair_table}
+
+2000次按每类原始留出图片重采样；同一图片的三个seed、两个视图与全部编辑同步抽样。区间仅描述当前小型资格集；不是S1的真实Recall/FPR机制检验，也不保证未知异常泛化。
+
+## 源图留出上的不同编辑族
+
+{family_table}
+
+phase/color为训练见过的生成方式，但这里的底图源未参与训练；copy生成方式和底图均留出。它们的视觉难度不同，copy可能引入明显背景块；不能把较强copy检出等同于低对比真实缺陷检出。完整面积档、局部/整图、clean/变光结果见[S0_by_family.csv](S0_by_family.csv)。
+
+## 每类每seed的M5与identity
+
+{seed_table}
+
+## 成本、实现核验及限制
+
+- 16,000次新DINO编码，数据准备约{cost['from_gpu_setup_to_data_exit_seconds']/60:.2f}分钟；新缓存{cost['new_cache_bytes']/1e9:.2f}GB。骨干更新0，不能称无训练或零新增forward。
+- 18个配置每次并行训练6臂，总108,000次每臂更新；固定训练用时合计{cost['training_seconds_sum']/3600:.2f}小时，teacher及identity合计{cost['teacher_and_identity_seconds_sum']/60:.2f}分钟。共享GPU计时，不能作为独占部署吞吐；S1部署p95尚未实测。
+- 每适配器24,576参数。训练峰值allocated为{cost['max_training_allocated_bytes']/1e9:.2f}GB；进程占用/共享负载和计时范围见[cost.json](cost.json)。允许使用全部空闲显存，未干预别的作业。
+- 正常1218份输入、新1500份特征/mask及300份元数据核验通过；7项测试、批量encoder重放、完整A identity检查通过。先后两次调度优化均在完成配置边界接续，原退出与回执保留，梯度更新未丢弃。全FP32参考库与科学预算不变。
+- 预设5280组合成有效3694、排除1586，主要因为增亮饱和。实际参与合成梯度的来源20/20/21/20/20/40；四类完全没有gain1.2训练图组，cashew仅1个该来源。分支/整图统计用40源，局部loss IQR仅用有效编辑来源。该覆盖限制缩小本轮结论的适用范围。
+- 六类18个固定例实际查看：PCA前景代理仍含边缘/开口，copy可能复制背景，合成伪影不能视作已消除。见[视觉核查](synthetic_visual_review.json)。未依据结果改生成器、rank、权重、步数或主候选。
+- 创新仅为待验证的配对增量保护机制；小adapter、合成监督、正常一致性及尾部惩罚均有先例。未完成相关文献全量全文查重，不宣称方法首创或普遍无效。
+
+复现见[执行记录](../../../docs/P3_DPM_REPRODUCTION.md)。逐臂/逐类/逐seed见[S0_metrics.csv](S0_metrics.csv)，原始读出见[S0_paired_synthetic.csv](S0_paired_synthetic.csv)与[S0_normal_scores.csv](S0_normal_scores.csv)，独立核验见[independent_S0_audit.json](independent_S0_audit.json)。
+'''
+    (OUT/'README.md').write_text(text)
+    save(OUT/'S0_report_receipt.json',dict(status=status,source_sha256=sha(Path(__file__)),report_sha256=sha(OUT/'README.md'),audit_sha256=sha(OUT/'independent_S0_audit.json'),created_unix=time.time()))
+    print(json.dumps(dict(status=status,passed_classes=gate['passed_classes'],report=str(OUT/'README.md'))))
+if __name__=='__main__':main()

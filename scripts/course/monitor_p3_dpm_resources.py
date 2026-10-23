@@ -11,7 +11,9 @@ with (WORK/'resource_timeline.jsonl').open('a',buffering=1) as out:
         try:obj['progress']=json.loads((WORK/'progress.json').read_text())
         except (OSError,ValueError):obj['progress']=None
         out.write(json.dumps(obj)+'\n')
-        if (WORK/'s0_masked_exit.json').exists():
-            end=json.loads((WORK/'s0_masked_exit.json').read_text())
+        selected=(ROOT/'research/outputs/course_p3_dpm_v1/selected_scheduling_resume.json').exists()
+        final=WORK/('s0_selected_exit.json' if selected else 's0_masked_exit.json')
+        if final.exists():
+            end=json.loads(final.read_text())
             if end['exit_code'] or end['stage']=='s0_complete':break
         time.sleep(30)
