@@ -9,7 +9,7 @@
 | VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 P1/P2 runner 已接入下行基线任务；P3 来源/近重复组资格未通过 |
 | VisA 新增六类 P1/P2 | RUNNING；实现与恢复修复已由 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 合入 dev | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，PID `839626`，源码 `43b8a2d`；独立数据/权重及AD/AC四轨normal-only parity已通过；正式矩阵已启动，后续CPU评价与旧六类数值复核自动串行；[启动快照](research/outputs/course_p1p2_visa12_v1/launch_receipt.json) |
 | VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/执行接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：承接已核验清单，补齐来源组资格、候选与执行条件 |
-| 原图裁块/边界与前景方向 | B本机CPU复核及B1/B2有限研究完成；B1 NO_GO、B2 bright几何失败；完整地图评价/重建BLOCKED | [唯一入口](research/outputs/p3_crop_boundary_v1/README.md)：[CPU审计](research/outputs/p3_crop_boundary_v1/member_b/cpu_audit.json)17份重放逐字节一致；[本机/资产](research/outputs/p3_crop_boundary_v1/member_b/local_environment_assets.json)核验534张图；[B1验收](research/outputs/p3_crop_boundary_v1/member_b/b1_results/acceptance.json)及[B2回执](research/outputs/p3_crop_boundary_v1/member_b/b2_results/receipt.json)保留负结果；A复核后决定下一版，不扫参；缺CUDA与202份重建资产 |
+| 原图裁块/边界与前景方向 | 用户已复核并授权服务器接续；B1/B2旧负结果保留，server-v2协议/自诊断准备 | [唯一入口](research/outputs/p3_crop_boundary_v1/README.md)：[CPU审计](research/outputs/p3_crop_boundary_v1/member_b/cpu_audit.json)17份重放逐字节一致；[本机/资产](research/outputs/p3_crop_boundary_v1/member_b/local_environment_assets.json)核验534张图；[B1验收](research/outputs/p3_crop_boundary_v1/member_b/b1_results/acceptance.json)及[B2回执](research/outputs/p3_crop_boundary_v1/member_b/b2_results/receipt.json)保留负结果；服务器独立clone从`e7a80bc`接续；737份资产已核，GPU空闲。修正历史parity审计接入后一次重建两类缓存；B2只冻结一个正常occupancy候选，不扫参 |
 | 本线程 BNET 候选 | DISCUSSION_ONLY / NOT_RUN | 聊天提出的假设，尚未实现/冻结；候选取舍应纳入已有研究入口，不另铺一套计划文档 |
 | MVTec AD 2 | PREPARATION_PLANNED | B：来源、manifest、loader 与正常图 CPU 检查；正式评价/提交未运行 |
 | 课程论文初稿 | WAITING_FOR_BASELINE_VERIFICATION；用户已授权核验后开始写作 | 新六类与旧六类复用/十二类汇总核验后，在独立写作副本整合现有CVPR草稿、完整结果及P3负结果；保留原稿，编译检查并交付初稿，不等待新方法实验 |
@@ -27,6 +27,7 @@
 | `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断、#3 数据审计、#4 基线实现/恢复修复及 #5 裁块研究交接 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
 | `exp/visa12-baselines` | B 的实验仍在运行；PR #4 已合入，远端分支保留供后续结果交付 | 服务器保持 `43b8a2d` 不更新；完整结果另行核验交付，负责人不再使用后清理分支 |
 | `research/crop-boundary-handoff` | PR #5 已合并；原分支仅保留交接引用，确认负责人不再使用后清理 | B已在独立分支接续并正常同步dev，不动原交接分支 |
+| `research/crop-boundary-server-v2` | B：从`e7a80bc`接续；用户明确授权服务器执行，源码/输出独立于基线 | 先冻结服务器修复、自诊断与单一正常几何候选，再运行；PR将指向dev，依赖未合入的#6 |
 | `research/crop-boundary-b` | B：[Draft PR #6](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/6) → dev；本机起点`e0635e6`，规则冻结`6c9f99d`，已正常merge dev `9da75a1` | CPU审计、B1/B2结果和重建静态适配已push；A复核NO_GO/缺项；服务器baseline未操作 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
@@ -41,7 +42,7 @@
 
 1. 在已合入的共同协议和研究入口中完成候选取舍；R/L/BNET 均不能因文档合入而被视为有效或已批准运行。
 2. B 监控新增六类 P1/P2 已授权流水线；完整分数之后完成CPU评价、旧六类数值复核与十二类汇总，再做独立效率/oracle/案例检查。见本轮执行入口及服务器实时回执，未完成部分不称完成。
-3. B本机capsules B1 compact/E2E和chewinggum B2正常几何均已冻结后评价，保留NO_GO/bright失败；A复核负结果、完整地图缺项与预算后决定下一版。保护既有基线目录/进程；用户允许B一次复现已有两类缓存，先核验本机硬件、估算/parity；不争用服务器基线资源；新方法GPU实验仍须另获授权，不复活旧NO_GO路线。
+3. B按最新授权在独立服务器clone执行server-v2：先修复旧adapter接错历史clean-AD_P校验的实现缺陷，完成真实依赖/正常parity，再一次复现capsules/chewinggum既有矩阵并补齐完整B1定位代价。B2冻结单一normal-fit occupancy quantile候选，仅CPU几何检验；失败即止，不扫参或重编码移动crop。所有已有数据仍为development，保护基线与旧负结果。
 4. 文档在本次改动内完成归位：状态只写这里、每轮一个阅读入口、复现附件按需链接；提交前检查过时状态与失效链接。
 5. 已设置本线程每15分钟跟进：基线正常运行时安静等待，核验通过直接开始课程论文初稿；只在完成、异常或需用户操作时通知。写作覆盖十二类P1/P2、正常预算、误报漏检、定位/成本及P3受控研究与局限，未完成项明确标出；初稿核验交付后关闭跟进。
 

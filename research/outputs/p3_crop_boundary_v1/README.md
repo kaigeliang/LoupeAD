@@ -169,6 +169,19 @@ python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 
 完整原始行和小包留ignored `cache/`，由回执记录SHA；不上传大地图或模型权重。B1已知门槛失败、B2仅dim改善而bright失败，均保持development身份。后续先由A复核这些负结果与缺项，再决定是否需要新的正常定位规则或新方法实验；本轮不自动重编码移动crop。
 
+### 复核后 server-v2：先解释失败，再补证据
+
+本节承接用户最新服务器执行授权，上文本机限制/阻塞描述保留其历史含义。新版本从`e7a80bc`独立接续；旧B1/B2协议、源码、结果和NO_GO不改写。普通研究说明仍在本入口，状态只维护TASKPLAN。
+
+- **CBS2-B1-CODE-001 / CODE_OBSERVATION / VERIFIED：** `e7a80bc:scripts/crop_boundary_b/evaluate_b1.py:167–195`中Hybrid继承Boundary的检测分数/阈值，只换定位图，不能恢复image漏检。旧12cells边缘命中相等也不足以证明完整定位；必须补五臂独立及端到端PixelAP/AUPRO和正常FP负担。
+- **CBS2-B2-CODE-001 / CODE_OBSERVATION / VERIFIED：** `e7a80bc:scripts/crop_boundary_b/study_b2.py:88–103`在质量判断前计算相同Otsu中心；normalized contrast只改变拒绝，无法改变bright中心偏差。原401.JPG在无位移bright已偏8.160px；coverage proxy=1仍不能证明中心正确或真实产品完整覆盖。
+- **CBS2-B1-HYP-001 / OUR_HYPOTHESIS / UNVERIFIED：** 需要区分HF排序退化与Boundary正常尾部操作点代价。旧表Boundary位移AUROC仍为98.65/98.45/98.73%，但Recall为92/91/68%；不能仅凭seed阈值大小归因坏reference或坏calibration。固定[CPU诊断脚本](../../../scripts/crop_boundary_server_v2/diagnose_b1.py)只解释既有development分数，post-hoc等FPR统计不输出部署阈值、不翻案。
+- **CBS2-REBUILD-CODE-001 / CODE_OBSERVATION / VERIFIED：** 旧B适配误接历史`run.py`的固定2e-4 clean-AD_P gate；最终六类producer实际使用`numerical_parity_audit.py`的raw误差/IQR传播证明，capsules_s29历史score误差约0.000509而raw仅1.85e-6、决策不变。13项静态测试未覆盖这条实际集成。server-v2接回固定哈希的最终审计，保留raw<2e-5、exact decision及与最终scores的2e-4校验，不根据新结果放宽。
+
+执行顺序：先服务器实际import/737资产身份检查与固定CPU诊断；再在共同GPU锁内一次复现capsules/chewinggum、K4、三seed、原四条件。先全部200正常parity与4feature probes，benchmark估算总时长<1800秒后才编码test；预算14,692 image forwards、地图9.69GiB+正常副本1.35GiB，至少16GiB磁盘。历史A6000粗估10–20分钟不代替这次实测。新地图单独seal，不能写回旧SHA。
+
+B2只允许一个新正常候选：25 clean-fit原Otsu bright occupancy中位数决定固定quantile；其余448几何、component/centroid及正常quality规则保持。原25validation与12reference仍是已暴露development，分别记录光照误差、平移等变误差与总误差、invalid/reject、accepted-only及support proxy。逐27cells沿用p95≤1px、reject≤5%、coverage proxy≥99%；任何失败即NO_GO，不扫occupancy，不进入移动crop重编码。关于它可能稳定光照支持区域的期待为 **CBS2-B2-HYP-001 / OUR_HYPOTHESIS / UNVERIFIED**，几何通过仍不等于检测有效。
+
 ## 5. 分支、推送与简洁维护
 
 发布与接手分支由TASKPLAN登记。B在自己的本机独立clone/worktree，取得包含本交接包的最新dev后创建`research/crop-boundary-b`；已经从旧交接分支开始的工作用正常merge同步dev。不要在运行中的baseline目录切分支，不直接push dev，不force push。
