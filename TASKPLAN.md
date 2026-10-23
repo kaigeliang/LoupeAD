@@ -6,7 +6,7 @@
 
 | 工作 | 状态 | 下一步 |
 |---|---|---|
-| VisA 十二类数据/协议 | 分支已推送，尚未见 PR；内容未审查 | B：在 data/visa12-protocol 继续 manifest、历史暴露、正常池分离与 CPU 检查；完成后交 A 复核 |
+| VisA 十二类数据/协议 | PR #3 待审；本轮未审查 | B：在 data/visa12-protocol 继续 manifest、历史暴露、正常池分离与 CPU 检查；完成后交 A 复核 |
 | VisA 新增六类 P1/P2 | NOT_RUN | B：数据协议通过后补基线；旧六类仅在源码/配置/输入一致时复用 |
 | VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/数据接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：依据 B 的数据审计继续补齐执行条件 |
 | 参考稳定性与小缺陷方向 | PR #2 已审查合入；新候选未运行 | [研究入口](docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)：继续在此记录机制取舍，不新建重复方案 |
@@ -18,13 +18,13 @@
 
 ## 分支与待审 PR
 
-2026-10-23 核验：本轮两个 PR 均已合并；当次没有开放 PR。操作前仍需查询实时状态。
+2026-10-23 最终核验：本轮 PR #1/#2 均已合并；独立数据任务新建 PR #3 待审。操作前仍需查询实时状态。
 
 | 分支 | 用途 / 当前证据 | 下一步 |
 |---|---|---|
 | `main` | 稳定里程碑 `e46d168`，未修改 | 日常看 dev；稳定验收后再走 dev → main PR |
 | `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议与 #2 研究诊断 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
-| `data/visa12-protocol` | 新推送的独立数据准备分支 `473c205`；本轮未审查、未合并 | 保留，由负责人完成后提 PR |
+| `data/visa12-protocol` | [PR #3](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/3)；本轮未审查、未合并 | 保留，后续单独审查数据协议 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
