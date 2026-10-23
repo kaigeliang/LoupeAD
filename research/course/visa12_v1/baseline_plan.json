@@ -85,7 +85,13 @@
     "evidence_ids": [
       "V12-D01"
     ],
-    "audit_receipt_attachment": "PENDING_PARENT_FINALIZATION: attach current audit receipt and manifest hash before PR finalization"
+    "audit_receipt_attachment": {
+      "path": "research/course/visa12_v1/audit.json",
+      "sha256": "f2aaa32017c4040cc258ce676f19108000aa248efc94cbff628d1fe027890b5c",
+      "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+      "evidence_id": "V12-AUDIT-001",
+      "verification_status": "VERIFIED"
+    }
   },
   "old_classes": [
     "candle",
@@ -1321,7 +1327,7 @@
       "verification_status": "VERIFIED",
       "claim_zh": "主审agent只读服务器official1cls.csv并核对所有spot-diff source hash；新增train正常5414、test正常602/异常600、cal600/validation384/fit4430，test总1202。这里是CSV与协议算术，非图像完整性通过结论。",
       "verification_actor": "Member B parent agent; received via collaboration message in this task",
-      "audit_receipt_state": "PENDING_PARENT_FINALIZATION",
+      "audit_receipt_state": "VERIFIED",
       "sources": [
         {
           "commit": "2cfb7a54c54ed817c9c3ef307e76e2b0e976d5c4",
@@ -1337,7 +1343,12 @@
           "scope": "entire CSV; per-class train/test count checked on server by parent agent",
           "line_range": "to be attached by current audit receipt; not invented"
         }
-      ]
+      ],
+      "current_receipt": {
+        "path": "research/course/visa12_v1/audit.json",
+        "sha256": "f2aaa32017c4040cc258ce676f19108000aa248efc94cbff628d1fe027890b5c",
+        "evidence_id": "V12-AUDIT-001"
+      }
     }
   ]
 }

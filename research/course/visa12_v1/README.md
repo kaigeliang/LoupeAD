@@ -15,7 +15,7 @@
 
 正常官方 train 分为100 calibration、64 AE validation、剩余 fit；AD/template references 从fit嵌套抽取，因此 reference 与 AE train **有意重合**，与 calibration/validation/test 分离。每次 AD 披露 K+100 target normals；AE 披露全部fit+64+100；AC ranking没有target reference，但有MVTec辅助训练，阈值轨用100 target normals。跨seed允许reference重合，不能将这些合法重用算泄露。（V12-P01/P02）
 
-P3仅冻结同一100 calibration按 `sha256('p3-readout-v1|'+image)` 排序后50fit/50threshold的角色；主比较K4、三seed和common448。candidate、机制消融、改变map后的pixel阈值仍由A冻结。本轮不把历史NO_GO路线列为必跑。历史readout P3的未改pixel map沿用100-normal阈值；image阈值是50正常的第49顺位。P1/P2阈值是100正常第96顺位，均strict `score > threshold`；归因对照需匹配正常预算。（V12-P04/P05/P06）
+P3仅冻结同一100 calibration按 `sha256('p3-readout-v1|'+image)` 排序后50fit/50threshold的角色；主比较K4、三seed和common448。candidate、机制消融、改变map后的pixel阈值仍由A冻结。本轮不把历史NO_GO路线列为必跑。历史readout P3的未改pixel map沿用100-normal阈值；image阈值是50正常的第49顺位。P1/P2阈值是100正常第96顺位，均strict `score > threshold`；归因对照需匹配正常预算。（V12-P04/P05）
 
 common448、native_ad448、native_ac518分别保留。image AUROC/AP/FPR/recall、Wilson95，pixel AUROC/AP、AUPRO@0.05/@0.30（8-connectivity，65536-bin近似），seed sample SD(ddof1)。最终分别汇总旧六类、新六类、十二类macro。解码mask只做尺寸、标签与内容完整性检查；不展示缺陷案例或根据异常表现挑参数，未进行模型forward。（V12-P03/P04）
 
@@ -23,7 +23,7 @@ common448、native_ad448、native_ac518分别保留。image AUROC/AP/FPR/recall�
 
 [loader.py](loader.py) 是显式 archive 输入的只读 CPU adapter，不改旧 common.py 全局路径。读取native RGB与二值mask，缺失异常mask直接失败；normal空mask按官方标签生成。CPU geometry smoke不代表完整detector parity或正式runner已经迁移。
 
-旧 `common.py` 固定六类路径，旧 evaluator 只在六类齐全时macro，旧feature/prediction cache也不足以按新协议隔离。因此后续 `exp/visa12-baselines` 必须采用独立RUN/cache/输出上下文，补充十二类聚合和parity检查；不得直接运行旧pipeline写入冻结目录。（V12-R03、V12H-07）
+旧 `common.py` 固定六类路径，旧 evaluator 只在六类齐全时macro，旧feature/prediction cache也不足以按新协议隔离。因此后续 `exp/visa12-baselines` 必须采用独立RUN/cache/输出上下文，补充十二类聚合和parity检查；不得直接运行旧pipeline写入冻结目录。（V12-R02、V12H-06）
 
 旧六类仅满足以下条件可复用：样本/内容hash、角色/顺序、reference、源码/权重、预处理与几何、后处理、阈值与评价口径一致，保留原协议hash及产物lineage。此次核验数据与旧分区不会自动认证全部旧预测/权重。本轮不读取全部大型旧预测，不声称重新通过其完整结果审计。（V12-R01/R02）
 
@@ -37,4 +37,55 @@ common448、native_ad448、native_ac518分别保留。image AUROC/AP/FPR/recall�
 
 [baseline_plan.json](baseline_plan.json) 中所有新模型配置均为 PLANNED：新增六类共174 class-config（模板ECC/no-alignment各6、AE6、AD两轨各72、AC两轨合计12），另需parity、efficiency和固定指标核验。P3矩阵候选待A审定，不能填虚构结果。
 
-成本由旧A6000 isolated benchmark按新增查询数量外推，标为 OUR_HYPOTHESIS / UNVERIFIED；不包含全部CPU指标、I/O、重试或调度等待，不是GPU运行授权。实际GPU时间本轮为0。资源数值与公式以机器计划及本轮数据计数为准。
+成本由旧A6000 isolated benchmark按新增查询数量外推，标为 OUR_HYPOTHESIS / UNVERIFIED；不包含全部CPU指标、完整产物写盘/缓存I/O、重试或调度等待，不是GPU运行授权。实际GPU时间本轮为0。资源数值与公式以机器计划及本轮数据计数为准。
+
+## 本轮实际回执与数量
+
+**V12-AUDIT-001 · OUR_EXPERIMENT / VERIFIED（仅CPU数据审计）**：[audit.json](audit.json)，576.069秒；10,821图像+1,200 masks=12,021资产全部解码，0缺失、0错误、0图像文件/解码像素精确重复、0 mask文件重复，主角色与P3角色无内容交叠。参考集合与AE训练池的设计重用另记，不算泄露。每类mask值域均为官方id2class的子集，二值化规则为>0。旧六类4,805个展开资产全部与archive哈希一致；旧六类分区及P3划分逐项相同。历史271图+48masks全部匹配，具体ID和哈希见manifest与history记录。上述不证明近重复、拍摄来源独立或从未历史暴露。
+
+**V12-CHECK-001 · OUR_EXPERIMENT / VERIFIED（仅CPU接口检查）**：[checks.json](checks.json)，12类各1正常/1异常，共24图；三种image geometry、nearest448二值mask、hash/非法路径/缺失异常mask/未知label的拒绝检查通过；官方源码全部pin通过。合成fixture在本地及服务器通过。无detector forward、训练或模型测试成绩。
+
+| 类别 | 官方train normal | AE fit / reference pool | validation | calibration | test normal | test anomaly |
+|---|---:|---:|---:|---:|---:|---:|
+| candle | 900 | 736 | 64 | 100 | 100 | 100 |
+| capsules | 542 | 378 | 64 | 100 | 60 | 100 |
+| cashew | 450 | 286 | 64 | 100 | 50 | 100 |
+| chewinggum | 453 | 289 | 64 | 100 | 50 | 100 |
+| fryum | 450 | 286 | 64 | 100 | 50 | 100 |
+| pipe_fryum | 450 | 286 | 64 | 100 | 50 | 100 |
+| macaroni1 | 900 | 736 | 64 | 100 | 100 | 100 |
+| macaroni2 | 900 | 736 | 64 | 100 | 100 | 100 |
+| pcb1 | 904 | 740 | 64 | 100 | 100 | 100 |
+| pcb2 | 901 | 737 | 64 | 100 | 100 | 100 |
+| pcb3 | 905 | 741 | 64 | 100 | 101 | 100 |
+| pcb4 | 904 | 740 | 64 | 100 | 101 | 100 |
+
+所有类别正常train均满足172最低预算，未改变预算或借用test。新增六类fit共4,430、test共1,202；pcb3/pcb4各201 test。（V12-AUDIT-001）
+
+旧数据实际位置为 `~/projects/aiaa3201/data/visa_course/raw`；新六类7,216个图/mask资产当前在已验证tar中，未写入旧raw。若后续选择独立展开，新增需要1,209,458,819 bytes（约1.126GiB），不是缺失数据。本轮服务器分区检查约249GiB可用，是检查时快照，不保留磁盘额度。正式runner还须决定archive adapter或独立materialization。
+
+按历史A6000回执外推，新增基线模型阶段约2.08–2.13单卡小时；只作数量级估计，不是上限或已批准排期。新增52,258张448² float32主map未压缩约39.07GiB，建议至少预留60GiB新增工作空间，native maps、cache、CPU指标与重试另计。P3候选未定，无法诚实给出其最终耗时。（V12-M01、V12-C05；OUR_HYPOTHESIS / UNVERIFIED）
+
+## 固定运行与恢复命令
+
+起始commit `2cfb7a54c54ed817c9c3ef307e76e2b0e976d5c4`；审计/loader源码commit `dc7df1de32e65cde5d224163d4a9932d9b57a42c`，另有逐文件SHA用于验证。服务器独立clone `~/projects/aiaa3201-member-b-visa12`。服务器直连GitHub fetch超时后，通过本地已fetch的Git bundle同步同一commit；原工作区未切换分支。分支最终SHA与PR状态只在Git/PR及TASKPLAN维护。
+
+实际运行日志：[cpu_audit.log](cpu_audit.log)；服务器原件 `runs/visa12_cpu_audit/audit.log`。重跑需新空输出目录，以下示例输出到忽略的runs，避免覆盖本回执：
+
+```sh
+cd /data/disk1/home/kgliang033/projects/aiaa3201-member-b-visa12
+TASK_PYTHON=/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$TASK_PYTHON" research/course/visa12_v1/audit.py \
+  --archive ../aiaa3201/data/downloads/VisA_20220922.tar \
+  --split-csv ../aiaa3201/third_party/spot-diff/split_csv/1cls.csv \
+  --old-manifest research/outputs/course_p1p2/manifest.json \
+  --pilot-manifest research/outputs/p1_cpu_prep/selection_manifest.json \
+  --protocol research/course/visa12_v1/protocol.json \
+  --existing-root ../aiaa3201/data/visa_course/raw \
+  --out-dir runs/visa12_cpu_reaudit
+"$TASK_PYTHON" research/course/visa12_v1/checks.py \
+  --archive ../aiaa3201/data/downloads/VisA_20220922.tar \
+  --legacy-root ../aiaa3201 --out-dir runs/visa12_cpu_reaudit
+"$TASK_PYTHON" research/course/visa12_v1/selfcheck.py
+```
