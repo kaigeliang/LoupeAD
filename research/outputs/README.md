@@ -1,20 +1,45 @@
-# 当前研究产物
+# 实验结果索引
 
-D030：先完成课程Part 1/2与统一评估，见[必做清单](../../docs/REQUIRED_P1_P2.md)和[任务计划](../../TASKPLAN.md)。当前目录保留文献/历史准备/AD pilot成果，不把它们重置为未完成，也不据此称课程完整基线已完成。
+这是已完成实验及明确延后方案的唯一总索引。当前任务、分支与 PR 见 [TASKPLAN](../../TASKPLAN.md)；本页不维护第二份待办。每轮先读表中的一个入口，详细数值、源码/数据回执与复现附件从该轮记录按需查阅。
 
-当前总体任务见[跨模型共同诊断（D029）](../../docs/COMMON_DIAGNOSIS.md)：AD五臂是首个pilot；其他模型的原生诊断不以AD上采样有效为前提，跨模型共同结论尚未形成。
+| 实验 | 结论边界 | 单一阅读入口 |
+|---|---|---|
+| P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
+| 读出融合 D035 | 完成，未达到全部目标 | [结果](course_p3_readout_v1/README.md) |
+| 正常热点校正 D037 | 完成，按门槛停止 | [结果](course_p3_hotspot_v1/README.md) |
+| 跨模型融合 D040 | 分类有收益，稳健性/类别保护未通过 | [结论](course_p3_crossmodel_v1/RUN_CONCLUSION.md) |
+| 后续方向诊断 D041 | 诊断完成，不是新候选效果 | [诊断](p3_direction_d041/README.md) |
+| A–F 筛选 D043 | A 改善检出/定位，但有误报和成本代价 | [结论](course_p3_af_v1/RUN_CONCLUSION.md) |
+| RHPM D046 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rhpm_v1/RUN_CONCLUSION.md) |
+| RDR D048 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rdr_v1/RUN_CONCLUSION.md) |
+| DPM D050 | S0 诊断完成 / NO_GO；谱约束审计 FAIL，S1/S2/S3 未运行；无真实 AUROC/Pixel AP 结论 | [结论、成本与限制](course_p3_dpm_v1/RUN_CONCLUSION.md) |
+| E-mean 校准扩量 | DEFERRED / NOT_RUN；不是新方法结果 | [预算方案](../../docs/P3_CALIBRATION_BUDGET_PLAN.md) |
+| AnyUp D027 pilot | 当前接法开发集 NO_GO，不泛化为所有上采样 | [结果](ad_upsampling_d027/README.md) |
 
-唯一当前入口：[统一文献综述](literature_review/README.md)，包含十篇基础与[十二篇扩展分析](literature_review/extended_review.md)。
-当前D026协议见[AD最小验证](literature_review/direction_selection.md) §〇/§四：单宿主、固定原生bank、query-only ×2，M0–M4含同W score-map与672高分辨率控制。E0a仅AD、不含AC/LOO；E1+E2未来缓存就绪后合计≤3工作日。AC迁移与bank扩张后置，旧§一–§三回退/备选仅暂存。LR-H06已收窄，D026时效果NOT_RUN；D027已完成并由D028判当前M2接法开发集NO_GO，结果见[AD最小验证回执](ad_upsampling_d027/README.md)。[D026静态审查](literature_review/feature_upsampling_review.json)含代码证据/哈希与未决项，不增加22篇计数；[近邻筛查](literature_review/direction_neighbor_screening.json)仍非穷尽。
-已有阶段/几何/固定控制接口与合成检查见[spatial_cpu_prep](spatial_cpu_prep/README.md)，不包含D026的AnyUp/同W实现；[PR-Net](literature_review/prnet_overlap.md)仅有预览级重叠核对，全文按用户指示跳过，不增加已审读论文计数。
+<details>
+<summary>复现附件：仅在重跑或核验时展开</summary>
 
-- [证据台账](literature_review/evidence_ledger.csv)、[横向比较](literature_review/comparison.csv)。
-- [来源与阅读范围](literature_review/source_manifest.json)、[阅读记录](literature_review/reading_log.json)。
-- [仓库清理回执](literature_review/cleanup_receipt.json)。
-- [课程原件核验](course_source_audit.md)。
+历史文件被脚本、manifest 或哈希链引用，保持原路径和字节；设计时的 NOT_RUN、旧权限和旧分支名按当时阶段解释，不能覆盖结果回执和当前授权。
 
-以下保留作为准备/写作记录，不代表当前获准运行或已有实验结果：
-[p1_cpu_prep/](p1_cpu_prep/README.md)、[three_model_cpu_prep/](three_model_cpu_prep/README.md)、[writing_20261020/](writing_20261020/README.md)。
+| 实验 | 复现入口 |
+|---|---|
+| P1/P2 | [复现](../../docs/COURSE_REPRODUCTION.md) |
+| 读出融合 | [冻结方案](../../docs/P3_IMPROVEMENT_PLAN.md) |
+| 热点校正 | [复现](../../docs/P3_HOTSPOT_REPRODUCTION.md) |
+| 跨模型 | [执行约定](../../docs/P3_CROSS_MODEL_EXECUTION.md) |
+| A–F | [复现](../../docs/P3_AF_REPRODUCTION.md) |
+| RHPM | [复现](../../docs/P3_RHPM_REPRODUCTION.md) |
+| RDR | [复现](../../docs/P3_RDR_REPRODUCTION.md) |
+| DPM | [复现](../../docs/P3_DPM_REPRODUCTION.md) |
 
-此前三篇审查、旧主备方向、ReMP 搜索及扩模型建议在 [历史归档](../archive/20261021-before-course-review/README.md)。扩展文章已重新审读并写入当前综述，原归档字节保持不变；旧执行计划仍不恢复。
-D027已授权AD最小范围HPC推理；其他模型和全量E0仍等待新命令。运行/提交不是效果结果，须读AD回执；文献VERIFIED仍只表示来源支持。
+</details>
+
+<details>
+<summary>文献、早期准备与历史追溯</summary>
+
+- 文献：[基础综述](literature_review/README.md)、[扩展综述](literature_review/extended_review.md)、[证据台账](literature_review/evidence_ledger.csv)、[来源/阅读范围](literature_review/source_manifest.json)。来源核对不等于独立模型复现。
+- 课程：[原件核验](course_source_audit.md)；早期 [共同诊断框架](../../docs/COMMON_DIAGNOSIS.md) 仅供理解研究背景。
+- 历史准备：[P1 CPU](p1_cpu_prep/README.md)、[空间接口](spatial_cpu_prep/README.md)、[三模型 CPU](three_model_cpu_prep/README.md)；不能把准备完成当成完整实验完成。
+- [早期研究归档](../archive/20261021-before-course-review/README.md)、[入口整理前快照](../archive/20261023-doc-navigation/README.md)。旧执行安排不作为当前待办。
+
+</details>

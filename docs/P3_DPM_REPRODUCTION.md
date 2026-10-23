@@ -72,3 +72,20 @@ candle 三个配置完成后，capsules_17在首个梯度更新前因 `identity_
 修复通过独立 `dpm_audited_identity_backend.py` 安装，仅将冻结train函数中identity的一条assert替换成经审计检查：逐图匹配重放误差（差<1e-6），同时不超过两个尺度实际原生误差各除固定IQR后均值再加2e-5的传播界。原始文件字节与冻结哈希不变；安装回执保存完整修改后AST，可核对仅一条检查变化。原生/特征容差、分数、损失、随机采样、优化器、1000步和S0资格门槛均不变。900条正确记录通过，人工注入0.001误差被拒绝。此处是正常数值保护修复，不是将失败科学门槛放宽成GO。
 
 `resume_p3_dpm_identity.py`核验并保留candle_17/29/43三个checkpoint，确认capsules没有梯度更新后接续，丢弃更新0。训练日志改为 `train_identity.log`；S0评价仍用原选中参考后端，独立审计不变；最终仍写 `s0_selected_exit.json`。独立诊断耗时150.22秒；失败时已做的teacher/identity工作及人工排查不计入完成配置训练时间，报告中分别披露。结果生成器核验修复链，不再无条件声称旧identity绝对容差全部通过。
+
+
+## 最终谱约束失败与诊断性收尾
+
+全部18个配置训练及S0评价完成后，原独立审计在double完整矩阵SVD发现谱范数超过0.250001而退出1。该退出仍保留于 `runs/course_p3_dpm_v1/s0_selected_exit.json`，不改写成成功；便携副本、失败日志和原审计源码位于 `s0_audit_failure/`。全部108个模型重查发现8个超过原检查界，最大0.250001779155；double QR/SVD交叉确认，未放宽阈值、重投影、重训或替换checkpoint。
+
+`verify_p3_dpm_s0_forensic.py`保留该FAIL，仅继续执行原标量/阈值/增量/门槛复算并生成完整诊断；其替换限于将原谱范数中断改成记录失败，且强制最终资格仍为NO_GO，不能放行S1。`independent_S0_audit.json`状态为 `PASS_RECONSTRUCTION_CONSTRAINT_CHECK_FAILED`，不是原审计全部PASS；[结果结论](../research/outputs/course_p3_dpm_v1/RUN_CONCLUSION.md)明确区分两者。资格门槛的三类q90非正导致不可辨识问题也完整保留，不事后调整零点或规则。
+
+复算与报告命令（CPU，保留原失败前提）：
+
+```bash
+python scripts/course/verify_p3_dpm_s0_forensic.py
+python scripts/course/report_p3_dpm_s0.py
+python scripts/course/finalize_p3_dpm_s0.py
+```
+
+报告包括七臂S0、逐类/seed、编辑族/面积档、原始来源聚类区间、配对决策迁移及成本。S1/S2/S3均未运行，无真实异常性能主张。完整便携结果/日志/完成回执在 `research/outputs/course_p3_dpm_v1/`；大特征和模型仍保存在服务器原runs目录。原自动流程失败与诊断报告交付完成是不同状态。
