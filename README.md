@@ -10,8 +10,8 @@
 | 每轮做了什么、结果和复现 | [实验结果索引](research/outputs/README.md)；每轮先读一个入口，附件按需查 |
 | 课程必须交什么 | [课程要求](docs/COURSE_REQUIREMENTS.md) |
 
-Agent 接手先读 [AGENTS](AGENTS.md)；成员分工、Git 与数据交接见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。范围变更及历史恢复见 [DECISIONS](docs/DECISIONS.md)。
+Agent 接手先读 [AGENTS](AGENTS.md)；成员分工、Git 与数据交接见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。按用途查文档见 [文档目录](docs/README.md)，范围变更及历史恢复见 [DECISIONS](docs/DECISIONS.md)。
 
-`research/course/`、`scripts/course/` 和 `tests/` 保存协议、实现与检查；`research/outputs/` 按实验版本保存结果。`docs/` 中的旧设计、执行与复现文件是历史附件，部分被冻结脚本/哈希引用，保持原路径，不代表当前待办。`research/archive/` 仅供追溯。
+[研究目录](research/README.md)说明各文件夹的用途；`research/course/`、`scripts/course/` 和 `tests/` 保存协议、实现与检查；`research/outputs/` 按实验版本保存结果。`docs/` 的日常资料与历史附件已在目录分组；复现依赖保留原路径，旧设计和执行说明不代表当前待办。`research/archive/` 仅供追溯。
 
 `report/` 和 `research/outputs/writing_20261020/` 为受保护草稿。数据、权重、缓存及大型原始预测不提交 Git。资料检查使用 `python3 scripts/research/validate_course_review.py`，该命令不运行模型，也不证明方法有效。
