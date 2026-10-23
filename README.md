@@ -1,8 +1,10 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-更新：2026-10-23（D048 RDR八臂完成，NO_GO）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
+更新：2026-10-23（D050 DPM正常/未见合成S0运行中）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
 
 **D048 RDR六类×三个seed×八臂×四条件已完整完成并核验，结论NO_GO。** clean相对AD-P：FP57→47、FN367→411、AUROC96.025→95.004%；bright FN399→452。独立NN控制R4在四条件的FP/FN均优于完整RDR，锁定参考对应的贡献未获支持；细节单图Pixel AP仅5.213%。原图672控制R2少漏检但误报更多，不能替代RDR机制验证。576行主结果、90行细节定位、2000次配对bootstrap、24案例和完整数值/来源复核已齐全。按用户要求中途改为batch8/chunk2048，正常逐值一致后续跑；p95部署成本为同负载A的1.252倍。S2/S3依预设门槛未运行。见[完整结果](research/outputs/course_p3_rdr_v1/README.md)、[结论与失败机制](research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md)、[复现](docs/P3_RDR_REPRODUCTION.md)。
+
+**D050 DPM已实现，S0固定训练正在运行**：[执行协议](docs/P3_DPM_EXECUTION.md)、[运行入口](research/outputs/course_p3_dpm_v1/README.md)。已完成正常来源与缓存核验、16,000次编码、7项测试、六类18张合成案例查看。6个学习臂×六类×三个seed均固定1000步，完成后统一评价源图留出与未见copy编辑；只有S0通过才运行真实八臂S1，S1系统及机制门槛均通过才做S2/S3。当前没有真实FP/FN或提分结论。
 
 **D044已按用户要求重新开放主线选择**，新增[正常子空间、光照解耦、原型适配与正常重建等候选](research/outputs/literature_review/beyond_af_20261023.md)，目前仅研究、未运行。D043中A仍是空间收益最明显的已测方向。 相对同预算原生AD，A的Recall79.17→85.28%、Pixel AP48.65→53.11%、FP/FN82/375→63/265；但相对较强AD-P仍多6个FP，亮光FPR16.37%也高于AD-P6.19%，尚不能无代价替换。D保留分类鲁棒性控制，E的75% bank压缩几乎不损精度，F提供明确coverage代价的拒判收益；后续组合/改进尚未运行。
 
@@ -28,6 +30,7 @@
 | E-mean校准扩量 | `DEFERRED / NOT_RUN` | 保留50→203的[预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md)，作为后续支线，不再是唯一下一步 |
 | RHPM九臂消融（D046） | `COMPLETE_VERIFIED / NO_GO` | 降低部分误报但增加FN；区域留出未优于共享，按预设规则停止；[完整结论](research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md) |
 | RDR八臂消融（D047→D048） | `COMPLETE_VERIFIED / NO_GO` | 减少FP但增加FN并降低排序分数；锁定对应未胜独立NN，按原门槛停止；[完整结论](research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md) |
+| DPM度量适配（D049→D050） | `RUNNING_S0` | 正常/合成资格训练进行中；真实八臂S1及S2/S3条件性后置；[运行入口](research/outputs/course_p3_dpm_v1/README.md) |
 | 额外384张正常图GPU误报审计 | `CONDITIONAL / NOT_RUN` | RHPM与RDR均未通过S1门槛，S2/S3不运行；预留正常集未动用，A的误报保护也仍未通过 |
 | 最终报告、Demo与课程提交 | `PENDING` | 已有结果素材；旧报告草稿保持，尚未完成最终整合及交付 |
 

@@ -1,0 +1,55 @@
+# D050 DPM v1：复现与执行记录
+
+当前状态以`research/outputs/course_p3_dpm_v1/README.md`和最终回执为准；本文件不把运行中任务标为已完成。D049原设计及D050原执行协议已封存，保留其历史文字。训练精确源码另在第一次梯度更新前封存。
+
+## 环境与输入
+
+远端工作目录`/data/disk1/home/kgliang033/projects/aiaa3201`，Python为`/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python`。GPU为A6000 49GB；运行时允许使用全部空闲显存，不终止其他任务。运行快照在`runs/course_p3_dpm_v1/resource_*.json`。
+
+固定DINOv2-S/14、旧A的448及canonical448放大672特征、K4三seed、完整旋转参考bank。50fit中的40源图用于适配、10源图留出；另50threshold不参与S0。特征不支持脱离原几何/normal split混用。
+
+原正常输入检查见`normal_input_audit.json`与`normal_input_inventory.json`；新数据检查见`synthetic_input_audit.json`、`feature_inventory.json`和`metadata_inventory.json`。文件哈希和图组记录均须一致，不以路径名称作为来源证据。
+
+## 固定执行顺序
+
+```bash
+python scripts/course/run_p3_dpm_data.py freeze
+python scripts/course/run_p3_dpm_data.py prepare
+python -m unittest tests.test_p3_dpm tests.test_p3_dpm_training -v
+python scripts/course/audit_p3_dpm_data.py
+python scripts/course/train_p3_dpm.py train
+python scripts/course/train_p3_dpm.py evaluate_s0
+python scripts/course/verify_p3_dpm_s0.py
+```
+
+`freeze`前的旧正常/参考输入审计已通过，回执必须存在。训练只保留最终1000步checkpoint，完成配置由checkpoint SHA与逐配置回执联合识别；不能只按文件存在跳过不完整训练。全六类、三seed、六学习臂共108,000个每臂更新。S0另评identity M1；AD-P M0只在S1中比较，因此S0共126行，不能冒称已完成真实八臂576行。
+
+实际开始时使用`run_p3_dpm_s0.sh`，等数据exit0后执行测试、审计、训练及S0评价。退出记录、日志和成本均独立保存。S0不通过时不运行真实测试、新扰动或384正常审计；只有全部预设条件通过才能进入下一阶段。
+
+## 等价调度优化
+
+`dpm_masked_backend.py`只省略原式乘固定二值mask后必为零的query行；query/reference对称映射、完整bank、FP32计算、梯度目标、batch来源数及步数均不变。六类正常样本上使用非零适配器核验完整地图和梯度，回执为`masked_backend_preflight.json`。FP32运算形状改变允许预登记容差内舍入差，不宣称逐bit相同或所有后续训练轨迹bitwise等同。
+
+首次配置按原脚本完整训练。`resume_p3_dpm_masked.py`等待该配置最终checkpoint和回执，检查SHA后结束原进程，保留原退出记录，然后从未完成配置继续。已完成模型不重训；调度切换不是科学结果触发，不依赖早期资格结果。完成与否由`scheduling_resume.json`和最终退出记录确认。
+
+```bash
+python scripts/course/dpm_masked_backend.py verify
+python scripts/course/dpm_masked_backend.py train
+python scripts/course/dpm_masked_backend.py evaluate_s0
+```
+
+另进行了正常样本上的低秩点积展开计时，`algebra_schedule_benchmark.json`记录该分支更慢且存在少量最近邻近似并列的FP32索引差异，因此**不用于训练或最终评分**。它不是新增方法臂，不计入科学消融；GPU耗时单独披露。
+
+## 数据适用范围
+
+预设5280个编辑中3694有效、1586排除。排除主要为增亮饱和（1583组）；其余为前景可见编辑不足1组、编辑后饱和2组。六类实际参与合成训练来源依次为20、20、21、20、20、40。前四个20源类别仅有gain0.8，cashew另有1个gain1.2源；不能称全部40来源或充分双向曝光训练。分支median/IQR、整图loss IQR及q90使用全部40张训练正常图；局部loss IQR需要有效编辑区域，因此仅基于有有效编辑的训练来源（20/20/21/20/20/40）。留出10源不参与这两类统计。
+
+六类各三个首个有效编辑例已实际查看并记录`synthetic_visual_review.json`。前景为PCA代理，仍有物体开口/边缘和背景内容；copy-move可能明显强于训练编辑。sham字节相同，损失严格为0，只是流水线检查，不能作为已验证的训练贡献。
+
+S0的60个留出正常来源、多个编辑、两个视图和三个参考seed不是独立样本集合。`verify_p3_dpm_s0.py`从标量原始读出重算阈值/增量/指标/门槛，对最终UV矩阵作完整SVD检查，并以原始来源为配对bootstrap单位。资格集诊断区间不等于真实异常泛化保证；所有实际FP/FN、AUROC、Pixel AP须来自通过S0后单独冻结的S1。
+
+## 条件性S1接口（尚未执行）
+
+`run_p3_dpm_s1.py`的prepare/score/finalize及`evaluate_p3_dpm_s1.py --workers 4`均要求S0 GO；预测阶段还要求独立S0审计PASS。M0/M1沿用冻结AD-P/A，七路identity+学习特征推理中的identity逐图核验旧AD/A672；六学习臂各自用原50fit重拟合两个尺度统计，再用独立50threshold的同一rank规则校准。所有真实预测封存后才启动GT评估。接口已导入检查并确认在S0缺失时拒绝准备，但尚无真实S1结果或端到端数值核验。
+
+机制门槛落实为M5相对M3/M6/M7三条件平均Recall至少+1pp、配对区间下界>0且至少两seed同向；四条件FP与Pixel AP均不退化。M4去尾部对照要求四条件FP不增加且至少一项下降、Pixel AP不降、三条件平均Recall下降不超过0.5pp。尾部分数比较使用S0留出正常的固定训练坐标q90均值，避免S1各臂重拟合尺度后直接比较不一致的原始分数。该定义在S0最终结果产生前记录；不会从结果选择更有利坐标或条件。
