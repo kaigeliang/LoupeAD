@@ -1,7 +1,7 @@
 """Post-freeze detail-only localization and correspondence diagnostics; no tuning."""
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
-import sys,csv
+import sys,csv,gzip
 from concurrent.futures import ProcessPoolExecutor,as_completed
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
@@ -34,7 +34,7 @@ def one(cls,seed):
   for a in ARMS:limits[a]=[min(limits[a][0],float(maps[a].min())),max(limits[a][1],float(maps[a].max()))]
   with np.load(raw_path(seed,cls,x,'clean')) as z:
    k=z['keep'].ravel().astype(bool);n=4*8*2304;agree.append(dict(image=x,label=int(samples[x]['label']),token_agreement=float((z['jh'][k]==z['jl'][k]).mean()),source_agreement=float((z['jh'][k]//(n//4)==z['jl'][k]//(n//4)).mean()),kept=int(k.sum())))
- hist={};stats={a:dict(gt_mean=[],background_mean=[],small_hits=0,small_regions=0,large_hits=0,large_regions=0,region_hits=0,regions=0,normal_FP=0,normal_N=0) for a in ARMS}
+ hist={};stats={a:dict(gt_mean=[],background_mean=[],small_hits=0,small_regions=0,large_hits=0,large_regions=0,region_hits=0,visible_regions=0,normal_FP=0,normal_N=0) for a in ARMS}
  for a in ARMS:
   lo,hi=limits[a];pad=1e-6*max(1,abs(lo),abs(hi));limits[a]=[lo-pad,hi+pad];hist[a]={n:PixelHistogram(lo-pad,hi+pad,n) for n in [65536,131072]}
  oracleids=[next(x for x in images if not samples[x]['label']),next(x for x in images if samples[x]['label'] and truth[x]['gt'].any())];oraclemaps=[]
@@ -49,7 +49,7 @@ def one(cls,seed):
    points=map_coordinates(d,g['coords'],order=1,mode='nearest',prefilter=False) if g['ids'].size else np.empty(0)
    hits=np.bincount(g['ids'],weights=points>tau[a],minlength=len(g['areas']))>0;visible=g['retained']>0;visible[0]=False
    small=(g['equivalent']<=196)&visible;large=(g['equivalent']>784)&visible
-   st['small_hits']+=int((hits&small).sum());st['small_regions']+=int(small.sum());st['large_hits']+=int((hits&large).sum());st['large_regions']+=int(large.sum());st['region_hits']+=int((hits&visible).sum());st['regions']+=int(visible.sum())
+   st['small_hits']+=int((hits&small).sum());st['small_regions']+=int(small.sum());st['large_hits']+=int((hits&large).sum());st['large_regions']+=int(large.sum());st['region_hits']+=int((hits&visible).sum());st['visible_regions']+=int(visible.sum())
  rows=[]
  for a in ARMS:
   coarse=hist[a][65536].result();fine=hist[a][131072].result();err=max(abs(coarse[k]-fine[k]) for k in ['pixel_auroc','pixel_ap','aupro_005','aupro_030'])
@@ -72,7 +72,21 @@ def main():
   for seed in SEEDS:
    p=read(OUT/'diagnostic_parts'/f'{cls}_{seed}.json');rows.extend(p['rows']);agreement.extend(dict(class_name=cls,seed=seed,**r) for r in p['correspondence'])
  csvwrite(OUT/'detail_only_clean.csv',rows);csvwrite(OUT/'correspondence_clean.csv',agreement)
- fits=read(OUT/'normal_fits.json');summary={a:{k:float(np.mean([r[k] for r in rows if r['arm']==a])) for k in ['pixel_ap','pixel_auroc','gt_mean','background_mean']} for a in ARMS}
- for a in ARMS:summary[a].update({k:sum(r[k] for r in rows if r['arm']==a) for k in ['small_hits','small_regions','large_hits','large_regions','region_hits','regions','normal_FP','normal_N']})
- save(OUT/'mechanism_diagnostics.json',dict(status='COMPLETE',source_sha256=sha(Path(__file__)),scope='post-freeze clean full-six-class three-seed detail-only maps, no new fitting or arm selection',summary=summary,disabled_branches=[dict(class_name=c,seed=s,arm=a) for c in fits for s in fits[c] for a in ARMS if not fits[c][s]['branches'][a]['available']],source_fallbacks=sum(sum(fits[c][s]['source'][a]['fallback']) for c in fits for s in fits[c] for a in ['R6','R7']),token_agreement=float(np.mean([r['token_agreement'] for r in agreement])),source_agreement=float(np.mean([r['source_agreement'] for r in agreement])),semantic_color_defect_subgroups='NOT_AVAILABLE: frozen manifest has binary labels and masks only; no post-hoc guessed labels'))
+ fits=read(OUT/'normal_fits.json');tau=read(OUT/'thresholds.json');records=gzread(OUT/'scores.json.gz');labels={s['image']:s['label'] for s in m['samples'] if s['role']=='test'}
+ thresholds=[];margins=[]
+ for cls in m['classes']:
+  for seed in SEEDS:
+   fit=fits[cls][str(seed)];t=tau[cls][str(seed)];effective=fit['base']['median']+fit['base']['scale']*t['R6']
+   thresholds.append(dict(class_name=cls,seed=seed,old_base_threshold=t['R0'],R6_effective_base_threshold=effective,base_threshold_change=effective-t['R0']))
+ for r in records:
+  if r['role']!='test':continue
+  cls=r['class_name'];seed=r['seed'];fit=fits[cls][str(seed)];t=tau[cls][str(seed)];bz=float(zscore(r['scores']['R0'],fit['base']));dz=float(zscore(r['global_scores']['R6'],fit['branches']['R6']));prediction=r['scores']['R6']>t['R6'];baseline=r['scores']['R0']>t['R0']
+  margins.append(dict(class_name=cls,seed=seed,condition=r['condition'],image=r['image'],label=labels[r['image']],base_score=r['scores']['R0'],base_z=bz,detail_z=dz,score=r['scores']['R6'],threshold=t['R6'],margin=r['scores']['R6']-t['R6'],detail_wins=int(fit['branches']['R6']['available'] and dz>bz),prediction=int(prediction),baseline_prediction=int(baseline)))
+ csvwrite(OUT/'effective_base_thresholds.csv',thresholds)
+ with gzip.open(OUT/'R6_margins.csv.gz','wt',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=list(margins[0]));w.writeheader();w.writerows(margins)
+ margin_summary={c:{str(y):dict(n=len(vv),detail_wins=sum(r['detail_wins'] for r in vv),mean_margin=float(np.mean([r['margin'] for r in vv]))) for y in [0,1] for vv in [[r for r in margins if r['condition']==c and r['label']==y]]} for c in ['clean','dim_070','bright_130','shift_12_m8']}
+ summary={a:{k:float(np.mean([r[k] for r in rows if r['arm']==a])) for k in ['pixel_ap','pixel_auroc','gt_mean','background_mean']} for a in ARMS}
+ for a in ARMS:summary[a].update({k:sum(r[k] for r in rows if r['arm']==a) for k in ['small_hits','small_regions','large_hits','large_regions','region_hits','visible_regions','normal_FP','normal_N']})
+ save(OUT/'mechanism_diagnostics.json',dict(status='COMPLETE',source_sha256=sha(Path(__file__)),scope='post-freeze clean full-six-class three-seed detail-only maps, no new fitting or arm selection',margin_summary=margin_summary,raised_base_thresholds=sum(r['base_threshold_change']>1e-10 for r in thresholds),summary=summary,disabled_branches=[dict(class_name=c,seed=s,arm=a) for c in fits for s in fits[c] for a in ARMS if not fits[c][s]['branches'][a]['available']],source_fallbacks=sum(sum(fits[c][s]['source'][a]['fallback']) for c in fits for s in fits[c] for a in ['R6','R7']),token_agreement=float(np.mean([r['token_agreement'] for r in agreement])),source_agreement=float(np.mean([r['source_agreement'] for r in agreement])),semantic_color_defect_subgroups='NOT_AVAILABLE: frozen manifest has binary labels and masks only; no post-hoc guessed labels'))
 if __name__=='__main__':main()

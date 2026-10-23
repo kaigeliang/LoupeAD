@@ -1,7 +1,7 @@
 """Matched fresh batch-one R0/R1/R6 deployment timing, no labels or fitting."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','4');os.environ.setdefault('OMP_NUM_THREADS','4')
-import sys,time
+import sys,time,resource
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 import cv2,numpy as np,torch
@@ -17,7 +17,7 @@ def mask(wrapper,f,size):
  np.random.seed(0);return wrapper.compute_background_mask(f,(size,size),threshold=10,masking_type=True).reshape(size,size)
 def main():
  check();assert read(OUT/'score_receipt.json')['status']=='SCORES_FROZEN_BEFORE_LABEL_EVALUATION'
- initial=gpu();wrapper=load_dino();m=read(MANIFEST);fits=read(OUT/'normal_fits.json');oldfits=read(af.OUT/'normal_fits.json');parameters=read(af.PARAM);rows=[]
+ initial=gpu();wrapper=load_dino();m=read(MANIFEST);fits=read(OUT/'normal_fits.json');thresholds=read(OUT/'thresholds.json');oldfits=read(af.OUT/'normal_fits.json');parameters=read(af.PARAM);rows=[]
  from src.utils import dists2map
  frozen={(r['class_name'],r['seed'],r['image']):r['scores'] for r in gzread(OUT/'scores.json.gz') if r['condition']=='clean'}
  for cls,spec in m['classes'].items():
@@ -44,11 +44,11 @@ def main():
        e=np.linalg.norm((h-l)-bv[jl],axis=1).reshape(48,48)-np.array(fit['source']['R6']['centers'])[(jl//(len(bl)//4)).reshape(48,48)]
        detail=zscore(e,fit['branches']['R6']);score=float(max(zscore(score,fit['base']),zscore(top(e[lk]),fit['branches']['R6']))) if fit['branches']['R6']['available'] else float(zscore(score,fit['base']))
        detail=np.where(lk,detail,min(0,float(detail[lk].min())));amap=np.maximum(zscore(base,fit['map_base']),render(detail)) if fit['branches']['R6']['available'] else zscore(base,fit['map_base'])
-     torch.cuda.synchronize();end=time.perf_counter();err=abs(score-frozen[cls,seed,image][arm]);assert np.isfinite(amap).all();assert err<2e-3,(cls,seed,image,arm,err)
+     torch.cuda.synchronize();end=time.perf_counter();err=abs(score-frozen[cls,seed,image][arm]);assert np.isfinite(amap).all();assert err<2e-3,(cls,seed,image,arm,err);assert (score>thresholds[cls][str(seed)][arm])==(frozen[cls,seed,image][arm]>thresholds[cls][str(seed)][arm]),'FRESH_DECISION_MISMATCH'
      if j>=2:rows.append(dict(class_name=cls,seed=seed,image=image,arm=arm,total_ms=(end-start)*1000,score=score,frozen_score_abs_error=err,resource_start=start_resources))
    del tb,tl,bh,bl,bv;torch.cuda.empty_cache();print(cls,seed,flush=True)
  summary={a:{'p50_ms':float(np.median([r['total_ms'] for r in rows if r['arm']==a])),'p95_ms':float(np.quantile([r['total_ms'] for r in rows if r['arm']==a],.95))} for a in ['R0','R1','R6']}
  ratio=summary['R6']['p95_ms']/summary['R1']['p95_ms']
- save(OUT/'benchmark.json',dict(status='COMPLETE',source_sha256=sha(Path(__file__)),pid=os.getpid(),records=rows,summary=summary,R6_over_R1_p95=ratio,cost_gate=ratio<=2,start=initial,end=af.gpu_snapshot(),new_query_forwards=1080,peak_gpu_allocated_bytes=torch.cuda.max_memory_allocated(),decode_and_bank_setup_excluded=True,preprocess_encoder_PCA_matching_image_and_map_included=True,bank_resident=True,warning='resource snapshots supplied; continuous exclusive occupancy is not guaranteed'))
+ save(OUT/'benchmark.json',dict(status='COMPLETE',source_sha256=sha(Path(__file__)),pid=os.getpid(),records=rows,summary=summary,R6_over_R1_p95=ratio,cost_gate=ratio<=2,start=initial,end=af.gpu_snapshot(),new_query_forwards=1080,peak_gpu_allocated_bytes=torch.cuda.max_memory_allocated(),peak_gpu_reserved_bytes=torch.cuda.max_memory_reserved(),peak_cpu_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,decode_and_bank_setup_excluded=True,preprocess_encoder_PCA_matching_image_and_map_included=True,bank_resident=True,warning='resource snapshots supplied; continuous exclusive occupancy is not guaranteed'))
  print(summary,flush=True)
 if __name__=='__main__':main()

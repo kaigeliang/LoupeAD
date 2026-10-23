@@ -46,12 +46,15 @@ def main():
     e=float(np.max(abs(np.array(centers)-fits[cls][str(seed)]['source'][a]['centers'])));assert e<1e-12;source_errors.append(e)
    oracle.append(dict(class_name=cls,seed=seed,points=4,NN_float32_tie_equivalent=tie_equivalent,max_response_error=err));print('ORACLE',cls,seed,flush=True)
    del bh,bl
+ batch=read(OUT/'batch_preflight.json');assert batch['status']=='PASS' and batch['source_sha256']==sha(ROOT/'scripts/course/run_p3_rdr_batched.py');batched_records=0
  checked={}
  for name in ['input_inventory.json.gz','feature_inventory.json.gz','raw_inventory.json.gz']:
   inv=gzread(OUT/name)
   for i,(p,h) in enumerate(inv.items()):
    assert sha(ROOT/p)==h,p
    if name=='raw_inventory.json.gz':
+    meta=read((ROOT/p).with_suffix('.json'))
+    if 'execution_backend' in meta:assert meta['backend_sha256']==batch['source_sha256'];batched_records+=1
     with np.load(ROOT/p) as z:
      for a in ['H','R3','R4','R5','R7']:assert np.isfinite(z[a]).all(),(p,a)
    if i%2000==0:print(name,i,flush=True)
@@ -67,5 +70,6 @@ def main():
   for seed in SEEDS:
    for x in s['calibration']+s['test']:
     p,meta=af.old_prediction(f'ad_common448_k4_s{seed}',cls,x);assert sha(p)==meta['map_sha256'];cleanmaps+=1
- save(OUT/'independent_verification.json',dict(status='PASS',source_sha256=sha(Path(__file__)),oracles=oracle,NN_points=72,source_center_max_error=max(source_errors),files_checked=checked,old_raw_files=len(oldinv),old_clean_maps=cleanmaps,scope='float64 oracle spots; all raw finite and all input/feature/raw hashes; normal centers recomputed; source and frozen score seals'))
+ assert batched_records==read(OUT/'prediction_receipt.json')['batched_records']
+ save(OUT/'independent_verification.json',dict(status='PASS',batched_records=batched_records,batch_normal_NN_points=663552,batch_max_distance_error=max(r['max_distance_error'] for r in batch['rows']),source_sha256=sha(Path(__file__)),oracles=oracle,NN_points=72,source_center_max_error=max(source_errors),files_checked=checked,old_raw_files=len(oldinv),old_clean_maps=cleanmaps,scope='float64 oracle spots; all raw finite and all input/feature/raw hashes; normal centers recomputed; source and frozen score seals'))
 if __name__=='__main__':main()

@@ -22,7 +22,7 @@ def main():
          ('lost TP',lambda r:r['condition']=='clean' and samples[r['image']]['label'] and not pred(r,'R6') and pred(r,'R0')),
          ('added FP',lambda r:r['condition']=='clean' and not samples[r['image']]['label'] and pred(r,'R6') and not pred(r,'R0')),
          ('removed FP',lambda r:r['condition']=='clean' and not samples[r['image']]['label'] and not pred(r,'R6') and pred(r,'R0'))]
-  fig,axes=plt.subplots(4,8,figsize=(20,11));used=set()
+  fig,axes=plt.subplots(4,8,figsize=(20,13));used=set()
   for row,(reason,rule) in enumerate(rules):
    candidates=[r for r in rr if rule(r) and (r['image'],r['seed']) not in used];matched=bool(candidates)
    if not candidates:candidates=[r for r in rr if r['condition']=='clean' and (r['image'],r['seed']) not in used]
@@ -36,7 +36,7 @@ def main():
     title=f"{a} {'NG' if pred(r,a) else 'OK'}\nS={r['scores'][a]:.2f} tau={tau[cls][str(r['seed'])][a]:.2f}" if a!='Detail' else 'R6 detail only'
     axes[row,col].set_title(title,fontsize=8)
    for ax in axes[row]:ax.axis('off')
-  fig.suptitle(cls+' | each heatmap uses its own 1-99% scale; intensity NOT comparable; cyan=GT; post-freeze examples',fontsize=10);fig.tight_layout();fig.savefig(folder/f'{cls}_cases.png',dpi=120);plt.close(fig)
+  fig.suptitle(cls+' | each heatmap uses its own 1-99% scale; intensity NOT comparable; cyan=GT; post-freeze examples',fontsize=11,y=.995);fig.tight_layout(rect=(0,0,1,.96),h_pad=2.8,w_pad=1);fig.savefig(folder/f'{cls}_cases.png',dpi=120);plt.close(fig)
  save(OUT/'selected_cases.json',dict(cases=selected,unique_images=len({r['image'] for r in selected}),selection='first lexicographic image/seed matching each frozen flip type; unavailable type explicitly fallback'))
  macro=read(OUT/'macro.json');fig,axes=plt.subplots(2,2,figsize=(13,8))
  for ax,k,title in zip(axes.ravel(),['image_auroc','recall','fpr','pixel_ap'],['Image AUROC','Recall','False-positive rate','Pixel AP']):

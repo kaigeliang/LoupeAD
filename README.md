@@ -1,6 +1,8 @@
 # AIAA3201 P2 · Few-shot Industrial Visual Anomaly Detection
 
-更新：2026-10-23（D046 RHPM九臂完成，NO_GO）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
+更新：2026-10-23（D048 RDR八臂完成，NO_GO）。**Part 1/Part 2六类基线及报告素材已完成；P3的A–F六类、三个seed、四条件有限筛选已全部完成并通过数值/来源复核。** 结果见[完整报告](research/outputs/course_p3_af_v1/README.md)、[六方向结论](research/outputs/course_p3_af_v1/RUN_CONCLUSION.md)、[复现说明](docs/P3_AF_REPRODUCTION.md)。
+
+**D048 RDR六类×三个seed×八臂×四条件已完整完成并核验，结论NO_GO。** clean相对AD-P：FP57→47、FN367→411、AUROC96.025→95.004%；bright FN399→452。独立NN控制R4在四条件的FP/FN均优于完整RDR，锁定参考对应的贡献未获支持；细节单图Pixel AP仅5.213%。原图672控制R2少漏检但误报更多，不能替代RDR机制验证。576行主结果、90行细节定位、2000次配对bootstrap、24案例和完整数值/来源复核已齐全。按用户要求中途改为batch8/chunk2048，正常逐值一致后续跑；p95部署成本为同负载A的1.252倍。S2/S3依预设门槛未运行。见[完整结果](research/outputs/course_p3_rdr_v1/README.md)、[结论与失败机制](research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md)、[复现](docs/P3_RDR_REPRODUCTION.md)。
 
 **D044已按用户要求重新开放主线选择**，新增[正常子空间、光照解耦、原型适配与正常重建等候选](research/outputs/literature_review/beyond_af_20261023.md)，目前仅研究、未运行。D043中A仍是空间收益最明显的已测方向。 相对同预算原生AD，A的Recall79.17→85.28%、Pixel AP48.65→53.11%、FP/FN82/375→63/265；但相对较强AD-P仍多6个FP，亮光FPR16.37%也高于AD-P6.19%，尚不能无代价替换。D保留分类鲁棒性控制，E的75% bank压缩几乎不损精度，F提供明确coverage代价的拒判收益；后续组合/改进尚未运行。
 
@@ -25,7 +27,8 @@
 | 方法查重与RHPM设计（D045） | `DONE_DESIGN` | 排除原公式/正常扰动投影的原创主张；候选区域外选状态，九臂同预算消融；[具体方案](docs/P3_REGION_HELDOUT_MATCHING_PLAN.md) |
 | E-mean校准扩量 | `DEFERRED / NOT_RUN` | 保留50→203的[预算方案](docs/P3_CALIBRATION_BUDGET_PLAN.md)，作为后续支线，不再是唯一下一步 |
 | RHPM九臂消融（D046） | `COMPLETE_VERIFIED / NO_GO` | 降低部分误报但增加FN；区域留出未优于共享，按预设规则停止；[完整结论](research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md) |
-| 额外384张正常图GPU误报审计 | `CONDITIONAL / NOT_RUN` | RHPM未通过S1门槛，S2/S3不运行；预留正常集未动用，A的误报保护也仍未通过 |
+| RDR八臂消融（D047→D048） | `COMPLETE_VERIFIED / NO_GO` | 减少FP但增加FN并降低排序分数；锁定对应未胜独立NN，按原门槛停止；[完整结论](research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md) |
+| 额外384张正常图GPU误报审计 | `CONDITIONAL / NOT_RUN` | RHPM与RDR均未通过S1门槛，S2/S3不运行；预留正常集未动用，A的误报保护也仍未通过 |
 | 最终报告、Demo与课程提交 | `PENDING` | 已有结果素材；旧报告草稿保持，尚未完成最终整合及交付 |
 
 ## 已完成的P1/P2与失败诊断
@@ -49,7 +52,7 @@ P1/P2为P3提供的主要问题如下；[结果解释](research/outputs/course_p
 
 ## P3完成了什么、仍缺什么
 
-三轮正式P3均使用既有缓存、六类960张已暴露的development图像、AD K4 seeds17/29/43及AC对照，无新模型forward、训练或GPU使用。正常划分敏感性分析复用同一批图，不是独立确认。
+D035/D037/D040三轮正式P3均使用既有缓存、六类960张已暴露的development图像、AD K4 seeds17/29/43及AC对照，无新模型forward、训练或GPU使用。正常划分敏感性分析复用同一批图，不是独立确认。
 
 - **D035读出融合**：AC相对同阈值预算B1，Recall57.50→74.00%、FPR2.17→3.33%，未通过误报增幅门槛；AD平均Recall仅+0.44pp，95%区间跨0。支持部分AC漏检来自读出，但当前融合尚未稳定满足用户目标。
 - **D037空间校正**：AC减正常位置median后FN156→160、FP仍12；再除位置IQR后Recall降至55.83%，AD降至65.89%。停止当前固定坐标校正路线，保留轻量版本的有限像素指标收益。

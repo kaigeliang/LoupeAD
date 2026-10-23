@@ -1,3 +1,9 @@
+## 2026-10-23 · D048：RDR固定八臂完成，停止当前版本
+
+用户授权正常检查后完整六类三seed八臂及GPU，随后明确要求增大batch。最终576行主结果与90行细节定位完成，数值/来源复核通过。clean FP57→47、FN367→411、AUROC96.025→95.004%；R4独立NN在四条件FP/FN均优于R6。R6细节Pixel AP5.213%，自差分/打乱/source中心对照不支持预期贡献，故撤销当前固定对应有效性主张。按门槛NO_GO停止，不运行S2新扰动/S3预留384正常审计，不事后改选控制臂为成功方法。
+
+batch8/chunk2048的144正常配置逐值一致，原143与恢复0分别保存；诊断字段冲突修复只影响补充统计序列化，原失败版本/日志保留。部署p95为同负载A的1.252倍，新增6148次encoder forward、训练0。完整结论见[RUN_CONCLUSION](../research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md)，复现见[P3_RDR_REPRODUCTION](P3_RDR_REPRODUCTION.md)。旧结果/报告/写作/Overleaf保持。
+
 ## 2026-10-23 · D047：新假设是参考条件细节响应，尚未运行
 
 见[P3_REFERENCE_DETAIL_RESPONSE_PLAN](P3_REFERENCE_DETAIL_RESPONSE_PLAN.md)。A提供空间检出证据，RHPM提供适配压低误报但损害召回的反证；不继续光度/trim微调。HLGFA、CPR及DID等先例限制创新边界；候选核心为固定正常对应的细节响应差，而非“高低分辨率/二阶差分首次”。八臂将分辨率、单图响应、对应锁定及正常统计分离；若简单控制同样好就撤销复杂贡献。本轮仅研究与设计，不启动后续实验。

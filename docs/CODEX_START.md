@@ -1,3 +1,9 @@
+# 当前接手：D048 RDR完整完成，NO_GO（2026-10-23）
+
+先读[完整八臂结果](../research/outputs/course_p3_rdr_v1/README.md)、[机制结论](../research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md)、[复现说明](P3_RDR_REPRODUCTION.md)。576主行、90细节行、2000次配对bootstrap、24案例和独立核验完成。clean FP57→47但FN367→411；R4独立NN四条件均少于R6的FP/FN。当前固定对应机制不支持，S1 NO_GO，S2/S3未运行，不自动继续搜索或换臂。
+
+用户授权的batch8/chunk2048接续保留原143退出，最终预测exit0；细节单图汇总字段名冲突的原失败日志/源码及修复回执均保留。完成状态以completion_receipt.json和postprocess_final_receipt.json为准，不能只看初始post_exit的diagnostics1。所有分数/阈值保持冻结，原960图为development。旧结果/报告/写作/Overleaf不变；D047设计NOT_RUN为历史状态。最终课程报告整合和提交未执行。
+
 # 当前接手：D046 RHPM完整完成，NO_GO（2026-10-23）
 
 先读[完整结果](../research/outputs/course_p3_rhpm_v1/README.md)、[机制结论](../research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md)、[复现说明](P3_RHPM_REPRODUCTION.md)。六类三seed九臂四条件648行、2000次配对bootstrap、24案例和全部独立核验完成。clean FP57→49但FN367→377；bright FP70→43但FN399→447。区域留出相对全图共享无可靠额外收益，按原规则停止，S2/S3未运行；不自动重启或扩大搜索。
