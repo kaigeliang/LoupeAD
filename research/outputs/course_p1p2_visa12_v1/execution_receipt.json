@@ -1,0 +1,292 @@
+{
+  "evidence_id": "V12B-RUN-001",
+  "evidence_type": "OUR_EXPERIMENT",
+  "verification_status": "VERIFIED",
+  "status": "BASELINE_MATRIX_EVALUATED",
+  "started_utc": "2026-10-23T11:38:21.970847+00:00",
+  "pid": 839626,
+  "python": "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+  "source_commit": "43b8a2df00f51675e599279b33aa6e72a7ffcc3e",
+  "protocol_sha256": "d8d95503c976fa2757a7fc9801ba5637ffa9a1d375200456c350ae2813f75571",
+  "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "gpu_before": {
+    "gpu": "0, GPU-33996de9-eec4-e94b-5ce9-97e14150f401, NVIDIA RTX A6000, 49140 MiB, 1 MiB, 0 %",
+    "compute_pids": ""
+  },
+  "expected_class_configurations": 174,
+  "expected_prediction_records": 52258,
+  "stages": [
+    {
+      "name": "prepare",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/prepare.py",
+        "--archive",
+        "/data/disk1/home/kgliang033/projects/aiaa3201/data/downloads/VisA_20220922.tar"
+      ],
+      "gpu": false,
+      "started_utc": "2026-10-23T11:38:21.983325+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/prepare.log",
+      "pid": 839633,
+      "exit_code": 0,
+      "elapsed_seconds": 14.098732851998648,
+      "finished_utc": "2026-10-23T11:38:36.082675+00:00"
+    },
+    {
+      "name": "rgb",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "rgb"
+      ],
+      "gpu": false,
+      "started_utc": "2026-10-23T11:38:36.084044+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/rgb.log",
+      "pid": 839641,
+      "exit_code": 0,
+      "elapsed_seconds": 192.55280190898338,
+      "finished_utc": "2026-10-23T11:41:48.640452+00:00"
+    },
+    {
+      "name": "ad_common448_normal_parity",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ad",
+        "--track",
+        "common448",
+        "--normal-only"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T11:41:48.641878+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ad_common448_normal_parity.log",
+      "pid": 839699,
+      "exit_code": 0,
+      "elapsed_seconds": 56.15597441702266,
+      "finished_utc": "2026-10-23T11:42:44.801270+00:00"
+    },
+    {
+      "name": "ad_native_ad448_normal_parity",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ad",
+        "--track",
+        "native_ad448",
+        "--normal-only"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T11:42:44.802308+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ad_native_ad448_normal_parity.log",
+      "pid": 839766,
+      "exit_code": 0,
+      "elapsed_seconds": 126.34870978500112,
+      "finished_utc": "2026-10-23T11:44:51.153866+00:00"
+    },
+    {
+      "name": "ac_common448_normal_parity",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ac",
+        "--track",
+        "common448",
+        "--normal-only"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T11:44:51.154941+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ac_common448_normal_parity.log",
+      "pid": 839848,
+      "exit_code": 0,
+      "elapsed_seconds": 22.06760106800357,
+      "finished_utc": "2026-10-23T11:45:13.226619+00:00"
+    },
+    {
+      "name": "ac_native_ac518_normal_parity",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ac",
+        "--track",
+        "native_ac518",
+        "--normal-only"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T11:45:13.228025+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ac_native_ac518_normal_parity.log",
+      "pid": 839888,
+      "exit_code": 0,
+      "elapsed_seconds": 20.07262289398932,
+      "finished_utc": "2026-10-23T11:45:33.303838+00:00"
+    },
+    {
+      "name": "template",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "template"
+      ],
+      "gpu": false,
+      "started_utc": "2026-10-23T11:45:33.305164+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/template.log",
+      "pid": 839924,
+      "exit_code": 0,
+      "elapsed_seconds": 164.51668932498433,
+      "finished_utc": "2026-10-23T11:48:17.824732+00:00"
+    },
+    {
+      "name": "ae",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ae"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T11:48:17.826117+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ae.log",
+      "pid": 839980,
+      "exit_code": 0,
+      "elapsed_seconds": 1938.6906231009925,
+      "finished_utc": "2026-10-23T12:20:36.520284+00:00"
+    },
+    {
+      "name": "ad_common448",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ad",
+        "--track",
+        "common448"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T12:20:36.640624+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ad_common448.log",
+      "pid": 845489,
+      "exit_code": 0,
+      "elapsed_seconds": 316.8347604779992,
+      "finished_utc": "2026-10-23T12:25:53.479217+00:00"
+    },
+    {
+      "name": "ad_native_ad448",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ad",
+        "--track",
+        "native_ad448"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T12:25:53.484498+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ad_native_ad448.log",
+      "pid": 853331,
+      "exit_code": 0,
+      "elapsed_seconds": 836.0605521060061,
+      "finished_utc": "2026-10-23T12:39:49.548198+00:00"
+    },
+    {
+      "name": "ac_common448",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ac",
+        "--track",
+        "common448"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T12:39:49.549555+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ac_common448.log",
+      "pid": 861278,
+      "exit_code": 0,
+      "elapsed_seconds": 250.6892907510046,
+      "finished_utc": "2026-10-23T12:44:00.244805+00:00"
+    },
+    {
+      "name": "ac_native_ac518",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/run_baselines.py",
+        "ac",
+        "--track",
+        "native_ac518"
+      ],
+      "gpu": true,
+      "started_utc": "2026-10-23T12:44:00.246106+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/ac_native_ac518.log",
+      "pid": 861345,
+      "exit_code": 0,
+      "elapsed_seconds": 393.1531136679987,
+      "finished_utc": "2026-10-23T12:50:33.402879+00:00"
+    },
+    {
+      "name": "evaluate_new6",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/evaluate.py"
+      ],
+      "gpu": false,
+      "started_utc": "2026-10-23T12:50:35.365499+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/evaluate_new6.log",
+      "pid": 861594,
+      "exit_code": 0,
+      "elapsed_seconds": 3425.633198056021,
+      "finished_utc": "2026-10-23T13:47:40.999640+00:00"
+    },
+    {
+      "name": "audit_old6",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/reuse_audit.py",
+        "--legacy-root",
+        "/data/disk1/home/kgliang033/projects/aiaa3201",
+        "--out",
+        "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/research/outputs/course_p1p2_visa12_v1/reuse_audit",
+        "--recompute-pixels"
+      ],
+      "gpu": false,
+      "started_utc": "2026-10-23T13:47:41.002775+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/audit_old6.log",
+      "pid": 862267,
+      "exit_code": 0,
+      "elapsed_seconds": 980.8493129840062,
+      "finished_utc": "2026-10-23T14:04:01.854021+00:00"
+    },
+    {
+      "name": "aggregate",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "scripts/visa12/aggregate.py",
+        "--reuse-receipt",
+        "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/research/outputs/course_p1p2_visa12_v1/reuse_audit/reuse_receipt.json"
+      ],
+      "gpu": false,
+      "started_utc": "2026-10-23T14:04:01.861693+00:00",
+      "status": "COMPLETE",
+      "log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/logs/aggregate.log",
+      "pid": 862629,
+      "exit_code": 0,
+      "elapsed_seconds": 10.071547791012563,
+      "finished_utc": "2026-10-23T14:04:11.937465+00:00"
+    }
+  ],
+  "authorization": "User confirmed review complete and instructed start; P1/P2 new-six only",
+  "raw_directory": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1",
+  "gpu_stage_wall_seconds": 3960.073248268018,
+  "resource_monitor_log": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/resources.jsonl",
+  "active_stage": "aggregate",
+  "finished_utc": "2026-10-23T14:04:11.944203+00:00",
+  "report_readiness": "Separate isolated efficiency, pixel oracle/monotonicity validation and qualitative review remain; not report-ready by this receipt alone"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "visa12-evaluation-row-v1",
+  "status": "EVALUATED",
+  "evidence_type": "OUR_EXPERIMENT",
+  "verification_status": "VERIFIED",
+  "configuration": "ac_native_ac518",
+  "class_name": "pcb4",
+  "input_signature_sha256": "e26c86210bd3163c8aae01f39e2eeb3eb044ef46681009a16c1fba2519cd8cda",
+  "protocol_sha256": "d8d95503c976fa2757a7fc9801ba5637ffa9a1d375200456c350ae2813f75571",
+  "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "source_sha256": {
+    "scripts/visa12/evaluate.py": "e307a719b361ceb842b45f8bbfccb931d841d51abee70a8fdf0042c0f42f103a",
+    "research/course/visa12_baselines/common.py": "99bddc95630e6a060a66a454336d6413efe07c99ae42ed9489327e83b298d802",
+    "research/course/metrics.py": "df29bf41201763d13f33488f5e8682554206cf449a8e1ad04d1b45238980e5bd",
+    "research/course/operating.py": "a62391d8b8aa32b12a419792dc6e48d3fe2e136fadfef21e718475363cc9db0a",
+    "research/course/p1_operating_mask_protocol.json": "399af7f44c13a2ee88aae408e8d110a17ee2dd73dd524328c1703bb025159b43"
+  },
+  "metric_environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.5.2",
+    "Pillow": "11.0.0",
+    "opencv-python": "NOT_INSTALLED_AS_THIS_DISTRIBUTION"
+  },
+  "run_identity_sha256": "acc074fb1e34e82fd113bab3ff3b24110230474811de8e9478d2f02436490a22",
+  "elapsed_seconds": 12.898668585985433,
+  "gt_used_for": "metrics/post-hoc analysis only; no parameter or threshold selection",
+  "test_images": 201,
+  "calibration_normals": 100,
+  "metrics": {
+    "image_auroc": 0.938910891089109,
+    "image_ap": 0.943394710380442,
+    "threshold": 0.898799479007721,
+    "fpr": 0.0891089108910891,
+    "fpr_wilson95": [
+      0.04758923777198751,
+      0.16073921421997342
+    ],
+    "recall": 0.83,
+    "normal_images": 101,
+    "anomaly_images": 100,
+    "false_positive_images": 9,
+    "false_negative_images": 17,
+    "true_positive_images": 83,
+    "calibration_normals": 100,
+    "target_calibration_alpha": 0.05,
+    "pixel_auroc": 0.9576072798855089,
+    "pixel_ap": 0.3061650964055322,
+    "aupro_005": 0.6165772860732056,
+    "aupro_030": 0.8897787835862897,
+    "regions": 463,
+    "anomaly_pixels": 265372,
+    "normal_pixels": 40076132,
+    "histogram_bins": 65536,
+    "score_bin_width": 1.514457249809308e-05,
+    "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+    "metric_resolution": [
+      448,
+      448
+    ],
+    "approximation_status": "BIN_DOUBLING_DELTA_LE_0.001",
+    "bin_doubling_abs_delta": {
+      "pixel_auroc": 2.394442928377316e-07,
+      "pixel_ap": 3.427268137623507e-06,
+      "aupro_005": 1.194105869739559e-08,
+      "aupro_030": 2.878216572854697e-07
+    },
+    "map_threshold": 0.7808883190155029,
+    "threshold_calibration_track": "100 independent target normal images; separate from K references"
+  },
+  "detail_path": "runs/course_p1p2_visa12_v1/metrics/ac_native_ac518/pcb4.json",
+  "detail_sha256": "e846dc86192664001a15632517d13424c36407e7bf6e94fbd9fd9d8b8a73328f"
+}
