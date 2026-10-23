@@ -35,3 +35,7 @@
 ## 2026-10-23：成员 B 的 VisA 十二类版本边界
 
 十二类协议和审计固定于 `research/course/visa12_v1/`，原六类协议、源码、结果原件保留。沿用 K=1/2/4/8、17/29/43 和旧分区随机命名空间；旧六类样本角色逐项保持，新增类先检查官方 train 正常预算再冻结。P3 本轮仅准备 50-fit/50-threshold 数据角色，不选择新方法或重启 NO_GO 路线。完整 archive 可用时直接做 CPU 内容审计，不自动下载/运行 GPU。当前进度与证据只维护 TASKPLAN。
+
+## 2026-10-23：成员 B 新增六类 P1/P2 执行
+
+用户确认协议复核完毕并要求开始运行。执行仅包括已审P1/P2矩阵（新增六类174 class-config），保留100正常校准、64 AE验证、AD四shot三seed及common/native几何。新 `research/course/visa12_baselines/` 执行协议与独立runner/cache/产物不回写原审计JSON和旧六类实验；先核权重、normal-only parity再正式推理，失败即停。旧结果须经lineage核验方可合并十二类。P3来源组资格、候选及阈值依共同协议另行冻结；DPM和AD2不在此次运行授权内。

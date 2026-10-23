@@ -7,7 +7,7 @@
 | 工作 | 状态 | 下一步 |
 |---|---|---|
 | VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 runner/数据接入仍待准备；P3 来源/近重复组资格未通过 |
-| VisA 新增六类 P1/P2 | NOT_RUN | B：独立适配数据接入、runner/cache/十二类聚合并核验 parity；确认 GPU 排期后再运行，旧六类复用另核 lineage |
+| VisA 新增六类 P1/P2 | AUTHORIZED / PREPARING；`exp/visa12-baselines` | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，先完成独立接入及normal-only parity；旧六类复用另核 lineage |
 | VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/执行接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：承接已核验清单，补齐来源组资格、候选与执行条件 |
 | 参考稳定性与小缺陷方向 | PR #2 已审查合入；新候选未运行 | [研究入口](docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)：继续在此记录机制取舍，不新建重复方案 |
 | 本线程 BNET 候选 | DISCUSSION_ONLY / NOT_RUN | 聊天提出的假设，尚未实现/冻结；候选取舍应纳入已有研究入口，不另铺一套计划文档 |
@@ -29,7 +29,9 @@
 
 [PR #3](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/3) 合并提交 `219b3b1`；接受范围、预算修正和恢复依据见[核验记录](research/course/visa12_v1/review_receipt.json)。对应远端及服务器本地任务分支已删除，服务器独立目录 detached 于成员 B 完整交付 `96f360a`，保留审计原件与日志。
 
-长期保留 main/dev；`exp/visa12-baselines`、`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 仅为后续建议命名。
+本轮 B 从 `83dca308` 建立 `exp/visa12-baselines`，服务器新目录 `~/projects/aiaa3201-member-b-baselines`。RTX A6000启动前未见计算进程；本轮已获用户明确运行授权。
+
+长期保留 main/dev；`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 仅为后续建议命名。
 
 ## 最近待办
 
