@@ -1,0 +1,186 @@
+{
+  "version": "course-p1p2-visa12-execution-v1",
+  "decision": "User 2026-10-23: protocol reviewed; start approved P1/P2 baseline matrix",
+  "classes": [
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "authorization": "New six P1/P2 training/inference/evaluation authorized; no P3/DPM/AD2",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "shots": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "reference_sampling": "nested random without replacement; class/seed keyed Python Random",
+  "normal_calibration_per_class": 100,
+  "normal_validation_per_class": 64,
+  "target_fpr": 0.05,
+  "geometry": {
+    "primary": "square448 RGB bilinear all methods; backbone-specific normalization",
+    "evaluation": "square448; official binary mask nearest; original component attrition counted",
+    "ad_native": "official bicubic short-edge448 then crop bottom/right to patch14 multiple",
+    "ac_native": "official square518; CLIP normalization; layer24 DPAM20"
+  },
+  "tracks": [
+    "common448",
+    "native_ad448",
+    "native_ac518"
+  ],
+  "ad": {
+    "backbone": "dinov2_vits14",
+    "preprocess": "agnostic",
+    "angles": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "mask_pca_threshold": 10,
+    "pca_seed": 0,
+    "image_readout": "masked native full-grid top1% floor minimum1",
+    "sigma": 4,
+    "normalize": "unit L2 features; 1NN normalized squared L2 /2"
+  },
+  "ac": {
+    "backbone": "ViT-L/14@336px",
+    "features_list": [
+      24
+    ],
+    "dpam_layer": 20,
+    "n_ctx": 12,
+    "depth": 9,
+    "t_n_ctx": 4,
+    "sigma": 4,
+    "image_readout": "independent global normal/abnormal prompt probability",
+    "auxiliary_training": "official MVTec-trained prompts transferred to VisA",
+    "target_references": 0,
+    "calibration": "extra100 target normals only for threshold track; raw ranking target-data-free"
+  },
+  "template": {
+    "k": 4,
+    "seed": 17,
+    "registration": "ECC Euclidean, grayscale downsample224, max60 eps1e-5; identity fallback",
+    "map": "mean absolute RGB residual; Gaussian sigma4",
+    "readout": "top1% map mean",
+    "normalization": "RGB [0,1]"
+  },
+  "ae": {
+    "seed": 17,
+    "input_size": 448,
+    "channels": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "latent_channels": 8,
+    "batch_size": 16,
+    "max_epochs": 150,
+    "min_epochs": 30,
+    "patience": 20,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "loss": "mean squared RGB reconstruction",
+    "checkpoint_selection": "minimum held-out normal validation MSE only",
+    "map": "mean squared RGB residual; Gaussian sigma4",
+    "readout": "top1% map mean",
+    "augmentations": "none"
+  },
+  "evaluation": {
+    "image": [
+      "AUROC",
+      "AP",
+      "FPR",
+      "recall",
+      "FPR Wilson95"
+    ],
+    "pixel": [
+      "AUROC",
+      "AP",
+      "AUPRO@0.05",
+      "AUPRO@0.30"
+    ],
+    "region_connectivity": 8,
+    "aupro": "histogram approximation 65536 uniform score bins; bound checks and exact toy comparison",
+    "threshold": "finite-sample normal order statistic ceil((n+1)*(1-alpha)); strict score > threshold",
+    "pixel_threshold": "same order statistic on calibration normal map maxima",
+    "reported_std": "sample std ddof1 across three reference selections",
+    "no_test_label_tuning": true
+  },
+  "prior_exposure": "Old four-category labelled pilot retained as development exposure. Official test benchmark includes exposed samples; no independent confirmation or Part3 validation claim.",
+  "source_pins": "research/course/source_snapshots.json",
+  "training_scope": "normal-only compact AE; foundation weights frozen; no ReMP",
+  "hardware_policy": "single GPU; serial model jobs; separate CPU metrics; no third-party jobs terminated",
+  "execution_classes": [
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "full_classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "accepted_data_manifest": "research/course/visa12_v1/manifest.json",
+  "accepted_data_manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "accepted_review": "research/course/visa12_v1/review_receipt.json",
+  "accepted_review_sha256": "cdf62e370ee7f9291ad5fd71278cac8e84eef3bcce8020240ce5bd858828367e",
+  "baseline_protocol_sha256": "440a147db2604f0bd9a88a956db01bdebf27f9b2316ddb48da865c959fff4e26",
+  "expected_class_configurations": 174,
+  "expected_prediction_records": 52258,
+  "target_normal_budget": {
+    "AD": "K+100; references within AE fit; validation64 unused by AD",
+    "AC": "0 ranking /100 threshold; official auxiliary supervision retained",
+    "template": "4 references+100 calibration",
+    "AE": "all fit+64 validation+100 calibration"
+  },
+  "resources": {
+    "gpu_count": 1,
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "gpu_name": "NVIDIA RTX A6000",
+    "estimated_model_hours": 2.13,
+    "estimate_type": "OUR_HYPOTHESIS/UNVERIFIED; excludes full metrics and disk IO",
+    "minimum_free_disk_gib": 60,
+    "policy": "serial model stages; stop on integrity/parity error; no automatic model/hyperparameter changes"
+  },
+  "stages": [
+    "rgb",
+    "template",
+    "ae",
+    "ad_common448",
+    "ad_native_ad448",
+    "ac_common448",
+    "ac_native_ac518",
+    "cpu_evaluation",
+    "reuse_audit",
+    "aggregate"
+  ],
+  "old_result_reuse": "Only verified source/weight/data/partition/score/map lineage; preserve original protocol and metric lineage. No alteration of old outputs."
+}

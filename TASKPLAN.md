@@ -6,10 +6,10 @@
 
 | 工作 | 状态 | 下一步 |
 |---|---|---|
-| VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：P1/P2 runner已进入PR #4；P3来源/近重复组资格仍未通过 |
-| VisA 新增六类 P1/P2 | PR #4 OPEN / RUNNING；2026-10-23约20:11服务器回执active_stage=ae，尚未完成 | B：保持独立冻结运行；源码43b8a2d，正常parity已过；最新状态读该PR/服务器回执，不因本交接重启 |
+| VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 P1/P2 runner 已接入下行基线任务；P3 来源/近重复组资格未通过 |
+| VisA 新增六类 P1/P2 | RUNNING；实现与恢复修复已由 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 合入 dev | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，PID `839626`，源码 `43b8a2d`；独立数据/权重及AD/AC四轨normal-only parity已通过；正式矩阵已启动，后续CPU评价与旧六类数值复核自动串行；[启动快照](research/outputs/course_p1p2_visa12_v1/launch_receipt.json) |
 | VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/执行接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：承接已核验清单，补齐来源组资格、候选与执行条件 |
-| 原图裁块/边界与前景方向 | 六类裁块及两类CPU诊断已完成；联合升级未通过；交接B继续CPU研究 | [本轮唯一入口](research/outputs/p3_crop_boundary_v1/README.md)：B先复核缓存/分数，再研究边缘保护和前景质量稳定性；新encoder/移动输入crop NOT_RUN |
+| 原图裁块/边界与前景方向 | 六类裁块及两类CPU诊断完成；联合升级未通过；交接B继续CPU研究 | [唯一入口](research/outputs/p3_crop_boundary_v1/README.md)：B先复核缓存/分数，再研究边缘保护和前景质量稳定性；移动输入crop新推理NOT_RUN |
 | 本线程 BNET 候选 | DISCUSSION_ONLY / NOT_RUN | 聊天提出的假设，尚未实现/冻结；候选取舍应纳入已有研究入口，不另铺一套计划文档 |
 | MVTec AD 2 | PREPARATION_PLANNED | B：来源、manifest、loader 与正常图 CPU 检查；正式评价/提交未运行 |
 | 最终报告 / Demo / 课程提交 | PENDING | 现有草稿保持；整合和外部提交另行安排 |
@@ -18,26 +18,28 @@
 
 ## 分支与待审 PR
 
-2026-10-23 核验：PR #1/#2/#3 均已合并；PR #4 为B的十二类基线Draft。原图裁块研究单独发布交接分支，尚未合入dev；操作前仍需查询实时状态。
+2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 已按用户授权合入 dev（merge `d7c7782`，恢复修复 `5d3c021`，30 项 CPU 测试通过）；实验仍运行中，完整结果尚未交付。[PR #5](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/5) 为裁块研究交接Draft，尚未合入；缓存迁移以交接回执为准。操作前仍需查询实时状态。
 
 | 分支 | 用途 / 当前证据 | 下一步 |
 |---|---|---|
 | `main` | 稳定里程碑 `e46d168`，未修改 | 日常看 dev；稳定验收后再走 dev → main PR |
-| `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断与 #3 数据审计 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
-| `exp/visa12-baselines` | B；[PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4)，已推送1d8ca34，运行源码43b8a2d | 保持独立运行，结果完成后核验 |
-| `research/crop-boundary-handoff` | A；本轮历史研究与CPU结果交接；服务器全量缓存迁移中，完成以传输回执为准；以本分支远端HEAD为交付身份 | B从该分支创建独立`research/crop-boundary-b`；未合入前不能只拉dev |
+| `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断、#3 数据审计及 #4 基线实现/恢复修复 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
+| `exp/visa12-baselines` | B 的实验仍在运行；PR #4 已合入，远端分支保留供后续结果交付 | 服务器保持 `43b8a2d` 不更新；完整结果另行核验交付，负责人不再使用后清理分支 |
+| `research/crop-boundary-handoff` | A；[PR #5](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/5)，已推送研究交接；服务器全量缓存迁移中 | B在独立目录从该分支创建`research/crop-boundary-b`；未合入前不能只拉dev |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
 [PR #3](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/3) 合并提交 `219b3b1`；接受范围、预算修正和恢复依据见[核验记录](research/course/visa12_v1/review_receipt.json)。对应远端及服务器本地任务分支已删除，服务器独立目录 detached 于成员 B 完整交付 `96f360a`，保留审计原件与日志。
 
-长期保留main/dev；其余实际分支见上表。`research/crop-boundary-b`、`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration`仍为建议命名，不能当作已经创建。
+本轮 B 从 `83dca308` 建立 `exp/visa12-baselines`，服务器新目录 `~/projects/aiaa3201-member-b-baselines`。RTX A6000启动前未见计算进程；本轮已获用户明确运行授权。PR #4 合并只接受实现与核验回执，不代表实验完成；本次 Codex 按用户授权修复、自检并集成，不冒充成员 B 的独立人工审批。
+
+长期保留 main/dev；`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 仅为后续建议命名。
 
 ## 最近待办
 
 1. 在已合入的共同协议和研究入口中完成候选取舍；R/L/BNET 均不能因文档合入而被视为有效或已批准运行。
-2. B 保持PR #4的十二类基线独立运行；并按裁块交接入口先做CPU复核/新规则预检，不改正在运行的目录、不增加GPU任务。
-3. B继续capsules边缘保护与chewinggum正常前景方向；A复核后决定候选/消融。GPU实验须另获用户授权，不自动复活旧NO_GO路线。
+2. B 监控新增六类 P1/P2 已授权流水线；完整分数之后完成CPU评价、旧六类数值复核与十二类汇总，再做独立效率/oracle/案例检查。见本轮执行入口及服务器实时回执，未完成部分不称完成。
+3. B继续capsules边缘保护与chewinggum正常前景CPU探索；A复核候选、消融和预算后决定下一版。保护既有基线目录/进程；新增GPU实验须另获用户授权，不复活旧NO_GO路线。
 4. 文档在本次改动内完成归位：状态只写这里、每轮一个阅读入口、复现附件按需链接；提交前检查过时状态与失效链接。
 
 ## 实验索引

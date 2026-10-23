@@ -1,0 +1,46 @@
+{
+  "evidence_id": "V12B-TEST-001",
+  "evidence_type": "OUR_EXPERIMENT",
+  "verification_status": "VERIFIED",
+  "utc": "2026-10-23T11:36:53.547421+00:00",
+  "source_commit": "7a9f72e468b500b4a3d63719702cdc96ce1c12af",
+  "pytest_passed": 22,
+  "pytest_warnings": 14,
+  "warnings": "Third-party matplotlib PyparsingDeprecationWarning",
+  "gpu_forward": false,
+  "python": "3.11.14",
+  "numpy": "1.26.4",
+  "logs": {
+    "runs/course_p1p2_visa12_v1/logs/tests.log": "60f94eae62fff190ac060d896604954ef59bd1d58a6282614967a3617cf432ad",
+    "runs/course_p1p2_visa12_v1/logs/evaluator_selfcheck.log": "90e29e6e0aa023d8cb09a1c386f53f64a273740fae59703a874363603660707a"
+  },
+  "source_sha256": {
+    "scripts/visa12/run_baselines.py": "267c95994667bbe086298d720db238a1523b285d13c9deb505f39fb449f99253",
+    "research/course/visa12_baselines/common.py": "99bddc95630e6a060a66a454336d6413efe07c99ae42ed9489327e83b298d802",
+    "research/course/visa12_baselines/models.py": "f59f67c22b2464051916660ef6aabcc11a12a6c2fcaf2d5f8d4888d558097359",
+    "tests/test_visa12_runner.py": "7a199346f7b204a98140eb9657fcf20eeadce09dc928890158348211b1150ca3"
+  },
+  "evaluator_selfcheck": {
+    "schema": "visa12-evaluation-selfcheck-v1",
+    "status": "PASS",
+    "scope": "synthetic CPU numerical parity and provenance guards only; no real-model evaluation",
+    "source_sha256": {
+      "scripts/visa12/evaluate.py": "e307a719b361ceb842b45f8bbfccb931d841d51abee70a8fdf0042c0f42f103a",
+      "scripts/visa12/aggregate.py": "e7e9b1209bc9739b9053c47accefacbd2b11381f83707e6dcc47282bc360491a",
+      "scripts/visa12/selfcheck_evaluation.py": "3147f8b6beeca8bc0d25da22caff264c45c26a5569ad642c9986bd621803b5ee",
+      "scripts/course/evaluate.py": "6a0759d55741687d0e9099b3e96fee8edbb9ddf1ecab65995526dcf2ae777e52",
+      "research/course/metrics.py": "df29bf41201763d13f33488f5e8682554206cf449a8e1ad04d1b45238980e5bd"
+    },
+    "checks": {
+      "legacy_metric_prediction_and_component_exact_parity": "PASS: six synthetic classes",
+      "signed_cache_reuse": "PASS",
+      "tampered_map_run_identity_and_shape_rejected": "PASS",
+      "calibration_budget_guard": "PASS",
+      "missing_reuse_does_not_report_twelve_classes": "PASS",
+      "verified_reuse_gates_twelve_class_aggregation": "PASS",
+      "reuse_artifact_hash_guard": "PASS",
+      "three_seed_sample_std_ddof1": "PASS",
+      "partial_cohort_macro_suppressed": "PASS"
+    }
+  }
+}
