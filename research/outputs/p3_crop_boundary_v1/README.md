@@ -178,9 +178,13 @@ python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 - **CBS2-B1-HYP-001 / OUR_HYPOTHESIS / UNVERIFIED：** 需要区分HF排序退化与Boundary正常尾部操作点代价。旧表Boundary位移AUROC仍为98.65/98.45/98.73%，但Recall为92/91/68%；不能仅凭seed阈值大小归因坏reference或坏calibration。固定[CPU诊断脚本](../../../scripts/crop_boundary_server_v2/diagnose_b1.py)只解释既有development分数，post-hoc等FPR统计不输出部署阈值、不翻案。
 - **CBS2-REBUILD-CODE-001 / CODE_OBSERVATION / VERIFIED：** 旧B适配误接历史`run.py`的固定2e-4 clean-AD_P gate；最终六类producer实际使用`numerical_parity_audit.py`的raw误差/IQR传播证明，capsules_s29历史score误差约0.000509而raw仅1.85e-6、决策不变。13项静态测试未覆盖这条实际集成。server-v2接回固定哈希的最终审计，保留raw<2e-5、exact decision及与最终scores的2e-4校验，不根据新结果放宽。
 
-执行顺序：先服务器实际import/737资产身份检查与固定CPU诊断；再在共同GPU锁内一次复现capsules/chewinggum、K4、三seed、原四条件。先全部200正常parity与4feature probes，benchmark估算总时长<1800秒后才编码test；预算14,692 image forwards、地图9.69GiB+正常副本1.35GiB，至少16GiB磁盘。历史A6000粗估10–20分钟不代替这次实测。新地图单独seal，不能写回旧SHA。
+[服务器实际预检](member_b/server_v2/preflight.json)（CBS2-REBUILD-PREFLIGHT-001 / OUR_EXPERIMENT / VERIFIED）已核737/737资产，PyTorch2.5.1+cu121、A6000实际可用，官方DINO/背景mask模块CPU import通过且未构建模型。初始禁用CUDA的探测与`opencv-python-headless`包名误报已单独辨明，没有安装或更改baseline环境。[重建协议](member_b/server_v2/rebuild_protocol.json)和[静态核验](member_b/server_v2/static_review.json)给出修复依据及19项测试。
 
-B2只允许一个新正常候选：25 clean-fit原Otsu bright occupancy中位数决定固定quantile；其余448几何、component/centroid及正常quality规则保持。原25validation与12reference仍是已暴露development，分别记录光照误差、平移等变误差与总误差、invalid/reject、accepted-only及support proxy。逐27cells沿用p95≤1px、reject≤5%、coverage proxy≥99%；任何失败即NO_GO，不扫occupancy，不进入移动crop重编码。关于它可能稳定光照支持区域的期待为 **CBS2-B2-HYP-001 / OUR_HYPOTHESIS / UNVERIFIED**，几何通过仍不等于检测有效。
+[服务器CPU自诊断](member_b/server_v2/b1_diagnosis/receipt.json)（CBB-NEXT-B1-DIAG-001 / OUR_EXPERIMENT / VERIFIED）复算48cells；HF→Hybrid新增17个异常漏检判断（涉及12张独立图像；跨seed/扰动重复，不是17个独立新样本），这些判断在HF原像素阈值下本来全部0 TP。因此边缘计数持平可能掩盖image漏检，不能据此宣称完整定位守住；完整地图排序信息仍待评价。正常尾部ID仅对有逐图分数的HF/whole/Lo给出，不虚构Boundary校准ID。
+
+执行顺序：先服务器实际import/737资产身份检查与固定CPU诊断；再在共同GPU锁内一次复现capsules/chewinggum、K4、三seed、原四条件。先全部200正常parity与4feature probes，benchmark估算总时长<1800秒后才编码test；预算14,692 image forwards、地图9.69GiB+正常副本1.35GiB，至少16GiB磁盘。历史A6000粗估10–20分钟不代替这次实测。新地图单独seal，不能写回旧SHA。[完整B1评价协议](member_b/server_v2/b1_full_protocol.json)额外保留原B1更严的score<1e-5、pixelτ<1e-6及原逐图GT/TP完全一致门禁，不因重建通过2e-4就声称可直接评价。
+
+[B2冻结协议](member_b/server_v2/b2_protocol.json)只允许一个新正常候选：25 clean-fit原Otsu bright occupancy中位数决定固定quantile；其余448几何、component/centroid及正常quality规则保持。原25validation与12reference仍是已暴露development，分别记录光照误差、平移等变误差与总误差、invalid/reject、accepted-only及support proxy。逐27cells沿用p95≤1px、reject≤5%、coverage proxy≥99%；任何失败即NO_GO，不扫occupancy，不进入移动crop重编码。关于它可能稳定光照支持区域的期待为 **CBS2-B2-HYP-001 / OUR_HYPOTHESIS / UNVERIFIED**，几何通过仍不等于检测有效。
 
 ## 5. 分支、推送与简洁维护
 
