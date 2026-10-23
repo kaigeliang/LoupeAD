@@ -1,0 +1,58 @@
+{
+  "status": "FROZEN_BEFORE_REAL_REGISTRATION",
+  "classes": [
+    "capsules",
+    "chewinggum"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "fit_images_per_class": 50,
+  "reference_K": 4,
+  "transform_grid": [
+    [
+      -12,
+      -8
+    ],
+    [
+      0,
+      -8
+    ],
+    [
+      12,
+      -8
+    ],
+    [
+      -12,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      -12,
+      8
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      12,
+      8
+    ]
+  ],
+  "algorithm": "448 grayscale gaussian sigma2; Hann-window FFT normalized phase correlation; parabolic3point subpixel; align Krefs to first via integer shifts and median valid pixels",
+  "confidence": "PSR excluding11x11 around peak; lower5% of clean fit PSR per class/seed",
+  "invalid_area_fallback": 0.05,
+  "gates": "95th percentile L-infinity equivariance error <=1 whole448 pixel AND fallback <=5%; both perclass/seed; no test labels or normal-threshold images read by registration",
+  "limitation": "Synthetic known shifts test relative equivariance, not absolute alignment accuracy across distinct images; clean calibration not touched",
+  "source_sha256": "a9e676ed102dd68dcb58c5379023cfc4bd1a760bb735aa604e0051159730dab0"
+}

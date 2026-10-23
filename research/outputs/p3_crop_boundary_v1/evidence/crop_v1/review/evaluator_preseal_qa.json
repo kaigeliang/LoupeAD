@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "source_sha256": "6e3956e4043d5ce7b2e73717e36ae491e8592379242bddb42556eb5742471e37",
+  "producer_sha256": "c3c3e5561da845d2847fb21a5b4371bd636cf2dff69ecdbaafada84dabb706d5",
+  "self_test": {
+    "status": "PASS",
+    "checks": [
+      "perfect_ranks",
+      "ties",
+      "imperfect_ranks",
+      "threshold_rank49_strict",
+      "degenerate_iqr_rejected",
+      "normal_linear_quantile",
+      "top_floor2007",
+      "eight_connected_component",
+      "perfect_pixel_metrics",
+      "constant_pixel_curve",
+      "decision_transitions",
+      "uncentered_fusion"
+    ],
+    "count": 12
+  },
+  "random_tie_aware_image_rank_comparisons_to_sklearn": 200,
+  "all_five_map_math_arrays_exact_vs_producer": true,
+  "pixel_random_trials": 20,
+  "pixel_max_abs_error_to_exact_sklearn": {
+    "pixel_ap": 4.616637453186412e-06,
+    "pixel_auroc": 8.480325644488751e-06
+  },
+  "pixel_region_weights_sum_equals_region_count": true,
+  "real_data_opened": false,
+  "created_unix": 1792745645.236037
+}

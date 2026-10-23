@@ -1,0 +1,134 @@
+# 原图裁块、位移误报与边界保护：研究结果及 B 接手入口
+
+2026-10-23。`OUR_EXPERIMENT`：已有六类 development 数据上的研究链；有局部正向信号，**尚未得到检测和定位一起稳定提高的可晋级方法**。本入口承接参考稳定性/小缺陷研究，覆盖此前本地探索，具体当前任务与分支只维护在 [TASKPLAN](../../../TASKPLAN.md)。
+
+用户已授权发布此前本地研究；TAI缓存仅部分复制到kgliangserver后停止，最新安排为B在自己的本机继续工作。Git 保存代码、冻结协议、逐图分数、小型结果、失败记录、审计回执和代表图；原图及大型地图另存服务器。`evidence/` 是原件的逐字节快照，其中 LOCAL_ONLY、未 push、旧绝对路径及早期 NOT_RUN 属于历史记录，不能覆盖后续回执。它们是复现附件，不是并列的当前状态入口。[发布清单](publication_manifest.json)列出每个原路径、大小、SHA256 和未入 Git 项。
+
+## 1. 先理解结果与局限
+
+原六类 `candle/capsules/cashew/chewinggum/fryum/pipe_fryum`，K=4、seed=17/29/43，clean、dim_070、bright_130、shift_12_m8。每类50 normal-fit和50 normal-threshold另计，不能宣传为仅使用4张正常图。960张不同测试图反复用于各条件/seed，重复判断不是独立样本；这些图已用于方法开发，不能重标为独立确认集。
+
+| 阶段 | 已核验内容 | 结论边界 / 冻结附件 |
+|---|---|---|
+| 参考支持 R2、共同偏移 Q | CPU 有限筛选，未达到停止门槛要求 | 不复活失败方案；[历史总览](evidence/README.md)、[筛选结果](evidence/screen_v1/summary.json)、[文献阅读记录](evidence/literature_review.md) |
+| 两类裁块 pilot | 局部检出/定位收益，低细节裁块也有收益 | 不能据两类外推；[pilot](evidence/crop_v1/README.md) |
+| 六类×三seed×四条件 | AD_P→HiFusion：Recall79.319→87.389%，FPR5.972→9.611%，AUROC95.444→97.045%；同读出whole的PixelAP48.100→53.215、AUPRO@.05 80.496→84.873 | 原版联合门槛仅25/72通过，NO_GO；光照/位移误报不稳定；[完整结果](evidence/crop6_v1/README.md) |
+| 相同误报率比较 | 5%确定性FPR上限：AD82.542→HF87.764%召回，实际FPR4.019→3.648%；53胜10平9负，capsules位移−20.33pp | 使用测试标签的ROC诊断，不能部署该阈值。LoFusion87.861%略高于HF，不能声称高频细节是检出提升原因；[完整分析](evidence/crop6_fpr_analysis_v1/README.md) |
+| 位移机制诊断 | capsules既有排序退化又有边界热点；chewinggum更多是正常分数漂移和物体支持区域热点 | 因果未完全隔离；[诊断](evidence/crop6_shift_diagnosis_v1/README.md) |
+| 原图/热图及全图配准 | capsules稳定新增FP的9次判断中8次峰值在外14px、7次在反射条带；chewinggum正常峰值不在画布外14px。20个seed17稳定新增FP全部由top1%而非max主导 | 删除max不是充分修复。统一median正常模板+全图phase correlation未过≤1px/≤5%回退门槛；[CPU预检](evidence/crop6_shift_cpu_preflight_v1/README.md) |
+| 边界whole接管 / 正常前景定位 | capsules图像级正向信号；chewinggum质心相对位移几何稳定 | 两类均有边缘定位损失；[最新完整结果](evidence/crop6_boundary_foreground_v1/README.md) |
+
+相同FPR诊断不能掩盖部署困难：仅用clean正常阈值50图，把HF的alpha从5%降到2%，相对原AD的召回增益只剩1.319pp；位移FPR仍9.056%，高于AD的6.278%。更严格阈值会吃掉召回，不是已经解决误报。
+
+### 最新两类结果：必须保留强 whole 对照
+
+均为三seed均值，位移条件。新方法正常校准后固定阈值；没有按测试标签选边界宽度。
+
+| 类别 / 指标 | HiFusion | 新边界接管 | whole同读出 |
+|---|---:|---:|---:|
+| capsules Recall (%) | 87.33 | 83.67 | 81.67 |
+| capsules FPR (%) | 16.67 | 3.33 | 5.00 |
+| chewinggum Recall (%) | 99.33 | 95.67 | 95.33 |
+| chewinggum FPR (%) | 64.67 | 12.00 | 9.33 |
+
+capsules相对AD_P保留约63.3%的原召回增益；但新seed召回92/91/68%，参考不稳定仍在。边缘GT像素召回8.14→5.39%，any-hit33.33→29.17%；`Anomaly/062.JPG` seed17位移时，图像仍检出但边缘GT从命中变成零命中。**没有直接清零边界不等于边缘缺陷被保护。**
+
+chewinggum正常25-fit/25内部validation质心等变误差p95=0.206px、max=0.380px、拒绝0%，只是几何准入。边界接管未明显优于whole，边缘像素召回82.95→76.63%、any-hit93.86→89.04%。clean拟合的对比度拒绝规则在dim测试150/150图全部回退whole；该条件的“edge”队列因此变成整图，不能与其他条件的前景边界队列直接比较。
+
+接管公式 `M=(1−0.5g)W/IQR_W+0.5gH/IQR_H`。capsules的g在画布外14px为0、14–28px过渡、内部为1；chewinggum在估计前景边界两侧采用同一宽度。新图处处至少保留0.5倍标准化whole，但whole本身也会漏检。最新仅诊断边缘像素Recall/any-hit，**没有重跑完整PixelAP/AUPRO**。
+
+## 2. 原图已有，不再全量传热图；B 按需重建
+
+用户最新决定：**停止大热图迁移，B在自己的本机分析并按需重建缓存。** 服务器已有原图可作为下载来源；“服务器已存在”不等于B本机已有，B须检查自己的本地数据路径和哈希。 本研究的六类是原课程六类，不是新增六类。约30GB的大头为模型产出的W/H/L热图，下载官方VisA只含数据，不会包含这些热图。
+
+kgliangserver在本机的SSH别名为`kliang-server`，用户已确认B也以`kgliang033`登录。现有原图根目录：
+
+```text
+/data/disk1/home/kgliang033/projects/aiaa3201/data/visa_course/raw
+```
+
+本次已逐文件核验：研究所需**1,631张RGB全部与冻结assets_inventory的SHA256一致**，无需重新下载。原VisA归档也已存在于`/data/disk1/home/kgliang033/projects/aiaa3201/data/downloads/VisA_20220922.tar`。新增六类baseline使用自己的独立data/visa12目录；不要移动、重写它的文件。
+
+停止前的副本保存在：
+
+```text
+/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/
+```
+
+[私有源清单](private_assets_manifest.json)是TAI原始完整34.65GB的身份清单，**不代表目标已收齐**。[停止与复用核验回执](private_transfer_receipt.json)列出2,664个已校验文件、6.82GB有效内容、缺项与4个中断文件。已完整验证的rawmaps仅`candle_s17`、`capsules_s17`、`capsules_s29`；其余不能凭文件存在复用。中断文件原样保留，不覆盖为“完成”，本轮未删除。
+
+已有可用内容还包括六类assets（RGB、正常缓存、权重等）、GT/索引，以及完整的两类热点诊断包`p3_shift_cpu_preflight_20261023/bundle.tar.gz`（534原图、48组seed17切片，约156MB，SHA256 `3fcf120a07c38950965f080be99017870996ab2a07ef51a44441a6b3a8100f03`）。B优先下载这个小包到自己的电脑看案例并做正常前景CPU检查；重建时按manifest补齐所需两类原图、权重、clean baseline和索引，不下载30GB全部地图。服务器只作已有资料来源，计算默认放B本机。
+
+TAI原件保留；全部分数、协议、源码与审计在Git中。**shift PCA keep原实验未保存**，不能从旧地图反推精确keep；移动输入crop的新方法成绩也不存在。
+
+### B的一次缓存重建范围
+
+用户最新允许B在自己的本机跑一次既有方法，以计算替代慢传输；这项授权只用于重建缓存。先记录本机OS、Python/PyTorch版本、GPU型号/显存、CUDA可用性、RAM与磁盘，再做CPU接入和依赖/权重/正常样本parity。确认本机资源无冲突后，优先`capsules/chewinggum`、K4、seed17/29/43、原四条件。已验真的完整组可复用；缺项放**新独立运行目录**，不在中断文件或冻结输出上继续写。其他四类按后续分析需要处理，暂不自动跑全六类，更不扩十二类新方法。
+
+历史A6000六类累计36.52卡分钟（含worker CPU/I/O/审计，非纯CUDA时间）；chewinggum类阶段约293秒，capsules原阶段约317秒但含恢复历史。两类重建可先按**10–20卡分钟的粗估**准备，接入、冷启动、parity、哈希、CPU评价及等待另计；不是B本机实测承诺，不能把这个时间直接套到笔记本或其他GPU。历史峰值allocated约1.64GB，实际进程约2.1GB也不是新机器显存保证。B先用正常小样本benchmark复核预计时长与内存，再执行有限重建。
+
+旧`evidence/crop6_v1/run.py`是六类冻结producer，含18组/13,320条记录及旧pilot原始地图的强校验，**不能直接照搬为两类runner或删断言强行跑过**。B应在新版本中适配两类矩阵、本机路径和资源检查，记录diff与新源码SHA；保持DINOv2 ViT-S/14权重SHA、原manifest的K/fit/threshold/test IDs、参考抽样、448几何、W/Hi/Lo、四扰动和读出规则。共有查询只编码一次供三个seed匹配，避免把成本扩大三倍。
+
+原producer使用`.cuda()`等CUDA接口，本次未验证CPU/MPS推理兼容性。若B没有可用CUDA GPU，先完成本机CPU分析与数据准备，明确报告推理适配缺项和测速；不能声称原脚本可原样在Mac运行，也不自动切回共享服务器开任务。B本机有可用设备且parity通过后即可执行此次有限重建，不需要等待无资源关联的服务器baseline结束。
+
+用Git中旧逐图scores和已校验地图作为parity锚，先在正常图验证，再冻结新分数；比较score误差、阈值决策、逐类/seed指标及源身份。重算地图可能因运行库不同不逐字节相同，**不能写回旧哈希**；超出事先声明的容差就停止调查，不用测试异常调参消除差异。参考旧parity门槛与回执，明确任何新门槛依据。这是复现，不是新独立确认，也不是新方法效果。
+
+## 3. 无 GPU 复现：先校验，再在临时副本运行
+
+[handoff.py](handoff.py)仅使用标准库校验/准备，不启动模型。`evidence/`不可直接执行会写输出的历史脚本；它们有固定路径和结果哈希。prepare复制到新的ignored cache，允许在副本重放，不改原件。新路径已存在时拒绝覆盖。
+
+基础依赖：Python3、NumPy、SciPy、Pillow；独立指标审计另需scikit-learn，几何绘图另需matplotlib；冻结crop几何模块使用OpenCV。使用独立环境，别修改正在跑baseline的环境。结果原运行版本见各回执，新环境复算须披露版本差异。
+
+```sh
+python3 research/outputs/p3_crop_boundary_v1/handoff.py verify
+python3 research/outputs/p3_crop_boundary_v1/handoff.py prepare --workspace cache/crop_replay_b
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 cache/crop_replay_b/crop6_boundary_foreground_v1/audit.py
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 cache/crop_replay_b/crop6_fpr_analysis_v1/analyze.py --self-test
+# 完整等FPR/normal-only/配对bootstrap分析：只读取Git中的compact scores。
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 cache/crop_replay_b/crop6_fpr_analysis_v1/analyze.py
+```
+
+本次从交付副本重放：边界指标审计7,728项、FPR合成/显式bootstrap检查1,260项通过；完整FPR分析的15份结果与原件逐字节一致。目标服务器正常前景复算450行分类/拒绝结果一致，最大数值差5.69e-14（依赖版本不同）。完整等FPR原轮另有独立16,390数值核验。详见[发布验证](publication_validation.json)。
+
+以下是**已有kgliangserver副本的原路径复现示例**，用于理解资产布局，不是要求B在服务器运行。B默认在自己的电脑执行：先下载所需资产，保留`p3_native_crop6_v1_20261023/assets/rgb`及`p3_shift_cpu_preflight_20261023`布局，将`ASSETS`换成本机绝对路径。`available`只适用于完整取得停止回执中所有已验证文件的副本；若只下载小诊断包，按包SHA及其中export_receipt核验即可，不必补齐6.82GB副本。
+
+```sh
+ASSETS=/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023
+python3 research/outputs/p3_crop_boundary_v1/handoff.py verify-assets --assets-root "$ASSETS" --profile available
+python3 research/outputs/p3_crop_boundary_v1/handoff.py prepare --workspace cache/crop_maps_b --assets-root "$ASSETS"
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 cache/crop_maps_b/crop6_boundary_foreground_v1/chewinggum.py
+# 两类完整地图尚未收齐：先只运行上面的正常前景几何检查。
+# 地图重建及新receipt/parity完成后，B在自己的新版本中接入地图CPU脚本。
+```
+
+prepare仅在副本中替换两份地图CPU脚本的输入/输出Path常量，记录原/新代码SHA，不改变算法；新回执属于重放，不能覆盖原冻结回执。原图与切片用只读用途的符号链接接入，勿修改链接目标；prepare不保证完整地图可用，须先查看停止回执。原脚本的GPU producer仍保留以追溯，但**上述CPU命令不调用它们；一次缓存重建按§2独立适配，不直接运行历史run.py**。旧reference/screen执行脚本也依赖当时缓存，本交接不声称重新完成其encoder/特征生成。
+
+## 4. B 的研究工作包与停止条件
+
+B负责在自己的本机继续这条方向的CPU探索及已授权的一次缓存重建；A复核方法、证据和预算并串行集成。既有十二类baseline的独立运行保持，不切其分支、不修改源码/输出、不重启该任务或争用其GPU。新增授权仅为§2的一次既有缓存重建；其他探索先CPU。MVTec AD 2仍只做接入准备。
+
+1. **先复核可交接性。** 读AGENTS、TASKPLAN、本入口；校验Git附件、已有原图和已完成缓存，重放7,728项指标审计及FPR分析；缺少地图时按§2一次重建，不重启慢速全量迁移。把环境版本、数据身份、失败例062和未保存keep写入复核结果。
+2. **capsules：研究检测读出与定位地图的关系。** 可先基于冻结图比较新检测分数+原定位地图，但必须同时统计端到端定位：image漏检后地图是否被隐藏、缺陷区域/边缘的召回、false-positive pixel负担。不能用“旧图未改”宣布定位保住；不能扫14/28宽度或根据异常GT选择权重。先写正常样本规则与可证伪门槛，再计算新结果。
+3. **chewinggum：保留正常前景几何模块，重新审查质量门槛的光照稳定性。** 仅用normal-fit和预定光照/位移变换设计相对/归一化质量统计及正常内部验证（已有样本仍属development）；不在已见异常上追分。验证绝对位置和相对等变性区别、目标未被裁掉、缺陷暗区不会被mask删除。当前边界whole接管不晋级。
+4. **真正的前景坐标裁块是待验证假设。** CPU先检查crop坐标、有效覆盖、正常参考/查询的对称处理、fallback与预算。平移已有热图不能模拟重新裁图再编码。需要新特征时，提交冻结协议、同条件whole/Hi/Lo对照、估算GPU小时和停止条件，等待用户新授权。
+5. **固定共同报告口径。** clean/亮/暗/位移逐类逐seed；image AUROC/AP、Recall/FPR；PixelAP/AUPRO、边缘缺陷及端到端召回；正常校准阈值和预算、耗时、失败/回退率。新增像素方案要补完整定位评价，不能只报误报下降。保留强whole与低细节Lo对照，并按原图ID做配对分析。
+
+### 下一步先交付这两个实验，不并行铺开更多方向
+
+| 顺序 | 具体实验与对照 | 本轮需要回答的问题 / 交付 |
+|---|---|---|
+| B1：capsules检测与定位分开 | 固定比较原HiFusion、原边界接管、边界接管检测分数+原HiFusion定位图，保留whole/Lo。检测规则与像素阈值分别只用正常fit/threshold确定；计算新结果前冻结版本 | 能否保留误报下降，同时恢复边缘像素/区域召回？同时报未门控定位与image判正常后不输出地图的端到端定位，逐seed/条件列出FP/FN和062失败例；不得把“原地图未改”当通过证据 |
+| B2：chewinggum前景质量的光照稳定性 | 保留当前Otsu/质心模块，先仅用正常fit和预定亮/暗/位移测试相对或归一化对比度质量规则；固定fit/内部validation分工，以原绝对对比度拒绝规则作对照 | 能否避免变暗时全部回退，而不引入错误前景/裁掉目标？交付等变误差p95/max、拒绝率、目标覆盖和失败图，沿用≤1px/≤5%的几何门槛；几何通过也不能称检测成功 |
+
+先完成B1/B2的正常规则与CPU复核，再决定是否值得提议“按前景位置重新裁原图”的下一版。那一版要真正重新编码，属于新方法实验，不能混入此次旧缓存重建授权。B1/B2的效果均尚未验证；原异常测试集只用于冻结后的开发评价，不用来扫参或选择阈值。
+
+若误报下降主要来自退回whole、召回/边缘定位损失、seed不稳定或低细节对照已解释收益，就如实保留负结果，不改原门槛。旧六类继续作为development；任何“未见确认”先核对样本历史与十二类共同协议。现阶段不重启DPM/RHPM/RDR，不自动扩十二类P3或AD2正式评价。
+
+## 5. 分支、推送与简洁维护
+
+发布分支由TASKPLAN登记；它未合入dev时，B必须显式取得该分支内容，不能只pull dev后误以为已有交接包。B在独立clone/worktree，从交接分支创建自己的`research/crop-boundary-b`，同步dev用正常merge；不要在运行中的baseline目录切分支，不直接push dev，不force push。
+
+可复核小里程碑完成就显式暂存本任务代码/协议/摘要/回执，push自己的分支并开指向dev的PR，由A复核集成。大数组留B本机的Git外目录或既有服务器缓存，用manifest/hash交接，不为交接自动上传全部数组。负结果保留；临时调试和重复状态不塞入Git。后续普通进展与方案写本入口的对应章节，实际状态只改TASKPLAN；不要为每次讨论新建一份README。原冻结附件不为改链接或清理而重写；它们的旧绝对链接按publication_manifest的原路径解释，代表图从本入口进入：
+
+- [capsules位移热点](evidence/crop6_shift_cpu_preflight_v1/plots/capsules_402.png)、[chewinggum位移热点](evidence/crop6_shift_cpu_preflight_v1/plots/chewinggum_377.png)
+- [正常前景定位验证图](evidence/crop6_boundary_foreground_v1/chewinggum_localization.png)、[相同FPR比较](evidence/crop6_fpr_analysis_v1/plots/equal_fpr_recall_overview.png)
