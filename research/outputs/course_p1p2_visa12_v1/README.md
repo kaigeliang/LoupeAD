@@ -15,3 +15,21 @@
 ## 成本与交接
 
 历史估算模型阶段约2.1单卡小时，新增主maps未压缩约39GiB，至少预留60GiB；这是 OUR_HYPOTHESIS / UNVERIFIED，非实测或上限，完整CPU指标/IO/重试另计（V12-C05）。启动/结束、GPU UUID、PID、源码commit、各阶段exit code与实际占用见运行回执；没有回执不得称完成。P3、DPM、AD2及报告写作不在本轮范围。
+
+## 启动验证与复现
+
+[V12B-TEST-001](prelaunch_checks.json)：服务器原生 Python3.11 / NumPy1.26.4 上22项测试通过；六合成类的新旧评价器指标、预测与components逐字段相同；缓存污染、预算、复用门槛和seed SD检查通过。14条warning来自第三方Matplotlib/Pyparsing弃用提示。GPU parity是后续流水线门槛，不由这些CPU检查代替。CPU测试接入的本地NumPy2.4兼容问题未改动冻结metric kernel，正式运行使用服务器原环境。
+
+服务器执行命令（同一run仅允许一条流水线）：
+
+```sh
+cd /data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines
+PYTHONDONTWRITEBYTECODE=1 /data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python -u scripts/visa12/run_pipeline.py \
+  --legacy-root /data/disk1/home/kgliang033/projects/aiaa3201
+```
+
+正式启动以独立进程组脱离SSH，日志写 `runs/course_p1p2_visa12_v1/pipeline.log`；逐阶段日志在 `logs/`，资源采样在 `resources.jsonl`。`execution_receipt.json`记录PID、阶段、源码和exit code。不要重复启动；失败后先检查回执，原预测与失败日志保留。模型阶段之后的新六类评价、旧六类CPU pixel重算与汇总按固定顺序自动执行。
+
+旧六类historical stat摘要与当前不一致，所以复用审计显式使用 `--recompute-pixels`。其在同一遍当前map读取中重新核对image及pixel数值并对照Git冻结成绩；即使通过，也不声称历史文件字节连续性已获认证。大型prediction hash清单保留服务器，不提交Git。
+
+AE wall time包含逐样本RGB缓存内容哈希核验，不能直接当成与旧训练无额外开销的效率比较。完整报告仍需单独安排isolated efficiency、pixel oracle/嵌套reference核验和案例审阅；流水线完成标记只代表矩阵评价，不冒充report-ready。

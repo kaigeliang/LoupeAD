@@ -336,7 +336,7 @@ def audit(legacy, out, result, recompute_pixels=False):
                         require('map' in data.files and set(data.files) <= {'map', 'native'}, f'Unexpected NPZ keys: {base}')
                         amap = data['map']
                         require(amap.shape == (448, 448) and amap.dtype == np.float32 and np.isfinite(amap).all(), f'Map shape/dtype/finite failure: {base}')
-                        for name in data.files:
+                        for name in set(data.files) - {'map'}:
                             require(np.isfinite(data[name]).all(), f'Nonfinite NPZ payload: {base}/{name}')
                         maximum = float(amap.max())
                     if s['role'] == 'calibration':
@@ -482,6 +482,8 @@ def main():
         result['finished_utc'] = datetime.now(timezone.utc).isoformat()
         result['elapsed_seconds'] = time.monotonic() - start
         save(out / 'reuse_receipt.json', result)
+    if result['verification_status'] != 'VERIFIED':
+        raise SystemExit(2)
 
 
 if __name__ == '__main__':
