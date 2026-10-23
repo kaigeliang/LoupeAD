@@ -12,26 +12,13 @@
 
 本轮对六轮已有 per_class.csv 的 primary split 做标准库 CPU 重聚合：3,306 行、193 个宏平均组、3,420 项 mean/SD/count 对照，以及 64 项跨轮图像基线一致性检查通过。产物为 [历史汇总 CSV](../research/outputs/p3_visa12_protocol/historical_summary.csv) 和 [来源哈希/核对回执](../research/outputs/p3_visa12_protocol/evidence_audit.json)。它验证表格算术与来源，**没有重新计算原始预测、像素 GT 或置信区间**；历史完整核验状态引用各轮原回执。
 
-## 2. 已有实验告诉了我们什么
+## 2. 历史证据入口与协议约束
 
-以下已完成实验属于 `OUR_EXPERIMENT`；CSV 中的指标及计数通过本轮 `VERIFIED_TABLE_REAGGREGATION`，区间、机制判断、成本与拒判结论仍引用原报告，没有在本轮重算。百分比先按六类 macro 再按三个 reference seed 平均；AD 的 FP/FN 是同一 960 图跨三个 seed 的重复决策合计。AC 独立结果只算一份，不与 AD 的三份计数直接比较。
+完整结果只维护[实验结果索引](../research/outputs/README.md)及各轮结论，本协议不复制逐轮成绩表。此次[历史汇总](../research/outputs/p3_visa12_protocol/historical_summary.csv)只核对六轮 primary 表的算术和来源，不是新预测重放；均值按类别再按 seed，计数是重复决策，不能当独立图像数。
 
-| 证据 | 可引用的结果 | 对十二类协议的约束 |
-|---|---|---|
-| E01 [D035 读出融合](../research/outputs/course_p3_readout_v1/README.md) | AC 的 P 相对同50阈值预算B1：Recall 57.50→74.00%，FPR 2.17→3.33%；AD Recall 79.17→79.61%，原配对区间跨0 | 必须保留局部最大值与强 AD-P 对照，同时报告新增FP/救回FN/丢失TP；不能把更积极报警当成净改善 |
-| E02 [D037 热点校正](../research/outputs/course_p3_hotspot_v1/README.md) | AC 的 H Recall 74.00→55.83%；AD 的 C/H Recall 79.61→77.28/65.89%。C 的 AC Pixel AP 有有限改善，但整图及划分保护未通过 | 正常响应抑制须同时测异常保留、定位和逐类退化；不自动扩展已停止的C/H |
-| E03 [D040 融合](../research/outputs/course_p3_crossmodel_v1/RUN_CONCLUSION.md) | AD-P→E-mean：FP/FN 57/367→45/311，Recall 79.61→82.72%；但旧辅助划分仅6/16通过，联合定位TP由1318降至1254。E-soft仅净少5个FN | E-mean保留为分类强对照；整图指标不能冒充定位增益，总体收益不能掩盖逐类/seed回退 |
-| E04 [D043 A 双尺度](../research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) | AD-P→A：FP/FN 57/367→63/265，Pixel AP 48.65→53.11%；亮光FPR 6.19→16.37% | A是空间能力对照，AD-P是运行点对照；候选必须同时比较两者，不能只挑较弱原生读出 |
-| E05 [D043 B/C](../research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) | Bmask相对原生AD：FP82→63但FN375→418；CutPaste融合Pixel AP48.65→51.28%，Recall仅79.17→80.33%；scar的Recall69.89% | 过滤/合成不能仅看误报或单个像素指标；生成器覆盖、有效来源与排除必须披露，不自动扩scar |
-| E06 [D043 E/F](../research/outputs/course_p3_af_v1/RUN_CONCLUSION.md) | E25将bank48→12MiB，Recall79.17→79.22%，属于成本收益；F/E-mean的92.88%自动coverage仍有复核和自动漏检代价 | 效率与拒判另表；不将UNCERTAIN计TP，也不将较少报警称为更可靠检出。此处成本/拒判数引用原报告，不属于本轮CSV重算 |
-| E07 [D046 RHPM](../research/outputs/course_p3_rhpm_v1/RUN_CONCLUSION.md) | clean FP/FN57/367→49/377；bright70/399→43/447；区域留出相对共享无可靠额外收益 | 保留已停止负结果；若主张对光照不变，必须验证缺陷响应/召回保留和机制控制 |
-| E08 [D048 RDR](../research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md) | clean FP/FN57/367→47/411；独立NN控制R4四条件FP/FN均优于完整R6；细节单图Pixel AP5.213%（原报告） | 配对/锁定对应本身不证明有效；相同算力的普通/打乱/去组件控制不可省略 |
-| E09 [D048 原图672控制](../research/outputs/course_p3_rdr_v1/RUN_CONCLUSION.md) | R2相对旧A：FP63→73，FN265→239；更多细节仍有误报代价 | 严格区分448上采样672与原图直接672；若新方法改变输入细节，补同输入的identity对照 |
-| E10 [D050 DPM 完整结论](../research/outputs/course_p3_dpm_v1/RUN_CONCLUSION.md) | 固定 S0 完成，3/6 类通过（要求≥5）；另有谱约束审计失败。M5 正常 FP 13→14、copy 合成 FN 197→193；相对普通一致性仅少2次合成FN、区间跨0 | NO_GO，真实 S1/S2/S3 未运行；没有真实 AUROC/Pixel AP 提升证据。DPM v1 不进入十二类扩展，不把控制臂临时改为主方法 |
+共同约束：A 保留为空间强对照、AD-P 保留为运行点强对照、E-mean 保留为分类强对照；过滤、抑制、融合、拒判及效率收益均须披露漏检/定位代价。D035/P1P2 的 AC B0 使用100-normal阈值，P3 B1只用50；早晚像素近似路径不同，不能把微小评估差异当算法改善。
 
-DPM 行引用[最终完成回执](../research/outputs/course_p3_dpm_v1/completion_receipt.json)与原完整结论，不属于上述六轮历史表格重聚合。三类的中心化 q90 比值不可辨识，不等同误报恶化；108 个适配器中 8 个超过原 0.250001 检查界，最大 0.250001779155。独立标量重建通过不等于约束合规，也不能由 S0 停止推出真实缺陷已验证无效。
-
-历史量纲注意：D035/P1P2 的 AC B0 使用100-normal阈值，P3 B1只用50；不能混用漏检基线。早期与后期像素评估存在分桶/exact路径差别，不能直接把48.59%和48.65%当算法改善。本次发现后期 AD-P 图像指标/计数一致，但像素摘要最大差约1.12e-6（fraction），已在回执逐项保留，未强行归零或改旧表。
+[DPM 最终结论](../research/outputs/course_p3_dpm_v1/RUN_CONCLUSION.md)和[完成回执](../research/outputs/course_p3_dpm_v1/completion_receipt.json)已确认 S0 NO_GO 与谱约束审计失败；真实 S1/S2/S3 未运行。本协议不等待 DPM，也不启动其十二类扩展。三类中心化 q90 比值不可辨识不能等同误报恶化，独立标量重建通过也不等于约束合规或真实检测有效。这一事实引用最终回执，不属于上述六轮表格审计。
 
 ## 3. 数据、划分与成员 B 的交付接口
 
