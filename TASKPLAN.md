@@ -6,7 +6,7 @@
 
 | 工作 | 状态 | 负责人 / 下一步 |
 |---|---|---|
-| DPM D050 | 记录为 RUNNING_S0；实时进度由原负责人核对 | A：沿下方原授权和检查点继续，按阶段门槛交付完整结果 |
+| DPM D050 | RUNNING_S0；identity 数值检查修复后已恢复 | A：沿下方原授权和检查点继续，按阶段门槛交付完整结果 |
 | VisA 十二类数据/协议 | PLANNED | B：独立分支做 manifest、历史暴露、正常池分离和 CPU 检查；A 复核 |
 | VisA 新增六类 P1/P2 | NOT_RUN | B：协议通过后补齐基线；旧六类仅在源码/配置/输入一致时复用 |
 | VisA 十二类 P3 | PLANNED | A：先确定冻结候选和关键对照；不把尚未通过资格的 DPM 预定为主方法 |
@@ -29,7 +29,9 @@
 
 ### D050持续执行检查点
 
-实现/预检已推送dev `a79db98`，真实S1尚未运行。初始训练PID813849的candle_17已完成，保存后转masked后端；调度记录与143退出保留。masked训练PID818967的candle_29也已完成；选中参考梯度后端通过六类六臂正常数值/梯度核验后已无损接续，当前训练PID821133从candle_43继续。两个已完成checkpoint的SHA及0丢弃更新回执已核验；之后完整训练→S0评价→独立审计。最终以s0_selected_exit.json和18份training回执为准，不能仅凭PID或进度判完成。
+截至本次实时核验，candle 三个 seed 的六臂各1000步均完成，checkpoint SHA 保持。切换 capsules 时旧 identity 标准化绝对容差触发退出；保留失败日志和原源码后，完成六类三个seed、900次正常图重放：原/选中参考后端差为0，原生距离最大差9.48e-6、特征最大差1.61e-5，均通过既有2e-5检查。5次标准化误差超出旧2e-4，仅修复 identity 检查为实际原生误差经固定IQR传播的界，并逐图复核独立重放；科学定义/门槛/步数不变，丢弃更新0。见[修复回执](research/outputs/course_p3_dpm_v1/identity_guard_resume.json)与[复现说明](docs/P3_DPM_REPRODUCTION.md)。
+
+当前由 `resume_p3_dpm_identity.py` 接续，训练PID822350已进入capsules_17，日志 `train_identity.log`；后续完整训练→S0评价→独立审计仍自动顺序执行。最终以 `s0_selected_exit.json` 和18份training回执为准，不能仅凭PID或进度判完成。已完成3/18配置，S0结论和真实S1均尚未产生。
 
 本线程每15分钟heartbeat id=dpm（DPM 完成与结果核验）负责后续检查、必要工程修复、条件性S1/S2/S3及最终完整结果。正常训练不重复通知；全部结果核验并提交推送dev后停用。若S0失败，交付完整S0负结果且S1/S2/S3明确未运行。S1脚本已准备，只完成导入和门槛拒绝检查；GO后仍需正常数值核验再封存真实分数。TAI四卡正在同步训练，当前不在那里启动任务。保持冻结源、旧输出、report及writing不变。
 

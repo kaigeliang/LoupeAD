@@ -19,6 +19,28 @@ def main():
     for n,h in audit['input_sha256'].items():assert sha(OUT/n)==h
     gate=read(OUT/'S0_gate.json');metrics=rows('S0_metrics.csv');macro=rows('S0_macro.csv');pairs=rows('S0_paired_comparisons.csv');families=rows('S0_by_family.csv')
     coverage=read(OUT/'synthetic_input_audit.json')['coverage'];cost=read(OUT/'preparation_cost.json')
+    identity_note='完整A identity检查通过。'
+    if (OUT/'identity_guard_resume.json').exists():
+        repair=read(OUT/'identity_guard_resume.json');numeric=read(OUT/'identity_roundoff_audit.json')
+        assert repair['discarded_gradient_updates']==0 and repair['scientific_changes'] is False
+        assert repair['audit_sha256']==sha(OUT/'identity_roundoff_audit.json')
+        assert repair['wrapper_sha256']==sha(ROOT/'scripts/course/dpm_audited_identity_backend.py')
+        assert repair['runner_sha256']==sha(ROOT/'scripts/course/resume_p3_dpm_identity.py')
+        assert numeric['status']=='PASS_RAW_AND_BACKEND_PARITY'
+        assert numeric['source_sha256']==sha(ROOT/'scripts/course/audit_p3_dpm_identity.py')
+        for name,digest in repair['failure_sha256'].items():assert sha(OUT/'identity_guard_failure'/name)==digest
+        for name,digest in repair['preserved_checkpoint_sha256'].items():assert sha(WORK/'models'/(name+'.pt'))==digest
+        installed=read(OUT/'identity_guard_install.json')
+        assert installed['assertions_replaced']==1 and installed['audit_sha256']==repair['audit_sha256']
+        assert installed['wrapper_source_sha256']==repair['wrapper_sha256']
+        validated=read(OUT/'identity_guard_validation.json')
+        assert validated['status']=='PASS' and validated['accepted_audited_rows']==900 and validated['perturbed_error_rejected']
+        assert validated['wrapper_sha256']==repair['wrapper_sha256'] and validated['audit_sha256']==repair['audit_sha256']
+        cost['normal_identity_diagnostic_seconds']=numeric['seconds']
+        cost['failed_identity_attempt_overhead_included_in_training_sum']=False
+        failed_trace=[json.loads(s) for s in (OUT/'identity_guard_failure/train_selected.log').read_text().splitlines() if s.startswith('{')]
+        cost['failed_next_configuration_wall_seconds_after_last_completed_update']=repair['original_exit']['finished_unix']-max(r['time_unix'] for r in failed_trace if r.get('stage')=='TRAIN')
+        identity_note=f"原identity标准化绝对容差曾失败；六类三seed的900次正常图重放（300张来源×3seed）中，{numeric['old_absolute_guard_failures']}项超出原2e-4标准化容差，但原生距离2e-5、特征2e-5及原/加速后端一致性检查均通过。仅修复identity检查为实际原生误差经固定IQR传播的界，并逐图与独立重放核对；科学门槛、训练和分数定义不变。失败日志/源码与三个已完成模型保持，见identity_guard_failure/及identity_roundoff_audit.json。"
     receipts=[read(p) for p in sorted((OUT/'training').glob('*.json'))];assert len(receipts)==18
     cost.update(training_seconds_sum=sum(r['training_seconds'] for r in receipts),teacher_and_identity_seconds_sum=sum(r['teacher_seconds'] for r in receipts),
         completed_class_seed_configs=18,learned_arms=6,updates_per_arm_config=1000,total_per_arm_updates=108000,
@@ -109,7 +131,7 @@ phase/color为训练见过的生成方式，但这里的底图源未参与训练
 - 16,000次新DINO编码，数据准备约{cost['from_gpu_setup_to_data_exit_seconds']/60:.2f}分钟；新缓存{cost['new_cache_bytes']/1e9:.2f}GB。骨干更新0，不能称无训练或零新增forward。
 - 18个配置每次并行训练6臂，总108,000次每臂更新；固定训练用时合计{cost['training_seconds_sum']/3600:.2f}小时，teacher及identity合计{cost['teacher_and_identity_seconds_sum']/60:.2f}分钟。共享GPU计时，不能作为独占部署吞吐；S1部署p95尚未实测。
 - 每适配器24,576参数。训练峰值allocated为{cost['max_training_allocated_bytes']/1e9:.2f}GB；进程占用/共享负载和计时范围见[cost.json](cost.json)。允许使用全部空闲显存，未干预别的作业。
-- 正常1218份输入、新1500份特征/mask及300份元数据核验通过；7项测试、批量encoder重放、完整A identity检查通过。先后两次调度优化均在完成配置边界接续，原退出与回执保留，梯度更新未丢弃。全FP32参考库与科学预算不变。
+- 正常1218份输入、新1500份特征/mask及300份元数据核验通过；7项测试、批量encoder重放通过。{identity_note}先后两次调度优化均在完成配置边界接续，原退出与回执保留，梯度更新未丢弃。全FP32参考库与科学预算不变。
 - 预设5280组合成有效3694、排除1586，主要因为增亮饱和。实际参与合成梯度的来源20/20/21/20/20/40；四类完全没有gain1.2训练图组，cashew仅1个该来源。分支/整图统计用40源，局部loss IQR仅用有效编辑来源。该覆盖限制缩小本轮结论的适用范围。
 - 六类18个固定例实际查看：PCA前景代理仍含边缘/开口，copy可能复制背景，合成伪影不能视作已消除。见[视觉核查](synthetic_visual_review.json)。未依据结果改生成器、rank、权重、步数或主候选。
 - 创新仅为待验证的配对增量保护机制；小adapter、合成监督、正常一致性及尾部惩罚均有先例。未完成相关文献全量全文查重，不宣称方法首创或普遍无效。

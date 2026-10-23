@@ -61,3 +61,14 @@ S0的60个留出正常来源、多个编辑、两个视图和三个参考seed不
 `resume_p3_dpm_selected.py`在candle_29完成并保存后切换，保留candle_17与candle_29两个模型，原masked退出另存`masked_pipeline_exit.json`。成功接续以`selected_scheduling_resume.json`为准，不因脚本已准备就声称完成。后续依次训练剩余配置、评价S0、运行独立复核；最终退出为`runs/course_p3_dpm_v1/s0_selected_exit.json`。日志为train_selected.log、s0_evaluation.log、s0_independent_audit.log。之后运行`report_p3_dpm_s0.py`并人工审查其生成内容，再完成结论与完成回执。
 
 用户要求完成后提供完整结果，本线程已创建每15分钟的heartbeat“DPM 完成与结果核验”（id=dpm）接续剩余核验与条件性实验；正常训练无须重复报告。只有全部应执行阶段完成、结果核验、dev推送和完整交付后才停用。它不会把单纯作业退出当作整轮完成。
+
+
+## Identity 数值检查修复（科学定义不变）
+
+candle 三个配置完成后，capsules_17在首个梯度更新前因 `identity_max_error=0.0002043396` 超过原标准化绝对容差2e-4退出。原退出、完整日志及两份原源码保存在输出目录 `identity_guard_failure/`，其SHA写入 `identity_guard_resume.json`，没有覆盖失败记录或改判其原检查通过。
+
+`audit_p3_dpm_identity.py`对全部六类三个seed重放300张正常源图（900次检查、600个源图/尺度特征比较），不读取真实异常GT、不更新参数。原后端与选中参考后端的完整标准化地图差为0；原生距离最大差9.477e-6、特征最大差1.608e-5，均低于既有2e-5检查。900次中的5次同时在原后端和加速后端超过原标准化2e-4容差，最大为0.0003573。差异由FP32/cache重放及固定IQR缩放解释；不能将原生距离容差直接当作所有类别标准化地图的统一绝对容差。
+
+修复通过独立 `dpm_audited_identity_backend.py` 安装，仅将冻结train函数中identity的一条assert替换成经审计检查：逐图匹配重放误差（差<1e-6），同时不超过两个尺度实际原生误差各除固定IQR后均值再加2e-5的传播界。原始文件字节与冻结哈希不变；安装回执保存完整修改后AST，可核对仅一条检查变化。原生/特征容差、分数、损失、随机采样、优化器、1000步和S0资格门槛均不变。900条正确记录通过，人工注入0.001误差被拒绝。此处是正常数值保护修复，不是将失败科学门槛放宽成GO。
+
+`resume_p3_dpm_identity.py`核验并保留candle_17/29/43三个checkpoint，确认capsules没有梯度更新后接续，丢弃更新0。训练日志改为 `train_identity.log`；S0评价仍用原选中参考后端，独立审计不变；最终仍写 `s0_selected_exit.json`。独立诊断耗时150.22秒；失败时已做的teacher/identity工作及人工排查不计入完成配置训练时间，报告中分别披露。结果生成器核验修复链，不再无条件声称旧identity绝对容差全部通过。

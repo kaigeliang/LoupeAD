@@ -11,4 +11,4 @@
 
 当前进度来自远端runs/course_p3_dpm_v1/progress.json、logs/train*.log与逐配置training回执。独立S0复核脚本已准备，尚未执行；不得把准备状态写为实验完成。
 
-运行检查点：2026-10-23T14:16:10+08:00。candle_17、candle_29两个配置已完成，六臂均1000步；当前PID821133运行candle_43。第二次调度只对选中参考重算梯度，六类六臂预检地图差0、梯度最大差约4.1e-9，接续回执确认保留两个模型且无丢弃更新。本线程heartbeat id=dpm每15分钟检查并继续后续核验/条件性实验；当前仍非最终结果。
+实时进度统一见[当前任务检查点](../../../TASKPLAN.md#d050持续执行检查点)。正常identity数值检查曾触发退出，原失败记录保留于 `identity_guard_failure/`；900次正常重放与仅检查修复的依据见 `identity_roundoff_audit.json`、`identity_guard_resume.json` 和[复现说明](../../../docs/P3_DPM_REPRODUCTION.md)。科学定义与门槛不变，仍无最终S0结论。
