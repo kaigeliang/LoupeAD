@@ -171,7 +171,7 @@ python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 
 ## 5. 分支、推送与简洁维护
 
-发布分支由TASKPLAN登记；它未合入dev时，B必须显式取得该分支内容，不能只pull dev后误以为已有交接包。B在独立clone/worktree，从交接分支创建自己的`research/crop-boundary-b`，同步dev用正常merge；不要在运行中的baseline目录切分支，不直接push dev，不force push。
+发布与接手分支由TASKPLAN登记。B在自己的本机独立clone/worktree，取得包含本交接包的最新dev后创建`research/crop-boundary-b`；已经从旧交接分支开始的工作用正常merge同步dev。不要在运行中的baseline目录切分支，不直接push dev，不force push。
 
 可复核小里程碑完成就显式暂存本任务代码/协议/摘要/回执，push自己的分支并开指向dev的PR，由A复核集成。大数组留B本机的Git外目录或既有服务器缓存，用manifest/hash交接，不为交接自动上传全部数组。负结果保留；临时调试和重复状态不塞入Git。后续普通进展与方案写本入口的对应章节，实际状态只改TASKPLAN；不要为每次讨论新建一份README。原冻结附件不为改链接或清理而重写；它们的旧绝对链接按publication_manifest的原路径解释，代表图从本入口进入：
 
