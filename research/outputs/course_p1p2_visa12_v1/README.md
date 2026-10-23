@@ -43,3 +43,13 @@ PR #4 审查后修复两处中断恢复问题，验证见 [V12B-RESUME-001](resu
 新版流水线每次启动分配独立 `reuse_audits/<attempt_id>/`，将本次审计回执传给汇总。`pipeline_attempts/<attempt_id>/` 保留本次完整执行回执及启动前的原回执，顶层 `execution_receipt.json` 仍供实时读取。审计失败、审计成功但汇总失败两种重跑均通过合成流程检查；旧审计目录和失败证据原样保留。每次成本只属于对应 attempt，跨次成本需合计各次回执，不能只读最新一次。
 
 运行版本 `43b8a2d` 仍可从 Git 恢复，启动快照和原 prelaunch 回执仅证明该冻结版本。修复不部署到正在运行的目录，也不迁移其 checkpoint 或缓存；新旧源码身份不同，跨版本复用继续拒绝。复现原实验使用原 commit；使用新版恢复能力须从新版开始独立运行。若旧版实验中断，先保留失败现场并单独审查恢复，不能通过替换源码或重写 identity 强行续跑。
+
+## 本轮完整矩阵与补充核验
+
+原流水线于2026-10-23 22:04（Asia/Shanghai）结束；[执行回执](execution_receipt.json)、[汇总回执](evaluation_receipt.json)、[十二类表](tables/macro_mean_std.csv)保存新六类/旧六类/全十二类及三seed sample SD。348 class-config齐全，无缺项或binning-review项。大型预测保留服务器，原CSV的CRLF字节保留以匹配冻结哈希。
+
+[补充核验](closeout/verification.json)逐文件检查52,258条新预测、独立重算图像指标，32,436项嵌套map/score检查最大违反0；十二类macro独立复算通过。[旧六类复用](reuse_audit/reuse_receipt.json)重算当前像素指标与历史冻结值一致，但历史每文件字节连续性仍UNKNOWN。
+
+[新六类exact pixel oracle](closeout/pixel_oracle_validation.json)覆盖7配置×6类，每组固定4正常+4异常，仅为数值精度资格，不能称全数据exact排序。[20个案例](closeout/gallery/receipt.json)及四页图已由Codex视觉复核，保留分类与逐例说明，不冒充人工审批；主要包括细点/细线/引脚漏检、正常轮廓/元件及背景热点误报。每图热图独立色标，只用于描述，未调整阈值。
+
+首轮效率记录在 `closeout/efficiency/`，GPU无其他计算进程，但当时存在本项目CPU审计，不能称完全无争用。最终isolated补测另存 `closeout/efficiency_isolated/`；不覆盖首轮原件。当前完成范围与待办只看TASKPLAN。

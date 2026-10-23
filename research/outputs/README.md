@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| P1/P2 十二类矩阵 | 348 class-config及补充新六类数值/案例核验；具体效率验收见入口，不代表课程提交 | [结果入口](course_p1p2_visa12_v1/README.md) |
 | P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
 | 原图裁块与边界/前景研究 | server-v2 缓存及完整定位证据已交付；B1 仍 NO_GO，B2 仅通过正常 development 几何门槛，真实 coverage/检测效果未验证 | [本轮入口](p3_crop_boundary_v1/README.md) |
 

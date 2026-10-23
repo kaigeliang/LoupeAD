@@ -229,3 +229,13 @@ python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 
 - [capsules位移热点](evidence/crop6_shift_cpu_preflight_v1/plots/capsules_402.png)、[chewinggum位移热点](evidence/crop6_shift_cpu_preflight_v1/plots/chewinggum_377.png)
 - [正常前景定位验证图](evidence/crop6_boundary_foreground_v1/chewinggum_localization.png)、[相同FPR比较](evidence/crop6_fpr_analysis_v1/plots/equal_fpr_recall_overview.png)
+
+## 用户授权后的限定 moving crop 实验
+
+本轮承接server-v2 B2正常几何，限定chewinggum/K4/三seed/原四条件。普通说明集中于此；[冻结机器协议](moving_v1/experiment_plan.json)独立保存用于运行哈希约束，当前状态只在TASKPLAN。
+
+先对原62张normal development RGB作模型视觉审阅，冻结[保守产品外框](moving_v1/normal_product_boxes.json)。这些是Codex模型标注和复核，不是人工gold或像素级产品轮廓GT；阴影不计产品，不能据此声称独立确认。第一版320×288内缩网格安全coverage不足，保留[NO_GO](moving_v1/geometry_receipt.json)。第二版仅从25张normal-fit外框按确定公式推导61×29偏移，未扫描test参数；[完整正常压力测试](moving_v1/geometry_v2_receipt.json)仍保留一张平移reference越界失败。实际方法只用clean reference再crop-then-rotate，[限定资格](moving_v1/qualification.json)通过所有query条件和clean-reference检查；不宣称支持受扰动reference。
+
+每图4个256/448大小窗口，native RGB裁块后448编码；reference/query同规则，出界或质量拒绝则whole-only，不隐式clamp/padding。14px安全内边缘、原坐标回映射和归一化sigma4平滑均冻结。前景只提供坐标，不直接mask异常图；whole在有crop处至少保留0.5权重、其他位置单独保留。新增matched static Hi/Lo与moving Hi/Lo，同时复用已认证的whole/原HiFusion/LoFusion，共七臂。112张正常目标图预算保持披露，含50fit、50threshold和12个独立reference。
+
+新GPU源码冻结`ab25873`，最多12,740次forward、1小时，先100正常图/feature parity和成本门禁再编码测试；原始map留独立服务器目录。检测、独立/端到端PixelAP、AUPRO及normal FP像素都进入冻结CPU评价。晋级须同时对各强对照无退化；失败保留，不追加参数搜索或扩十二类。
