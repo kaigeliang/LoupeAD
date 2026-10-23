@@ -6,7 +6,7 @@
 
 | 工作 | 状态 | 下一步 |
 |---|---|---|
-| VisA 十二类数据/协议 | PLANNED；尚无对应数据 PR | B：manifest、历史暴露、正常池分离与 CPU 检查；A 复核 |
+| VisA 十二类数据/协议 | IN_PROGRESS / CPU_ONLY；`data/visa12-protocol` | B：从 `2cfb7a54` 隔离开始；[协议](research/course/visa12_v1/protocol.json)，数据审计进行中，尚未宣称通过；A 复核 |
 | VisA 新增六类 P1/P2 | NOT_RUN | B：数据协议通过后补基线；旧六类仅在源码/配置/输入一致时复用 |
 | VisA 十二类 P3 共同比较协议 | DRAFT PR #1，未合并 | A/B：先审共同规则，更新草稿中的 DPM 待完成状态，再冻结候选 |
 | 参考稳定性与小缺陷方向 | DRAFT PR #2，未合并 | 审阅研究诊断及反证条件；新来源匹配、裁块和十二类评价未运行 |
@@ -29,7 +29,9 @@
 
 两个 PR 均未合并、未见提交的审阅记录和 CI 检查记录；文中手动验证不等于 PR 已获批准。#1 仍引用 DPM 待完成状态，合入前需更新。二者独立基于 dev，编号顺序是阅读建议，不是依赖关系。仅核对当前差异与回执说明，未在本次重新运行两项研究检查。
 
-其余 `data/visa12-protocol`、`exp/visa12-baselines`、`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 是协作规则中的建议分支名，本次未在远端发现。长期保留 main/dev；尚有独有工作和未合并 PR 的两个短期分支不清理。
+`data/visa12-protocol` 已由 B 从 `2cfb7a54` 建立并核对远端基点；独立服务器目录 `~/projects/aiaa3201-member-b-visa12`，原目录保持。
+
+其余 `exp/visa12-baselines`、`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 是协作规则中的建议分支名，本次未在远端发现。长期保留 main/dev；尚有独有工作和未合并 PR 的两个短期分支不清理。
 
 ## 最近待办
 
