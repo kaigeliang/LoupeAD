@@ -1,0 +1,125 @@
+{
+  "status": "FROZEN_BEFORE_RESULTS",
+  "created_unix": 1792747417.2441442,
+  "source_sha256": "0864df34b31c259c19958e30e4916efe695914838078b796a19a2cc356f01234",
+  "scope": {
+    "classes": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "K": 4,
+    "conditions": [
+      "clean",
+      "dim_070",
+      "bright_130",
+      "shift_12_m8"
+    ],
+    "normal_fit_each": 50,
+    "normal_threshold_each": 50,
+    "normal_calibration_condition": "clean",
+    "test_counts": {
+      "candle": 200,
+      "capsules": 160,
+      "cashew": 150,
+      "chewinggum": 150,
+      "fryum": 150,
+      "pipe_fryum": 150
+    },
+    "test_decisions_each_arm": 11520
+  },
+  "arms": [
+    "AD_P",
+    "W_same_readout",
+    "HiCrop",
+    "LoCrop",
+    "HiFusion",
+    "LoFusion"
+  ],
+  "primary_candidate": "HiFusion",
+  "map_arms": [
+    "W",
+    "H",
+    "L",
+    "HF",
+    "LF"
+  ],
+  "top_fraction": 0.01,
+  "rendered_top_count": 2007,
+  "native_AD_top_count": 10,
+  "fit": "linear median/IQR from clean50 fit normals, fail degenerate IQR, no epsilon rescue",
+  "AD_P": "fresh matched native whole top10 mean plus rendered wholemax standardized separately on cleanfit50, max fusion",
+  "other_image_P": "max(cleanfit50 standardized rendered448 top1% mean, standardized rendered448max)",
+  "map_fusion": "float32 0.5*W/sW+0.5*H/sH or L/sL; s=IQR of cleanfit50 map top1% mean, no centering",
+  "threshold": "independent clean50 normals sorted index48, strict score>threshold, fixed across conditions",
+  "pixel_threshold": "independent clean50 per-map max sorted index48, strict>, fixed across conditions",
+  "geometry": "all pixel metrics share transformed original GT then nearest448; 8-connected; small<=196pixels at448",
+  "evaluation_input_schema": "sealed evaluation/index.json3840 condition/image/class_name/label/GTmetadata rows aligned with masks.npz; original labels from clean960 and checked identical across conditions",
+  "shift_label_policy": "original image label retained for detection, zero-visible-mask anomaly count explicitly reported",
+  "histogram_bins": [
+    65536,
+    131072
+  ],
+  "histogram_absolute_sensitivity_required_below": 0.001,
+  "pixel_metrics": "pooled per class/seed/condition AP/AUROC/equal-region AUPRO(.05,.30); equalcell macro",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261023,
+    "unit": "original image ID class/label stratified and shared across seeds/conditions",
+    "comparisons": [
+      "HiFusion-AD_P",
+      "HiFusion-W_same_readout",
+      "HiFusion-LoFusion"
+    ],
+    "scopes": [
+      "all4",
+      "clean",
+      "dim_070",
+      "bright_130",
+      "shift_12_m8"
+    ]
+  },
+  "gate": {
+    "detection": "HiFusion Recall>=AD_P and W_same_readout, FPR<=both, AUROC>=both; at least one strict favorable metric versus each",
+    "localization": "HF PixelAP>=W and AUPRO.05>=W, at least one strict; histogram sensitivity pass in every cell/arm",
+    "average_gain": "clean and all4 macro pass",
+    "strict_stability": "all4 macro, eachcondition macro, eachseedall4, eachclassall4 pass",
+    "universal_cell_claim": "additional all72 class/seed/condition cells pass; report count even if false",
+    "numerical_comparison_tolerance": 1e-12,
+    "interpretation": "descriptive development gates, not equivalence tests or course scoring rules"
+  },
+  "cohort_reporting": "repeatedpilot capsules/cashew seed17 clean2cells; remaining70; fournewcropclasses48; seeds29/4348, descriptive only no selected replacement for fullscope",
+  "detail_attribution": "HiFusion versus LoFusion reported separately; HiFusion remains fixed candidate; no post-result winner switch",
+  "post_result_tuning": "not allowed in this version; no weights, masks, threshold, condition-specific recalibration, or selected cohort changes",
+  "self_test": {
+    "status": "PASS",
+    "checks": [
+      "perfect_ranks",
+      "ties",
+      "imperfect_ranks",
+      "threshold_rank49_strict",
+      "degenerate_iqr_rejected",
+      "normal_linear_quantile",
+      "top_floor2007",
+      "eight_connected_component",
+      "perfect_pixel_metrics",
+      "constant_pixel_curve",
+      "decision_transitions",
+      "uncentered_fusion",
+      "weighted_bootstrap_equals_explicit_0",
+      "weighted_bootstrap_equals_explicit_1",
+      "weighted_bootstrap_equals_explicit_2",
+      "uniform_slice_and_cell_gain",
+      "one_class_regression_blocks_stability"
+    ],
+    "count": 17
+  }
+}

@@ -13,6 +13,7 @@
 | RHPM D046 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rhpm_v1/RUN_CONCLUSION.md) |
 | RDR D048 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rdr_v1/RUN_CONCLUSION.md) |
 | DPM D050 | S0 诊断完成 / NO_GO；谱约束审计 FAIL，S1/S2/S3 未运行；无真实 AUROC/Pixel AP 结论 | [结论、成本与限制](course_p3_dpm_v1/RUN_CONCLUSION.md) |
+| 原图裁块与边界/前景CPU探索 | 六类提升伴误报；两类误报下降但边缘定位受损，非联合升级；完整证据与B交接 | [本轮入口](p3_crop_boundary_v1/README.md) |
 | E-mean 校准扩量 | DEFERRED / NOT_RUN；不是新方法结果 | [预算方案](../../docs/P3_CALIBRATION_BUDGET_PLAN.md) |
 | AnyUp D027 pilot | 当前接法开发集 NO_GO，不泛化为所有上采样 | [结果](ad_upsampling_d027/README.md) |
 
@@ -21,7 +22,7 @@
 | 内容 | 边界 | 单一阅读入口 |
 |---|---|---|
 | VisA 十二类 P3 共同协议（PR #1） | 历史表格审计完成；数据接口、候选与执行条件待冻结 | [共同协议](../../docs/P3_VISA12_COMPARISON_PROTOCOL.md) |
-| 参考稳定性与小缺陷研究（PR #2） | 旧分数诊断完成；新来源匹配、裁块及十二类评价未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
+| 参考稳定性与小缺陷研究（PR #2） | 初始旧分数/文献诊断；后续六类裁块见上表，十二类P3仍未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
 | VisA 十二类数据审计（PR #3） | CPU完整性、角色预算及历史暴露核验；无新模型结果，不认证近重复或独立holdout | [数据审计](../course/visa12_v1/README.md) |
 
 <details>

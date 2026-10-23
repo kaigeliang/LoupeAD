@@ -1,0 +1,38 @@
+{
+  "status": "PYTHON312_CPU_IMPORT_AND_CONSTRUCTOR_PASS",
+  "interpreter": "/mnt/data/kaigeliang/miniconda3/envs/football-asr/bin/python",
+  "python": "3.12.13",
+  "torch": "2.6.0+cu124",
+  "torchvision": "0.21.0+cu124",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "Pillow": "12.2.0",
+  "cv2": "4.10.0",
+  "scikit-learn": "1.9.0",
+  "gpu_driver": "550.144.03",
+  "cuda_build": "12.4",
+  "environment_variables": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "XFORMERS_DISABLED": "1"
+  },
+  "checks": [
+    "torch import",
+    "torchvision import",
+    "cv2 import",
+    "exact staged pinned dinov2.hub.backbones import",
+    "dinov2_vits14(pretrained=False) CPU constructor"
+  ],
+  "model_parameters": 22056576,
+  "model_device": "cpu",
+  "constructor_seconds": 0.4231421947479248,
+  "gpu_compute": false,
+  "cuda_allocation": false,
+  "encoder_forward": false,
+  "weight_download": false,
+  "shared_environment_mutation": false,
+  "vendor_source_mutation": false,
+  "warnings": "xFormers disabled and unavailable; expected plain attention path",
+  "previous_runtime": "aiaa4220 Python3.9 cannot import pinned vendor runtime float|None annotations; proper existing Python3.12 runtime avoids shim",
+  "remaining_gate": "Normal-only GPU feature and native-map parity, timing and memory check must run before pilot; torch/numpy/Pillow differ from historical baseline runtime"
+}
