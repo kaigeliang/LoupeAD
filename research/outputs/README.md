@@ -16,6 +16,13 @@
 | E-mean 校准扩量 | DEFERRED / NOT_RUN；不是新方法结果 | [预算方案](../../docs/P3_CALIBRATION_BUDGET_PLAN.md) |
 | AnyUp D027 pilot | 当前接法开发集 NO_GO，不泛化为所有上采样 | [结果](ad_upsampling_d027/README.md) |
 
+## 已合入的准备材料（非实验结果）
+
+| 内容 | 边界 | 单一阅读入口 |
+|---|---|---|
+| VisA 十二类 P3 共同协议（PR #1） | 历史表格审计完成；数据接口、候选与执行条件待冻结 | [共同协议](../../docs/P3_VISA12_COMPARISON_PROTOCOL.md) |
+| 参考稳定性与小缺陷研究（PR #2） | 旧分数诊断完成；新来源匹配、裁块及十二类评价未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
+
 <details>
 <summary>复现附件：仅在重跑或核验时展开</summary>
 
