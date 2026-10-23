@@ -1,0 +1,621 @@
+{
+  "evidence_id": "CBS2-CACHE-INDEPENDENT-AUDIT-001",
+  "evidence_type": "OUR_EXPERIMENT",
+  "verification": "VERIFIED",
+  "status": "COMPLETE_AUTHENTICATED_CACHE_EVIDENCE_AUDIT",
+  "CPU_only": true,
+  "model_forward_calls": 0,
+  "created_utc": "2026-10-23T14:28:43.137611+00:00",
+  "source_sha256": "89d1f10a37e68b069618ff31bba187c76bc3f700f25f3030e010e440de00490b",
+  "source_commit": "2eb0cf6839abf01ba0b8d00a7d17e8fc0a423d93",
+  "numerical_freeze_commit": "2eb0cf6839abf01ba0b8d00a7d17e8fc0a423d93",
+  "run_root": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-crop-v2/runs/crop_server_v2/rebuild_attempt01",
+  "historical_root": "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023",
+  "python": "3.11.14",
+  "numpy": "1.26.4",
+  "interpretation": "Authenticate all new inputs/proofs, then compare only complete hash-verified original maps; differing file hashes are not evidence that an interrupted cache was used.",
+  "changed_thresholds": false,
+  "new_H_L_tolerance": null,
+  "gt_masks_sha256": "854ad7ccdd0c52431b9352c6203cd679e71582ddf326d5a0bf4baf9c86cc1e47",
+  "new_cache_authentication_sha256": "eb36a46dbbe3074fa364fc418b3c7b7753ecfe7023c3e7698b316116884ddc8c",
+  "groups": [
+    {
+      "group_name": "capsules_s17",
+      "new_rawmap_sha256": "ae69d4f86dce36c56d6bf37c889c59415d721a3fcbdaaef78d4792e5e0763701",
+      "expected_original_rawmap_sha256": "c2747e597cf60c335a88bdc69fe65f719c1b80f84591db1756a89aad2c74836c",
+      "new_rawmap_bytes_equal_original": false,
+      "new_vs_original_artifact_hash_equal": {
+        "index.json": true,
+        "native_top.npy": true,
+        "parameters.json": true,
+        "rawmaps.npy": false,
+        "scores.json": true
+      },
+      "new_score_parity": {
+        "records": 740,
+        "score_max_error": 0.0,
+        "threshold_max_error": 0.0,
+        "decision_mismatches": 0
+      },
+      "original_receipt_sha256": "2e69dd0bdf943782525a91a7a0faf1cc4d0afa55514d80f6d0507272c2f87209",
+      "historical_rawmap_path": "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023/groups/capsules_s17/rawmaps.npy",
+      "historical_observed_sha256": "c2747e597cf60c335a88bdc69fe65f719c1b80f84591db1756a89aad2c74836c",
+      "historical_bytes": 1782251648,
+      "historical_status": "VERIFIED_COMPLETE_ORIGINAL",
+      "numerical_comparison": {
+        "status": "COMPARED_ONLY_TO_HASH_VERIFIED_ORIGINAL",
+        "rows": 740,
+        "all": {
+          "W": {
+            "rows": 740,
+            "pixels": 148520960,
+            "max_abs_difference": 3.725290298461914e-09,
+            "changed_value_pixels": 1,
+            "changed_float32_bit_patterns": 1
+          },
+          "H": {
+            "rows": 740,
+            "pixels": 148520960,
+            "max_abs_difference": 0.0,
+            "changed_value_pixels": 0,
+            "changed_float32_bit_patterns": 0
+          },
+          "L": {
+            "rows": 740,
+            "pixels": 148520960,
+            "max_abs_difference": 0.0,
+            "changed_value_pixels": 0,
+            "changed_float32_bit_patterns": 0
+          }
+        },
+        "normal_and_test": {
+          "normal": {
+            "W": {
+              "rows": 100,
+              "pixels": 20070400,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 100,
+              "pixels": 20070400,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 100,
+              "pixels": 20070400,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test": {
+            "W": {
+              "rows": 640,
+              "pixels": 128450560,
+              "max_abs_difference": 3.725290298461914e-09,
+              "changed_value_pixels": 1,
+              "changed_float32_bit_patterns": 1
+            },
+            "H": {
+              "rows": 640,
+              "pixels": 128450560,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 640,
+              "pixels": 128450560,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          }
+        },
+        "split_condition": {
+          "normal_fit/clean": {
+            "W": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "normal_threshold/clean": {
+            "W": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/clean": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/dim_070": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/bright_130": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 3.725290298461914e-09,
+              "changed_value_pixels": 1,
+              "changed_float32_bit_patterns": 1
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/shift_12_m8": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          }
+        },
+        "interpretation": "Descriptive exact value/bit differences only. No new tolerance or H/L equivalence verdict."
+      }
+    },
+    {
+      "group_name": "capsules_s29",
+      "new_rawmap_sha256": "1d2edf9c248a4edb90e4df6732e3245382ddd69e75b5aef3e33c55b5890a2ffe",
+      "expected_original_rawmap_sha256": "47917b1c6fe86db1e3d56e0de7045e296a4b14f83921e390be9b458414cb11b0",
+      "new_rawmap_bytes_equal_original": false,
+      "new_vs_original_artifact_hash_equal": {
+        "index.json": true,
+        "native_top.npy": true,
+        "parameters.json": true,
+        "rawmaps.npy": false,
+        "scores.json": false
+      },
+      "new_score_parity": {
+        "records": 740,
+        "score_max_error": 4.3597692123142906e-10,
+        "threshold_max_error": 0.0,
+        "decision_mismatches": 0
+      },
+      "original_receipt_sha256": "3c76545ef08bd1a8528c36b8c1376dcc21b9c29d957eec415499f5c0ff3400b4",
+      "historical_rawmap_path": "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023/groups/capsules_s29/rawmaps.npy",
+      "historical_observed_sha256": "47917b1c6fe86db1e3d56e0de7045e296a4b14f83921e390be9b458414cb11b0",
+      "historical_bytes": 1782251648,
+      "historical_status": "VERIFIED_COMPLETE_ORIGINAL",
+      "numerical_comparison": {
+        "status": "COMPARED_ONLY_TO_HASH_VERIFIED_ORIGINAL",
+        "rows": 740,
+        "all": {
+          "W": {
+            "rows": 740,
+            "pixels": 148520960,
+            "max_abs_difference": 7.450580596923828e-09,
+            "changed_value_pixels": 2,
+            "changed_float32_bit_patterns": 2
+          },
+          "H": {
+            "rows": 740,
+            "pixels": 148520960,
+            "max_abs_difference": 0.0,
+            "changed_value_pixels": 0,
+            "changed_float32_bit_patterns": 0
+          },
+          "L": {
+            "rows": 740,
+            "pixels": 148520960,
+            "max_abs_difference": 0.0,
+            "changed_value_pixels": 0,
+            "changed_float32_bit_patterns": 0
+          }
+        },
+        "normal_and_test": {
+          "normal": {
+            "W": {
+              "rows": 100,
+              "pixels": 20070400,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 100,
+              "pixels": 20070400,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 100,
+              "pixels": 20070400,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test": {
+            "W": {
+              "rows": 640,
+              "pixels": 128450560,
+              "max_abs_difference": 7.450580596923828e-09,
+              "changed_value_pixels": 2,
+              "changed_float32_bit_patterns": 2
+            },
+            "H": {
+              "rows": 640,
+              "pixels": 128450560,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 640,
+              "pixels": 128450560,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          }
+        },
+        "split_condition": {
+          "normal_fit/clean": {
+            "W": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "normal_threshold/clean": {
+            "W": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 50,
+              "pixels": 10035200,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/clean": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/dim_070": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 7.450580596923828e-09,
+              "changed_value_pixels": 2,
+              "changed_float32_bit_patterns": 2
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/bright_130": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          },
+          "test/shift_12_m8": {
+            "W": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "H": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            },
+            "L": {
+              "rows": 160,
+              "pixels": 32112640,
+              "max_abs_difference": 0.0,
+              "changed_value_pixels": 0,
+              "changed_float32_bit_patterns": 0
+            }
+          }
+        },
+        "interpretation": "Descriptive exact value/bit differences only. No new tolerance or H/L equivalence verdict."
+      }
+    },
+    {
+      "group_name": "capsules_s43",
+      "new_rawmap_sha256": "6cb2cdcb50d264d0bcf780d42ad3c8b0c6c64fb2762e7dc2768ecc91b69616bf",
+      "expected_original_rawmap_sha256": "6cb2cdcb50d264d0bcf780d42ad3c8b0c6c64fb2762e7dc2768ecc91b69616bf",
+      "new_rawmap_bytes_equal_original": true,
+      "new_vs_original_artifact_hash_equal": {
+        "index.json": true,
+        "native_top.npy": true,
+        "parameters.json": true,
+        "rawmaps.npy": true,
+        "scores.json": true
+      },
+      "new_score_parity": {
+        "records": 740,
+        "score_max_error": 0.0,
+        "threshold_max_error": 0.0,
+        "decision_mismatches": 0
+      },
+      "original_receipt_sha256": "cf61c605a425f14d012486beb1d7939b06f20fef3e751f77fd57ecb6a6c700fe",
+      "historical_rawmap_path": "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023/groups/capsules_s43/rawmaps.npy",
+      "historical_observed_sha256": "839276748a0559b8e85a49b3ac2c89bd1054bc30e7c53238b25aee3715bd28dd",
+      "historical_bytes": 537391616,
+      "historical_status": "HASH_MISMATCH_NOT_COMPARED",
+      "numerical_comparison": null,
+      "historical_limitation": "Unverified or interrupted file; not treated as a complete original or input to numerical comparison."
+    },
+    {
+      "group_name": "chewinggum_s17",
+      "new_rawmap_sha256": "b37733df9502f573bb448eed7f595726a7ecfbf4788758ae18e5ddf2451a8768",
+      "expected_original_rawmap_sha256": "b37733df9502f573bb448eed7f595726a7ecfbf4788758ae18e5ddf2451a8768",
+      "new_rawmap_bytes_equal_original": true,
+      "new_vs_original_artifact_hash_equal": {
+        "index.json": true,
+        "native_top.npy": true,
+        "parameters.json": true,
+        "rawmaps.npy": true,
+        "scores.json": true
+      },
+      "new_score_parity": {
+        "records": 700,
+        "score_max_error": 0.0,
+        "threshold_max_error": 0.0,
+        "decision_mismatches": 0
+      },
+      "original_receipt_sha256": "abbb5b761ff5dc4adc0bd36c3fd1abaab7e5951783ac713fa00a4f75f246b25a",
+      "historical_rawmap_path": "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023/groups/chewinggum_s17/rawmaps.npy",
+      "historical_observed_sha256": "860c825aeb67393f6be8e3ffd9409c2a370c17ba11fc4877032fbb1230173584",
+      "historical_bytes": 853012992,
+      "historical_status": "HASH_MISMATCH_NOT_COMPARED",
+      "numerical_comparison": null,
+      "historical_limitation": "Unverified or interrupted file; not treated as a complete original or input to numerical comparison."
+    },
+    {
+      "group_name": "chewinggum_s29",
+      "new_rawmap_sha256": "7f83921e89005bb955647b53585564439c4a942c3595c8bbe28118f768cff13a",
+      "expected_original_rawmap_sha256": "7f83921e89005bb955647b53585564439c4a942c3595c8bbe28118f768cff13a",
+      "new_rawmap_bytes_equal_original": true,
+      "new_vs_original_artifact_hash_equal": {
+        "index.json": true,
+        "native_top.npy": true,
+        "parameters.json": true,
+        "rawmaps.npy": true,
+        "scores.json": true
+      },
+      "new_score_parity": {
+        "records": 700,
+        "score_max_error": 0.0,
+        "threshold_max_error": 0.0,
+        "decision_mismatches": 0
+      },
+      "original_receipt_sha256": "c8dd5eff0cfaf18767fdb90f315da94256f7ef8f407c0f745b4f1589a9225ac0",
+      "historical_rawmap_path": "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023/groups/chewinggum_s29/rawmaps.npy",
+      "historical_observed_sha256": "e56178fcf43e90b7b0c905541e7677b356e5bb881957fcf10a9d43c6631d9da0",
+      "historical_bytes": 1093792256,
+      "historical_status": "HASH_MISMATCH_NOT_COMPARED",
+      "numerical_comparison": null,
+      "historical_limitation": "Unverified or interrupted file; not treated as a complete original or input to numerical comparison."
+    },
+    {
+      "group_name": "chewinggum_s43",
+      "new_rawmap_sha256": "2726ad4252595451697739ffba99a3a1a01e9818db738b4e4e2646c42beed9a8",
+      "expected_original_rawmap_sha256": "2726ad4252595451697739ffba99a3a1a01e9818db738b4e4e2646c42beed9a8",
+      "new_rawmap_bytes_equal_original": true,
+      "new_vs_original_artifact_hash_equal": {
+        "index.json": true,
+        "native_top.npy": true,
+        "parameters.json": true,
+        "rawmaps.npy": true,
+        "scores.json": true
+      },
+      "new_score_parity": {
+        "records": 700,
+        "score_max_error": 0.0,
+        "threshold_max_error": 0.0,
+        "decision_mismatches": 0
+      },
+      "original_receipt_sha256": "cda64230c539fa969cc4e57dcc0f52a495100d44d5253b24021496c3a25e0394",
+      "historical_rawmap_path": "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023/groups/chewinggum_s43/rawmaps.npy",
+      "historical_status": "MISSING_NOT_COMPARED",
+      "numerical_comparison": null
+    }
+  ],
+  "records": 4320,
+  "verified_historical_map_groups": 2,
+  "unavailable_historical_map_groups": [
+    "capsules_s43",
+    "chewinggum_s17",
+    "chewinggum_s29",
+    "chewinggum_s43"
+  ],
+  "all_new_inputs_and_score_proofs_authenticated": true,
+  "map_equivalence": "No full H/L numerical equivalence or historical byte continuity inferred for missing/unverified originals.",
+  "performance_metrics": "NOT_RUN; this audit neither replaces nor relaxes B1 full-map metric/count gates.",
+  "elapsed_seconds": 50.383790601976216,
+  "completed_utc": "2026-10-23T14:29:33.513789+00:00",
+  "outputs": {
+    "new_cache_authentication.json": "eb36a46dbbe3074fa364fc418b3c7b7753ecfe7023c3e7698b316116884ddc8c",
+    "per_image_map_differences.csv": "ba6499d1271a64261fb2eb1c98aaf01232a29277ac8e73ffd5b48881a908ff56"
+  }
+}
