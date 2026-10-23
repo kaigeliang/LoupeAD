@@ -9,7 +9,7 @@
 | DPM D050 | RUNNING_S0；identity 数值检查修复后已恢复 | A：沿下方原授权和检查点继续，按阶段门槛交付完整结果 |
 | VisA 十二类数据/协议 | PLANNED | B：独立分支做 manifest、历史暴露、正常池分离和 CPU 检查；A 复核 |
 | VisA 新增六类 P1/P2 | NOT_RUN | B：协议通过后补齐基线；旧六类仅在源码/配置/输入一致时复用 |
-| VisA 十二类 P3 | PLANNED | A：先确定冻结候选和关键对照；不把尚未通过资格的 DPM 预定为主方法 |
+| VisA 十二类 P3 | COMMON_PROTOCOL_DRAFT_READY / CANDIDATE_PENDING / NOT_RUN | A：[共同对比协议与已有证据](docs/P3_VISA12_COMPARISON_PROTOCOL.md)已准备；等待 B 的数据审计及 DPM 完整结论后冻结候选 |
 | MVTec AD 2 | PREPARATION_PLANNED | B：来源、manifest、loader 与正常图 CPU 检查；正式评价/提交未运行 |
 | 最终报告 / Demo / 课程提交 | PENDING | A/B 分工见协作文档；现有报告草稿保持 |
 
@@ -18,7 +18,7 @@
 1. A 核对 DPM 回执和 GPU/自动推送归属，继续当前固定阶段；不因新成员接入重复启动。
 2. B 同步最新 origin/dev，从 `data/visa12-protocol` 开始；先核对数据位置/权限，缺项单列，不虚构审计完成。
 3. B 提交十二类协议 PR，A 复核后安排新增六类基线的 GPU 时段；AD 2 的 CPU 准备可穿插进行。
-4. A 根据完整已有证据确定 P3 扩类候选；结果分别列原六类、新增六类及十二类，保留种子/类别和成本。
+4. A/B 复核[十二类 P3 共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)，衔接 B 的 manifest/历史暴露台账；待 DPM 完整结论后确定候选及必要机制臂。原六类、新增六类及十二类分别报告，尚不启动新 GPU。
 5. 每完成可复核里程碑，更新本文件对应行和证据链接，适时 push 负责的分支；交接时整理重复/过时入口。
 
 新输出路径和数据预算见 [协作文档第 3–4 节](docs/TEAM_WORKFLOW.md)。原六类已用于开发；新增类中的 pcb1/macaroni1 也有历史 pilot，须按样本审计，不能整批称为未见 holdout。
