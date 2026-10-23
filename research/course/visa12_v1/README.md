@@ -1,6 +1,6 @@
 # VisA 十二类数据与协议审计
 
-本目录为成员 B 的独立 CPU 数据审计与协议交付；当前状态、分支、PR 只维护于 [TASKPLAN](../../../TASKPLAN.md)。正式基线和 P3 评价未运行。本目录的 JSON 是机器可引用的冻结输入/回执，本文集中解释方法、限制与复现。原六类源码和结果保持原件。
+本目录为成员 B 的独立 CPU 数据审计与协议交付；当前状态、分支、PR 只维护于 [TASKPLAN](../../../TASKPLAN.md)。正式基线和 P3 评价未运行。本目录的原始 JSON 是CPU审计使用的冻结输入/回执，本文集中解释方法、限制与复现；它们不是十二类 P3 的执行许可。原六类源码和结果保持原件。
 
 ## 证据与来源
 
@@ -15,9 +15,11 @@
 
 正常官方 train 分为100 calibration、64 AE validation、剩余 fit；AD/template references 从fit嵌套抽取，因此 reference 与 AE train **有意重合**，与 calibration/validation/test 分离。每次 AD 披露 K+100 target normals；AE 披露全部fit+64+100；AC ranking没有target reference，但有MVTec辅助训练，阈值轨用100 target normals。跨seed允许reference重合，不能将这些合法重用算泄露。（V12-P01/P02）
 
-P3仅冻结同一100 calibration按 `sha256('p3-readout-v1|'+image)` 排序后50fit/50threshold的角色；主比较K4、三seed和common448。candidate、机制消融、改变map后的pixel阈值仍由A冻结。本轮不把历史NO_GO路线列为必跑。历史readout P3的未改pixel map沿用100-normal阈值；image阈值是50正常的第49顺位。P1/P2阈值是100正常第96顺位，均strict `score > threshold`；归因对照需匹配正常预算。（V12-P04/P05）
+P3仅冻结同一100 calibration按 `sha256('p3-readout-v1|'+image)` 排序后50fit/50threshold的角色；主比较K4、三seed和common448。十二类主比较的 image 与 pixel 阈值均依[共同协议 §4](../../../docs/P3_VISA12_COMPARISON_PROTOCOL.md#4-固定共同设置与阈值)，使用同50张 threshold 图的第49顺位、strict `score > threshold`；不论地图是否改变，所有主比较臂均匹配该预算。P1/P2仍使用100正常第96顺位。历史readout的100-normal pixel阈值仅可作历史上下文，不能用于十二类主比较。candidate及机制消融仍待另行冻结，不重启旧NO_GO路线。
 
 common448、native_ad448、native_ac518分别保留。image AUROC/AP/FPR/recall、Wilson95，pixel AUROC/AP、AUPRO@0.05/@0.30（8-connectivity，65536-bin近似），seed sample SD(ddof1)。最终分别汇总旧六类、新六类、十二类macro。解码mask只做尺寸、标签与内容完整性检查；不展示缺陷案例或根据异常表现挑参数，未进行模型forward。（V12-P03/P04）
+
+审核保留 `protocol.json`、`baseline_plan.json` 及审计回执的原始字节与哈希。两份JSON中关于历史100-normal pixel阈值的提案措辞不作为十二类主比较规则；上述共同协议优先，后续runner须使用单独冻结的执行协议，不能直接将本目录提案作为P3运行配置。审核范围与机器核验见[review_receipt.json](review_receipt.json)。
 
 ## Loader 与复用边界
 
@@ -29,7 +31,7 @@ common448、native_ad448、native_ac518分别保留。image AUROC/AP/FPR/recall�
 
 ## 审计方法与复现
 
-完整tar就地流式读取；不下载、训练或使用GPU。记录每图sample ID（路径SHA256前20位）、文件SHA256、解码RGB像素SHA256、尺寸、官方split/标签、实际角色、mask哈希和值域。文件/像素级精确重复与跨集合重复分别统计；这不覆盖perceptual近重复，也不能认证拍摄来源独立。历史pilot记录按相同路径+内容hash关联。
+完整tar就地流式读取；不下载、训练或使用GPU。记录每图sample ID（路径SHA256前20位）、文件SHA256、解码RGB像素SHA256、尺寸、官方split/标签、实际角色、mask哈希和值域。文件/像素级精确重复与跨集合重复分别统计；这不覆盖perceptual近重复，也不能认证拍摄来源独立；本清单全部样本的 `source_group` 语义为 UNKNOWN。P3共同协议要求的来源/近重复组隔离尚未通过，不能因本次精确重复审计通过而宣布P3执行就绪或独立confirmation。历史pilot记录按相同路径+内容hash关联。
 
 审计运行命令、源码hash、Python/Pillow/NumPy、耗时、数据路径、输出hash见 `audit.json` 和 `checks.json`。若需重跑，用新的空输出目录；工具拒绝覆盖原审计。目录内不包含完整图片、mask、权重、缓存、凭据或大型预测。
 
