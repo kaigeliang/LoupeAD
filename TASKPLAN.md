@@ -18,14 +18,14 @@
 
 ## 分支与待审 PR
 
-2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 已按用户授权合入 dev（merge `d7c7782`，恢复修复 `5d3c021`，30 项 CPU 测试通过）；实验仍运行中，完整结果尚未交付。[PR #5](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/5) 为裁块研究交接Draft，尚未合入；缓存迁移以交接回执为准。操作前仍需查询实时状态。
+2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 已按用户授权合入 dev（merge `d7c7782`，恢复修复 `5d3c021`，30 项 CPU 测试通过）；实验仍运行中，完整结果尚未交付。[PR #5](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/5) 为裁块研究交接Draft，尚未合入；用户已叫停全量热图迁移；原图1,631张哈希一致，B优先一次重建两类缺失缓存。操作前仍需查询实时状态。
 
 | 分支 | 用途 / 当前证据 | 下一步 |
 |---|---|---|
 | `main` | 稳定里程碑 `e46d168`，未修改 | 日常看 dev；稳定验收后再走 dev → main PR |
 | `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断、#3 数据审计及 #4 基线实现/恢复修复 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
 | `exp/visa12-baselines` | B 的实验仍在运行；PR #4 已合入，远端分支保留供后续结果交付 | 服务器保持 `43b8a2d` 不更新；完整结果另行核验交付，负责人不再使用后清理分支 |
-| `research/crop-boundary-handoff` | A；[PR #5](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/5)，已推送研究交接；服务器全量缓存迁移中 | B在独立目录从该分支创建`research/crop-boundary-b`；未合入前不能只拉dev |
+| `research/crop-boundary-handoff` | A；[PR #5](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/5)，已推送研究交接；全量迁移已停止；有效副本与缺项已登记，B转为按需重算 | B在独立目录从该分支创建`research/crop-boundary-b`；未合入前不能只拉dev |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
@@ -39,7 +39,7 @@
 
 1. 在已合入的共同协议和研究入口中完成候选取舍；R/L/BNET 均不能因文档合入而被视为有效或已批准运行。
 2. B 监控新增六类 P1/P2 已授权流水线；完整分数之后完成CPU评价、旧六类数值复核与十二类汇总，再做独立效率/oracle/案例检查。见本轮执行入口及服务器实时回执，未完成部分不称完成。
-3. B继续capsules边缘保护与chewinggum正常前景CPU探索；A复核候选、消融和预算后决定下一版。保护既有基线目录/进程；新增GPU实验须另获用户授权，不复活旧NO_GO路线。
+3. B继续capsules边缘保护与chewinggum正常前景CPU探索；A复核候选、消融和预算后决定下一版。保护既有基线目录/进程；用户允许B一次复现已有两类缓存，先估算/parity并避开现有基线；新方法GPU实验仍须另获授权，不复活旧NO_GO路线。
 4. 文档在本次改动内完成归位：状态只写这里、每轮一个阅读入口、复现附件按需链接；提交前检查过时状态与失效链接。
 
 ## 实验索引

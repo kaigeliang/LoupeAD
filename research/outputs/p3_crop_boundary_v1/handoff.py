@@ -33,12 +33,17 @@ def main():
     ap.add_argument('action', choices=['verify', 'verify-assets', 'prepare'])
     ap.add_argument('--workspace', type=Path)
     ap.add_argument('--assets-root', type=Path)
-    ap.add_argument('--profile', choices=['all', 'boundary'], default='all')
+    ap.add_argument('--profile', choices=['all', 'boundary', 'available'], default='all')
     args = ap.parse_args()
     if args.action == 'verify-assets':
         if not args.assets_root:
             ap.error('--assets-root required')
         entries = read('private_assets_manifest.json')['files']
+        if args.profile == 'available':
+            available = set(read('private_transfer_receipt.json')['verified_paths'])
+            entries = [e for e in entries if e['path'] in available]
+            if len(entries) != len(available):
+                raise SystemExit('Transfer receipt does not match source manifest')
         if args.profile == 'boundary':
             prefixes = ('p3_shift_cpu_preflight_20261023/',
                         'p3_native_crop6_v1_20261023/assets/',
