@@ -154,3 +154,123 @@ def test_template_arithmetic_matches_frozen_six_class_runner(runner, monkeypatch
         with np.load(dest.with_suffix('.npz')) as z:
             assert np.array_equal(z['map'], amap.astype(np.float32))
         assert json.loads(dest.with_suffix('.json').read_text())['score'] == score
+
+
+@pytest.mark.parametrize('seed,workers', [(17, 4), (29, 1), (43, 1)])
+@pytest.mark.parametrize('cut_epoch', [1, 2])
+def test_ae_resume_matches_continuous_order_and_updates(runner, seed, workers, cut_epoch):
+    """Exercise real persistent workers and checkpoint IO on synthetic CPU data."""
+    import torch
+    dataset = torch.utils.data.TensorDataset(torch.arange(23))
+    old = torch.utils.data.DataLoader(dataset, batch_size=4, shuffle=True,
+        num_workers=workers, persistent_workers=True,
+        generator=torch.Generator().manual_seed(seed))
+    legacy_order = [torch.cat([x[0] for x in old]).tolist() for _ in range(3)]
+    del old
+
+    train, sampler_rng = runner.ae_training_loader(dataset, 4, seed, workers=workers)
+    torch.manual_seed(seed)
+    model = torch.nn.Linear(1, 1)
+    optimizer = torch.optim.Adam(model.parameters(), lr=.01)
+
+    def epoch(loader, model, optimizer):
+        order, losses = [], []
+        for (ids,) in loader:
+            x = ids.float().reshape(-1, 1) / 23
+            optimizer.zero_grad()
+            loss = (model(x) - x.square()).square().mean()
+            loss.backward(); optimizer.step()
+            order.extend(ids.tolist()); losses.append(loss.item())
+        return order, losses
+
+    uninterrupted = []
+    checkpoint = runner.RUN/'resume_fixture.pth'
+    for i in range(3):
+        uninterrupted.append(epoch(train, model, optimizer))
+        if i + 1 == cut_epoch:
+            runner.save_checkpoint(checkpoint, dict(model=model.state_dict(),
+                optimizer=optimizer.state_dict(), sampler_rng=sampler_rng.get_state()))
+    assert [x[0] for x in uninterrupted] == legacy_order
+    del train
+
+    state = runner.load_checkpoint(checkpoint, map_location='cpu', weights_only=True)
+    resumed, _ = runner.ae_training_loader(dataset, 4, seed,
+        sampler_state=state['sampler_rng'], workers=workers)
+    restored = torch.nn.Linear(1, 1)
+    restored.load_state_dict(state['model'])
+    restored_optimizer = torch.optim.Adam(restored.parameters(), lr=.01)
+    restored_optimizer.load_state_dict(state['optimizer'])
+    for i in range(cut_epoch, 3):
+        assert epoch(resumed, restored, restored_optimizer) == uninterrupted[i]
+    for name, value in model.state_dict().items():
+        assert torch.equal(value, restored.state_dict()[name])
+    del resumed
+
+
+@pytest.mark.parametrize('failed_stage', ['audit_old6', 'aggregate'])
+def test_pipeline_resume_preserves_audits_and_uses_new_receipt(tmp_path, monkeypatch, failed_stage):
+    """Run orchestration twice; real audit CLI/receipts, synthetic audit payload."""
+    import sys
+    pipeline = load_runner('scripts/visa12/run_pipeline.py', 'pipeline_resume_test')
+    audit = load_runner('scripts/visa12/reuse_audit.py', 'audit_resume_test')
+    out = tmp_path/'outputs'
+    legacy = tmp_path/'legacy'; legacy.mkdir()
+    monkeypatch.setattr(pipeline, 'ROOT', tmp_path)
+    monkeypatch.setattr(pipeline, 'RUN', tmp_path/'run')
+    monkeypatch.setattr(pipeline, 'OUT', out)
+    for name in ['PROTOCOL', 'MANIFEST']:
+        path = tmp_path/name; path.write_text('{}')
+        monkeypatch.setattr(pipeline, name, path)
+    monkeypatch.setattr(pipeline, 'protocol', lambda: ({'resources': {'gpu_uuid': tmp_path.name}}, {}))
+    monkeypatch.setattr(pipeline, 'gpu_snapshot', lambda: {'gpu': tmp_path.name, 'compute_pids': ''})
+    monkeypatch.setattr(pipeline, 'freeze_scores', lambda receipt: None)
+    monkeypatch.setattr(pipeline.subprocess, 'check_output', lambda *a, **kw: 'fixture-head\n')
+    monkeypatch.setattr(pipeline.signal, 'signal', lambda *a: None)
+    audit_paths, aggregate_paths = [], []
+    attempt = [0]
+
+    def synthetic_audit(legacy, directory, receipt, recompute):
+        assert recompute
+        (directory/'evidence.txt').write_text('keep original evidence')
+        if attempt[0] == 0 and failed_stage == 'audit_old6':
+            raise RuntimeError('simulated audit interruption')
+        receipt.update(status='PASS', verification_status='VERIFIED')
+    monkeypatch.setattr(audit, 'audit', synthetic_audit)
+
+    class Child:
+        pid = 12345
+        def __init__(self, command, **kwargs):
+            self.returncode = 0
+            if command[1] == 'scripts/visa12/reuse_audit.py':
+                audit_paths.append(Path(command[command.index('--out') + 1]))
+                with monkeypatch.context() as context:
+                    context.setattr(sys, 'argv', command[1:])
+                    try:
+                        audit.main()
+                    except RuntimeError:
+                        self.returncode = 1
+            elif command[1] == 'scripts/visa12/aggregate.py':
+                path = Path(command[command.index('--reuse-receipt') + 1])
+                aggregate_paths.append(path)
+                assert json.loads(path.read_text())['verification_status'] == 'VERIFIED'
+                if attempt[0] == 0 and failed_stage == 'aggregate':
+                    self.returncode = 1
+        def poll(self):return self.returncode
+    monkeypatch.setattr(pipeline.subprocess, 'Popen', Child)
+    monkeypatch.setattr(sys, 'argv', ['run_pipeline.py', '--legacy-root', str(legacy)])
+    with pytest.raises(RuntimeError, match=f'Stage {failed_stage} failed'):
+        pipeline.main()
+    original_audit = {p.name: p.read_bytes() for p in audit_paths[0].iterdir()}
+    previous = (out/'execution_receipt.json').read_bytes()
+    first = json.loads(previous)
+    assert first['status'] == 'STOPPED_ON_ERROR'
+
+    attempt[0] = 1
+    pipeline.main()
+    latest = json.loads((out/'execution_receipt.json').read_text())
+    assert latest['status'] == 'BASELINE_MATRIX_EVALUATED'
+    assert audit_paths[0] != audit_paths[1]
+    assert {p.name: p.read_bytes() for p in audit_paths[0].iterdir()} == original_audit
+    assert aggregate_paths[-1] == audit_paths[1]/'reuse_receipt.json'
+    assert (out/'pipeline_attempts'/first['attempt_id']/'execution_receipt.json').read_bytes() == previous
+    assert (out/'pipeline_attempts'/latest['attempt_id']/'previous_execution_receipt.json').read_bytes() == previous

@@ -234,6 +234,24 @@ class RGBDataset(torch.utils.data.Dataset):
     def __getitem__(self,i):return torch.from_numpy(cached_rgb(self.paths[i]).transpose(2,0,1).copy()).float()/255
 
 
+def ae_training_loader(dataset, batch_size, seed, sampler_state=None, workers=4):
+    """Keep epoch shuffles independent of persistent-worker reconstruction."""
+    sampler_rng = torch.Generator().manual_seed(seed)
+    if sampler_state is None:
+        # The frozen loader consumed one base_seed before its first shuffle.
+        # Retain that uninterrupted order, but never repeat this on resume.
+        torch.empty((), dtype=torch.int64).random_(generator=sampler_rng)
+    else:
+        sampler_rng.set_state(sampler_state)
+    worker_rng = torch.Generator().manual_seed(seed)
+    sampler = torch.utils.data.RandomSampler(dataset, generator=sampler_rng)
+    loader = torch.utils.data.DataLoader(dataset, batch_size=batch_size,
+        sampler=sampler, num_workers=workers, pin_memory=True,
+        persistent_workers=workers > 0, generator=worker_rng)
+    # RGBDataset is deterministic: workers do not perform random augmentation.
+    return loader, sampler_rng
+
+
 def run_ae(p,m):
     torch.backends.cudnn.deterministic=True
     settings=p['ae'];cid=config_id('ae');start=time.monotonic()
@@ -247,16 +265,16 @@ def run_ae(p,m):
             progress('ae',class_name=cls,status='REUSED_COMPLETE_VERIFIED_CLASS')
             continue
         torch.manual_seed(settings['seed']);model=ConvAE().cuda();opt=torch.optim.Adam(model.parameters(),lr=settings['lr'],weight_decay=settings['weight_decay'])
-        generator=torch.Generator().manual_seed(settings['seed'])
-        train=torch.utils.data.DataLoader(RGBDataset(spec['train']),batch_size=settings['batch_size'],shuffle=True,num_workers=4,pin_memory=True,persistent_workers=True,generator=generator)
         val=torch.utils.data.DataLoader(RGBDataset(spec['validation']),batch_size=settings['batch_size'],shuffle=False,num_workers=2,pin_memory=True,persistent_workers=True)
-        history=[];best=float('inf');stale=0;first_epoch=0
+        history=[];best=float('inf');stale=0;first_epoch=0;sampler_state=None
         last=folder/'last.pth';best_path=folder/'best.pth';trained=(folder/'training_complete.json').exists()
         if last.exists() and not trained:
             state=load_checkpoint(last,map_location='cpu',weights_only=False)
             assert state['manifest_sha256']==sha(MANIFEST)
             model.load_state_dict(state['model']);opt.load_state_dict(state['optimizer']);history=state['history'];best=state['best'];stale=state['stale'];first_epoch=state['epoch']+1
-            torch.set_rng_state(state['rng']);generator.set_state(state['loader_rng']);torch.cuda.set_rng_state(state['cuda_rng'])
+            sampler_state=state['sampler_rng']
+            torch.set_rng_state(state['rng']);torch.cuda.set_rng_state(state['cuda_rng'])
+        train,sampler_rng=ae_training_loader(RGBDataset(spec['train']),settings['batch_size'],settings['seed'],sampler_state)
         training_start=time.monotonic()
         if not trained:
             # A checkpoint saved at the stopping boundary must not train one
@@ -274,7 +292,7 @@ def run_ae(p,m):
                 if value<best:
                     best=value;stale=0;save_checkpoint(best_path,dict(model=model.state_dict(),epoch=epoch+1,normal_validation_mse=value,manifest_sha256=sha(MANIFEST),protocol_sha256=sha(PROTOCOL)))
                 else:stale+=1
-                save_checkpoint(last,dict(model=model.state_dict(),optimizer=opt.state_dict(),history=history,best=best,stale=stale,epoch=epoch,rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state(),loader_rng=generator.get_state(),manifest_sha256=sha(MANIFEST)))
+                save_checkpoint(last,dict(model=model.state_dict(),optimizer=opt.state_dict(),history=history,best=best,stale=stale,epoch=epoch,rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state(),sampler_rng=sampler_rng.get_state(),manifest_sha256=sha(MANIFEST)))
                 save(folder/'learning_curve.json',history)
                 progress('ae_train',class_name=cls,epoch=epoch+1,train_mse=loss_sum/n,normal_val_mse=value,best_normal_val_mse=best,stale_epochs=stale)
                 if epoch+1>=settings['min_epochs'] and stale>=settings['patience']:break

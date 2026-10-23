@@ -1,5 +1,5 @@
 """Durable serial authorized P1/P2 pipeline; stage failures never auto-retry."""
-import argparse, fcntl, json, os, signal, subprocess, sys, time
+import argparse, fcntl, json, os, signal, subprocess, sys, time, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
@@ -11,6 +11,20 @@ def gpu_snapshot():
     def query(args):return subprocess.check_output(['nvidia-smi',*args],text=True).strip()
     return {'gpu':query(['--query-gpu=index,uuid,name,memory.total,memory.used,utilization.gpu','--format=csv,noheader']),
             'compute_pids':query(['--query-compute-apps=pid','--format=csv,noheader,nounits'])}
+
+
+def completion_stages(python, legacy, attempt_id):
+    # Each invocation re-audits current bytes; failed and successful prior
+    # audits remain immutable, including when only aggregation failed.
+    audit_out = OUT/'reuse_audits'/attempt_id
+    return [('audit_old6',[python,'scripts/visa12/reuse_audit.py','--legacy-root',str(legacy),'--out',str(audit_out),'--recompute-pixels'],False),
+            ('aggregate',[python,'scripts/visa12/aggregate.py','--reuse-receipt',str(audit_out/'reuse_receipt.json')],False)]
+
+
+def freeze_scores(receipt):
+    count=sum(1 for _ in (RUN/'predictions').glob('*/*/*.json'))
+    if count!=52258:raise RuntimeError(f'Incomplete score export: {count}/52258')
+    save(OUT/'score_freeze.json',dict(status='ALL_SCORES_EXPORTED',predictions=count,utc=utc(),source_commit=receipt['source_commit'],identity_sha256=read(RUN/'run_identity.json')['identity_sha256'],protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST)))
 
 
 def main():
@@ -31,17 +45,24 @@ def main():
     stages += [('template',runner+['template'],False),('ae',runner+['ae'],True)]
     for method,track in [('ad','common448'),('ad','native_ad448'),('ac','common448'),('ac','native_ac518')]:
         stages.append((method+'_'+track,runner+[method,'--track',track],True))
-    stages += [('evaluate_new6',[python,'scripts/visa12/evaluate.py'],False),
-               ('audit_old6',[python,'scripts/visa12/reuse_audit.py','--legacy-root',str(legacy),'--out',str(OUT/'reuse_audit'),'--recompute-pixels'],False),
-               ('aggregate',[python,'scripts/visa12/aggregate.py','--reuse-receipt',str(OUT/'reuse_audit/reuse_receipt.json')],False)]
+    attempt_id=uuid.uuid4().hex
+    stages += [('evaluate_new6',[python,'scripts/visa12/evaluate.py'],False)]
+    stages += completion_stages(python,legacy,attempt_id)
+    attempt_dir=OUT/'pipeline_attempts'/attempt_id
+    attempt_dir.mkdir(parents=True)
+    previous=OUT/'execution_receipt.json'
+    if previous.exists():
+        (attempt_dir/'previous_execution_receipt.json').write_bytes(previous.read_bytes())
     receipt=dict(evidence_id='V12B-RUN-001',evidence_type='OUR_EXPERIMENT',verification_status='UNVERIFIED',
-                 status='RUNNING',started_utc=utc(),pid=os.getpid(),python=python,
+                 status='RUNNING',started_utc=utc(),pid=os.getpid(),python=python,attempt_id=attempt_id,
                  source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=ROOT).strip(),
                  protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST),gpu_before=snapshot,
                  expected_class_configurations=174,expected_prediction_records=52258,stages=[],
                  authorization='User confirmed review complete and instructed start; P1/P2 new-six only',
                  raw_directory=str(RUN),gpu_stage_wall_seconds=0,resource_monitor_log=str(RUN/'resources.jsonl'))
-    def publish():save(OUT/'execution_receipt.json',receipt)
+    def publish():
+        save(attempt_dir/'execution_receipt.json',receipt)
+        save(OUT/'execution_receipt.json',receipt)
     publish();child=None
     def stop(signum,frame):
         if child and child.poll() is None:child.terminate()
@@ -51,9 +72,7 @@ def main():
         for name,command,is_gpu in stages:
             # Every stage is resumable through immutable identity checks; no blind skipping.
             if name=='evaluate_new6':
-                count=sum(1 for _ in (RUN/'predictions').glob('*/*/*.json'))
-                if count!=52258:raise RuntimeError(f'Incomplete score export: {count}/52258')
-                save(OUT/'score_freeze.json',dict(status='ALL_SCORES_EXPORTED',predictions=count,utc=utc(),source_commit=receipt['source_commit'],identity_sha256=read(RUN/'run_identity.json')['identity_sha256'],protocol_sha256=sha(PROTOCOL),manifest_sha256=sha(MANIFEST)))
+                freeze_scores(receipt)
             stage=dict(name=name,command=command,gpu=is_gpu,started_utc=utc(),status='RUNNING',log=str(RUN/'logs'/f'{name}.log'))
             receipt['stages'].append(stage);receipt['active_stage']=name;publish()
             log=Path(stage['log']);log.parent.mkdir(parents=True,exist_ok=True);start=time.monotonic()

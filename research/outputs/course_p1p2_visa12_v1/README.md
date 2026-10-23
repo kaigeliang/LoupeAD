@@ -35,3 +35,11 @@ PYTHONDONTWRITEBYTECODE=1 /data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/py
 旧六类historical stat摘要与当前不一致，所以复用审计显式使用 `--recompute-pixels`。其在同一遍当前map读取中重新核对image及pixel数值并对照Git冻结成绩；即使通过，也不声称历史文件字节连续性已获认证。大型prediction hash清单保留服务器，不提交Git。
 
 AE wall time包含逐样本RGB缓存内容哈希核验，不能直接当成与旧训练无额外开销的效率比较。完整报告仍需单独安排isolated efficiency、pixel oracle/嵌套reference核验和案例审阅；流水线完成标记只代表矩阵评价，不冒充report-ready。
+
+## 恢复修复与版本边界
+
+PR #4 审查后修复两处中断恢复问题，验证见 [V12B-RESUME-001](resume_checks.json)：30 项 CPU 测试通过，包含新增的 8 项恢复检查。AE 将 sampler 与 worker 的随机数生成器分离，保留原连续训练的首次 shuffle 和后续 epoch 顺序；checkpoint 保存独立 `sampler_rng`。三个 seed、两个 epoch 恢复点的合成 CPU 检查验证样本顺序、损失和最终参数逐项一致；seed 17 使用正式设置的四个 persistent workers。该检查不冒充真实 GPU 模型恢复验证。
+
+新版流水线每次启动分配独立 `reuse_audits/<attempt_id>/`，将本次审计回执传给汇总。`pipeline_attempts/<attempt_id>/` 保留本次完整执行回执及启动前的原回执，顶层 `execution_receipt.json` 仍供实时读取。审计失败、审计成功但汇总失败两种重跑均通过合成流程检查；旧审计目录和失败证据原样保留。每次成本只属于对应 attempt，跨次成本需合计各次回执，不能只读最新一次。
+
+运行版本 `43b8a2d` 仍可从 Git 恢复，启动快照和原 prelaunch 回执仅证明该冻结版本。修复不部署到正在运行的目录，也不迁移其 checkpoint 或缓存；新旧源码身份不同，跨版本复用继续拒绝。复现原实验使用原 commit；使用新版恢复能力须从新版开始独立运行。若旧版实验中断，先保留失败现场并单独审查恢复，不能通过替换源码或重写 identity 强行续跑。

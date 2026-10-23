@@ -18,13 +18,13 @@
 
 ## 分支与待审 PR
 
-2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 运行中待复核。操作前仍需查询实时状态。
+2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 的两项恢复缺陷已修复，30 项 CPU 测试通过，待按用户授权合入；实验仍运行中。操作前仍需查询实时状态。
 
 | 分支 | 用途 / 当前证据 | 下一步 |
 |---|---|---|
 | `main` | 稳定里程碑 `e46d168`，未修改 | 日常看 dev；稳定验收后再走 dev → main PR |
 | `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断与 #3 数据审计 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
-| `exp/visa12-baselines` | B：[Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) → dev；源码 `43b8a2d` 已启动 | 只读监控现有PID；阶段失败保留回执，不重复启动 |
+| `exp/visa12-baselines` | B：[Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) → dev；源码 `43b8a2d` 已启动 | A 按用户授权集成恢复修复；服务器保持 `43b8a2d` 不更新，运行完成后再交付结果 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
