@@ -22,9 +22,9 @@
 
 ## 3. 数据、划分与成员 B 的交付接口
 
-原六类为 candle/capsules/cashew/chewinggum/fryum/pipe_fryum；新增六类为 macaroni1/macaroni2/pcb1–4。**图像总数不在此猜定**，以 B 对官方 split、实际文件及内容哈希的核验为准。
+原六类为 candle/capsules/cashew/chewinggum/fryum/pipe_fryum；新增六类为 macaroni1/macaroni2/pcb1–4。数量与内容身份统一引用[十二类数据审计](../research/course/visa12_v1/README.md)，此处不复制清单或逐类数量表。
 
-B 提供 `research/course/visa12_v1/` 的版本化协议及清单；A 不另抽一套同名数据。每条至少含 dataset_version、class、官方split、image_id、content_sha256、source_group、mask路径/可用性、历史暴露状态及依据；另有按class/seed列出的reference、normal_fit、normal_threshold及用途分配。缺少拍摄组信息明确记UNKNOWN，不能默认图片独立。
+使用 `research/course/visa12_v1/` 的版本化清单；A 不另抽一套同名数据。每条至少含 dataset_version、class、官方split、image_id、content_sha256、source_group、mask路径/可用性、历史暴露状态及依据；另有按class/seed列出的reference、normal_fit、normal_threshold及用途分配。缺少拍摄组信息明确记UNKNOWN，不能默认图片独立。现有清单仅通过路径、文件与RGB像素精确重复检查；全部source_group按UNKNOWN解释，来源/近重复组资格仍是P3执行前缺项，数据审计合入不解除该条件。
 
 - 参考 K=4，seeds=17/29/43，承接 B 的1/2/4/8嵌套抽样；本轮 P3 主矩阵只做K4。P1/P2四shot基线仍由B完整交付，不能用P3 K4代替课程shot曲线。
 - 100张独立正常图分为50 fit与50 threshold；与reference、官方test按源图/近重复组分离。旧六类ID原样复用；新增六类由B按预定确定性规则一次生成，固定seed并记录哈希。

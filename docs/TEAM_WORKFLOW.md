@@ -41,7 +41,7 @@ README 负责导航，AGENTS 负责执行和保护规则，TASKPLAN 负责进度
 
 - 原六类：`candle`、`capsules`、`cashew`、`chewinggum`、`fryum`、`pipe_fryum`。
 - 新增六类：`macaroni1`、`macaroni2`、`pcb1`、`pcb2`、`pcb3`、`pcb4`。最终键名以官方 split 和实际 loader 核验为准。
-- 在新协议目录 `research/course/visa12_v1/` 保存协议、manifest 和来源记录；该路径是约定，尚未创建。
+- 数据协议、manifest、来源记录与复现统一从[十二类数据入口](../research/course/visa12_v1/README.md)查阅；当前验收及待办只维护 TASKPLAN。
 - 以现有 [P1/P2 协议](../research/course/protocol.json) 为起点：AD 的 K=1/2/4/8、seeds=17/29/43、嵌套 reference 抽样、normal-only 校准及 common/native 几何分别保留。
 - P1/P2 原协议的 100-normal 校准和 64-normal 验证，与 P3 的 50-fit/50-threshold 分别记录，不能混写成只有 K 张正常数据。新增类别先检查数量和互斥关系，再冻结协议；不足时显式记录协议变更，不静默借测试图。
 

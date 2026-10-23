@@ -22,6 +22,7 @@
 |---|---|---|
 | VisA 十二类 P3 共同协议（PR #1） | 历史表格审计完成；数据接口、候选与执行条件待冻结 | [共同协议](../../docs/P3_VISA12_COMPARISON_PROTOCOL.md) |
 | 参考稳定性与小缺陷研究（PR #2） | 旧分数诊断完成；新来源匹配、裁块及十二类评价未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
+| VisA 十二类数据审计（PR #3） | CPU完整性、角色预算及历史暴露核验；无新模型结果，不认证近重复或独立holdout | [数据审计](../course/visa12_v1/README.md) |
 
 <details>
 <summary>复现附件：仅在重跑或核验时展开</summary>

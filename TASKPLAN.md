@@ -6,9 +6,9 @@
 
 | 工作 | 状态 | 下一步 |
 |---|---|---|
-| VisA 十二类数据/协议 | PR #3 待审；本轮未审查 | B：在 data/visa12-protocol 继续 manifest、历史暴露、正常池分离与 CPU 检查；完成后交 A 复核 |
-| VisA 新增六类 P1/P2 | NOT_RUN | B：数据协议通过后补基线；旧六类仅在源码/配置/输入一致时复用 |
-| VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/数据接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：依据 B 的数据审计继续补齐执行条件 |
+| VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 runner/数据接入仍待准备；P3 来源/近重复组资格未通过 |
+| VisA 新增六类 P1/P2 | NOT_RUN | B：独立适配数据接入、runner/cache/十二类聚合并核验 parity；确认 GPU 排期后再运行，旧六类复用另核 lineage |
+| VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/执行接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：承接已核验清单，补齐来源组资格、候选与执行条件 |
 | 参考稳定性与小缺陷方向 | PR #2 已审查合入；新候选未运行 | [研究入口](docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)：继续在此记录机制取舍，不新建重复方案 |
 | 本线程 BNET 候选 | DISCUSSION_ONLY / NOT_RUN | 聊天提出的假设，尚未实现/冻结；候选取舍应纳入已有研究入口，不另铺一套计划文档 |
 | MVTec AD 2 | PREPARATION_PLANNED | B：来源、manifest、loader 与正常图 CPU 检查；正式评价/提交未运行 |
@@ -18,22 +18,23 @@
 
 ## 分支与待审 PR
 
-2026-10-23 最终核验：本轮 PR #1/#2 均已合并；独立数据任务新建 PR #3 待审。操作前仍需查询实时状态。
+2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；当前无待审 PR。操作前仍需查询实时状态。
 
 | 分支 | 用途 / 当前证据 | 下一步 |
 |---|---|---|
 | `main` | 稳定里程碑 `e46d168`，未修改 | 日常看 dev；稳定验收后再走 dev → main PR |
-| `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议与 #2 研究诊断 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
-| `data/visa12-protocol` | [PR #3](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/3)；本轮未审查、未合并 | 保留，后续单独审查数据协议 |
+| `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断与 #3 数据审计 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
-其他 `exp/visa12-baselines`、`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 仍只是建议命名。长期保留 main/dev；独立数据任务未合并，不能当冗余分支删除。
+[PR #3](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/3) 合并提交 `219b3b1`；接受范围、预算修正和恢复依据见[核验记录](research/course/visa12_v1/review_receipt.json)。对应远端及服务器本地任务分支已删除，服务器独立目录 detached 于成员 B 完整交付 `96f360a`，保留审计原件与日志。
+
+长期保留 main/dev；`exp/visa12-baselines`、`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 仅为后续建议命名。
 
 ## 最近待办
 
 1. 在已合入的共同协议和研究入口中完成候选取舍；R/L/BNET 均不能因文档合入而被视为有效或已批准运行。
-2. B 先交付十二类数据协议，A 复核后安排新增六类基线；GPU 启动前核对实际任务归属和排期。
+2. B 准备独立十二类基线 runner 与数据接入，补齐复用/权重/parity 检查；GPU 启动前确认授权、实际任务归属和排期。
 3. A 在共同规则下确定一个 P3 候选及必要消融，再冻结运行版本；不自动复活旧 NO_GO 路线。
 4. 文档在本次改动内完成归位：状态只写这里、每轮一个阅读入口、复现附件按需链接；提交前检查过时状态与失效链接。
 
