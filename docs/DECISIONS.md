@@ -39,3 +39,7 @@
 ## 2026-10-23：成员 B 新增六类 P1/P2 执行
 
 用户确认协议复核完毕并要求开始运行。执行仅包括已审P1/P2矩阵（新增六类174 class-config），保留100正常校准、64 AE验证、AD四shot三seed及common/native几何。新 `research/course/visa12_baselines/` 执行协议与独立runner/cache/产物不回写原审计JSON和旧六类实验；先核权重、normal-only parity再正式推理，失败即停。旧结果须经lineage核验方可合并十二类。P3来源组资格、候选及阈值依共同协议另行冻结；DPM和AD2不在此次运行授权内。
+
+## 2026-10-23：成员 B 本机裁块边界研究
+
+用户指定 B 从尚未合入 dev 的 `research/crop-boundary-handoff` 接手，先本机CPU审计，再按需复现既有两类缓存。B1固定检测/地图解耦及强whole/Lo对照，同时评价image门控后的端到端定位；B2固定正常fit/内部validation和单一归一化质量规则。只读取得小诊断包，不继续全量热图迁移；CUDA不支持时留在本机CPU路径，不自动转共享服务器或把MPS视为已验证兼容。真正移动原图crop再编码是另一个未授权的新方法实验。普通研究说明仍集中在既有裁块入口，当前状态只维护TASKPLAN；原冻结证据保持字节不变。

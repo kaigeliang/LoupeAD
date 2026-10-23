@@ -124,6 +124,16 @@ B负责在自己的本机继续这条方向的CPU探索及已授权的一次缓�
 
 若误报下降主要来自退回whole、召回/边缘定位损失、seed不稳定或低细节对照已解释收益，就如实保留负结果，不改原门槛。旧六类继续作为development；任何“未见确认”先核对样本历史与十二类共同协议。现阶段不重启DPM/RHPM/RDR，不自动扩十二类P3或AD2正式评价。
 
+### B 本机接手：复核与固定执行顺序
+
+本机接手起点为 `e0635e6`。 [CPU重放回执](member_b/cpu_audit.json)（CBB-CPU-001，OUR_EXPERIMENT / VERIFIED）核对369份冻结文件；7,728项边界检查、1,260项FPR自检通过，17份输出逐字节一致。这只独立重放compact分数/派生计数，不冒充原始地图或GT重算。
+
+[环境与小包核验](member_b/local_environment_assets.json)（CBB-LOCAL-001，OUR_EXPERIMENT / VERIFIED）记录Apple M5、32GiB统一内存、约512GiB可用磁盘、Python3.11.9、PyTorch2.13及完整CPU依赖版本。MPS可用，CUDA编译/runtime及nvcc均缺失；原CUDA producer尚不能在本机执行。约156MB小包SHA与交接一致，其中534张RGB及6份附件均通过内容哈希，RGB全部可解码；这不是收到完整三seed热图。权重和官方model source尚未下载到本机，不为无CUDA的阻塞任务先搬大资产。
+
+按用户顺序先冻结[B1协议](member_b/b1_protocol.json)，执行capsules五臂逐seed/四条件的compact图像指标和可得的独立/端到端边缘计数；完整PixelAP/AUPRO、Lo像素及FP pixel负担缺地图时明确BLOCKED。再执行[B2协议](member_b/b2_protocol.json)：保留原Otsu/质心，25 clean正常拟合、25内部validation，单一候选为contrast/(gray P95−P05)，质量下限仍为0.8×fit最小值；area/touch规则保持。验证原四条件并作预定3亮度×9位移正常stress，不扫描参数。每cell同时报误差、拒绝和目标覆盖代理；覆盖代理来自平移后的clean估计前景，未经产品GT证实，几何通过不等于检测有效。
+
+本机仅CPU的复现脚本在 `scripts/crop_boundary_b/`；完整原始行和临时缓存留ignored `cache/`。两类缓存重建要先有可运行CUDA环境、源/权重身份和正常parity；本机时间不可套用历史A6000的10–20卡分钟。后续规则与结果沿本节更新，不另开研究状态文档。
+
 ## 5. 分支、推送与简洁维护
 
 发布分支由TASKPLAN登记；它未合入dev时，B必须显式取得该分支内容，不能只pull dev后误以为已有交接包。B在独立clone/worktree，从交接分支创建自己的`research/crop-boundary-b`，同步dev用正常merge；不要在运行中的baseline目录切分支，不直接push dev，不force push。
