@@ -10,7 +10,7 @@
 
 服务器独立目录 `~/projects/aiaa3201-member-b-baselines`；新data位于 `data/visa12/raw`，新run/cache位于 `runs/course_p1p2_visa12_v1`。weights/third_party读取旧固定资产，禁写pycache，不下载或重训foundation模型。代码复制数值逻辑到独立版本，不改变旧模块全局变量。每份输出/缓存绑定源码、数据、协议、权重及环境identity，恢复时不匹配即失败。
 
-先materialize并逐文件哈希验证，再执行normal-only AD/AC parity；parity失败不继续正式矩阵，不选参数。模型阶段串行使用一张RTX A6000；任何异常停止整条流水线并保留失败回执。CPU评价在分数冻结后读取GT。原六类复用有单独CPU审计：本轮内容与image指标复核和历史pixel核验的继承范围分别记录；lineage不足不得生成声称完整的十二类结果。
+先materialize并逐文件哈希验证，再执行normal-only AD/AC parity；parity失败不继续正式矩阵，不选参数。模型阶段串行使用一张RTX A6000；任何异常停止整条流水线并保留失败回执。CPU评价在分数冻结后读取GT。原六类复用有单独CPU审计：重新核对当前文件内容、image与pixel指标，并将数值复用资格和历史字节连续性分开记录；数值核验未通过不得生成声称完整的十二类结果。
 
 ## 成本与交接
 
@@ -19,6 +19,8 @@
 ## 启动验证与复现
 
 [V12B-TEST-001](prelaunch_checks.json)：服务器原生 Python3.11 / NumPy1.26.4 上22项测试通过；六合成类的新旧评价器指标、预测与components逐字段相同；缓存污染、预算、复用门槛和seed SD检查通过。14条warning来自第三方Matplotlib/Pyparsing弃用提示。GPU parity是后续流水线门槛，不由这些CPU检查代替。CPU测试接入的本地NumPy2.4兼容问题未改动冻结metric kernel，正式运行使用服务器原环境。
+
+[V12B-PREFLIGHT-001](preflight.json) 保存数据、官方源码与权重内容核验；[V12B-RUN-001 启动快照](launch_receipt.json) 保存观察时刻的阶段、PID和固定运行源码。快照不是实时状态，服务器 `research/outputs/course_p1p2_visa12_v1/execution_receipt.json` 持续更新；当前交接以 TASKPLAN 为入口。后续仅文档/回执提交不更新运行中的源码目录。
 
 服务器执行命令（同一run仅允许一条流水线）：
 

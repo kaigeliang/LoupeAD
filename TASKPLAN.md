@@ -6,8 +6,8 @@
 
 | 工作 | 状态 | 下一步 |
 |---|---|---|
-| VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 runner/数据接入仍待准备；P3 来源/近重复组资格未通过 |
-| VisA 新增六类 P1/P2 | AUTHORIZED / PREPARING；`exp/visa12-baselines` | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，先完成独立接入及normal-only parity；旧六类复用另核 lineage |
+| VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 P1/P2 runner 已接入下行基线任务；P3 来源/近重复组资格未通过 |
+| VisA 新增六类 P1/P2 | RUNNING；[Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，PID `839626`，源码 `43b8a2d`；独立数据/权重及AD/AC四轨normal-only parity已通过；正式矩阵已启动，后续CPU评价与旧六类数值复核自动串行；[启动快照](research/outputs/course_p1p2_visa12_v1/launch_receipt.json) |
 | VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/执行接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：承接已核验清单，补齐来源组资格、候选与执行条件 |
 | 参考稳定性与小缺陷方向 | PR #2 已审查合入；新候选未运行 | [研究入口](docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)：继续在此记录机制取舍，不新建重复方案 |
 | 本线程 BNET 候选 | DISCUSSION_ONLY / NOT_RUN | 聊天提出的假设，尚未实现/冻结；候选取舍应纳入已有研究入口，不另铺一套计划文档 |
@@ -18,12 +18,13 @@
 
 ## 分支与待审 PR
 
-2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；当前无待审 PR。操作前仍需查询实时状态。
+2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 运行中待复核。操作前仍需查询实时状态。
 
 | 分支 | 用途 / 当前证据 | 下一步 |
 |---|---|---|
 | `main` | 稳定里程碑 `e46d168`，未修改 | 日常看 dev；稳定验收后再走 dev → main PR |
 | `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断与 #3 数据审计 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
+| `exp/visa12-baselines` | B：[Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) → dev；源码 `43b8a2d` 已启动 | 只读监控现有PID；阶段失败保留回执，不重复启动 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
@@ -36,7 +37,7 @@
 ## 最近待办
 
 1. 在已合入的共同协议和研究入口中完成候选取舍；R/L/BNET 均不能因文档合入而被视为有效或已批准运行。
-2. B 准备独立十二类基线 runner 与数据接入，补齐复用/权重/parity 检查；GPU 启动前确认授权、实际任务归属和排期。
+2. B 监控新增六类 P1/P2 已授权流水线；完整分数之后完成CPU评价、旧六类数值复核与十二类汇总，再做独立效率/oracle/案例检查。见本轮执行入口及服务器实时回执，未完成部分不称完成。
 3. A 在共同规则下确定一个 P3 候选及必要消融，再冻结运行版本；不自动复活旧 NO_GO 路线。
 4. 文档在本次改动内完成归位：状态只写这里、每轮一个阅读入口、复现附件按需链接；提交前检查过时状态与失效链接。
 
