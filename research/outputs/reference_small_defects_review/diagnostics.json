@@ -1,0 +1,2705 @@
+{
+  "status": "PASS_DESCRIPTIVE_REPLAY",
+  "evidence_class": "OUR_EXPERIMENT",
+  "scope": "Frozen six-class development artifacts only; no new candidate evaluation.",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "count_checks": 2016,
+  "unique_test_images": 960,
+  "image_condition_keys": 3840,
+  "seed_summaries": [
+    {
+      "condition": "bright_130",
+      "arm": "A672",
+      "recall_by_seed": [
+        0.875,
+        0.8516666666666667,
+        0.8016666666666666
+      ],
+      "recall_sd": 0.03746603400019416,
+      "fpr_by_seed": [
+        0.13833333333333334,
+        0.16166666666666668,
+        0.145
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 56,
+      "unstable_anomaly": 90,
+      "all_seed_FN": 51,
+      "any_seed_FN": 141
+    },
+    {
+      "condition": "bright_130",
+      "arm": "AD",
+      "recall_by_seed": [
+        0.8633333333333333,
+        0.7333333333333334,
+        0.7666666666666666
+      ],
+      "recall_sd": 0.06752228712994883,
+      "fpr_by_seed": [
+        0.19333333333333333,
+        0.13111111111111112,
+        0.12277777777777778
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 67,
+      "unstable_anomaly": 116,
+      "all_seed_FN": 69,
+      "any_seed_FN": 185
+    },
+    {
+      "condition": "bright_130",
+      "arm": "AD_P",
+      "recall_by_seed": [
+        0.8283333333333334,
+        0.73,
+        0.7766666666666666
+      ],
+      "recall_sd": 0.04918784854457905,
+      "fpr_by_seed": [
+        0.06333333333333334,
+        0.045000000000000005,
+        0.07722222222222222
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 44,
+      "unstable_anomaly": 126,
+      "all_seed_FN": 75,
+      "any_seed_FN": 201
+    },
+    {
+      "condition": "bright_130",
+      "arm": "Ainterp",
+      "recall_by_seed": [
+        0.8633333333333333,
+        0.7716666666666667,
+        0.7933333333333333
+      ],
+      "recall_sd": 0.047910023694111924,
+      "fpr_by_seed": [
+        0.19555555555555557,
+        0.14722222222222223,
+        0.1238888888888889
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 57,
+      "unstable_anomaly": 88,
+      "all_seed_FN": 70,
+      "any_seed_FN": 158
+    },
+    {
+      "condition": "bright_130",
+      "arm": "Amulti",
+      "recall_by_seed": [
+        0.885,
+        0.835,
+        0.8316666666666667
+      ],
+      "recall_sd": 0.02987628813277502,
+      "fpr_by_seed": [
+        0.1761111111111111,
+        0.15333333333333332,
+        0.16166666666666668
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 44,
+      "unstable_anomaly": 74,
+      "all_seed_FN": 55,
+      "any_seed_FN": 129
+    },
+    {
+      "condition": "bright_130",
+      "arm": "Bmask",
+      "recall_by_seed": [
+        0.8,
+        0.7233333333333334,
+        0.7666666666666667
+      ],
+      "recall_sd": 0.038441875315569314,
+      "fpr_by_seed": [
+        0.14,
+        0.09944444444444445,
+        0.1111111111111111
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 59,
+      "unstable_anomaly": 113,
+      "all_seed_FN": 84,
+      "any_seed_FN": 197
+    },
+    {
+      "condition": "bright_130",
+      "arm": "E_mean",
+      "recall_by_seed": [
+        0.8200000000000001,
+        0.76,
+        0.8066666666666666
+      ],
+      "recall_sd": 0.03150543750835074,
+      "fpr_by_seed": [
+        0.05666666666666667,
+        0.043333333333333335,
+        0.06
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 26,
+      "unstable_anomaly": 60,
+      "all_seed_FN": 92,
+      "any_seed_FN": 152
+    },
+    {
+      "condition": "clean",
+      "arm": "A672",
+      "recall_by_seed": [
+        0.8566666666666667,
+        0.8283333333333334,
+        0.785
+      ],
+      "recall_sd": 0.03609401304617952,
+      "fpr_by_seed": [
+        0.056666666666666664,
+        0.065,
+        0.058333333333333334
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 22,
+      "unstable_anomaly": 89,
+      "all_seed_FN": 64,
+      "any_seed_FN": 153
+    },
+    {
+      "condition": "clean",
+      "arm": "AD",
+      "recall_by_seed": [
+        0.8633333333333333,
+        0.7316666666666667,
+        0.78
+      ],
+      "recall_sd": 0.06660413734229358,
+      "fpr_by_seed": [
+        0.09444444444444444,
+        0.06666666666666667,
+        0.07611111111111112
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 34,
+      "unstable_anomaly": 125,
+      "all_seed_FN": 62,
+      "any_seed_FN": 187
+    },
+    {
+      "condition": "clean",
+      "arm": "AD_P",
+      "recall_by_seed": [
+        0.86,
+        0.735,
+        0.7933333333333333
+      ],
+      "recall_sd": 0.06254627916220946,
+      "fpr_by_seed": [
+        0.065,
+        0.04,
+        0.05722222222222222
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 30,
+      "unstable_anomaly": 131,
+      "all_seed_FN": 64,
+      "any_seed_FN": 195
+    },
+    {
+      "condition": "clean",
+      "arm": "Ainterp",
+      "recall_by_seed": [
+        0.8666666666666667,
+        0.7566666666666667,
+        0.7916666666666666
+      ],
+      "recall_sd": 0.05619905100029122,
+      "fpr_by_seed": [
+        0.08388888888888889,
+        0.065,
+        0.06888888888888889
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 30,
+      "unstable_anomaly": 100,
+      "all_seed_FN": 69,
+      "any_seed_FN": 169
+    },
+    {
+      "condition": "clean",
+      "arm": "Amulti",
+      "recall_by_seed": [
+        0.895,
+        0.8316666666666667,
+        0.8316666666666667
+      ],
+      "recall_sd": 0.03656551704867631,
+      "fpr_by_seed": [
+        0.05277777777777778,
+        0.065,
+        0.058333333333333334
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 20,
+      "unstable_anomaly": 84,
+      "all_seed_FN": 50,
+      "any_seed_FN": 134
+    },
+    {
+      "condition": "clean",
+      "arm": "Bmask",
+      "recall_by_seed": [
+        0.8116666666666666,
+        0.7166666666666667,
+        0.775
+      ],
+      "recall_sd": 0.04791002369411196,
+      "fpr_by_seed": [
+        0.06666666666666667,
+        0.044444444444444446,
+        0.06444444444444444
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 27,
+      "unstable_anomaly": 126,
+      "all_seed_FN": 77,
+      "any_seed_FN": 203
+    },
+    {
+      "condition": "clean",
+      "arm": "E_mean",
+      "recall_by_seed": [
+        0.8666666666666667,
+        0.7783333333333333,
+        0.8366666666666667
+      ],
+      "recall_sd": 0.04491762006821593,
+      "fpr_by_seed": [
+        0.04166666666666667,
+        0.04,
+        0.043333333333333335
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 19,
+      "unstable_anomaly": 64,
+      "all_seed_FN": 74,
+      "any_seed_FN": 138
+    },
+    {
+      "condition": "dim_070",
+      "arm": "A672",
+      "recall_by_seed": [
+        0.855,
+        0.8300000000000001,
+        0.7783333333333333
+      ],
+      "recall_sd": 0.03909864068869536,
+      "fpr_by_seed": [
+        0.04166666666666667,
+        0.06,
+        0.05166666666666667
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 23,
+      "unstable_anomaly": 96,
+      "all_seed_FN": 61,
+      "any_seed_FN": 157
+    },
+    {
+      "condition": "dim_070",
+      "arm": "AD",
+      "recall_by_seed": [
+        0.8633333333333333,
+        0.7366666666666667,
+        0.7716666666666667
+      ],
+      "recall_sd": 0.06541180095138566,
+      "fpr_by_seed": [
+        0.09055555555555556,
+        0.07222222222222223,
+        0.06944444444444445
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 31,
+      "unstable_anomaly": 119,
+      "all_seed_FN": 67,
+      "any_seed_FN": 186
+    },
+    {
+      "condition": "dim_070",
+      "arm": "AD_P",
+      "recall_by_seed": [
+        0.86,
+        0.7333333333333333,
+        0.79
+      ],
+      "recall_sd": 0.06345018460119661,
+      "fpr_by_seed": [
+        0.06166666666666667,
+        0.04,
+        0.05277777777777778
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 23,
+      "unstable_anomaly": 132,
+      "all_seed_FN": 64,
+      "any_seed_FN": 196
+    },
+    {
+      "condition": "dim_070",
+      "arm": "Ainterp",
+      "recall_by_seed": [
+        0.87,
+        0.765,
+        0.7883333333333333
+      ],
+      "recall_sd": 0.05513451563961376,
+      "fpr_by_seed": [
+        0.08388888888888889,
+        0.07722222222222222,
+        0.06222222222222222
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 32,
+      "unstable_anomaly": 93,
+      "all_seed_FN": 69,
+      "any_seed_FN": 162
+    },
+    {
+      "condition": "dim_070",
+      "arm": "Amulti",
+      "recall_by_seed": [
+        0.8966666666666666,
+        0.8316666666666667,
+        0.8316666666666667
+      ],
+      "recall_sd": 0.03752776749732564,
+      "fpr_by_seed": [
+        0.049444444444444444,
+        0.060000000000000005,
+        0.05666666666666667
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 21,
+      "unstable_anomaly": 83,
+      "all_seed_FN": 50,
+      "any_seed_FN": 133
+    },
+    {
+      "condition": "dim_070",
+      "arm": "Bmask",
+      "recall_by_seed": [
+        0.8083333333333333,
+        0.72,
+        0.77
+      ],
+      "recall_sd": 0.04429488725617257,
+      "fpr_by_seed": [
+        0.060000000000000005,
+        0.06055555555555556,
+        0.07111111111111111
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 31,
+      "unstable_anomaly": 122,
+      "all_seed_FN": 80,
+      "any_seed_FN": 202
+    },
+    {
+      "condition": "dim_070",
+      "arm": "E_mean",
+      "recall_by_seed": [
+        0.865,
+        0.765,
+        0.8333333333333333
+      ],
+      "recall_sd": 0.05110809169825298,
+      "fpr_by_seed": [
+        0.03333333333333333,
+        0.026666666666666665,
+        0.035
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 6,
+      "unstable_anomaly": 70,
+      "all_seed_FN": 76,
+      "any_seed_FN": 146
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "A672",
+      "recall_by_seed": [
+        0.8633333333333333,
+        0.8466666666666667,
+        0.7966666666666666
+      ],
+      "recall_sd": 0.034694433324435545,
+      "fpr_by_seed": [
+        0.07777777777777778,
+        0.07333333333333333,
+        0.09277777777777778
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 33,
+      "unstable_anomaly": 82,
+      "all_seed_FN": 61,
+      "any_seed_FN": 143
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "AD",
+      "recall_by_seed": [
+        0.8766666666666667,
+        0.7583333333333333,
+        0.7633333333333333
+      ],
+      "recall_sd": 0.06692311785701342,
+      "fpr_by_seed": [
+        0.12777777777777777,
+        0.11444444444444445,
+        0.1
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 45,
+      "unstable_anomaly": 111,
+      "all_seed_FN": 64,
+      "any_seed_FN": 175
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "AD_P",
+      "recall_by_seed": [
+        0.865,
+        0.7433333333333333,
+        0.79
+      ],
+      "recall_sd": 0.061380718410528515,
+      "fpr_by_seed": [
+        0.0811111111111111,
+        0.051111111111111114,
+        0.058333333333333334
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 37,
+      "unstable_anomaly": 117,
+      "all_seed_FN": 68,
+      "any_seed_FN": 185
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "Ainterp",
+      "recall_by_seed": [
+        0.8716666666666667,
+        0.785,
+        0.7883333333333333
+      ],
+      "recall_sd": 0.04910306620885413,
+      "fpr_by_seed": [
+        0.1088888888888889,
+        0.09111111111111111,
+        0.07722222222222222
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 42,
+      "unstable_anomaly": 89,
+      "all_seed_FN": 68,
+      "any_seed_FN": 157
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "Amulti",
+      "recall_by_seed": [
+        0.9016666666666666,
+        0.8383333333333334,
+        0.8333333333333334
+      ],
+      "recall_sd": 0.038091021592048725,
+      "fpr_by_seed": [
+        0.06666666666666667,
+        0.0788888888888889,
+        0.09222222222222222
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 26,
+      "unstable_anomaly": 69,
+      "all_seed_FN": 53,
+      "any_seed_FN": 122
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "Bmask",
+      "recall_by_seed": [
+        0.8283333333333334,
+        0.7533333333333333,
+        0.7783333333333333
+      ],
+      "recall_sd": 0.0381881307912987,
+      "fpr_by_seed": [
+        0.11222222222222222,
+        0.10333333333333333,
+        0.095
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 44,
+      "unstable_anomaly": 113,
+      "all_seed_FN": 73,
+      "any_seed_FN": 186
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "E_mean",
+      "recall_by_seed": [
+        0.8683333333333333,
+        0.7966666666666666,
+        0.845
+      ],
+      "recall_sd": 0.036552853665768846,
+      "fpr_by_seed": [
+        0.055,
+        0.03666666666666667,
+        0.041666666666666664
+      ],
+      "normal_images": 360,
+      "anomaly_images": 600,
+      "unstable_normal": 16,
+      "unstable_anomaly": 61,
+      "all_seed_FN": 71,
+      "any_seed_FN": 132
+    }
+  ],
+  "image_local_decomposition": [
+    {
+      "condition": "bright_130",
+      "arm": "A672",
+      "FN_with_local_hit": 64,
+      "FN_without_local_hit": 219,
+      "TP_with_local_hit": 1325,
+      "TP_without_local_hit": 192,
+      "small_regions": 4953,
+      "small_hits": 2662,
+      "small_regions_in_FN": 519,
+      "small_hits_in_FN": 65,
+      "decisions": 1800
+    },
+    {
+      "condition": "bright_130",
+      "arm": "AD",
+      "FN_with_local_hit": 75,
+      "FN_without_local_hit": 307,
+      "TP_with_local_hit": 1194,
+      "TP_without_local_hit": 224,
+      "small_regions": 4953,
+      "small_hits": 2387,
+      "small_regions_in_FN": 696,
+      "small_hits_in_FN": 64,
+      "decisions": 1800
+    },
+    {
+      "condition": "bright_130",
+      "arm": "Ainterp",
+      "FN_with_local_hit": 61,
+      "FN_without_local_hit": 282,
+      "TP_with_local_hit": 1245,
+      "TP_without_local_hit": 212,
+      "small_regions": 4953,
+      "small_hits": 2575,
+      "small_regions_in_FN": 569,
+      "small_hits_in_FN": 54,
+      "decisions": 1800
+    },
+    {
+      "condition": "bright_130",
+      "arm": "Amulti",
+      "FN_with_local_hit": 65,
+      "FN_without_local_hit": 204,
+      "TP_with_local_hit": 1371,
+      "TP_without_local_hit": 160,
+      "small_regions": 4953,
+      "small_hits": 2827,
+      "small_regions_in_FN": 454,
+      "small_hits_in_FN": 64,
+      "decisions": 1800
+    },
+    {
+      "condition": "bright_130",
+      "arm": "Bmask",
+      "FN_with_local_hit": 58,
+      "FN_without_local_hit": 368,
+      "TP_with_local_hit": 1122,
+      "TP_without_local_hit": 252,
+      "small_regions": 4953,
+      "small_hits": 2312,
+      "small_regions_in_FN": 814,
+      "small_hits_in_FN": 47,
+      "decisions": 1800
+    },
+    {
+      "condition": "clean",
+      "arm": "A672",
+      "FN_with_local_hit": 88,
+      "FN_without_local_hit": 230,
+      "TP_with_local_hit": 1348,
+      "TP_without_local_hit": 134,
+      "small_regions": 4953,
+      "small_hits": 2693,
+      "small_regions_in_FN": 575,
+      "small_hits_in_FN": 82,
+      "decisions": 1800
+    },
+    {
+      "condition": "clean",
+      "arm": "AD",
+      "FN_with_local_hit": 91,
+      "FN_without_local_hit": 284,
+      "TP_with_local_hit": 1249,
+      "TP_without_local_hit": 176,
+      "small_regions": 4953,
+      "small_hits": 2453,
+      "small_regions_in_FN": 704,
+      "small_hits_in_FN": 77,
+      "decisions": 1800
+    },
+    {
+      "condition": "clean",
+      "arm": "Ainterp",
+      "FN_with_local_hit": 76,
+      "FN_without_local_hit": 275,
+      "TP_with_local_hit": 1287,
+      "TP_without_local_hit": 162,
+      "small_regions": 4953,
+      "small_hits": 2613,
+      "small_regions_in_FN": 644,
+      "small_hits_in_FN": 64,
+      "decisions": 1800
+    },
+    {
+      "condition": "clean",
+      "arm": "Amulti",
+      "FN_with_local_hit": 74,
+      "FN_without_local_hit": 191,
+      "TP_with_local_hit": 1411,
+      "TP_without_local_hit": 124,
+      "small_regions": 4953,
+      "small_hits": 2859,
+      "small_regions_in_FN": 474,
+      "small_hits_in_FN": 62,
+      "decisions": 1800
+    },
+    {
+      "condition": "clean",
+      "arm": "Bmask",
+      "FN_with_local_hit": 78,
+      "FN_without_local_hit": 340,
+      "TP_with_local_hit": 1177,
+      "TP_without_local_hit": 205,
+      "small_regions": 4953,
+      "small_hits": 2372,
+      "small_regions_in_FN": 763,
+      "small_hits_in_FN": 65,
+      "decisions": 1800
+    },
+    {
+      "condition": "dim_070",
+      "arm": "A672",
+      "FN_with_local_hit": 85,
+      "FN_without_local_hit": 237,
+      "TP_with_local_hit": 1329,
+      "TP_without_local_hit": 149,
+      "small_regions": 4953,
+      "small_hits": 2645,
+      "small_regions_in_FN": 604,
+      "small_hits_in_FN": 83,
+      "decisions": 1800
+    },
+    {
+      "condition": "dim_070",
+      "arm": "AD",
+      "FN_with_local_hit": 89,
+      "FN_without_local_hit": 288,
+      "TP_with_local_hit": 1244,
+      "TP_without_local_hit": 179,
+      "small_regions": 4953,
+      "small_hits": 2463,
+      "small_regions_in_FN": 685,
+      "small_hits_in_FN": 74,
+      "decisions": 1800
+    },
+    {
+      "condition": "dim_070",
+      "arm": "Ainterp",
+      "FN_with_local_hit": 72,
+      "FN_without_local_hit": 274,
+      "TP_with_local_hit": 1291,
+      "TP_without_local_hit": 163,
+      "small_regions": 4953,
+      "small_hits": 2620,
+      "small_regions_in_FN": 637,
+      "small_hits_in_FN": 62,
+      "decisions": 1800
+    },
+    {
+      "condition": "dim_070",
+      "arm": "Amulti",
+      "FN_with_local_hit": 73,
+      "FN_without_local_hit": 191,
+      "TP_with_local_hit": 1403,
+      "TP_without_local_hit": 133,
+      "small_regions": 4953,
+      "small_hits": 2823,
+      "small_regions_in_FN": 473,
+      "small_hits_in_FN": 58,
+      "decisions": 1800
+    },
+    {
+      "condition": "dim_070",
+      "arm": "Bmask",
+      "FN_with_local_hit": 80,
+      "FN_without_local_hit": 341,
+      "TP_with_local_hit": 1166,
+      "TP_without_local_hit": 213,
+      "small_regions": 4953,
+      "small_hits": 2387,
+      "small_regions_in_FN": 762,
+      "small_hits_in_FN": 66,
+      "decisions": 1800
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "A672",
+      "FN_with_local_hit": 76,
+      "FN_without_local_hit": 220,
+      "TP_with_local_hit": 1363,
+      "TP_without_local_hit": 141,
+      "small_regions": 4953,
+      "small_hits": 2740,
+      "small_regions_in_FN": 520,
+      "small_hits_in_FN": 63,
+      "decisions": 1800
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "AD",
+      "FN_with_local_hit": 75,
+      "FN_without_local_hit": 286,
+      "TP_with_local_hit": 1263,
+      "TP_without_local_hit": 176,
+      "small_regions": 4953,
+      "small_hits": 2481,
+      "small_regions_in_FN": 643,
+      "small_hits_in_FN": 60,
+      "decisions": 1800
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "Ainterp",
+      "FN_with_local_hit": 62,
+      "FN_without_local_hit": 271,
+      "TP_with_local_hit": 1315,
+      "TP_without_local_hit": 152,
+      "small_regions": 4953,
+      "small_hits": 2669,
+      "small_regions_in_FN": 634,
+      "small_hits_in_FN": 51,
+      "decisions": 1800
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "Amulti",
+      "FN_with_local_hit": 60,
+      "FN_without_local_hit": 196,
+      "TP_with_local_hit": 1418,
+      "TP_without_local_hit": 126,
+      "small_regions": 4953,
+      "small_hits": 2879,
+      "small_regions_in_FN": 461,
+      "small_hits_in_FN": 51,
+      "decisions": 1800
+    },
+    {
+      "condition": "shift_12_m8",
+      "arm": "Bmask",
+      "FN_with_local_hit": 56,
+      "FN_without_local_hit": 328,
+      "TP_with_local_hit": 1188,
+      "TP_without_local_hit": 228,
+      "small_regions": 4953,
+      "small_hits": 2395,
+      "small_regions_in_FN": 731,
+      "small_hits_in_FN": 44,
+      "decisions": 1800
+    }
+  ],
+  "reference_overlap": [
+    {
+      "class_name": "candle",
+      "seeds": [
+        17,
+        29
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "candle",
+      "seeds": [
+        17,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "candle",
+      "seeds": [
+        29,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "capsules",
+      "seeds": [
+        17,
+        29
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "capsules",
+      "seeds": [
+        17,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "capsules",
+      "seeds": [
+        29,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "cashew",
+      "seeds": [
+        17,
+        29
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "cashew",
+      "seeds": [
+        17,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "cashew",
+      "seeds": [
+        29,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "chewinggum",
+      "seeds": [
+        17,
+        29
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "chewinggum",
+      "seeds": [
+        17,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "chewinggum",
+      "seeds": [
+        29,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "fryum",
+      "seeds": [
+        17,
+        29
+      ],
+      "shared_original_sources": 1
+    },
+    {
+      "class_name": "fryum",
+      "seeds": [
+        17,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "fryum",
+      "seeds": [
+        29,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "pipe_fryum",
+      "seeds": [
+        17,
+        29
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "pipe_fryum",
+      "seeds": [
+        17,
+        43
+      ],
+      "shared_original_sources": 0
+    },
+    {
+      "class_name": "pipe_fryum",
+      "seeds": [
+        29,
+        43
+      ],
+      "shared_original_sources": 0
+    }
+  ],
+  "threshold_rank49_provenance": [
+    {
+      "class_name": "candle",
+      "arm": "AD",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.20801669359207153,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0307.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.20765774846076965,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0212.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.1810103476047516,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0142.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "candle",
+      "arm": "AD_P",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 2.4839798499076524,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0307.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 3.2676446494887577,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0588.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.8606665689034412,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0326.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "candle",
+      "arm": "A672",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.16320711115132208,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0454.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.16523313781489496,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0757.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.17171398712241132,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0757.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "candle",
+      "arm": "Ainterp",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.16575879376867544,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0975.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.16625955279754556,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0454.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.15004227213237598,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0939.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "candle",
+      "arm": "Amulti",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.6511471371935762,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0307.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.5252263383211001,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0179.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.5202170843663423,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0454.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "candle",
+      "arm": "Bmask",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.2107422947883606,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0307.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.20765774846076965,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0212.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.18230339288711547,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0142.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "candle",
+      "arm": "E_mean",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 1.7051732319134338,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0307.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 1.6709027659721014,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0588.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.4248524953592552,
+          "tied_rank49_images": [
+            "candle/Data/Images/Normal/0901.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "capsules",
+      "arm": "AD",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.15548329949378967,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/248.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.1660151958465576,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/283.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.17870150208473207,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/565.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "capsules",
+      "arm": "AD_P",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 1.9535101583869132,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/103.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 4.2481526111046914,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/248.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 2.587583135574256,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/565.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "capsules",
+      "arm": "A672",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.15529521911040597,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/184.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.14618903139363165,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/248.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.16156539709671683,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/503.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "capsules",
+      "arm": "Ainterp",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.12297463611416194,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/283.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.1267143977077111,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/292.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.13518798804801443,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/565.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "capsules",
+      "arm": "Amulti",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": -0.2015705929826135,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/503.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.09818399762329848,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/292.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.48875983707282855,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/292.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "capsules",
+      "arm": "Bmask",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.20243945717811584,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/565.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.19473636746406556,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/578.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.19589830040931702,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/565.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "capsules",
+      "arm": "E_mean",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 3.889041866967761,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/015.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 5.484349499230655,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/015.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 3.776999011404654,
+          "tied_rank49_images": [
+            "capsules/Data/Images/Normal/015.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "cashew",
+      "arm": "AD",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.18653546571731566,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.18184372782707214,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/494.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.20281676650047303,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "cashew",
+      "arm": "AD_P",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 2.214133933942305,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 2.665137659038124,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.928206042351247,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/062.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "cashew",
+      "arm": "A672",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.15801384656325632,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.1462193338767342,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/373.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.17777968489605447,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "cashew",
+      "arm": "Ainterp",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.1584512529813725,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.15125626131244327,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/110.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.1657636988422145,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "cashew",
+      "arm": "Amulti",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 1.0919317518887313,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.9259764642819114,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/373.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.1858347485894742,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "cashew",
+      "arm": "Bmask",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.18653546571731566,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.18184372782707214,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/494.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.20512429475784302,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/299.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "cashew",
+      "arm": "E_mean",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 3.074936928447318,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/041.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 3.077574853430472,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/385.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 2.913882179309528,
+          "tied_rank49_images": [
+            "cashew/Data/Images/Normal/041.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "chewinggum",
+      "arm": "AD",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.1624858558177948,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.15336597561836243,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/061.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.17592968940734863,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/092.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "chewinggum",
+      "arm": "AD_P",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 2.542469462017069,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/443.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 2.818988219110385,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.7689613801122486,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/317.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "chewinggum",
+      "arm": "A672",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.14899150184963061,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/227.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.145228474036507,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.15628921208174332,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/443.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "chewinggum",
+      "arm": "Ainterp",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.13763944804668427,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/465.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.1250905083573383,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.1440724587958792,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/227.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "chewinggum",
+      "arm": "Amulti",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.8387283470643603,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/479.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.18766329445592736,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.4282958578399342,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/454.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "chewinggum",
+      "arm": "Bmask",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.17041977047920226,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/160.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.16228821277618408,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/465.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.18419705629348754,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/160.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "chewinggum",
+      "arm": "E_mean",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 1.908339015759211,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 2.137064116331318,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.6028979104441117,
+          "tied_rank49_images": [
+            "chewinggum/Data/Images/Normal/177.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "fryum",
+      "arm": "AD",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.12957803606987,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/235.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.14415310621261596,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/408.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.1476224958896637,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/214.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "fryum",
+      "arm": "AD_P",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 2.4313005997599664,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/007.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 1.3020837412776702,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/202.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.7315754177579115,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/108.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "fryum",
+      "arm": "A672",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.1281169575193654,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/441.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.12778732051020084,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/108.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.12850280430005945,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/108.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "fryum",
+      "arm": "Ainterp",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.10618403845507166,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/209.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.11276475566884746,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/408.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.11691292116175526,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/214.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "fryum",
+      "arm": "Amulti",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": -0.15031209608296986,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/441.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": -0.07905711180975904,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/000.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": -0.1827848300985668,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/214.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "fryum",
+      "arm": "Bmask",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.15190407037734985,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/209.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.16210403442382812,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/316.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.1576063632965088,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/214.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "fryum",
+      "arm": "E_mean",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 1.2657326448920534,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/195.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 1.0287013737044846,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/195.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.5045892016466849,
+          "tied_rank49_images": [
+            "fryum/Data/Images/Normal/195.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "pipe_fryum",
+      "arm": "AD",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.20138639211654663,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/444.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.31127331256866453,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/074.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.24906716346740723,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/332.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "pipe_fryum",
+      "arm": "AD_P",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 2.587960543383961,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/348.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 1.787926594371546,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/074.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 1.9204347844476934,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/090.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "pipe_fryum",
+      "arm": "A672",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.19029909372329712,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/108.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.230081117671469,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/074.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.20430931319361148,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/348.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "pipe_fryum",
+      "arm": "Ainterp",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.17915889620780945,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/444.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.26197492752386176,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/074.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.21738962375599405,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/332.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "pipe_fryum",
+      "arm": "Amulti",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 1.1656607979017755,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/108.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.8706022734227388,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/218.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.8872535695200381,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/332.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "pipe_fryum",
+      "arm": "Bmask",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 0.20138639211654663,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/444.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 0.31127331256866453,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/074.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 0.24906716346740723,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/332.JPG"
+          ]
+        }
+      ]
+    },
+    {
+      "class_name": "pipe_fryum",
+      "arm": "E_mean",
+      "by_seed": [
+        {
+          "seed": 17,
+          "threshold": 3.7114367805497563,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/444.JPG"
+          ]
+        },
+        {
+          "seed": 29,
+          "threshold": 2.8315694913212504,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/332.JPG"
+          ]
+        },
+        {
+          "seed": 43,
+          "threshold": 2.9529051319832393,
+          "tied_rank49_images": [
+            "pipe_fryum/Data/Images/Normal/444.JPG"
+          ]
+        }
+      ]
+    }
+  ],
+  "mask_resolution_rows": [
+    {
+      "class_name": "candle",
+      "anomaly_images": "100",
+      "original_regions": "714",
+      "represented_original_regions_448": "511",
+      "lost_original_regions_448": "203",
+      "binary_regions_448": "478",
+      "fraction_original_regions_lost": "0.28431372549019607"
+    },
+    {
+      "class_name": "capsules",
+      "anomaly_images": "100",
+      "original_regions": "156",
+      "represented_original_regions_448": "154",
+      "lost_original_regions_448": "2",
+      "binary_regions_448": "157",
+      "fraction_original_regions_lost": "0.01282051282051282"
+    },
+    {
+      "class_name": "cashew",
+      "anomaly_images": "100",
+      "original_regions": "152",
+      "represented_original_regions_448": "144",
+      "lost_original_regions_448": "8",
+      "binary_regions_448": "153",
+      "fraction_original_regions_lost": "0.05263157894736842"
+    },
+    {
+      "class_name": "chewinggum",
+      "anomaly_images": "100",
+      "original_regions": "217",
+      "represented_original_regions_448": "190",
+      "lost_original_regions_448": "27",
+      "binary_regions_448": "320",
+      "fraction_original_regions_lost": "0.12442396313364056"
+    },
+    {
+      "class_name": "fryum",
+      "anomaly_images": "100",
+      "original_regions": "550",
+      "represented_original_regions_448": "464",
+      "lost_original_regions_448": "86",
+      "binary_regions_448": "464",
+      "fraction_original_regions_lost": "0.15636363636363637"
+    },
+    {
+      "class_name": "pipe_fryum",
+      "anomaly_images": "100",
+      "original_regions": "289",
+      "represented_original_regions_448": "251",
+      "lost_original_regions_448": "38",
+      "binary_regions_448": "453",
+      "fraction_original_regions_lost": "0.1314878892733564"
+    }
+  ],
+  "old_seed17_FN_patch_diagnostics": [
+    {
+      "image": "candle/Data/Images/Anomaly/051.JPG",
+      "group": "FN",
+      "GT_mask_diagnostic": {
+        "original_shape": [
+          1168,
+          1284
+        ],
+        "resized_positive_pixels": 13,
+        "positive_patches": 2,
+        "positive_patches_kept": 2,
+        "GT_pixel_mass_kept_fraction": 1.0,
+        "GT_positive_patches_masked_fraction": 0.0
+      },
+      "patches": [
+        {
+          "query_patch": [
+            14,
+            8
+          ],
+          "reason": "original_native_argmax",
+          "mask_keep": true,
+          "GT_occupancy": 0.0,
+          "original_native": 0.26039552688598633,
+          "recomputed_original_center_1NN_distance": 0.2603954076766968,
+          "masked_native_abs_error": 1.1920928955078125e-07,
+          "nearest_reference": "candle/Data/Images/Normal/0723.JPG",
+          "angle": 90,
+          "reference_patch": [
+            14,
+            8
+          ],
+          "reference_flat_index": 27080,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.11447203159332275,
+            0.14106321334838867,
+            0.5934660732746124,
+            0.09771394729614258,
+            0.5918067991733551,
+            0.20403075218200684,
+            0.082827627658844,
+            0.09442073106765747
+          ],
+          "neighbor_mean_cosine_distance": 0.23997514694929123,
+          "context_minus_center_description": -0.020420260727405548,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        },
+        {
+          "query_patch": [
+            10,
+            20
+          ],
+          "reason": "max_GT_occupancy",
+          "mask_keep": true,
+          "GT_occupancy": 0.05612244897959184,
+          "original_native": 0.21427381038665771,
+          "recomputed_original_center_1NN_distance": 0.2142735719680786,
+          "masked_native_abs_error": 2.384185791015625e-07,
+          "nearest_reference": "candle/Data/Images/Normal/0741.JPG",
+          "angle": 270,
+          "reference_patch": [
+            7,
+            20
+          ],
+          "reference_flat_index": 22772,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.2978024482727051,
+            0.34613263607025146,
+            0.24814820289611816,
+            0.5393936634063721,
+            0.4138927459716797,
+            0.2782655954360962,
+            0.5606325268745422,
+            0.6170535087585449
+          ],
+          "neighbor_mean_cosine_distance": 0.4126651659607887,
+          "context_minus_center_description": 0.1983915939927101,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        }
+      ]
+    },
+    {
+      "image": "capsules/Data/Images/Anomaly/092.JPG",
+      "group": "FN",
+      "GT_mask_diagnostic": {
+        "original_shape": [
+          1000,
+          1500
+        ],
+        "resized_positive_pixels": 55,
+        "positive_patches": 2,
+        "positive_patches_kept": 2,
+        "GT_pixel_mass_kept_fraction": 1.0,
+        "GT_positive_patches_masked_fraction": 0.0
+      },
+      "patches": [
+        {
+          "query_patch": [
+            16,
+            6
+          ],
+          "reason": "original_native_argmax",
+          "mask_keep": true,
+          "GT_occupancy": 0.21428571428571427,
+          "original_native": 0.2076021432876587,
+          "recomputed_original_center_1NN_distance": 0.20760184526443481,
+          "masked_native_abs_error": 2.980232238769531e-07,
+          "nearest_reference": "capsules/Data/Images/Normal/110.JPG",
+          "angle": 0,
+          "reference_patch": [
+            25,
+            16
+          ],
+          "reference_flat_index": 816,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.399755597114563,
+            0.39410388469696045,
+            0.6886229515075684,
+            0.14739114046096802,
+            0.1911800503730774,
+            0.41749560832977295,
+            0.2185390591621399,
+            0.39746224880218506
+          ],
+          "neighbor_mean_cosine_distance": 0.3568188175559044,
+          "context_minus_center_description": 0.14921697229146957,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        }
+      ]
+    },
+    {
+      "image": "cashew/Data/Images/Anomaly/080.JPG",
+      "group": "FN",
+      "GT_mask_diagnostic": {
+        "original_shape": [
+          1176,
+          1274
+        ],
+        "resized_positive_pixels": 270,
+        "positive_patches": 7,
+        "positive_patches_kept": 7,
+        "GT_pixel_mass_kept_fraction": 1.0,
+        "GT_positive_patches_masked_fraction": 0.0
+      },
+      "patches": [
+        {
+          "query_patch": [
+            18,
+            19
+          ],
+          "reason": "original_native_argmax",
+          "mask_keep": true,
+          "GT_occupancy": 0.0,
+          "original_native": 0.22247052192687988,
+          "recomputed_original_center_1NN_distance": 0.22247028350830078,
+          "masked_native_abs_error": 2.384185791015625e-07,
+          "nearest_reference": "cashew/Data/Images/Normal/192.JPG",
+          "angle": 45,
+          "reference_patch": [
+            16,
+            23
+          ],
+          "reference_flat_index": 26135,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.3566436171531677,
+            0.5381342768669128,
+            0.3626968264579773,
+            0.13937890529632568,
+            0.450678288936615,
+            0.2945690155029297,
+            0.33011871576309204,
+            0.2087925672531128
+          ],
+          "neighbor_mean_cosine_distance": 0.33512652665376663,
+          "context_minus_center_description": 0.11265624314546585,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        },
+        {
+          "query_patch": [
+            17,
+            22
+          ],
+          "reason": "max_GT_occupancy",
+          "mask_keep": true,
+          "GT_occupancy": 0.5153061224489796,
+          "original_native": 0.19929516315460205,
+          "recomputed_original_center_1NN_distance": 0.19929546117782593,
+          "masked_native_abs_error": 2.980232238769531e-07,
+          "nearest_reference": "cashew/Data/Images/Normal/116.JPG",
+          "angle": 90,
+          "reference_patch": [
+            21,
+            13
+          ],
+          "reference_flat_index": 10925,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.5117807388305664,
+            0.36182665824890137,
+            0.30860793590545654,
+            0.3702749013900757,
+            0.23448669910430908,
+            0.551721602678299,
+            0.364831805229187,
+            0.45666056871414185
+          ],
+          "neighbor_mean_cosine_distance": 0.3950238637626171,
+          "context_minus_center_description": 0.19572840258479118,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        }
+      ]
+    },
+    {
+      "image": "chewinggum/Data/Images/Anomaly/033.JPG",
+      "group": "FN",
+      "GT_mask_diagnostic": {
+        "original_shape": [
+          1118,
+          1342
+        ],
+        "resized_positive_pixels": 154,
+        "positive_patches": 7,
+        "positive_patches_kept": 7,
+        "GT_pixel_mass_kept_fraction": 1.0000000000000002,
+        "GT_positive_patches_masked_fraction": 0.0
+      },
+      "patches": [
+        {
+          "query_patch": [
+            15,
+            6
+          ],
+          "reason": "original_native_argmax",
+          "mask_keep": true,
+          "GT_occupancy": 0.0,
+          "original_native": 0.17877525091171265,
+          "recomputed_original_center_1NN_distance": 0.17877554893493652,
+          "masked_native_abs_error": 2.980232238769531e-07,
+          "nearest_reference": "chewinggum/Data/Images/Normal/072.JPG",
+          "angle": 45,
+          "reference_patch": [
+            17,
+            10
+          ],
+          "reference_flat_index": 17962,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.5288046896457672,
+            0.2706272006034851,
+            0.416965126991272,
+            0.6366637647151947,
+            0.3586994409561157,
+            0.6562981903553009,
+            0.16990286111831665,
+            0.2530776858329773
+          ],
+          "neighbor_mean_cosine_distance": 0.4113798700273037,
+          "context_minus_center_description": 0.23260432109236717,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        },
+        {
+          "query_patch": [
+            22,
+            23
+          ],
+          "reason": "max_GT_occupancy",
+          "mask_keep": true,
+          "GT_occupancy": 0.2653061224489796,
+          "original_native": 0.05587857961654663,
+          "recomputed_original_center_1NN_distance": 0.05587887763977051,
+          "masked_native_abs_error": 2.980232238769531e-07,
+          "nearest_reference": "chewinggum/Data/Images/Normal/205.JPG",
+          "angle": 0,
+          "reference_patch": [
+            23,
+            24
+          ],
+          "reference_flat_index": 760,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.04009974002838135,
+            0.09711563587188721,
+            0.12774574756622314,
+            0.02786773443222046,
+            0.04242146015167236,
+            0.048905014991760254,
+            0.22022706270217896,
+            0.22710120677947998
+          ],
+          "neighbor_mean_cosine_distance": 0.10393545031547546,
+          "context_minus_center_description": 0.048056572675704956,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        }
+      ]
+    },
+    {
+      "image": "fryum/Data/Images/Anomaly/060.JPG",
+      "group": "FN",
+      "GT_mask_diagnostic": {
+        "original_shape": [
+          1000,
+          1500
+        ],
+        "resized_positive_pixels": 372,
+        "positive_patches": 8,
+        "positive_patches_kept": 8,
+        "GT_pixel_mass_kept_fraction": 1.0000000000000002,
+        "GT_positive_patches_masked_fraction": 0.0
+      },
+      "patches": [
+        {
+          "query_patch": [
+            19,
+            19
+          ],
+          "reason": "original_native_argmax",
+          "mask_keep": true,
+          "GT_occupancy": 0.6122448979591837,
+          "original_native": 0.19004464149475098,
+          "recomputed_original_center_1NN_distance": 0.19004440307617188,
+          "masked_native_abs_error": 2.384185791015625e-07,
+          "nearest_reference": "fryum/Data/Images/Normal/204.JPG",
+          "angle": 180,
+          "reference_patch": [
+            20,
+            16
+          ],
+          "reference_flat_index": 29328,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.17906761169433594,
+            0.5556787848472595,
+            0.2791212797164917,
+            0.16283446550369263,
+            0.35562586784362793,
+            0.502536952495575,
+            0.21075022220611572,
+            0.27433836460113525
+          ],
+          "neighbor_mean_cosine_distance": 0.3149941936135292,
+          "context_minus_center_description": 0.12494979053735733,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        },
+        {
+          "query_patch": [
+            18,
+            19
+          ],
+          "reason": "max_GT_occupancy",
+          "mask_keep": true,
+          "GT_occupancy": 0.8418367346938775,
+          "original_native": 0.15336865186691284,
+          "recomputed_original_center_1NN_distance": 0.15336847305297852,
+          "masked_native_abs_error": 1.7881393432617188e-07,
+          "nearest_reference": "fryum/Data/Images/Normal/204.JPG",
+          "angle": 225,
+          "reference_patch": [
+            19,
+            19
+          ],
+          "reference_flat_index": 30323,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.4015841484069824,
+            0.4343785047531128,
+            0.40276390314102173,
+            0.2369052767753601,
+            0.4314357042312622,
+            0.704483151435852,
+            0.7913226783275604,
+            0.42856723070144653
+          ],
+          "neighbor_mean_cosine_distance": 0.4789300747215748,
+          "context_minus_center_description": 0.32556160166859627,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        }
+      ]
+    },
+    {
+      "image": "pipe_fryum/Data/Images/Anomaly/027.JPG",
+      "group": "FN",
+      "GT_mask_diagnostic": {
+        "original_shape": [
+          1154,
+          1300
+        ],
+        "resized_positive_pixels": 364,
+        "positive_patches": 7,
+        "positive_patches_kept": 7,
+        "GT_pixel_mass_kept_fraction": 0.9999999999999999,
+        "GT_positive_patches_masked_fraction": 0.0
+      },
+      "patches": [
+        {
+          "query_patch": [
+            18,
+            23
+          ],
+          "reason": "original_native_argmax",
+          "mask_keep": true,
+          "GT_occupancy": 0.07142857142857142,
+          "original_native": 0.23403632640838623,
+          "recomputed_original_center_1NN_distance": 0.23403644561767578,
+          "masked_native_abs_error": 1.1920928955078125e-07,
+          "nearest_reference": "pipe_fryum/Data/Images/Normal/103.JPG",
+          "angle": 0,
+          "reference_patch": [
+            19,
+            22
+          ],
+          "reference_flat_index": 17014,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.3987099528312683,
+            0.2549779415130615,
+            0.23714375495910645,
+            0.5322807431221008,
+            0.12453091144561768,
+            0.3246757984161377,
+            0.386959433555603,
+            0.23545289039611816
+          ],
+          "neighbor_mean_cosine_distance": 0.3118414282798767,
+          "context_minus_center_description": 0.07780498266220093,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        },
+        {
+          "query_patch": [
+            19,
+            22
+          ],
+          "reason": "max_GT_occupancy",
+          "mask_keep": true,
+          "GT_occupancy": 0.9285714285714286,
+          "original_native": 0.2291974425315857,
+          "recomputed_original_center_1NN_distance": 0.22919750213623047,
+          "masked_native_abs_error": 5.960464477539063e-08,
+          "nearest_reference": "pipe_fryum/Data/Images/Normal/300.JPG",
+          "angle": 225,
+          "reference_patch": [
+            14,
+            23
+          ],
+          "reference_flat_index": 13783,
+          "reference_border_patch": false,
+          "neighbor_count": 8,
+          "neighbor_cosine_distances": [
+            0.2549135684967041,
+            0.49571627378463745,
+            0.4024691581726074,
+            0.2826957702636719,
+            0.26760512590408325,
+            0.4713016748428345,
+            0.28173166513442993,
+            0.3665390610694885
+          ],
+          "neighbor_mean_cosine_distance": 0.35287153720855713,
+          "context_minus_center_description": 0.12367403507232666,
+          "interpretation": "Original NN provenance only. Neighborhood discrepancy is descriptive, not a candidate score or proof of semantic mismatch."
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+    "research/outputs/course_p3_af_v1/thresholds.json": "51cafe9ff569e5a8cfad5534bba0086b8f397597c012b183e2945b7001f1a727",
+    "research/outputs/course_p3_af_v1/execution_protocol.json": "317e36052f0f5bfb9d28e7d53126c70b9ad0c67ae1d4cb67f8bdcabcdfef0fe7",
+    "research/outputs/course_p3_af_v1/per_class.csv": "72012b253c489f75fa4c4cece89b4ea11c8956f0f21e48b7a2d4384934715e38",
+    "research/outputs/course_p3_af_v1/components.csv.gz": "60f57a8aaa2deec78ea71f8453ebf9b4689395caef8d49cd1c5abb52527c4bc5",
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "research/outputs/course_p1p2/tables/mask_resolution_summary.csv": "61923ec18a22245c5f003b2248e2a26c5ee40d5cde9ed449d0c55b59c4416cdc",
+    "research/outputs/p3_direction_d041/p3_reference_bounded_diagnostic.json": "a9f2c41bd997b06d8d505927e16f313f004932a2db60a1d0a1014cec93ecae7a",
+    "research/outputs/course_p3_af_v1/normal_fits.json": "31b8b67eeafc1d468c8ba5172895ca46057b4502c6740f7c7f40a0d91bd6215a",
+    "scripts/research/diagnose_reference_small_defects.py": "fbec8c0b68f0866cf9c35703a865d9f40b3aab55c713488beaef9b304584c713"
+  },
+  "candidate_scores_generated": 0,
+  "new_thresholds_fitted": 0,
+  "gpu_jobs_started": 0,
+  "encoder_forwards": 0,
+  "new_image_or_GT_decodes": 0,
+  "caveats": [
+    "Seed disagreement conflates bank construction, score normalization and per-seed calibration.",
+    "Three seeds do not estimate general seed-distribution uncertainty reliably.",
+    "Local hit is any GT intersection, not full segmentation accuracy.",
+    "Mask downsampling attrition is an annotation geometry diagnostic, not proof RGB information vanished.",
+    "All reused anomalies are exposed development data, never independent confirmation."
+  ]
+}
