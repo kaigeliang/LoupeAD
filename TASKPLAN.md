@@ -6,8 +6,8 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 十二类 P1/P2 / 本线程补充交付 | MATRIX_VERIFIED：348 class-config；新52,258预测、32,436嵌套检查通过，exact pixel oracle及20例模型视觉复核完成 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补无本项目CPU并行的isolated efficiency；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
-| B2 moving crop / 本线程 | GPU_RUNNING：`ab25873`，kgliang-server独立目录，PID888585；normal100门禁通过后进入test编码 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；结束后CPU评价，不扩大矩阵 |
+| 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
+| B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
 | 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 本线程保留该副本；本次补充QA与研究结果通过PR交接给写作，不冒充已整合或正式提交 |
@@ -15,7 +15,7 @@
 
 原六类已用于开发；新增类中的 pcb1/macaroni1 有历史 pilot，不能将新增六类整体称为未见 holdout。基线旧流水线已结束；保护冻结源码/输出，不争用服务器资源，不重启 RHPM/RDR/DPM 等已停止版本。
 
-已有交接记录设置了每 15 分钟跟进：基线正常时安静等待，核验通过开始课程论文初稿，仅在完成、异常或需用户操作时通知；初稿覆盖十二类 P1/P2、正常预算、FP/FN、定位/成本及 P3 受控研究与局限，未完成项明示，核验交付后关闭跟进。本次整理未修改该自动化。
+既有写作任务及其自动跟进独立维护，本线程未修改自动化。基线矩阵及本次补充QA已完成；后续写作整合应引用本次结果并保留旧计时、模型视觉审阅与人工验收的区别。
 
 ## 分支与交接
 
@@ -26,7 +26,7 @@
 | `main` | 稳定里程碑 `e46d168`；完整验收后另走 dev → main PR |
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | 原矩阵已结束；冻结运行源码 `43b8a2d` 不变，结果由本次补充交付承接 |
-| `exp/visa12-closeout-moving-crop` | 本线程独立worktree，基线收尾与限定移动crop实验；成果PR指向dev，不改其他写作副本 |
+| `exp/visa12-closeout-moving-crop` | [PR #9](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/9)：基线收尾与限定移动crop完整NO_GO交付，指向dev待审；不改其他写作副本 |
 | `research/crop-boundary-handoff` / `research/crop-boundary-b` / `research/crop-boundary-server-v2` | PR #5/#6/#8 已合入；保留冻结 commit、原交接及失败记录，负责人确认不用后再清理分支 |
 
 本次文档/研究目录整理通过独立 `docs/navigation-cleanup` 分支交付；已对照 #6/#8 消解状态冲突，保留论文写作授权与最新研究结论。审核通过 66 项 CPU 测试、1,280 项 compact 独立核算、369 份冻结证据及 25 份交付文件哈希检查；未重跑 GPU。完整归档与目录盘点见下方恢复记录。

@@ -239,3 +239,21 @@ python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 每图4个256/448大小窗口，native RGB裁块后448编码；reference/query同规则，出界或质量拒绝则whole-only，不隐式clamp/padding。14px安全内边缘、原坐标回映射和归一化sigma4平滑均冻结。前景只提供坐标，不直接mask异常图；whole在有crop处至少保留0.5权重、其他位置单独保留。新增matched static Hi/Lo与moving Hi/Lo，同时复用已认证的whole/原HiFusion/LoFusion，共七臂。112张正常目标图预算保持披露，含50fit、50threshold和12个独立reference。
 
 新GPU源码冻结`ab25873`，最多12,740次forward、1小时，先100正常图/feature parity和成本门禁再编码测试；原始map留独立服务器目录。检测、独立/端到端PixelAP、AUPRO及normal FP像素都进入冻结CPU评价。晋级须同时对各强对照无退化；失败保留，不追加参数搜索或扩十二类。
+
+### moving v2 完整结果：NO_GO
+
+[分数封存](moving_v1/run_results/score_receipt.json)、[完整评价](moving_v1/evaluation_results/receipt.json)、[逐cell表](moving_v1/evaluation_results/per_cell_metrics.csv)和[独立审计](moving_v1/evaluation_results/independent_audit.json)已交付。168项独立/端到端定位评价、684项图像/阈值独立复算通过；最大图像数值差2.22e-16，双bin差3.42e-5、exact子集差7.49e-6，均低于.001门槛。以下为三seed×四条件macro，百分数；Pixel AP与PRO均为**端到端**。
+
+| 方案 | AUROC | Recall | FPR | Pixel AP | AUPRO@5% |
+|---|---:|---:|---:|---:|---:|
+| whole同读出 | 97.715 | 93.833 | 9.333 | 64.669 | 72.630 |
+| 原HiFusion | 98.145 | 96.167 | 24.833 | 70.478 | 77.315 |
+| 原LoFusion | 98.342 | 96.667 | 23.667 | 69.614 | 75.797 |
+| matched StaticHi | 98.452 | 95.917 | 10.667 | 70.727 | 76.422 |
+| matched StaticLo | 98.422 | 96.083 | 11.333 | 70.889 | 75.163 |
+| MovingHi | 98.302 | 95.583 | 8.000 | 71.903 | 75.769 |
+| MovingLo | 98.423 | 96.167 | 12.500 | 71.529 | 74.752 |
+
+MovingHi相对原HiFusion减少FPR16.83pp、增加端到端PixelAP1.43pp，但Recall损失0.58pp、AUPRO@5%损失1.55pp；相对StaticHi的Recall和PRO也下降，MovingLo的AUROC/Recall更高。只有对whole的联合检查通过，其他五个强对照未全部通过，所以冻结判定**NO_GO，不晋级、不自动扩类或扫描参数**。前景坐标有部分可用信号，尚不支持可靠联合升级或高细节必然带来检出收益。
+
+实际12,554次forward、运行墙钟778.33秒（含CPU/I/O，非纯CUDA kernel），峰值allocated 2.51GiB；CPU评价363.60秒。GPU及本轮进程结束。大地图与support保留kgliang-server的 `~/projects/aiaa3201-moving-v2/runs/moving_v2_attempt01/`，小型参数/分数在本入口附件，全部由封存SHA绑定。新结果仅chewinggum已暴露development，不改写旧六类结论、无十二类P3或独立confirmation声明。

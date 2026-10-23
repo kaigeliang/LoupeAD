@@ -52,4 +52,6 @@ PR #4 审查后修复两处中断恢复问题，验证见 [V12B-RESUME-001](resu
 
 [新六类exact pixel oracle](closeout/pixel_oracle_validation.json)覆盖7配置×6类，每组固定4正常+4异常，仅为数值精度资格，不能称全数据exact排序。[20个案例](closeout/gallery/receipt.json)及四页图已由Codex视觉复核，保留分类与逐例说明，不冒充人工审批；主要包括细点/细线/引脚漏检、正常轮廓/元件及背景热点误报。每图热图独立色标，只用于描述，未调整阈值。
 
-首轮效率记录在 `closeout/efficiency/`，GPU无其他计算进程，但当时存在本项目CPU审计，不能称完全无争用。最终isolated补测另存 `closeout/efficiency_isolated/`；不覆盖首轮原件。当前完成范围与待办只看TASKPLAN。
+[最终收尾回执](closeout/receipt.json)为BASELINE_CLOSEOUT_VERIFIED。[独立计时汇总](closeout/efficiency_summary.csv)覆盖78个class-config、624计时图、156 warm-up；各阶段无其他GPU进程且无本项目CPU审计并行，正式分数误差0。common448 AD K4为65.60ms/图，AC为131.56ms/图；native几何分别为152.79/195.44ms，不混作同分辨率对比。旧六类计时保持历史身份，不称新鲜十二类联合计时。
+
+首轮记录保留 `closeout/efficiency/`，当时有CPU审计并行且模型模块哈希字段沿用旧路径，不能作为最终效率/来源证明；最终 `closeout/efficiency_isolated/` 已修正来源并独立重测。按 `python3 scripts/closeout/summarize.py` 复算本收尾回执。当前状态只看TASKPLAN。
