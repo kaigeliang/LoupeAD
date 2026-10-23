@@ -1,0 +1,88 @@
+{
+  "seed": 29,
+  "rows": 250,
+  "score_max_error": 0.0005154701838634423,
+  "threshold_error": 1.7451781611832473e-05,
+  "decision_mismatches": 0,
+  "numerical_rule": "original_raw_tolerance_propagated_through_normal_IQR",
+  "propagated_audit": {
+    "status": "PASS_PROPAGATED_NUMERICAL_PARITY",
+    "created_unix": 1792765580.1441915,
+    "class_name": "chewinggum",
+    "seed": 29,
+    "rows": 250,
+    "raw_scalar_order": [
+      "native_top10_mean",
+      "rendered_W_max"
+    ],
+    "existing_raw_tolerance": 2e-05,
+    "new_vs_cached_scalar_max_error": [
+      1.0609626770047287e-06,
+      1.952052116394043e-06
+    ],
+    "cached_vs_legacy_scalar_anchor_max_error": [
+      0.0,
+      5.960464477539063e-08
+    ],
+    "raw_budget_including_legacy_anchor": [
+      2e-05,
+      2.0059604644775392e-05
+    ],
+    "old_median": [
+      0.12759294211864472,
+      0.1327483355998993
+    ],
+    "new_median": [
+      0.12759331762790682,
+      0.1327482983469963
+    ],
+    "old_iqr": [
+      0.021917200088500996,
+      0.025358520448207855
+    ],
+    "new_iqr": [
+      0.02191765606403348,
+      0.025358207523822784
+    ],
+    "legacy_P_reconstruction_max_error": 0.0,
+    "new_P_reconstruction_max_error": 0.0,
+    "P_max_error": 0.0005154701838634423,
+    "P_max_tight_bound": 0.0005154701841855866,
+    "P_max_original_raw_budget_bound": 0.04357685100028462,
+    "worst_record": {
+      "image": "chewinggum/Data/Images/Anomaly/050.JPG",
+      "old_P": 22.67284686067482,
+      "new_P": 22.672331390490957,
+      "actual_error": 0.0005154701838634423,
+      "tight_bound": 0.0005154701841855866,
+      "raw_budget_bound": 0.043283138180545994
+    },
+    "thresholds": {
+      "old": 2.818988219110385,
+      "new": 2.819005670891997,
+      "absolute_error": 1.7451781611832473e-05,
+      "raw_budget_bound": 0.008205135676560251
+    },
+    "decision_mismatches": 0,
+    "all_record_bounds_pass": true,
+    "formula": "|z_new-z_old| <= (|x_new-x_old|+|m_new-m_old|)/s_new + |x_old-m_old|*|s_new-s_old|/(s_old*s_new); median<=epsilon and IQR<=2epsilon; max of two z is1-Lipschitz; rank49 is1-Lipschitz.",
+    "raw_budget_formula": "2epsilon/(s_old-2epsilon) + 2epsilon*abs(x_old-m_old)/(s_old*(s_old-2epsilon)), plus exact exported-P reconstruction anchors",
+    "limitations": "Numerical parity audit, not a performance metric. Scalar rawguard complements producer already-passed full native-grid guard. No scientific parameters or scores changed.",
+    "input_hashes": {
+      "score_receipt.json": "adcb9ce07d16a1505bbddde32098f4e476f8594c30f5353d48b5a7639db232e9",
+      "protocol.json": "923d50c08af60cc2375565899ca0cc1e671084eb7e6fc6f8b6915972549ba0d1",
+      "clean_baseline.npz": "c0aa655444ecd2a2e56366f1b91c081a4437ecf0a5253c2acaab3f4dccf1de92",
+      "rawmaps.npy": "7f83921e89005bb955647b53585564439c4a942c3595c8bbe28118f768cff13a",
+      "native_top.npy": "28d6fc8d8760a6c3486ee6c55181f37a0c444c3f2922557f1359b061cad8df16",
+      "index.json": "0300a2ac331030a597d2966f4a119eb7dc868044134e581a6511d8568b11b4b2",
+      "scores.json": "b35741e55fa02e4091b71772045892a9b6573aa8bda0bebdf314a4663e35d185",
+      "parameters.json": "7bcbb09b26d8023c4d7ac0de3ecc60ef46365afb687c060d7aaa17d36f05f5bf"
+    },
+    "script_sha256": "2d6fe7096640e63a78a109d25c049abae76cb776ee1486406d8844dcba27f0f4",
+    "CPU_only": true,
+    "GT_read": false,
+    "metric_results_read": false,
+    "score_or_protocol_mutation": false,
+    "elapsed_seconds": 4.051366152998526
+  }
+}

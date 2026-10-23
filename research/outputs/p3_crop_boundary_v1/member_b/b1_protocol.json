@@ -1,0 +1,156 @@
+{
+  "version": "crop-boundary-b1-v1",
+  "evidence_id": "CBB-B1-PLAN-001",
+  "type": "OUR_HYPOTHESIS",
+  "verification": "UNVERIFIED",
+  "purpose": "capsules detection/map decoupling; CPU reuse of frozen development predictions, then full maps if available",
+  "freeze": "Commit this protocol before computing new B1 comparisons. Historical outcomes were already visible; this is a prospective fixed analysis of previously used development data, not independent preregistration or confirmation.",
+  "class_name": "capsules",
+  "K": 4,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "conditions": [
+    "clean",
+    "dim_070",
+    "bright_130",
+    "shift_12_m8"
+  ],
+  "budget": {
+    "reference_per_seed": 4,
+    "normal_fit": 50,
+    "normal_threshold": 50,
+    "test_unique_images": 160,
+    "test_normal": 60,
+    "test_anomaly": 100,
+    "uses": "Preserve original IDs and clean-only fits and thresholds across stress conditions. Reference budget separately disclosed; no new target normal/abnormal images."
+  },
+  "arms": {
+    "HiFusion": {
+      "detection": "HiFusion",
+      "map": "HiFusion"
+    },
+    "BoundaryWhole": {
+      "detection": "BoundaryWhole",
+      "map": "BoundaryWhole"
+    },
+    "BoundaryDetect_HiMap": {
+      "detection": "BoundaryWhole",
+      "map": "HiFusion"
+    },
+    "W_same_readout": {
+      "detection": "W_same_readout",
+      "map": "W_same_readout"
+    },
+    "LoFusion": {
+      "detection": "LoFusion",
+      "map": "LoFusion"
+    }
+  },
+  "unchanged": {
+    "geometry": "448x448 original-space matched conditions; original frozen W/H/L maps only",
+    "boundary": "g=clip((min(y,x,447-y,447-x)-14)/14,0,1)",
+    "formula": "BoundaryWhole=(1-.5*g)*W/IQR_W+.5*g*H/IQR_H; HiFusion=.5*W/IQR_W+.5*H/IQR_H; LoFusion substitutes L",
+    "score": "max of map top2007-pixel and max, each normalized by its own clean50 normal-fit median/IQR",
+    "image_threshold": "49th sorted clean normal-threshold score of exactly50; strict >",
+    "pixel_threshold": "49th sorted clean normal-threshold map maximum of exactly50; strict >; hybrid uses original HiFusion pixel threshold",
+    "forbidden": [
+      "sweep boundary widths or fusion weights",
+      "select thresholds or parameters using anomaly labels",
+      "move crops and re-encode",
+      "alter frozen evidence or interrupted cache",
+      "treat development cases as independent confirmation"
+    ]
+  },
+  "evaluation": {
+    "unit": "class x seed x condition; report every cell and paired original-image IDs; seed repeats are not independent samples",
+    "image": [
+      "AUROC",
+      "AP",
+      "recall",
+      "FPR",
+      "TP",
+      "FP",
+      "TN",
+      "FN",
+      "fixed threshold",
+      "paired removed/new FP and rescued/lost TP"
+    ],
+    "independent_localization": "Always evaluate original map, irrespective of image detection.",
+    "end_to_end_localization": "If detection score <= fixed image threshold, output no map: thresholded mask is all false and all suppressed pixels tie below every emitted pixel for rank metrics. Include every test image, not only detected anomalies.",
+    "compact_available": [
+      "image metrics for all five arms",
+      "edge GT/TP pixels, edge-image any-hit and all-GT pixel recall for HF, Boundary, hybrid, whole",
+      "independent and end-to-end versions of existing pixel counts",
+      "062.JPG per seed/condition image and edge/all-GT counts"
+    ],
+    "compact_missing": [
+      "LoFusion thresholded pixel counts",
+      "all-arm PixelAP/PixelAUROC/AUPRO",
+      "full connected-region any-hit/coverage",
+      "normal and anomalous-background false-positive pixel burden"
+    ],
+    "full_map_metrics": [
+      "PixelAP",
+      "PixelAUROC",
+      "AUPRO@0.05",
+      "AUPRO@0.30",
+      "8-connected component any-hit/mean coverage",
+      "edge-only GT pixel recall and edge-image any-hit",
+      "normal-image FP pixels per pixel and per image",
+      "anomalous background FP per pixel"
+    ],
+    "histograms": {
+      "bins": [
+        65536,
+        131072
+      ],
+      "max_absolute_metric_difference": 0.001,
+      "policy": "Retain both estimates; failed sensitivity blocks metric qualification, never select favorable bins."
+    },
+    "edge": "Fixed outer28px, exactly legacy band d<28; do not label entire image as edge on failure.",
+    "sentinel": "capsules/Data/Images/Anomaly/062.JPG; all seeds/conditions, especially seed17 shift; cannot use this case to tune."
+  },
+  "acceptance": {
+    "scope": "Conservative CPU screening only; passing does not establish general effectiveness or independent confirmation.",
+    "identity": "Hybrid detection exactly matches BoundaryWhole; ungated map/counts exactly match HiFusion. Any mismatch is implementation failure.",
+    "fpr": "All cells hybrid FPR <= HF; shift mean FPR strictly lower than HF. Report comparison with whole and Lo separately.",
+    "detection_cost": "Report lost/rescued anomalies versus HF, whole and Lo in every cell. Any cell hybrid recall below either whole or Lo prevents promotion.",
+    "localization": "Every cell hybrid end-to-end edge pixel recall and edge-image any-hit must be at least HF; ungated equality alone cannot pass.",
+    "complete_gate": "All five arms require complete full-map metrics and normal FP pixel burden, independent and end-to-end. Missing any required artifact => INCOMPLETE/BLOCKED, never PASS.",
+    "strong_controls": "Full-map end-to-end PixelAP/AUPRO@0.05 must be no worse than both whole and Lo for every cell; report normal FP burden against both. Any known failure remains a failure if other metrics are blocked.",
+    "sentinel": "If HF localized 062 edge in a cell, hybrid must still emit and hit that edge for a protection claim; disclose all failures.",
+    "no_retuning": "Negative gates remain negative; no new search or gate relaxation on these outcomes."
+  },
+  "artifact_policy": {
+    "compact": "Verify SHA256 of every Git input against input_sha256 before reading; full 12-cell score matrix required.",
+    "legacy_maps": "Optional --maps-root must contain original groups/capsules_s*/rawmaps.npy and evaluation/masks.npz with frozen SHA256. Partial/interrupted data rejected.",
+    "rebuilt_maps": "Different hashes require a separately frozen adapter/identity receipt with normal parity and actual new hashes. This evaluator does not silently bless changed hashes.",
+    "output": "New empty directory only; no writes into evidence; machine result receipts carry protocol/source/input hashes and missing metrics."
+  },
+  "input_sha256": {
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluate.py": "0864df34b31c259c19958e30e4916efe695914838078b796a19a2cc356f01234",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/protocol.json": "8286675a76c49506f572848194ae6cc8f09ed675adef497916631c92eb7532e9",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluationinput_seal.json": "8017528aba4a2269753b0dc722fe9a109bc0e58e2c7a1fcc110fbf210b05b8d5",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluation/index.json": "234a54e3796511011999ff47a01347b0878acf23c7c3aca34efd90140294a75a",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_boundary_foreground_v1/capsules.py": "d3cc6ff7474ca5f1f0e83530edcdbe582d8bcb4107e709cf81f885d1fe0f4542",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_boundary_foreground_v1/map_results/capsules_predictions.csv": "42b5dcd577c78903a93948cfb3bf8cfd166b799e274bf9f410e46867120d4a22",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_boundary_foreground_v1/map_results/capsules_parameters.json": "0019ce4bbe64b93e21e4b58524ff5388d41841ab1255f82229c728b689df828a",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_boundary_foreground_v1/map_results/capsules_plan.json": "b3dde22adf3fb210b355627c6e49b62276fd867603572dccf1da6fbd110e124b",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_boundary_foreground_v1/map_results/capsules_receipt.json": "e7cc4e78797ae3a3d725dafb73c7735c6d271420b41e3ba281cb4c44aac8eb57",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s17/index.json": "20d838dda408ea1cebd0d4b12126aa8354bd906340c74fbae53749e32c928f2a",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s17/scores.json": "1ff4182bafe8d047abff4bf0b57f3776916b8ea6d389ac2d6511e192c0af5e79",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s17/parameters.json": "e061dff1e0155691791cf2c44aef25d732c8bb19a992c9cccadd0e07056468aa",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s17/score_receipt.json": "2e69dd0bdf943782525a91a7a0faf1cc4d0afa55514d80f6d0507272c2f87209",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s29/index.json": "e1257242bcd4a748a4bd9b7d26dd36e0d32c5557cadb3b1f8689521cde524098",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s29/scores.json": "fb407716da6c2fed7c357016758dca6f9c4cfb40b3262b7d70256f58eeb0e6bf",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s29/parameters.json": "735f6cc9e3583c2f0dd0bb8315b651e48316573c427d6c18d5e4e70b6175bb05",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s29/score_receipt.json": "3c76545ef08bd1a8528c36b8c1376dcc21b9c29d957eec415499f5c0ff3400b4",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s43/index.json": "566f1112b0926e4ab974c5040b82d1ab991235430920591fc327effe570c900f",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s43/scores.json": "9f648365c2122b3a399d4eb8a535614743dc29381e76bcd513f7b3eff698e60c",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s43/parameters.json": "0c71f8c37fb05e9af2aa8d0f64e446ebc79eccc774cddc2d16a18aeeedc79cfd",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/groups/capsules_s43/score_receipt.json": "cf61c605a425f14d012486beb1d7939b06f20fef3e751f77fd57ecb6a6c700fe"
+  }
+}

@@ -5,7 +5,7 @@
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
 | P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
-| 原图裁块与边界/前景CPU探索 | 六类提升伴误报；两类误报下降但边缘定位受损，非联合升级；完整证据与B交接 | [本轮入口](p3_crop_boundary_v1/README.md) |
+| 原图裁块与边界/前景研究 | server-v2 缓存及完整定位证据已交付；B1 仍 NO_GO，B2 仅通过正常 development 几何门槛，真实 coverage/检测效果未验证 | [本轮入口](p3_crop_boundary_v1/README.md) |
 
 <details>
 <summary>已结束实验与延后方案（含完整负结果，按需展开）</summary>
