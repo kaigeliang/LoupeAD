@@ -7,7 +7,7 @@
 | 工作 | 状态 | 下一步 |
 |---|---|---|
 | VisA 十二类数据/协议 | PR #3 已审查合入；CPU 数据与 P1/P2 分区通过 | [数据审计入口](research/course/visa12_v1/README.md)：正式 P1/P2 runner 已接入下行基线任务；P3 来源/近重复组资格未通过 |
-| VisA 新增六类 P1/P2 | RUNNING；[Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，PID `839626`，源码 `43b8a2d`；独立数据/权重及AD/AC四轨normal-only parity已通过；正式矩阵已启动，后续CPU评价与旧六类数值复核自动串行；[启动快照](research/outputs/course_p1p2_visa12_v1/launch_receipt.json) |
+| VisA 新增六类 P1/P2 | RUNNING；实现与恢复修复已由 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 合入 dev | B：用户已复核并授权开始；[执行入口](research/outputs/course_p1p2_visa12_v1/README.md)，PID `839626`，源码 `43b8a2d`；独立数据/权重及AD/AC四轨normal-only parity已通过；正式矩阵已启动，后续CPU评价与旧六类数值复核自动串行；[启动快照](research/outputs/course_p1p2_visa12_v1/launch_receipt.json) |
 | VisA 十二类 P3 共同比较协议 | PR #1 已审查合入；候选/执行接口未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：承接已核验清单，补齐来源组资格、候选与执行条件 |
 | 参考稳定性与小缺陷方向 | PR #2 已审查合入；新候选未运行 | [研究入口](docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)：继续在此记录机制取舍，不新建重复方案 |
 | 本线程 BNET 候选 | DISCUSSION_ONLY / NOT_RUN | 聊天提出的假设，尚未实现/冻结；候选取舍应纳入已有研究入口，不另铺一套计划文档 |
@@ -18,19 +18,19 @@
 
 ## 分支与待审 PR
 
-2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 的两项恢复缺陷已修复，30 项 CPU 测试通过，待按用户授权合入；实验仍运行中。操作前仍需查询实时状态。
+2026-10-23 核验：PR #1/#2/#3 均已合并，对应任务分支已清理；新增基线 [PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) 已按用户授权合入 dev（merge `d7c7782`，恢复修复 `5d3c021`，30 项 CPU 测试通过）；实验仍运行中，完整结果尚未交付。操作前仍需查询实时状态。
 
 | 分支 | 用途 / 当前证据 | 下一步 |
 |---|---|---|
 | `main` | 稳定里程碑 `e46d168`，未修改 | 日常看 dev；稳定验收后再走 dev → main PR |
-| `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断与 #3 数据审计 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
-| `exp/visa12-baselines` | B：[Draft PR #4](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/4) → dev；源码 `43b8a2d` 已启动 | A 按用户授权集成恢复修复；服务器保持 `43b8a2d` 不更新，运行完成后再交付结果 |
+| `dev` | 最新集成，含 DPM 完整 S0 负结果、#1 共同比较协议、#2 研究诊断、#3 数据审计及 #4 基线实现/恢复修复 | 候选与数据交付仍需各自冻结，合入文档不等于实验完成 |
+| `exp/visa12-baselines` | B 的实验仍在运行；PR #4 已合入，远端分支保留供后续结果交付 | 服务器保持 `43b8a2d` 不更新；完整结果另行核验交付，负责人不再使用后清理分支 |
 
 [PR #1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/1) 和 [PR #2](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/2) 已按用户授权由 Codex 审查并以 merge commit 合入，分别为 `1fda50f` / `d217be9`；这不冒充第二位成员的人工审批。两条对应任务分支已清理，原 tip、审查范围与恢复依据见[合入记录](research/archive/pr12_merge_review.json)。参考研究工作目录中的忽略缓存保留于原路径，目录转为 detached HEAD，不属于活动分支。
 
 [PR #3](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/3) 合并提交 `219b3b1`；接受范围、预算修正和恢复依据见[核验记录](research/course/visa12_v1/review_receipt.json)。对应远端及服务器本地任务分支已删除，服务器独立目录 detached 于成员 B 完整交付 `96f360a`，保留审计原件与日志。
 
-本轮 B 从 `83dca308` 建立 `exp/visa12-baselines`，服务器新目录 `~/projects/aiaa3201-member-b-baselines`。RTX A6000启动前未见计算进程；本轮已获用户明确运行授权。
+本轮 B 从 `83dca308` 建立 `exp/visa12-baselines`，服务器新目录 `~/projects/aiaa3201-member-b-baselines`。RTX A6000启动前未见计算进程；本轮已获用户明确运行授权。PR #4 合并只接受实现与核验回执，不代表实验完成；本次 Codex 按用户授权修复、自检并集成，不冒充成员 B 的独立人工审批。
 
 长期保留 main/dev；`exp/visa12-p3`、`data/mvtec-ad2-prep`、`docs/report-integration` 仅为后续建议命名。
 
