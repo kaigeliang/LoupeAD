@@ -1,0 +1,689 @@
+{
+  "evidence_id": "V12-CHECK-001",
+  "evidence_type": "OUR_EXPERIMENT",
+  "verification_status": "VERIFIED",
+  "scope": "CPU loader and metadata only; no model parity or metrics",
+  "timestamp_utc": "2026-10-23T11:04:42.973123+00:00",
+  "elapsed_seconds": 3.581550924020121,
+  "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "audit_sha256": "f2aaa32017c4040cc258ce676f19108000aa248efc94cbff628d1fe027890b5c",
+  "audit_integrity_status": "VERIFIED",
+  "official_source_commit": "2a692ab575001cbde74d402d897a7286086c6199",
+  "official_source_hash_checks": {
+    ".DS_Store": true,
+    "CODE_OF_CONDUCT.md": true,
+    "CONTRIBUTING.md": true,
+    "LICENSE": true,
+    "LICENSE-DATASET": true,
+    "NOTICE": true,
+    "README.md": true,
+    "split_csv/1cls.csv": true,
+    "split_csv/2cls_fewshot.csv": true,
+    "split_csv/2cls_highshot.csv": true,
+    "utils/id2class.py": true,
+    "utils/metrics.py": true,
+    "utils/prepare_data.py": true
+  },
+  "old_six_class_specs_exact": true,
+  "smoke_samples": [
+    {
+      "sample_id": "1711c0eb00a0a1c1d756",
+      "image": "candle/Data/Images/Normal/0000.JPG",
+      "label": 0,
+      "original_wh": [
+        1284,
+        1168
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          490,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "72b53ba5b1d177c618f1",
+      "image": "candle/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1284,
+        1168
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          490,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "d5b94e6434b3a4324696",
+      "image": "capsules/Data/Images/Normal/000.JPG",
+      "label": 0,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "e02c1521fb47fc00b1e6",
+      "image": "capsules/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "3e55591c05c6876ac40d",
+      "image": "cashew/Data/Images/Normal/000.JPG",
+      "label": 0,
+      "original_wh": [
+        1274,
+        1176
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          476,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "9c9f7426bde00dbfd611",
+      "image": "cashew/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1274,
+        1176
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          476,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "9f403110c5a11b553274",
+      "image": "chewinggum/Data/Images/Normal/000.JPG",
+      "label": 0,
+      "original_wh": [
+        1342,
+        1118
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          532,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "0f32cf389d2c1920c7fd",
+      "image": "chewinggum/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1342,
+        1118
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          532,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "e8118fcb474ca5ac32be",
+      "image": "fryum/Data/Images/Normal/003.JPG",
+      "label": 0,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "5b0b68c6fc3932be58ae",
+      "image": "fryum/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "bb01992824cacb18b70f",
+      "image": "pipe_fryum/Data/Images/Normal/000.JPG",
+      "label": 0,
+      "original_wh": [
+        1300,
+        1154
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          504,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "cde71abffe5c2b3722d0",
+      "image": "pipe_fryum/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1300,
+        1154
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          504,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "ccb7a676af8d91c68b5d",
+      "image": "macaroni1/Data/Images/Normal/0000.JPG",
+      "label": 0,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "a76c6502f50009ba4380",
+      "image": "macaroni1/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "ce0727f7dc47c16e555a",
+      "image": "macaroni2/Data/Images/Normal/0000.JPG",
+      "label": 0,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "5c0e252b4b71d1f7539b",
+      "image": "macaroni2/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1500,
+        1000
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          672,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "a42acb5b328a5b48aa2b",
+      "image": "pcb1/Data/Images/Normal/0000.JPG",
+      "label": 0,
+      "original_wh": [
+        1404,
+        1070
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          574,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "c412cefba189667017e1",
+      "image": "pcb1/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1404,
+        1070
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          574,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "59ddecf7a25dec9d5961",
+      "image": "pcb2/Data/Images/Normal/0000.JPG",
+      "label": 0,
+      "original_wh": [
+        1404,
+        1070
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          574,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "cd9f75210c2de162ee6e",
+      "image": "pcb2/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1404,
+        1070
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          574,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "8e9237addaf28eab4b15",
+      "image": "pcb3/Data/Images/Normal/0000.JPG",
+      "label": 0,
+      "original_wh": [
+        1562,
+        960
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          728,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "676528f90912fc6ff009",
+      "image": "pcb3/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1562,
+        960
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          728,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "cca9b877b8969006d920",
+      "image": "pcb4/Data/Images/Normal/0000.JPG",
+      "label": 0,
+      "original_wh": [
+        1358,
+        1104
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          546,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    },
+    {
+      "sample_id": "44568dade456c9941b3f",
+      "image": "pcb4/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "original_wh": [
+        1358,
+        1104
+      ],
+      "geometry_wh": {
+        "common448": [
+          448,
+          448
+        ],
+        "native_ad448": [
+          546,
+          448
+        ],
+        "native_ac518": [
+          518,
+          518
+        ]
+      },
+      "mask_eval_wh": [
+        448,
+        448
+      ]
+    }
+  ],
+  "failure_guards": {
+    "wrong_hash": true,
+    "unsafe_path": true,
+    "missing_anomaly_mask": true,
+    "unknown_label": true,
+    "unknown_geometry": true
+  },
+  "code_sha256": {
+    "loader.py": "47dee9aae781fac98caebb3884bdb5160ddbcd16e7fa51085c23d3ff0fae14a1",
+    "checks.py": "7816c626a27942c3a396eff737fcfd8070587ffa1e9651ec828a40d59291bc23"
+  }
+}
