@@ -1,0 +1,118 @@
+{
+  "checked_on": "2026-10-24",
+  "paper": {
+    "title": "Beyond Benchmark Scores: An Analysis of Resolution, Spatial Structure, Illumination, and Seed Sensitivity in Training-Free Industrial Anomaly Localization on MVTec AD 2",
+    "doi": "10.1109/ACCESS.2026.3735579",
+    "document_number": "11701006",
+    "authors_crossref": [
+      "Vinh Phong VO",
+      "Lenh Phan Cong Pham",
+      "Thai Duy Pham",
+      "Phat Ngoc Nguyen"
+    ],
+    "venue": "IEEE Access",
+    "volume": "14",
+    "pages": "145972-145991",
+    "publisher_page_date": "2026-09-21",
+    "date_field": "Date of Publication",
+    "online_first_date": null,
+    "crossref_date_granularity": "2026 only; no published-online field",
+    "version": "Crossref link marked vor; indexed publisher HTML; PDF version/hash not acquired",
+    "license_crossref": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "primary_sources": {
+    "publisher_document": "https://ieeexplore.ieee.org/document/11701006/",
+    "publisher_abstract": "https://ieeexplore.ieee.org/abstract/document/11701006/",
+    "publisher_indexed_text": "https://xplorestaging.ieee.org/document/11701006/",
+    "doi": "https://doi.org/10.1109/ACCESS.2026.3735579",
+    "crossref_metadata": "https://api.crossref.org/works/10.1109/ACCESS.2026.3735579",
+    "crossref_disclosed_pdf": "http://xplorestaging.ieee.org/ielx8/6287639/11323511/11701006.pdf?arnumber=11701006"
+  },
+  "acquisition": {
+    "status": "partial_primary_text_only; fulltext_access_not_completed",
+    "full_paper_read": false,
+    "pdf_acquired": false,
+    "figures_visually_checked": false,
+    "reproduction_run": false,
+    "pdf_skill_used": false,
+    "pdf_skill_reason": "No PDF acquired; no visual figure/table interpretation attempted.",
+    "reading_scope": "Publisher search-index paragraphs: abstract; III-D/E/F/I/J/K; IV-B targeted tiling; positional/aggregation/illumination/seed diagnostics; VI-C discussion; VII limitations; Data and Code Availability. Some passages read in preceding turn, then key matching/limitations/availability passages rechecked in current turn. Not continuous full-text reading.",
+    "access_attempts": [
+      {
+        "route": "Crossref public API",
+        "result": "HTTP 200; title, authors, venue metadata, CC-BY license and original VOR PDF URL obtained"
+      },
+      {
+        "route": "IEEE document via direct HTTP",
+        "result": "HTTP 202, text/html, zero bytes"
+      },
+      {
+        "route": "IEEE abstract via direct HTTP",
+        "result": "HTTP 418"
+      },
+      {
+        "route": "Original PDF URL disclosed by Crossref, HTTP and HTTPS",
+        "result": "Both HTTP 418; no PDF bytes"
+      },
+      {
+        "route": "web open DOI, original document and disclosed PDF",
+        "result": "Tool reported inaccessible"
+      },
+      {
+        "route": "Chrome normal public document navigation",
+        "result": "Blank initial page; DOM inspection timed out; no PDF control or article body verified"
+      },
+      {
+        "route": "Exact-title, DOI and author searches for legal public version",
+        "result": "Publisher indexed text found; no author-deposited full version verified within bounded search"
+      }
+    ],
+    "boundary": "No login, paywall, CAPTCHA, proxy or access-control bypass. No email sent. No repo edits or GPU work."
+  },
+  "verified_controls_from_primary_indexed_excerpts": [
+    {
+      "section": "IV-B",
+      "control": "448-pixel crops, stride 224; targeted twofold tiling on can; not a primary-method row."
+    },
+    {
+      "section": "III-D; VI-C",
+      "control": "Same-position matching and a fixed-96-reference radius-one diagnostic."
+    },
+    {
+      "section": "III-E/F/I; VI-C",
+      "control": "Max/top-k aggregation, normal-only split-conformal and frozen-score alpha sensitivity."
+    },
+    {
+      "section": "III-K; VII",
+      "control": "Paired illumination and targeted seed diagnostics; no shift coverage guarantee."
+    }
+  ],
+  "remaining_unknowns": [
+    "Matched-information Hi/Lo and spatial shuffle not verified in excerpts; absence is not established.",
+    "Full tiling preprocessing, stitching, support IDs and implementation parity unverified."
+  ],
+  "code_availability": {
+    "location": "Data and Code Availability",
+    "reported_status": "Code unreleased; evidence archive available from corresponding author on request.",
+    "archive_label": "Access-2026-41047-R3-Evidence-v1.0",
+    "accessed_archive": false,
+    "reproduction_unknowns": [
+      "exact tiling preprocessing and stitching",
+      "normal split identities and support overlap",
+      "matching indices and retained grids",
+      "implementation parity with our pipeline"
+    ]
+  },
+  "decision": {
+    "novelty_status": "unresolved; substantial overlap already established",
+    "can_claim": "本轮获得官方元数据及较多primary索引正文，确认多个控制轴已有直接近邻。",
+    "cannot_claim": [
+      "已阅读全文或检视PDF图表",
+      "论文没有Hi/Lo或空间shuffle控制",
+      "Hi/Lo相近已经证明context或coordinate机制",
+      "简单crop、normal calibration或shift审计本身具有CVPR新颖性"
+    ],
+    "next_reviewable_step": "先写逐变量干预表和可否证预期，作为机制实验协议；保留该论文全文核验为新颖性判断的未关闭项。"
+  },
+  "classification": "AUTHOR_RESULT_SOURCE_SUPPORTED_PARTIAL_READING; not independent reproduction or novelty certification"
+}

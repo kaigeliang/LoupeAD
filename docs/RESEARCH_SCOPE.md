@@ -74,6 +74,8 @@ ReMP-AD 与最新论文对照属于研究比较范围，不能擅自升级为课
 
 术语分开使用：nuisance invariance检查配对扰动前后的分数/地图；ranking检查AUROC/AP；alarm-threshold calibration确定正常误报预算下的阈值；probability calibration才涉及缺陷概率。仅正常样本不能直接识别未知异常发生率及分布，conformal p-value不是缺陷概率。
 
+进一步核对[IEEE原始索引正文](https://xplorestaging.ieee.org/document/11701006/)后，重叠还包括§IV-B的448-pixel crop/224-stride twofold tiling、§III-D/VI-C的位置匹配与固定96-reference的radius-one诊断，以及聚合/阈值、光照和seed控制。因此，切块或位置候选约束本身不能作为差异。Crossref提供的正式PDF也返回418，网页正文未成功载入；实际阅读仍是分散索引正文，未看PDF图表，Hi/Lo等控制的缺席尚未确认。获取尝试、已读范围和未知项见[近邻复核记录](../research/outputs/cvpr_feasibility_v1/nearest_work_review.json)。
+
 ## 5. 竞争解释与最小对照
 
 三类解释可以同时存在。“机制未得到支持”和“简单方法已经足够、无需复杂新方法”是不同结论。
@@ -118,6 +120,21 @@ python3 scripts/research/audit_cvpr_feasibility.py --root . --output cache/cvpr_
 
 高/低细节×固定/移动crop的2×2只作为前述检查后的条件性实验；不一次混入全部因素，也不预设统一修复方法。
 
+**源码核查后的干预拆分（CODE_OBSERVATION）：** [crop6 producer](../research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/run.py)的`make_banks/maps_from_query`规定W bank为32,768条，Hi/Lo各131,072条；crop/rotation tokens被flatten到各自全局池。[matching](../research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/pilot_core.py)是精确max-cosine，不按crop编号或相同坐标限制候选。因此我们的crop与近邻的same-position matching并不等价，也不能从此差别直接主张创新。
+
+| 比较/干预 | 实际控制与仍有的混杂 | 可判定范围 |
+|---|---|---|
+| 既有Hi/Lo | 同窗口、视图数与bank条目数；query和reference同时改变重采样流程，包含插值、aliasing和边界效应 | 可分析该重采样联合干预；不是纯频率或纯context因果实验，相近均值不证明等价 |
+| 既有W→Lo | Lo没有重新取得更多原始细节，但目标放大、4倍query token/4倍bank、上下文和位置编码都变化 | 是系统比较；不能只把收益归因于context |
+| 冻结features后的bank重复/重排 | 相同embeddings、精确max、无随机截断或索引后处理 | 分数应不变，计算/显存可能变化；是实现零效应对照 |
+| 同一parent pool的nested distinct subsets | query/features固定，仅reference候选覆盖变化；记录每图/rotation/crop/坐标身份 | superset使固定query距离不增，但独立校准后FPR/Recall/AUROC不保证单调；不同来源bank即使同条目数也不隔离context |
+| 固定features下的空间候选规则 | 记录每个query的候选数与组成，区分原图/crop内/rotation后坐标 | 只解释具体检索规则，不能解释backbone位置编码；不得借此重启已停止RHPM/RDR |
+| 新的backbone context干预 | 必须明确保持目标像素、采样网格、位置与检索池，具体改变哪部分周围信息；还需说明替换/遮挡引入的分布变化 | 冻结features不能回答，须另定编码实验；当前仅设计，不启动模型 |
+
+同条目数不代表同预算：分别记录编码、query数Q、bank数N、维度D、约QND距离计算、拼图和融合。下一项真实机制比较应从固定features的检索控制开始；旧map/score不能逆推出embedding或重建候选匹配证据。上述是解释和准备顺序，尚非参数齐全的GPU协议。
+
+[本地缓存元数据检查](../research/outputs/cvpr_feasibility_v1/feature_cache_availability.json)核查三个工作目录及既有manifest/源码，没有找到可认证的完整crop6 W/H/L query/reference embedding包；producer主要保存maps、scores和feature/bank哈希，哈希不等于特征文件。历史AF whole/parity路径不在这些本地目录，也不能替代同条件crop特征；远端未检查。实际检索对照依赖原features的取得与核验，或另定重新编码计划，当前不能冒充“已有缓存可直接CPU完成”。
+
 ### 5.3 后续机制实验的设计约束
 
 - 首轮只在已暴露development上做机制辨别，先支持一个主解释；不直接启动十二类×多模型×多候选的搜索。
@@ -148,6 +165,31 @@ python3 scripts/research/audit_cvpr_feasibility.py --root . --output cache/cvpr_
 python3 scripts/research/audit_normal_geometry.py --source-root /absolute/pinned-source --normal-root /absolute/normal-rgb --output /absolute/fresh-audit.json
 ```
 
+#### 5.4.1 出界归因与外框复核
+
+[解析脚本](../scripts/research/diagnose_normal_oob.py)和[出界回执](../research/outputs/cvpr_feasibility_v1/normal_oob_diagnosis.json)进一步检查全部496条v2正常记录。62张原图均为1342×1118，原窗口规则给出448画布上的可接受中心范围：`x∈[188.856930,259.143070)`、`y∈[156.828265,291.171735)`。边界由有理数与ties-to-even推导；全部实际记录另与源代码浮点公式逐行核对，不能据此保证任意边界附近浮点输入绝无ULP翻转。
+
+| 图像 / 角色 | 原v2出界观察 | 超出量（native pixels） |
+|---|---|---|
+| 032 / fit | clean、dim；bright；shift | bottom 27；26；7 |
+| 271 / reference | shift | right 12 |
+| 406 / internal validation | clean、dim；bright | bottom 15；14；shift向上移动后恢复接受 |
+
+共8条观察、3张图。将每图clean记录center加上精确native-rounded位移、亮度条件保持clean center，假设**没有额外locator漂移**，这8条OOB成员仍完全相同。271的clean横向余量仅8.205741 canvas px，而stress为+12.017884 px；实际额外横向漂移仅0.001290 px，理想和实际都越界12 native px。当前拒绝无须用扰动诱发的附加漂移解释；clean中心的绝对定位误差未验证。v1→v2扩大间距提高safe-support宽高，也收窄可接受中心域；这是该固定对称grid的取舍，不证明所有裁块都不可行。
+
+![正常中心和允许区域的解析诊断](../research/outputs/cvpr_feasibility_v1/normal_oob_diagnosis.png)
+
+图中圆点是记录clean中心，三角是shift中心；右图对比271的理想与记录位移。区域表示允许的**中心位置**，不是产品mask。绘图只用回执数字，源码为[plot_normal_oob.py](../scripts/research/plot_normal_oob.py)。
+
+独立Codex代理实际查看8张既有sheet和5张原图，得到[逐图视觉记录](../research/outputs/cvpr_feasibility_v1/envelope_visual_review.json)：**338上部产品本体明确漏在框外；401疑似小幅漏包；271右下边界过紧、不能认证；其余59张仅“未见明显粗漏”**。主代理另查看338/401原图及对应sheet作交叉核对。不能把这次model review称为人工gold、像素轮廓或99%覆盖验收；没有修改旧框或推导新的真实产品coverage。视觉代理读取源TASKPLAN时接触过后续状态摘要文字，已登记暴露；未读取后续结果文件、异常图或threshold图，本轮不称盲审或独立确认。
+
+因此，原外框仅可保留为历史几何代理。**旧数值复算PASS仍成立，保守外框语义资格未通过，moving v1/v2的NO_GO仍成立。** 修正框也不会自动消除已由记录center决定的OOB。
+
+```sh
+python3 scripts/research/diagnose_normal_oob.py --prior-audit research/outputs/cvpr_feasibility_v1/normal_geometry_audit.json --source-root /absolute/pinned-source --normal-root /absolute/normal-rgb --output /absolute/fresh-oob.json
+uv run --with matplotlib==3.11.2 python scripts/research/plot_normal_oob.py --diagnosis /absolute/fresh-oob.json --output /absolute/fresh-oob.png
+```
+
 ### 5.5 校准预算与必要零效应对照
 
 设独立正常校准数为n，阈值为第`k=ceil((n+1)(1−alpha))`个升序分数，报警严格使用`>`。连续iid分数下，marginal tail为`(n+1−k)/(n+1)`；对校准集重复抽样，真实条件FPR不超过alpha的概率为`P(Binomial(n,alpha)≥n−k+1)`。两者不是同一保证；ties使strict规则保守。公式依据[order-statistic原文§3.4](https://arxiv.org/html/2608.15090v1#S3.SS4)及上述conformal工作。
@@ -171,7 +213,7 @@ python3 scripts/research/audit_calibration_budget.py --output /absolute/fresh-ca
 
 [cpu_qualification_protocol.json](../research/outputs/cvpr_feasibility_v1/cpu_qualification_protocol.json)固定本轮审计的输入哈希、角色、检查和失败边界，因需要机器复现而独立保存。它是**回顾性审计规格**，不是事前注册或可执行GPU方法协议。正常几何复算通过与方法NO_GO同时成立。
 
-下一阶段先补外框的独立视觉/语义质检，并解释原v2位移reference出界；完整核对IEEE近邻工作的具体控制后，再决定是否保留坐标主线。若保留，任何修改都另冻结版本，先通过原正常几何门槛及preflight/runner规则一致性，再填齐下节方法字段；不放宽旧门槛、不扫描旧候选。无法建立差异或通过资格时，停止moving路线，将现有受控诊断用于课程分析。
+后续出界归因和视觉复核已见§5.4.1；以原资格规格为基准的追加证据与取舍记录见[followup回执](../research/outputs/cvpr_feasibility_v1/followup_review_receipt.json)，不回写旧回执。**本研究不再把当前moving-v2作为待晋级的CVPR主候选**：固定记录clean中心和原grid，仅消除扰动诱发的附加定位漂移仍不能消除这8条OOB；已有外框也不足以认证产品覆盖。不放宽旧门槛或接着扫描offset。课程可如实使用这项几何取舍和失败分析。静态Hi/Lo保留为待解释现象，按§5.2先分离检索池和重采样因素；未来另立坐标方法须有独立理由与新冻结协议，不能由此自动恢复。IEEE全文/实现未取得，新颖性仍未关闭；其他任务运行由原任务管理，本轮不干预。
 
 其他分支的50-fit+203-threshold EA校准计划使用额外153张历史AE normal，属于另一预算。本审计不借用其数据、不读取后续异常结果，不把它当作K4+100条件的证据；实时运行由原任务管理。
 

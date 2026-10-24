@@ -38,6 +38,8 @@
 
 继续检查后，宽泛的normal-only校准和分辨率/空间/光照诊断已有近邻工作，因此将命题收窄到冻结校准、无target adaptation时的crop上下文/坐标机制，仍待验证新颖性。复用其他分支的正常外框与moving v1/v2做独立CPU审计，不另起不兼容几何；保留NO_GO，模型审阅外框不升级为人工GT。有限样本数学预算与额外203-normal EA实验分开，不能借数据扩量或边际误报保证证明当前固定系统的shift鲁棒性。
 
+追加正常视觉复核发现产品漏出既有外框；固定记录clean中心和原grid时，全部v2出界在没有额外locator漂移的反事实下仍发生，clean中心绝对误差未验证。因此本研究不再将当前moving-v2作为待晋级CVPR主候选，不放宽门槛或修框后重写旧结论。保留静态Hi/Lo现象，先分离重采样和检索池因素；本地缺完整对应features，map/score不能代替新候选匹配。其他任务的源码/运行不受此研究取舍影响。
+
 ## 历史恢复
 
 - D050 及更早决策：[原 DECISIONS](../research/archive/20261023-doc-navigation/DECISIONS.before.md)，按 D 编号搜索。
