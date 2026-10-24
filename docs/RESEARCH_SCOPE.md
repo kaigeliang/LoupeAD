@@ -175,6 +175,19 @@ python3 scripts/research/test_crop_feature_controls.py --receipt /absolute/fresh
 python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /absolute/recovered/bundle.json --output /absolute/fresh-check.json
 ```
 
+
+#### 5.2.2 正常特征导出与12臂执行
+
+本轮用户另行授权在CPU检查后共享GPU执行，旧准备协议与旧NOT_RUN回执保留其历史身份。[export execution](../research/outputs/feature_controls_normal_v1/export_execution.json)独立绑定新producer/runtime、源文件、GPU UUID、共享授权和阶段限时；新编码统一标为`separately_authorized_new_encoding`，不能称为找回旧H/L缓存。实际状态只维护在TASKPLAN，阶段事实以新回执为准。
+
+[exporter](../scripts/research/export_crop_features.py)分为`preflight`、`parity`、`export`三个独立进程。CPU检查671张正常RGB及600张clean keep身份/内容、权重与198份vendor源码；12张whole归一化特征须在绝对误差2e-5内复现，之后才导出H/L。输出未压缩FP32数组、逐view hash、native/canvas crop坐标、rotation逆变换、keep来源与file/payload hash。编码使用冻结DINOv2 ViT-S/14，FP32无AMP/TF32；batch4、allocator最多6GiB、2 CPU threads。preflight/parity/export限时分别1800/900/7200秒，失败保存回执及partial输出，不自动继续/重跑。
+
+[历史来源seal](../research/outputs/feature_controls_normal_v1/history_source_seal.json)在新编码前固定每类首个fit/threshold正常ID、3seeds、H/L共72maps。[CPU提取器](../scripts/research/prepare_crop_feature_history.py)先认证TAI全部18组rawmap容器hash，再只解码这些正常行；[提取回执](../research/outputs/feature_controls_normal_v1/history_preparation_receipt.json)记录完整性与转移。kliang共享rawmap仅3/18完整，不能代替原始来源，原副本保持不动。
+
+12臂runner沿用§5.2.1的token身份、分层nested subsets、exact max-cosine、未融合stitch读出与分臂校准；完整容量HH/LL须对72张旧正常map通过绝对误差2e-5 gate。真实后端另以各class×seed×bank H/L首张fit正常图的固定64个query tokens，比较N32768原bank、reverse与4份重复bank，共36组；误差不得超过2e-6。这些小型零效应控制不增加主矩阵臂数。后续完整矩阵应有21600个query×seed×arm标量行及216个校准组；只解释正常响应、重采样和候选覆盖，不输出Recall/AUROC或泛化FPR。
+
+[资源检查](../research/outputs/feature_controls_normal_v1/resource_preflight.json)选用kliang-server A6000，已有其他计算进程，运行时间须披露并发，不能作独占效率benchmark。只读使用shared source；所有新feature/maps/logs留在独立`runs/cvpr_feature_controls_normal_v1_20261024`目录，大数组不进入Git。阶段失败不放宽容差、扩类、加入异常或改动旧报告。
+
 ### 5.3 后续机制实验的设计约束
 
 - 首轮只在已暴露development上做机制辨别，先支持一个主解释；不直接启动十二类×多模型×多候选的搜索。

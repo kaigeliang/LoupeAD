@@ -47,3 +47,5 @@
 - D050 及更早决策：[原 DECISIONS](../research/archive/20261023-doc-navigation/DECISIONS.before.md)，按 D 编号搜索。
 - D050 完整授权/检查点及上一轮入口：[此前 Git 恢复记录](../research/archive/20261023-doc-navigation/convergence_recovery.json)。
 - 本次精简前原文、已退出目录的两份文件、基准 commit/blob/SHA256：[本次 Git 恢复记录](../research/archive/20261023-doc-navigation/structure_recovery.json)。在独立目录恢复，不覆盖当前工作；历史权限不是新实验授权。
+
+用户本轮明确要求补齐Hi/Lo导出及12臂runner，先CPU检查，随后可直接共享现有GPU而无需等待当前进程完成；替代上一轮“GPU未授权”的执行边界。固定原六类600张clean normal query、71张reference、9344个H/L编码view，另计12个whole parity view。共享仅使用独立源码/新产物目录和显存上限，不终止或修改他人任务。TAI原始rawmaps完整而kliang共享副本部分截断，因此只从经整文件hash认证的TAI容器提取预先选定72张正常map用于数值gate；不补写共享冻结副本，不扩展异常/test/GT评价。
