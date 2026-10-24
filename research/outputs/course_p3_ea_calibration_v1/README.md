@@ -43,3 +43,5 @@ python scripts/ea_calibration/audit.py --scores runs/scores01 --sealed runs/thre
 正式执行可调用 `bash scripts/ea_calibration/launch.sh`：先连续三次、间隔10秒检查无计算进程、GPU利用率≤5%、空闲显存≥14GiB，再持有独占文件锁启动一次。输出已存在、已有启动回执或资源繁忙均拒绝启动；无共享、自动重跑或覆盖。
 
 用户随后明确要求常驻排队：新增 `scripts/ea_calibration/queue.py` 作为独立调度层，在服务器 `runs/execution/queue.py` 运行，保持运行checkout `405790c` 与原实验协议不变。队列每60秒查GPU，持有 `queue.lock`，空闲才调用既有launcher；非资源等待的执行失败直接退出，不自动重跑。`queue_state.json` 与 `queue.log` 记录状态；桌面自动跟进只读队列和结果，不再调度。
+
+用户随后明确指示“我们先把我们的进程塞进去吧”，覆盖此前等待要求。仅停止自己的队列918861，新增独立[共享启动包装](execution/launch_shared.sh)并传入原生产脚本已有的 `--allow-shared-gpu`；冻结405790c源码、数据和科学门槛不改。保留20% allocator和1小时cap，其他用户进程未动。[授权回执](execution/shared_authorization.json)及[启动回执](execution/started.json)记录本次实际共享运行；计时必须披露并发干扰，不作为独占效率。
