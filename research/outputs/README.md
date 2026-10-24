@@ -29,7 +29,7 @@
 
 | 内容 | 边界 | 单一阅读入口 |
 |---|---|---|
-| 课程到 CVPR 可行性 | CPU审计、缓存追踪与正常H/L重新编码/12臂检索控制的机器规格及回执；原H/L未找到，旧AF whole不能替代；moving v1/v2 NO_GO保留，执行状态见TASKPLAN | [研究路线与审计复现](../../docs/RESEARCH_SCOPE.md) |
+| 课程到 CVPR 可行性 | CPU审计、缓存追踪、正常H/L新导出、两层GPU parity及真实null回执；12臂规格/runner同入口，矩阵状态见TASKPLAN；moving v1/v2 NO_GO保留 | [研究路线与审计复现](../../docs/RESEARCH_SCOPE.md) |
 | VisA 十二类 P3 共同协议（PR #1） | 历史表格审计完成；数据接口、候选与执行条件待冻结 | [共同协议](../../docs/P3_VISA12_COMPARISON_PROTOCOL.md) |
 | 参考稳定性与小缺陷研究（PR #2） | 初始旧分数/文献诊断；后续六类裁块见上表，十二类P3仍未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
 | VisA 十二类数据审计（PR #3） | CPU完整性、角色预算及历史暴露核验；无新模型结果，不认证近重复或独立holdout | [数据审计](../course/visa12_v1/README.md) |
