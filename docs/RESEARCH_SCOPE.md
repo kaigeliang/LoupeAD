@@ -133,7 +133,47 @@ python3 scripts/research/audit_cvpr_feasibility.py --root . --output cache/cvpr_
 
 同条目数不代表同预算：分别记录编码、query数Q、bank数N、维度D、约QND距离计算、拼图和融合。下一项真实机制比较应从固定features的检索控制开始；旧map/score不能逆推出embedding或重建候选匹配证据。上述是解释和准备顺序，尚非参数齐全的GPU协议。
 
-[本地缓存元数据检查](../research/outputs/cvpr_feasibility_v1/feature_cache_availability.json)核查三个工作目录及既有manifest/源码，没有找到可认证的完整crop6 W/H/L query/reference embedding包；producer主要保存maps、scores和feature/bank哈希，哈希不等于特征文件。历史AF whole/parity路径不在这些本地目录，也不能替代同条件crop特征；远端未检查。实际检索对照依赖原features的取得与核验，或另定重新编码计划，当前不能冒充“已有缓存可直接CPU完成”。
+[初次本地缓存检查](../research/outputs/cvpr_feasibility_v1/feature_cache_availability.json)只覆盖三个工作目录，当时尚未查询远端。追加追踪见下节；旧回执保持原样，不把其历史搜索边界写成当前资产结论。
+
+#### 5.2.1 缓存追踪与检索/重采样实验准备
+
+[本地发现记录](../research/outputs/cvpr_feasibility_v1/feature_cache_local_discovery.json)检查9个项目目录、313个NPY/NPZ文件头及4个相关归档，没有找到384维完整crop6特征。4个symlink均指向项目内原RGB。[远端发现记录](../research/outputs/cvpr_feasibility_v1/feature_cache_remote_discovery.json)只读检查有来源依据的TAI crop6/pilot目录、kliang-server项目缓存和共享交接副本，发现以下资产：
+
+| 资产 | 实际可得性与资格 |
+|---|---|
+| crop6 H/L query/reference | 搜索范围内未找到完整持久化特征；原producer在内存中匹配后只保存maps、scores及hash。parity只有12张whole特征，pilot为4张，不足以替代H/L |
+| 旧AF whole448 / whole672 | 各5,008/5,008条预期身份有NPZ与sidecar：4,440 query-condition及568 reference-angle；特征shape分别为1024×384、2304×384，FP32 |
+| 旧AF bank | 18组，448为32,768×384、672为73,728×384；不是H/L的131,072条pool |
+| P1/P2 common448 / native_ad448 | 各2,128/2,128条clean身份有对应缓存；可追溯whole来源，不能代替crop features |
+
+13份远端源码/manifest hash与本地冻结来源一致。**内容核验只做了一份正常样本**：`candle/Normal/0211`的AF448 NPZ为1,574,398 bytes，完整SHA256与冻结source inventory一致；其余匹配特征文件仅核验header/sidecar，不能称为全量内容验证。缓存中的`features`是显式L2 normalization前输出，旧bank源码另做归一化。旧AF在448 canvas上施加stress，crop6在原图上施加后再生成views；672是whole重采样，也不是LoCrop。现有AF资产可用于另立whole对照，但本轮不据此替换研究问题或读取其异常结果。未发现只限定于记录的搜索范围，不断言其他机器/未知归档绝无原特征。
+
+机器规格为[feature_control_protocol.json](../research/outputs/cvpr_feasibility_v1/feature_control_protocol.json)，由[CPU准备脚本](../scripts/research/prepare_crop_feature_controls.py)生成。独立保存是为了绑定逐图身份、源文件hash及每组subset索引hash；状态是`PREPARATION_ONLY_REAL_EXPERIMENT_NOT_RUN`，不是正式执行授权或效果结果。
+
+| 因素 | 固定设计 |
+|---|---|
+| 数据 | 原六类，clean normal-fit50+threshold50；共600张query、71张去重reference；K4、reference seeds17/29/43。只准备正常数据，未解码真实特征或图像/GT |
+| 重采样 | query H/L × reference H/L，HH、HL、LH、LL；比较两侧简单效应及`HH−HL−LH+LL`交互，不只比较两个对角臂 |
+| 检索库容量 | 每对H/L组合取32,768 / 65,536 / 131,072条，共12主臂。每reference×rotation×crop层分别取256/512/1024个token，共128层；不同预算取同一层内有序prefix，H/L共享完全相同的token ID |
+| 抽样 | SHA256固定优先级，subset seed20261024，只设一个选择流；不依据feature值或结果挑token。distinct指token身份，不把相同浮点向量去重；三个reference seed不是三个subset抽样重复 |
+| 零效应控制 | 同bank重排；32,768条bank重复4份。精确max-cosine的分数应在数值容差内不变，计算与内存不会不变 |
+| 读出与校准 | 先看未融合crop分支，沿用shared clean keep→stitch→sigma4；top2007与max，各臂fit50 median/IQR再取两者zscore之max。按class×reference seed×arm独立fit和rank49 strict阈值，共用相同normal IDs；不以校准样本报警率声称泛化FPR |
+
+扩大nested bank只保证同一query的原始距离不增；重新拟合/校准后的排序和报警没有单调保证。H/L交叉比较识别重采样流程两侧及其交互，不能称为纯频率、纯context，或解释全部W→crop收益。当前不作equivalence判断，不输出正常数据无法支持的Recall/AUROC/缺陷定位结论。源文件hash与ID去重通过也不认证近重复/拍摄来源组独立。
+
+脚本提供双向分块的NumPy FP32 exhaustive matcher原语及bundle preflight，CLI只生成计划/检查缓存，**没有encoder、真实矩阵runner、地图读出或评价执行入口**。preflight默认只查header；显式`--verify-values`才在256 MiB默认上限内核对文件hash、finite/unit norm与binary keep。预算不足、缺H/L/keep、来源变化均保持NOT_READY；NOT_READY的CLI返回2。即使全部数组检查通过，也仅为`ARRAY_CONTRACT_PASS_LINEAGE_PENDING`，原始来源、view/坐标/keep与历史parity仍需独立认证。不能用自己填写的manifest/hash证明是原始缓存。
+
+[20项CPU检查回执](../research/outputs/cvpr_feasibility_v1/feature_control_test_receipt.json)涵盖独立FP64 oracle、重复/重排零效应、nested单调性、分层索引、身份/内容hash绑定、缺项与文件安全检查；只用小型合成向量和临时文件。科学设计与实现分别复核，最终来源和检查摘要见[准备回执](../research/outputs/cvpr_feasibility_v1/feature_control_preparation_receipt.json)。
+
+成本约束明确保留：最大bank单臂192 MiB；未优化的12臂正常矩阵约`2.598×10^15` MAC，不能因为不用GPU就默认启动。若未来另行授权重新编码，仅H/L正常资产需9,344个encoder view，FP32 payload约14.70 GB（13.69 GiB），尚不含maps、provenance和临时空间；这是静态工作量，未估算运行小时。必须先认证clean keep、冻结exporter/runtime和资源预算；新编码不能冒充找回旧特征。真实异常评价仍另定输入及结果协议，本轮没有扩大至stress/新类别/confirmation。
+
+复现只写新路径；NumPy版本记录为2.4.6，无需模型依赖：
+
+```sh
+python3 scripts/research/prepare_crop_feature_controls.py plan --output /absolute/fresh-plan.json
+python3 scripts/research/test_crop_feature_controls.py --receipt /absolute/fresh-tests.json
+python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /absolute/recovered/bundle.json --output /absolute/fresh-check.json
+```
 
 ### 5.3 后续机制实验的设计约束
 

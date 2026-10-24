@@ -40,6 +40,8 @@
 
 追加正常视觉复核发现产品漏出既有外框；固定记录clean中心和原grid时，全部v2出界在没有额外locator漂移的反事实下仍发生，clean中心绝对误差未验证。因此本研究不再将当前moving-v2作为待晋级CVPR主候选，不放宽门槛或修框后重写旧结论。保留静态Hi/Lo现象，先分离重采样和检索池因素；本地缺完整对应features，map/score不能代替新候选匹配。其他任务的源码/运行不受此研究取舍影响。
 
+用户进一步授权追踪完整特征并准备实验，明确不启动GPU。旧AF whole448/672缓存与crop6 H/L的几何、重采样和stress来源不同，因此不将找到的whole缓存替换为crop对照。固定query H/L×reference H/L×三个分层nested容量，先以原六类clean正常数据准备接口与资格检查；对角H/L相近不能替代交互检验。完整原特征缺失时保留来源门槛，最小重新编码只列规格；CPU大矩阵也先核资源预算，不以无GPU为由自动启动。当前普通说明仍集中在RESEARCH_SCOPE，逐图身份和索引hash以独立机器规格保存。
+
 ## 历史恢复
 
 - D050 及更早决策：[原 DECISIONS](../research/archive/20261023-doc-navigation/DECISIONS.before.md)，按 D 编号搜索。
