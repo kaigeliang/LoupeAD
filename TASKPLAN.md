@@ -37,6 +37,7 @@
 |---|---|
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
+| `chore/repository-hygiene` | [PR #17](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/17) 待审：收尾规则及5个冗余入口/一次性脚本清理；38个测试、冻结协议与实验原件保留；[恢复记录](research/archive/20261025-repository-hygiene/recovery.json) |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
 | `research/rank-error-bridge` | [PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16) 已合入dev：CPU真实错误桥接与独立核验完成；HF top-only保留NO_GO，结果归档不授权后续实验 |
