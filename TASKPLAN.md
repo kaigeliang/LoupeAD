@@ -28,7 +28,7 @@
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | B的基线交付分支；服务器运行态本轮未查询，保护固定`43b8a2d`及既有产物；完整结果另行交付，负责人不用后再清理 |
 | `research/crop-boundary-handoff` / `research/crop-boundary-b` / `research/crop-boundary-server-v2` | PR #5/#6/#8 已合入；保留冻结 commit、原交接及失败记录，负责人确认不用后再清理分支 |
-| `research/course-to-cvpr-roadmap` | 本轮独立工作树；只修改长期路线/导航/范围记录，新增CPU审计脚本及小回执；完成复核后向dev交付PR，不直接修改dev或受保护报告 |
+| `research/course-to-cvpr-roadmap` | [Draft PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) → dev，尚未合入；独立工作树交付长期路线/导航/范围记录及CPU审计脚本、小回执；132个活动本地链接与独立代理复核通过，不直接修改dev或受保护报告 |
 
 此前PR #7文档/研究目录整理通过独立 `docs/navigation-cleanup` 分支交付，对照 #6/#8 消解状态冲突。该历史审核通过66项CPU测试、1,280项compact独立核算、369份冻结证据及25份交付文件哈希检查；不是本轮路线审计的检查数量。完整归档与目录盘点见下方恢复记录。
 
