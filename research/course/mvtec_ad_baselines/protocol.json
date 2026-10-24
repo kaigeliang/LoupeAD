@@ -193,9 +193,9 @@
     "zipper"
   ],
   "accepted_data_manifest": "research/course/mvtec_ad_v1/manifest.json",
-  "accepted_data_manifest_sha256": null,
+  "accepted_data_manifest_sha256": "d4c22a566b3eb1a77a1ebb112138807f1d5186ca82a39b113de6fe45749d8929",
   "accepted_review": "research/course/mvtec_ad_v1/review_receipt.json",
-  "accepted_review_sha256": null,
+  "accepted_review_sha256": "3c180a00ce41b4409b0b176c7fd1aecfecba847d898d832570909184b1288547",
   "baseline_protocol_sha256": "440a147db2604f0bd9a88a956db01bdebf27f9b2316ddb48da865c959fff4e26",
   "expected_class_configurations": 435,
   "expected_prediction_records": 58725,
@@ -236,11 +236,34 @@
   ],
   "old_result_reuse": "NONE; second benchmark has its own complete baseline matrix.",
   "data_protocol_sha256": "35aac4a5b1ad350b3aa3dc95849d8b614f4ddb36f9dfcf327ef226cf9a6edf10",
-  "readiness": "DATA_AUDIT_PENDING",
+  "readiness": "DATA_REVIEW_VERIFIED_REQUIRES_CPU_PREFLIGHT_AND_NORMAL_PARITY",
   "weights": {
     "weights/dinov2_vits14_pretrain.pth": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
     "weights/ViT-L-14-336px.pt": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
     "third_party/AnomalyCLIP/checkpoints/9_12_4_multiscale/epoch_15.pth": "94ce202da3e6486a864b904fdfed5057de75846c5834e446fd1d2fe7f97acb44"
   },
-  "comparison_scope": "VisA and MVTec use dataset-specific normal budgets and opposite-source official AC prompts. Benchmark coverage is not same-checkpoint domain-transfer evidence or novel-method confirmation."
+  "comparison_scope": "VisA and MVTec use dataset-specific normal budgets and opposite-source official AC prompts. Benchmark coverage is not same-checkpoint domain-transfer evidence or novel-method confirmation.",
+  "result_audit_plan": {
+    "full_image_groups": 435,
+    "full_prediction_records": 58725,
+    "pixel_classes": [
+      "bottle",
+      "carpet",
+      "toothbrush"
+    ],
+    "pixel_configurations": [
+      "template_common448",
+      "template_noalign_common448",
+      "ae_common448",
+      "ad_common448_k4_s17",
+      "ad_native_ad448_k4_s17",
+      "ac_common448",
+      "ac_native_ac518"
+    ],
+    "pixel_test_selection": "For each fixed class, first4 normal and first4 anomalous official test paths in ascending lexical order; no model-score selection.",
+    "pixel_subset_groups": 21,
+    "pixel_images_per_group": 8,
+    "selection_freeze": "Before first MVTec model execution; labels used only to balance numerical metric oracle, never select model settings."
+  },
+  "execution_authorized": true
 }

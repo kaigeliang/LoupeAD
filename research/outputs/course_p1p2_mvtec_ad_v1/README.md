@@ -42,6 +42,17 @@ python scripts/mvtec_ad/prepare_dataset.py \
 
 模型执行前先 CPU tests/preflight、独立数据复核、权重/源码校验和 normal-only parity。运行绑定固定 commit，使用独立 `runs/course_p1p2_mvtec_ad_v1/`，不改写 VisA 结果。共享 GPU 时保留并发 PID/归属，耗时标为 shared，不作为 isolated 效率证据。模型阶段预算上限 4 小时、单进程 allocated GPU memory 上限 6 GiB；CPU 指标阶段另计。失败即保留回执并停止，不自动扩大矩阵或调参重试。
 
+实际归档已在本地与实验服务器分别通过完整 SHA256；[获取回执](../../course/mvtec_ad_v1/acquisition.json)保留固定来源。准备器[原始审计](../../course/mvtec_ad_v1/audit_run/audit.json)通过；独立代码随后重新核对完整 archive 的 6,644 个 payload、全部 raw 文件 SHA256、6,612 个 PNG 解码及 180 组有序 references，结果见[独立审核](../../course/mvtec_ad_v1/independent_review.json)和[接受回执](../../course/mvtec_ad_v1/review_receipt.json)。其中 1,213 张原图为灰度、4,141 张为 RGB，模型统一 RGB 转换；未发现 encoded/decoded exact duplicates。源组/近重复和 foundation pretraining overlap 仍未获独立认证。
+
+数据审核脚本和原始 manifest 副本保留为机器可追溯材料；正式 runner 读取的[接受 manifest](../../course/mvtec_ad_v1/manifest.json)与审核原件字节完全相同。本地与服务器均通过 15 项数据测试、37 项 runner 测试；6 组 synthetic metric/provenance 自检见[CPU 回执](cpu_preparation_receipt.json)。准备阶段缺数据时的[拒绝执行回执](preflight_missing_data.json)保留，不能将其历史状态当作当前状态。
+
+```bash
+python scripts/mvtec_ad/run_pipeline.py --preflight --output /tmp/mvtec_preflight.json
+python scripts/mvtec_ad/run_pipeline.py
+```
+
+第二条命令仅在已绑定且授权的协议中运行；会串行执行 RGB 缓存、四个 normal-only parity 阶段、P1/P2 全矩阵、评分冻结与 CPU 评价。启动需要至少 100 GiB 可用磁盘，运行中低于 20 GiB 则停止自有子进程。最终还需独立审核全部图像组，以及预先固定的 bottle/carpet/toothbrush ×7 配置 ×8 张测试图的像素指标子集，选择规则已在协议中于任何模型 forward 前冻结。
+
 ## 验收与结果
 
 完成标准是 435 个 class-config 与 58,725 条预测齐全，嵌套 references/缓存身份正确，全部图像与定位指标完成，并独立检查阈值、代表性 FP/FN 和作者算子一致性。只在实际回执存在后添加成绩；不能用计划数量填充完成数量。
