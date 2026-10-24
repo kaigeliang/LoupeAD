@@ -294,9 +294,24 @@ uv run --with matplotlib==3.11.2 --with numpy==2.4.6 python scripts/research/plo
 
 #### 5.2.5 局部高响应与已命中小缺陷保护
 
-按用户新指令继续分析64张原图/242次新增small-FN。[本轮协议](../research/outputs/local_response_diagnosis_v1/protocol.json)在读取新空间描述和新gate结果前冻结：正常FP与小缺陷均以同一HF超原像素阈值的8连通预测区域作单位，GT仅用于事后关联；保留未定位、仅命中大缺陷和零预测区域。输出完整64图atlas和正常误报对照，不把已选失败子集称独立验证。
+`OUR_EXPERIMENT / development`：[本轮协议](../research/outputs/local_response_diagnosis_v1/protocol.json)在新空间描述和新gate结果前冻结（SHA256 `d5391a5d…`）。复用六类、K4、3 seeds、4 conditions、每类50 fit +50 threshold；960张测试原图对应11,520次判断，没有新encoder forward/GPU。64张原图/242次top-only新增small-FN是上一轮选择的失败子集，不是独立holdout。
 
-唯一新决策对照为原HiFusion报警 AND HF像素掩码非空。它保持最终报警后的二值像素图逐点恒等，因而保住原已报告组件hit/coverage；可能影响未定位异常的图像召回，必须用完整六类/seed/condition评价。理论保护不等于有误报收益；不定义新的AUROC/AP、不扫空间描述阈值或按测试标签拟合分类器。
+**64张图中究竟丢掉了什么。** [逐次记录](../research/outputs/local_response_diagnosis_v1/gate_results/prior_failure_observations.csv)区分图像检出与像素定位：224次原HF确实命中小GT组件，top-only共丢244次已报告的小组件hit；4次只命中同图大缺陷，14次有HF热点但完全没有命中GT。后18次不能说成“丢掉了已定位的小缺陷”。242次中237次来自只有小缺陷的图，5次来自大小缺陷混合图。原图层面55张在所选失败观测中始终有small-hit、8张始终无small-hit、1张两种都有。全部242次由max主导是选样逻辑强制产生的，不是独立的机制证据。
+
+**保持像素命中的唯一对照仍然NO_GO。** 冻结规则为 `G_new = G_HF AND [max(HF) > theta_pixel]`，不拟合新参数。[完整结果](../research/outputs/local_response_diagnosis_v1/gate_results/summary.csv)与[独立审核](../research/outputs/local_response_diagnosis_v1/gate_independent_audit.json)覆盖全部测试图：
+
+| 全四条件 | 原HiFusion | Pixel-supported | 变化 |
+|---|---:|---:|---:|
+| 宏平均图像FPR | 9.61% | 5.57% | −4.04pp；减少163次FP |
+| 宏平均图像Recall | 87.39% | 84.78% | −2.61pp；新增188次FN |
+| 含小缺陷图像Recall（合并计数） | 83.48% | 81.02% | −2.47pp；新增100次small-image FN |
+| 报警后small-component hits | 11,306 | 11,306 | 0损失；coverage也不变 |
+
+这条规则保留了上述242次失败观测对应的原HF报警，却在其他观测中增加188次漏检，不能只用64图宣称成功。四种条件均降低FPR，也均降低Recall；原图ID分层bootstrap 2,000次的全四条件差值区间分别为FPR [−4.78, −3.34]pp、Recall [−3.24, −2.03]pp、small-image Recall [−3.23, −1.76]pp。区间条件于旧校准与已暴露development，未解决来源组未知；独立审核复算全部逐图/汇总计数，未重新抽样bootstrap。
+
+`G_new B_HF = G_HF B_HF`逐点恒等，因此原最终二值像素图、已报告组件hit/coverage不变，**二值像素误报同样不变**。图像级收益仅来自取消像素图为空的报警；被取消的188次异常报警同样是pixel-empty。此性质不等于保住所有已检出的异常图像，也不能作为定位性能提升。固定五项门槛中Recall保护和零新增small-FN失败，结论为 **NO_GO，不替换HiFusion**；不定义新AUROC/AP。
+
+正常FP与真实小缺陷的空间比较采用相同定义的HF超阈值8连通预测blob；12项描述和方向预先固定，GT仅用于提取后的匹配。W/H/L共享backbone与参考，HF又由W/H构成，跨分支支持不等于独立投票；GT重叠选组也更容易选中大blob。完整描述、空组及all64/selected242分别保留，不据本轮测试标签选特征、翻转方向或调阈值。
 
 ### 5.3 后续机制实验的设计约束
 
