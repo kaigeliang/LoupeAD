@@ -23,7 +23,7 @@ def main(run,anchor,out):
                 rebuilt=float(score(top(oldmap),oldmap.max(),oldparams[a]));err=abs(rebuilt-oldscores[i]['scores'][a]);assert err<1e-10
                 parity.append(dict(seed=seed,index=i,arm=a,score_error=err))
         save(out/f'parameters_s{seed}.json',p)
-        save(out/f'scores_s{seed}.json',[dict(**r,score=float(v[i]),map_top=float(values[i,0]),map_max=float(values[i,1])) for i,r in enumerate(idx)])
+        save(out/f'scores_s{seed}.json',[{**r,'seed':seed,'score':float(v[i]),'map_top':float(values[i,0]),'map_max':float(values[i,1])} for i,r in enumerate(idx)])
         assert time.time()-started<1800,'CPU_WALL_CAP';print('sealed seed',seed,flush=True)
     save(out/'control_parity.json',parity)
     save(out/'score_receipt.json',dict(status='SCORES_SEALED',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),plan_sha256=sha(DEST/'plan.json'),parent_score_seal_sha256=sha(run/'score_receipt.json'),artifacts={p.name:sha(p) for p in sorted(out.iterdir()) if p.is_file()},control_parity_checks=len(parity),control_score_max_error=max(r['score_error'] for r in parity),model_forward_calls=0,gpu_used=False,GT_open_calls=0,elapsed_seconds=time.time()-started,route_counts={group:{route:sum(r['group']==group and (choice[i]==2)==(route=='moving') for i,r in enumerate(idx)) for route in ['moving','static_fallback']} for group in ['normal_fit','normal_threshold','test']},maps='Reconstructed deterministically from authenticated parent raw maps, route and sealed parameters; no resampled or spliced standardized maps'))
