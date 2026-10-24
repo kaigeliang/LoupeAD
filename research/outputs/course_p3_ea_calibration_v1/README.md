@@ -41,3 +41,5 @@ python scripts/ea_calibration/audit.py --scores runs/scores01 --sealed runs/thre
 所有输出要求新目录，禁止覆盖。`produce.py` 默认拒绝已有GPU进程；本次不使用共享参数。先跑 `python -m unittest discover -s tests -p test_ea_calibration.py`：4项测试覆盖整数rank、ties/非法值、23,400个历史正常变换分数和跨seed参考排除。后续64/class正常审计仅在本轮开发门槛通过后单独冻结，当前不执行。
 
 正式执行可调用 `bash scripts/ea_calibration/launch.sh`：先连续三次、间隔10秒检查无计算进程、GPU利用率≤5%、空闲显存≥14GiB，再持有独占文件锁启动一次。输出已存在、已有启动回执或资源繁忙均拒绝启动；无共享、自动重跑或覆盖。
+
+用户随后明确要求常驻排队：新增 `scripts/ea_calibration/queue.py` 作为独立调度层，在服务器 `runs/execution/queue.py` 运行，保持运行checkout `405790c` 与原实验协议不变。队列每60秒查GPU，持有 `queue.lock`，空闲才调用既有launcher；非资源等待的执行失败直接退出，不自动重跑。`queue_state.json` 与 `queue.log` 记录状态；桌面自动跟进只读队列和结果，不再调度。
