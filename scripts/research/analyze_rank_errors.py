@@ -194,6 +194,8 @@ def main(args):
             state = lambda p: ('TP' if p else 'FN') if label else ('FP' if p else 'TN')
             changes.append(dict(class_name=cls, seed=seed, condition=cond, image=image,
                 baseline=base, candidate=cand, label=label, has_small=int(bool(d['small'])),
+                baseline_score=r['scores'][base], candidate_score=r['scores'][cand],
+                baseline_threshold=params_by[cls, seed][base], candidate_threshold=params_by[cls, seed][cand],
                 baseline_rank=sum(flags_a), candidate_rank=sum(flags_b), baseline_prediction=a,
                 candidate_prediction=b, transition=state(a) + '_to_' + state(b),
                 baseline_calibration_ties=len(ties_a), candidate_calibration_ties=len(ties_b),
