@@ -98,7 +98,7 @@ def main():
         assert not missing_protected, missing_protected
     # Check active navigation, not immutable historical Markdown's old relative paths.
     active_docs = [ROOT / p for p in ['README.md', 'AGENTS.md', 'TASKPLAN.md',
-                   'docs/CODEX_START.md', 'docs/RESEARCH_SCOPE.md', 'docs/DECISIONS.md',
+                   'docs/README.md', 'docs/TEAM_WORKFLOW.md', 'docs/RESEARCH_SCOPE.md', 'docs/DECISIONS.md',
                    'docs/COURSE_REQUIREMENTS.md', 'research/outputs/README.md']]
     active_docs += list(OUT.glob('*.md'))
     spatial_out = ROOT / 'research/outputs/spatial_cpu_prep'

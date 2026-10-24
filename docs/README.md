@@ -11,7 +11,7 @@
 | 十二类 P3 共同设置与冻结条件 | [共同协议](P3_VISA12_COMPARISON_PROTOCOL.md) |
 | 参考稳定性/小缺陷的研究依据 | [研究综述](P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)；后续裁块证据从实验索引进入 |
 
-`CODEX_START.md` 仅兼容旧入口。`RESEARCH_SCOPE.md` 承接2026-10-24新增的长期研究目标，进度仍只在TASKPLAN维护。新任务沿用一个入口；普通方案、执行、结论、复现作为章节，不逐阶段建新文件。
+接手直接读 [AGENTS](../AGENTS.md)，重复的 `CODEX_START.md` 导航已移除；原文见[恢复记录](../research/archive/20261025-repository-hygiene/recovery.json)。`RESEARCH_SCOPE.md` 承接2026-10-24新增的长期研究目标，进度仍只在TASKPLAN维护。新任务沿用一个入口；普通方案、执行、结论、复现作为章节，不逐阶段建新文件。
 
 <details>
 <summary>历史设计与复现附件（按需展开）</summary>
