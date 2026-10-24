@@ -67,3 +67,5 @@
 - [早期研究归档](../archive/20261021-before-course-review/README.md)、[入口整理前快照](../archive/20261023-doc-navigation/README.md)。旧执行安排不作为当前待办。
 
 </details>
+
+- [排序与真实错误及小缺陷保护](../../docs/RESEARCH_SCOPE.md#524-排序与真实错误及小缺陷保护)：六类Hi/Lo逐图桥接及固定HF top-only；CPU完成并独立核验，top-only NO_GO，保留新增FP/FN和小缺陷损失。

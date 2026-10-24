@@ -1,0 +1,37 @@
+{
+  "status": "PASS_PRE_RUN_CPU_REVIEW",
+  "protocol_sha256": "96660bab601e032789687640d3297985189dc800b9e02e3e9e74aa68afb36017",
+  "protocol_inputs_verified": 58,
+  "extractor_unit_tests": 11,
+  "extractor_tests_environments": [
+    "local Python",
+    "TAI football-asr numpy2.4.6 scipy1.17.1"
+  ],
+  "analyzer_independent_checks": {
+    "random_strict_rank_ties": 1000,
+    "random_tie_rank_metrics": 400,
+    "original_rank_metric_cells": 864,
+    "total": 2264,
+    "max_original_error": 2.220446049250313e-16
+  },
+  "review_fixes": [
+    "explicit calibration ties and anomaly-normal 3x3 order transitions",
+    "exact extractor payload name/hash and protocol binding",
+    "small bootstrap explicitly pooled with shared original-image weights",
+    "360 original component table cells will be checked before result acceptance"
+  ],
+  "bridge": {
+    "receipt_sha256": "ef02f89fbb20b7e68365caa877c36d7574131a807ff521d3d88b224c5f893b74",
+    "scope": "72 normal H/L maps,12 distinct normal IDs,not all600 normals or test maps",
+    "max_errors": {
+      "map_abs": 2.4437904357910156e-06,
+      "top_abs": 3.779341346543674e-07,
+      "max_abs": 6.854534149169922e-07
+    },
+    "readout": "unfused H/L stitch448 keep-before-sigma4 top2007/max"
+  },
+  "files": {
+    "scripts/research/analyze_rank_errors.py": "92297c987deb22eaae9a1b64252969f1eb1f3af8c795593f259180fb6f3c1aef",
+    "scripts/research/extract_rank_error_maps.py": "84c411843390f38236b1c7bd58f723eff972a57d510add4cdcd9f02a3d8c0f85"
+  }
+}

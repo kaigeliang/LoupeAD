@@ -251,6 +251,47 @@ python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /ab
 
 本轮判断：第一关支持“严格递增单标量校准不足以解释全部排序变化”；第二关只支持“所测试的固定评分适配未消除这些正常排序残差”。尚不能判定研究GO，更不能认定CVPR创新性。更多正常参考带来的排序变化可能是合理的信息更新，H/L也改变可见信息；排序不变性本身不是检测目标。后续应先冻结一个具体机制预测，检验这些变化是否对应真实误报/漏检，以及修正时是否保留缺陷信号，再决定是否提出方法。完整作者实现/coreset、异常检测相关性、独立正常FPR与冻结后的确认仍是缺项；不能凭当前正常结果选“最好检测方法”或自动扩参。[结果交付复核](../research/outputs/feature_method_controls_normal_v1/result_review_receipt.json)保存CSV重汇总、图点复算、hash及图像QA范围；代理复核不代表B人工验收。
 
+#### 5.2.4 排序与真实错误及小缺陷保护
+
+2026-10-25已完成用户要求的真实错误桥接及唯一固定读出对照。**Hi/Lo排序变化确实对应双向误报/漏检；正常排序更稳定的HiFusion top-only并未转化为更好的检测，五项保护条件全部失败，保留NO_GO。** 这不否定所有未来方法，但停止本版本，不扫top-k、alpha、类别专属规则或另选Lo候选。
+
+[冻结协议](../research/outputs/rank_error_bridge_v1/protocol.json)在读取新top-only测试表现前固定：原六类、K4、三seed、四条件，原50 fit+50 clean threshold、rank49 strict；原top2007均值代替max-z图像融合，HF地图及像素阈值保持。已有异常全为development；这不是独立确认或新的检索方法。完整库HiCrop/LoCrop与12臂的对应有同协议及72条正常map/12张原图的数值parity支持，不冒充全部600正常图或异常集合的feature parity。其他容量及cross-HL、LDKNN/PatchCore异常比较仍NOT_RUN。
+
+**排序如何对应真实错误。** 对每张测试图计算50个相同校准ID中严格低于它的数量r，原报警严格等价于r≥49（含ties）。[57,600条逐图配对](../research/outputs/rank_error_bridge_v1/results/paired_images.csv.gz)保存r、score/threshold、报警和label，以及发生报警翻转时进入/退出的校准图ID；这些是代数上的顺序变化证据，不是物理原因证明。[36,000条异常—正常排序记录](../research/outputs/rank_error_bridge_v1/results/anomaly_normal_orderings.csv.gz)保留lose/tie/win九种转移，补足只看正常—正常Spearman的限制。
+
+| 配对方向，全四条件 | 消除FP / 新增FP | 找回异常 / 新增FN | 小组件报告命中丢失 / 恢复 |
+|---|---:|---:|---:|
+| LoCrop → HiCrop（机制主比较） | 167 / 133 | 220 / 242 | 1,179 / 768 |
+| LoFusion → HiFusion（端到端） | 95 / 107 | 119 / 139 | 301 / 526 |
+| HiFusion → HF top-only（唯一新对照） | 45 / 242 | 212 / 274 | 244 / 2 |
+
+计数包含同图三seed、四condition重复；不是独立图像数，也不是macro FPR。各类正常图分母不同，原始FP计数变化与等权class macro可能方向不同。组件报告命中为image alarm AND 原pixel-threshold下GT组件交集；any-hit不表示完整分割。Hi/Lo的地图也改变，只有HF top-only能以固定地图隔离图像读出/门控的影响。
+
+| 指标，全四条件 | 原HiFusion | HF top-only |
+|---|---:|---:|
+| Image AUROC / AP（macro，%） | 97.04 / 98.20 | 96.44 / 97.89 |
+| Recall / FPR（macro，%） | 87.39 / 9.61 | 86.53 / 15.00 |
+| FP / FN（重复判断次数） | 407 / 908 | 604 / 970 |
+| 含小缺陷图像Recall（pooled，%） | 83.48 | 81.41 |
+| 仅含小缺陷图像Recall（pooled，%） | 76.63 | 72.52 |
+| 图像门控后小组件any-hit（pooled，%） | 58.67 | 57.41 |
+
+小缺陷继承变换后448 GT、8连通、面积≤196 pixels定义。top-only新增242次含小缺陷图像漏检，涉及64张不同原图；其中137次来自pipe_fryum。244次原已报告小组件命中丢失，只有2次恢复；**这244次的地图命中像素数完全未变，损失来自图像报警门控**。新增误报242次中，fryum/chewinggum分别94/73次；不能按这些开发结果手调类别参数。[逐类全量表](../research/outputs/rank_error_bridge_v1/results/class_error_changes.csv)、[全部组件损失/恢复](../research/outputs/rank_error_bridge_v1/results/small_component_changes.csv.gz)及[确定性案例索引](../research/outputs/rank_error_bridge_v1/results/case_examples.csv)保存精确image/seed/condition/组件身份。比如pipe_fryum/Anomaly/001.JPG、seed29、clean，由r50降到r44，原报警变为漏检；案例按冻结条件顺序、图像ID和seed选第一条，不据其效果另选方法。
+
+每一条件的macro FPR均上升、Recall点估计均下降。[配对区间](../research/outputs/rank_error_bridge_v1/results/paired_intervals.csv)使用2000次class/label分层原图bootstrap，跨seed/condition共享抽样：全条件FPR差+5.39pp，95%区间[+4.19,+6.74]pp；Recall差−0.86pp，区间[−2.01,+0.25]pp；含小缺陷图像Recall差−2.07pp，区间[−3.93,−0.28]pp。所有区间条件于既有开发集、冻结校准和已选规则，不覆盖采集组/开发选择，也不构成泛化或非劣保证。没有可见mask全消失的异常图；native component disappearance记录亦为0。
+
+![固定读出对照的真实错误和小缺陷代价](../research/outputs/rank_error_bridge_v1/results/rank_error_tradeoffs.png)
+
+**核验与复现。** [CPU提取回执](../research/outputs/rank_error_bridge_v1/map_extract/receipt.json)验证18组32.08GB原map容器、140项源哈希，352.49秒单线程，13,320读出/24,384组件，79,920旧strict决策完全一致、scalar误差0；零GPU/encoder。可移植[读出](../research/outputs/rank_error_bridge_v1/map_extract/readouts.json.gz)与[组件](../research/outputs/rank_error_bridge_v1/map_extract/components.json.gz)共约2MB，无原图/map权重。[结果回执](../research/outputs/rank_error_bridge_v1/results/receipt.json)和[独立审核](../research/outputs/rank_error_bridge_v1/independent_audit.json)通过504 cells、35汇总、全部配对/排序/组件变化，并复现旧432 image cells和360 small-component cells。独立审核不导入生产分析器；不重新构建原maps/GT，bootstrap仅核配置/范围，不冒充独立重抽样。
+
+```sh
+python3 scripts/research/analyze_rank_errors.py --root . --extracted research/outputs/rank_error_bridge_v1/map_extract --out cache/rank_error_replay
+python3 scripts/research/audit_rank_errors.py --root . --extracted research/outputs/rank_error_bridge_v1/map_extract --results cache/rank_error_replay --output cache/rank_error_replay_audit.json
+uv run --with matplotlib==3.11.2 --with numpy==2.4.6 python scripts/research/plot_rank_errors.py cache/rank_error_replay
+```
+
+本轮研究判断：不能把正常排序稳定性作为检测改进的代理目标；简单删除max读出没有解决问题。后续若继续立项，需要直接区分正常局部高响应与真实小缺陷，并保留image gate后的区域证据；该问题仍待新协议验证，本轮不由负结果自动生成更多候选。
+
 ### 5.3 后续机制实验的设计约束
 
 - 首轮只在已暴露development上做机制辨别，先支持一个主解释；不直接启动十二类×多模型×多候选的搜索。
