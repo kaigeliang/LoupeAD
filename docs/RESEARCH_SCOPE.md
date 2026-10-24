@@ -196,7 +196,7 @@ python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /ab
 
 [正常排序诊断](../research/outputs/feature_controls_normal_v1/normal_rank_audit.json)用原threshold50描述配对排序，不能将每组固定1/50的校准报警数当作泛化FPR。完整N下HH/LL的mean Spearman分别为top .879258、max .731503、原融合 .787158；融合在18个class×reference-seed组中有4,212/22,050对次序交换，6/18组的最极端正常图身份改变。原融合的N131072/N32768平均相关在四种H/L组合为.921707–.934347。相同图跨seed复用，以上分母不是独立统计样本。432个raw readout的正仿射校准零效应检查通过：21,600次报警比较、全部排序均不变。这仅否定“所有差异都由严格递增的单标量重标定解释”，不说明哪个排序更好，不排除其他简单readout或已有算法。
 
-新的[机器协议](../research/outputs/feature_method_controls_normal_v1/protocol.json)独立冻结以下六种scoring/readout。使用同一正常特征bundle、K4、参考seeds17/29/43、600张fit/threshold query、128层nested token IDs和12臂；没有新编码、异常/GT、stress或新类别访问。方法参数在读取新方法分数前固定，未在threshold数据上选择。
+新的[机器协议](../research/outputs/feature_method_controls_normal_v1/protocol.json)独立冻结以下六种scoring/readout。使用同一正常特征bundle、K4、参考seeds17/29/43、600张fit/threshold query、128个reference×angle×crop分层单元内的nested token IDs和12臂；没有新编码、异常/GT、stress或新类别访问。方法参数在读取新方法分数前固定，未在threshold数据上选择。
 
 | 方法 | 控制目的与适配边界 |
 |---|---|
@@ -213,9 +213,43 @@ python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /ab
 
 [runner](../scripts/research/run_feature_method_controls.py)先验证源码/协议/旧回执链，再以合成特征核CPU/CUDA k9、self、duplicates、signed score及Eq7；通过后才读真实features。exact分块计算，query/bank chunks1024/16384，dot块64MiB、GPU allocated上限6GiB、共享卡、最多4小时，失败无自动重试。density按真实命中的reference ID精确惰性缓存，结果不近似；同时记录density支持集和计算数量。所有新大产物进入独立run，不覆写原矩阵。
 
-[独立结果审核器](../scripts/research/audit_feature_method_controls.py)不导入生产算法，复算原/新校准、校准ID哈希、方法配对、PC权重、full-N两LD一致性、baseline scalar parity及完整产物绑定；21项手算/损坏fixture、常数/ties与旧矩阵校准兼容检查均通过，见[自检](../research/outputs/feature_method_controls_normal_v1/method_auditor_selftest.json)和[独立复核](../research/outputs/feature_method_controls_normal_v1/method_auditor_code_review.json)。审核只重算保存的标量，不独立重算feature/邻域/像素地图；执行命令见[CPU审核规格](../research/outputs/feature_method_controls_normal_v1/audit_execution.json)。
+[独立结果审核器](../scripts/research/audit_feature_method_controls.py)不导入生产算法，复算原/新校准与方法配对，并核对校准ID哈希、保存PC权重的范围及其与raw score的乘法关系、full-N两LD保存结果一致性、baseline scalar parity和完整产物绑定；21项手算/损坏fixture、常数/ties与旧矩阵校准兼容检查均通过，见[自检](../research/outputs/feature_method_controls_normal_v1/method_auditor_selftest.json)和[独立复核](../research/outputs/feature_method_controls_normal_v1/method_auditor_code_review.json)。审核只重算保存的标量，不独立重算feature/邻域/像素地图；执行命令见[CPU审核规格](../research/outputs/feature_method_controls_normal_v1/audit_execution.json)。
 
-两个关口分别判断：(1) 是否存在严格递增标量校准无法消除的配对排序变化；(2) 固定的已有评分方法是否消除/减少这些变化。第二关只比较正常残差，不将“更稳定”或“更少校准报警”写成更好的缺陷检测；召回、独立FPR、跨域与新颖性仍需另一阶段的明确证据。原六类均为development，不能因为加了对照就变成独立确认。
+两个关口分别判断：(1) 是否存在严格递增标量校准无法消除的配对排序变化；(2) 固定的已有评分方法是否消除/减少这些变化。第二关只比较正常残差，不将“更稳定”或“更少校准报警”写成更好的缺陷检测；召回、独立FPR、跨域与新颖性仍需另一阶段的明确证据。原六类均为development，不能因为加了对照就变成独立确认。协议未预设研究GO所需的残差效应量或类别一致性门槛，因此这些是解释检查，不能在看到结果后把任意非零残差或均值变化定为CVPR方向过关。逆序减少须同时检查ties及可比较图对；normal-only结果不能用于选择“检测最优”的方法。
+
+本轮结果（`OUR_EXPERIMENT / VERIFIED`）：[方法矩阵完成回执](../research/outputs/feature_method_controls_normal_v1/method_matrix_receipt.json)记录129,600条方法评分、1,296校准组和6,907.39秒共享GPU耗时。Torch峰值allocated为548,689,920 bytes、reserved为620,756,992 bytes；不是独占效率比较。21,600条cosine baseline的top/max均逐值复现旧矩阵，误差0；完整N下7,200条两种LD标量相等。[独立CPU审核](../research/outputs/feature_method_controls_normal_v1/method_results_audit.json)通过来源/产物hash、全部校准、strict边界和配对重算；没有边界分歧或退化IQR。审核没有独立重算真实feature邻域或像素地图，资格门与结果审核的范围分别保留。
+
+下表是HH/LL配对正常排序的mean Spearman；三个容量列对应检索token数，越接近1只表示正常排序越相似。每格18个class×reference-seed组，每组50张threshold正常图；共300个不同图像ID，跨seed重复使用。完整N的两种LD按设计相同。右列的分母22,050是重复组内图对总数，不是独立样本量。
+
+| 评分/读出 | 32,768 | 65,536 | 131,072 | 完整N严格逆序图对 |
+|---|---:|---:|---:|---:|
+| Cosine NN + 共同地图融合 | 0.803415 | 0.793672 | 0.787158 | 4,212/22,050 |
+| 单位球面L2 NN + 共同地图融合 | 0.817180 | 0.811407 | 0.811178 | 3,985/22,050 |
+| LDKNN：当前库density | 0.707382 | 0.723089 | 0.725031 | 4,928/22,050 |
+| LDKNN：完整parent density | 0.715331 | 0.745552 | 0.725031 | 4,928/22,050 |
+| 未重权L2 token-max | 0.667211 | 0.657831 | 0.647208 | 5,739/22,050 |
+| PatchCore Eq7适配 + token-max | 0.665290 | 0.656620 | 0.645181 | 5,752/22,050 |
+
+[结果图](../research/outputs/feature_method_controls_normal_v1/normal_rank_stability.png)分别画共同地图读出与匹配的raw-token读出；左右两组不能用来归因Eq7效果。完整N下，L2变换相对cosine将逆序从4,212降到3,985，18组中16组减少、2组增加。LD相对匹配的L2 stitch基线增加943对逆序，3组减少、15组增加；Eq7相对未重权token-max增加13对，8组减少、1组相同、9组增加。LD的六个类别合计逆序delta均为正，但capsules、pipe_fryum有seed例外；PC方向混合。它们都没有消除现象；这不是检测优劣或完整作者算法失败的结论。
+
+简单读出是不可忽略的解释：相同完整库下，原cosine的top-only / max-only / max-z融合相关分别为.879258 / .731503 / .787158，L2对应.885560 / .760400 / .811178。因而只展示融合分数的变化、再把top-only的稳定性提升命名为新机制，会混入读出选择。单标量正仿射零效应在所有129,600条新方法评分上再次成立；它不能排除多读出融合内的校准作用。
+
+容量控制（同H/L组合，N131072对N32768）也保留差异：
+
+| 评分/读出 | HH相关 | HL相关 | LH相关 | LL相关 |
+|---|---:|---:|---:|---:|
+| Cosine NN + 共同地图融合 | 0.929161 | 0.934347 | 0.928067 | 0.921707 |
+| 单位球面L2 NN + 共同地图融合 | 0.939587 | 0.936369 | 0.936977 | 0.929599 |
+| LDKNN：当前库density | 0.792722 | 0.809433 | 0.827456 | 0.794312 |
+| LDKNN：完整parent density | 0.821438 | 0.859405 | 0.851823 | 0.830620 |
+| 未重权L2 token-max | 0.825685 | 0.815516 | 0.802049 | 0.829233 |
+| PatchCore Eq7适配 + token-max | 0.829073 | 0.821048 | 0.806541 | 0.829153 |
+
+容量对照中LDselected在72/72组增加逆序，LDparent在70/72组增加；PC逆序总数在四种组合分别减少46/53/51/15对，但各组方向混合，LL的平均Spearman还略降。不同指标和类别的结果都保留，不据均值挑选方法。
+
+固定完整库时，query重采样的cosine相关为.793213/.802577，bank重采样为.904484/.898071；L2对应.808286/.821128与.913934/.904506；LD对应.744148/.757375与.820942/.811359。因此不能把重采样结果只归为候选数量。详细的[各类/seed配对](../research/outputs/feature_method_controls_normal_v1/method_results_audit_arm_pair_details.csv)、[同臂方法配对](../research/outputs/feature_method_controls_normal_v1/method_results_audit_same_arm_method_details.csv)和[匹配基线差值](../research/outputs/feature_method_controls_normal_v1/method_results_audit_residual_delta_details.csv)保留全部19种对照与3种读出。6,156组对照均有严格逆序、Spearman均有定义；仅LDselected的fryum/seed43/QL_BH_N65536/max存在一对相等分数，在两条arm对照中重复出现，不影响上述score表。
+
+本轮判断：第一关支持“严格递增单标量校准不足以解释全部排序变化”；第二关只支持“所测试的固定评分适配未消除这些正常排序残差”。尚不能判定研究GO，更不能认定CVPR创新性。更多正常参考带来的排序变化可能是合理的信息更新，H/L也改变可见信息；排序不变性本身不是检测目标。后续应先冻结一个具体机制预测，检验这些变化是否对应真实误报/漏检，以及修正时是否保留缺陷信号，再决定是否提出方法。完整作者实现/coreset、异常检测相关性、独立正常FPR与冻结后的确认仍是缺项；不能凭当前正常结果选“最好检测方法”或自动扩参。[结果交付复核](../research/outputs/feature_method_controls_normal_v1/result_review_receipt.json)保存CSV重汇总、图点复算、hash及图像QA范围；代理复核不代表B人工验收。
 
 ### 5.3 后续机制实验的设计约束
 
