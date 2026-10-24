@@ -6,11 +6,7 @@
 |---|---|---|
 | P1/P2 十二类矩阵 | 348 class-config及补充新六类数值/案例核验；具体效率验收见入口，不代表课程提交 | [结果入口](course_p1p2_visa12_v1/README.md) |
 | P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
-| 分类/定位解耦系统 | EA_split四条件macro相对AD-P改善，但类别保护与独立确认未通过；空间收益继承Amulti，工程组合非新机制 | [本轮入口](course_p3_subspace_v1/README.md) |
-| JOINT203联合正常校准 | bright整体点估计改善，但capsules四条件召回及小缺陷逐图保护失败，不替换EA203 | [结果入口](course_p3_joint_calibration_v1/README.md) |
-| 跨类别global/local机制诊断 | max分支切换及正常通道分歧跨类别存在；支持进一步检验联合正常校准，尚无新改进效果 | [诊断入口](course_p3_ea_mechanism_v1/README.md) |
-| fit50配对正常亮度探针 | 六类均未通过固定线性校正的双方向/三seed门槛；candle bright改善但dim恶化，未评价新方案Recall | [结果入口](course_p3_brightness_probe_v1/README.md) |
-| EA203亮度与阈值退化诊断 | candle双专家漂移叠加阈值下降；fryum正常高尾推高阈值；简单原图亮度校正证据不足，未生成新候选 | [诊断入口](course_p3_ea_calibration_v1/regression_diagnosis01/README.md) |
+| EA_split校准及读出研究线收尾 | 保留EA50/EA203收益与对照；亮度校正、JOINT203未晋级，全部失败和适用边界保留 | [统一收尾入口](course_p3_ea_closeout_v1/README.md) |
 | 原图裁块与边界/前景研究 | server-v2 B1及moving v2均NO_GO；逐图归因后单一static回退修复局部定位，但检出/误报保护失败：MECHANISM_ONLY_NO_GO；R证据不足，均仅development | [本轮入口](p3_crop_boundary_v1/README.md) |
 
 <details>
@@ -26,7 +22,6 @@
 | RHPM D046 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rhpm_v1/RUN_CONCLUSION.md) |
 | RDR D048 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rdr_v1/RUN_CONCLUSION.md) |
 | DPM D050 | S0 诊断完成 / NO_GO；谱约束审计 FAIL，S1/S2/S3 未运行；无真实 AUROC/Pixel AP 结论 | [结论、成本与限制](course_p3_dpm_v1/RUN_CONCLUSION.md) |
-| EA_split 203-normal校准 | capsules召回恢复、clean/dim整体正向；bright误报与类别保护未通过，不全面替代EA50 | [本轮入口](course_p3_ea_calibration_v1/README.md) |
 | AnyUp D027 pilot | 当前接法开发集 NO_GO，不泛化为所有上采样 | [结果](ad_upsampling_d027/README.md) |
 
 </details>

@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN_CONTROLS_FOR_OTHER_DIRECTION",
+  "shared": {
+    "score_file": "research/outputs/course_p3_af_v1/scores.json.gz",
+    "score_arm": "E_mean",
+    "role": "test",
+    "map_arm": "Amulti",
+    "map_metrics_and_pixel_thresholds": "research/outputs/course_p3_af_v1/per_class.csv",
+    "map_rows_filter": {
+      "arm": "Amulti"
+    },
+    "component_file": "research/outputs/course_p3_af_v1/components.csv.gz",
+    "reference_K": 4,
+    "fit_normals": 50,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "conditions": [
+      "clean",
+      "dim_070",
+      "bright_130",
+      "shift_12_m8"
+    ],
+    "threshold_file": "research/outputs/course_p3_ea_calibration_v1/thresholds02/thresholds.json",
+    "threshold_lookup": "{class_name}_{seed} -> E_mean -> field",
+    "decision": "score > threshold"
+  },
+  "controls": {
+    "EA50": {
+      "threshold_normals": 50,
+      "rank": 49,
+      "field": "n50_rank49",
+      "metrics_variant": "EA50"
+    },
+    "EA203": {
+      "threshold_normals": 203,
+      "rank": 196,
+      "field": "n203_rank196",
+      "metrics_variant": "EA203"
+    }
+  },
+  "no_new_experiments": true,
+  "development_only": true,
+  "sha256": {
+    "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+    "research/outputs/course_p3_af_v1/components.csv.gz": "60f57a8aaa2deec78ea71f8453ebf9b4689395caef8d49cd1c5abb52527c4bc5",
+    "research/outputs/course_p3_af_v1/per_class.csv": "72012b253c489f75fa4c4cece89b4ea11c8956f0f21e48b7a2d4384934715e38",
+    "research/outputs/course_p3_af_v1/artifact_manifest.json": "bcdca16b9179559b264f17a4bfc7183a50f3a0c6c83e1291dcf9d72a0b155115",
+    "research/outputs/course_p3_crossmodel_v1/parameters/primary.json": "ad6d4be6a6c51db9864ba90f1ceba57b949b6c1ee5c3fa71c57bd08fcb96a296",
+    "research/outputs/course_p3_ea_calibration_v1/thresholds02/thresholds.json": "cce494ee7f8b66f192b2560b0ae0ec3462635083030956fdfc0b9fbd16c1f601",
+    "research/outputs/course_p3_ea_calibration_v1/evaluation03/metrics.csv": "2428b432ad4189b1565274918c60adeeb68344e31b3e01246824af295c8e3bfc",
+    "research/outputs/course_p3_ea_calibration_v1/evaluation03/macro.csv": "97bdcdb55f011ccdea1f1a12e2153f3a72d03870b211ed35cc29db66cafd3d44",
+    "research/outputs/course_p3_ea_calibration_v1/evaluation03/paired_images.csv": "d4f758f3fdff8a9976acd21920e5f1df166f913b17bb7c9dea0f05f83cb9921f",
+    "research/outputs/course_p3_decoupled_v1/receipt.json": "7d697f5e61f65b356ffceac27d700e0e7e384c5eb321a4073b9eb8a2db62ccaf",
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b"
+  }
+}

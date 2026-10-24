@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-24。本轮已实时核对 kgliang-server；用户授权完成基线交付、B2协议和该服务器GPU新实验。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-24。本轮EA研究线按用户要求收尾、暂不再跑新实验；历史GPU授权不作为本线自动重启依据。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
@@ -11,12 +11,7 @@
 | P3逐图归因与参考来源 / 本线程 | COMPLETE：零forward/GPU；744项复算、1126份历史哈希、696次1NN parity通过 | [诊断入口](research/outputs/p3_crop_boundary_v1/README.md)：moving新增漏检非裁掉；定位诊断净下降89.2%来自OOB whole-only子集。R暂缓；后续单一回退对照见下行 |
 | Moving→Static单一回退 / 本线程 | COMPLETE / MECHANISM_ONLY_NO_GO：回退local PRO5 +7.55pp，但相对MovingHi净增1次FN和1次FP；零forward/GPU | [结果入口](research/outputs/p3_crop_boundary_v1/README.md)：独立复算通过；停止候选，交付负结果与共享校准影响给论文审阅；不扫参、不扩类 |
 | 正常子空间方向 / 本线程 | COMPLETE：PCA_NN有AUROC/FPR/PixelAP收益，但AUPRO保护失败；PCA99也未晋级 | [执行入口](research/outputs/course_p3_subspace_v1/README.md)：14040分数、900图像/组件与360原始重建审核通过；本版本不扩展，零新GPU/encoder |
-| 分类/定位解耦 / 本线程 | MACRO_SYSTEM_CANDIDATE：四条件整体筛选通过，clean Recall +3.11pp、PixelAP +4.46pp、联合TP +17；类别保护仍有缺口 | [本轮入口](research/outputs/course_p3_subspace_v1/README.md)：648项独立复算通过；23/72配置Recall下降，联合提升区间跨0；不称十二类或独立确认 |
-| EA_split 校准扩量 / 本线程 | COMPLETE_VERIFIED / PARTIAL_GAIN：capsules四条件Recall +4.67–5.67pp；clean整体Recall+1.67pp、FP−5；bright误报及类别保护未通过 | [本轮入口](research/outputs/course_p3_ea_calibration_v1/README.md)：保留EA50默认候选；EA203不全面替换，不扩矩阵；GPU已释放，无排队/自动跟进 |
-| EA203退化归因 / 本线程 | COMPLETE_DIAGNOSTIC：candle阈值下降叠加双专家亮度漂移；fryum新增正常尾部以AC高贡献为主；原图亮度简单校正缺少支持 | [诊断入口](research/outputs/course_p3_ea_calibration_v1/regression_diagnosis01/README.md)：15,462项复算、1,518正常图统计；诊断零GPU，不改EA203结果；已授权探针见下行 |
-| fit50正常亮度探针 / 本线程 | COMPLETE_VERIFIED / LINEAR_CORRECTION_NO_GO：1200 forward、301秒；六类均未通过双方向/三seed门槛 | [探针入口](research/outputs/course_p3_brightness_probe_v1/README.md)：candle bright误差降约27%但dim增20–30%；保留原EA203，停止该线性校正；GPU已释放，无追加测试评价 |
-| 跨类别读出机制诊断 / 本线程 | COMPLETE_DIAGNOSTIC：六类AC主导通道随增亮切换30–52%；四类正常高尾全由local主导，top1仍保留高响应 | [诊断入口](research/outputs/course_p3_ea_mechanism_v1/README.md)：优先冻结统一global/local联合正常校准假设；尚无新候选效果，零GPU、无类别补丁 |
-| 全局/局部联合校准 / 本线程 | COMPLETE_VERIFIED / PARTIAL_GAIN_NOT_PROMOTED：bright FP90→72、Recall+0.833pp；capsules四条件下降，小缺陷逐图保护失败 | [实验入口](research/outputs/course_p3_joint_calibration_v1/README.md)：统一候选不晋级；相对EA203新增149次含小缺陷图像漏检（58原图），保留原EA203；零GPU，不调参/补丁 |
+| EA_split校准与后续读出研究 / 本线程 | CLOSEOUT_COMPLETE / EXPERIMENTS_PAUSED_BY_USER：已有收益、失败原因及适用边界已整理；保留EA50/EA203对照，未晋级后续修正 | [收尾与对照交接](research/outputs/course_p3_ea_closeout_v1/README.md)：暂不运行/排队新实验；历史待办不再生效；另一个方向按封存对照契约复用 |
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
 | 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 本线程保留该副本；本次补充QA与研究结果通过PR交接给写作，不冒充已整合或正式提交 |
@@ -35,7 +30,7 @@
 | `main` | 稳定里程碑 `e46d168`；完整验收后另走 dev → main PR |
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | 原矩阵已结束；冻结运行源码 `43b8a2d` 不变，结果由本次补充交付承接 |
-| `exp/p3-ea-calibration` | [PR #13](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/13)，草稿已交付实测PARTIAL_GAIN；基于PR #12；203-normal校准完成且独立复核通过，保护历史EA结果，指向dev交接 |
+| `exp/p3-ea-calibration` | [PR #13](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/13)，草稿证据交接已收尾；基于PR #12；保留EA50/EA203对照及全部未晋级结果，暂停新实验，指向dev待审 |
 | `exp/p3-normal-subspace` | [PR #12](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/12)：指向dev待审，基于PR #11；交付PCA受控筛选和EA_split四条件整体正向候选，单独冻结，旧结论不改写 |
 | `exp/p3-static-fallback` | [PR #11](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/11)：单一回退对照及MECHANISM_ONLY_NO_GO交付，依赖PR #10/#9，指向dev待审；不改冻结旧方法 |
 | `exp/p3-attribution-reference` | [PR #10](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/10)：诊断交付；基于PR #9，指向dev待审。原NO_GO保留，后续回退对照另分支交付，不改写作副本 |
