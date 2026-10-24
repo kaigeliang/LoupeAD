@@ -4,9 +4,11 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
-| P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
 | 正常H/L×检索容量与同特征评分对照 | 原12臂21,600行/216组、6头对照129,600行/1,296组及独立审核完成；固定评分适配未消除正常排序残差，未建立检测收益或研究GO | [研究路线§5.2.3](../../docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口) |
-| 原图裁块与边界/前景研究 | server-v2 缓存及完整定位证据已交付；B1 仍 NO_GO，B2 仅通过正常 development 几何门槛，真实 coverage/检测效果未验证 | [本轮入口](p3_crop_boundary_v1/README.md) |
+| P1/P2 十二类矩阵 | 348 class-config及补充新六类数值/案例核验；具体效率验收见入口，不代表课程提交 | [结果入口](course_p1p2_visa12_v1/README.md) |
+| P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
+| EA_split校准及读出研究线收尾 | 保留EA50/EA203收益与对照；亮度校正、JOINT203未晋级，全部失败和适用边界保留 | [统一收尾入口](course_p3_ea_closeout_v1/README.md) |
+| 原图裁块与边界/前景研究 | server-v2 B1及moving v2均NO_GO；逐图归因后单一static回退修复局部定位，但检出/误报保护失败：MECHANISM_ONLY_NO_GO；R证据不足，均仅development | [本轮入口](p3_crop_boundary_v1/README.md) |
 
 <details>
 <summary>已结束实验与延后方案（含完整负结果，按需展开）</summary>
@@ -21,16 +23,14 @@
 | RHPM D046 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rhpm_v1/RUN_CONCLUSION.md) |
 | RDR D048 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rdr_v1/RUN_CONCLUSION.md) |
 | DPM D050 | S0 诊断完成 / NO_GO；谱约束审计 FAIL，S1/S2/S3 未运行；无真实 AUROC/Pixel AP 结论 | [结论、成本与限制](course_p3_dpm_v1/RUN_CONCLUSION.md) |
-| E-mean 校准扩量 | DEFERRED / NOT_RUN；不是新方法结果 | [预算方案](../../docs/P3_CALIBRATION_BUDGET_PLAN.md) |
 | AnyUp D027 pilot | 当前接法开发集 NO_GO，不泛化为所有上采样 | [结果](ad_upsampling_d027/README.md) |
 
 </details>
 
-## 准备材料（非新模型结果）
+## 已合入的准备材料（非实验结果）
 
 | 内容 | 边界 | 单一阅读入口 |
 |---|---|---|
-| 课程到 CVPR 可行性 | 正常矩阵与同特征评分结果见上表；统一路线保留来源、预算及后续证据缺项；moving v1/v2 NO_GO保留 | [研究路线与审计复现](../../docs/RESEARCH_SCOPE.md) |
 | VisA 十二类 P3 共同协议（PR #1） | 历史表格审计完成；数据接口、候选与执行条件待冻结 | [共同协议](../../docs/P3_VISA12_COMPARISON_PROTOCOL.md) |
 | 参考稳定性与小缺陷研究（PR #2） | 初始旧分数/文献诊断；后续六类裁块见上表，十二类P3仍未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
 | VisA 十二类数据审计（PR #3） | CPU完整性、角色预算及历史暴露核验；无新模型结果，不认证近重复或独立holdout | [数据审计](../course/visa12_v1/README.md) |

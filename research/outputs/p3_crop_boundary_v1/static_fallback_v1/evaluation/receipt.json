@@ -1,0 +1,304 @@
+{
+  "status": "MECHANISM_ONLY_NO_GO",
+  "mechanism_pass": true,
+  "macro": {
+    "MovingStaticFallback": {
+      "independent": {
+        "auroc": 0.9829833333333333,
+        "ap": 0.9926269902193461,
+        "recall": 0.955,
+        "fpr": 0.08166666666666667,
+        "pixel_ap": 0.7235121133222432,
+        "aupro_005": 0.7665666792255473,
+        "normal_fp_pixels_per_image": 20.55
+      },
+      "end_to_end": {
+        "auroc": 0.9829833333333333,
+        "ap": 0.9926269902193461,
+        "recall": 0.955,
+        "fpr": 0.08166666666666667,
+        "pixel_ap": 0.7227994080976149,
+        "aupro_005": 0.7630825519946852,
+        "normal_fp_pixels_per_image": 19.52
+      }
+    },
+    "MovingHi": {
+      "independent": {
+        "auroc": 0.9830166666666665,
+        "ap": 0.9926387200131703,
+        "recall": 0.9558333333333332,
+        "fpr": 0.08,
+        "pixel_ap": 0.7197514321450589,
+        "aupro_005": 0.7608671111656763,
+        "normal_fp_pixels_per_image": 20.146666666666665
+      },
+      "end_to_end": {
+        "auroc": 0.9830166666666665,
+        "ap": 0.9926387200131703,
+        "recall": 0.9558333333333332,
+        "fpr": 0.08,
+        "pixel_ap": 0.7190340126099884,
+        "aupro_005": 0.7576873103962649,
+        "normal_fp_pixels_per_image": 18.83833333333333
+      }
+    },
+    "StaticHi": {
+      "independent": {
+        "auroc": 0.9845166666666666,
+        "ap": 0.9931480286982565,
+        "recall": 0.9591666666666665,
+        "fpr": 0.10666666666666669,
+        "pixel_ap": 0.7078591356282137,
+        "aupro_005": 0.7667741710350212,
+        "normal_fp_pixels_per_image": 18.758333333333333
+      },
+      "end_to_end": {
+        "auroc": 0.9845166666666666,
+        "ap": 0.9931480286982565,
+        "recall": 0.9591666666666665,
+        "fpr": 0.10666666666666669,
+        "pixel_ap": 0.7072678642413606,
+        "aupro_005": 0.7642239899644916,
+        "normal_fp_pixels_per_image": 18.758333333333333
+      }
+    },
+    "HiFusion": {
+      "independent": {
+        "auroc": 0.98145,
+        "ap": 0.991929392303836,
+        "recall": 0.9616666666666666,
+        "fpr": 0.24833333333333338,
+        "pixel_ap": 0.7053120819455673,
+        "aupro_005": 0.7751760988064017,
+        "normal_fp_pixels_per_image": 29.14
+      },
+      "end_to_end": {
+        "auroc": 0.98145,
+        "ap": 0.991929392303836,
+        "recall": 0.9616666666666666,
+        "fpr": 0.24833333333333338,
+        "pixel_ap": 0.7047841973771503,
+        "aupro_005": 0.773149633793515,
+        "normal_fp_pixels_per_image": 29.14
+      }
+    },
+    "MovingLo": {
+      "independent": {
+        "auroc": 0.9842333333333332,
+        "ap": 0.9931347560617397,
+        "recall": 0.9616666666666669,
+        "fpr": 0.125,
+        "pixel_ap": 0.7158199922344642,
+        "aupro_005": 0.7504872311477279,
+        "normal_fp_pixels_per_image": 22.565
+      },
+      "end_to_end": {
+        "auroc": 0.9842333333333332,
+        "ap": 0.9931347560617397,
+        "recall": 0.9616666666666669,
+        "fpr": 0.125,
+        "pixel_ap": 0.7152850723364832,
+        "aupro_005": 0.7475198616083611,
+        "normal_fp_pixels_per_image": 22.205000000000002
+      }
+    }
+  },
+  "gates": [
+    {
+      "control": "MovingHi",
+      "mode": "independent",
+      "metric": "pixel_ap",
+      "delta": 0.0037606811771843107,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "mode": "independent",
+      "metric": "aupro_005",
+      "delta": 0.005699568059871041,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "mode": "end_to_end",
+      "metric": "auroc",
+      "delta": -3.333333333321864e-05,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "mode": "end_to_end",
+      "metric": "recall",
+      "delta": -0.0008333333333332416,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "mode": "end_to_end",
+      "metric": "fpr",
+      "delta": 0.0016666666666666635,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "mode": "end_to_end",
+      "metric": "pixel_ap",
+      "delta": 0.003765395487626444,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "mode": "end_to_end",
+      "metric": "aupro_005",
+      "delta": 0.005395241598420308,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "StaticHi",
+      "mode": "independent",
+      "metric": "pixel_ap",
+      "delta": 0.015652977694029513,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "StaticHi",
+      "mode": "independent",
+      "metric": "aupro_005",
+      "delta": -0.0002074918094738809,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "StaticHi",
+      "mode": "end_to_end",
+      "metric": "auroc",
+      "delta": -0.0015333333333332755,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "StaticHi",
+      "mode": "end_to_end",
+      "metric": "recall",
+      "delta": -0.004166666666666541,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "StaticHi",
+      "mode": "end_to_end",
+      "metric": "fpr",
+      "delta": -0.025000000000000022,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "StaticHi",
+      "mode": "end_to_end",
+      "metric": "pixel_ap",
+      "delta": 0.015531543856254326,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "StaticHi",
+      "mode": "end_to_end",
+      "metric": "aupro_005",
+      "delta": -0.0011414379698063692,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "clean",
+      "metric": "recall",
+      "delta": 0.0,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "clean",
+      "metric": "fpr",
+      "delta": 0.0,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "dim_070",
+      "metric": "recall",
+      "delta": 0.0033333333333332993,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "dim_070",
+      "metric": "fpr",
+      "delta": 0.0,
+      "PASS": true,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "bright_130",
+      "metric": "recall",
+      "delta": -0.0033333333333332993,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "bright_130",
+      "metric": "fpr",
+      "delta": 0.006666666666666682,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "shift_12_m8",
+      "metric": "recall",
+      "delta": -0.0033333333333332993,
+      "PASS": false,
+      "numerically_marginal": false
+    },
+    {
+      "control": "MovingHi",
+      "condition": "shift_12_m8",
+      "metric": "fpr",
+      "delta": 0.0,
+      "PASS": true,
+      "numerically_marginal": false
+    }
+  ],
+  "pixel_observed_sensitivity_band": 4.193091310733532e-05,
+  "numerical_pass": true,
+  "candidate_metric_rows": 24,
+  "control_metric_rows": 96,
+  "score_seal_sha256": "121e625ee790c262a0c8f8b21a15a0d105a8673ccca0f740fe247efb6f91b929",
+  "source_sha256": "57ee53a8c122c1cec2a9ba419d757dcb11d9dcbed4512ea9b50574ae5d420fd3",
+  "artifacts": {
+    "components.csv": "10471887a6b087bc79da5d3e6c2f0093b7118d5caa060180a35af4d4f7c4e99e",
+    "mechanism.csv": "608786445d0f8fd89b3cb68c537e95f55275b2a98748fe1d1947e23953ede367",
+    "metrics.csv": "19298acc0110025688e08ec4218872c6da57f0e49f8521c2eaeb7403fb523865",
+    "metrics.json": "c65605f3d40ffd36b0e996187692f8c49ebf1bbd80bb540f85882993000a5b46",
+    "numeric_checks.json": "3c5deef4829cee7181101fc92a1c81e40cecc9a15d51b83d091514532b5f6e52",
+    "paired_images.csv": "d4c7394baf5dd1af457746b42f7b9d5ab9c98e3e26cbcdbd0b6f4ecf0b7bece4",
+    "predictions.csv": "d4e96e9f91d4506dae19cf36930e96a1fb63a0c5b0ba292dc16af1debc9f65a0"
+  },
+  "model_forward_calls": 0,
+  "gpu_used": false,
+  "elapsed_seconds": 66.98637819290161,
+  "scope": "One post-diagnosis exposed-development candidate, no tuning or unseen confirmation; local mechanism endpoint separate from dataset AUPRO",
+  "deployment_efficiency": "NOT_MEASURED; CPU cache evaluation time is not model runtime; requires both static and moving reference banks; route-selected query branch only"
+}

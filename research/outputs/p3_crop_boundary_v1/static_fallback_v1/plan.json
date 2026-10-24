@@ -1,0 +1,46 @@
+{
+  "status": "FROZEN_BEFORE_NEW_CANDIDATE_SCORES",
+  "authorization": "User continue 2026-10-24 after diagnostic decision; kgliang CPU cache evaluation, no new GPU necessary",
+  "candidate": "MovingStaticFallback",
+  "scope": "chewinggum K4 seeds17/29/43 four original conditions;50fit50threshold;112 distinct target normals across seeds;already-exposed development",
+  "routing": "moving accepted: raw crop index2/support1; moving rejected: raw matched StaticHi index0/support0; static branch must be qualified or block. No padding/clamp/new source image or view.",
+  "normalization": "Select raw branch first; fit raw crop top1% IQR on50fit including routed fallback. Whole IQR unchanged same50fit; original 0.5whole+0.5crop on support and whole alone outside. Derive top1% and max readout median/IQR from50fit, max of standardized two, independent50threshold strict rank49. Pixel threshold rank49 of final map maxima.",
+  "controls": [
+    "MovingHi",
+    "StaticHi",
+    "HiFusion",
+    "MovingLo"
+  ],
+  "control_reuse": "Authenticate identical source maps/scores/metrics, fresh representative scalar reconstruction; never refit existing controls",
+  "mechanism_gate": "On geometry-rejected abnormal components, candidate-minus-MovingHi per-image-background localPRO5 pooled strictly>0 and eachseed>=0. Full accepted subgroup also reported. This endpoint is diagnostic localPRO5, not official datasetAUPRO.",
+  "global_gate": "Macro across12seed-condition cells: candidate no worse than BOTH MovingHi and StaticHi in IAUROC,Recall,FPR(lower),independent and end-to-end PixelAP/AUPRO5. Additionally eachcondition macro Recall/FPR no worse than MovingHi. HiFusion/MovingLo are disclosed context, no universal dominance claim.",
+  "numeric_rule": "24new pixel cells,65536/131072 histogram and deterministic2normal2anomaly exactsubset <=.001. Pixel deltas within sum of observed new/old max bin/exact-subset discrepancies flagged marginal, not treated as established sign; no clear regression plus any marginal =>INCONCLUSIVE, clear independent failure =>NO_GO. Failed numeric qualification blocks claims.",
+  "decision": "Mechanism pass but clear protection failure =>MECHANISM_ONLY_NO_GO; all pass and no marginal =>GO_DEVELOPMENT_ONLY. Preserve original movingNO_GO. One candidate only; no parameter sweep, route exceptions, more classes or automatic follow-on.",
+  "paired_reporting": "All test image decisions, route strata, connected components, original threshold-bound outcomes; no calibration chosen from test labels.",
+  "cost": "zero encoder or GPU; bounded1800s CPU producer and1800s CPU evaluator,2threads. Requires bothstatic/moving reference banks for deployment; same one chosen query branch. Runtime gain NOT_MEASURED.",
+  "source_sha256": {
+    "scripts/static_fallback/produce.py": "9e72a6c5ad78e39af586f704de697fe67f88982b7a27704f716bf1ad875f17fa",
+    "scripts/static_fallback/core.py": "9e877922890931c9b2eca260744b470c7dcbf51f7e3d0071375493cebe823f48",
+    "scripts/static_fallback/evaluate.py": "57ee53a8c122c1cec2a9ba419d757dcb11d9dcbed4512ea9b50574ae5d420fd3",
+    "tests/test_static_fallback.py": "52a933842ae68e30ef73eb7a47437f3d9dde833ebde65ca268345babffab7e6d",
+    "scripts/p3_diagnosis/common.py": "65d3ca1c2719494e5a2b9a66fa64c7f29c94a8ddfd12676351f8681b07ba68ff",
+    "scripts/moving_crop/geometry.py": "f3027e336adbc2f05e528af285b19c2811ca151498e91278d3a57e491461651b",
+    "scripts/moving_crop/geometry_v2.py": "905335206b005c46e223ea2365ce46e3b3f9e3a17a5623fb41a444f9e946840c",
+    "scripts/crop_boundary_server_v2/study_b2.py": "86f471e23568435d038ada5cd59cc899152f34325ced1947e2008a442bfaf498",
+    "scripts/diagnostics/analyze_ad_upsampling.py": "d552b5ad1568ec7f56c2a8c0895922a679c2eaa625677520d09c37ed5eb9f5bb",
+    "research/course/metrics.py": "df29bf41201763d13f33488f5e8682554206cf449a8e1ad04d1b45238980e5bd"
+  },
+  "input_sha256": {
+    "research/outputs/p3_crop_boundary_v1/moving_v1/experiment_plan.json": "6fcf6638dc315ace5a582b391833186c403877c1d17fcf1357bc65a0208ff3cb",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/run_results/score_receipt.json": "e4f2299600a5bb509c3e1e54242d598ce32f66376be34df7a4eafbd81ab518f2",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/evaluation_results/metrics.json": "818892f0b40be6bcb1f0ee5e73dc2fce93b9a25672b243a934fe8d203752c3b8",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/evaluation_results/numeric_checks.json": "c774bbcca2249ef9c498d69ac1b19f07da74533af9351f5babd22eb331eb8355",
+    "research/outputs/p3_crop_boundary_v1/diagnosis_v1/decision.json": "0381fcf256060d127afeea92949efb12f2d756d4910bba95c249578c0a7ad9e4",
+    "research/outputs/p3_crop_boundary_v1/diagnosis_v1/attribution/components.csv": "646ce3d7f92f0ce3a5bfb277242b2290981361e9f649b71b7000f9c55c3e1ecb",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluationinput_seal.json": "8017528aba4a2269753b0dc722fe9a109bc0e58e2c7a1fcc110fbf210b05b8d5",
+    "research/outputs/p3_crop_boundary_v1/member_b/server_v2/rebuild_results/rebuild_receipt.json": "d41de6641ca59b9e967b51550b757f92da8f4e7eb9cb672a02ee7a209c35c5ad",
+    "research/outputs/p3_crop_boundary_v1/member_b/server_v2/b2_results/parameters.json": "03790b69bc62a55e5b33c2be1f68575238f6e9cad6b0cce8df71f33474ed73a2"
+  },
+  "preflight_revision": "Before any execution: preserve original plan and correct per-seed score-row metadata inherited from canonical seed17 index; route and numerical method unchanged.",
+  "execution_revision": "Attempt01 at e17a4dc computed all three seeds but failed before score seal: NumPy int64 route-count JSON serialization. Evaluation never started. Preserve attempt01 source, outputs and logs. Attempt02 only casts receipt counts to Python int; method and gates unchanged."
+}

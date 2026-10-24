@@ -1,0 +1,172 @@
+{
+  "status": "READY_FOR_SCOPED_DEVELOPMENT_RUN",
+  "geometry_receipt_status": "NO_GO",
+  "explanation": "Full geometry stress includes transformed references; one shifted reference is OOB. The deployed/frozen reference protocol uses CLEAN refs, then crop-then-rotate, never shifted/bright refs. Retain broader failure; all query fit/validation conditions and clean-reference checks pass without changing thresholds.",
+  "applied_checks": [
+    {
+      "role": "fit",
+      "condition": "clean",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "fit",
+      "condition": "clean",
+      "mode": "moving",
+      "n": 25,
+      "reject": 1,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "fit",
+      "condition": "dim_070",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "fit",
+      "condition": "dim_070",
+      "mode": "moving",
+      "n": 25,
+      "reject": 1,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "fit",
+      "condition": "bright_130",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "fit",
+      "condition": "bright_130",
+      "mode": "moving",
+      "n": 25,
+      "reject": 1,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "fit",
+      "condition": "shift_12_m8",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "fit",
+      "condition": "shift_12_m8",
+      "mode": "moving",
+      "n": 25,
+      "reject": 1,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "clean",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "clean",
+      "mode": "moving",
+      "n": 25,
+      "reject": 1,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "dim_070",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "dim_070",
+      "mode": "moving",
+      "n": 25,
+      "reject": 1,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "bright_130",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "bright_130",
+      "mode": "moving",
+      "n": 25,
+      "reject": 1,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "shift_12_m8",
+      "mode": "static",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "validation",
+      "condition": "shift_12_m8",
+      "mode": "moving",
+      "n": 25,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "reference",
+      "condition": "clean",
+      "mode": "static",
+      "n": 12,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    },
+    {
+      "role": "reference",
+      "condition": "clean",
+      "mode": "moving",
+      "n": 12,
+      "reject": 0,
+      "min_accepted_coverage": 1.0,
+      "PASS": true
+    }
+  ],
+  "transformed_reference_stress": "NOT_QUALIFIED",
+  "model_annotated_not_human_gold": true,
+  "source_receipt_sha256": "3f6340d03b3012e4efd6cb1601072fce544c8f4f5f2287ff255d408ce1e1a048"
+}

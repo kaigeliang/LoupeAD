@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_BEFORE_CANDIDATE_SCORES",
+  "authorization": "2026-10-24 user requests continued search for viable improvement; prior GPU permission persists, this experiment uses CPU caches only",
+  "hypothesis": "Global normal affine subspace residual adds evidence beyond local 1NN without reference expansion; PCA_NN is primary, PCA99 predefined secondary; Random_NN matched-dimension negative control",
+  "scope": "Old-six development only, K4 x3 seeds, clean stage1. Same reference8rotations, all bank tokens, same frozen query keep mask, same DINOv2-S last-layer unit features. No new categories or normals. Not official SubspaceAD reproduction (different backbone/layers/geometry/rotations/mask).",
+  "method": "PCA covariance float64 centered unit-reference vectors, smallest rank retaining99%variance, Euclidean norm orthogonal residual. Random complement same dimension deterministic seed. Residual masked by unchanged keep. PCA_NN/Random_NN equal blend of1NN and residual native maps divided by respective50-fit native-top1% IQR; no epsilon or variance/rank search. All3 use max of normal-standardized native top1% and rendered map-max; independent50threshold rank49 strict>. Pixel threshold independent rank49 on normal map-max.",
+  "controls": [
+    "AD_P frozen image scores",
+    "Amulti frozen image scores; matching original native formula",
+    "Random_NN equal dimension"
+  ],
+  "pixel_geometry": "All maps render448 bilinear+sigma4 fromnative32/48 using same frozen implementation; existing AD map-max and AD/Amulti native scores parity<=2e-5 before evaluation. Independent PixelAP/AUPRO; imageNG + component-any-hit joint rate declared separate.",
+  "stage1_gate": "For each predefined candidate: six-class x3seed clean macro AUROC/AP/Recall/PixelAP/AUPRO5/joint-hit no worse thanAD_P, FPR no higher, at least one AUROC/Recall/PixelAP strict gain. Additionally PixelAP and joint-hit no worse thanAmulti to qualify for robustness stage. Random control cannot substantiate learned-subspace mechanism. No claim of statistical significance or universal gain from screen.",
+  "numeric": "65536/131072bins and deterministic2normal2anomaly exactsubset<=.001; on fail full exact replaces cell with original discrepancies retained. Tiny gate signs within observed precision marked inconclusive in independent audit, never used to promote.",
+  "stage2": "Only if stage1qualifies, separately freeze four-condition evaluation with unchanged formula/parameters and common protocol controls; stage1is not final success. No automatic threshold tuning or candidate renaming.",
+  "resources": "CPU2threads,3600s producer+3600s evaluator cap; zeroGPU/encoder; estimated<1GB new cache; do not stop other user GPU processes",
+  "source_sha256": {
+    "scripts/normal_subspace/core.py": "c3eb7bbc9616fa0582eea0dbfb23d2b0938cfc2cc08f0041ae8100ccb9d09055",
+    "scripts/normal_subspace/produce.py": "eceb8d50c288f886f4c5dad2b0376a84a61225db8970875e1d782d9831d431c5",
+    "scripts/normal_subspace/evaluate.py": "8a06010816f98af3ba2c7e3f44a8571c896b628b8285f6c0ca06441e64797177",
+    "tests/test_normal_subspace.py": "54163268859fcf92803153260b99a37f731887a8bd6379664a2aef4ffa0fb39f",
+    "scripts/p3_diagnosis/common.py": "65d3ca1c2719494e5a2b9a66fa64c7f29c94a8ddfd12676351f8681b07ba68ff",
+    "research/course/p3_af.py": "7d072b7a8fe03ecf7e750fa2188c62dcf009b4777fe8f1d09920004283fe2813",
+    "research/course/metrics.py": "df29bf41201763d13f33488f5e8682554206cf449a8e1ad04d1b45238980e5bd",
+    "scripts/diagnostics/analyze_ad_upsampling.py": "d552b5ad1568ec7f56c2a8c0895922a679c2eaa625677520d09c37ed5eb9f5bb",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluate.py": "0864df34b31c259c19958e30e4916efe695914838078b796a19a2cc356f01234"
+  },
+  "input_sha256": {
+    "research/outputs/course_p3_af_v1/score_receipt.json": "cb8a56b0e9c81748c40c310cda513a7a844d8057ba3203114d16daa9ba488fd7",
+    "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+    "research/outputs/course_p3_af_v1/normal_fits.json": "31b8b67eeafc1d468c8ba5172895ca46057b4502c6740f7c7f40a0d91bd6215a",
+    "research/outputs/course_p3_af_v1/thresholds.json": "51cafe9ff569e5a8cfad5534bba0086b8f397597c012b183e2945b7001f1a727",
+    "research/outputs/course_p3_af_v1/banks_metadata.json": "2678a46449011a3a19903fa2991d2ab9f0a5cd61228ecd29d374b03f74a21804",
+    "research/outputs/course_p3_af_v1/new_feature_inventory.json.gz": "811161cf5943e78122fad3489e21702316389d84e11fe76d8c2d379f100920b6",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/assets/manifest.json": "44052e584d86d32adafb3e69e1397d955f76eb05f6ae005623bf53696e414529",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluationinput_seal.json": "8017528aba4a2269753b0dc722fe9a109bc0e58e2c7a1fcc110fbf210b05b8d5"
+  }
+}
