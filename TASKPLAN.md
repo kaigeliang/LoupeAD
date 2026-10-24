@@ -24,7 +24,7 @@
 
 ## 分支与交接
 
-2026-10-24 集成：PR #9→#10→#11→#12已按依赖顺序合入dev；#13本轮完成审阅后集成；#14独立保留，main不变。审阅依据及检查限制见[机器回执](research/archive/pr9_13_merge_review.json)。
+2026-10-24 集成：PR #9→#10→#11→#12→#13已按依赖顺序合入dev；#14独立保留，main不变。审阅依据及检查限制见[机器回执](research/archive/pr9_13_merge_review.json)。
 
 历史核验：PR #1–#6、#8 已合并；#6 / #8 的 merge commit 为 `e7ce0b8` / `ae8bd58`。#7 交付本页所用的文档整理，合并记录见 [PR #7](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/7)。操作前重新核对远端。
 
@@ -33,7 +33,7 @@
 | `main` | 稳定里程碑 `e46d168`；完整验收后另走 dev → main PR |
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | 原矩阵已结束；冻结运行源码 `43b8a2d` 不变，结果由本次补充交付承接 |
-| `exp/p3-ea-calibration` | [PR #13](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/13)，证据审阅及112项相关CPU测试通过；前序#9–#12已合入dev，本PR进入合并；保留EA50/EA203及全部未晋级结果，暂停本线新实验 |
+| `exp/p3-ea-calibration` | [PR #13](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/13)，证据审阅及112项相关CPU测试通过；本PR与前序#9–#12均已合入dev；保留EA50/EA203及全部未晋级结果，暂停本线新实验 |
 | `exp/p3-normal-subspace` | [PR #12](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/12)：已合入dev，基于PR #11；交付PCA受控筛选和EA_split四条件整体正向候选，单独冻结，旧结论不改写 |
 | `exp/p3-static-fallback` | [PR #11](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/11)：单一回退对照及MECHANISM_ONLY_NO_GO交付，依赖PR #10/#9，已合入dev；不改冻结旧方法 |
 | `exp/p3-attribution-reference` | [PR #10](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/10)：诊断交付；基于PR #9，已合入dev。原NO_GO保留，后续回退对照另分支交付，不改写作副本 |
