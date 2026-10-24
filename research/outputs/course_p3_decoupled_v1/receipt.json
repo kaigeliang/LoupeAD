@@ -1,0 +1,87 @@
+{
+  "status": "MACRO_SYSTEM_CANDIDATE",
+  "gates": [
+    {
+      "condition": "clean",
+      "checks": {
+        "image_auroc": true,
+        "image_ap": true,
+        "recall": true,
+        "fpr": true,
+        "pixel_ap": true,
+        "aupro_005": true,
+        "FP": true,
+        "FN": true,
+        "joint_tp": true
+      },
+      "PASS": true
+    },
+    {
+      "condition": "dim_070",
+      "checks": {
+        "image_auroc": true,
+        "image_ap": true,
+        "recall": true,
+        "fpr": true,
+        "pixel_ap": true,
+        "aupro_005": true,
+        "FP": true,
+        "FN": true,
+        "joint_tp": true
+      },
+      "PASS": true
+    },
+    {
+      "condition": "bright_130",
+      "checks": {
+        "image_auroc": true,
+        "image_ap": true,
+        "recall": true,
+        "fpr": true,
+        "pixel_ap": true,
+        "aupro_005": true,
+        "FP": true,
+        "FN": true,
+        "joint_tp": true
+      },
+      "PASS": true
+    },
+    {
+      "condition": "shift_12_m8",
+      "checks": {
+        "image_auroc": true,
+        "image_ap": true,
+        "recall": true,
+        "fpr": true,
+        "pixel_ap": true,
+        "aupro_005": true,
+        "FP": true,
+        "FN": true,
+        "joint_tp": true
+      },
+      "PASS": true
+    }
+  ],
+  "class_recall_regression_cells": 23,
+  "class_FPR_over_2pp_cells": 8,
+  "source_sha256": "747e376775daebdef5325c30f7b22f7e6ee93ed551944f02fc6ff9d008993aef",
+  "plan_sha256": "a931485db55fc1b7a3612fef8134fbe625b1a5ebc0d8c087f99ff26f7cccaa81",
+  "score_updates": 0,
+  "threshold_updates": 0,
+  "encoder_forwards": 0,
+  "gpu_used": false,
+  "existing_joint_identity_checks": 72,
+  "limits": [
+    "Engineering composition of two known strong controls, not a new scoring mechanism",
+    "Old-six exposed development; no independent confirmation",
+    "Original D040 failures and twelve-class worst-cell protection remain; macro candidate does not override them",
+    "Independent pixel maps unchanged fromAmulti; no new end-to-end PixelAP/AUPRO claim",
+    "Cost includes AC plusDINO448/672; deployment latency not newly measured"
+  ],
+  "artifacts": {
+    "macro.csv": "5276f1109b3986658b244f2eca1c9d721c36845121fc5059be150760b9b5be2f",
+    "metrics.csv": "6afef5ddee859dbddc0da3b14e5ef25100cecc6e18ed6f8abe65a042d3541f3e",
+    "class_protection.csv": "05037fd49524ec178af2b7741d331f0a9106dac04d0485287c6c5a82b89010c8",
+    "joint_images.csv": "f7976121ffe9136f6a75a972c7bd2bdd3be55c2ab3f91c5df4ed999743dfebfa"
+  }
+}
