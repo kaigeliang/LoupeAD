@@ -286,3 +286,9 @@ MovingHi相对各对照的变化如下，计数为三seed×四条件的**重复�
 **下一优先级：单独冻结一个moving→static回退对照。** moving几何有效时用moving；被原规则拒绝时用matched StaticHi，whole仍保留。先按固定规则选择原始crop/support，再在原50fit上统一拟合candidate的尺度和readout、用另50张独立threshold取第49位；不能拼接不同归一化坐标或沿用不匹配阈值。既有缓存足够做CPU评价；需在新评分前冻结唯一候选、相对MovingHi/StaticHi的机制与检出/定位保护门槛，保留HiFusion/MovingLo上下文。本轮仅提出，**PROPOSED / NOT_RUN**；不扫描参数、不扩十二类，原moving NO_GO不变。037的检测问题与回退定位问题分开，下一候选不预设能同时解决。
 
 验收：[744项独立计数/像素复算和历史哈希核验](diagnosis_v1/portable_audit.json)、3600项support重建、4项CPU单元测试通过；[可视复核](diagnosis_v1/visual_review.json)为模型复核而非人工gold。归因CPU墙钟115.71秒，来源诊断258.36秒，二者并行，不作为部署效率比较。两项源码固定`bc7bf8d`，运行回执见[归因](diagnosis_v1/attribution/receipt.json)和[来源](diagnosis_v1/reference/receipt.json)。大型来源距离数组仅存kgliang-server `~/projects/aiaa3201-p3-diagnosis/runs/reference01/`，SHA在来源回执；可移植审核不重放这些大数组。绘图脚本另有来源SHA，未改变冻结诊断源码。复算：`python3 scripts/p3_diagnosis/summarize.py`；新输出目录参数见两个producer的CLI。
+
+## Moving→Static回退单一对照
+
+用户“继续”后按[新冻结协议](static_fallback_v1/plan.json)实现一个候选MovingStaticFallback：moving几何接受时保持moving，拒绝时使用matched StaticHi的原始crop/support，whole贡献保持；static本身不合格则阻断。先选择raw分支，再在原50fit统一拟合crop尺度、top1%/max读出，用另50threshold固定第49顺位；不拼接不同标准化坐标，不沿用旧tau。零新encoder/GPU，全部复用已认证缓存。
+
+机制门槛和整体保护分开：越界异常组件的局部PRO5相对MovingHi须总体改善、三seed均不降；整体macro的IAUROC/Recall/FPR与独立/端到端PixelAP、AUPRO5须不劣于MovingHi和StaticHi，且每条件Recall/FPR不劣于MovingHi。HiFusion/MovingLo作为强上下文完整报告。数值差异不足以判定符号时标INCONCLUSIVE；若有明确其他退化则保留NO_GO。该候选基于已暴露诊断提出，仅development，不自动扩类或搜索参数。实际状态只维护TASKPLAN；原诊断决策与moving失败回执不改写。
