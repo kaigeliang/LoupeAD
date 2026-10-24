@@ -417,12 +417,20 @@ def audit_gate(root, gate, plan):
     require(len(intervals)==15,'Gate interval coverage')
     for row in intervals:
         require(int(row['draws'])==2000 and -1<=float(row['lower'])<=float(row['upper'])<=1e-12,'Monotone gate interval range')
+    old_failure_ids={k[3] for k in failed}
+    overlap=[k for k,d in removed.items() if d['row']['label'] and k[3] in old_failure_ids]
     return dict(status='PASS_INDEPENDENT_GATE_AND_FAILURE_REPLAY',gate_receipt_sha256=digest(gate/'receipt.json'),
         observations_verified=len(expected),method_cells_verified=len(cells),summary_rows_verified=len(summaries),
         prior_failure_observations_verified=242,prior_failure_images_verified=64,prior_strata_rows_verified=len(strata),
         prior_lost_component_identities_verified=len(old_lost),FP_bound_rows_verified=len(bounds),revoked_alarm_decisions=len(removed),
         revoked_normal_FP=sum(not d['row']['label'] for d in removed.values()),new_anomaly_FN=sum(d['row']['label'] for d in removed.values()),
-        new_small_FN=len(new_small),screen=receipt['screen'],gates=gates,logical_binary_mask_identity_verified=True,
+        revoked_normal_FP_unique_images=len({k[3] for k,d in removed.items() if not d['row']['label']}),
+        new_anomaly_FN_unique_images=len({k[3] for k,d in removed.items() if d['row']['label']}),
+        new_small_FN=len(new_small),new_small_FN_unique_images=len({k[3] for k in new_small}),
+        prior64_image_overlap=dict(new_FN_observations=len(overlap),unique_images=len({k[3] for k in overlap}),
+            image_ids=sorted({k[3] for k in overlap}),prior242_exact_observation_overlap=len(set(removed)&failed),
+            interpretation='Preserving the 242 selected observations does not protect all seed/condition observations of the 64 original images.'),
+        screen=receipt['screen'],gates=gates,logical_binary_mask_identity_verified=True,
         raw_pixel_masks_reconstructed=False,bootstrap_recomputed=False)
 
 
