@@ -1,0 +1,19 @@
+{
+  "status": "MECHANISM_ONLY_NO_GO",
+  "evidence_class": "OUR_EXPERIMENT",
+  "scope": "chewinggum K4 three seeds four conditions; exposed development only",
+  "mechanism": "264 rejected component decisions improve local PRO5 by 7.5489pp vs MovingHi; all three seeds positive. Not dataset AUPRO.",
+  "global_protection": "Failed: vs MovingHi rescued FN2, lost TP3, introduced FP1, corrected FP0; vs StaticHi lost TP5 with no rescued FN.",
+  "calibration_attribution": "All six MovingHi decision switches occur in accepted-moving rows. Two of fifty normal-fit rows use fallback; route selection precedes shared refitting, changing scales/readout for all rows. Seed43 crop IQR rises about14.06%; its three lost TPs are consistent with the recalibrated pipeline, not cropping away their defects. No isolated causal ablation performed.",
+  "next_action": "Stop this candidate; retain original moving NO_GO. Hand off controlled negative result and failure analysis for report review. Do not sweep thresholds, expand classes, or restart R from these results. If further method work is requested, freeze a separate normal-only readout/calibration hypothesis with controls before any evaluation.",
+  "limits": [
+    "No unseen confirmation or universal improvement",
+    "No deployment efficiency measurement; two reference banks required",
+    "Exact pixel oracle checks a fixed subset; histogram checks are numerical diagnostics, not statistical confidence intervals"
+  ],
+  "execution_recovery": "Attempt01 failed at receipt JSON serialization before evaluation. Attempt02 casts counts only; all9 pre-seal files byte-identical. Failed source/output/log retained.",
+  "audit_recovery": "First optional raw audit promoted crop arithmetic to float64 and exceeded2e-7. Correct audit preserves frozen mixed dtype; max replay3.55e-15, fully-float64 drift5.96e-7. Producer, evaluator and results were not changed.",
+  "source_commit": "78e1dcd0407bc4d270ce135a9cad553740586b24",
+  "evaluation_receipt_sha256": "2a66cc1d4d374b55d7b8955dc585addcc691634ab356eab3953808a745692e5b",
+  "raw_audit_receipt_sha256": "716010df3d4a80953532a8fc34a2ddca5cf712cddae8440a7478708d7616fba7"
+}
