@@ -1,0 +1,30 @@
+{
+  "status": "PREPARED_REAL_RESULTS_PENDING",
+  "host": "kliang-server",
+  "auditor_sha256": "2272658b75dfd348c7bf0a8bed46a54f3256a99cf5ca2e141777f22d0ba97746",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30s",
+    "600s",
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024/review/audit_feature_method_controls.py",
+    "--run-dir",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024/matrix",
+    "--original-run-dir",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/normal_matrix",
+    "--plan",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/inputs/feature_control_protocol.json",
+    "--protocol",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024/inputs/protocol.json",
+    "--execution",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024/inputs/execution.json",
+    "--original-audit",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/independent_normal_results_audit.json",
+    "--source-dir",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024/code/scripts/research",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024/review/method_results_audit.json"
+  ],
+  "scope": "Independent saved-scalar/source-binding/calibration/rank audit, no feature/GT/GPU read or rerun"
+}

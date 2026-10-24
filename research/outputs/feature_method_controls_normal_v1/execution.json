@@ -1,0 +1,62 @@
+{
+  "version": "same-feature-normal-method-controls-v1",
+  "authorized": true,
+  "device": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "query_chunk": 1024,
+  "bank_chunk": 16384,
+  "max_similarity_bytes": 67108864,
+  "max_host_working_bytes": 2147483648,
+  "allow_shared_gpu": true,
+  "gpu_memory_fraction": 0.15,
+  "max_gpu_allocated_bytes": 6442450944,
+  "max_wall_seconds": 14400,
+  "source_commit": "2ba857a29f65e2c6d9631da6778bd3cd9e4eee61",
+  "methods": [
+    "nn_cos_stitch",
+    "nn_l2_stitch",
+    "ldknn_l2_selected",
+    "ldknn_l2_parent",
+    "nn_l2_tokenmax",
+    "patchcore_eq7_l2_tokenmax"
+  ],
+  "ldknn_k": 9,
+  "ldknn_alpha": 1,
+  "patchcore_b": 9,
+  "source_sha256": {
+    "run_feature_method_controls.py": "c1fd7d2cd551431391b1b9c4e87a94bd61a4f7de9c06a1a8d038d5f7e1406e95",
+    "feature_control_methods.py": "cecea797e4dd53ce427524b6d0dbfe5d1150c91a69faba59c971ed0d87df2335",
+    "run_crop_feature_controls.py": "66a61d1ed96169b1ecc39f28e2165e385a50057ed800c89fe8083107b16cf0b8",
+    "prepare_crop_feature_controls.py": "e791f42d77311d11f34e3b161446dce7b021b4ada6d1521c6d83db96ace4619d"
+  },
+  "plan": {
+    "path": "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/inputs/feature_control_protocol.json",
+    "sha256": "896f44bf8c890a462a4c21440b813b28a20e1d608ba0572b63ce7e4d891e30f5"
+  },
+  "bundle": {
+    "path": "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/export/bundle.json",
+    "sha256": "dede3ad78cd440ca2c28541bf039c842e173b3c9dc4b81212256c2946383a329"
+  },
+  "protocol": {
+    "path": "/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024/inputs/protocol.json",
+    "sha256": "720b1783c480e1aa2911638a6afa53fdf2896ec453e652c912d040f20af1b298"
+  },
+  "original_receipt": {
+    "path": "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/normal_matrix/receipt.json",
+    "sha256": "545356085e9c39f0b9bac63b9519f77a6a41ee996988429157cb6503a577a3ba"
+  },
+  "original_audit": {
+    "path": "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/independent_normal_results_audit.json",
+    "sha256": "34908548360dedb4625c6e90fd6f2cd14a0afc89e1d42b505df8499830ceae43"
+  },
+  "original_scalar_rows": {
+    "path": "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/normal_matrix/scalar_rows.jsonl",
+    "sha256": "37e96fc1836b4adfe383033433553ed81503411589e7ec51f69c4c1fd9ef7f4e"
+  },
+  "limitations": [
+    "Normal development data only; no recall, AUROC, anomaly localization or generalization FPR.",
+    "No unseen-class/backbone/domain confirmation.",
+    "No algorithm hyperparameter search.",
+    "Three reference seeds do not make repeated images independent.",
+    "No coreset selector comparison; PatchCore only paper Eq7 scoring-head adaptation."
+  ]
+}

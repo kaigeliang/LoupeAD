@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "requires": "NORMAL_MATRIX_COMPLETE receipt with21600 scalar rows and216 calibration groups",
+  "script_sha256": "b2e3cf340967f7274c7ab02b0c5031436a7d7ef9232c851a4e08ad1cff6b83bf",
+  "host": "kliang-server",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30s",
+    "300s",
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/code/scripts/research/audit_crop_feature_controls.py",
+    "--plan",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/inputs/feature_control_protocol.json",
+    "--run-dir",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/normal_matrix",
+    "--parity-dir",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/runner_parity",
+    "--run-execution",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/inputs/runner_matrix_execution.json",
+    "--parity-execution",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/inputs/runner_parity_execution.json",
+    "--export-receipt",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/export/receipt.json",
+    "--bundle",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/export/bundle.json",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/independent_normal_results_audit.json"
+  ],
+  "scope": "CPU saved normal scalar/calibration/contrast/metadata audit; no feature,map,image,GT or GPU access; not independent per-token recomputation"
+}

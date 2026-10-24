@@ -1,0 +1,35 @@
+{
+  "status": "PASS_CODE_AND_SYNTHETIC_SELF_TESTS",
+  "real_result_audit_status": "NOT_RUN",
+  "script": "/tmp/cvpr_audit_normal_feature_results.py",
+  "script_sha256": "b2e3cf340967f7274c7ab02b0c5031436a7d7ef9232c851a4e08ad1cff6b83bf",
+  "self_test": {
+    "status": "SELF_TEST_PASS",
+    "tests": 18,
+    "scope": "Hand-calculated math plus synthetic signature and descriptor corruption checks; no production imports or real data."
+  },
+  "imports": [
+    "argparse",
+    "copy",
+    "hashlib",
+    "json",
+    "math",
+    "os",
+    "pathlib",
+    "statistics",
+    "sys",
+    "time"
+  ],
+  "no_production_imports": true,
+  "scope": "Saved normal scalar/calibration/paired contrast audit only. Array descriptors are metadata declarations, not independent feature or payload verification. No GPU/encoder launched; no real new result read by this delivery.",
+  "independent_review": {
+    "reviewer": "cached_mechanism_audit",
+    "status": "PASS",
+    "scope": "Code and synthetic metadata only; original binding must-fix closed; no real results/arrays/GPU read",
+    "reviewer_negative_cases_passed": 10,
+    "reviewer_findings": "Correct signature accepted; plan/bundle/export/exporter/history/readout/device/AMP/chunk/torch mutations rejected. Descriptor shape/dtype/order/path/hash/byte checks match metadata-only scope. Numeric count/quantile/strict-alarm path has no remaining must-fix.",
+    "final_script_sha256": "b2e3cf340967f7274c7ab02b0c5031436a7d7ef9232c851a4e08ad1cff6b83bf",
+    "final_self_test_count": 18,
+    "final_self_test_status": "PASS"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "status": "PASS_THEOREM_ARITHMETIC_AND_SYNTHETIC_INVARIANTS_ONLY",
+  "script_sha256": "e08389c7bf6fd9d7d9b6fd4c4444e83bc3bcb95a47527684a1cb9234e211cfbf",
+  "inputs": "No dataset, saved predictions or target samples read",
+  "normal_budget_scope": "50 threshold normals per class; K4 references and 50 fit normals are separate roles",
+  "rows": [
+    {
+      "calibration_n": 50,
+      "nominal_alpha": 0.01,
+      "rank": 51,
+      "finite_observed_threshold": false,
+      "threshold_if_rank_exceeds_n": "positive_infinity_never_alarm",
+      "continuous_iid_marginal_tail": 0.0,
+      "continuous_iid_confidence_fpr_le_nominal": 1.0,
+      "continuous_iid_95pct_upper_fpr": 0.0
+    },
+    {
+      "calibration_n": 50,
+      "nominal_alpha": 0.02,
+      "rank": 50,
+      "finite_observed_threshold": true,
+      "threshold_if_rank_exceeds_n": null,
+      "continuous_iid_marginal_tail": 0.0196078431372549,
+      "continuous_iid_confidence_fpr_le_nominal": 0.6358303199128824,
+      "continuous_iid_95pct_upper_fpr": 0.058155079116972264
+    },
+    {
+      "calibration_n": 50,
+      "nominal_alpha": 0.05,
+      "rank": 49,
+      "finite_observed_threshold": true,
+      "threshold_if_rank_exceeds_n": null,
+      "continuous_iid_marginal_tail": 0.0392156862745098,
+      "continuous_iid_confidence_fpr_le_nominal": 0.7205682476793028,
+      "continuous_iid_95pct_upper_fpr": 0.09139813071969738
+    }
+  ],
+  "maximum_threshold_n50": {
+    "confidence_fpr_le_05": 0.9230550247232848,
+    "fpr_upper_at_95pct_confidence": 0.058155079116972264
+  },
+  "minimum_iid_n_using_sample_maximum": {
+    "fpr05_confidence95": 59,
+    "fpr01_confidence95": 299
+  },
+  "synthetic_alarm_pvalue_affine_checks": 7245,
+  "assumptions": [
+    "Scoring, fitting, aggregation and selection are fixed independently of threshold data.",
+    "Marginal split-conformal statement requires exchangeable calibration and new normal scores.",
+    "Binomial tolerance confidence additionally assumes iid calibration units from the same fixed normal distribution as future normals.",
+    "Displayed exact probabilities assume continuous scores; ties with strict > give conservative bounds.",
+    "Affine null control uses one positive scalar scale and offset within each independently calibrated class; it excludes map-level, input-dependent or cross-branch transformations."
+  ],
+  "limitations": [
+    "These are mathematical checks, not empirical certification of the existing adaptively studied development system.",
+    "No arbitrary shift, dependence, unobserved source-group independence or simultaneous multi-class guarantee is established.",
+    "An infinite threshold is a trivial zero-recall exception to finite observed-threshold sample requirements.",
+    "No authorization or proposal to increase the frozen normal-data budget follows from sample-size arithmetic.",
+    "Conformal p-values are not defect probabilities; FDR, per-image FPR and calibration-conditional confidence are different quantities."
+  ],
+  "primary_sources": [
+    "https://arxiv.org/html/2608.15090v1#S3.SS4",
+    "https://doi.org/10.1214/22-AOS2244"
+  ]
+}

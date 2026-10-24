@@ -1,0 +1,43 @@
+{
+  "status": "REVIEWED_FOR_DEV_INTEGRATION",
+  "date": "2026-10-25",
+  "PR15": {
+    "reviewed_head": "42709479674fb70d3d79853312a46adb2b8e2eeb",
+    "merge_commit": "fa0df93d0fd101620e5b98b6934fc48675f3c8f6",
+    "scope": "Preparation, independently audited data contract, runner and result auditor; live pipeline remains frozen at 009a6ea; benchmark results NOT_ACCEPTED",
+    "cpu_tests_passed": 65,
+    "subtests_passed": 26,
+    "data_audit_hash_bindings_passed": 6
+  },
+  "PR14": {
+    "reviewed_head": "21c53ee37e80ac6db3d428d867a35a6267805f63",
+    "cpu_tests_passed": 61,
+    "subtests_passed": 10,
+    "auditor_selftest_checks": 21,
+    "saved_artifact_source_hash_checks": 16,
+    "independent_CSV_aggregate_groups_replayed": 360,
+    "scope": "Normal-development diagnosis only; no generalization FPR, defect recall, research GO or full author-method reproduction claimed"
+  },
+  "conflict_resolution": {
+    "files": [
+      "TASKPLAN.md",
+      "research/outputs/README.md"
+    ],
+    "basis": "Keep current dev baseline completion, EA closeout/pause, manuscript state, and PR15 preparation/live pipeline record. Add only PR14 completed normal-diagnostic scope; do not restore stale RUNNING/NOT_RUN baseline or EA rows."
+  },
+  "CI": "No GitHub check runs reported; local CPU checks and evidence audit, not CI pass",
+  "new_experiments": 0,
+  "new_gpu_forwards": 0,
+  "runtime_changes": false,
+  "main_before": "e46d1685ffc3f65456f687cf996ee1b4233f47a1",
+  "whitespace_limit": "Frozen audit_feature_method_controls.py already has one extra blank line at EOF. Preserved source hash; all newly edited docs checked.",
+  "integrated_validation": {
+    "cpu_tests_passed": 126,
+    "local_file_links_checked": 167,
+    "protected_paths_unchanged": true,
+    "PR14_frozen_code_and_outputs_unchanged": true,
+    "PR15_code_data_and_outputs_unchanged": true,
+    "test_processes": "Separate fresh processes: PR15 65 PASS; PR14 61 PASS; 36 subtests PASS; auditor self-test21 PASS",
+    "combined_process_limit": "Single pytest process:125 PASS,1 FAIL because PR15 imports torch before PR14 asserts torch absent from sys.modules. No production-code failure; isolated fresh-process no-import contract passes. Frozen tests not altered."
+  }
+}

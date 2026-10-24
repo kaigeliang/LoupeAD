@@ -1,0 +1,806 @@
+{
+  "status": "PASS",
+  "audit_date_client": "2026-10-24",
+  "repo_head": "ea694b65d88e48817664ca0400b2572254b7c1f6",
+  "script_sha256": "25cee15f9537500485c816832eaa3db2f1299d66979bf5f45df31a289d49ae15",
+  "source_publication_sha256": "f2434a5f634f8b29cae919ed14d579636f3a4adbca16a616c0eca05ff3f3df04",
+  "source_publication_git_refs": {
+    "source_checkout_commit": "8228eb44efb170ac20e9fab8ed942d4ff74ae064",
+    "publication_base_commit": "83dca308da7b5f076d07c1fe7e571f3f12a66d31"
+  },
+  "crop6_root_receipt_sha256": "ca6eceb8e73732195e75773d5579cfcb0cf26a1c790f2d324331a10be29cb235",
+  "scope": "Independent pure-Python per-image brute-force deterministic ROC and counts; no model forward, GPU, SSH or frozen-file changes.",
+  "input_files_publication_hash_verified": 61,
+  "input_sha256": {
+    "evidence/crop6_v1/evaluation/results/image_metrics.csv": "b10f38b76d2759761467bf406b4c970d53290a2a730455746cd213c191c1ba88",
+    "evidence/crop6_fpr_analysis_v1/results/fixed_fpr_cells.csv": "2d75749ceada40e1090d5e28b45ca95af2d903596b839baad0c9b5ad6610b370",
+    "evidence/crop6_fpr_analysis_v1/results/normal_only_cells.csv": "848638c558ef7fc2e2019ed0d27f736c5f5fe687d84f2633513103f31c7c3cc7",
+    "evidence/crop6_v1/independent_image_audit_inputs.json.gz": "9b57b16d5e89b562e914517c2941dced55ca84adaf2a7248d93e7f51fbd80fb6",
+    "evidence/crop6_v1/protocol.json": "8286675a76c49506f572848194ae6cc8f09ed675adef497916631c92eb7532e9",
+    "evidence/crop6_fpr_analysis_v1/analysis_plan.json": "3105996b0313d37472ee1b0790eca4ee4866d193a8c9416654a182fa6079df84",
+    "evidence/crop6_v1/groups/candle_s17/scores.json": "c320ad488e93350d222dcace1b5ff51e5c644211e0333d228dd34a71740fe91f",
+    "evidence/crop6_v1/groups/candle_s17/parameters.json": "7c88d793862766fb79300eab3b04ea0e144450a507d2f7d5c37a19ab33f0640d",
+    "evidence/crop6_v1/groups/candle_s17/score_receipt.json": "1ca5c0cafdd6d0cbc0d40aed70f253bf0f042e4215903e1caca4434dbfb891d3",
+    "evidence/crop6_v1/groups/candle_s29/scores.json": "5b0315e732db3a40aaf13d92140f95042ec0250baad8ae7005e636c3efb70d97",
+    "evidence/crop6_v1/groups/candle_s29/parameters.json": "1ec8a1c8e205bc3b2f96de1a06ddc8725de1baf9f2494f469e92c9d2852012a7",
+    "evidence/crop6_v1/groups/candle_s29/score_receipt.json": "f33ee8ba7d5a13d515f0667d43e749ca9dceaa3901695e0c8924dac97d5acb84",
+    "evidence/crop6_v1/groups/candle_s43/scores.json": "109776a437e53c9ad1462d17d8150ede93387d7ff8e0133f036772ba51bccc41",
+    "evidence/crop6_v1/groups/candle_s43/parameters.json": "960634754a8482c12a51a61586cedd9e54a1efe29213da09d546701662feb339",
+    "evidence/crop6_v1/groups/candle_s43/score_receipt.json": "df5f89ec231c3e0bf5964bb908462dc714293fe6ecc8ce3af4c24e735e3436b5",
+    "evidence/crop6_v1/groups/capsules_s17/scores.json": "1ff4182bafe8d047abff4bf0b57f3776916b8ea6d389ac2d6511e192c0af5e79",
+    "evidence/crop6_v1/groups/capsules_s17/parameters.json": "e061dff1e0155691791cf2c44aef25d732c8bb19a992c9cccadd0e07056468aa",
+    "evidence/crop6_v1/groups/capsules_s17/score_receipt.json": "2e69dd0bdf943782525a91a7a0faf1cc4d0afa55514d80f6d0507272c2f87209",
+    "evidence/crop6_v1/groups/capsules_s29/scores.json": "fb407716da6c2fed7c357016758dca6f9c4cfb40b3262b7d70256f58eeb0e6bf",
+    "evidence/crop6_v1/groups/capsules_s29/parameters.json": "735f6cc9e3583c2f0dd0bb8315b651e48316573c427d6c18d5e4e70b6175bb05",
+    "evidence/crop6_v1/groups/capsules_s29/score_receipt.json": "3c76545ef08bd1a8528c36b8c1376dcc21b9c29d957eec415499f5c0ff3400b4",
+    "evidence/crop6_v1/groups/capsules_s43/scores.json": "9f648365c2122b3a399d4eb8a535614743dc29381e76bcd513f7b3eff698e60c",
+    "evidence/crop6_v1/groups/capsules_s43/parameters.json": "0c71f8c37fb05e9af2aa8d0f64e446ebc79eccc774cddc2d16a18aeeedc79cfd",
+    "evidence/crop6_v1/groups/capsules_s43/score_receipt.json": "cf61c605a425f14d012486beb1d7939b06f20fef3e751f77fd57ecb6a6c700fe",
+    "evidence/crop6_v1/groups/cashew_s17/scores.json": "7a35cddbbf6df1c04ab15a444334c235c41ae162115a3c2ce1e5704475b9d4ce",
+    "evidence/crop6_v1/groups/cashew_s17/parameters.json": "8ae2d20499264099b2ed3c7530a506dfa6339bbea046a3aa45a5b1eb29929413",
+    "evidence/crop6_v1/groups/cashew_s17/score_receipt.json": "af26fbead59637ee8a81bc95991fb137cf4e997af7a05544c6fc442f3c0821a9",
+    "evidence/crop6_v1/groups/cashew_s29/scores.json": "471fa7a37353eabcd8161d77a83a4a2333cf5a4ef9407c0b211957978fdcd748",
+    "evidence/crop6_v1/groups/cashew_s29/parameters.json": "fda88e54b5c183fc6fa2839a46630e175460a276cabd3f7f34cb230833c46c6e",
+    "evidence/crop6_v1/groups/cashew_s29/score_receipt.json": "cfbf1641da1297096f05f7412999e760f5b4afbb6b64b7c4d1aa4f3b7d07121a",
+    "evidence/crop6_v1/groups/cashew_s43/scores.json": "30fe145a6345f05717b8fffd14618a59e692622dede833b8b76f63be148ddac9",
+    "evidence/crop6_v1/groups/cashew_s43/parameters.json": "1c72e7958b79a3ec48d68bc9991a9c7c0c72c6c1d49f24d6d42c311c0d7284ae",
+    "evidence/crop6_v1/groups/cashew_s43/score_receipt.json": "3606175424a25d52c2294051769ffbbbdd92dccb64dd6d76900b245057b79a15",
+    "evidence/crop6_v1/groups/chewinggum_s17/scores.json": "1c39b18216f8dea966959b24cbeff343decf18e2b495d50cfda384e8d46dce87",
+    "evidence/crop6_v1/groups/chewinggum_s17/parameters.json": "ac4b78651468c8cbce2ab5d32ea95e48b8e04ec828ebc5d00d9d7e9c0fcb66b1",
+    "evidence/crop6_v1/groups/chewinggum_s17/score_receipt.json": "abbb5b761ff5dc4adc0bd36c3fd1abaab7e5951783ac713fa00a4f75f246b25a",
+    "evidence/crop6_v1/groups/chewinggum_s29/scores.json": "b35741e55fa02e4091b71772045892a9b6573aa8bda0bebdf314a4663e35d185",
+    "evidence/crop6_v1/groups/chewinggum_s29/parameters.json": "7bcbb09b26d8023c4d7ac0de3ecc60ef46365afb687c060d7aaa17d36f05f5bf",
+    "evidence/crop6_v1/groups/chewinggum_s29/score_receipt.json": "c8dd5eff0cfaf18767fdb90f315da94256f7ef8f407c0f745b4f1589a9225ac0",
+    "evidence/crop6_v1/groups/chewinggum_s43/scores.json": "1b26596dece013c63cd0c14931375b2dc62b6352031d0e3f0544e7cd15441a92",
+    "evidence/crop6_v1/groups/chewinggum_s43/parameters.json": "08eb8eb20051b18bbbe0faf75c67b1f5e2c0063663a897e05d05ca2bab06e103",
+    "evidence/crop6_v1/groups/chewinggum_s43/score_receipt.json": "cda64230c539fa969cc4e57dcc0f52a495100d44d5253b24021496c3a25e0394",
+    "evidence/crop6_v1/groups/fryum_s17/scores.json": "c778dcb0815025081bb13c1ca82352ef3290e9ee6c119a027a06c29008bc8bc3",
+    "evidence/crop6_v1/groups/fryum_s17/parameters.json": "24d27e9b1ab8a1a923b95b6974464f06b1fd2097f8751978b293b4f571af9360",
+    "evidence/crop6_v1/groups/fryum_s17/score_receipt.json": "61fd98da7335c79b1d48bf06c255a3347307d00b10c17b207a1716c44daaa6ab",
+    "evidence/crop6_v1/groups/fryum_s29/scores.json": "5bc3ea9a5bd748b6b1a5c27557c41b6b24445e3472a217e7bfa1033962090aa3",
+    "evidence/crop6_v1/groups/fryum_s29/parameters.json": "989fe1e36aafc3f5c82cb273705c2b17e2bee90a2bf9849446685e8bf85704da",
+    "evidence/crop6_v1/groups/fryum_s29/score_receipt.json": "7af4eab351f1fce700936efc1fa603c7cb6ff6d308959bb40afe21e9f2f8d56d",
+    "evidence/crop6_v1/groups/fryum_s43/scores.json": "d8c289453bb1d158613abdedbf86d2875322ec8aa9be8ad0dfd0e1f10082197a",
+    "evidence/crop6_v1/groups/fryum_s43/parameters.json": "a7dc771881ef1416f7e719ab3932adcdad4113c44af66f7ceb7f950e7ad6658e",
+    "evidence/crop6_v1/groups/fryum_s43/score_receipt.json": "5934d9b1fbe71ebf62b5f28d446274ec03ea2c5b1249c748c7469edaadc5ab8c",
+    "evidence/crop6_v1/groups/pipe_fryum_s17/scores.json": "3704e4e3bc38fb1d4fe36de334ff1e7fb62990b0c8f21997b642c1ca4fc5b299",
+    "evidence/crop6_v1/groups/pipe_fryum_s17/parameters.json": "9a15350cf3cff25c8589491bc21bc6b35683e663775cdbcff7c4aacc31ea35ee",
+    "evidence/crop6_v1/groups/pipe_fryum_s17/score_receipt.json": "5a8400adffdac2b78330f1d9e004d4d137dd46fbb063c913a9ad818612f421e3",
+    "evidence/crop6_v1/groups/pipe_fryum_s29/scores.json": "715e0703d0462182669079b9f3b92ff56a7262ed33d74364b2d8c94107c63ad6",
+    "evidence/crop6_v1/groups/pipe_fryum_s29/parameters.json": "de96dce6f833b67601e49615be3ca9215740ef0c5d59ce6213f7d3f35e6bd1cb",
+    "evidence/crop6_v1/groups/pipe_fryum_s29/score_receipt.json": "23ad91abab5f54a53a9878dbd886d15c80f292a1f36206c6f75581c0c9033862",
+    "evidence/crop6_v1/groups/pipe_fryum_s43/scores.json": "4748fcedfaf017e7b7dc1b54ac8f1169c0ffb497495bfab81ddc2d9fce982057",
+    "evidence/crop6_v1/groups/pipe_fryum_s43/parameters.json": "2c392d1513c3248514c057b52abeea86f78b612f11f8697616a68cd01b245320",
+    "evidence/crop6_v1/groups/pipe_fryum_s43/score_receipt.json": "720085cecd4c9aa23a0363dce4c11cd6f3dbcce61dcae00aac2e89ccd54179ff",
+    "evidence/crop6_v1/evaluation/results/pixel_metrics.csv": "6992a85bda6f0cb92b867d5c39aa18670e3f87e3a2c9184b36f66aa9f2543557"
+  },
+  "rows_recomputed": {
+    "native_six_arms": 432,
+    "oracle_cap_005_four_arms": 288,
+    "normal_alpha_002_and_005_four_arms": 576,
+    "total": 1296
+  },
+  "native_max_absolute_error": 2.220446049250313e-16,
+  "population": {
+    "unique_test_images": 960,
+    "cells": 72,
+    "test_judgments_per_method": 11520,
+    "class_normal_counts": {
+      "candle": 100,
+      "capsules": 60,
+      "cashew": 50,
+      "chewinggum": 50,
+      "fryum": 50,
+      "pipe_fryum": 50
+    },
+    "anomaly_per_class": 100
+  },
+  "aggregation": "Percent units; unweighted mean across 72 class x seed x condition cells. A class has equal weight regardless of test normal count. 18 cells per condition. All conditions and seeds repeat same 960 test image IDs.",
+  "native_macro_percent": [
+    {
+      "method": "AD_P",
+      "cells": 72,
+      "recall": 79.31944444444444,
+      "fpr": 5.972222222222222
+    },
+    {
+      "method": "W_same_readout",
+      "cells": 72,
+      "recall": 80.73611111111111,
+      "fpr": 5.731481481481482
+    },
+    {
+      "method": "HiCrop",
+      "cells": 72,
+      "recall": 85.80555555555556,
+      "fpr": 13.750000000000002
+    },
+    {
+      "method": "LoCrop",
+      "cells": 72,
+      "recall": 86.11111111111111,
+      "fpr": 15.347222222222223
+    },
+    {
+      "method": "HiFusion",
+      "cells": 72,
+      "recall": 87.3888888888889,
+      "fpr": 9.61111111111111
+    },
+    {
+      "method": "LoFusion",
+      "cells": 72,
+      "recall": 87.66666666666667,
+      "fpr": 9.675925925925927
+    }
+  ],
+  "native_condition_macro_percent": [
+    {
+      "condition": "clean",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 79.61111111111111,
+      "fpr": 5.407407407407407
+    },
+    {
+      "condition": "clean",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 80.83333333333333,
+      "fpr": 4.925925925925926
+    },
+    {
+      "condition": "clean",
+      "method": "HiCrop",
+      "cells": 18,
+      "recall": 83.5,
+      "fpr": 3.425925925925926
+    },
+    {
+      "condition": "clean",
+      "method": "LoCrop",
+      "cells": 18,
+      "recall": 84.22222222222221,
+      "fpr": 4.907407407407407
+    },
+    {
+      "condition": "clean",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 86.83333333333333,
+      "fpr": 4.648148148148148
+    },
+    {
+      "condition": "clean",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 87.6111111111111,
+      "fpr": 5.518518518518518
+    },
+    {
+      "condition": "dim_070",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 79.72222222222221,
+      "fpr": 5.37037037037037
+    },
+    {
+      "condition": "dim_070",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 81.22222222222221,
+      "fpr": 4.592592592592593
+    },
+    {
+      "condition": "dim_070",
+      "method": "HiCrop",
+      "cells": 18,
+      "recall": 83.83333333333334,
+      "fpr": 2.9814814814814814
+    },
+    {
+      "condition": "dim_070",
+      "method": "LoCrop",
+      "cells": 18,
+      "recall": 84.61111111111111,
+      "fpr": 4.351851851851852
+    },
+    {
+      "condition": "dim_070",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 86.72222222222223,
+      "fpr": 4.814814814814815
+    },
+    {
+      "condition": "dim_070",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 87.05555555555556,
+      "fpr": 5.296296296296296
+    },
+    {
+      "condition": "bright_130",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 78.11111111111111,
+      "fpr": 6.833333333333333
+    },
+    {
+      "condition": "bright_130",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 79.33333333333333,
+      "fpr": 7.4074074074074066
+    },
+    {
+      "condition": "bright_130",
+      "method": "HiCrop",
+      "cells": 18,
+      "recall": 85.61111111111111,
+      "fpr": 11.425925925925926
+    },
+    {
+      "condition": "bright_130",
+      "method": "LoCrop",
+      "cells": 18,
+      "recall": 85.5,
+      "fpr": 15.351851851851853
+    },
+    {
+      "condition": "bright_130",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 87.11111111111111,
+      "fpr": 10.925925925925926
+    },
+    {
+      "condition": "bright_130",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 87.72222222222223,
+      "fpr": 11.555555555555557
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 79.83333333333333,
+      "fpr": 6.277777777777778
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 81.55555555555556,
+      "fpr": 6.0
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "HiCrop",
+      "cells": 18,
+      "recall": 90.27777777777779,
+      "fpr": 37.166666666666664
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "LoCrop",
+      "cells": 18,
+      "recall": 90.11111111111111,
+      "fpr": 36.77777777777778
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 88.88888888888889,
+      "fpr": 18.055555555555554
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 88.27777777777777,
+      "fpr": 16.333333333333332
+    }
+  ],
+  "oracle_cap_005_macro_percent": [
+    {
+      "method": "AD_P",
+      "cells": 72,
+      "recall": 82.54166666666667,
+      "fpr": 4.018518518518518
+    },
+    {
+      "method": "W_same_readout",
+      "cells": 72,
+      "recall": 84.02777777777779,
+      "fpr": 3.9259259259259256
+    },
+    {
+      "method": "HiFusion",
+      "cells": 72,
+      "recall": 87.76388888888889,
+      "fpr": 3.6481481481481484
+    },
+    {
+      "method": "LoFusion",
+      "cells": 72,
+      "recall": 87.86111111111111,
+      "fpr": 3.875
+    }
+  ],
+  "oracle_cap_005_condition_macro_percent": [
+    {
+      "condition": "clean",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 84.16666666666667,
+      "fpr": 3.9074074074074074
+    },
+    {
+      "condition": "clean",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 86.22222222222223,
+      "fpr": 3.9444444444444446
+    },
+    {
+      "condition": "clean",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 90.77777777777779,
+      "fpr": 3.833333333333334
+    },
+    {
+      "condition": "clean",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 89.16666666666666,
+      "fpr": 3.9074074074074074
+    },
+    {
+      "condition": "dim_070",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 84.16666666666667,
+      "fpr": 4.0
+    },
+    {
+      "condition": "dim_070",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 85.83333333333333,
+      "fpr": 4.018518518518518
+    },
+    {
+      "condition": "dim_070",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 90.88888888888889,
+      "fpr": 3.9444444444444446
+    },
+    {
+      "condition": "dim_070",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 90.38888888888889,
+      "fpr": 3.9259259259259256
+    },
+    {
+      "condition": "bright_130",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 81.0,
+      "fpr": 4.0
+    },
+    {
+      "condition": "bright_130",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 82.27777777777779,
+      "fpr": 3.9074074074074074
+    },
+    {
+      "condition": "bright_130",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 86.6111111111111,
+      "fpr": 3.7777777777777777
+    },
+    {
+      "condition": "bright_130",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 86.77777777777777,
+      "fpr": 3.7777777777777777
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "AD_P",
+      "cells": 18,
+      "recall": 80.83333333333333,
+      "fpr": 4.166666666666667
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "W_same_readout",
+      "cells": 18,
+      "recall": 81.77777777777779,
+      "fpr": 3.833333333333334
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "HiFusion",
+      "cells": 18,
+      "recall": 82.77777777777777,
+      "fpr": 3.037037037037037
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "LoFusion",
+      "cells": 18,
+      "recall": 85.11111111111111,
+      "fpr": 3.888888888888889
+    }
+  ],
+  "oracle_cap_005_HF_vs_AD_wins_ties_losses": {
+    "wins": 53,
+    "ties": 10,
+    "losses": 9
+  },
+  "oracle_cap_005_HF_minus_LF_pp": -0.09722222222222276,
+  "capsules_shift_oracle_delta_vs_AD_pp": {
+    "seed_values": {
+      "17": -20.000000000000007,
+      "29": -17.999999999999993,
+      "43": -23.0
+    },
+    "mean": -20.333333333333332,
+    "sample_std": 2.5166114784235862
+  },
+  "normal_calibration_macro_percent": [
+    {
+      "method": "AD_P",
+      "alpha": 0.02,
+      "cells": 72,
+      "recall": 72.11111111111111,
+      "fpr": 3.398148148148148
+    },
+    {
+      "method": "AD_P",
+      "alpha": 0.05,
+      "cells": 72,
+      "recall": 79.31944444444444,
+      "fpr": 5.972222222222222
+    },
+    {
+      "method": "W_same_readout",
+      "alpha": 0.02,
+      "cells": 72,
+      "recall": 70.95833333333333,
+      "fpr": 2.5833333333333335
+    },
+    {
+      "method": "W_same_readout",
+      "alpha": 0.05,
+      "cells": 72,
+      "recall": 80.73611111111111,
+      "fpr": 5.731481481481482
+    },
+    {
+      "method": "HiFusion",
+      "alpha": 0.02,
+      "cells": 72,
+      "recall": 80.6388888888889,
+      "fpr": 4.347222222222222
+    },
+    {
+      "method": "HiFusion",
+      "alpha": 0.05,
+      "cells": 72,
+      "recall": 87.3888888888889,
+      "fpr": 9.61111111111111
+    },
+    {
+      "method": "LoFusion",
+      "alpha": 0.02,
+      "cells": 72,
+      "recall": 79.41666666666667,
+      "fpr": 3.5694444444444446
+    },
+    {
+      "method": "LoFusion",
+      "alpha": 0.05,
+      "cells": 72,
+      "recall": 87.66666666666667,
+      "fpr": 9.675925925925927
+    }
+  ],
+  "normal_calibration_condition_macro_percent": [
+    {
+      "condition": "clean",
+      "method": "AD_P",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 72.55555555555556,
+      "fpr": 2.7777777777777777
+    },
+    {
+      "condition": "clean",
+      "method": "AD_P",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 79.61111111111111,
+      "fpr": 5.407407407407407
+    },
+    {
+      "condition": "clean",
+      "method": "W_same_readout",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 71.33333333333334,
+      "fpr": 2.388888888888889
+    },
+    {
+      "condition": "clean",
+      "method": "W_same_readout",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 80.83333333333333,
+      "fpr": 4.925925925925926
+    },
+    {
+      "condition": "clean",
+      "method": "HiFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 80.38888888888889,
+      "fpr": 2.5
+    },
+    {
+      "condition": "clean",
+      "method": "HiFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 86.83333333333333,
+      "fpr": 4.648148148148148
+    },
+    {
+      "condition": "clean",
+      "method": "LoFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 79.33333333333333,
+      "fpr": 2.388888888888889
+    },
+    {
+      "condition": "clean",
+      "method": "LoFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 87.6111111111111,
+      "fpr": 5.518518518518518
+    },
+    {
+      "condition": "dim_070",
+      "method": "AD_P",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 71.88888888888889,
+      "fpr": 3.0
+    },
+    {
+      "condition": "dim_070",
+      "method": "AD_P",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 79.72222222222221,
+      "fpr": 5.37037037037037
+    },
+    {
+      "condition": "dim_070",
+      "method": "W_same_readout",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 71.05555555555556,
+      "fpr": 2.055555555555556
+    },
+    {
+      "condition": "dim_070",
+      "method": "W_same_readout",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 81.22222222222221,
+      "fpr": 4.592592592592593
+    },
+    {
+      "condition": "dim_070",
+      "method": "HiFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 80.44444444444444,
+      "fpr": 2.2777777777777777
+    },
+    {
+      "condition": "dim_070",
+      "method": "HiFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 86.72222222222223,
+      "fpr": 4.814814814814815
+    },
+    {
+      "condition": "dim_070",
+      "method": "LoFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 79.44444444444444,
+      "fpr": 2.388888888888889
+    },
+    {
+      "condition": "dim_070",
+      "method": "LoFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 87.05555555555556,
+      "fpr": 5.296296296296296
+    },
+    {
+      "condition": "bright_130",
+      "method": "AD_P",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 70.83333333333334,
+      "fpr": 3.7222222222222228
+    },
+    {
+      "condition": "bright_130",
+      "method": "AD_P",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 78.11111111111111,
+      "fpr": 6.833333333333333
+    },
+    {
+      "condition": "bright_130",
+      "method": "W_same_readout",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 69.44444444444444,
+      "fpr": 3.0
+    },
+    {
+      "condition": "bright_130",
+      "method": "W_same_readout",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 79.33333333333333,
+      "fpr": 7.4074074074074066
+    },
+    {
+      "condition": "bright_130",
+      "method": "HiFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 80.05555555555556,
+      "fpr": 3.5555555555555554
+    },
+    {
+      "condition": "bright_130",
+      "method": "HiFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 87.11111111111111,
+      "fpr": 10.925925925925926
+    },
+    {
+      "condition": "bright_130",
+      "method": "LoFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 78.44444444444444,
+      "fpr": 3.166666666666667
+    },
+    {
+      "condition": "bright_130",
+      "method": "LoFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 87.72222222222223,
+      "fpr": 11.555555555555557
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "AD_P",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 73.16666666666667,
+      "fpr": 4.092592592592593
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "AD_P",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 79.83333333333333,
+      "fpr": 6.277777777777778
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "W_same_readout",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 72.0,
+      "fpr": 2.888888888888889
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "W_same_readout",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 81.55555555555556,
+      "fpr": 6.0
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "HiFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 81.66666666666667,
+      "fpr": 9.055555555555555
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "HiFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 88.88888888888889,
+      "fpr": 18.055555555555554
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "LoFusion",
+      "alpha": 0.02,
+      "cells": 18,
+      "recall": 80.44444444444444,
+      "fpr": 6.333333333333334
+    },
+    {
+      "condition": "shift_12_m8",
+      "method": "LoFusion",
+      "alpha": 0.05,
+      "cells": 18,
+      "recall": 88.27777777777777,
+      "fpr": 16.333333333333332
+    }
+  ],
+  "pixel_csv_aggregation_only_percent": [
+    {
+      "method": "W",
+      "cells": 72,
+      "pixel_ap": 48.10025486669382,
+      "aupro_005": 80.4962121779261
+    },
+    {
+      "method": "HF",
+      "cells": 72,
+      "pixel_ap": 53.214685441270916,
+      "aupro_005": 84.87260883700746
+    },
+    {
+      "method": "LF",
+      "cells": 72,
+      "pixel_ap": 52.837751557883415,
+      "aupro_005": 83.84176463162383
+    }
+  ],
+  "limitations": [
+    "Oracle cap uses test labels to select threshold; actual achieved FPR differs between methods despite shared cap.",
+    "Normal-only thresholds use clean50 rank ceil(51*(1-alpha)) and strict >, fixed for stress conditions; this can be deployed but alpha does not guarantee shifted FPR.",
+    "No independence across repeated seeds/conditions; these 960 images are development, not independent confirmation.",
+    "No new bootstrap, pixel heatmap metric recomputation, data/pixel model provenance regeneration, or new forward pass. Pixel numbers are table aggregation only.",
+    "Hi versus Lo controls detail at the same crop geometry but does not independently identify all causes of crop gains; whole versus crop also changes scale/context/token allocation.",
+    "K=4 is reference count only; each class also uses 50 normal-fit and 50 normal-threshold images."
+  ]
+}

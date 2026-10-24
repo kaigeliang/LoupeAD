@@ -1,0 +1,29 @@
+{
+  "status": "EXPORT_LAUNCHED",
+  "wrapper_pid": 927981,
+  "started_unix": 1792847524.2763464,
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30s",
+    "7260s",
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/code/scripts/research/export_crop_features.py",
+    "export",
+    "--execution",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/inputs/export_execution.json",
+    "--source-root",
+    "/data/disk1/home/kgliang033/shared/aiaa3201/p3_crop_handoff_20261023/p3_native_crop6_v1_20261023",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/export",
+    "--preflight-receipt",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/export_preflight/receipt.json",
+    "--parity-receipt",
+    "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/whole_parity/receipt.json",
+    "--allow-shared-gpu"
+  ],
+  "source_commit": "3bcec69b6bd49c0602d2a2b4a68ff4ede88008ee",
+  "external_timeout_seconds": 7260,
+  "kill_after_seconds": 30,
+  "scope": "Only this new subprocess group; no peer process control."
+}

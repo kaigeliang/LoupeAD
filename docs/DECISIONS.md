@@ -30,8 +30,22 @@
 
 服务器自诊断后的取舍：边界检测+旧地图组合不晋级；前景occupancy候选只取得正常development几何资格，下一阶段优先准备真实正常覆盖与坐标/边界定义。原四角网格非零刚性移动必出界，全grid clamp会取消移动，逐窗clamp或padding均须作为新方法规则冻结。未完成这些条件前不将几何PASS当作移动crop编码或检测有效性的许可；保留whole/Lo强对照与原负结果。
 
+## 2026-10-24：课程交付基础上的 CVPR 研究路线
+
+用户要求在满足课程报告的基础上向CVPR发展，并确认开始。继续完成已约定的课程/十二类交付，同时以现有裁块、低细节对照与校准失败证据启动研究可行性检查；不预设新算法或论文贡献，不以研究成功作为课程交付前提。
+
+复用 [RESEARCH_SCOPE](RESEARCH_SCOPE.md) 维护长期路线、最近工作重叠、竞争解释、独立确认与继续/停止条件；TASKPLAN仍是唯一进度入口。首轮范围为文献与既有分数CPU复算；新GPU实验、确认集读取和外部提交不由此次路线启动自动获得授权。旧NO_GO、冻结协议与受保护报告原样保留。
+
+继续检查后，宽泛的normal-only校准和分辨率/空间/光照诊断已有近邻工作，因此将命题收窄到冻结校准、无target adaptation时的crop上下文/坐标机制，仍待验证新颖性。复用其他分支的正常外框与moving v1/v2做独立CPU审计，不另起不兼容几何；保留NO_GO，模型审阅外框不升级为人工GT。有限样本数学预算与额外203-normal EA实验分开，不能借数据扩量或边际误报保证证明当前固定系统的shift鲁棒性。
+
+追加正常视觉复核发现产品漏出既有外框；固定记录clean中心和原grid时，全部v2出界在没有额外locator漂移的反事实下仍发生，clean中心绝对误差未验证。因此本研究不再将当前moving-v2作为待晋级CVPR主候选，不放宽门槛或修框后重写旧结论。保留静态Hi/Lo现象，先分离重采样和检索池因素；本地缺完整对应features，map/score不能代替新候选匹配。其他任务的源码/运行不受此研究取舍影响。
+
+用户进一步授权追踪完整特征并准备实验，明确不启动GPU。旧AF whole448/672缓存与crop6 H/L的几何、重采样和stress来源不同，因此不将找到的whole缓存替换为crop对照。固定query H/L×reference H/L×三个分层nested容量，先以原六类clean正常数据准备接口与资格检查；对角H/L相近不能替代交互检验。完整原特征缺失时保留来源门槛，最小重新编码只列规格；CPU大矩阵也先核资源预算，不以无GPU为由自动启动。当前普通说明仍集中在RESEARCH_SCOPE，逐图身份和索引hash以独立机器规格保存。
+
 ## 历史恢复
 
 - D050 及更早决策：[原 DECISIONS](../research/archive/20261023-doc-navigation/DECISIONS.before.md)，按 D 编号搜索。
 - D050 完整授权/检查点及上一轮入口：[此前 Git 恢复记录](../research/archive/20261023-doc-navigation/convergence_recovery.json)。
 - 本次精简前原文、已退出目录的两份文件、基准 commit/blob/SHA256：[本次 Git 恢复记录](../research/archive/20261023-doc-navigation/structure_recovery.json)。在独立目录恢复，不覆盖当前工作；历史权限不是新实验授权。
+
+用户本轮明确要求补齐Hi/Lo导出及12臂runner，先CPU检查，随后可直接共享现有GPU而无需等待当前进程完成；替代上一轮“GPU未授权”的执行边界。固定原六类600张clean normal query、71张reference、9344个H/L编码view，另计12个whole parity view。共享仅使用独立源码/新产物目录和显存上限，不终止或修改他人任务。TAI原始rawmaps完整而kliang共享副本部分截断，因此只从经整文件hash认证的TAI容器提取预先选定72张正常map用于数值gate；不补写共享冻结副本，不扩展异常/test/GT评价。

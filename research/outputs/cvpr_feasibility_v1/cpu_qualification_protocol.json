@@ -1,0 +1,95 @@
+{
+  "id": "cvpr_cpu_qualification_v1",
+  "registered_on": "2026-10-24",
+  "registration_type": "RETROSPECTIVE_AUDIT_SPECIFICATION_NOT_PREREGISTRATION",
+  "claim_type": "OUR_EXPERIMENT_CPU_REPLAY_AND_THEOREM_CHECK_ONLY",
+  "primary_question": "With frozen normal-only calibration and no target adaptation, which crop context/coordinate/matching changes improve ranking and reduce nuisance-induced alarms while preserving defect recall?",
+  "hypothesis_status": "UNVERIFIED",
+  "method_execution_ready": false,
+  "source_checkout_commit": "fa553a74405b9e4d38bf204ff22a0af4aca1bab7",
+  "source_sha256": {
+    "research/outputs/p3_crop_boundary_v1/moving_v1/normal_product_boxes.json": "1a91fb2727d721570dd18256acfe997a5ae5d10258a96163667c3a2bc8f35190",
+    "research/outputs/p3_crop_boundary_v1/member_b/server_v2/b2_protocol.json": "da97bdc525779d6dc3efed5c1325aa3ff3ca8c6899f2fe074ea5580b6c73a84c",
+    "research/outputs/p3_crop_boundary_v1/member_b/server_v2/b2_results/parameters.json": "03790b69bc62a55e5b33c2be1f68575238f6e9cad6b0cce8df71f33474ed73a2",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/geometry_v2_plan.json": "e3955622d9cda74ab1939ec7246be37454b5ac81685a6947cb25eec72bda1efb",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/experiment_plan.json": "6fcf6638dc315ace5a582b391833186c403877c1d17fcf1357bc65a0208ff3cb",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/geometry_receipt.json": "5711c27aaa8774f9732312d0be6b004f3ca5862713b3aa337770d7ed79cab4d6",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/geometry_v2_receipt.json": "3f6340d03b3012e4efd6cb1601072fce544c8f4f5f2287ff255d408ce1e1a048",
+    "scripts/moving_crop/geometry.py": "f3027e336adbc2f05e528af285b19c2811ca151498e91278d3a57e491461651b",
+    "scripts/moving_crop/geometry_v2.py": "905335206b005c46e223ea2365ce46e3b3f9e3a17a5623fb41a444f9e946840c",
+    "scripts/moving_crop/preflight.py": "bcdbd9b6ac2eef524258dfcea4d01838e6e29d291d4d6a12ae7cf0ac1206169e",
+    "scripts/moving_crop/preflight_v2.py": "eaa3e8d772c8d99fbfc7654b72b92edb102558338cce4c8a358a3e99882bdd82",
+    "scripts/crop_boundary_server_v2/study_b2.py": "86f471e23568435d038ada5cd59cc899152f34325ced1947e2008a442bfaf498",
+    "scripts/moving_crop/run.py": "23fee4490153a71e6aef3eac0057843f70d792126608f2a393bfcd12618b646e"
+  },
+  "audit_artifact_sha256": {
+    "scripts/research/audit_normal_geometry.py": "3e9da1e0d18db3037d73f21d5c7a8a6e16647b96bb85f370a018f10870dd7b42",
+    "scripts/research/audit_calibration_budget.py": "e08389c7bf6fd9d7d9b6fd4c4444e83bc3bcb95a47527684a1cb9234e211cfbf",
+    "research/outputs/cvpr_feasibility_v1/normal_geometry_audit.json": "c8b3093b7f79df9319b1716b1a903f1f599f7babcc2f7effb80217317e8180f8",
+    "research/outputs/cvpr_feasibility_v1/calibration_budget_audit.json": "06dc7e7c114d03f15c1b38789a2ef8d2a561a3203dda9fa2f6d7b46f65bb7260",
+    "research/outputs/cvpr_feasibility_v1/calibration_literature_sources.json": "5342c309026779d0161e81b6fe403e27aab6bfcb17e1b459fcbec0a500f5c13e"
+  },
+  "data_permissions": {
+    "geometry_class": "chewinggum",
+    "fit_geometry": 25,
+    "exposed_internal_validation": 25,
+    "distinct_reference": 12,
+    "K_per_seed": 4,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "normal_rgb_content_access": "Hash full file bytes and parse JPEG dimensions only; no RGB decoding",
+    "normal_threshold_images_read": 0,
+    "test_images_read": 0,
+    "locator_centers": "Frozen recorded centers only; locator not rerun",
+    "annotations": "MODEL_VISUALLY_REVIEWED conservative envelopes; not human gold, official GT or pixel contours",
+    "semantic_annotation_quality_reviewed_here": false,
+    "history": "All inputs are already exposed development normals; source-group independence UNKNOWN",
+    "later_detector_budget": "K4 + 50 fit + 50 threshold per class; not authorized by this audit",
+    "external_ea203_budget": "Separate 50 fit + 203 threshold plan, extra 153 historically AE-used normals; excluded from current experiment and no later anomaly results read"
+  },
+  "checks": [
+    "Normal annotation and B2 protocol IDs and SHA256 match for all 62 inputs; roles disjoint.",
+    "Replay native-coordinate rounding, no-clamp/OOB, projected half-open rectangles and 14px erosion with an independent rectangle sweep.",
+    "Replay both complete 496-row matrices and 24 role/condition/mode cells each; coverage tolerance 1e-12.",
+    "Reconstruct v2 offsets [61,29] from 25 clean-fit envelopes/recorded centers only.",
+    "Cross-check all three K4 reference medians against B2 parameter records.",
+    "Preserve existing per-cell gate: accepted normals exist, rejection fraction <=0.05, accepted minimum envelope coverage >=0.99.",
+    "Check continuous affine round-trip, native/canvas boundary cases and half-open union area; do not imply invertible image resampling.",
+    "Verify finite-sample split rank, binomial tolerance probability and maximum-threshold closed form, including n+1 => infinity.",
+    "Test exact affine/per-class alarm invariance, conservative conformal p-values and ties on synthetic rational scores only."
+  ],
+  "audit_results": {
+    "geometry": "PASS_RECEIPT_REPLAY_ONLY",
+    "v1_method": "NO_GO",
+    "v2_method": "NO_GO",
+    "v2_failed_cell": "reference / shift_12_m8 / moving: 1/12 reject > 0.05",
+    "calibration": "PASS_THEOREM_ARITHMETIC_AND_SYNTHETIC_INVARIANTS_ONLY"
+  },
+  "stop_rules": [
+    "Any source hash/key/role mismatch or reproduction error stops this audit; never overwrite frozen evidence.",
+    "Never promote replay PASS into semantic annotation correctness, product-contour coverage, detection/recall success or method GO.",
+    "Do not alter old rejection/coverage gates, omit rejected images or create a competing geometry candidate.",
+    "No new GPU inference, locator run, confirmation access, target adaptation, score fitting or threshold-data access."
+  ],
+  "prerequisites_for_new_method_protocol": [
+    "Read the closest IEEE work in full and document concrete control/claim differences; current novelty not established.",
+    "Independently review envelope semantics; preserve model-annotation identity and distinguish it from contours.",
+    "Explain v2 shifted-reference OOB and decide whether to stop the moving line; revisions need a separately frozen version.",
+    "Reconcile preflight versus runner handling of static locator quality rejection in any future version; current records have no quality rejection.",
+    "Pass unchanged normal geometry gates before a new method is eligible.",
+    "Freeze all arms, input scale/context controls, weights, aggregation, calibration IDs, primary comparison, effect-size/uncertainty criteria, exclusions and cost budget before new model outputs.",
+    "Resolve independent-confirmation provenance and obtain a new explicit GPU execution instruction."
+  ],
+  "not_claimed": [
+    "Novelty",
+    "GPU readiness",
+    "Empirical FPR guarantee",
+    "Arbitrary-shift guarantee",
+    "New detector performance",
+    "Course submission",
+    "Human B acceptance"
+  ]
+}
