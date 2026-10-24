@@ -29,6 +29,7 @@ ARM_MAP = dict(zip(('W_same_readout', 'HiCrop', 'LoCrop', 'HiFusion', 'LoFusion'
 ALL_ARMS = ('AD_P',) + tuple(ARM_MAP)
 TOP_COUNT = 2007
 SMALL_AREA = 196
+PROTOCOL_SHA256 = '96660bab601e032789687640d3297985189dc800b9e02e3e9e74aa68afb36017'
 
 
 def require(ok, message):
@@ -123,16 +124,39 @@ class JsonArray:
         self.file.close()
 
 
-def run(root, out, expected_receipt):
+def validate_protocol(path, expected, root):
+    require(sha(path) == expected, 'Analysis protocol hash mismatch')
+    plan = read(path)
+    require(plan['version'] == 'rank-error-bridge-v1', 'Wrong analysis protocol')
+    scope = plan['scope']
+    require(tuple(scope['classes']) == CLASSES and tuple(scope['seeds']) == SEEDS and
+            tuple(scope['conditions']) == CONDITIONS and scope['unique_test_images'] == 960 and
+            scope['normal_fit_per_class'] == scope['normal_threshold_per_class'] == 50 and
+            scope['K'] == 4, 'Analysis scope mismatch')
+    compute = plan['compute']
+    require(compute['device'] == 'CPU only' and compute['threads'] == 1 and
+            compute['new_gpu_jobs'] == 0 and Path(compute['source_root']).resolve() == root and
+            0 < compute['max_wall_seconds'] <= 7200, 'Compute scope mismatch')
+    return plan
+
+
+def run(root, out, expected_receipt, protocol_path, expected_protocol):
     started = time.perf_counter()
     root = root.resolve()
+    plan = validate_protocol(protocol_path, expected_protocol, root)
+    def guard():
+        require(time.perf_counter() - started < plan['compute']['max_wall_seconds'], 'Frozen wall-time budget exceeded')
     require(not out.exists(), 'Never overwrite output directory')
     require(not out.resolve().is_relative_to(root), 'Keep extraction outside frozen source root')
     require(sha(root / 'score_receipt.json') == expected_receipt, 'Root receipt differs from frozen input')
     out.mkdir(parents=True)
     verified = {str(root / 'score_receipt.json'): expected_receipt}
+    protocol_sha256 = sha(protocol_path)
     streams = []
     try:
+        prefix = 'research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/'
+        require(all(k.startswith(prefix) for k in plan['input_sha256']), 'Unexpected protocol input root')
+        verify_files(root, {k[len(prefix):]:v for k,v in plan['input_sha256'].items()}, verified)
         receipt = read(root / 'score_receipt.json')
         require(receipt['status'] in ('SCORES_SEALED', 'COMPLETE_SEALED', 'COMPLETE_VERIFIED'), 'Root scores not sealed')
         verify_files(root, receipt['artifacts'], verified)
@@ -172,6 +196,7 @@ def run(root, out, expected_receipt):
                     not (fit_ids | threshold_ids) & test_ids, 'Invalid role split')
             for seed in SEEDS:
                 name = f'{cls}_s{seed}'
+                guard()
                 started_group = time.perf_counter()
                 binding = receipt['groups'][name]
                 group_receipt_path = safe_file(root, binding['receipt'])
@@ -215,6 +240,7 @@ def run(root, out, expected_receipt):
                 pixel_thresholds = {arm: rank49(values[arm][ti, 1]) for arm in MAPS}
                 component_count = 0
                 for i in test:
+                    guard()
                     row = index[i]
                     eval_i, er = eval_lookup[(cls, row['condition'], row['image'])]
                     require(er['label'] in (0, 1) and er['label'] == int('/Anomaly/' in row['image']), 'Label mismatch')
@@ -261,22 +287,23 @@ def run(root, out, expected_receipt):
         del masks
         mask_temp.unlink()
         result = dict(status='PASS_FROZEN_MAP_EXTRACTION', root=str(root), source_receipt_sha256=expected_receipt,
-                      extractor_sha256=sha(__file__), normal_development_only=False,
+                      extractor_sha256=sha(__file__), protocol_sha256=protocol_sha256, normal_development_only=False,
                       scope='Previously exposed six-class development test and original clean fit/threshold; no independent confirmation',
                       schema='rank-error-map-extraction-v1', readout_rows=outputs.count, component_rows=components.count,
                       small_component_definition='8-connected binary GT at448, area<=196 pixels',
                       strict_pixel_threshold='clean threshold50 max scores, order statistic49, strict greater',
                       strict_image_decision_checks=total_decision_checks, empty_positive_images=empty_positive,
-                      source_sha256=verified, groups=groups, outputs={f:sha(out/f) for f in ('readouts.json.gz','components.json.gz')},
+                      source_sha256=verified, groups=groups, output_sha256={f:sha(out/f) for f in ('readouts.json.gz','components.json.gz')},
                       new_gpu_work=False, encoder_forwards=0, elapsed_seconds=time.perf_counter()-started,
                       runtime=dict(python=sys.version, numpy=np.__version__, scipy=scipy.__version__, threads=1))
+        guard()
         write(out / 'receipt.json', result)
         print(json.dumps({k: result[k] for k in ('status','readout_rows','component_rows','strict_image_decision_checks','elapsed_seconds')}), flush=True)
     except Exception as exc:
         for stream in streams:
             try: stream.close()
             except Exception: pass
-        write(out / 'failure.json', dict(status='FAILED_NO_AUTO_RETRY', error=repr(exc), source_sha256=verified,
+        write(out / 'failure.json', dict(status='FAILED_NO_AUTO_RETRY', error=repr(exc), source_sha256=verified, protocol_sha256=protocol_sha256,
                                         elapsed_seconds=time.perf_counter()-started, extractor_sha256=sha(__file__)))
         raise
 
@@ -286,8 +313,10 @@ def main():
     p.add_argument('--root', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--expected-root-receipt-sha256', required=True)
+    p.add_argument('--protocol', type=Path, required=True)
+    p.add_argument('--expected-protocol-sha256', default=PROTOCOL_SHA256)
     args = p.parse_args()
-    run(args.root, args.out, args.expected_root_receipt_sha256)
+    run(args.root, args.out, args.expected_root_receipt_sha256, args.protocol, args.expected_protocol_sha256)
 
 
 if __name__ == '__main__':
