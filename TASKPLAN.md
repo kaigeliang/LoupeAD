@@ -30,7 +30,7 @@
 | `main` | 稳定里程碑 `e46d168`；完整验收后另走 dev → main PR |
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | 原矩阵已结束；冻结运行源码 `43b8a2d` 不变，结果由本次补充交付承接 |
-| `exp/p3-normal-subspace` | 基于PR #11；交付PCA受控筛选和EA_split四条件整体正向候选，单独冻结，旧结论不改写 |
+| `exp/p3-normal-subspace` | [PR #12](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/12)：指向dev待审，基于PR #11；交付PCA受控筛选和EA_split四条件整体正向候选，单独冻结，旧结论不改写 |
 | `exp/p3-static-fallback` | [PR #11](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/11)：单一回退对照及MECHANISM_ONLY_NO_GO交付，依赖PR #10/#9，指向dev待审；不改冻结旧方法 |
 | `exp/p3-attribution-reference` | [PR #10](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/10)：诊断交付；基于PR #9，指向dev待审。原NO_GO保留，后续回退对照另分支交付，不改写作副本 |
 | `exp/visa12-closeout-moving-crop` | [PR #9](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/9)：基线收尾与限定移动crop完整NO_GO交付，指向dev待审；不改其他写作副本 |
