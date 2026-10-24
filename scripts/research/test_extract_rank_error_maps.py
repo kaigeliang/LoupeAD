@@ -66,6 +66,22 @@ class ExtractorTests(unittest.TestCase):
         self.assertEqual(out['HF'].dtype, np.float32)
         np.testing.assert_array_equal(out['HF'], (.5*raw[0]/.21 + .5*raw[1]/.31).astype(np.float32))
 
+    def test_protocol_binding_and_budget(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            path = root / 'protocol.json'
+            plan = dict(version='rank-error-bridge-v1', scope=dict(classes=list(m.CLASSES),
+                seeds=list(m.SEEDS), conditions=list(m.CONDITIONS), unique_test_images=960,
+                normal_fit_per_class=50, normal_threshold_per_class=50, K=4),
+                compute=dict(device='CPU only', threads=1, new_gpu_jobs=0,
+                             source_root=str(root), max_wall_seconds=7200))
+            m.write(path, plan)
+            self.assertEqual(m.validate_protocol(path, m.sha(path), root), plan)
+            with self.assertRaises(ValueError): m.validate_protocol(path, '0'*64, root)
+            plan['compute']['max_wall_seconds'] = 7201
+            m.write(path, plan)
+            with self.assertRaises(ValueError): m.validate_protocol(path, m.sha(path), root)
+
     def test_stream_json_and_safe_binding(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
