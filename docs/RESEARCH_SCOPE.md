@@ -298,7 +298,7 @@ uv run --with matplotlib==3.11.2 --with numpy==2.4.6 python scripts/research/plo
 
 **64张图中究竟丢掉了什么。** [逐次记录](../research/outputs/local_response_diagnosis_v1/gate_results/prior_failure_observations.csv)区分图像检出与像素定位：224次原HF确实命中小GT组件，top-only共丢244次已报告的小组件hit；4次只命中同图大缺陷，14次有HF热点但完全没有命中GT。后18次不能说成“丢掉了已定位的小缺陷”。242次中237次来自只有小缺陷的图，5次来自大小缺陷混合图。原图层面55张在所选失败观测中始终有small-hit、8张始终无small-hit、1张两种都有。全部242次由max主导是选样逻辑强制产生的，不是独立的机制证据。
 
-**保持像素命中的唯一对照仍然NO_GO。** 冻结规则为 `G_new = G_HF AND [max(HF) > theta_pixel]`，不拟合新参数。[完整结果](../research/outputs/local_response_diagnosis_v1/gate_results/summary.csv)与[独立审核](../research/outputs/local_response_diagnosis_v1/gate_independent_audit.json)覆盖全部测试图：
+**本轮唯一冻结对照仍然NO_GO。** 冻结规则为 `G_new = G_HF AND [max(HF) > theta_pixel]`，不拟合新参数。[完整结果](../research/outputs/local_response_diagnosis_v1/gate_results/summary.csv)与[独立审核](../research/outputs/local_response_diagnosis_v1/gate_independent_audit.json)覆盖全部测试图：
 
 | 全四条件 | 原HiFusion | Pixel-supported | 变化 |
 |---|---:|---:|---:|
@@ -313,6 +313,35 @@ uv run --with matplotlib==3.11.2 --with numpy==2.4.6 python scripts/research/plo
 
 正常FP与真实小缺陷的空间比较采用相同定义的HF超阈值8连通预测blob；12项描述和方向预先固定，GT仅用于提取后的匹配。W/H/L共享backbone与参考，HF又由W/H构成，跨分支支持不等于独立投票；GT重叠选组也更容易选中大blob。完整描述、空组及all64/selected242分别保留，不据本轮测试标签选特征、翻转方向或调阈值。
 
+**空间差异存在，但困难小缺陷与正常热点仍有重叠。** [完整比较](../research/outputs/local_response_diagnosis_v1/blob_comparison/feature_contrasts.csv)包含全部12特征、96个class/condition/seed范围和三个预定异常子集，共3,456项固定方向描述性AUC（越大越倾向命中小GT，未翻转方向）。图中先对每图/seed/condition的合格blob取中位数，再对各condition的pooled-seed AUC等权平均；不是新检测器的AUROC。
+
+- 全部命中小GT的区域往往面积更大、峰值更强：六类面积AUC的条件均值为0.778–0.934。但在选中的242次失败中，candle的面积AUC从0.893降到0.549，fryum从0.862降到0.425；fryum的峰值AUC从0.825降到0.530。不能据总体较高的分离度直接删除弱小热点；单条件也会退化，例如capsules/shift的面积AUC在全匹配组仅0.559、失败子集仅0.389。
+- 局部环带对比度没有跨类别统一方向：失败子集中pipe_fryum为0.900，capsules为0.212，fryum为0.314。H支持在pipe_fryum为0.810、fryum为0.357；W支持在capsules为0.146、cashew为0.604。更强的“多分支支持”并不统一意味着真实缺陷。
+- 到**图像边界**的距离在capsules上分离较强（失败子集0.998），但pipe_fryum为0.425、cashew为0.458；这不是产品轮廓距离。图像边界14px占比除capsules外均为0.5，不能据此泛化“去边缘误报”。
+- 低样本范围保持可见：失败子集candle仅3/4条件有合格记录，chewinggum仅1/4，且仅1次失败观测；其AUC=0或1不代表稳健的完美区分。逐seed及每个有效样本数均保留。
+
+![全部预定描述在选中困难案例上的差异](../research/outputs/local_response_diagnosis_v1/figures/selected_failures_descriptor_contrasts.png)
+
+[全命中小GT组](../research/outputs/local_response_diagnosis_v1/figures/all_descriptor_contrasts.png)与[64图全部HF阳性small观测](../research/outputs/local_response_diagnosis_v1/figures/failure64_descriptor_contrasts.png)同时提供，不能只展示前者的较高AUC。[覆盖统计](../research/outputs/local_response_diagnosis_v1/blob_comparison/group_coverage.csv)显示：407次正常FP中163次pixel-empty，剩244次提供311个blob；3,386次含small的原HF图像TP中644次没有blob与small GT相交，其中100次pixel-empty。3,122个与小GT相交的blob中，只有1,406个峰值位于小GT内，823个还同时碰到大GT；“区域相交”不等于响应由小缺陷引起。所选242次中有224个匹配small的blob，191个峰值位于small内，1个同时碰到大GT。
+
+**逐图观察。** [全部88例的模型视觉记录](../research/outputs/local_response_diagnosis_v1/visual_review.json)覆盖64张失败原图的固定代表，以及来自14张正常原图的24次固定误报观测，共22页；不是人工gold，也不以这些固定正常病例估计总体频率。原图、GT、HF、阈值图与zoom按同一变换对齐，未见明显整幅错位。
+
+| 已核对案例 | 可观察到的区别与限制 |
+|---|---|
+| pipe_fryum异常021/030/033/034，[第11页](../research/outputs/local_response_diagnosis_v1/figures/atlas_sheet_11.png) | 小缺口或深色点附近存在紧凑热点；有的仅部分盖住GT。峰值只约像素阈值的1.047–1.205倍，不能把接近阈值的局部响应一概当噪声 |
+| pipe_fryum正常006/228/013，[第22页](../research/outputs/local_response_diagnosis_v1/figures/atlas_sheet_22.png) | 产品表面纹理和近产品边缘区域同样可产生小热点；013 clean为pixel-empty，shift后出现小区域。图像边界、产品轮廓和表面纹理必须区分 |
+| capsules正常303/062，[第18页](../research/outputs/local_response_diagnosis_v1/figures/atlas_sheet_18.png) | 303热点靠近胶囊旁背景中的深色斑，062 shift热点延伸到图像边缘附近；官方正常标签仍按原协议使用，不能凭外观重标或断言物理成因 |
+| capsules030、cashew055/066、fryum094 | 热点与small GT旁移或分离，支持“图像报警但未定位小缺陷”的分类；仅压低这些图的峰值也不能证明恢复了真正定位 |
+| capsules086/087/088/093、fryum090/092、pipe073/074 | 细长/碎片GT仅部分覆盖，或只命中大组件；单个像素any-hit不能称完整分割 |
+
+这次结果支持继续区分“正常结构上的高响应”与“小缺陷证据”，但尚未得到同时降低误报且保护图像召回的可采用规则。保留原HiFusion；空间特征仅作诊断，未拟合分类器、选择新阈值或启动第二候选。上述类别差异和尾部重叠必须在未来候选冻结及独立数据上检验，不能作为CVPR研究GO。
+
+**验证与产物。** [提取回执](../research/outputs/local_response_diagnosis_v1/map_extract/receipt.json)记录13,320图像行、11,737 blob、11,520 GT匹配行，原79,920项严格决策一致，原读出/标量最大误差0；[独立审核](../research/outputs/local_response_diagnosis_v1/independent_audit.json)重算全部描述汇总和逐图门控，核对GT交集与旧组件命中像素。审核从已认证导出复算，未独立重建原地图上的全部12特征或重抽样bootstrap。
+
+首轮发现OpenCV创建152线程后停止，保留[失败记录](../research/outputs/local_response_diagnosis_v1/execution_attempts/failed01/resource_failure.json)。只修资源设置并通过12项提取器测试后在新目录重跑；成功轮startup/首次geometry/atlas后三次Linux实际线程数均1。两次执行合计1,928.514秒，低于7,200秒预算；新GPU/encoder均0。数值核验通过与方法NO_GO分别记录。
+
+全部数值导出和图册manifest保存在本轮`map_extract/`，仅三个示例页进入Git；完整22页（30.8MB）保留在`cache/local_response_diagnosis_v1/extraction/atlas/`，浏览入口为`cache/local_response_diagnosis_v1/atlas.html`，TAI原运行目录保留完整副本。见[可移植子集说明](../research/outputs/local_response_diagnosis_v1/map_extract/portable_subset.json)；其余图片未被删除，完整审核需提供全量extraction目录。
+
 
 <details>
 <summary>本轮复现与工具用途</summary>
@@ -324,6 +353,8 @@ python scripts/research/extract_local_responses.py --root /mnt/data/kaigeliang/p
 python scripts/research/compare_local_responses.py --root . --extracted /absolute/fresh-extraction --out /absolute/fresh-comparison
 python scripts/research/analyze_pixel_supported_gate.py --run --out /absolute/fresh-gate
 python scripts/research/audit_local_responses.py --root . --extracted /absolute/fresh-extraction --comparison /absolute/fresh-comparison --gate /absolute/fresh-gate --output /absolute/fresh-audit.json
+# 下载已经封存的完整产物（新目标目录），不重新推理
+rsync -a TAI:/mnt/data/kaigeliang/local_response_diagnosis_v1_20261025_retry02/extraction/ /absolute/fresh-complete-extraction/
 ```
 
 提取器测试验证连通性、严格阈值、环带与无效值、GT隔离、峰值和擦边命中、展示坐标及线程约束；gate测试验证像素恒等与图像Recall仍可下降。比较器与独立标准库审核器分离保留，用于重新计算全部描述与错误身份。`plot_local_responses.py <study-root>` 只读完整汇总作图，不选特征或方向；study-root须有protocol、gate_results及blob_comparison。
