@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "file_hash_checks": 10,
+  "large_artifacts_not_local": 72,
+  "score_checks": 14040,
+  "fit_checks": 324,
+  "image_component_checks": 900,
+  "raw_reconstruction_checks": 0,
+  "score_max_error": 0.0,
+  "image_max_error": 2.220446049250313e-16,
+  "raw_max_error": 0.0,
+  "gates": [
+    {
+      "arm": "PCA99",
+      "vs_AD_P": {
+        "auroc": true,
+        "ap": true,
+        "recall": false,
+        "fpr": true,
+        "pixel_ap": true,
+        "aupro_005": false,
+        "joint_hit_rate": true
+      },
+      "clean_system_screen_pass": false,
+      "spatial_vs_Amulti_pass": false,
+      "qualifies_for_robustness": false,
+      "observed_pixel_marginal": [],
+      "vs_random_mechanism": false,
+      "verified_qualifies_for_robustness": false
+    },
+    {
+      "arm": "PCA_NN",
+      "vs_AD_P": {
+        "auroc": true,
+        "ap": true,
+        "recall": true,
+        "fpr": true,
+        "pixel_ap": true,
+        "aupro_005": false,
+        "joint_hit_rate": true
+      },
+      "clean_system_screen_pass": false,
+      "spatial_vs_Amulti_pass": false,
+      "qualifies_for_robustness": false,
+      "observed_pixel_marginal": [],
+      "vs_random_mechanism": true,
+      "verified_qualifies_for_robustness": false
+    }
+  ],
+  "pixel_observed_band": 8.751802837031475e-05,
+  "source_sha256": "e9bb1659adaa33ea12914464d38b97c01dd36364cf3eb5d248d9dd299aa0ed1d",
+  "score_receipt_sha256": "c67bfcbe857a8a3725837b5eb4b4eabc0b1927e8c9a0059f73d7d14f690272ef",
+  "evaluation_receipt_sha256": "8d58c71741434ceac16e4814f4e69ee11cb4d7d2f7232967ae75f83ddf5bcf1b",
+  "elapsed_seconds": 0.14031600952148438,
+  "limitation": "No independent full pixel evaluator; exact subset and histogram sensitivity are numerical checks, not confidence intervals"
+}

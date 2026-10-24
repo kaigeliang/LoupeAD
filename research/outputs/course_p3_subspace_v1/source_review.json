@@ -1,0 +1,37 @@
+{
+  "access_date": "2026-10-24",
+  "evidence": "AUTHOR_METHOD; SOURCE_CHECKED_NOT_REPRODUCED",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2602.23013v1",
+      "read_scope": "Sections3 and4.3 text, no claim of full PDF/figure audit",
+      "use": "normal subspace reconstruction residual; official DINOv2-G multi-layer differs from controlled S last-layer test"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CLendering/SubspaceAD/main/src/subspacead/core/pca.py",
+      "read_scope": "full154lines",
+      "use": "centered covariance, descending eigenvectors, cumulative explained-variance rank"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CLendering/SubspaceAD/main/src/subspacead/config.py",
+      "read_scope": "PCA/scoring flags",
+      "use": "pca_ev default0.99"
+    }
+  ],
+  "alternatives": [
+    {
+      "direction": "SPARC",
+      "url": "https://arxiv.org/html/2608.18585v1",
+      "reason": "incoming-lot verified normals differ from clean-only budget; related nuisance projection already has negative evidence here"
+    },
+    {
+      "direction": "BoundarySupport",
+      "url": "https://arxiv.org/html/2608.23299v2",
+      "reason": "new synthetic context bank requires generator/leakage controls; not prioritized before a simpler cached normal-model test"
+    },
+    {
+      "direction": "input exposure canonicalization",
+      "reason": "not run; could improve brightness stability but color/large-defect preservation unverified and needs new encoder forward; GPU currently occupied"
+    }
+  ]
+}

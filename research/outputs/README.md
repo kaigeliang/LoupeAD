@@ -6,6 +6,7 @@
 |---|---|---|
 | P1/P2 十二类矩阵 | 348 class-config及补充新六类数值/案例核验；具体效率验收见入口，不代表课程提交 | [结果入口](course_p1p2_visa12_v1/README.md) |
 | P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
+| 分类/定位解耦系统 | EA_split四条件macro相对AD-P改善，但类别保护与独立确认未通过；空间收益继承Amulti，工程组合非新机制 | [本轮入口](course_p3_subspace_v1/README.md) |
 | 原图裁块与边界/前景研究 | server-v2 B1及moving v2均NO_GO；逐图归因后单一static回退修复局部定位，但检出/误报保护失败：MECHANISM_ONLY_NO_GO；R证据不足，均仅development | [本轮入口](p3_crop_boundary_v1/README.md) |
 
 <details>
