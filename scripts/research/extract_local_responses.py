@@ -21,6 +21,9 @@ import time
 import zipfile
 import numpy as np
 import scipy
+import cv2
+cv2.setNumThreads(1)
+cv2.ocl.setUseOpenCL(False)
 from scipy.ndimage import label, find_objects
 
 HELPER_SHA = '84c411843390f38236b1c7bd58f723eff972a57d510add4cdcd9f02a3d8c0f85'
@@ -35,6 +38,18 @@ FEATURES = ('area', 'area_fraction', 'bbox_fill', 'peak_over_pixel_threshold',
             'ring_contrast_ratio', 'W_support_fraction', 'H_support_fraction',
             'L_support_fraction', 'WH_contribution_ratio')
 IDENTITY = ('class_name', 'seed', 'condition', 'image')
+
+
+def thread_observation(stage):
+    """Resource guard includes real Linux tasks, not just OpenCV configuration."""
+    task_dir = Path('/proc/self/task')
+    actual = len(list(task_dir.iterdir())) if task_dir.is_dir() else None
+    observed = dict(stage=stage, opencv_threads=cv2.getNumThreads(),
+                    opencv_opencl=bool(cv2.ocl.useOpenCL()), linux_task_count=actual)
+    base.require(not observed['opencv_opencl'], 'OpenCV OpenCL setting changed')
+    if sys.platform.startswith('linux'):
+        base.require(actual == 1, 'CPU thread protocol violation: ' + repr(observed))
+    return observed
 
 
 def key(row):
@@ -219,8 +234,9 @@ def run(root,out,inputs_root,protocol_path,expected):
     plan=validate_plan(protocol_path,root,expected)
     def guard():base.require(time.perf_counter()-start<plan['compute']['max_wall_seconds'],'CPU wall-time cap exceeded')
     base.require(not out.exists() and not out.resolve().is_relative_to(root),'New output outside source required')
-    out.mkdir(parents=True);verified={};streams=[]
+    out.mkdir(parents=True);verified={};streams=[];thread_observations=[]
     try:
+        thread_observations.append(thread_observation('startup'))
         base.verify_files(inputs_root,plan['input_sha256'],verified)
         prior_dir=inputs_root/'research/outputs/rank_error_bridge_v1/map_extract'
         prior=base.read(prior_dir/'receipt.json')
@@ -305,6 +321,7 @@ def run(root,out,inputs_root,protocol_path,expected):
                             rgb_path=root/'assets/rgb'/row['image'];rgb_sha=base.sha(rgb_path)
                             base.require(rgb_sha==source_protocol['input_files']['assets/rgb/'+row['image']],'Atlas RGB hash mismatch')
                             rgb,*unused=geom.load_views(root,row['image'],row['condition'])
+                            if not cases:thread_observations.append(thread_observation('first_load_views'))
                             base.require(rgb.shape==(448,448,3) and rgb.dtype==np.uint8,'Atlas RGB geometry')
                             native_wh=unused[-1];base.require(tuple(native_wh)==(er['width'],er['height']),'Atlas native dimensions')
                             zoom=diagnostic_zoom(diagnostic,maps['HF'])
@@ -324,13 +341,14 @@ def run(root,out,inputs_root,protocol_path,expected):
         base.require(len(cases)==88,'Missing atlas representative')
         thresholds={g:info['pixel_thresholds'] for g,info in groups.items()};base.write(out/'thresholds.json',thresholds)
         guard();atlas_manifest=render_atlas([cases[i] for i in range(88)],out/'atlas')
+        thread_observations.append(thread_observation('atlas_complete'))
         base.require(len(atlas_manifest)==88 and len(list((out/'atlas').glob('sheet_*.png')))==22,'Atlas coverage')
         base.write(out/'atlas_manifest.json',dict(cases=atlas_manifest,pages=22,cases_per_page=4,
             panel_count=5,color_range=[0,2],pixel_threshold_color_value=1,GT_in_candidate=False))
         del masks;mask_temp.unlink();guard()
         names=['images.json.gz','blobs.json.gz','matches.json.gz','thresholds.json','atlas_manifest.json']
         names += [str(p.relative_to(out)) for p in sorted((out/'atlas').glob('*.png'))]
-        import PIL, cv2, matplotlib
+        import PIL, matplotlib
         result=dict(status='PASS_LOCAL_RESPONSE_EXTRACTION',protocol_sha256=expected,extractor_sha256=base.sha(__file__),
             helper_sha256=HELPER_SHA,source_sha256=verified,output_sha256={n:base.sha(out/n) for n in names},
             image_rows=images.count,blob_rows=blobs_out.count,match_image_rows=matches_out.count,
@@ -343,7 +361,7 @@ def run(root,out,inputs_root,protocol_path,expected):
                 zoom='first matched-small component ID, else firstsmall ID, else global HF peak; minimum128 extent with14 margin'),
             elapsed_seconds=time.perf_counter()-start,new_gpu_work=False,encoder_forwards=0,
             runtime=dict(python=sys.version,numpy=np.__version__,scipy=scipy.__version__,Pillow=PIL.__version__,
-                opencv=cv2.__version__,matplotlib=matplotlib.__version__,threads=1))
+                opencv=cv2.__version__,matplotlib=matplotlib.__version__,threads=1,thread_observations=thread_observations))
         base.write(out/'receipt.json',result)
         print(json.dumps({k:result[k] for k in ['status','image_rows','blob_rows','match_image_rows','atlas_cases','atlas_pages','elapsed_seconds']}),flush=True)
     except Exception as exc:
@@ -351,7 +369,7 @@ def run(root,out,inputs_root,protocol_path,expected):
             try:stream.close()
             except Exception:pass
         base.write(out/'failure.json',dict(status='FAILED_NO_AUTO_RETRY',error=repr(exc),protocol_sha256=expected,
-            extractor_sha256=base.sha(__file__),source_sha256=verified,elapsed_seconds=time.perf_counter()-start))
+            extractor_sha256=base.sha(__file__),source_sha256=verified,thread_observations=thread_observations,elapsed_seconds=time.perf_counter()-start))
         raise
 
 
