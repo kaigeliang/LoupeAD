@@ -1,0 +1,103 @@
+{
+  "version": "ea-calibration-203-v1",
+  "authorization": "User 2026-10-24: advance EA_split calibration/recall and preserve macro gains; GPU allowed on kgliang; live resource scheduling required",
+  "primary": "EA203: exact E_mean score/fit + rank196 of nested203 normal thresholds + fixed Amulti map/pixel threshold",
+  "normal_selection": "Reuse D041 fixed153/class hash salt and IDs; never reseed or score-filter",
+  "normal_budget": {
+    "reference_K": 4,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "fit": 50,
+    "old_threshold": 50,
+    "new_threshold": 203,
+    "extra_per_class": 153,
+    "total_extra": 918,
+    "parity_images_per_class": 3
+  },
+  "ranks": {
+    "old": 49,
+    "primary": 196,
+    "secondary_nominal": 194,
+    "effective_tail": "2/51 = 8/204",
+    "strict_exceedance": true
+  },
+  "controls": [
+    "EA50",
+    "AD50",
+    "AD203",
+    "EA203_nominal_secondary; never substitutes primary",
+    "all13 historical arms on clean with both budgets; no new winner selection"
+  ],
+  "conditions": [
+    "clean",
+    "dim_070",
+    "bright_130",
+    "shift_12_m8"
+  ],
+  "gates": {
+    "system": "Per condition vs AD203 AND AD50: AUROC/AP/Recall/PixelAP/AUPRO5/jointTP >=; FPR/FP/FN <=",
+    "intervention": "Per condition vs EA50: Recall/jointTP >=, FPR/FP/FN <=; AUROC/AP/pixel metrics exact unchanged",
+    "class_protection": "Every class/seed/condition vs AD203: Recall loss<=2pp and FPR increase<=2pp; report zero-loss count separately",
+    "capsules_recovery": "Mean over seeds Recall gain vs EA50 strictly positive in each condition",
+    "uncertainty": "2000 paired original-image label-stratified within-class bootstrap; report intervals vs EA50/AD203/AD50, no posthoc margin or alpha change",
+    "promotion": "All above point gates required for category-protected candidate; positive interval needed to claim confirmed recall gain; no new-class/generalization claim"
+  },
+  "audit": "No64/class normal validation scored unless development gates pass and its separate bounded execution is frozen; audit never retunes",
+  "resource": {
+    "device": "one explicitly available GPU or user-authorized shared card",
+    "allocator_fraction": 0.2,
+    "threads": 2,
+    "max_seconds": 3600,
+    "new_encoder_forwards": 1872,
+    "new_test_forwards": 0,
+    "train_updates": 0
+  },
+  "stops": [
+    "Source/content/normal ID overlap failure",
+    "Scalar parity>2e-5 or transformed parity>.002 or old normal decision mismatch",
+    "Resource conflict or memory/cap violation",
+    "Failed development gates: retain outcome, no rank replacement, no sweep"
+  ],
+  "limitations": [
+    "Already exposed six-class development; no independent defect recall confirmation",
+    "Acquisition groups unknown; pHash flags descriptive; no iid assertion",
+    "Additional153 train normals historically used for P1 AE; not strict K4-only",
+    "Pixel ranking and map decisions unchanged; independent localization not end-to-end AP",
+    "Fixed normal-calibration CI does not cover calibration resampling or selection"
+  ],
+  "source_sha256": {
+    "scripts/ea_calibration/produce.py": "a462ec2f71c6f2082c1457747cfb6ec028e383b9643f79579396fffbe77756cc",
+    "scripts/ea_calibration/audit.py": "18c11f14b30265761da2dbabda364667a99eafb1ccec490d9020c26dd7b13c10",
+    "scripts/ea_calibration/seal.py": "655673cd519920b279ca2722798fc023800d683bb238723e37fb3597e7fe9b40",
+    "scripts/ea_calibration/diagnose.py": "8a2a2de5feb695e6c98f79959d36a804976b527bbaa5aebeee44c3c34f3bb6d7",
+    "scripts/ea_calibration/common.py": "bf4d157f672ea583aabbd8f418c01eafa736383cbe938b601af4e7808dac13f4",
+    "scripts/ea_calibration/evaluate.py": "02363b1ede7c3126f57d89472c686bedcce53308a82ef861395c2fe4262bdfb4",
+    "scripts/ea_calibration/preflight.py": "1bd4241b5a3962020e1313d98f6dbeec1ec92e2ea245494d5800f0b3fbf1dca4",
+    "scripts/ea_calibration/launch.sh": "a41fcb935bc750ec46a69964846525c5780f624a379f56dde9f555e687c01cf0",
+    "tests/test_ea_calibration.py": "c8e251d8efc2b278140b3ab3ebf1310c32faa9938263bfe97d9f59dde9654039",
+    "research/course/models.py": "89134608454efd6c51128196853146141a9ab9b7c0abd05f2864eeb4b1a60bc2",
+    "research/course/common.py": "35cc0e066730bcfc62bdda32e10cf82a04a8fdf521ccf616b929b783ec335ef4",
+    "research/course/p3_readout.py": "48c1a8cc6862bef7f9ce7cb390c1466eee1858bcdb8a3923c4130372e1ce4712",
+    "research/course/p3_crossmodel.py": "5253c943810a6f186d137f8cb1c2eeee16cb94fd33dcd054ae05f35ff4cf5d36",
+    "scripts/p1/run_diagnostic.py": "cdc61604ff29ca8a41c5256546106aa6fdba8378572a8bb9266447dc0e45f028"
+  },
+  "input_sha256": {
+    "research/outputs/p3_direction_d041/normal_budget_plan.json": "59f1c88f88f26071b85a4edc41049e39662352d152ab9fc012f735badea18e23",
+    "research/outputs/p3_direction_d041/p3_calibration_203_review.json": "1ac8e490d8607493c8dda8e2f0f4380437c439df901456079351e696d794a5b8",
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "research/outputs/course_p3_crossmodel_v1/parameters/primary.json": "ad6d4be6a6c51db9864ba90f1ceba57b949b6c1ee5c3fa71c57bd08fcb96a296",
+    "research/outputs/course_p3_crossmodel_v1/scores/primary.json.gz": "47895af6cf6f34160ecc95150dccd65e47213d9dae18efadf9c007779ca114b6",
+    "research/outputs/course_p3_readout_v1/scalar_features.json.gz": "09a1ffe0e08c56513f2a64c56974512bff833bacaf9aa9c22ce96b9d7c8ff402",
+    "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+    "research/outputs/course_p3_af_v1/thresholds.json": "51cafe9ff569e5a8cfad5534bba0086b8f397597c012b183e2945b7001f1a727",
+    "research/outputs/course_p3_af_v1/components.csv.gz": "60f57a8aaa2deec78ea71f8453ebf9b4689395caef8d49cd1c5abb52527c4bc5",
+    "research/outputs/course_p3_af_v1/per_class.csv": "72012b253c489f75fa4c4cece89b4ea11c8956f0f21e48b7a2d4384934715e38",
+    "research/outputs/course_p3_af_v1/banks_metadata.json": "2678a46449011a3a19903fa2991d2ab9f0a5cd61228ecd29d374b03f74a21804",
+    "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9"
+  },
+  "freeze_revision": 2,
+  "pre_execution_revision_reason": "Add independent auditor, idle-only single-launch wrapper and remote imported-source parity before any new normal scoring"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "FROZEN_BEFORE_EVALUATION",
+  "candidate": "JOINT203",
+  "formula": "For each expert: unchanged fit50 global/local median/IQR standardization. Average five smallest ||positive_part(x-b)||_2 over normal fit50 bank. Align by LOO fit50 median/RMS; equal expert fusion. Rank196 of nested203 thresholds, strict >.",
+  "k": 5,
+  "choice": "one predeclared neighborhood size (one tenth fit50); no search",
+  "fit_normal": 50,
+  "threshold_normal": 203,
+  "threshold_rank": 196,
+  "alignment": "LOO RMS >1e-6 else stop; no tuned floor",
+  "controls": [
+    "EA203",
+    "EA50",
+    "AD203",
+    "AD50"
+  ],
+  "map": "unchanged Amulti for candidate/EA; original AD map controls",
+  "gates": [
+    "All four conditions: macro recall/AUROC/AP/jointTP/components no worse; FP/FN/FPR no worse vs all controls",
+    "capsules mean recall >=EA203 each condition",
+    "class/seed/condition vs EA203/EA50 recall loss<=2pp and FPR increase<=2pp",
+    "No newly missed small-containing image previously detected by EA203 or EA50; no loss in joint small-region hits"
+  ],
+  "small_definition": "Reuse frozen AF small_regions/small_hits, visible GT equivalent area<=196 at448; same pixel thresholds",
+  "uncertainty": "2000 paired original-image bootstrap shared seeds; development intervals",
+  "new_GPU_forwards": 0,
+  "stop": "No retuning k, weight, rank or class-specific fallback after outcomes",
+  "sha256": {
+    "scripts/joint_calibration/core.py": "b3412a59623fc417ea3731b01d0a64040ce9f6a76b6057cedb5a0fc29e7c8b78",
+    "scripts/joint_calibration/seal.py": "19e61645a3d33056887070bfa718aa28063f527a778bc8f64fc588f44bd00deb",
+    "scripts/joint_calibration/evaluate.py": "ffd09024dca49bd084ff70c60c0e89ab8b571892b594c1b28cf96ec27a46b38c",
+    "research/outputs/course_p3_crossmodel_v1/parameters/primary.json": "ad6d4be6a6c51db9864ba90f1ceba57b949b6c1ee5c3fa71c57bd08fcb96a296",
+    "research/outputs/course_p3_readout_v1/scalar_features.json.gz": "09a1ffe0e08c56513f2a64c56974512bff833bacaf9aa9c22ce96b9d7c8ff402",
+    "research/outputs/course_p3_ea_calibration_v1/scores02/scalar_features.json": "029219a5284d67cdf82d07c670c8751e6855b3bdebf0ab2ddc951d2feba4db33",
+    "research/outputs/p3_direction_d041/normal_budget_plan.json": "59f1c88f88f26071b85a4edc41049e39662352d152ab9fc012f735badea18e23",
+    "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+    "research/outputs/course_p3_af_v1/components.csv.gz": "60f57a8aaa2deec78ea71f8453ebf9b4689395caef8d49cd1c5abb52527c4bc5",
+    "research/outputs/course_p3_ea_calibration_v1/thresholds02/thresholds.json": "cce494ee7f8b66f192b2560b0ae0ec3462635083030956fdfc0b9fbd16c1f601",
+    "research/outputs/course_p3_ea_calibration_v1/evaluation03/metrics.csv": "2428b432ad4189b1565274918c60adeeb68344e31b3e01246824af295c8e3bfc",
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b"
+  }
+}

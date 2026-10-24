@@ -1,0 +1,27 @@
+{
+  "status": "NORMAL_CV_COMPLETE",
+  "model": "delta_score=beta*delta_luminance; zero intercept; class/seed same algorithm",
+  "all_classes_pass": false,
+  "class_pass": {
+    "candle": false,
+    "capsules": false,
+    "cashew": false,
+    "chewinggum": false,
+    "fryum": false,
+    "pipe_fryum": false
+  },
+  "gate": "every class/seed/direction: OOF MAE <= .75 original MAE; slope sign stable across five folds",
+  "rows": 1800,
+  "normal_only": true,
+  "test_reads": 0,
+  "correction_promoted": false,
+  "effect_on_recall": "NOT_EVALUATED",
+  "source_sha256": "0c6c8968410e6b513ad458ab30b14cc2cb6cabc894ab173c6ebab364d138e65a",
+  "plan_sha256": "b820cdabd2559a69dd37f8ed75fb481182f9eaae381f7ed1fc501e056c7ae04d",
+  "score_receipt_sha256": "f1429188252d2234ed37968226cd2b7ce0bc692cc9c866e2d3bf7d0fb7f3c243",
+  "artifacts": {
+    "normal_cv.csv": "4301d54279b26e6baa5cc0c843cdece1732c8560968892745049fede836a026d",
+    "fold_models.csv": "cc641f362274f2b825c2e8ce4a119903f8e97e562b666960bce4b68c0e498e5a",
+    "paired_responses.csv": "1efcbe53891cefc181c05107e049cc93f2e576682993efb776e13e68d1330232"
+  }
+}
