@@ -28,7 +28,7 @@
 | `main` | 稳定里程碑 `e46d168`；完整验收后另走 dev → main PR |
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | 原矩阵已结束；冻结运行源码 `43b8a2d` 不变，结果由本次补充交付承接 |
-| `exp/p3-static-fallback` | 基于PR #10的单一回退对照，指向dev待审；不改冻结旧方法 |
+| `exp/p3-static-fallback` | [PR #11](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/11)：单一回退对照及MECHANISM_ONLY_NO_GO交付，依赖PR #10/#9，指向dev待审；不改冻结旧方法 |
 | `exp/p3-attribution-reference` | [PR #10](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/10)：诊断交付；基于PR #9，指向dev待审。原NO_GO保留，后续回退对照另分支交付，不改写作副本 |
 | `exp/visa12-closeout-moving-crop` | [PR #9](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/9)：基线收尾与限定移动crop完整NO_GO交付，指向dev待审；不改其他写作副本 |
 | `research/crop-boundary-handoff` / `research/crop-boundary-b` / `research/crop-boundary-server-v2` | PR #5/#6/#8 已合入；保留冻结 commit、原交接及失败记录，负责人确认不用后再清理分支 |
