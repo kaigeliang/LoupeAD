@@ -1,0 +1,76 @@
+{
+  "version": "p3-postmortem-source-v1",
+  "status": "FROZEN_BEFORE_NEW_DIAGNOSTIC_RESULTS",
+  "authorization": "User 2026-10-24: start paired failure attribution and reference-source diagnosis; kgliang GPU permitted if required",
+  "attribution_scope": "chewinggum fixed seven-arm experiment, MovingHi vs HiFusion/StaticHi/StaticLo/MovingLo; all600 test condition-images,3seeds; frozen predictions/thresholds/maps unchanged",
+  "reference_classes": [
+    "chewinggum",
+    "capsules"
+  ],
+  "reference_scope": "Whole448 authenticated A-F cache, K4 x3seeds x8rotations;100 clean normal plus16 deterministic test images per class; no encoder, new candidate or parameter sweep",
+  "reference_diagnostic_test_ids": {
+    "chewinggum": [
+      "chewinggum/Data/Images/Normal/369.JPG",
+      "chewinggum/Data/Images/Normal/342.JPG",
+      "chewinggum/Data/Images/Normal/213.JPG",
+      "chewinggum/Data/Images/Normal/239.JPG",
+      "chewinggum/Data/Images/Normal/244.JPG",
+      "chewinggum/Data/Images/Normal/377.JPG",
+      "chewinggum/Data/Images/Normal/402.JPG",
+      "chewinggum/Data/Images/Normal/098.JPG",
+      "chewinggum/Data/Images/Anomaly/038.JPG",
+      "chewinggum/Data/Images/Anomaly/032.JPG",
+      "chewinggum/Data/Images/Anomaly/065.JPG",
+      "chewinggum/Data/Images/Anomaly/022.JPG",
+      "chewinggum/Data/Images/Anomaly/087.JPG",
+      "chewinggum/Data/Images/Anomaly/060.JPG",
+      "chewinggum/Data/Images/Anomaly/011.JPG",
+      "chewinggum/Data/Images/Anomaly/074.JPG"
+    ],
+    "capsules": [
+      "capsules/Data/Images/Normal/237.JPG",
+      "capsules/Data/Images/Normal/320.JPG",
+      "capsules/Data/Images/Normal/525.JPG",
+      "capsules/Data/Images/Normal/514.JPG",
+      "capsules/Data/Images/Normal/159.JPG",
+      "capsules/Data/Images/Normal/214.JPG",
+      "capsules/Data/Images/Normal/046.JPG",
+      "capsules/Data/Images/Normal/518.JPG",
+      "capsules/Data/Images/Anomaly/064.JPG",
+      "capsules/Data/Images/Anomaly/026.JPG",
+      "capsules/Data/Images/Anomaly/074.JPG",
+      "capsules/Data/Images/Anomaly/029.JPG",
+      "capsules/Data/Images/Anomaly/036.JPG",
+      "capsules/Data/Images/Anomaly/010.JPG",
+      "capsules/Data/Images/Anomaly/019.JPG",
+      "capsules/Data/Images/Anomaly/022.JPG"
+    ]
+  },
+  "normal_budget": "existing50fit+50threshold; no extra normals or role reassignment",
+  "source_diagnostic": "exact per-source1NN, full-bank ordinary top2 gap, source top2 gap; fractional tie credit at1e-6; normal-fit leave-one-source-out; 2000 shared rank49 threshold bootstrap draws seed20261024; no deployment retuning",
+  "attribution_diagnostic": "448 transformed connected components; tiny<=196/small<=784/large; union-safe-support boundary14, overlap count, rejection; local per-image background rank coverage explicitly separate from official datasetAUPRO",
+  "continuation_rule": "Descriptive decision only: require authenticated source identity and parity before interpretation; source-dependent rare normal responses count against raising source-support requirement. Consider bounded R experiment only if defect gap pattern exceeds normal burden consistently across both classes/seeds and ordinary-top2 control; otherwise retain hypothesis unproven or deprioritize. Do not declare causal mechanism or effectiveness from diagnosis.",
+  "cpu_threads": {
+    "attribution": 2,
+    "reference": 4
+  },
+  "reference_wall_cap_seconds": 1800,
+  "model_forward_cap": 0,
+  "source_sha256": {
+    "scripts/p3_diagnosis/attribute.py": "418ad9d8ed059064f10f482aa696266c3e536e98eb10b0e7a992c5069e56879d",
+    "scripts/p3_diagnosis/common.py": "65d3ca1c2719494e5a2b9a66fa64c7f29c94a8ddfd12676351f8681b07ba68ff",
+    "scripts/p3_diagnosis/reference.py": "5d144fd301f741075d42efa483ea9e7ece384279121f8c9756354d21e6b89536",
+    "tests/test_p3_diagnosis.py": "404a3126396b3f896c7ad95e4d8a5b3e01b07b819ab648d3da1f6b254ffc2c39",
+    "scripts/moving_crop/geometry.py": "f3027e336adbc2f05e528af285b19c2811ca151498e91278d3a57e491461651b",
+    "scripts/moving_crop/geometry_v2.py": "905335206b005c46e223ea2365ce46e3b3f9e3a17a5623fb41a444f9e946840c",
+    "research/course/p3_af.py": "7d072b7a8fe03ecf7e750fa2188c62dcf009b4777fe8f1d09920004283fe2813"
+  },
+  "input_sha256": {
+    "research/outputs/p3_crop_boundary_v1/moving_v1/experiment_plan.json": "6fcf6638dc315ace5a582b391833186c403877c1d17fcf1357bc65a0208ff3cb",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/run_results/score_receipt.json": "e4f2299600a5bb509c3e1e54242d598ce32f66376be34df7a4eafbd81ab518f2",
+    "research/outputs/p3_crop_boundary_v1/moving_v1/evaluation_results/receipt.json": "ec2d591252bd08b2694f9295ba50b815460a8fe3f9357616f7d19ee05ec3cc4e",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/assets/manifest.json": "44052e584d86d32adafb3e69e1397d955f76eb05f6ae005623bf53696e414529",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluationinput_seal.json": "8017528aba4a2269753b0dc722fe9a109bc0e58e2c7a1fcc110fbf210b05b8d5",
+    "research/outputs/p3_crop_boundary_v1/member_b/server_v2/rebuild_results/rebuild_receipt.json": "d41de6641ca59b9e967b51550b757f92da8f4e7eb9cb672a02ee7a209c35c5ad"
+  }
+}
