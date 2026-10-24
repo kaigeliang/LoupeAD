@@ -63,6 +63,8 @@ def index(items, identity):
 def close(actual, expected, label, tolerance=1e-10):
     if expected is None:
         require(actual in ('',None),'Expected null: '+label)
+    elif isinstance(expected,bool):
+        require(actual in (expected,str(expected),'1' if expected else '0'),'Boolean mismatch: '+label)
     elif isinstance(expected,str):
         require(actual==expected,'String mismatch: '+label)
     else:
@@ -462,6 +464,7 @@ def self_test():
     require(distribution([1,5,9])==dict(n=3,minimum=1,q25=3.,median=5,q75=7.,maximum=9),'Hand quantiles')
     # A large blob count must not implicitly weight an image more than one blob.
     require(statistics.median([1,2,9])==2 and statistics.median([2,8])==5,'Nested image median')
+    close('False',False,'CSV boolean false');close('True',True,'CSV boolean true')
     for image_alarm in (0,1):
         for mask in ([0,0],[1,0],[1,1]):
             gate=image_alarm*int(any(mask))
