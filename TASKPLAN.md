@@ -15,6 +15,7 @@
 | EA_split 校准扩量 / 本线程 | COMPLETE_VERIFIED / PARTIAL_GAIN：capsules四条件Recall +4.67–5.67pp；clean整体Recall+1.67pp、FP−5；bright误报及类别保护未通过 | [本轮入口](research/outputs/course_p3_ea_calibration_v1/README.md)：保留EA50默认候选；EA203不全面替换，不扩矩阵；GPU已释放，无排队/自动跟进 |
 | EA203退化归因 / 本线程 | COMPLETE_DIAGNOSTIC：candle阈值下降叠加双专家亮度漂移；fryum新增正常尾部以AC高贡献为主；原图亮度简单校正缺少支持 | [诊断入口](research/outputs/course_p3_ea_calibration_v1/regression_diagnosis01/README.md)：15,462项复算、1,518正常图统计；诊断零GPU，不改EA203结果；已授权探针见下行 |
 | fit50正常亮度探针 / 本线程 | COMPLETE_VERIFIED / LINEAR_CORRECTION_NO_GO：1200 forward、301秒；六类均未通过双方向/三seed门槛 | [探针入口](research/outputs/course_p3_brightness_probe_v1/README.md)：candle bright误差降约27%但dim增20–30%；保留原EA203，停止该线性校正；GPU已释放，无追加测试评价 |
+| 跨类别读出机制诊断 / 本线程 | COMPLETE_DIAGNOSTIC：六类AC主导通道随增亮切换30–52%；四类正常高尾全由local主导，top1仍保留高响应 | [诊断入口](research/outputs/course_p3_ea_mechanism_v1/README.md)：优先冻结统一global/local联合正常校准假设；尚无新候选效果，零GPU、无类别补丁 |
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
 | 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 本线程保留该副本；本次补充QA与研究结果通过PR交接给写作，不冒充已整合或正式提交 |
