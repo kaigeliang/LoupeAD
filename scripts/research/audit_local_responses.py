@@ -113,8 +113,15 @@ def validate_hashes(root, plan, extracted, comparison):
     require(ext['protocol_sha256']==comp['protocol_sha256']==PROTOCOL_SHA,'Protocol mismatch')
     require(comp['extractor_receipt_sha256']==digest(extracted/'receipt.json'),'Extractor receipt mismatch')
     require(comp['analyzer_sha256']==digest(root/'scripts/research/compare_local_responses.py'),'Comparison source mismatch')
-    for name in ('images.json.gz','blobs.json.gz','matches.json.gz'):
-        require(digest(extracted/name)==ext['output_sha256'][name],'Extracted payload mismatch: '+name)
+    require(ext['extractor_sha256']==digest(root/'scripts/research/extract_local_responses.py'),'Extraction source mismatch')
+    require(ext['helper_sha256']==digest(root/'scripts/research/extract_rank_error_maps.py'),'Pinned helper mismatch')
+    for name,sha in ext['output_sha256'].items():
+        require(digest(extracted/name)==sha,'Extracted artifact mismatch: '+name)
+    thread_observations=ext['runtime']['thread_observations']
+    require({r['stage'] for r in thread_observations}=={'startup','first_load_views','atlas_complete'},'Runtime thread audit coverage')
+    require(all(r['linux_task_count']==1 and not r['opencv_opencl'] for r in thread_observations),'Runtime thread/OpenCL violation')
+    require(sum(g['strict_decision_checks'] for g in ext['groups'].values())==79920 and
+            all(g['max_readout_error']==0 for g in ext['groups'].values()),'Historical scalar/decision parity scope')
     expected={'image_feature_medians.csv.gz','blob_gt_labels.csv.gz','group_coverage.csv',
               'feature_distributions.csv','feature_contrasts.csv'}
     require(set(comp['output_sha256'])==expected,'Unexpected comparison output manifest')
@@ -157,10 +164,20 @@ def audit_comparison(root, extracted, comparison, plan):
             require(g['area']==old_components[k][cid]['area'] and g['small']==(g['area']<=196),'GT component area/small mismatch')
         bm=index(gt['blob_matches'],lambda r:r['blob_id'])
         require(set(bm)=={b['blob_id'] for b in bb},'Blob matching coverage')
-        eligibility={}
+        eligibility={};hit_pixels=Counter()
         for b in bb:
             require(set(b['features'])==set(features),'Feature schema')
             require(all(v is None or math.isfinite(v) for v in b['features'].values()),'Nonfinite feature')
+            area=b['features']['area'];x0,y0,x1,y1=b['bbox_xyxy'];px,py=b['peak_xy']
+            require(isinstance(area,int) and 0<area<=(x1-x0)*(y1-y0),'Invalid blob area/bbox')
+            require(0<=x0<=px<x1<=448 and 0<=y0<=py<y1<=448,'Invalid peak/bbox coordinates')
+            close(b['features']['area_fraction'],area/(448*448),'Blob area fraction')
+            close(b['features']['bbox_fill'],area/((x1-x0)*(y1-y0)),'Blob bbox fill')
+            close(b['features']['peak_border_distance'],min(px,py,447-px,447-py),'Blob peak border distance')
+            require(b['validity']=={f:v is not None for f,v in b['features'].items()},'Feature validity flags')
+            require(b['ring_valid']==(b['features']['ring_contrast_ratio'] is not None),'Ring validity flag')
+            for f in ('border14_fraction','W_support_fraction','H_support_fraction','L_support_fraction'):
+                require(0<=b['features'][f]<=1,'Invalid support fraction')
             match=bm[b['blob_id']]
             intersections=match['gt_intersections']
             require(len({x['component_id'] for x in intersections})==len(intersections),'Duplicate GT intersection')
@@ -169,6 +186,8 @@ def audit_comparison(root, extracted, comparison, plan):
                 g=gs[x['component_id']]
                 require(x['area']==g['area'] and x['small']==g['small'],'Intersection GT metadata')
                 require(0<x['overlap_pixels']<=min(g['area'],b['features']['area']),'Invalid overlap')
+                hit_pixels[x['component_id']]+=x['overlap_pixels']
+            require(sum(x['overlap_pixels'] for x in intersections)<=area,'Total GT intersection exceeds blob')
             small=any(x['small'] for x in intersections)
             large=any(not x['small'] for x in intersections)
             eligibility[b['blob_id']]=(small,large)
@@ -178,6 +197,7 @@ def audit_comparison(root, extracted, comparison, plan):
                 gt_overlap_pixels=sum(x['overlap_pixels'] for x in intersections),
                 small_gt_overlap_pixels=sum(x['overlap_pixels'] for x in intersections if x['small']),
                 peak_gt_component_id=match.get('peak_gt_component_id'),is_small_peak=match.get('is_small_peak'))
+        require(all(hit_pixels[cid]==c['hits']['HF'] for cid,c in old_components[k].items()),'Blob-GT overlap differs from original HF component hits')
         label,prediction=int(prior_row['label']),int(prior_row['baseline_prediction'])
         allowed=[]
         if label==0:
@@ -245,6 +265,8 @@ def audit_comparison(root, extracted, comparison, plan):
         comparison_receipt_sha256=digest(comparison/'receipt.json'),images_verified=len(images),test_observations_verified=len(paired),
         test_blob_labels_verified=len(labels),all_blob_payload_rows=len(blob_list),image_feature_medians_verified=len(observed),
         coverage_rows_verified=len(coverage),distribution_rows_verified=len(distributions),fixed_direction_AUC_rows_verified=len(contrasts),
+        blob_geometry_derived_features_verified=['area_fraction','bbox_fill','peak_border_distance'],
+        original_HF_component_hit_pixels_verified=True,runtime_thread_observations_verified=True,
         raw_maps_recomputed=False,GT_component_geometry_recomputed=False)
 
 
