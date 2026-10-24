@@ -251,6 +251,12 @@ python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /ab
 
 本轮判断：第一关支持“严格递增单标量校准不足以解释全部排序变化”；第二关只支持“所测试的固定评分适配未消除这些正常排序残差”。尚不能判定研究GO，更不能认定CVPR创新性。更多正常参考带来的排序变化可能是合理的信息更新，H/L也改变可见信息；排序不变性本身不是检测目标。后续应先冻结一个具体机制预测，检验这些变化是否对应真实误报/漏检，以及修正时是否保留缺陷信号，再决定是否提出方法。完整作者实现/coreset、异常检测相关性、独立正常FPR与冻结后的确认仍是缺项；不能凭当前正常结果选“最好检测方法”或自动扩参。[结果交付复核](../research/outputs/feature_method_controls_normal_v1/result_review_receipt.json)保存CSV重汇总、图点复算、hash及图像QA范围；代理复核不代表B人工验收。
 
+#### 5.2.4 排序与真实错误及小缺陷保护
+
+按2026-10-25用户指令，继续检验正常排序差异对应的真实误报/漏检，并检查降低误报时的小缺陷代价。[冻结协议](../research/outputs/rank_error_bridge_v1/protocol.json)保留完整输入哈希、唯一候选、停止规则和统计单位。复用原六类三seed四条件的score/map，不新编码，不启动GPU，不修改MVTec基线。
+
+机制主比较为完整库HiCrop/LoCrop，端到端比较为HiFusion/LoFusion；逐图计算其在相同50个正常校准ID中的严格顺位，保存决定报警翻转的校准图对变化。唯一新读出为HiFusion top-only（原top2007、相同normal50 rank49 strict阈值），保留原HF像素地图和阈值；同时列含小缺陷/仅小缺陷图像召回、未门控和图像门控后的组件命中/覆盖及每项新增损失。候选由先前normal-only读出结果提出，仍属于已暴露development筛选，不称新方法或独立确认。其余检索容量/cross-HL以及PatchCore/LDKNN异常结果不由本轮推断。
+
 ### 5.3 后续机制实验的设计约束
 
 - 首轮只在已暴露development上做机制辨别，先支持一个主解释；不直接启动十二类×多模型×多候选的搜索。

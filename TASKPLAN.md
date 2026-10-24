@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。12臂正常矩阵与同特征六种评分/读出对照均已完成，独立CPU结果审核PASS；本轮GPU作业已退出。两项解释检查的结果与限制见研究路线§5.2.3；CVPR研究GO尚未建立。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-25。12臂正常矩阵与同特征六种评分/读出对照已核验；正在按用户新指令，复用冻结六类分数/地图做排序—真实FP/FN桥接及单一HiFusion top-only小缺陷保护检查。CPU-only，不启动新GPU或改动MVTec流水线；CVPR研究GO尚未建立。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
@@ -10,6 +10,7 @@
 | 裁块/边界与前景研究 / B，A 复核 | dev已有B1 NO_GO及B2 normal-development几何；较新moving v1/v2均保留NO_GO。正常视觉复核发现338漏包；v2的8条OOB在零额外locator漂移反事实下仍存在 | [原研究入口](research/outputs/p3_crop_boundary_v1/README.md)；追加证据见[路线§5.4.1](docs/RESEARCH_SCOPE.md#541-出界归因与外框复核)。旧框只作历史几何代理，不认证真实产品覆盖；本研究不晋级当前v2、不修改源分支/实验。未读后续结果文件或服务器状态；视觉代理读取源TASKPLAN的摘要文字暴露已登记 |
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
+| 排序与真实误报/漏检 / 本线程，独立agent复核 | PROTOCOL_FROZEN / CPU_PREPARING：完整库Hi/Lo逐图回放；唯一新对照HF top-only，禁止扫参；原图聚类统计，小缺陷门控损失单列 | [路线§5.2.4](docs/RESEARCH_SCOPE.md#524-排序与真实错误及小缺陷保护)：先完成源哈希与地图读出parity，再运行固定诊断和独立复核；容量/cross-HL异常矩阵仍NOT_RUN |
 | 课程到 CVPR 可行性 / A统筹，后续B复核 | COMPLETE_VERIFIED：原12臂21600行/216校准组；同特征6头129600行/1296校准组，独立CPU审核PASS。两项解释检查有结果，研究GO未建立 | [研究路线§5.2.3](docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口)。后续先确定正常排序变化与真实错报/漏检的关系及缺陷保留条件，再决定是否提出方法。没有异常/shift/独立确认结论。冻结source2ba857a及独立服务器run根`/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024`保留；历史PID见启动回执，不据旧PID操作。不自动扩参或重跑 |
 | 课程论文初稿 / A+B | WAITING_FOR_BASELINE_VERIFICATION；用户已授权核验后开始写作 | 新六类、旧六类复用与十二类汇总核验后，在独立写作副本整合 CVPR 草稿、完整结果及 P3 负结果；保留原稿、编译检查并交付，不等待新方法实验 |
 | Demo / 外部提交 / A+B | PENDING | 本地论文写作之外，Demo、Overleaf 同步及 Canvas/arXiv 提交另行安排；交付要求见[课程要求](docs/COURSE_REQUIREMENTS.md) |
