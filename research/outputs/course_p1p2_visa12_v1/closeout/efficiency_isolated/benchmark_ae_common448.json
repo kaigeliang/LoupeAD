@@ -1,0 +1,742 @@
+{
+  "status": "COMPLETE",
+  "runner_sha256": "41f594120ade0336cd52ba623225ed71da94b5ba0281340549137e4adc6b548d",
+  "model_module_sha256": "f59f67c22b2464051916660ef6aabcc11a12a6c2fcaf2d5f8d4888d558097359",
+  "source_pins_sha256": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+  "protocol_sha256": "d8d95503c976fa2757a7fc9801ba5637ffa9a1d375200456c350ae2813f75571",
+  "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.5.1+cu121",
+  "dtype": "float32",
+  "tf32": false,
+  "warmup_images": 2,
+  "images_per_class_config": 8,
+  "torch_cpu_threads": 4,
+  "opencv_threads": 2,
+  "filesystem": "pre-read measured files; fresh decode/preprocess on every timed query",
+  "sample_selection": "evenly spaced official test IDs, no label selection",
+  "timing": "filesystem image decode and preprocessing through score/map; excludes model load and separately listed bank build; synchronized batch1",
+  "memory": "torch max_memory_allocated, isolated configured bank; excludes CUDA context and other processes",
+  "results": [
+    {
+      "configuration": "ae_common448",
+      "class_name": "macaroni1",
+      "resource_before": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 0",
+        "observed_unix": 1792780838.3014433
+      },
+      "resource_after": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 14",
+        "observed_unix": 1792780839.6399307
+      },
+      "summary": {
+        "mean_e2e_ms": 41.32885975559475,
+        "median_e2e_ms": 41.00646851293277,
+        "p95_e2e_ms": 43.28616501879878,
+        "gpu_peak_allocated_bytes": 10251776,
+        "image_samples": 8
+      },
+      "samples": [
+        {
+          "image": "macaroni1/Data/Images/Normal/0790.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.043030819011619315,
+          "feature_or_reconstruction_seconds": 0.006563097995240241,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009286941989557818,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0034410010557621717
+        },
+        {
+          "image": "macaroni1/Data/Images/Normal/0417.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04233818399370648,
+          "feature_or_reconstruction_seconds": 0.006460935022914782,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009684910997748375,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0054846093989908695
+        },
+        {
+          "image": "macaroni1/Data/Images/Normal/0027.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04096777000813745,
+          "feature_or_reconstruction_seconds": 0.006169697007862851,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008481753000523895,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.004252449609339237
+        },
+        {
+          "image": "macaroni1/Data/Images/Normal/0479.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.039454999001463875,
+          "feature_or_reconstruction_seconds": 0.006221323012141511,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008624562004115433,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.004654520656913519
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/013.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04104516701772809,
+          "feature_or_reconstruction_seconds": 0.0062907149840611964,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008488766994560137,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.005063157994300127
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/042.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.03985328899580054,
+          "feature_or_reconstruction_seconds": 0.006122436985606328,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008290783007396385,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.005518031772226095
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/070.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04342365902266465,
+          "feature_or_reconstruction_seconds": 0.009530768991680816,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008477333991322666,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0036228771787136793
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/099.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04051699099363759,
+          "feature_or_reconstruction_seconds": 0.006136613985290751,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008503704011673108,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.004864799324423075
+        }
+      ],
+      "reference_ids": [],
+      "bank_build_seconds": 0,
+      "reference_encoder_seconds": 0,
+      "class_model_load_seconds": 0.353481980971992,
+      "bank_bytes": 0,
+      "bank_items": 0,
+      "model_load_seconds": 2.796004991978407e-06
+    },
+    {
+      "configuration": "ae_common448",
+      "class_name": "macaroni2",
+      "resource_before": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 14",
+        "observed_unix": 1792780839.938331
+      },
+      "resource_after": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 14",
+        "observed_unix": 1792780840.434199
+      },
+      "summary": {
+        "mean_e2e_ms": 41.97192600258859,
+        "median_e2e_ms": 42.002827511169016,
+        "p95_e2e_ms": 43.51520864875056,
+        "gpu_peak_allocated_bytes": 10251776,
+        "image_samples": 8
+      },
+      "samples": [
+        {
+          "image": "macaroni2/Data/Images/Normal/0790.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04289683699607849,
+          "feature_or_reconstruction_seconds": 0.006581191992154345,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.010088722017826512,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.004611279349774122
+        },
+        {
+          "image": "macaroni2/Data/Images/Normal/0417.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.043848178000189364,
+          "feature_or_reconstruction_seconds": 0.006651453004451469,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009542651998344809,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.006074676290154457
+        },
+        {
+          "image": "macaroni2/Data/Images/Normal/0027.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04175986401969567,
+          "feature_or_reconstruction_seconds": 0.0064992179977707565,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009532794007100165,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.005740015301853418
+        },
+        {
+          "image": "macaroni2/Data/Images/Normal/0479.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04224579100264236,
+          "feature_or_reconstruction_seconds": 0.006460634001996368,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009671014006016776,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.006228731945157051
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/013.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04136985901277512,
+          "feature_or_reconstruction_seconds": 0.006390151014784351,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009304363979026675,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0051378775388002396
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/042.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.042257952998625115,
+          "feature_or_reconstruction_seconds": 0.006489278021035716,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.010058884974569082,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.008079254999756813
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/070.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04130443499889225,
+          "feature_or_reconstruction_seconds": 0.006306093011517078,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.00925968898809515,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0058149308897554874
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/099.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04009249099181034,
+          "feature_or_reconstruction_seconds": 0.006264705007197335,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009075754001969472,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0060435011982917786
+        }
+      ],
+      "reference_ids": [],
+      "bank_build_seconds": 0,
+      "reference_encoder_seconds": 0,
+      "class_model_load_seconds": 0.03142850400763564,
+      "bank_bytes": 0,
+      "bank_items": 0,
+      "model_load_seconds": 2.796004991978407e-06
+    },
+    {
+      "configuration": "ae_common448",
+      "class_name": "pcb1",
+      "resource_before": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 1",
+        "observed_unix": 1792780840.7403672
+      },
+      "resource_after": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 1",
+        "observed_unix": 1792780841.2552729
+      },
+      "summary": {
+        "mean_e2e_ms": 43.541228496906115,
+        "median_e2e_ms": 43.59831300098449,
+        "p95_e2e_ms": 44.884084540535696,
+        "gpu_peak_allocated_bytes": 10251776,
+        "image_samples": 8
+      },
+      "samples": [
+        {
+          "image": "pcb1/Data/Images/Normal/0107.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04343834600877017,
+          "feature_or_reconstruction_seconds": 0.006585249007912353,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.010079505009343848,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.02421753481030464
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0751.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04184377199271694,
+          "feature_or_reconstruction_seconds": 0.006391854985849932,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009947807004209608,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.02218644693493843
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0027.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04295743099646643,
+          "feature_or_reconstruction_seconds": 0.006288809992838651,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009926003986038268,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0223164651542902
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0479.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04257108399178833,
+          "feature_or_reconstruction_seconds": 0.00619639697833918,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009517125989077613,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.022694336250424385
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/013.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04375827999319881,
+          "feature_or_reconstruction_seconds": 0.0065282020077575,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009821968007599935,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.021864712238311768
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/042.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.044941038999240845,
+          "feature_or_reconstruction_seconds": 0.0065312380029354244,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009245282999472693,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.02230719104409218
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/070.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04477831197436899,
+          "feature_or_reconstruction_seconds": 0.006556685024406761,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.00990399401052855,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.02471870929002762
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/099.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04404156401869841,
+          "feature_or_reconstruction_seconds": 0.006687691988190636,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.01003075297921896,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.023493783548474312
+        }
+      ],
+      "reference_ids": [],
+      "bank_build_seconds": 0,
+      "reference_encoder_seconds": 0,
+      "class_model_load_seconds": 0.02940775698516518,
+      "bank_bytes": 0,
+      "bank_items": 0,
+      "model_load_seconds": 2.796004991978407e-06
+    },
+    {
+      "configuration": "ae_common448",
+      "class_name": "pcb2",
+      "resource_before": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 1",
+        "observed_unix": 1792780841.5605156
+      },
+      "resource_after": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 0",
+        "observed_unix": 1792780842.072063
+      },
+      "summary": {
+        "mean_e2e_ms": 43.078416121716145,
+        "median_e2e_ms": 43.27218398975674,
+        "p95_e2e_ms": 43.682693704613484,
+        "gpu_peak_allocated_bytes": 10251776,
+        "image_samples": 8
+      },
+      "samples": [
+        {
+          "image": "pcb2/Data/Images/Normal/0107.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04329844398307614,
+          "feature_or_reconstruction_seconds": 0.006319669017102569,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009274505981011316,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.02451286092400551
+        },
+        {
+          "image": "pcb2/Data/Images/Normal/0751.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.0435050819942262,
+          "feature_or_reconstruction_seconds": 0.00643494600080885,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009737710002809763,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.01994440145790577
+        },
+        {
+          "image": "pcb2/Data/Images/Normal/0027.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04324592399643734,
+          "feature_or_reconstruction_seconds": 0.006435618008254096,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009515151003142819,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.025037525221705437
+        },
+        {
+          "image": "pcb2/Data/Images/Normal/0479.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04245884998817928,
+          "feature_or_reconstruction_seconds": 0.006158214004244655,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009014976996695623,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.02207954041659832
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04249064199393615,
+          "feature_or_reconstruction_seconds": 0.006463350000558421,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009091190993785858,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.03869759663939476
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/042.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.043610141990939155,
+          "feature_or_reconstruction_seconds": 0.00642794300802052,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009731637983350083,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.022087281569838524
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/070.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.043721760011976585,
+          "feature_or_reconstruction_seconds": 0.006750679982360452,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009076143003767356,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.023976566269993782
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/099.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04229648501495831,
+          "feature_or_reconstruction_seconds": 0.006304499984253198,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009230214986018836,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.027543095871806145
+        }
+      ],
+      "reference_ids": [],
+      "bank_build_seconds": 0,
+      "reference_encoder_seconds": 0,
+      "class_model_load_seconds": 0.027866363001521677,
+      "bank_bytes": 0,
+      "bank_items": 0,
+      "model_load_seconds": 2.796004991978407e-06
+    },
+    {
+      "configuration": "ae_common448",
+      "class_name": "pcb3",
+      "resource_before": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 0",
+        "observed_unix": 1792780842.3880544
+      },
+      "resource_after": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 9",
+        "observed_unix": 1792780842.8844461
+      },
+      "summary": {
+        "mean_e2e_ms": 41.851346628391184,
+        "median_e2e_ms": 41.89306999614928,
+        "p95_e2e_ms": 42.45199144788785,
+        "gpu_peak_allocated_bytes": 10251776,
+        "image_samples": 8
+      },
+      "samples": [
+        {
+          "image": "pcb3/Data/Images/Normal/0107.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04149632802000269,
+          "feature_or_reconstruction_seconds": 0.006269245001021773,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008964553009718657,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.032479941844940186
+        },
+        {
+          "image": "pcb3/Data/Images/Normal/0751.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04111115200794302,
+          "feature_or_reconstruction_seconds": 0.006260647991439328,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.00913612698786892,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.037871137261390686
+        },
+        {
+          "image": "pcb3/Data/Images/Normal/0100.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04201660698163323,
+          "feature_or_reconstruction_seconds": 0.006491141015430912,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009189377014990896,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.026357173919677734
+        },
+        {
+          "image": "pcb3/Data/Images/Normal/0920.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04176953301066533,
+          "feature_or_reconstruction_seconds": 0.006543591007357463,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009348087012767792,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.025470715016126633
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/013.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.042452688998309895,
+          "feature_or_reconstruction_seconds": 0.006526840006699786,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009224784007528797,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.027071284130215645
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/041.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04232111299643293,
+          "feature_or_reconstruction_seconds": 0.006527079996885732,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009283676015911624,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.031153567135334015
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/070.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04245069599710405,
+          "feature_or_reconstruction_seconds": 0.0066050359746441245,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009182993991998956,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.025048421695828438
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/099.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.041192655015038326,
+          "feature_or_reconstruction_seconds": 0.006309358985163271,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008964782988186926,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.04280434921383858
+        }
+      ],
+      "reference_ids": [],
+      "bank_build_seconds": 0,
+      "reference_encoder_seconds": 0,
+      "class_model_load_seconds": 0.029259549017297104,
+      "bank_bytes": 0,
+      "bank_items": 0,
+      "model_load_seconds": 2.796004991978407e-06
+    },
+    {
+      "configuration": "ae_common448",
+      "class_name": "pcb4",
+      "resource_before": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 9",
+        "observed_unix": 1792780843.1910865
+      },
+      "resource_after": {
+        "other_compute_process_count": 0,
+        "other_compute_processes": [],
+        "device_status_csv": "NVIDIA RTX A6000, 570.211.01, 49140, 14",
+        "observed_unix": 1792780843.6950994
+      },
+      "summary": {
+        "mean_e2e_ms": 42.78706750119454,
+        "median_e2e_ms": 42.401232494739816,
+        "p95_e2e_ms": 44.337072801135946,
+        "gpu_peak_allocated_bytes": 10251776,
+        "image_samples": 8
+      },
+      "samples": [
+        {
+          "image": "pcb4/Data/Images/Normal/0107.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04251925498829223,
+          "feature_or_reconstruction_seconds": 0.006479639996541664,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.0100107750040479,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.014317043125629425
+        },
+        {
+          "image": "pcb4/Data/Images/Normal/0751.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04221679500187747,
+          "feature_or_reconstruction_seconds": 0.006395471980795264,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008969643007731065,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.01936417631804943
+        },
+        {
+          "image": "pcb4/Data/Images/Normal/0100.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04470151799614541,
+          "feature_or_reconstruction_seconds": 0.006454663991462439,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.010029530007159337,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.020754558965563774
+        },
+        {
+          "image": "pcb4/Data/Images/Normal/0920.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.041645989986136556,
+          "feature_or_reconstruction_seconds": 0.006322733999695629,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008933225006330758,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.021941199898719788
+        },
+        {
+          "image": "pcb4/Data/Images/Anomaly/013.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04366024601040408,
+          "feature_or_reconstruction_seconds": 0.006310732016572729,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009698086010757834,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.0275085661560297
+        },
+        {
+          "image": "pcb4/Data/Images/Anomaly/041.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.043098868016386405,
+          "feature_or_reconstruction_seconds": 0.006332534016110003,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008756682014791295,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.03110894188284874
+        },
+        {
+          "image": "pcb4/Data/Images/Anomaly/070.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.0422832100011874,
+          "feature_or_reconstruction_seconds": 0.006223928998224437,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.009507446025963873,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.03088359534740448
+        },
+        {
+          "image": "pcb4/Data/Images/Anomaly/099.JPG",
+          "formal_score_abs_error": 0.0,
+          "e2e_seconds": 0.04217065800912678,
+          "feature_or_reconstruction_seconds": 0.006300603010458872,
+          "scoring_kernel_seconds": 0,
+          "scoring_and_map_seconds": 0.008830479986499995,
+          "registration_seconds": 0,
+          "gpu_peak_bytes": 10251776,
+          "score": 0.03000376746058464
+        }
+      ],
+      "reference_ids": [],
+      "bank_build_seconds": 0,
+      "reference_encoder_seconds": 0,
+      "class_model_load_seconds": 0.02654101501684636,
+      "bank_bytes": 0,
+      "bank_items": 0,
+      "model_load_seconds": 2.796004991978407e-06
+    }
+  ]
+}
