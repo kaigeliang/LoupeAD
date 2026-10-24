@@ -194,7 +194,7 @@ python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /ab
 
 原12臂正常矩阵的[完成回执](../research/outputs/feature_controls_normal_v1/normal_matrix_receipt.json)包含21,600条评分、216校准组，耗时1,245.88秒；[独立CPU审核](../research/outputs/feature_controls_normal_v1/independent_normal_results_audit.json)通过身份/hash、28,800项容量单调比较、校准与配对差值重算。原矩阵及正在运行的其他任务保持原样。
 
-[正常排序诊断](../research/outputs/feature_controls_normal_v1/normal_rank_audit.json)用原threshold50描述配对排序，不能将每组固定1/50的校准报警数当作泛化FPR。完整N下HH/LL的mean Spearman分别为top .879258、max .731503、原融合 .787158；融合在18个class×reference-seed组中有4,212/22,050对次序交换，6/18组的最极端正常图身份改变。原融合的N131072/N32768平均相关在四种H/L组合为.921708–.934348。相同图跨seed复用，以上分母不是独立统计样本。432个raw readout的正仿射校准零效应检查通过：21,600次报警比较、全部排序均不变。这仅否定“所有差异都由严格递增的单标量重标定解释”，不说明哪个排序更好，不排除其他简单readout或已有算法。
+[正常排序诊断](../research/outputs/feature_controls_normal_v1/normal_rank_audit.json)用原threshold50描述配对排序，不能将每组固定1/50的校准报警数当作泛化FPR。完整N下HH/LL的mean Spearman分别为top .879258、max .731503、原融合 .787158；融合在18个class×reference-seed组中有4,212/22,050对次序交换，6/18组的最极端正常图身份改变。原融合的N131072/N32768平均相关在四种H/L组合为.921707–.934347。相同图跨seed复用，以上分母不是独立统计样本。432个raw readout的正仿射校准零效应检查通过：21,600次报警比较、全部排序均不变。这仅否定“所有差异都由严格递增的单标量重标定解释”，不说明哪个排序更好，不排除其他简单readout或已有算法。
 
 新的[机器协议](../research/outputs/feature_method_controls_normal_v1/protocol.json)独立冻结以下六种scoring/readout。使用同一正常特征bundle、K4、参考seeds17/29/43、600张fit/threshold query、128层nested token IDs和12臂；没有新编码、异常/GT、stress或新类别访问。方法参数在读取新方法分数前固定，未在threshold数据上选择。
 
@@ -212,6 +212,8 @@ python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /ab
 每个method×arm×class×seed独立用原fit50估计median/IQR，再用原threshold50 rank49 strict阈值；scalar读出只重复相同scalar以复用接口，不额外融合。保存129,600方法行及1,296校准组。简单对照包括top-only、max-only、原max-z融合、正仿射零效应及配对rank检查；未实际运行empirical-CDF，非严格单调压平产生ties不视为检测改善。校准IQR退化应失败并保留记录，不自动换阈值或删样本。
 
 [runner](../scripts/research/run_feature_method_controls.py)先验证源码/协议/旧回执链，再以合成特征核CPU/CUDA k9、self、duplicates、signed score及Eq7；通过后才读真实features。exact分块计算，query/bank chunks1024/16384，dot块64MiB、GPU allocated上限6GiB、共享卡、最多4小时，失败无自动重试。density按真实命中的reference ID精确惰性缓存，结果不近似；同时记录density支持集和计算数量。所有新大产物进入独立run，不覆写原矩阵。
+
+[独立结果审核器](../scripts/research/audit_feature_method_controls.py)不导入生产算法，复算原/新校准、校准ID哈希、方法配对、PC权重、full-N两LD一致性、baseline scalar parity及完整产物绑定；21项手算/损坏fixture、常数/ties与旧矩阵校准兼容检查均通过，见[自检](../research/outputs/feature_method_controls_normal_v1/method_auditor_selftest.json)和[独立复核](../research/outputs/feature_method_controls_normal_v1/method_auditor_code_review.json)。审核只重算保存的标量，不独立重算feature/邻域/像素地图；执行命令见[CPU审核规格](../research/outputs/feature_method_controls_normal_v1/audit_execution.json)。
 
 两个关口分别判断：(1) 是否存在严格递增标量校准无法消除的配对排序变化；(2) 固定的已有评分方法是否消除/减少这些变化。第二关只比较正常残差，不将“更稳定”或“更少校准报警”写成更好的缺陷检测；召回、独立FPR、跨域与新颖性仍需另一阶段的明确证据。原六类均为development，不能因为加了对照就变成独立确认。
 
