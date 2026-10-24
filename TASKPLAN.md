@@ -12,7 +12,7 @@
 | Moving→Static单一回退 / 本线程 | COMPLETE / MECHANISM_ONLY_NO_GO：回退local PRO5 +7.55pp，但相对MovingHi净增1次FN和1次FP；零forward/GPU | [结果入口](research/outputs/p3_crop_boundary_v1/README.md)：独立复算通过；停止候选，交付负结果与共享校准影响给论文审阅；不扫参、不扩类 |
 | 正常子空间方向 / 本线程 | COMPLETE：PCA_NN有AUROC/FPR/PixelAP收益，但AUPRO保护失败；PCA99也未晋级 | [执行入口](research/outputs/course_p3_subspace_v1/README.md)：14040分数、900图像/组件与360原始重建审核通过；本版本不扩展，零新GPU/encoder |
 | 分类/定位解耦 / 本线程 | MACRO_SYSTEM_CANDIDATE：四条件整体筛选通过，clean Recall +3.11pp、PixelAP +4.46pp、联合TP +17；类别保护仍有缺口 | [本轮入口](research/outputs/course_p3_subspace_v1/README.md)：648项独立复算通过；23/72配置Recall下降，联合提升区间跨0；不称十二类或独立确认 |
-| EA_split 校准扩量 / 本线程 | RUNNING_SHARED_GPU：用户新授权共享运行，producer PID921238；冻结源码405790c | [本轮入口](research/outputs/course_p3_ea_calibration_v1/README.md)：等待队列918861已停止；20%显存/1小时上限，1872forward预算，自动跟进ea仅看结果；尚无效果结论 |
+| EA_split 校准扩量 / 本线程 | COMPLETE_VERIFIED / PARTIAL_GAIN：capsules四条件Recall +4.67–5.67pp；clean整体Recall+1.67pp、FP−5；bright误报及类别保护未通过 | [本轮入口](research/outputs/course_p3_ea_calibration_v1/README.md)：保留EA50默认候选；EA203不全面替换，不扩矩阵；GPU已释放，无排队/自动跟进 |
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
 | 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 本线程保留该副本；本次补充QA与研究结果通过PR交接给写作，不冒充已整合或正式提交 |
@@ -31,7 +31,7 @@
 | `main` | 稳定里程碑 `e46d168`；完整验收后另走 dev → main PR |
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | 原矩阵已结束；冻结运行源码 `43b8a2d` 不变，结果由本次补充交付承接 |
-| `exp/p3-ea-calibration` | [PR #13](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/13)，草稿待执行；基于PR #12；单独冻结203-normal校准干预，保护历史EA结果，指向dev交接 |
+| `exp/p3-ea-calibration` | [PR #13](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/13)，草稿已交付实测PARTIAL_GAIN；基于PR #12；203-normal校准完成且独立复核通过，保护历史EA结果，指向dev交接 |
 | `exp/p3-normal-subspace` | [PR #12](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/12)：指向dev待审，基于PR #11；交付PCA受控筛选和EA_split四条件整体正向候选，单独冻结，旧结论不改写 |
 | `exp/p3-static-fallback` | [PR #11](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/11)：单一回退对照及MECHANISM_ONLY_NO_GO交付，依赖PR #10/#9，指向dev待审；不改冻结旧方法 |
 | `exp/p3-attribution-reference` | [PR #10](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/10)：诊断交付；基于PR #9，指向dev待审。原NO_GO保留，后续回退对照另分支交付，不改写作副本 |

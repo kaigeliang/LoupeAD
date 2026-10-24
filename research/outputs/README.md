@@ -22,7 +22,7 @@
 | RHPM D046 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rhpm_v1/RUN_CONCLUSION.md) |
 | RDR D048 | COMPLETE_VERIFIED / NO_GO；S2/S3 未运行 | [结论](course_p3_rdr_v1/RUN_CONCLUSION.md) |
 | DPM D050 | S0 诊断完成 / NO_GO；谱约束审计 FAIL，S1/S2/S3 未运行；无真实 AUROC/Pixel AP 结论 | [结论、成本与限制](course_p3_dpm_v1/RUN_CONCLUSION.md) |
-| E-mean 校准扩量 | DEFERRED / NOT_RUN；不是新方法结果 | [预算方案](../../docs/P3_CALIBRATION_BUDGET_PLAN.md) |
+| EA_split 203-normal校准 | capsules召回恢复、clean/dim整体正向；bright误报与类别保护未通过，不全面替代EA50 | [本轮入口](course_p3_ea_calibration_v1/README.md) |
 | AnyUp D027 pilot | 当前接法开发集 NO_GO，不泛化为所有上采样 | [结果](ad_upsampling_d027/README.md) |
 
 </details>

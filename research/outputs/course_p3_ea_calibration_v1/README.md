@@ -1,47 +1,46 @@
-# EA_split：正常校准扩量与类别召回保护
+# EA_split：203-normal 校准的召回收益与剩余误报代价
 
-本轮承接 [EA_split 整体正向候选](../course_p3_subspace_v1/README.md)，检验 capsules 等类别的召回退化能否通过更稳定的正常阈值缓解，同时保留四条件整体收益。用户在 2026-10-24 授权继续实验，随后明确选择等待 kgliang-server 空闲 GPU；不共享当前占用卡。当前执行状态只维护 [TASKPLAN](../../../TASKPLAN.md)。
+本轮确认扩量正常校准改善了 capsules 及整体召回，但 bright 误报与部分类别保护仍未守住，**不能全面替换 EA50**。保留原[EA_split候选](../course_p3_subspace_v1/README.md)，EA203列为有实测收益的待改进候选。当前任务状态只维护 [TASKPLAN](../../../TASKPLAN.md)。
 
-## 固定干预
+## 实测结果
 
-[机器协议](plan.json)复用 D041 已固定的每类153张新增正常图，加到旧50张 threshold 正常图中，得到203张；50张 fit、K4 reference、三seed、E-mean 分数、融合权重和 Amulti 定位图/像素阈值全部不变。取第196顺位并严格 `>`，保持 `8/204 = 2/51` 有效尾概率，与旧50张的第49顺位一致。第194顺位仅为 nominal-alpha 次对照，不能替代未通过的主候选。
+六类×3seed；箭头为EA50→EA203。FP/FN是三seed重复判断合计，不是独立扩样。PixelAP/AUPRO继承固定Amulti地图，与EA50恒等，不宣称新的像素排序收益。
 
-新增918张 normal 来自原 train pool，排除所有 K/seed reference union、旧 fit/threshold、validation 和 test。共253张 target adaptation normals，额外数据预算明确披露，不称 strict K4-only。原 P1 AE 曾使用 train pool；不能声称全项目未见。正常样本增加的理论 FPR 稳定性依赖固定评分及连续 iid 假设；采集组未知，实际改善必须实测。
+| 条件 | capsules Recall % | 整体 Recall % | macro FPR % | FP/FN | 联合TP |
+|---|---|---|---|---|---|
+| clean | 68.00→72.67 | 82.72→84.39 | 4.17→3.28 | 45/311→40/281 | 1335→1351 |
+| dim_070 | 74.33→80.00 | 82.11→84.11 | 3.17→2.89 | 33/322→32/286 | 1328→1352 |
+| bright_130 | 66.33→71.33 | 79.56→80.89 | 5.33→5.78 | 70/368→90/344 | 1282→1287 |
+| shift_12_m8 | 69.33→74.00 | 83.67→85.56 | 4.44→4.17 | 50/294→53/260 | 1354→1367 |
 
-## CPU 诊断与证据
+所有capsules配置的FPR仍为0；其四条件平均Recall恢复4.67–5.67pp，但clean72.67%仍低于原AD50的76.00%，不能称完全恢复。整体clean Recall增1.667pp，按原图聚类的条件95%区间[0.667,2.667]pp；dim/bright/shift的整体Recall差区间也在0以上。clean FPR差区间上端数值约−4e−19，应视为触及0，不能宣称严格显著降低误报。完整[配对区间](evaluation03/paired_intervals.csv)条件于固定校准与已选方法，不覆盖采集组和开发选择。
 
-[正常尾部](diagnosis/normal_tail.csv)和[阈值敏感性](diagnosis/threshold_sensitivity.csv)只使用旧正常校准分数。2000次 bootstrap 保持 fit 参数固定，不从 bootstrap 挑选新阈值。capsules 的 E-mean 阈值区间宽度分别为 fit IQR 的4.76、5.78、5.78倍；AD-P对应3.10、1.61、2.09倍。它描述当前50样本尾部的敏感性，不证明203样本的实际召回或误报改善。
+相同203-normal预算的AD控制也保留：clean AD203 Recall79.22%、FPR4.11%，EA203为84.39%、3.28%。AD自身扩量并未改善召回，必须同时报告EA203−EA50的真实干预收益及EA203−AD203系统差异，不能全部归于新融合机制。
 
-来源检查对新增与受保护图做原始文件、解码像素精确哈希和64-bit pHash近重复标记。精确重叠阻止运行；pHash小距离只是候选标记，不用于换图、挑样或断言独立性。原图采集组保持 UNKNOWN。
+[冻结门槛](plan.json)与[评价回执](evaluation03/receipt.json)：clean/dim相对EA50、AD50、AD203全部整体点估计保护通过；bright相对三者的FP保护均失败，shift相对EA50总FP增加3。相比AD203，10/72配置Recall下降，其中3项超过2pp；5项FPR增加超过2pp，类别保护未通过。不能用新的比较口径将历史23/72退化直接宣称减少到10/72，因为AD基线预算也变了。
 
-[内容核验回执](preflight/receipt.json)已检查3004张新增/受保护图，918张新增图无文件或解码像素精确重复；capsules近重复标记为0。其余类别共8980对pHash距离≤4候选，保留[明细](preflight/near_pairs.csv)，不将近外观相似判为独立或重复采集事实。新增图的DINO/AC缓存均为0，必须实际补算。此内容审计执行源码为 `b5aa6953465edef53bc3b6c38f5733577b9c64db`，与最终协议的同名审计脚本/输入字节一致。
+新增误报集中于candle：bright +32 FP，其他类合计−12，净+20；shift candle +11 FP，整体净+3。fryum clean/bright平均Recall分别下降4.33/5.67pp，反映新阈值更保守。[分类汇总](class_summary.csv)及[逐配置保护](evaluation03/class_protection.csv)保留所有代价。bright联合any-hit TP仍+5，但实际命中的组件合计3766→3726，说明any-hit计数不能替代完整定位覆盖。
 
-## 验证与停止规则
+## 协议与来源边界
 
-- 主候选 EA203 同时对比 EA50、AD203、AD50；原13个分类臂全部获得相同203-normal阈值预算，仅作 clean 对照，不能评后换主候选。
-- 四条件分别检查 Recall、FPR、FP/FN、图像 AUROC/AP、独立定位 PixelAP/AUPRO5、逐图联合 TP；阈值干预必须保持图像排序和像素指标恒等。
-- 对比 AD203 的每类/seed/condition Recall 损失≤2pp、FPR增加≤2pp；同时披露零损失数量。capsules 每条件三seed平均 Recall 必须相对 EA50 严格提高。
-- 相对 EA50 的整体 Recall/联合TP不下降，FPR/FP/FN不增加；相对两种 AD 预算的整体指标也须保护。未通过时保留全部结果，不更换 rank 或扫参。
-- 2000次按类/标签分层的原图配对 bootstrap，共享seed/condition抽样；区间条件于固定校准及已选方法，不覆盖采集组或开发选择。旧六类已暴露，不是独立缺陷召回确认。
+复用D041预先固定的153张/类正常图，将旧50 threshold扩成203，50fit、K4、三seed、图像分数、权重及Amulti像素阈值均不变。第196顺位严格 `>`，有效尾概率8/204=2/51；rank194仅为次对照，不替代主候选。原13个分类臂均获得同预算的[clean对照](evaluation03/all13_clean_controls.csv)。没有测试标签选阈值、换臂或调参；测试分数文件保持原字节，288项AUROC/AP恒等检查通过。
 
-执行最多918新增图+18正常 parity 图，各做一次 DINO448 与 AC448，共1872次 encoder forward；无新测试图 forward、无训练。1卡、2 CPU线程、20% allocator 上限、1小时 cap。先认证正常内容及模型身份，原标量 parity <2e-5、变换分数误差<0.002且旧正常决策一致，封存新正常分数；再独立封存阈值；最后读取冻结测试标签。资源不足或数值身份失败即停止，不自动重启。
+[内容审计](preflight/receipt.json)检查3004张图：918新增图与受保护集合无精确文件/像素重叠；capsules无pHash近重复候选，其他类8980对pHash相似标记保留于[明细](preflight/near_pairs.csv)。近外观相似不能判定独立性，采集组UNKNOWN，旧六类已用于开发。253张正常adaptation预算额外披露，不称strict K4-only；新增train normals曾用于P1 AE。
 
-## 复现
+[旧正常尾部诊断](diagnosis/threshold_sensitivity.csv)中capsules E-mean的bootstrap阈值宽度为fit IQR的4.76–5.78倍，仅是敏感性描述。实测收益以上述独立203-normal结果为准，不采用bootstrap最佳阈值。
 
-在本分支独立 checkout 使用原项目目录作为只读 `--base`：
+## 工程修复、成本与独立核验
 
-```sh
-python scripts/ea_calibration/preflight.py --base <original-repo> --out runs/preflight01
-python scripts/ea_calibration/produce.py --base <original-repo> --preflight runs/preflight01 --out runs/scores01
-python scripts/ea_calibration/seal.py --scores runs/scores01 --out runs/thresholds01
-python scripts/ea_calibration/evaluate.py --sealed runs/thresholds01 --out runs/evaluation01
-python scripts/ea_calibration/audit.py --scores runs/scores01 --sealed runs/thresholds01 --evaluation runs/evaluation01 --out runs/audit01
-```
+原运行405790c的1872次encoder forward已完成，但在正常parity决策断言退出，[失败日志](execution/failed01/produce.log)原样保留。具体是capsules/015.JPG的旧分数精确等于阈值，fresh AC导致三个seed的E-mean均增加约1.427e−6，从相等变为略高；不是显存不足或超时。[边界明细](scores02/boundary_cases.json)保留实际差异，不声称fresh normal决策bit-identical。
 
-所有输出要求新目录，禁止覆盖。`produce.py` 默认拒绝已有GPU进程；本次不使用共享参数。先跑 `python -m unittest discover -s tests -p test_ea_calibration.py`：4项测试覆盖整数rank、ties/非法值、23,400个历史正常变换分数和跨seed参考排除。后续64/class正常审计仅在本轮开发门槛通过后单独冻结，当前不执行。
+[修复协议](repair_plan.json)只接受“旧值精确等于旧阈值且原0.002容差内”的正常parity边界变化，所有原标量2e−5检查仍保留，其他偏差停止；测试分数及严格比较规则不改。恢复先认证DINO缓存SHA，只补算936次AC。另一次标准库queue模块遮蔽失败未启动GPU，重命名server_queue.py后恢复；NumPy bool回执序列化错误仅重跑CPU评价，新目录evaluation03保留旧失败日志。
 
-正式执行可调用 `bash scripts/ea_calibration/launch.sh`：先连续三次、间隔10秒检查无计算进程、GPU利用率≤5%、空闲显存≥14GiB，再持有独占文件锁启动一次。输出已存在、已有启动回执或资源繁忙均拒绝启动；无共享、自动重跑或覆盖。
+成功评分源码671db6346df03da66c9de52d5d14f35a6ea4dc45，序列化包装源码e75ad48；[评分回执](scores02/receipt.json)、[阈值封存](thresholds02/receipt.json)、[评价](evaluation03/receipt.json)、[独立审核](audit03/receipt.json)完整。恢复评分273.36秒，峰值allocated约1.87GiB；两次GPU计算合计2808 forward（1872+936），不是最初1872预算内一次成功。共享GPU经过用户明确授权，其他用户进程未动；并发计时不是独占效率。
 
-用户随后明确要求常驻排队：新增 `scripts/ea_calibration/queue.py` 作为独立调度层，在服务器 `runs/execution/queue.py` 运行，保持运行checkout `405790c` 与原实验协议不变。队列每60秒查GPU，持有 `queue.lock`，空闲才调用既有launcher；非资源等待的执行失败直接退出，不自动重跑。`queue_state.json` 与 `queue.log` 记录状态；桌面自动跟进只读队列和结果，不再调度。
+独立审核35,802个变换分数、702个整数rank、1440个配对计数通过；另从冻结原始score/GT组件重新验证138,240项逐图/联合判断、648项原EA50身份指标，[本地复核回执](review_receipt.json)通过。4项单元测试通过。旧EA/PCA的40份封存产物未改变。GPU阶段已结束，无排队或运行任务。
 
-用户随后明确指示“我们先把我们的进程塞进去吧”，覆盖此前等待要求。仅停止自己的队列918861，新增独立[共享启动包装](execution/launch_shared.sh)并传入原生产脚本已有的 `--allow-shared-gpu`；冻结405790c源码、数据和科学门槛不改。保留20% allocator和1小时cap，其他用户进程未动。[授权回执](execution/shared_authorization.json)及[启动回执](execution/started.json)记录本次实际共享运行；计时必须披露并发干扰，不作为独占效率。
+## 结论与下一步
+
+保留EA203的capsules召回恢复与clean/dim整体收益证据，但当前全条件/类别保护门槛未通过，不执行条件式64/class正常审计或扩展十二类。下一步应先解释candle对亮度的正常分数漂移及fryum阈值上升，再冻结只用正常数据的修正与同预算对照；不得按当前测试结果给类别手调阈值、切换专家或以rank194取代主候选。
+
+复现：冻结初始produce.py保留；恢复使用recover.py和已认证dino_source，seal.py封存thresholds，evaluate_portable.py调用原evaluate逻辑仅转换JSON标量，audit.py及review_completed.py独立复核。大型原数据/模型保留服务器，所有新便携分数与回执在本目录。原始执行与修复失败分别在execution/failed01、execution_import_failure、recovery_execution中追溯。
