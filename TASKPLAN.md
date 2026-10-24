@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。MVTec AD准备与执行基础设施已通过PR #15合入，原冻结流水线结果尚未验收；PR #14正常图诊断已完成并进入集成。既有十二类基线验收及EA收尾暂停保持；本次集成不启动或重启实验。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-25。MVTec AD准备与执行基础设施已通过PR #15合入，原冻结流水线结果尚未验收；PR #14正常图诊断已合入dev。既有十二类基线验收及EA收尾暂停保持；本次集成不启动或重启实验。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
@@ -25,7 +25,7 @@
 
 ## 分支与交接
 
-2026-10-25 集成：PR #15已作为准备/执行基础设施合入dev（`fa0df93`），不是完整基准验收；PR #14冲突按最新dev状态协调后集成。审阅与保护检查见[回执](research/archive/pr14_15_merge_review.json)。
+2026-10-25 集成：PR #15已作为准备/执行基础设施合入dev（`fa0df93`），不是完整基准验收；PR #14冲突按最新dev状态协调后已合入（`1087446`）。审阅与保护检查见[回执](research/archive/pr14_15_merge_review.json)。
 
 2026-10-24 集成：PR #9→#10→#11→#12→#13已按依赖顺序合入dev；该轮#14独立保留，main不变。审阅依据及检查限制见[机器回执](research/archive/pr9_13_merge_review.json)。
 
@@ -36,7 +36,7 @@
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
-| `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 本轮完成冲突协调和检查后集成；正常图诊断完成，不宣称检测收益或CVPR研究GO |
+| `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
 
 PR #9–#13及旧基线/裁块/文档任务的十个历史分支已于2026-10-24归档删除；冻结提交保留于远端 `archive/2026-10-24/<原分支名>` tags，可据tag重建分支。含未跟踪产物/缓存的本地目录保留，不能据旧分支表删除目录。
 本次文档/研究目录整理通过独立 `docs/navigation-cleanup` 分支交付；已对照 #6/#8 消解状态冲突，保留论文写作授权与最新研究结论。审核通过 66 项 CPU 测试、1,280 项 compact 独立核算、369 份冻结证据及 25 份交付文件哈希检查；未重跑 GPU。完整归档与目录盘点见下方恢复记录。
