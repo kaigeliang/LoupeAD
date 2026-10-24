@@ -307,11 +307,28 @@ uv run --with matplotlib==3.11.2 --with numpy==2.4.6 python scripts/research/plo
 | 含小缺陷图像Recall（合并计数） | 83.48% | 81.02% | −2.47pp；新增100次small-image FN |
 | 报警后small-component hits | 11,306 | 11,306 | 0损失；coverage也不变 |
 
-这条规则保留了上述242次失败观测对应的原HF报警，却在其他观测中增加188次漏检，不能只用64图宣称成功。四种条件均降低FPR，也均降低Recall；原图ID分层bootstrap 2,000次的全四条件差值区间分别为FPR [−4.78, −3.34]pp、Recall [−3.24, −2.03]pp、small-image Recall [−3.23, −1.76]pp。区间条件于旧校准与已暴露development，未解决来源组未知；独立审核复算全部逐图/汇总计数，未重新抽样bootstrap。
+这条规则保留了上述242次失败观测对应的原HF报警，却在其他观测中增加188次漏检，不能只用该子集宣称成功。100次新增small-FN涉及52张原图，其中19次/13张原图仍来自旧64图，只是发生在别的seed/condition；因此连“64张图全部保住”也不成立。[全部撤销身份](../research/outputs/local_response_diagnosis_v1/gate_results/revoked_alarm_ids.csv)保留了这种交叉。四种条件均降低FPR，也均降低Recall；原图ID分层bootstrap 2,000次的全四条件差值区间分别为FPR [−4.78, −3.34]pp、Recall [−3.24, −2.03]pp、small-image Recall [−3.23, −1.76]pp。区间条件于旧校准与已暴露development，未解决来源组未知；独立审核复算全部逐图/汇总计数，未重新抽样bootstrap。
 
 `G_new B_HF = G_HF B_HF`逐点恒等，因此原最终二值像素图、已报告组件hit/coverage不变，**二值像素误报同样不变**。图像级收益仅来自取消像素图为空的报警；被取消的188次异常报警同样是pixel-empty。此性质不等于保住所有已检出的异常图像，也不能作为定位性能提升。固定五项门槛中Recall保护和零新增small-FN失败，结论为 **NO_GO，不替换HiFusion**；不定义新AUROC/AP。
 
 正常FP与真实小缺陷的空间比较采用相同定义的HF超阈值8连通预测blob；12项描述和方向预先固定，GT仅用于提取后的匹配。W/H/L共享backbone与参考，HF又由W/H构成，跨分支支持不等于独立投票；GT重叠选组也更容易选中大blob。完整描述、空组及all64/selected242分别保留，不据本轮测试标签选特征、翻转方向或调阈值。
+
+
+<details>
+<summary>本轮复现与工具用途</summary>
+
+`extract_local_responses.py` 是冻结空间特征与图册的复现入口，和原 `extract_rank_error_maps.py` 同目录使用，依赖 numpy/scipy/Pillow/OpenCV/matplotlib；输入为协议绑定的TAI原maps/GT/RGB及八项前轮结果。不能以本地compact文件冒充原地图重算。提取只允许新输出目录，保留source与旧失败产物。
+
+```sh
+python scripts/research/extract_local_responses.py --root /mnt/data/kaigeliang/p3_native_crop6_v1_20261023 --inputs-root /absolute/staged/project --protocol /absolute/staged/project/research/outputs/local_response_diagnosis_v1/protocol.json --out /absolute/fresh-extraction
+python scripts/research/compare_local_responses.py --root . --extracted /absolute/fresh-extraction --out /absolute/fresh-comparison
+python scripts/research/analyze_pixel_supported_gate.py --run --out /absolute/fresh-gate
+python scripts/research/audit_local_responses.py --root . --extracted /absolute/fresh-extraction --comparison /absolute/fresh-comparison --gate /absolute/fresh-gate --output /absolute/fresh-audit.json
+```
+
+提取器测试验证连通性、严格阈值、环带与无效值、GT隔离、峰值和擦边命中、展示坐标及线程约束；gate测试验证像素恒等与图像Recall仍可下降。比较器与独立标准库审核器分离保留，用于重新计算全部描述与错误身份。`plot_local_responses.py <study-root>` 只读完整汇总作图，不选特征或方向；study-root须有protocol、gate_results及blob_comparison。
+
+</details>
 
 ### 5.3 后续机制实验的设计约束
 
