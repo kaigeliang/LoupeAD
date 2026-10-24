@@ -283,6 +283,45 @@ MovingHi相对各对照的变化如下，计数为三seed×四条件的**重复�
 
 原whole同读出在正常fit的跨bank成对判断分歧为9.33%/5.33%；固定bank、50 threshold的2000次bootstrap判断不稳定度为2.84%/2.30%。二者不是可相减的方差贡献，不证明“多少比例由reference造成”；bootstrap未选新阈值。新的来源诊断使用whole448特征，不能直接解释moving crop的token机制；每类仅8张按哈希选择的异常图，仍是已暴露development。
 
-**下一优先级：单独冻结一个moving→static回退对照。** moving几何有效时用moving；被原规则拒绝时用matched StaticHi，whole仍保留。先按固定规则选择原始crop/support，再在原50fit上统一拟合candidate的尺度和readout、用另50张独立threshold取第49位；不能拼接不同归一化坐标或沿用不匹配阈值。既有缓存足够做CPU评价；需在新评分前冻结唯一候选、相对MovingHi/StaticHi的机制与检出/定位保护门槛，保留HiFusion/MovingLo上下文。本轮仅提出，**PROPOSED / NOT_RUN**；不扫描参数、不扩十二类，原moving NO_GO不变。037的检测问题与回退定位问题分开，下一候选不预设能同时解决。
+**下一优先级：单独冻结一个moving→static回退对照。** moving几何有效时用moving；被原规则拒绝时用matched StaticHi，whole仍保留。先按固定规则选择原始crop/support，再在原50fit上统一拟合candidate的尺度和readout、用另50张独立threshold取第49位；不能拼接不同归一化坐标或沿用不匹配阈值。既有缓存足够做CPU评价；需在新评分前冻结唯一候选、相对MovingHi/StaticHi的机制与检出/定位保护门槛，保留HiFusion/MovingLo上下文。该诊断轮仅提出候选；用户随后授权的单一对照实测见下一节，不扫描参数、不扩十二类，原moving NO_GO不变。037的检测问题与回退定位问题分开，下一候选不预设能同时解决。
 
 验收：[744项独立计数/像素复算和历史哈希核验](diagnosis_v1/portable_audit.json)、3600项support重建、4项CPU单元测试通过；[可视复核](diagnosis_v1/visual_review.json)为模型复核而非人工gold。归因CPU墙钟115.71秒，来源诊断258.36秒，二者并行，不作为部署效率比较。两项源码固定`bc7bf8d`，运行回执见[归因](diagnosis_v1/attribution/receipt.json)和[来源](diagnosis_v1/reference/receipt.json)。大型来源距离数组仅存kgliang-server `~/projects/aiaa3201-p3-diagnosis/runs/reference01/`，SHA在来源回执；可移植审核不重放这些大数组。绘图脚本另有来源SHA，未改变冻结诊断源码。复算：`python3 scripts/p3_diagnosis/summarize.py`；新输出目录参数见两个producer的CLI。
+
+## Moving→Static回退单一对照
+
+用户“继续”后按[新冻结协议](static_fallback_v1/plan.json)实现一个候选MovingStaticFallback：moving几何接受时保持moving，拒绝时使用matched StaticHi的原始crop/support，whole贡献保持；static本身不合格则阻断。先选择raw分支，再在原50fit统一拟合crop尺度、top1%/max读出，用另50threshold固定第49顺位；不拼接不同标准化坐标，不沿用旧tau。零新encoder/GPU，全部复用已认证缓存。
+
+机制门槛和整体保护分开：越界异常组件的局部PRO5相对MovingHi须总体改善、三seed均不降；整体macro的IAUROC/Recall/FPR与独立/端到端PixelAP、AUPRO5须不劣于MovingHi和StaticHi，且每条件Recall/FPR不劣于MovingHi。HiFusion/MovingLo作为强上下文完整报告。数值差异不足以判定符号时标INCONCLUSIVE；若有明确其他退化则保留NO_GO。该候选基于已暴露诊断提出，仅development，不自动扩类或搜索参数。实际状态只维护TASKPLAN；原诊断决策与moving失败回执不改写。
+
+
+### 单一对照结果与取舍
+
+**OUR_EXPERIMENT / VERIFIED：机制改善，整体保护失败，MECHANISM_ONLY_NO_GO。** [完整裁决](static_fallback_v1/decision.json)和[冻结门槛回执](static_fallback_v1/evaluation/receipt.json)保留全部失败项；停止该候选，不扩类或扫阈值。该轮只覆盖chewinggum、K4、3 seeds、4 conditions，已用于开发；不作为未见确认或通用改进。
+
+下表为12个seed-condition单元macro，单位%，像素列均为端到端口径；[完整指标](static_fallback_v1/evaluation/metrics.csv)另含独立定位、PixelAUROC、AUPRO30、AP、像素召回和正常图FP像素数。
+
+| 方法 | Image AUROC↑ | Recall↑ | FPR↓ | Pixel AP↑ | AUPRO5↑ |
+|---|---:|---:|---:|---:|---:|
+| MovingStaticFallback | 98.2983 | 95.5000 | 8.1667 | 72.2799 | 76.3083 |
+| MovingHi | 98.3017 | 95.5833 | 8.0000 | 71.9034 | 75.7687 |
+| StaticHi | 98.4517 | 95.9167 | 10.6667 | 70.7268 | 76.4224 |
+| HiFusion | 98.1450 | 96.1667 | 24.8333 | 70.4784 | 77.3150 |
+| MovingLo | 98.4233 | 96.1667 | 12.5000 | 71.5285 | 74.7520 |
+
+- **机制验证通过。** 7张异常原图、18个image-condition组合、264个组件判断的回退子集，local PRO5相对MovingHi提高7.5489pp，三seed分别+6.8718/+6.9238/+8.8512pp。接受moving的3570个组件判断平均−0.0640pp。这里是每图局部背景分位数诊断，不是正式数据集AUPRO；[分组明细](static_fallback_v1/evaluation/mechanism.csv)保留两种对照。
+- **全体保护失败。** 相对MovingHi，端到端PixelAP +0.3765pp、AUPRO5 +0.5395pp，但Recall −0.0833pp、FPR +0.1667pp；bright的Recall/FPR和shift的Recall也失败。相对StaticHi，Recall −0.4167pp，端到端AUPRO5 −0.1141pp，独立AUPRO5 −0.0207pp。不能用定位局部修复覆盖这些退化。像素差异的观察敏感度带为0.004193pp，非统计置信区间；本轮失败不依赖微小像素差的符号。
+- **逐图变化来自共享重拟合的影响。** 相对MovingHi，救回2次FN（037、seed17、clean/dim），丢失3次TP（034 clean、086 bright、028 shift，均seed43），新增1次FP（Normal/284 bright、seed17），没有纠正FP。六次判定变化都在接受moving的样本中，回退测试子集没有图像判定变化。[完整切换表](static_fallback_v1/audit/changed_vs_moving.csv)包含阈值margin。50fit中2张走static，50threshold中0张、600个test image-condition中21个走static；重新拟合仍会改变所有图的尺度/读出。seed43的crop IQR增加14.0598%，whole IQR不变；[参数变化](static_fallback_v1/audit/calibration_changes.csv)支持这一流水线解释，但没有单独因果消融来分离尺度、读出及阈值的贡献。
+
+相对StaticHi，配对计数为救回FN 0、丢失TP 5、纠正FP 22、新增FP 7；HiFusion/MovingLo的完整配对结果见[计数汇总](static_fallback_v1/audit/paired_totals.csv)。计数单位为image-seed-condition判断，多次变化可能来自同一原图。
+
+**下一步取舍：将本轮作为受控负结果交给论文审阅，停止这个候选。** 原moving NO_GO和R来源诊断结论保留。若后续继续方法研究，应另行冻结normal-only读出/校准假设及强对照，再评价；不能针对037/034等已暴露病例改阈值，也不因本轮机制成立就扩十二类。
+
+### 复现、异常恢复与验收
+
+冻结运行源码`78e1dcd0407bc4d270ce135a9cad553740586b24`；先[无GT分数封存](static_fallback_v1/scores/score_receipt.json)，再打开原GT评价，四个原对照96行指标逐字典一致。kgliang-server运行目录`~/projects/aiaa3201-static-fallback/`，成功产物`runs/scores02`、`runs/evaluation02`、`runs/audit02`；原始大数组仍在原moving-v2/member-b-crop-v2运行目录，路径和哈希通过源码及原回执恢复。本地只交付约2.4MB可移植结果，不含原始大数组。
+
+[原始图/标量独立审核](static_fallback_v1/audit/receipt.json)：18项拟合/阈值、2100条分数、96项图像指标、330项原始图/尺度检查通过；图像指标最大误差2.22e−16，重建最大误差3.55e−15。72项原MovingHi/StaticHi分数parity误差0。[24项像素数值检查](static_fallback_v1/evaluation/numeric_checks.json)通过：双bin最大差7.81e−6，固定2正常+2异常exact subset最大差4.81e−6；没有独立重写完整像素评价器。可移植复算`python3 scripts/static_fallback/summarize.py`另核验35份哈希、70项macro、22个门槛、12行机制分组、3834组件和7200条配对记录，见[回执](static_fallback_v1/audit/portable_receipt.json)。4项单元测试通过；课程文档校验为来源/导航审核，不是科学复现或人工验收。
+
+首次执行`e17a4dc`在JSON回执写入时因NumPy int64计数失败，评价没有启动；只转换回执计数类型后另开attempt02。原失败源码、日志、服务器输出保留，[恢复核验](static_fallback_v1/preflight/attempt_recovery.json)证实全部9个已生成文件与成功重跑字节一致。独立raw审核首次把crop运算全提升为float64，超过原2e−7容差；按冻结实现保留float32 crop再与float64 whole相加后通过，完全float64敏感性最大差5.96e−7。两份审核源码/失败日志均保留，producer/evaluator及实验数值未因此改动。
+
+全程零encoder forward、零GPU。成功producer CPU墙钟18.88秒、评价66.99秒、raw审核13.03秒；首次失败重算成本另存在日志，不计作部署效率。部署需要两套reference bank及一个按路由选择的query分支，真实延迟/内存收益仍为NOT_MEASURED。执行退出码见[记录](static_fallback_v1/execution/exit02.json)。
