@@ -36,6 +36,8 @@
 
 复用 [RESEARCH_SCOPE](RESEARCH_SCOPE.md) 维护长期路线、最近工作重叠、竞争解释、独立确认与继续/停止条件；TASKPLAN仍是唯一进度入口。首轮范围为文献与既有分数CPU复算；新GPU实验、确认集读取和外部提交不由此次路线启动自动获得授权。旧NO_GO、冻结协议与受保护报告原样保留。
 
+继续检查后，宽泛的normal-only校准和分辨率/空间/光照诊断已有近邻工作，因此将命题收窄到冻结校准、无target adaptation时的crop上下文/坐标机制，仍待验证新颖性。复用其他分支的正常外框与moving v1/v2做独立CPU审计，不另起不兼容几何；保留NO_GO，模型审阅外框不升级为人工GT。有限样本数学预算与额外203-normal EA实验分开，不能借数据扩量或边际误报保证证明当前固定系统的shift鲁棒性。
+
 ## 历史恢复
 
 - D050 及更早决策：[原 DECISIONS](../research/archive/20261023-doc-navigation/DECISIONS.before.md)，按 D 编号搜索。

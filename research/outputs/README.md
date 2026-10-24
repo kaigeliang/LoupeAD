@@ -29,7 +29,7 @@
 
 | 内容 | 边界 | 单一阅读入口 |
 |---|---|---|
-| 课程到 CVPR 首轮可行性 | 定向文献核查及冻结分数CPU复算；不是新模型效果或独立确认 | [研究路线与审计复现](../../docs/RESEARCH_SCOPE.md) |
+| 课程到 CVPR 可行性 | 12篇定向来源、冻结分数/正常几何CPU复算及校准预算；复算PASS与moving v1/v2 NO_GO并存，不是新模型效果或独立确认 | [研究路线与审计复现](../../docs/RESEARCH_SCOPE.md) |
 | VisA 十二类 P3 共同协议（PR #1） | 历史表格审计完成；数据接口、候选与执行条件待冻结 | [共同协议](../../docs/P3_VISA12_COMPARISON_PROTOCOL.md) |
 | 参考稳定性与小缺陷研究（PR #2） | 初始旧分数/文献诊断；后续六类裁块见上表，十二类P3仍未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
 | VisA 十二类数据审计（PR #3） | CPU完整性、角色预算及历史暴露核验；无新模型结果，不认证近重复或独立holdout | [数据审计](../course/visa12_v1/README.md) |

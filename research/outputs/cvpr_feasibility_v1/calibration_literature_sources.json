@@ -1,0 +1,96 @@
+{
+  "checked_on": "2026-10-24",
+  "scope_notice": "定向文献核查；没有声称完整阅读、全面检索或完成复现。未改动仓库。",
+  "papers": [
+    {
+      "id": "ieee_beyond_benchmark_scores",
+      "short_label": "Beyond Benchmark Scores",
+      "primary_urls": [
+        "https://ieeexplore.ieee.org/abstract/document/11701006/",
+        "https://xplorestaging.ieee.org/document/11701006/"
+      ],
+      "doi": "10.1109/ACCESS.2026.3735579",
+      "status": "IEEE官方页面的索引文本标识为IEEE Access第14卷，页码145972-145991；直接全文抓取返回418，未独立下载PDF。",
+      "version": "IEEE发表版本的索引文本；未确认PDF修订号。",
+      "publication_date": "2026-09-21",
+      "date_source_field": "Date of Publication",
+      "date_interpretation": "原页面索引明确显示该日期为发表日期字段；未检索到独立标识的online-first日期，不把二者等同。",
+      "online_first_date": null,
+      "source_access": {
+        "retrieval_method": "web search results returning indexed text from the original IEEE domain",
+        "direct_fulltext_open_status": "HTTP 418",
+        "fulltext_read": false,
+        "pdf_read": false,
+        "section_labels_observed_in_indexed_primary_excerpts": [
+          "SECTION III.",
+          "I. Normal-Only Image Calibration",
+          "J. Defect-to-Patch Resolution",
+          "K. Evaluation Metrics"
+        ]
+      },
+      "reading_scope": "仅阅读IEEE原页面搜索索引返回的摘要、上述III节子节以及结果A/B的定向节选。§III-I/J/K来自节选中实际出现的标签，不能表述为直接打开并完整阅读全文。",
+      "evidence_paraphrases": [
+        {
+          "source_url": "https://ieeexplore.ieee.org/abstract/document/11701006/",
+          "evidence": "原始IEEE摘要页的索引文本给出期刊、卷、页码、DOI和发表日期字段。"
+        },
+        {
+          "source_url": "https://xplorestaging.ieee.org/document/11701006/",
+          "evidence": "原始IEEE全文页的索引节选先显示第三节标签，随后显示I、J、K三个子节标题。I节给出正常validation分数的split-conformal p值、预设alpha=0.10及固定分数的alpha敏感性分析；文本明确不把illumination shift下的表现解释为coverage guarantee。J节定义defect occupancy；K节区分image、pixel与阈值化指标。"
+        }
+      ],
+      "assumptions": "正常validation分数校准；评分与正常模型固定；未据此声称分布偏移下有正式保证。更细的数据分离、实现与论证仍待原文完整核查。",
+      "unverified": [
+        "author identity",
+        "online-first date",
+        "full PDF contents",
+        "code and reproducibility"
+      ]
+    },
+    {
+      "id": "deng_false_alarm_spatial_2026",
+      "url": "https://arxiv.org/abs/2608.15090",
+      "read_url": "https://arxiv.org/html/2608.15090v1",
+      "version": "v1, 2026-08-15",
+      "status": "arXiv预印本；本轮未确认正式录用。",
+      "reading_scope": "§3.1-3.5与§4.5/Table 6定向阅读；未完整阅读所有证明与实验。",
+      "assumptions": "所有评分步骤固定后，从同一个target-normal分布抽取独立同分布的校准分数；support/calibration/evaluation-normal分开；缺陷不参与拟合；§3.4明确不覆盖batch dependence或domain shift。"
+    },
+    {
+      "id": "bates_conformal_outliers",
+      "url": "https://doi.org/10.1214/22-AOS2244",
+      "read_url": "https://arxiv.org/html/2104.08279v3",
+      "version": "阅读arXiv v3, 2022-05-25；正式发表Annals of Statistics 51(1), 2023。",
+      "status": "已核对正式期刊元数据；方法阅读来自作者预印本版本。",
+      "reading_scope": "§1.1-1.2、§2开头、§3校准条件有效性的定义和调整策略节选；未完整阅读证明。",
+      "assumptions": "训练和校准样本来自inlier分布；新inlier测试也来自同一分布；评分器与校准集分离；共享校准集引起p值相关。需区分marginal validity、calibration-conditional validity和FDR。"
+    },
+    {
+      "id": "tibshirani_covariate_shift",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/8fb21ee7a2207526da55a679f0332de2-Abstract.html",
+      "read_url": "https://arxiv.org/html/1904.06019v3",
+      "version": "阅读arXiv v3, 2020-07-06；NeurIPS 2019正式论文。",
+      "status": "已核对正式会议元数据；方法阅读来自作者预印本版本。",
+      "reading_scope": "§2-2.1、Corollary 1及§2.2开头。",
+      "assumptions": "P(Y|X)保持不变；target covariate分布相对source绝对连续；精确保证使用真实density ratio。估计ratio需要额外unlabeled target数据且不自动继承oracle保证；原文主要是预测集合，并非工业AD现成算法。"
+    },
+    {
+      "id": "barber_beyond_exchangeability",
+      "url": "https://projecteuclid.org/journals/annals-of-statistics/volume-51/issue-2/Conformal-prediction-beyond-exchangeability/10.1214/23-AOS2276.pdf",
+      "read_url": "https://arxiv.org/html/2202.13415v5",
+      "version": "阅读arXiv v5, 2023-03-17；Annals of Statistics 51(2), 2023。",
+      "status": "已核对正式期刊元数据；方法阅读来自作者预印本版本。",
+      "reading_scope": "§1.1-1.2及§4.5关于权重和coverage gap的讨论；未完整阅读定理证明。",
+      "assumptions": "coverage损失依赖交换前后数据或score向量的分布差异；小损失需要相应差异较小。主要权重预先固定；数据依赖权重需要相应条件化分析，不能视为任意未知shift下仍有原FPR保证。"
+    },
+    {
+      "id": "roda",
+      "url": "https://arxiv.org/abs/2503.14910",
+      "read_url": "https://arxiv.org/html/2503.14910v1",
+      "version": "v1, 2025-03-19",
+      "status": "本轮只确认arXiv预印本状态。",
+      "reading_scope": "§3.1-3.4、Algorithm 1和§4.4/Table 5的target-data数量实验。",
+      "assumptions": "clean source构建memory bank；使用含潜在异常的unlabeled target adaptation数据；robust Sinkhorn更新batch-normalization affine parameters后评估独立target test。默认20% target adaptation、80% target test。不满足当前无target adaptation的主协议，也不提供冻结报警阈值的FPR保证。"
+    }
+  ]
+}

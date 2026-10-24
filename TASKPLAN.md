@@ -1,16 +1,16 @@
 # 当前状态与待办
 
-文档更新：2026-10-24。新增课程到CVPR路线及既有分数CPU复算；远端dev基点`ea694b6`已核对。PR #6/#8 已复核合入；基线运行信息沿用已有交接回执，本次未重新查询服务器，不能将旧RUNNING当实时状态。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-24。课程到CVPR准备已补校准/shift文献、正常几何与有限样本CPU审计；远端dev基点`ea694b6`已核对。PR #6/#8 已复核合入；基线运行信息沿用已有交接回执，本次未重新查询服务器，不能将旧RUNNING当实时状态。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
 | 新增六类 P1/P2 / B | 旧启动回执为RUNNING；本轮实时状态未查询，当前仓库仅有准备/启动/恢复回执，完整矩阵尚未交付 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：接收完成回执与评分、CPU评价、旧六类复用和十二类汇总，再做独立效率/oracle/案例检查；冻结源码 `43b8a2d`、历史启动PID见[回执](research/outputs/course_p1p2_visa12_v1/launch_receipt.json)，不得据旧PID执行操作 |
-| 裁块/边界与前景研究 / B，A 复核 | PR #5/#6/#8 已合入；server-v2 两类缓存与完整 B1 已交付，B1 仍 NO_GO；B2 仅通过 normal-development 几何门槛 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：下一步先冻结真实正常 coverage 与坐标/出界规则；移动 crop GPU 仍 NOT_READY，不扫描旧失败规则或扩大实验 |
+| 裁块/边界与前景研究 / B，A 复核 | dev已有B1 NO_GO及B2 normal-development几何；另在`exp/p3-ea-calibration`已发现62张模型审阅外框和moving v1/v2冻结几何，独立复算均保留NO_GO | [原研究入口](research/outputs/p3_crop_boundary_v1/README.md)；较新来源及审计见[路线§5.4](docs/RESEARCH_SCOPE.md#54-已有正常几何的独立检查)。外框语义质量和v2位移reference出界仍待解决，不再将正常RGB/坐标规则列为缺失；其他任务的后续模型实验及服务器运行态本轮未审查 |
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
-| 课程到 CVPR 可行性 / A统筹，后续B复核 | 路线、6篇定向文献重叠核查和既有分数CPU复算已完成；两名独立Codex代理已复核并修正机制反证表述，不冒充B人工验收；无新方法推理 | [研究路线](docs/RESEARCH_SCOPE.md)：首轮核对61份输入、独立重算1,296行；下一步补calibration/shift相关工作和真实正常coverage/坐标定义，再冻结一个主假设及最小实验；先完成课程交付，新GPU实验仍未启动 |
+| 课程到 CVPR 可行性 / A统筹，后续B复核 | 12篇定向来源、旧score复算、62正常图/992行几何及校准数学审计已交付；Codex独立代理复核，不冒充B人工验收；CPU资格规格为回顾性审计，方法NOT_READY | [研究路线](docs/RESEARCH_SCOPE.md)：保留v1/v2 NO_GO，收窄到冻结校准下的上下文/坐标效应；下一步完整核读IEEE近邻及外框语义质检，再决定坐标主线是否继续；本轮未运行新模型、未读取新确认集 |
 | 课程论文初稿 / A+B | WAITING_FOR_BASELINE_VERIFICATION；用户已授权核验后开始写作 | 新六类、旧六类复用与十二类汇总核验后，在独立写作副本整合 CVPR 草稿、完整结果及 P3 负结果；保留原稿、编译检查并交付，不等待新方法实验 |
 | Demo / 外部提交 / A+B | PENDING | 本地论文写作之外，Demo、Overleaf 同步及 Canvas/arXiv 提交另行安排；交付要求见[课程要求](docs/COURSE_REQUIREMENTS.md) |
 
@@ -28,7 +28,7 @@
 | `dev` | A 串行维护集成；包含十二类准备、基线实现/恢复修复与裁块交接，合入不等于实验完成 |
 | `exp/visa12-baselines` | B的基线交付分支；服务器运行态本轮未查询，保护固定`43b8a2d`及既有产物；完整结果另行交付，负责人不用后再清理 |
 | `research/crop-boundary-handoff` / `research/crop-boundary-b` / `research/crop-boundary-server-v2` | PR #5/#6/#8 已合入；保留冻结 commit、原交接及失败记录，负责人确认不用后再清理分支 |
-| `research/course-to-cvpr-roadmap` | [Draft PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) → dev，尚未合入；独立工作树交付长期路线/导航/范围记录及CPU审计脚本、小回执；132个活动本地链接与独立代理复核通过，不直接修改dev或受保护报告 |
+| `research/course-to-cvpr-roadmap` | [Draft PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) → dev，尚未合入；交付长期路线、12篇定向来源及3个CPU审计脚本/回执；正常几何来源只读引用`fa553a7`与逐文件hash，不合并另一任务实验、不修改受保护报告 |
 
 此前PR #7文档/研究目录整理通过独立 `docs/navigation-cleanup` 分支交付，对照 #6/#8 消解状态冲突。该历史审核通过66项CPU测试、1,280项compact独立核算、369份冻结证据及25份交付文件哈希检查；不是本轮路线审计的检查数量。完整归档与目录盘点见下方恢复记录。
 

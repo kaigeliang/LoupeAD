@@ -2,7 +2,7 @@
 
 范围依据：2026-10-24 用户要求在满足课程报告的基础上向 CVPR 发展，并确认开始。本文维护目标、研究问题、证据要求与推进条件；实际进度、负责人、分支和下一步只维护在 [TASKPLAN](../TASKPLAN.md)。课程原要求见 [COURSE_REQUIREMENTS](COURSE_REQUIREMENTS.md)，所有既有实验从[结果索引](../research/outputs/README.md)进入。
 
-本轮先交付路线、文献重叠核查与既有分数的 CPU 复算。CVPR 是研究目标，不是已形成的贡献或录用承诺；尚未选定投稿年份。新方法实验仍须单独冻结协议与资源安排，本文不启动 GPU、恢复已停止路线或执行外部提交。
+本文交付路线、文献重叠核查、既有分数与正常几何的 CPU 复算，以及校准预算检查。CVPR 是研究目标，不是已形成的贡献或录用承诺；尚未选定投稿年份。新方法实验仍须单独冻结协议与资源安排。
 
 ## 1. 一个项目，分阶段验收
 
@@ -57,7 +57,22 @@ ReMP-AD 与最新论文对照属于研究比较范围，不能擅自升级为课
 | UniVAD：A Training-free Unified Model / CVPR 2025 main | [CVF](https://openaccess.thecvf.com/content/CVPR2025/html/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.html)；[arXiv v1](https://arxiv.org/html/2412.03342v1)摘要及§3.3 CAPM | component约束改变可参与匹配的reference patches，适合作为局部匹配范围的近邻对照；component不等于固定crop | [官方代码](https://github.com/FantasticGNU/UniVAD)未运行；分割依赖、模型成本、分辨率与支持预算待对齐 |
 | UniVAD v2：Support-Conditioned Boundary Construction / arXiv预印本，未确认录用 | [版本记录](https://arxiv.org/abs/2606.29714)，首次提交2026-06-29；[v1全文](https://arxiv.org/html/2606.29714v1) §III-A/B、III-C开头、III-F、V，未读完OTRM推导 | retrieval与OT关系建模、episode-conditioned融合、可选abnormal support改变boundary；这些宽泛概念已有重叠 | §III-F包含正常/异常patch训练；1N-shot推理不等于normal-only训练，1N+1A不与normal-only target混比；v2代码/权重未确认，不能借v1代码证明可复现 |
 
-**仍缺的文献覆盖：** 上表不足以认证“normal-only calibration under distribution shift”的新颖性。后续先补此主题原论文与具体假设，再决定是否立项；[RoDA（arXiv:2503.14910）](https://arxiv.org/abs/2503.14910)仅为UniVAD v2引用指向的待读线索，本轮未核读。attention、confidence weighting、score fusion、boundary construction与统计校准分别登记；必须核对独立正常校准集、阈值规则、测试冻结与shift后的误报，才能评价H-calibration。
+### 4.1 校准与分布变化的补充核查
+
+以下6项补充核查的版本、实际阅读范围、假设与访问限制保存在[来源记录](../research/outputs/cvpr_feasibility_v1/calibration_literature_sources.json)。未运行作者实现；IEEE一项来自原始网站的搜索索引节选，全文直接请求返回418，不将其列为全文精读。
+
+| 工作 / 状态 | 原始来源与阅读范围 | 与当前问题的重叠及权限区别 |
+|---|---|---|
+| Distribution-free false-alarm calibration and chance-corrected spatial evaluation for industrial anomaly detection / arXiv预印本 | [v1，2026-08-15](https://arxiv.org/html/2608.15090v1)，§3.1–3.5、§4.5/Table6 | 已研究normal-only order-statistic阈值、有限样本规划及paired-minus-crossed空间评价。评分流程先固定，校准normal需iid且与未来normal同分布；§3.4明确不覆盖domain shift或batch dependence |
+| Testing for outliers with conformal p-values / Annals of Statistics 2023 | [正式发表](https://doi.org/10.1214/22-AOS2244)，阅读[arXiv v3](https://arxiv.org/html/2104.08279v3) §1.1–1.2、§2开头、§3定义/调整节选 | 区分marginal与calibration-conditional validity，讨论共享校准导致的依赖；FDR控制不能改写成逐图FPR保证 |
+| Conformal Prediction Under Covariate Shift / NeurIPS2019 | [正式页面](https://proceedings.neurips.cc/paper_files/paper/2019/hash/8fb21ee7a2207526da55a679f0332de2-Abstract.html)，阅读[arXiv v3](https://arxiv.org/html/1904.06019v3) §2–2.1、Corollary1、§2.2开头 | 加权校准已有理论；精确保证依赖真实density ratio、支持条件及不变的P(Y\|X)。估计权重需要额外target数据，不能自动继承oracle保证；原文主要是预测集合 |
+| Conformal prediction beyond exchangeability / Annals of Statistics2023 | [正式PDF](https://projecteuclid.org/journals/annals-of-statistics/volume-51/issue-2/Conformal-prediction-beyond-exchangeability/10.1214/23-AOS2276.pdf)，阅读[arXiv v5](https://arxiv.org/html/2202.13415v5) §1.1–1.2、§4.5节选 | coverage损失依赖交换前后分布差异；不能解释为任意未知shift下仍保持原FPR |
+| RoDA / arXiv预印本，未确认录用 | [v1，2025-03-19](https://arxiv.org/html/2503.14910v1)，§3.1–3.4、Algorithm1、§4.4/Table5 | memory-based AD的分布对齐已有工作；默认20% target用于无标签适配，80%用于评价。不同于当前无target adaptation预算，也没有冻结报警阈值的FPR保证 |
+| Beyond Benchmark Scores: An Analysis of Resolution, Spatial Structure, Illumination, and Seed Sensitivity in Training-Free Industrial Anomaly Localization on MVTec AD 2 / IEEE Access2026 | [IEEE原始记录](https://ieeexplore.ieee.org/abstract/document/11701006/)，DOI 10.1109/ACCESS.2026.3735579；摘要、§III-I/J/K及结果A/B的索引节选 | 已分开考察固定表征、分辨率/空间结构、聚合、normal-only校准与光照；不声称illumination shift下coverage保证。与宽泛机制诊断设计高度重叠，具体Hi/Lo控制差异仍需完整原文核查 |
+
+**当前不主张的新颖性：** normal-only阈值、降低alpha、分开报告排序与报警、加权适配或分辨率消融。暂将问题收窄为：**在冻结normal-only校准、禁止target adaptation的条件下，crop的上下文/坐标/匹配改变，能否改善排序并减少正常扰动导致的报警变化，同时保持缺陷召回？** 这是 `OUR_HYPOTHESIS / UNVERIFIED`，不是已认证的gap。既有Hi/Lo现象是起点，仍须通过近邻工作、同信息/同预算控制和独立确认。
+
+术语分开使用：nuisance invariance检查配对扰动前后的分数/地图；ranking检查AUROC/AP；alarm-threshold calibration确定正常误报预算下的阈值；probability calibration才涉及缺陷概率。仅正常样本不能直接识别未知异常发生率及分布，conformal p-value不是缺陷概率。
 
 ## 5. 竞争解释与最小对照
 
@@ -112,7 +127,55 @@ python3 scripts/research/audit_cvpr_feasibility.py --root . --output cache/cvpr_
 - Hi/Lo与fixed/moving之间的插值、可见内容、边界及参考构造可能仍有混杂。保存变换映射；共同可见区域诊断与完整端到端结果分开报告，不能删掉难例来制造“因果隔离”。
 - ground-truth只用于冻结预测后的评价与既有development机制分析；不能用于推理时选crop、设阈值或挑reference。synthetic shift不是自然域迁移的替代证据。
 
-### 5.4 冻结前必须填齐的字段
+### 5.4 已有正常几何的独立检查
+
+复用另一工作树中已经提交的moving v1/v2，不建立第三套坐标方案。审计来源checkout为[fa553a7](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/commit/fa553a74405b9e4d38bf204ff22a0af4aca1bab7)，几何与标注来自其历史提交89b42f6；逐文件SHA见[几何CPU回执](../research/outputs/cvpr_feasibility_v1/normal_geometry_audit.json)。未将该分支后续实验结果并入本研究。
+
+| 检查 | 独立复算结果与边界 |
+|---|---|
+| 输入与标注 | chewinggum的62张正常RGB全部匹配B2协议和annotation双哈希：25 fit、25已暴露internal validation、12 distinct reference。外框是Codex `MODEL_VISUALLY_REVIEWED` 保守产品envelope，排除投影阴影；不是human/official GT或像素轮廓，不代表其他类别的几何资格 |
+| 坐标与覆盖 | v1/v2各496行、24cells重算一致，最大coverage误差0。复用记录center，只读JPEG尺寸头，不重跑locator或重审视觉标注；半开框、native rounding、448画布14px erosion、位移后的可见外框分母分别保留 |
+| v1 | 16个cell失败，维持原NO_GO |
+| v2 | fit-only半范围188.482171127/156.062972735，`ceil(h−128)=(61,29)`。1个cell失败：reference/shift/moving拒绝1/12=8.333%超过原5%门槛，维持NO_GO；其余拒绝也保留在原回执，不删难例 |
+| reference中心 | 两版记录中的12张clean/moving中心按seed重算median，与旧B2的3组中心完全一致；补齐旧compact记录的交叉核验，不是新定位结果 |
+| 代码条件性差异 | preflight把locator质量拒绝原因传给static和moving，runner的static清空该原因。当前62张记录的质量拒绝为空，数字不受影响；未来两者策略不等价，需在新版本解决，不能改写冻结源码 |
+
+规则是4个256/448 tile、无clamp/新增输入padding；query拒绝或OOB走whole-only，clean reference拒绝阻止建库。safe-support内融合`0.5W+0.5crop`可能低于W，support外保留归一化whole；**whole fallback覆盖为1只表示图像区域可用，不保证检出或边缘召回**。连续仿射坐标round-trip不意味着bilinear resize或Gaussian可逆。
+
+复现脚本为[audit_normal_geometry.py](../scripts/research/audit_normal_geometry.py)，使用独立矩形面积扫描而非原mask实现。需要单独提供包含上述固定commit的source checkout和原正常RGB；本分支不复制图像或合并他人实验。输出必须是源目录以外的新路径：
+
+```sh
+python3 scripts/research/audit_normal_geometry.py --source-root /absolute/pinned-source --normal-root /absolute/normal-rgb --output /absolute/fresh-audit.json
+```
+
+### 5.5 校准预算与必要零效应对照
+
+设独立正常校准数为n，阈值为第`k=ceil((n+1)(1−alpha))`个升序分数，报警严格使用`>`。连续iid分数下，marginal tail为`(n+1−k)/(n+1)`；对校准集重复抽样，真实条件FPR不超过alpha的概率为`P(Binomial(n,alpha)≥n−k+1)`。两者不是同一保证；ties使strict规则保守。公式依据[order-statistic原文§3.4](https://arxiv.org/html/2608.15090v1#S3.SS4)及上述conformal工作。
+
+| n=50的固定规则 | marginal tail（连续同分布） | 对重复校准集，真实FPR≤5%的概率 |
+|---|---|---|
+| nominal alpha=5%，k=49 | 3.9216% | 72.0568% |
+| sample maximum，k=50 | 1.9608% | 92.3055% |
+
+若要求95% calibration confidence，50张采用sample maximum时的FPR上界为5.8155%；要用这种有限观测阈值保证5%/1%目标，最少需59/299张iid normal。永不报警的无限阈值是平凡例外。n=50、alpha=1%给k=51，应显式无限阈值，不能偷偷截成样本最大值。这些是数学预算检查，**不扩大当前50-threshold预算，也不认证已反复用于研究选择的development系统**；任意shift、依赖、多个类别同时成立均不由此保证。
+
+标准库[audit_calibration_budget.py](../scripts/research/audit_calibration_budget.py)与[回执](../research/outputs/cvpr_feasibility_v1/calibration_budget_audit.json)不读取任何真实分数。它复核binomial/closed-form及7,245项有ties/全等/正仿射的精确有理数检查。逐类统一的正仿射scalar normalization，再在同一正常集校准，报警与逐类ranking必须不变；可作为实现零效应对照，不能算改进。分支融合前归一化、逐位置或逐图规则会改变排序，不属于此不变性。
+
+必要简单对照按顺序保留：raw score + split conformal；scalar affine零效应检查；固定地图上的预声明aggregation；有具体空间假设时才考虑fit-normal pooled与per-location normalization。后两项尚未冻结参数或运行，不能用测试表现挑top-k或scale floor。
+
+```sh
+python3 scripts/research/audit_calibration_budget.py --output /absolute/fresh-calibration-audit.json
+```
+
+### 5.6 CPU资格规格与下一步依赖
+
+[cpu_qualification_protocol.json](../research/outputs/cvpr_feasibility_v1/cpu_qualification_protocol.json)固定本轮审计的输入哈希、角色、检查和失败边界，因需要机器复现而独立保存。它是**回顾性审计规格**，不是事前注册或可执行GPU方法协议。正常几何复算通过与方法NO_GO同时成立。
+
+下一阶段先补外框的独立视觉/语义质检，并解释原v2位移reference出界；完整核对IEEE近邻工作的具体控制后，再决定是否保留坐标主线。若保留，任何修改都另冻结版本，先通过原正常几何门槛及preflight/runner规则一致性，再填齐下节方法字段；不放宽旧门槛、不扫描旧候选。无法建立差异或通过资格时，停止moving路线，将现有受控诊断用于课程分析。
+
+其他分支的50-fit+203-threshold EA校准计划使用额外153张历史AE normal，属于另一预算。本审计不借用其数据、不读取后续异常结果，不把它当作K4+100条件的证据；实时运行由原任务管理。
+
+### 5.7 方法实验冻结前必须填齐的字段
 
 候选ID、唯一主假设、每个arm的完整输入/坐标/公式、数据与历史暴露版本、参考/正常预算、源码与权重哈希、主比较、效应量与精度判据、失败及排除规则、完整矩阵、预计成本和资源安排。字段未齐时保持设计状态，不称为“已冻结可执行协议”。最终执行规格追加到[既有共同协议](P3_VISA12_COMPARISON_PROTOCOL.md)，普通解释和取舍仍集中在本页。
 
