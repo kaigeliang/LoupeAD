@@ -56,3 +56,12 @@ python scripts/mvtec_ad/run_pipeline.py
 ## 验收与结果
 
 完成标准是 435 个 class-config 与 58,725 条预测齐全，嵌套 references/缓存身份正确，全部图像与定位指标完成，并独立检查阈值、代表性 FP/FN 和作者算子一致性。只在实际回执存在后添加成绩；不能用计划数量填充完成数量。
+
+[独立结果审核脚本](../../../scripts/mvtec_ad/review_results.py)对全部预测的身份/数组做一次流式核验，独立重算 n=20 阈值、tied-score 图像指标、macro 和三 seed sample SD，并输出 FP/FN 索引。固定 21×8 像素子集以 exact 排序/region oracle 对照 histogram kernel，容差 .001 于正式结果访问前固定，失败不换样本。脚本在本地和正式服务器各通过 13 项 synthetic tests，并经另一 agent 复核，见[工具资格回执](result_audit_tool_receipt.json)；这不代表真实结果审核已经完成。
+
+```bash
+python scripts/mvtec_ad/review_results.py --root . \
+  --out research/outputs/course_p1p2_mvtec_ad_v1/result_audit
+```
+
+仅在主流水线结束、全部分数冻结和评价齐全后执行。运行中的源码保持 `009a6ea`，结果审核工具从独立路径执行，不改变模型源码身份。
