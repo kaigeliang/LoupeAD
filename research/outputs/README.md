@@ -6,7 +6,7 @@
 |---|---|---|
 | P1/P2 十二类矩阵 | 348 class-config及补充新六类数值/案例核验；具体效率验收见入口，不代表课程提交 | [结果入口](course_p1p2_visa12_v1/README.md) |
 | P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
-| 原图裁块与边界/前景研究 | server-v2 B1及后续moving v2均NO_GO；moving减少FPR/提高PixelAP，但召回与PRO对强对照有代价；仅development | [本轮入口](p3_crop_boundary_v1/README.md) |
+| 原图裁块与边界/前景研究 | server-v2 B1及后续moving v2均NO_GO；moving减少FPR/提高PixelAP但有召回/PRO代价；逐图归因指向whole-only回退定位损失，R诊断不充分；仅development | [本轮入口](p3_crop_boundary_v1/README.md) |
 
 <details>
 <summary>已结束实验与延后方案（含完整负结果，按需展开）</summary>

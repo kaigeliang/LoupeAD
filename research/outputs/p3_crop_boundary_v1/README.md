@@ -261,3 +261,28 @@ MovingHi相对原HiFusion减少FPR16.83pp、增加端到端PixelAP1.43pp，但Re
 ## 逐图失败归因与参考来源诊断
 
 用户授权后按[冻结诊断协议](diagnosis_v1/plan.json)执行：复用moving全部逐图预测/地图，分开判断变化、固定像素阈值覆盖、裁块支撑及独立地图与image gate影响；局部背景分位数覆盖仅作诊断，不等同正式AUPRO。参考来源限定chewinggum/capsules、三seed、固定正常预算及按哈希选定的16张已暴露测试图/类；复用整图448特征，验证来源顺序和原1NN数值后，比较来源间距、普通top2间距、移除单来源与正常校准bootstrap。它不直接解释moving crop的token匹配，也不产生候选效果或独立确认。保留原NO_GO，不调参、不据测试重定阈值；当前状态只记TASKPLAN。
+
+### 诊断结果与下一步选择
+
+[配对汇总](diagnosis_v1/paired_totals.csv)、[逐图记录](diagnosis_v1/attribution/paired_images.csv)、[组件分层](diagnosis_v1/component_summary.csv)、[来源诊断](diagnosis_v1/source_summary.csv)及[决策回执](diagnosis_v1/decision.json)完成；本轮零encoder forward、零GPU分配。服务器GPU当时被其他用户占用，使用已有特征和地图CPU处理，未终止或修改他人任务。
+
+MovingHi相对各对照的变化如下，计数为三seed×四条件的**重复判断**，不是独立图像数；唯一原图数量另在配对汇总披露。
+
+| 对照 | 救回FN | 丢失TP | 纠正FP | 新增FP |
+|---|---:|---:|---:|---:|
+| HiFusion | 6 | 13 | 107 | 6 |
+| StaticHi | 0 | 4 | 23 | 7 |
+| StaticLo | 0 | 6 | 29 | 9 |
+| MovingLo | 5 | 12 | 30 | 3 |
+
+**检测损失与定位损失不是同一批原因。** 相对StaticHi的4次新增漏检仅涉及原图037（三个条件、seed17）与034（shift、seed43），缺陷全部在moving安全支撑内，未发生越界/回退。037的独立固定像素阈值覆盖甚至由16.31%升至22.15%（clean），但整图分数未过各自冻结阈值；这支持继续检查读出/校准，不能称缺陷被裁掉，也不能据这张图重调阈值。[漏检明细](diagnosis_v1/lost_detection_cases.json)与[病例页](diagnosis_v1/attribution/cases_1.png)可复核。
+
+定位方面，[分组配对分解](diagnosis_v1/fallback_decomposition.csv)发现：7张异常原图、18个image-condition组合因out_of_bounds回退whole-only，涵盖264个component-seed-condition判断，占本轮**组件等权、局部背景分位数覆盖诊断净下降的89.20%**；并非正式全数据AUPRO的89.20%或因果解释。该子集local PRO5均差−6.61pp，完整支撑子集−0.059pp。没有“接受裁剪但缺陷支撑不足99%”的组件；定位下降集中于回退子集，而整图新增漏检在接受子集。[最差回退示例](diagnosis_v1/fallback_gallery/fallback_cases.png)为事后解释案例，固定显示seed17，不能代表发生率。原图像素与448变换组件的身份区分保留。
+
+**来源诊断不足以优先启动R。** 24个按原图分组的reference bank、696次原1NN重放最大误差1.26e−6；1126份输入文件与原A–F封存哈希相符。chewinggum的缺陷绝对来源间距有信号，但capsules未在所有seed一致复现；六个class-seed中，缺陷相对间距(d2−d1)/d1均低于正常fit的对应统计。正常图移除一个参考来源后，native top分数相对增量的中位数约4.36%/3.92%（chewinggum/capsules），提示合法正常结构也受影响。R是`DEPRIORITIZED / INCONCLUSIVE / NOT_TESTED`，不是已运行后判NO_GO，也不否定其他匹配方案。
+
+原whole同读出在正常fit的跨bank成对判断分歧为9.33%/5.33%；固定bank、50 threshold的2000次bootstrap判断不稳定度为2.84%/2.30%。二者不是可相减的方差贡献，不证明“多少比例由reference造成”；bootstrap未选新阈值。新的来源诊断使用whole448特征，不能直接解释moving crop的token机制；每类仅8张按哈希选择的异常图，仍是已暴露development。
+
+**下一优先级：单独冻结一个moving→static回退对照。** moving几何有效时用moving；被原规则拒绝时用matched StaticHi，whole仍保留。先按固定规则选择原始crop/support，再在原50fit上统一拟合candidate的尺度和readout、用另50张独立threshold取第49位；不能拼接不同归一化坐标或沿用不匹配阈值。既有缓存足够做CPU评价；需在新评分前冻结唯一候选、相对MovingHi/StaticHi的机制与检出/定位保护门槛，保留HiFusion/MovingLo上下文。本轮仅提出，**PROPOSED / NOT_RUN**；不扫描参数、不扩十二类，原moving NO_GO不变。037的检测问题与回退定位问题分开，下一候选不预设能同时解决。
+
+验收：[744项独立计数/像素复算和历史哈希核验](diagnosis_v1/portable_audit.json)、3600项support重建、4项CPU单元测试通过；[可视复核](diagnosis_v1/visual_review.json)为模型复核而非人工gold。归因CPU墙钟115.71秒，来源诊断258.36秒，二者并行，不作为部署效率比较。两项源码固定`bc7bf8d`，运行回执见[归因](diagnosis_v1/attribution/receipt.json)和[来源](diagnosis_v1/reference/receipt.json)。大型来源距离数组仅存kgliang-server `~/projects/aiaa3201-p3-diagnosis/runs/reference01/`，SHA在来源回执；可移植审核不重放这些大数组。绘图脚本另有来源SHA，未改变冻结诊断源码。复算：`python3 scripts/p3_diagnosis/summarize.py`；新输出目录参数见两个producer的CLI。

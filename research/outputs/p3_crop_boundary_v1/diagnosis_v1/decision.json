@@ -1,0 +1,62 @@
+{
+  "status": "DIAGNOSIS_COMPLETE_NEXT_HYPOTHESIS_SELECTED",
+  "moving_original_gate": "NO_GO_UNCHANGED",
+  "reference_candidate_status": "DEPRIORITIZED_INCONCLUSIVE_NOT_TESTED",
+  "next_priority": "Bounded moving-to-static fallback control on existing cached raw maps",
+  "evidence": {
+    "vs_StaticHi": {
+      "rescued_FN_decisions": 0,
+      "lost_TP_decisions": 4,
+      "lost_TP_unique_images": 2,
+      "corrected_FP_decisions": 23,
+      "introduced_FP_decisions": 7,
+      "all_lost_TP_fully_supported": true,
+      "all_lost_TP_no_geometry_reject": true
+    },
+    "localization_fallback": {
+      "abnormal_unique_images": 7,
+      "abnormal_image_conditions": 18,
+      "component_decisions": 264,
+      "fraction_of_component_local_PRO5_net_drop": 0.8920344844637099,
+      "not_official_AUPRO_decomposition": true
+    },
+    "reference": {
+      "normal_fit50_and_threshold50_per_class": true,
+      "hash_selected_abnormal_images_per_class": 8,
+      "classes": 2,
+      "native_parity_max_error": 1.2516975402832031e-06,
+      "all_six_class_seed_cells_defect_relative_gap_below_normal_fit": true,
+      "capsules_signal_not_consistent": true,
+      "not_an_effectiveness_test": true
+    }
+  },
+  "interpretation": [
+    "New detection misses vs matched StaticHi are not caused by clipping or rejected geometry;037 retains pixel response but fails image decision.",
+    "Localization deterioration is concentrated in OOB whole-only fallback; this is descriptive subset attribution, not a controlled causal intervention.",
+    "Reference dependence exists, but forcing two independent sources may penalize valid rare normal structure; diagnostic gap patterns do not justify prioritizing R.",
+    "Threshold bootstrap and cross-bank disagreement are different conditional sensitivity descriptions, not an additive variance decomposition."
+  ],
+  "next_proposal": {
+    "status": "PROPOSED_NOT_RUN",
+    "single_change": "Use matched StaticHi crop path when moving geometry rejects; use moving path otherwise. Keep whole contribution. No padding or clamping.",
+    "scope": "chewinggum,K4,seeds17/29/43,four frozen conditions,already-exposed development",
+    "reuse": "Existing authenticated raw crop/whole maps and support suffice for CPU evaluation; no new encoder required",
+    "normalization": "Select raw crop/support by the fixed geometry rule first; fit one candidate crop scale/readout on original50 normal-fit, calibrate strict rank49 on independent50 normal-threshold. Do not splice independently normalized maps or inherit an unrelated tau.",
+    "comparisons": [
+      "original MovingHi",
+      "matched StaticHi",
+      "original HiFusion",
+      "MovingLo context"
+    ],
+    "necessary_reporting": [
+      "all four per-condition and per-seed metrics",
+      "fallback and accepted strata",
+      "rescued/lost/FP pairs",
+      "independent and end-to-end localization",
+      "extra bank and branch cost; CPU cache timing is not deployment efficiency"
+    ],
+    "freeze_before_run": "Define exact code, primary mechanism endpoint and detection/localization protection criteria before new scores; no parameter sweep; original NO_GO remains unchanged",
+    "expansion": "No12-class expansion until bounded control is completed and data/confirmation qualifications are frozen"
+  },
+  "completed_scope": "No new method run, no encoder forward, no GPU allocation, no paper edit or external submission"
+}
