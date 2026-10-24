@@ -1,0 +1,134 @@
+{
+  "version": "same-feature-normal-method-controls-v1",
+  "status": "FROZEN_DESIGN_BEFORE_NEW_METHOD_SCORES",
+  "authorization": "User requested inspecting 12-arm results and adding same-feature PatchCore, LDKNN, simple calibration; preceding explicit shared-GPU authorization remains applicable.",
+  "source_plan": "research/outputs/cvpr_feasibility_v1/feature_control_protocol.json",
+  "scope": {
+    "classes": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "K": 4,
+    "fit_per_class": 50,
+    "threshold_per_class": 50,
+    "query_branches": [
+      "H",
+      "L"
+    ],
+    "bank_branches": [
+      "H",
+      "L"
+    ],
+    "retrieval_N": [
+      32768,
+      65536,
+      131072
+    ],
+    "new_feature_encoding": false,
+    "conditions": [
+      "clean"
+    ],
+    "normal_only": true,
+    "test_or_GT_reads": false,
+    "development_only": true
+  },
+  "methods": [
+    {
+      "id": "nn_cos_stitch",
+      "definition": "Original exact cosine NN + common stitch/keep/sigma4/top2007/max; all 21600 scalars must match old run within 2e-5."
+    },
+    {
+      "id": "nn_l2_stitch",
+      "definition": "Same NN IDs, unit-sphere Euclidean sqrt(2*cosine_distance), common map readout; metric control."
+    },
+    {
+      "id": "ldknn_l2_selected",
+      "definition": "L2 NN minus mean k=9 L2 neighbors of matched token in current retrieval subset; exclude identical token ID only; alpha=1; common map readout; do not clamp negatives."
+    },
+    {
+      "id": "ldknn_l2_parent",
+      "definition": "As selected but density support is entire 131072 parent, following official coreset-density scope. Additional offline support budget disclosed. At full N must equal selected exactly."
+    },
+    {
+      "id": "nn_l2_tokenmax",
+      "definition": "Max L2 NN over all 4096 query crop tokens before keep/stitch; control for Eq7 readout."
+    },
+    {
+      "id": "patchcore_eq7_l2_tokenmax",
+      "definition": "Paper Eq7 at most anomalous query token; matched token itself plus 8 other nearest token IDs in current subset; b=9 is our preset, not official default."
+    }
+  ],
+  "distance": "FP32 normalized DINOv2 features; unit-sphere L2 sqrt(max(2-2dot,0)), not exact Euclidean distance of imperfectly normalized FP32 arrays. No TF32/AMP/approximate search.",
+  "ldknn": {
+    "k": 9,
+    "alpha": 1,
+    "selection_reason": "Paper alpha default and author MVTec README k recommendation; fixed before new scores, not selected on VisA outcomes.",
+    "self_exclusion": "parent token identity; retain other identical vectors",
+    "negative_scores": "Retained before existing common stitch. Original zero outside crop/mask and smoothing remain part of shared map readout; raw LD token max also saved as diagnostic."
+  },
+  "patchcore": {
+    "b": 9,
+    "include_matched_identity": true,
+    "b_provenance": "Our fixed controlled-adaptation parameter; primary paper does not establish a numerical default in inspected text.",
+    "scope": "Paper Eq7 head only; same nested stratified bank, no PatchCore coreset or original WideResNet features. Not a full PatchCore reproduction."
+  },
+  "calibration": {
+    "fit": "Separate per class/reference-seed/arm/method median-IQR from same fit50. For 2-component maps use max(top_z,max_z). Scalar tokenmax uses same scalar in both slots.",
+    "threshold": "Same threshold50, rank49 strict >; descriptive in-sample alarms only.",
+    "simple_controls": [
+      "top-only rank threshold",
+      "max-only rank threshold",
+      "original max-of-median-IQR scores",
+      "positive-affine null",
+      "Raw-score Spearman/inversions and the strictly-increasing scalar rank-invariance argument; empirical-CDF mapping NOT_RUN (non-strict mappings may collapse ranks into ties)."
+    ],
+    "no_generalization_FPR": true,
+    "no_parameter_selection_on_threshold_ids": true
+  },
+  "gates": {
+    "1": "Determine whether effects exceed monotonic scalar recalibration using paired rank inversions and alarm identity exchanges, not calibration-set rejection counts.",
+    "2": "Determine whether fixed existing scoring heads eliminate or reduce these normal-only residuals against matched metric/readout controls; cannot establish detection improvement or novelty without anomaly/independent evidence."
+  },
+  "resources": {
+    "max_wall_seconds": 14400,
+    "max_gpu_allocated_bytes": 6442450944,
+    "max_similarity_bytes": 67108864,
+    "cpu_threads": 2,
+    "shared_gpu_authorized": true,
+    "no_auto_retry": true
+  },
+  "sources": [
+    {
+      "name": "PatchCore",
+      "paper": "https://arxiv.org/html/2106.08265v2#S3.S3",
+      "read_scope": "Eq6-7 and official prediction path",
+      "official_commit": "fcaa92f124fb1ad74a7acf56726decd4b27cbcad",
+      "url": "https://github.com/amazon-science/patchcore-inspection/blob/fcaa92f124fb1ad74a7acf56726decd4b27cbcad/src/patchcore/patchcore.py#L203-L228",
+      "difference": "Official shown prediction path lacks Eq7 and uses squared-L2; paper-based controlled adaptation here."
+    },
+    {
+      "name": "REB/LDKNN",
+      "paper": "https://arxiv.org/html/2308.12577v2#S3.S3",
+      "read_scope": "Sections3.3-3.4,4.2,official density and subtraction",
+      "official_commit": "438314cfce42f2927609a659c9064c964a13a7fe",
+      "url": "https://github.com/ShuaiLYU/REB/blob/438314cfce42f2927609a659c9064c964a13a7fe/src/ADModels/ad_head.py#L217-L300",
+      "difference": "Official FAISS squared-L2, conditional zero self removal and avgpool/max; here paper unit-sphere L2, exact-ID self removal, shared stitch readout."
+    }
+  ],
+  "limitations": [
+    "Normal development data only; no recall, AUROC, anomaly localization or generalization FPR.",
+    "No unseen-class/backbone/domain confirmation.",
+    "No algorithm hyperparameter search.",
+    "Three reference seeds do not make repeated images independent.",
+    "No coreset selector comparison; PatchCore only paper Eq7 scoring-head adaptation."
+  ]
+}

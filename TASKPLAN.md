@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-24。课程到CVPR正常Hi/Lo新编码与两层GPU parity已完成，12臂正常矩阵已启动并核验进程/初始输出。用户明确授权共享现有GPU，不等待其他进程结束；原进程保持运行。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-24。课程到CVPR的12臂正常矩阵已完成，21600行/216校准组及独立CPU审计PASS；正在准备同特征PatchCore Eq7、LDKNN与简单校准对照。用户明确授权共享现有GPU，不等待其他进程结束；原进程保持运行。分工与执行规则见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
@@ -10,7 +10,7 @@
 | 裁块/边界与前景研究 / B，A 复核 | dev已有B1 NO_GO及B2 normal-development几何；较新moving v1/v2均保留NO_GO。正常视觉复核发现338漏包；v2的8条OOB在零额外locator漂移反事实下仍存在 | [原研究入口](research/outputs/p3_crop_boundary_v1/README.md)；追加证据见[路线§5.4.1](docs/RESEARCH_SCOPE.md#541-出界归因与外框复核)。旧框只作历史几何代理，不认证真实产品覆盖；本研究不晋级当前v2、不修改源分支/实验。未读后续结果文件或服务器状态；视觉代理读取源TASKPLAN的摘要文字暴露已登记 |
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
-| 课程到 CVPR 可行性 / A统筹，后续B复核 | 29项CPU测试、远端preflight、12whole及72 H/L历史正常map parity PASS；9344views正常H/L导出完成（14.70GB），36组真实重复/重排null误差全0。12臂矩阵RUNNING，已核首600/21600 scalar rows；未完成评价/效果验收 | [研究路线§5.2.2](docs/RESEARCH_SCOPE.md#522-正常特征导出与12臂执行)。kliang-server A6000共享，PID928862（wrapper928861），source commit3bcec69；新run根`/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024`。运行最多4小时、allocator6GiB，无自动重跑；完成后核receipt、216校准组与paired contrasts，只有正常诊断。保留moving-v2 NO_GO，非独立确认/新颖性结论 |
+| 课程到 CVPR 可行性 / A统筹，后续B复核 | 12臂正常矩阵完成并通过独立CPU审计：21600行、216校准组、1245.88秒；同特征方法对照PREPARING，尚无新方法效果结论 | [研究路线§5.2.2–5.2.3](docs/RESEARCH_SCOPE.md#522-正常特征导出与12臂执行)。原run与源码不变；新版本固定6种scoring/readout、原六类/3seeds/12臂、normal-only、相同K4+fit50+threshold50。LDKNN区分当前bank与完整parent密度；PatchCore Eq7保留未重权token-max对照。先CPU检查，再按已有共享GPU授权运行，检查两个研究关口；无异常/shift/独立确认结论 |
 | 课程论文初稿 / A+B | WAITING_FOR_BASELINE_VERIFICATION；用户已授权核验后开始写作 | 新六类、旧六类复用与十二类汇总核验后，在独立写作副本整合 CVPR 草稿、完整结果及 P3 负结果；保留原稿、编译检查并交付，不等待新方法实验 |
 | Demo / 外部提交 / A+B | PENDING | 本地论文写作之外，Demo、Overleaf 同步及 Canvas/arXiv 提交另行安排；交付要求见[课程要求](docs/COURSE_REQUIREMENTS.md) |
 

@@ -5,6 +5,7 @@
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
 | P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
+| 正常H/L×检索容量12臂诊断 | 21,600行/216校准组及独立审核完成；正常排序存在非单调差异，不支持缺陷召回/泛化FPR/方法新颖性 | [研究路线§5.2.3](../../docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口) |
 | 原图裁块与边界/前景研究 | server-v2 缓存及完整定位证据已交付；B1 仍 NO_GO，B2 仅通过正常 development 几何门槛，真实 coverage/检测效果未验证 | [本轮入口](p3_crop_boundary_v1/README.md) |
 
 <details>
@@ -29,7 +30,7 @@
 
 | 内容 | 边界 | 单一阅读入口 |
 |---|---|---|
-| 课程到 CVPR 可行性 | CPU审计、缓存追踪、正常H/L新导出、两层GPU parity及真实null回执；12臂规格/runner同入口，矩阵状态见TASKPLAN；moving v1/v2 NO_GO保留 | [研究路线与审计复现](../../docs/RESEARCH_SCOPE.md) |
+| 课程到 CVPR 可行性 | 正常矩阵结果见上表；同特征评分对照与来源/预算在统一路线中；moving v1/v2 NO_GO保留 | [研究路线与审计复现](../../docs/RESEARCH_SCOPE.md) |
 | VisA 十二类 P3 共同协议（PR #1） | 历史表格审计完成；数据接口、候选与执行条件待冻结 | [共同协议](../../docs/P3_VISA12_COMPARISON_PROTOCOL.md) |
 | 参考稳定性与小缺陷研究（PR #2） | 初始旧分数/文献诊断；后续六类裁块见上表，十二类P3仍未运行 | [研究入口](../../docs/P3_REFERENCE_SMALL_DEFECTS_REVIEW.md) |
 | VisA 十二类数据审计（PR #3） | CPU完整性、角色预算及历史暴露核验；无新模型结果，不认证近重复或独立holdout | [数据审计](../course/visa12_v1/README.md) |

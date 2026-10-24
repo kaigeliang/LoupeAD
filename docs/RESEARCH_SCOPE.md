@@ -186,9 +186,34 @@ python3 scripts/research/prepare_crop_feature_controls.py preflight --bundle /ab
 
 12臂runner沿用§5.2.1的token身份、分层nested subsets、exact max-cosine、未融合stitch读出与分臂校准；完整容量HH/LL须对72张旧正常map通过绝对误差2e-5 gate。真实后端另以各class×seed×bank H/L首张fit正常图的固定64个query tokens，比较N32768原bank、reverse与4份重复bank，共36组；误差不得超过2e-6。这些小型零效应控制不增加主矩阵臂数。后续完整矩阵应有21600个query×seed×arm标量行及216个校准组；只解释正常响应、重采样和候选覆盖，不输出Recall/AUROC或泛化FPR。执行模板见[runner execution template](../research/outputs/feature_controls_normal_v1/runner_execution_template.json)：query/bank chunks为1024/16384，similarity块64MiB，host工作集估算上限2GiB，parity/完整矩阵分别限时1800/14400秒。成功export及parity的实际hash必须逐阶段填入新execution文件后才能执行，不能用模板冒充运行回执。
 
-[29项CPU检查](../research/outputs/feature_controls_normal_v1/cpu_test_receipt.json)与[独立代码复核](../research/outputs/feature_controls_normal_v1/independent_code_review.json)通过；[export receipt](../research/outputs/feature_controls_normal_v1/export_receipt.json)认证671张图/9344views/14,696,841,216 bytes特征payload，耗时409.91秒，torch峰值allocated200,688,128 bytes。[whole parity](../research/outputs/feature_controls_normal_v1/whole_parity_receipt.json)的12张最大特征误差4.2915e-6；[runner parity](../research/outputs/feature_controls_normal_v1/runner_parity_receipt.json)的72张最大map/top/max误差分别2.4438e-6/3.7793e-7/6.8545e-7；[36组真实null](../research/outputs/feature_controls_normal_v1/real_null_checks.json)的reverse/duplicate4误差均0。全部未放宽预设容差。可用的118个旧reference branch hash与新编码均不逐字节相同，另24项历史hash不可得，详见[逐项对照](../research/outputs/feature_controls_normal_v1/historical_reference_hash_comparison.json)；数值parity通过不把新编码改称旧缓存恢复。这些是执行资格检查，不是方法收益结果。 [独立CPU结果审核器](../scripts/research/audit_crop_feature_controls.py)已通过18项手算/合成自检与另一个代理复核，完整[调用规格](../research/outputs/feature_controls_normal_v1/result_audit_execution.json)已准备；真实结果审计仍NOT_RUN。审核器不导入生产算法，独立核正常标量身份、容量单调、校准分位数与strict阈值、配对差值及来源绑定；不把hash核对声称为独立重算features或逐token距离。
+[29项CPU检查](../research/outputs/feature_controls_normal_v1/cpu_test_receipt.json)与[独立代码复核](../research/outputs/feature_controls_normal_v1/independent_code_review.json)通过；[export receipt](../research/outputs/feature_controls_normal_v1/export_receipt.json)认证671张图/9344views/14,696,841,216 bytes特征payload，耗时409.91秒，torch峰值allocated200,688,128 bytes。[whole parity](../research/outputs/feature_controls_normal_v1/whole_parity_receipt.json)的12张最大特征误差4.2915e-6；[runner parity](../research/outputs/feature_controls_normal_v1/runner_parity_receipt.json)的72张最大map/top/max误差分别2.4438e-6/3.7793e-7/6.8545e-7；[36组真实null](../research/outputs/feature_controls_normal_v1/real_null_checks.json)的reverse/duplicate4误差均0。全部未放宽预设容差。可用的118个旧reference branch hash与新编码均不逐字节相同，另24项历史hash不可得，详见[逐项对照](../research/outputs/feature_controls_normal_v1/historical_reference_hash_comparison.json)；数值parity通过不把新编码改称旧缓存恢复。这些是执行资格检查，不是方法收益结果。 [独立CPU结果审核器](../scripts/research/audit_crop_feature_controls.py)已通过18项手算/合成自检与另一个代理复核，完整[调用规格](../research/outputs/feature_controls_normal_v1/result_audit_execution.json)已准备；准备阶段曾为NOT_RUN；完成后的真实结果审计见§5.2.3。审核器不导入生产算法，独立核正常标量身份、容量单调、校准分位数与strict阈值、配对差值及来源绑定；不把hash核对声称为独立重算features或逐token距离。
 
 [资源检查](../research/outputs/feature_controls_normal_v1/resource_preflight.json)选用kliang-server A6000，已有其他计算进程，运行时间须披露并发，不能作独占效率benchmark。只读使用shared source；所有新feature/maps/logs留在独立`runs/cvpr_feature_controls_normal_v1_20261024`目录，大数组不进入Git。阶段失败不放宽容差、扩类、加入异常或改动旧报告。另由外层`timeout`只约束本任务新进程组（阶段上限加60秒，TERM后30秒KILL），不对其他PID执行操作。
+
+#### 5.2.3 同特征强简单对照与两个研究关口
+
+原12臂正常矩阵的[完成回执](../research/outputs/feature_controls_normal_v1/normal_matrix_receipt.json)包含21,600条评分、216校准组，耗时1,245.88秒；[独立CPU审核](../research/outputs/feature_controls_normal_v1/independent_normal_results_audit.json)通过身份/hash、28,800项容量单调比较、校准与配对差值重算。原矩阵及正在运行的其他任务保持原样。
+
+[正常排序诊断](../research/outputs/feature_controls_normal_v1/normal_rank_audit.json)用原threshold50描述配对排序，不能将每组固定1/50的校准报警数当作泛化FPR。完整N下HH/LL的mean Spearman分别为top .879258、max .731503、原融合 .787158；融合在18个class×reference-seed组中有4,212/22,050对次序交换，6/18组的最极端正常图身份改变。原融合的N131072/N32768平均相关在四种H/L组合为.921708–.934348。相同图跨seed复用，以上分母不是独立统计样本。432个raw readout的正仿射校准零效应检查通过：21,600次报警比较、全部排序均不变。这仅否定“所有差异都由严格递增的单标量重标定解释”，不说明哪个排序更好，不排除其他简单readout或已有算法。
+
+新的[机器协议](../research/outputs/feature_method_controls_normal_v1/protocol.json)独立冻结以下六种scoring/readout。使用同一正常特征bundle、K4、参考seeds17/29/43、600张fit/threshold query、128层nested token IDs和12臂；没有新编码、异常/GT、stress或新类别访问。方法参数在读取新方法分数前固定，未在threshold数据上选择。
+
+| 方法 | 控制目的与适配边界 |
+|---|---|
+| `nn_cos_stitch` | 原cosine NN + keep/stitch/sigma4/top2007/max；全21,600条top/max须在2e-5内复现旧矩阵 |
+| `nn_l2_stitch` | 相同最近邻ID，距离改为单位球面L2 `sqrt(2*d_cos)`；保留共同地图读出，隔离度量变换 |
+| `ldknn_l2_selected` | k=9、alpha=1；matched token的密度仅在当前检索子集计算，按ID排除自身，保留其他重复向量 |
+| `ldknn_l2_parent` | 相同公式，density在完整131,072 parent中计算；明确小N臂多用了离线parent信息/成本。完整N两LD版本必须完全相同 |
+| `nn_l2_tokenmax` | 原4096个query crop tokens的最大L2距离，不经过keep/stitch；作为Eq7匹配读出对照 |
+| `patchcore_eq7_l2_tokenmax` | 论文Eq7，只对最异常query token的image score重加权；邻域为matched token自身+8个其他token，b=9为本研究预设，不称作者默认 |
+
+这是同DINO特征的受控scoring适配，不是完整PatchCore/REB复现：保留原nested分层抽样而未加入PatchCore coreset；作者FAISS代码的squared-L2、LDKNN avgpool读出等与这里不同。单位球面L2不是存储FP32向量的精确范数距离。LD负分数不截断，但共同keep的背景0及平滑仍会影响map读出；另存raw LD max作诊断。来源commit、公式及差异均在机器协议。PatchCore论文[Eq7](https://arxiv.org/html/2106.08265v2#S3.S3)与REB论文[§3.3–3.4](https://arxiv.org/html/2308.12577v2#S3.S3)分别核对，不能将作者预测路径和论文公式混写。
+
+每个method×arm×class×seed独立用原fit50估计median/IQR，再用原threshold50 rank49 strict阈值；scalar读出只重复相同scalar以复用接口，不额外融合。保存129,600方法行及1,296校准组。简单对照包括top-only、max-only、原max-z融合、正仿射零效应及配对rank检查；未实际运行empirical-CDF，非严格单调压平产生ties不视为检测改善。校准IQR退化应失败并保留记录，不自动换阈值或删样本。
+
+[runner](../scripts/research/run_feature_method_controls.py)先验证源码/协议/旧回执链，再以合成特征核CPU/CUDA k9、self、duplicates、signed score及Eq7；通过后才读真实features。exact分块计算，query/bank chunks1024/16384，dot块64MiB、GPU allocated上限6GiB、共享卡、最多4小时，失败无自动重试。density按真实命中的reference ID精确惰性缓存，结果不近似；同时记录density支持集和计算数量。所有新大产物进入独立run，不覆写原矩阵。
+
+两个关口分别判断：(1) 是否存在严格递增标量校准无法消除的配对排序变化；(2) 固定的已有评分方法是否消除/减少这些变化。第二关只比较正常残差，不将“更稳定”或“更少校准报警”写成更好的缺陷检测；召回、独立FPR、跨域与新颖性仍需另一阶段的明确证据。原六类均为development，不能因为加了对照就变成独立确认。
 
 ### 5.3 后续机制实验的设计约束
 

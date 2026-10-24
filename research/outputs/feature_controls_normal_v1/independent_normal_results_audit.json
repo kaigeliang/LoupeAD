@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SAVED_NORMAL_RESULTS",
+  "script_sha256": "b2e3cf340967f7274c7ab02b0c5031436a7d7ef9232c851a4e08ad1cff6b83bf",
+  "plan_sha256": "896f44bf8c890a462a4c21440b813b28a20e1d608ba0572b63ce7e4d891e30f5",
+  "bindings": {
+    "run": {
+      "execution_sha256": "17ee3979428725785faa61062c46b32e4d5ae8cb0f736eaa2c41780589231ed8",
+      "receipt_sha256": "545356085e9c39f0b9bac63b9519f77a6a41ee996988429157cb6503a577a3ba"
+    },
+    "parity": {
+      "execution_sha256": "728814abf04c72f18ea18d29b08b85b8bc26a32d6fd47185da1b0d25a1d4a193",
+      "receipt_sha256": "ef02f89fbb20b7e68365caa877c36d7574131a807ff521d3d88b224c5f893b74"
+    }
+  },
+  "export_receipt_sha256": "359a33d6f04f62680305be0674c2fdf7b45d9f4f5682c73680f57ae5aaa25719",
+  "bundle_sha256": "dede3ad78cd440ca2c28541bf039c842e173b3c9dc4b81212256c2946383a329",
+  "bundle_descriptor_scope": "Metadata structure/hash declarations only; no array content, header, file hash, or payload hash was recomputed by this audit.",
+  "scalar_and_calibration_audit": {
+    "scalar_rows": 21600,
+    "calibration_groups": 216,
+    "raw_readout_monotone_comparisons": 28800,
+    "raw_readout_max_increase": {
+      "top": 0.0,
+      "max": 0.0
+    },
+    "raw_readout_tolerance": 2e-06,
+    "calibrated_score_capacity_increases_descriptive_only": 7707,
+    "calibrated_score_monotonicity_required": false,
+    "strict_recomputed_alarm_boundary_disagreements": [],
+    "threshold_rejection_count_distribution": {
+      "0": 0,
+      "1": 216
+    }
+  },
+  "contrast_audit": {
+    "paired_rows": 41400,
+    "summary_rows": 2484,
+    "contrasts_per_query_seed": 23,
+    "interaction_sign": "HH-HL-LH+LL",
+    "capacity_sign": "larger_bank-minus-32768",
+    "independent_recompute": "stdlib math.fsum/statistics; no production code imported"
+  },
+  "parity_receipt_audit": {
+    "records": 72,
+    "null_groups": 36,
+    "max_errors": {
+      "map_abs": 2.4437904357910156e-06,
+      "top_abs": 3.779341346543674e-07,
+      "max_abs": 6.854534149169922e-07
+    },
+    "null_max_errors": {
+      "reverse": 0.0,
+      "duplicate4": 0.0
+    },
+    "scope": "Receipt/identity/cohort/artifact consistency; raw historical maps were not downloaded/recomputed by this result audit."
+  },
+  "token_distance_monotonicity": {
+    "status": "UNVERIFIABLE_FROM_HASH_ONLY_OUTPUT",
+    "reason": "Production artifacts contain token_distance_sha256, not per-token distances. No claim of complete independent GPU token-distance or rendered-map reconstruction."
+  },
+  "readout_scope": "top/max scalar consistency and capacity monotonicity verified. Stitch/keep/blur are reviewed code and historical parity evidence, not freshly reconstructed from missing maps here.",
+  "scope": "Only frozen metadata and new normal-only artifacts. No anomaly images/results, test labels, GT, encoder or GPU work. In-sample threshold alarms are not generalization FPR.",
+  "wall_seconds": 2.9478527309838682
+}
