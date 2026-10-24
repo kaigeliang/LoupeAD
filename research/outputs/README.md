@@ -7,6 +7,7 @@
 | P1/P2 十二类矩阵 | 348 class-config及补充新六类数值/案例核验；具体效率验收见入口，不代表课程提交 | [结果入口](course_p1p2_visa12_v1/README.md) |
 | P1/P2 六类 D033 | 完成基线及报告素材；不代表十二类或课程提交完成 | [验收与报告入口](course_p1p2/REPORT_READY.md) |
 | 分类/定位解耦系统 | EA_split四条件macro相对AD-P改善，但类别保护与独立确认未通过；空间收益继承Amulti，工程组合非新机制 | [本轮入口](course_p3_subspace_v1/README.md) |
+| JOINT203联合正常校准 | bright整体点估计改善，但capsules四条件召回及小缺陷逐图保护失败，不替换EA203 | [结果入口](course_p3_joint_calibration_v1/README.md) |
 | 跨类别global/local机制诊断 | max分支切换及正常通道分歧跨类别存在；支持进一步检验联合正常校准，尚无新改进效果 | [诊断入口](course_p3_ea_mechanism_v1/README.md) |
 | fit50配对正常亮度探针 | 六类均未通过固定线性校正的双方向/三seed门槛；candle bright改善但dim恶化，未评价新方案Recall | [结果入口](course_p3_brightness_probe_v1/README.md) |
 | EA203亮度与阈值退化诊断 | candle双专家漂移叠加阈值下降；fryum正常高尾推高阈值；简单原图亮度校正证据不足，未生成新候选 | [诊断入口](course_p3_ea_calibration_v1/regression_diagnosis01/README.md) |
