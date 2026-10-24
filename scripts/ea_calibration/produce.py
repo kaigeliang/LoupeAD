@@ -18,12 +18,16 @@ def main(base,preflight,out,allow_shared_gpu=False):
     for n,h in audit['artifacts'].items():assert sha(preflight/n)==h
     occupied=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,process_name,used_memory','--format=csv,noheader'],text=True).strip()
     if occupied and not allow_shared_gpu:raise RuntimeError('GPU_BUSY; shared execution requires user authorization')
+    util=int(subprocess.check_output(['nvidia-smi','--query-gpu=utilization.gpu','--format=csv,noheader,nounits'],text=True).strip())
+    if util>5 and not allow_shared_gpu:raise RuntimeError('GPU_BUSY_UTILIZATION')
     torch.set_num_threads(2);cv2.setNumThreads(1);torch.manual_seed(20261024);np.random.seed(0)
     torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False;torch.use_deterministic_algorithms(True)
     torch.cuda.set_per_process_memory_fraction(.20);out.mkdir(parents=True)
     save(out/'resource_start.json',dict(pid=os.getpid(),shared_authorized=allow_shared_gpu,existing_processes=occupied,gpu=subprocess.check_output(['nvidia-smi','--query-gpu=uuid,name,memory.used,utilization.gpu','--format=csv'],text=True),max_allocator_fraction=.20))
     # Original loaders use ROOT; point their read-only model paths at the verified source repository.
     from research.course import models
+    for relative in ('research/course/source_snapshots.json','scripts/p1/run_diagnostic.py'):
+        assert sha(base/relative)==sha(ROOT/relative),('REMOTE_SOURCE_DRIFT',relative)
     models.ROOT=base;models.verify_sources()
     budget=read(ROOT/'research/outputs/p3_direction_d041/normal_budget_plan.json');params=read(CM/'parameters/primary.json');features=gz(ROOT/'research/outputs/course_p3_readout_v1/scalar_features.json.gz')
     old={(r['configuration'],r['image']):r for r in features};oldaf={(r['class_name'],r['seed'],r['image']):r for r in gz(AF/'scores.json.gz') if r['condition']=='clean'}

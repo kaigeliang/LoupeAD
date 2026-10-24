@@ -14,6 +14,8 @@
 
 来源检查对新增与受保护图做原始文件、解码像素精确哈希和64-bit pHash近重复标记。精确重叠阻止运行；pHash小距离只是候选标记，不用于换图、挑样或断言独立性。原图采集组保持 UNKNOWN。
 
+[内容核验回执](preflight/receipt.json)已检查3004张新增/受保护图，918张新增图无文件或解码像素精确重复；capsules近重复标记为0。其余类别共8980对pHash距离≤4候选，保留[明细](preflight/near_pairs.csv)，不将近外观相似判为独立或重复采集事实。新增图的DINO/AC缓存均为0，必须实际补算。此内容审计执行源码为 `b5aa6953465edef53bc3b6c38f5733577b9c64db`，与最终协议的同名审计脚本/输入字节一致。
+
 ## 验证与停止规则
 
 - 主候选 EA203 同时对比 EA50、AD203、AD50；原13个分类臂全部获得相同203-normal阈值预算，仅作 clean 对照，不能评后换主候选。
@@ -33,6 +35,9 @@ python scripts/ea_calibration/preflight.py --base <original-repo> --out runs/pre
 python scripts/ea_calibration/produce.py --base <original-repo> --preflight runs/preflight01 --out runs/scores01
 python scripts/ea_calibration/seal.py --scores runs/scores01 --out runs/thresholds01
 python scripts/ea_calibration/evaluate.py --sealed runs/thresholds01 --out runs/evaluation01
+python scripts/ea_calibration/audit.py --scores runs/scores01 --sealed runs/thresholds01 --evaluation runs/evaluation01 --out runs/audit01
 ```
 
 所有输出要求新目录，禁止覆盖。`produce.py` 默认拒绝已有GPU进程；本次不使用共享参数。先跑 `python -m unittest discover -s tests -p test_ea_calibration.py`：4项测试覆盖整数rank、ties/非法值、23,400个历史正常变换分数和跨seed参考排除。后续64/class正常审计仅在本轮开发门槛通过后单独冻结，当前不执行。
+
+正式执行可调用 `bash scripts/ea_calibration/launch.sh`：先连续三次、间隔10秒检查无计算进程、GPU利用率≤5%、空闲显存≥14GiB，再持有独占文件锁启动一次。输出已存在、已有启动回执或资源繁忙均拒绝启动；无共享、自动重跑或覆盖。

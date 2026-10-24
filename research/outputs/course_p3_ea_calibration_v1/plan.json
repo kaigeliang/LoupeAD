@@ -69,12 +69,14 @@
     "Fixed normal-calibration CI does not cover calibration resampling or selection"
   ],
   "source_sha256": {
-    "scripts/ea_calibration/produce.py": "2ee70aa5cba48099f190eb9af1d2340f6414dd5b6be2b67f2225046a5dd916a8",
+    "scripts/ea_calibration/produce.py": "a462ec2f71c6f2082c1457747cfb6ec028e383b9643f79579396fffbe77756cc",
+    "scripts/ea_calibration/audit.py": "18c11f14b30265761da2dbabda364667a99eafb1ccec490d9020c26dd7b13c10",
     "scripts/ea_calibration/seal.py": "655673cd519920b279ca2722798fc023800d683bb238723e37fb3597e7fe9b40",
     "scripts/ea_calibration/diagnose.py": "8a2a2de5feb695e6c98f79959d36a804976b527bbaa5aebeee44c3c34f3bb6d7",
     "scripts/ea_calibration/common.py": "bf4d157f672ea583aabbd8f418c01eafa736383cbe938b601af4e7808dac13f4",
     "scripts/ea_calibration/evaluate.py": "02363b1ede7c3126f57d89472c686bedcce53308a82ef861395c2fe4262bdfb4",
     "scripts/ea_calibration/preflight.py": "1bd4241b5a3962020e1313d98f6dbeec1ec92e2ea245494d5800f0b3fbf1dca4",
+    "scripts/ea_calibration/launch.sh": "a41fcb935bc750ec46a69964846525c5780f624a379f56dde9f555e687c01cf0",
     "tests/test_ea_calibration.py": "c8e251d8efc2b278140b3ab3ebf1310c32faa9938263bfe97d9f59dde9654039",
     "research/course/models.py": "89134608454efd6c51128196853146141a9ab9b7c0abd05f2864eeb4b1a60bc2",
     "research/course/common.py": "35cc0e066730bcfc62bdda32e10cf82a04a8fdf521ccf616b929b783ec335ef4",
@@ -95,5 +97,7 @@
     "research/outputs/course_p3_af_v1/per_class.csv": "72012b253c489f75fa4c4cece89b4ea11c8956f0f21e48b7a2d4384934715e38",
     "research/outputs/course_p3_af_v1/banks_metadata.json": "2678a46449011a3a19903fa2991d2ab9f0a5cd61228ecd29d374b03f74a21804",
     "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9"
-  }
+  },
+  "freeze_revision": 2,
+  "pre_execution_revision_reason": "Add independent auditor, idle-only single-launch wrapper and remote imported-source parity before any new normal scoring"
 }
