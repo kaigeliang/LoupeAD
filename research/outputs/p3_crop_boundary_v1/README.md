@@ -257,3 +257,7 @@ python3 scripts/crop_boundary_b/rebuild_cache.py preflight --help
 MovingHi相对原HiFusion减少FPR16.83pp、增加端到端PixelAP1.43pp，但Recall损失0.58pp、AUPRO@5%损失1.55pp；相对StaticHi的Recall和PRO也下降，MovingLo的AUROC/Recall更高。只有对whole的联合检查通过，其他五个强对照未全部通过，所以冻结判定**NO_GO，不晋级、不自动扩类或扫描参数**。前景坐标有部分可用信号，尚不支持可靠联合升级或高细节必然带来检出收益。
 
 实际12,554次forward、运行墙钟778.33秒（含CPU/I/O，非纯CUDA kernel），峰值allocated 2.51GiB；CPU评价363.60秒。GPU及本轮进程结束。大地图与support保留kgliang-server的 `~/projects/aiaa3201-moving-v2/runs/moving_v2_attempt01/`，小型参数/分数在本入口附件，全部由封存SHA绑定。新结果仅chewinggum已暴露development，不改写旧六类结论、无十二类P3或独立confirmation声明。
+
+## 逐图失败归因与参考来源诊断
+
+用户授权后按[冻结诊断协议](diagnosis_v1/plan.json)执行：复用moving全部逐图预测/地图，分开判断变化、固定像素阈值覆盖、裁块支撑及独立地图与image gate影响；局部背景分位数覆盖仅作诊断，不等同正式AUPRO。参考来源限定chewinggum/capsules、三seed、固定正常预算及按哈希选定的16张已暴露测试图/类；复用整图448特征，验证来源顺序和原1NN数值后，比较来源间距、普通top2间距、移除单来源与正常校准bootstrap。它不直接解释moving crop的token匹配，也不产生候选效果或独立确认。保留原NO_GO，不调参、不据测试重定阈值；当前状态只记TASKPLAN。
