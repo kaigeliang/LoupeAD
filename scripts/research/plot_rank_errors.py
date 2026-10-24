@@ -2,6 +2,8 @@
 import argparse
 import csv
 import gzip
+import hashlib
+import json
 from collections import Counter
 from pathlib import Path
 import matplotlib
@@ -43,7 +45,7 @@ def main(root):
     axes[1].axhline(0, color='#777777', linewidth=.8)
     axes[1].set_xticks(range(4), ['Clean', 'Dim', 'Bright', 'Shift'])
     axes[1].set_ylabel('Top-only minus original HF (percentage points)')
-    axes[1].set_title('One fixed top-only readout')
+    axes[1].set_title('One fixed top-only readout\n95% paired bootstrap intervals')
     axes[1].legend(frameon=False)
     candidate = [r for r in pairs if r['candidate'] == 'HF_top' and r['label'] == '1' and r['has_small'] == '1']
     losses = sum(r['transition'] == 'TP_to_FN' for r in candidate)
@@ -65,6 +67,32 @@ def main(root):
     fig.suptitle('Frozen six-class VisA development replay: rank changes, real errors, and small defects',fontsize=13)
     fig.savefig(root / 'rank_error_tradeoffs.png', dpi=180)
     plt.close(fig)
+    class_changes, examples = [], []
+    comparisons = sorted({(r['baseline'], r['candidate']) for r in pairs})
+    for base, candidate in comparisons:
+        for cls in sorted({r['class_name'] for r in pairs}):
+            pp = [r for r in pairs if r['baseline'] == base and r['candidate'] == candidate and r['class_name'] == cls]
+            counts = Counter(r['transition'] for r in pp)
+            ss = [r for r in small if r['baseline'] == base and r['candidate'] == candidate and r['class_name'] == cls]
+            class_changes.append(dict(baseline=base,candidate=candidate,class_name=cls,
+                removed_FP=counts['FP_to_TN'],new_FP=counts['TN_to_FP'],recovered_anomaly=counts['FN_to_TP'],new_FN=counts['TP_to_FN'],
+                new_small_image_FN=sum(r['has_small']=='1' and r['transition']=='TP_to_FN' for r in pp),
+                lost_small_component_hits=sum(r['change']=='lost' for r in ss),recovered_small_component_hits=sum(r['change']=='recovered' for r in ss)))
+            for transition in ['FP_to_TN','TN_to_FP','FN_to_TP','TP_to_FN']:
+                eligible = sorted([r for r in pp if r['transition']==transition], key=lambda r:(conditions.index(r['condition']),r['image'],int(r['seed'])))
+                if eligible:
+                    examples.append(eligible[0])
+    for filename, values in [('class_error_changes.csv',class_changes),('case_examples.csv',examples)]:
+        with (root/filename).open('w',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=list(values[0]),lineterminator='\n')
+            writer.writeheader();writer.writerows(values)
+    digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    receipt=dict(status='PRESENTATION_GENERATED',script_sha256=digest(Path(__file__)),
+        source_sha256={n:digest(root/n) for n in ['summary.csv','paired_images.csv.gz','small_component_changes.csv.gz','paired_intervals.csv']},
+        output_sha256={n:digest(root/n) for n in ['rank_error_tradeoffs.png','class_error_changes.csv','case_examples.csv']},
+        example_rule='First condition in frozen order, then lexical image and seed; one per class/comparison/decision-flip type. Not performance-based candidate selection.',
+        case_count=len(examples),class_rows=len(class_changes),visual_review='Pending live image inspection')
+    (root/'presentation_receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
 
 
 if __name__ == '__main__':
