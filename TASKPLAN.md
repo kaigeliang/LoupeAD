@@ -25,6 +25,8 @@
 
 ## 分支与交接
 
+2026-10-25 集成：按用户授权审查并合入 [PR #17](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/17)（`223c1bc`）。收尾规则及5个冗余入口/一次性脚本清理已生效；与最新dev合并后的资料、链接、依赖及Git恢复检查通过，原有测试和实验文件不变。删除原文见[恢复记录](research/archive/20261025-repository-hygiene/recovery.json)；此为代码/资料审查，不是新增实验或人工科学验收。
+
 2026-10-25 集成：PR #16已转为Ready并合入dev（`d3f51da`，审阅head `bd0e099`）。11项合成测试、分析器/审核器自检及保存结果独立复核通过（504 cells、57,600配对、36,000排序记录）；交付哈希一致，无合并冲突。GitHub未配置CI检查。HF top-only五项保护门槛全部失败，保留NO_GO及开发集证据边界；原maps/GT及bootstrap未独立重建。main、MVTec冻结源码/产物、既有基线和EA50/EA203保持；未启动实验或操作服务器流水线。
 
 2026-10-25 集成：PR #15已作为准备/执行基础设施合入dev（`fa0df93`），不是完整基准验收；PR #14冲突按最新dev状态协调后已合入（`1087446`）。审阅与保护检查见[回执](research/archive/pr14_15_merge_review.json)。
@@ -37,7 +39,6 @@
 |---|---|
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
-| `chore/repository-hygiene` | [PR #17](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/17) 待审：收尾规则及5个冗余入口/一次性脚本清理；38个测试、冻结协议与实验原件保留；[恢复记录](research/archive/20261025-repository-hygiene/recovery.json) |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
 | `research/rank-error-bridge` | [PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16) 已合入dev：CPU真实错误桥接与独立核验完成；HF top-only保留NO_GO，结果归档不授权后续实验 |
