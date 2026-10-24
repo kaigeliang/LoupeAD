@@ -1,4 +1,7 @@
 """Synthetic-only local-response checks; no dataset scores/maps are consumed."""
+import os
+for _name in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+    os.environ[_name]='1'
 import copy
 import json
 from pathlib import Path
@@ -16,6 +19,16 @@ def inputs(hf):
 
 
 class LocalResponseTests(unittest.TestCase):
+    def test_actual_threads_after_OpenCV(self):
+        # Exercise the operation that opened the 152-thread pool in failed01.
+        rgb = np.ones((1168,1284,3),np.uint8)
+        transform = np.asarray([[1,0,34],[0,1,-21]],dtype=np.float32)
+        m.cv2.warpAffine(rgb,transform,(1284,1168),flags=m.cv2.INTER_NEAREST,
+                        borderMode=m.cv2.BORDER_REFLECT_101)
+        observation=m.thread_observation('synthetic_native_warp')
+        self.assertFalse(observation['opencv_opencl'])
+        if observation['linux_task_count'] is not None:self.assertEqual(observation['linux_task_count'],1)
+
     def test_ties_bbox_and_twelve_features(self):
         a=np.zeros((80,80),np.float32);a[20,20]=3;a[20,21]=3;a[21,20]=2
         maps,tau,scales=inputs(a)
@@ -123,6 +136,8 @@ class LocalResponseTests(unittest.TestCase):
             from PIL import Image
             with Image.open(out/'sheet_01.png') as im:self.assertEqual(im.size,(2400,2040))
             with self.assertRaises(FileExistsError):m.render_atlas(cases,out)
+            observed=m.thread_observation('synthetic_atlas_complete')
+            if observed['linux_task_count'] is not None:self.assertEqual(observed['linux_task_count'],1)
 
 
 if __name__=='__main__':unittest.main()
