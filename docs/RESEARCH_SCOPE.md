@@ -436,7 +436,7 @@ ShuffledPair按class/image ID排序，使用独立固定seed20261025的显式PCG
 | 入口与阶段 | 已做的CPU检查 / 下一阶段条件 |
 |---|---|
 | [run_context_normal.py](../scripts/research/run_context_normal.py) `plan → fit → predict` | [plan回执](../research/outputs/context_normal_v1/runner_plan/receipt.json)为PREPARED_NOT_RUN：960原图×4condition×3seed×4arm=46,080决策。fit仅300正常fit图，逐组排除；predict必须完整测试H、完整fit回执及单独封存的CPU执行预算。没有缺失feature兜底重编码；缺完整输入即停止。正常内容不支持或几何不完整则按方法保留HF |
-| [export_context_normal_features.py](../scripts/research/export_context_normal_features.py) `plan → preflight → parity → export` | [plan回执](../research/outputs/context_normal_v1/export_plan/receipt.json)为PLAN_COMPLETE_NOT_PREFLIGHT。全部960测试ID×4condition，共3,840个`[4,32,32,384]` float32 H数组；payload 24,159,191,040B，含NPY头24,159,682,560B，另加元数据。未来测试15,360视图，加12正常图的48视图数值parity，共15,408次编码；三seed复用，不训练backbone。此次未做完整RGB变换preflight，更未启动encoder |
+| [export_context_normal_features.py](../scripts/research/export_context_normal_features.py) `plan → preflight → parity → export` | [plan回执](../research/outputs/context_normal_v1/export_plan/receipt.json)为PLAN_COMPLETE_NOT_PREFLIGHT。全部960测试ID×4condition，共3,840个`[4,32,32,384]` float32 H数组；payload 24,159,191,040B，含NPY头24,159,682,560B，另加元数据。未来测试15,360视图，加12正常图的48视图数值parity，共15,408次编码；三seed复用，不训练backbone。该plan阶段未做RGB变换；后续全量CPU preflight已完成（见下），encoder仍未启动 |
 | [evaluate_context_normal.py](../scripts/research/evaluate_context_normal.py) `--check-seal / --run [--bootstrap]` | 先验全部决策、HF不变、witness/V代数、匹配及feature来源，再读取GT。输出图像FP/FN、small/only-small、组件hit/coverage、raw/gated背景pixel FPR及旧242/64/全small交叉。`--bootstrap`显式开启预定2,000次配对重采样；未算CI时机制状态为NOT_ASSESSED_CI_STAGE_REQUIRED，不以point screen代替机制通过 |
 
 runner在读取真实测试前验证`PREFLIGHT_PASS → PASS_PARITY → EXPORT_COMPLETE → bundle`来源链，正常数值parity固定每类前2张fit、atol2e-5/rtol0，export runtime必须与通过parity的runtime相同。fit/predict目录保存执行文件原字节及哈希，包括资源限制和三条导出回执路径/hash；评价器验证封存文件，但不再次重放外部导出回执链、不重新遍历32GB原heatmap，仅核对producer/map身份、旧HF分数及既有GT组件侧车。这是独立评价的具体边界，不能写成原maps已独立重建。
@@ -458,7 +458,26 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
   --output /tmp/context-normal-export-plan-recheck
 ```
 
-下一次真正执行前须在选定主机上让原RGB/权重/maps与正常bundle可访问并复核hash（目前分别在TAI与kliang-server），完成全量CPU导出preflight，再依据当时明确的运行范围封存CPU/GPU资源。当前协议禁止GPU阶段；未来若授权GPU，创建新的执行协议副本并重做同SHA的plan/preflight/parity链，不回写本轮封存文件、不复用旧协议回执冒充新链。本轮完整fit、测试预测、真实评价和跨数据集确认均NOT_RUN。
+**全量CPU preflight与跨主机对齐已完成。** [结果与预算回执](../research/outputs/context_normal_v1/full_cpu_preflight/receipt.json)为FULL_CPU_PREFLIGHT_PASS / FIT_BUDGET_PREPARED；[执行协议](../research/outputs/context_normal_v1/full_cpu_preflight/protocol.json)（SHA `1287966a…`）继承上轮科学设定，仅固定本轮输入位置、CPU检查范围和预算。正常H在kgliang-server原缓存上校验；TAI保留原RGB/权重/源码，只在新目录复制12份parity H与4份元数据，共78,216,278B，全部字节匹配。没有搬迁或覆写原库，TAI这份副本不冒充完整fit cache。
+
+| CPU检查 | 实测结果 |
+|---|---|
+| kgliang-server完整正常H资格 | 300份、1,887,475,200B；file/payload SHA、shape/dtype、finite与unit norm全部通过，最大记录norm误差`1.226e-7`；约18.6秒，单线程 |
+| TAI正常原图与缓存输入对齐 | 300 RGB身份、1,200个clean crop view hash及全部native/canvas几何与原缓存记录一致；约12.5秒。跨主机join无缺失/重复 |
+| TAI全量导出CPU preflight | 960测试原图×4condition=3,840条、15,360个crop view hash，加12正常parity输入与198份encoder源码/权重绑定；PREFLIGHT_PASS，约337.5秒，峰RSS约185MiB，实际1线程 |
+| 基线位置与传输 | TAI实际76份baseline元数据SHA一致，18份rawmaps均存在，共32,080,529,664B；本轮仅stat原maps，未重新遍历payload。两机36份结果文件取回后逐一核SHA；GPU/encoder/GT读取均0 |
+
+独立审核指出旧监控在父进程中断时可能留下子进程，本轮真实任务启动前以[wrapper amendment](../research/outputs/context_normal_v1/full_cpu_preflight/wrapper_amendment.json)修正；原协议与未执行的旧wrapper保持。success、timeout、SIGTERM三项小进程检查均确认子进程已回收；最终合规同时检查0.25秒RSS采样和child `ru_maxrss`。四个真实CPU阶段均exit0、实际单线程、nice10、无超限且子进程已退出。两端NumPy1.26.4、Pillow11.0.0、OpenCV4.10.0已外部严格断言；TAI使用新建独立CPU环境，没有修改既有环境。
+
+**完整正常库拟合预算已定，未启动。** [fit_budget.json](../research/outputs/context_normal_v1/full_cpu_preflight/fit_budget.json)按kgliang-server（AMD EPYC 7763、可见12逻辑CPU）的实测制定：六类各首张fit图、32个固定中心、完整50图支持库排除query后49图，三臂各重复2次，共36条计时；18组repeat匹配digest完全一致。采样479.3秒，描述构造合计444.1秒，峰RSS1.227GiB。正常拟合跨seed/condition共享，完整规模是300图×3,136中心×3新臂=2,822,400个距离查询，不再乘3seed或4condition。
+
+按各class/arm的32-query计时乘`50×3136/32=4900`，加每类一次描述构造，min/mean/max-repeat外推为23.36/23.78/24.20小时。小调用重复支付bank校验、索引/复制等setup开销，完整3136-query调用能摊薄这些开销；该估算偏保守、只有每类一张图和两次重复，**不是准确ETA或保证上界**。共享主机负载变化也会影响耗时。
+
+预算固定为kgliang-server、1线程、nice10、仅1个拟合作业、4GiB RSS、6GiB address-space、36小时停止上限；启动前要求可用RAM≥8GiB、可用磁盘≥4GiB，输出预留1GiB。36h取`1.4×max-repeat外推+0.5h`向上取整到6h倍数。完整query的临时匹配字典会更大，内存余量同样不保证成功；超限/中断保留部分输出，不自动重试。预算文件仍`authorized=false`，没有排队、后台等待或完整fit任务。
+
+独立复核已重算300正常图的跨主机身份、3840测试条件、12parity、36条计时与预算公式。此审核只重算已取回metadata/认证回执，不声称再次读取远端全部RGB/H。原始结果在两机的`context_normal_full_preflight_20261025_v1/`新目录与本地`cache/context_normal_full_preflight_20261025_v1/`；Git保留可移植压缩记录，解压原字节SHA见[映射](../research/outputs/context_normal_v1/full_cpu_preflight/portable_artifacts.json)。源包、CPU环境与12-H副本供复现保留，本轮临时传输副本清理后不另建状态文档。
+
+下一步若明确启动完整CPU fit，应创建单独授权的执行文件并重查当时资源/输入，不改写停用预算。测试H仍未编码：CPU view hash不是H特征，正常encoder数值parity也未运行。若未来授权GPU，须建立同协议SHA的plan/preflight/parity/export链；当前GPU授权继续false，不复用旧协议回执冒充新链。完整fit、测试预测、真实评价和跨数据集确认均NOT_RUN。
 
 ### 5.3 后续机制实验的设计约束
 
