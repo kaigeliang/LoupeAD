@@ -66,6 +66,31 @@ def matched_record(R=.25, C=.25, arm='ContextNormal'):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_parallel_aggregate_requires_sealed_scheduler_and_complete_partition(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);cls=ev.CLASSES[-1]
+            e=dict(scheduler_source_sha256='a'*64,operation='fit',workers=3,new_classes=[cls],
+                   reuse_classes={c:{'pin':'test'} for c in ev.CLASSES[:-1]},max_total_rss_bytes=1000,
+                   source_sha256={'backend':'b'*64},runtime={'gpu':'test'},protocol_sha256='c'*64)
+            (root/'execution.json').write_text(json.dumps(e))
+            child=root/'classes'/cls/'receipt.json';child.parent.mkdir(parents=True)
+            child.write_text(json.dumps(dict(status='CLASS_FIT_COMPLETE',class_name=cls,
+                scheduler_source_sha256=e['scheduler_source_sha256'],source_sha256=e['source_sha256'],
+                runtime=e['runtime'],execution_sha256=ev.sha(root/'execution.json'),protocol_sha256=e['protocol_sha256'],
+                GT_read=False,test_features_read=False,new_encoder_forwards=0)))
+            manifest=dict(workers=3,peak_total_rss_bytes=900,all_children_reaped=True,
+                classes={c:dict(kind='reused_completed_class_from_partial_run',**v) for c,v in e['reuse_classes'].items()})
+            manifest['classes'][cls]=dict(kind='parallel_class',receipt=str(child),receipt_sha256=ev.sha(child))
+            mp=root/'parallel_manifest.json';mp.write_text(json.dumps(manifest))
+            receipt=dict(scheduler_source_sha256=e['scheduler_source_sha256'],artifacts={
+                'parallel_manifest.json':ev.sha(mp),f'classes/{cls}/receipt.json':ev.sha(child)})
+            ev.parallel_fit_lineage(root,e,receipt)
+            bad=dict(receipt,scheduler_source_sha256='d'*64)
+            with self.assertRaisesRegex(ValueError,'scheduler'):ev.parallel_fit_lineage(root,e,bad)
+            manifest['all_children_reaped']=False;mp.write_text(json.dumps(manifest))
+            receipt['artifacts']['parallel_manifest.json']=ev.sha(mp)
+            with self.assertRaisesRegex(ValueError,'cleanup'):ev.parallel_fit_lineage(root,e,receipt)
+
     def test_evaluator_amendment_pins_old_and_new_source_without_rewriting_protocol(self):
         protocol = {'evaluation_source_sha256':'a'*64}
         with self.assertRaisesRegex(ValueError,'Frozen evaluator'):

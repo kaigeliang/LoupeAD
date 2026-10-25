@@ -95,6 +95,39 @@ def check_artifacts(root, bindings):
         require(sha(safe_file(root, name)) == expected, 'Artifact SHA mismatch: '+name)
 
 
+def parallel_fit_lineage(root, execution, receipt):
+    if 'scheduler_source_sha256' not in execution:
+        require('scheduler_source_sha256' not in receipt, 'Unexpected scheduler identity')
+        return
+    digest(execution['scheduler_source_sha256'])
+    require(execution['scheduler_source_sha256']==receipt.get('scheduler_source_sha256') and
+            execution.get('operation')=='fit' and execution.get('workers') in (1,2,3), 'Parallel scheduler scope')
+    require('parallel_manifest.json' in receipt['artifacts'], 'Parallel manifest not sealed')
+    path=Path(root)/'parallel_manifest.json'
+    require(sha(path)==receipt['artifacts']['parallel_manifest.json'], 'Parallel manifest SHA mismatch')
+    m=read(path)
+    new,reused=set(execution['new_classes']),set(execution.get('reuse_classes',{}))
+    require(not(new & reused) and new|reused==set(CLASSES) and set(m['classes'])==set(CLASSES)
+            and m['all_children_reaped'] is True and m['workers']==execution['workers'], 'Parallel class coverage/cleanup')
+    require(m['peak_total_rss_bytes']<=execution['max_total_rss_bytes'], 'Parallel aggregate resource cap')
+    for cls,record in m['classes'].items():
+        if cls in reused:
+            require(record==dict(kind='reused_completed_class_from_partial_run',**execution['reuse_classes'][cls]),
+                    'Reused class provenance')
+        else:
+            rel='classes/'+cls+'/receipt.json'
+            require(record['kind']=='parallel_class' and record['receipt_sha256']==receipt['artifacts'].get(rel),
+                    'Parallel child binding')
+            child=read(safe_file(root,rel))
+            require(child['status']=='CLASS_FIT_COMPLETE' and child['class_name']==cls and
+                    child['scheduler_source_sha256']==execution['scheduler_source_sha256'] and
+                    child['source_sha256']==execution['source_sha256'] and child['runtime']==execution['runtime'] and
+                    child['execution_sha256']==sha(Path(root)/'execution.json') and
+                    child['protocol_sha256']==execution['protocol_sha256'] and
+                    child['GT_read'] is False and child['test_features_read'] is False and child['new_encoder_forwards']==0,
+                    'Parallel child lineage/scope')
+
+
 def execution_profile(root, bindings, protocol_sha, stage):
     require('execution.json' in bindings, 'Missing sealed execution profile')
     e = read(safe_file(root, 'execution.json'))
@@ -127,6 +160,7 @@ def execution_profile(root, bindings, protocol_sha, stage):
         require(q['feature_sha256'] == fit_receipt['feature_sha256'], 'CUDA qualification feature identity')
         require(q.get('GT_read') is False and q.get('test_features_read') is False
                 and q.get('new_encoder_forwards') == 0, 'CUDA qualification scope')
+        parallel_fit_lineage(root,e,fit_receipt)
     if stage == 'predict':
         for name in ('export_receipt','parity_receipt','export_preflight_receipt'):
             pin = e.get(name)

@@ -1,0 +1,36 @@
+{
+  "schema": "context-normal-cuda-execution-v1",
+  "authorized": true,
+  "stage": "fit",
+  "protocol_sha256": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+  "device": "cuda:0",
+  "source_sha256": {
+    "context_normal_gpu.py": "2a7e9ead032181f139345577da3725f092acce3df2aeb60250a0b4db8d4aa78b",
+    "run_context_normal_gpu.py": "9abbb78bf2e8c82c7f3d826b708bac8aa43f27d58cc0e08a00ff9d973478e37d"
+  },
+  "max_wall_seconds": 21600,
+  "max_rss_bytes": 8589934592,
+  "max_gpu_reserved_bytes": 8589934592,
+  "runtime": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "numpy": "1.26.4",
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "tf32": false,
+    "cpu_blas_threads": 1
+  },
+  "scope": "Full normal fit: 300 images, 6 classes, 3 arms, 3136 queries/image; no encoder/test/GT",
+  "authorization": "User explicitly requests GPU acceleration; same scientific protocol, qualified CUDA backend; replace owned CPU fit after first image progress.",
+  "automatic_retry": false,
+  "qualification_receipt": {
+    "path": "/data/disk1/home/kgliang033/runs/context_normal_cuda_20261025_v1/qualification/receipt.json",
+    "sha256": "0f0179b4560675bb87c1affd12dacfbddb8d40188b8d55aa05ae5e3b9b35774f"
+  },
+  "source_commit": "7799147",
+  "estimated_hours": [
+    1.44,
+    2.36
+  ],
+  "stop_budget_hours": 6
+}
