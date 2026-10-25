@@ -133,7 +133,8 @@ def execution_profile(root, bindings, protocol_sha, stage):
     e = read(safe_file(root, 'execution.json'))
     cpu = e.get('schema') == 'context-normal-cpu-execution-v1' and e.get('device') == 'cpu' and e.get('threads') == 1
     cuda_fit = e.get('schema') == 'context-normal-cuda-execution-v1' and e.get('device') == 'cuda:0' and stage == 'fit'
-    require((cpu or cuda_fit) and e.get('protocol_sha256') == protocol_sha and
+    cuda_predict = e.get('schema') == 'context-normal-cuda-predict-execution-v1' and e.get('device') == 'cuda:0' and stage == 'predict'
+    require((cpu or cuda_fit or cuda_predict) and e.get('protocol_sha256') == protocol_sha and
             e.get('authorized') is True and e.get('stage') == stage,
             'Execution profile scope mismatch')
     require(all(type(e.get(k)) is int and e[k] > 0 for k in ('max_wall_seconds','max_rss_bytes')),
@@ -161,6 +162,39 @@ def execution_profile(root, bindings, protocol_sha, stage):
         require(q.get('GT_read') is False and q.get('test_features_read') is False
                 and q.get('new_encoder_forwards') == 0, 'CUDA qualification scope')
         parallel_fit_lineage(root,e,fit_receipt)
+    if cuda_predict:
+        require(e.get('threads') == 1 and type(e.get('max_gpu_reserved_bytes')) is int
+                and e['max_gpu_reserved_bytes'] > 0, 'CUDA prediction resource limits')
+        expected = {'run_context_normal_predict.py','context_normal_gpu.py',
+                    'run_context_normal_gpu.py','run_context_normal_export.py'}
+        require(set(e.get('source_sha256',{})) == expected, 'Prediction source scope')
+        for name, value in e['source_sha256'].items():
+            require(sha(Path(__file__).with_name(name)) == value, 'Prediction source identity')
+        pin = e.get('qualification_receipt',{})
+        require(set(pin) == {'path','sha256'} and Path(pin['path']).is_absolute()
+                and sha(pin['path']) == pin['sha256'], 'Prediction qualification pin')
+        q = read(pin['path'])
+        require(q['status'] == 'CUDA_PREDICT_QUALIFICATION_PASS' and q['protocol_sha256'] == protocol_sha
+                and q['source_sha256'] == e['source_sha256'] and q['runtime'] == e['runtime']
+                and q['fit_receipt_sha256'] == e['fit_receipt_sha256'] and q['GT_read'] is False
+                and q['test_features_read'] is False and q['new_encoder_forwards'] == 0,
+                'Prediction qualification lineage')
+        check_artifacts(Path(pin['path']).parent,q['artifacts'])
+        parity = read(Path(pin['path']).parent/'parity.json')
+        rows = parity['records']
+        require(parity['status'] == 'PASS' and len(rows) == 36 and
+                len({(x['class_name'],x['image_id'],x['arm']) for x in rows}) == 36 and
+                all(x['class_name'] in CLASSES and x['arm'] in NEW_ARMS and x['queries'] == 32
+                    and x['support_equal'] is True and x['donor_identity_equal'] is True
+                    and x['valid_reasons_equal'] is True and 0 <= x['max_abs_error'] <= 2e-5 for x in rows),
+                'Prediction qualification checks')
+        for name in ('export_execution','export_audit'):
+            pin = e[name]
+            require(set(pin) == {'path','sha256'} and Path(pin['path']).is_absolute()
+                    and sha(pin['path']) == pin['sha256'], 'Controller lineage pin')
+        audit = read(e['export_audit']['path'])
+        require(audit['status'] == 'PASS' and audit['arrays_verified'] == 3840
+                and audit['bundle_sha256'] == e['test_bundle_sha256'], 'Full export audit')
     if stage == 'predict':
         for name in ('export_receipt','parity_receipt','export_preflight_receipt'):
             pin = e.get(name)
@@ -327,8 +361,40 @@ def evaluator_identity(protocol, protocol_sha, amendment_path=None, amendment_sh
     require(a.get('schema') == 'context-normal-evaluator-amendment-v1' and
             a.get('protocol_sha256') == protocol_sha and a.get('prior_evaluator_sha256') == protocol['evaluation_source_sha256']
             and a.get('effective_evaluator_sha256') == actual and
-            a.get('scope') == 'qualified_cuda_fit_lineage_only', 'Evaluator amendment scope/identity')
+            a.get('scope') in ('qualified_cuda_fit_lineage_only', 'qualified_cuda_fit_and_predict_lineage_only'),
+            'Evaluator amendment scope/identity')
     return amendment_sha
+
+
+def prepared_witnesses(e, p, baseline, raw_hashes):
+    """Authenticate label-free CPU preparation and its exact prediction inputs."""
+    pin = e['baseline_witness_receipt']
+    require(set(pin)=={'path','sha256'} and Path(pin['path']).is_absolute()
+            and sha(pin['path'])==pin['sha256'], 'Baseline witness pin')
+    path=Path(pin['path']);rec=read(path)
+    require(rec['status']=='HF_WITNESSES_SEALED' and rec['protocol_sha256']==e['protocol_sha256']
+            and rec['source_sha256']==e['source_sha256']['run_context_normal_predict.py']
+            and rec['test_bundle_sha256']==e['test_bundle_sha256'] and rec['GT_read'] is False
+            and rec['raw_maps_verified'] is True and rec['normal_pixel_rank49_parity'] is True
+            and rec['observations']==11520 and rec['baseline_metadata_sha256']==p['baseline_metadata_sha256'],
+            'Baseline witness provenance')
+    require(set(rec['artifacts'])=={'observations.jsonl.gz','execution.json'},'Preparation artifact scope')
+    check_artifacts(path.parent,rec['artifacts'])
+    execution=read(path.parent/'execution.json')
+    require(sha(path.parent/'execution.json')==rec['execution_sha256'] and execution['authorized'] is True
+            and execution['stage']=='prepare' and execution['device']=='cpu' and execution['threads']==1
+            and execution['source_sha256']==rec['source_sha256'],'Preparation execution')
+    result={}
+    for row in lines(path.parent/'observations.jsonl.gz'):
+        no_labels(row);k=(row['class_name'],row['seed'],row['condition'],row['image_id'])
+        require(k in baseline and k not in result,'Preparation observation identity')
+        b=baseline[k]
+        require(row['score']==b['HF_score'] and all(row[f]==b[f] for f in ('image_threshold','pixel_threshold','G_HF')),
+                'Preparation HF baseline changed')
+        require(row['raw_map_file_sha256']==raw_hashes[f'{k[0]}_s{k[1]}'],'Preparation raw map identity')
+        digest(row['HF_map_sha256']);result[k]=row
+    require(set(result)==set(baseline),'Preparation full cohort')
+    return result
 
 
 def authenticate_predictions(protocol_path, protocol_sha, prediction_root, fit_root, test_bundle, baseline_root,
@@ -353,6 +419,7 @@ def authenticate_predictions(protocol_path, protocol_sha, prediction_root, fit_r
     require(execution['test_bundle_sha256']==receipt['test_bundle_sha256'] and
             execution['fit_receipt_sha256']==receipt['fit_receipt_sha256'], 'Execution input pins differ')
     manifest,base,raw_hashes=baseline_metadata(p,baseline_root)
+    prepared = prepared_witnesses(execution,p,base,raw_hashes) if execution.get('schema')=='context-normal-cuda-predict-execution-v1' else None
     thresholds,perms,source_groups,fit_feature_seals=read_fit(fit_root,protocol_sha,receipt['fit_receipt_sha256'],manifest)
     require(sha(test_bundle)==receipt['test_bundle_sha256'] and receipt['normal_bundle_sha256']==p['normal_bundle_sha256'], 'Feature bundle identity')
     t=read(test_bundle)
@@ -375,6 +442,11 @@ def authenticate_predictions(protocol_path, protocol_sha, prediction_root, fit_r
     compact={}; match_count=0
     for g in expected:
         rows=list(itertools.islice(decisions,12)); require(len(rows)==12 and all(group_key(r)==g for r in rows), 'Decision query ordering/coverage')
+        if prepared is not None:
+            for row in rows:
+                original=prepared[(row['class_name'],row['seed'],row['condition'],row['image_id'])]
+                require(row['witness']==original['witness'] and row['HF_map_sha256']==original['HF_map_sha256'],
+                        'Prediction changed prepared HF witnesses/map')
         supports={a:{} for a in NEW_ARMS}
         union=set(tuple(c) for r in rows if r['witness']['eligible'] for c in r['witness']['cells'])
         while next_match is not None and group_key(next_match)==g:

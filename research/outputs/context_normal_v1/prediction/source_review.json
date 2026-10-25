@@ -1,0 +1,105 @@
+{
+  "status": "PASS_SOURCE_REVIEW",
+  "checked_unix": 1792926148.233525,
+  "blocking_findings": [],
+  "sources": {
+    "run_context_normal_predict.py": "ad6e4b656dc1ea328e154395bb1cd036499c421e3dfa5da7a2cf3955fa7358fb",
+    "context_normal_gpu.py": "2a7e9ead032181f139345577da3725f092acce3df2aeb60250a0b4db8d4aa78b",
+    "run_context_normal_gpu.py": "9abbb78bf2e8c82c7f3d826b708bac8aa43f27d58cc0e08a00ff9d973478e37d",
+    "run_context_normal_export.py": "0f7d813a4948f3b838f63c4a451cbee9930b0c72a3cbee13a234408fafeea71b",
+    "run_context_normal.py": "86d527db225cf65abc72084e0c0672deb999fa5761ed28a64c7d5cb40b9159fe",
+    "context_normal_core.py": "5b19634a8433484bba9d69b7e12fd4885f679c9af93d7dc0c2d0bbf497ef1803",
+    "evaluate_context_normal.py": "9fbfefb975d00f0a89b4a07ebc7be73abdb7f740b70b4fd52b7430b639eb9f5a"
+  },
+  "scope": [
+    "CPU rawmap-to-witness preparation",
+    "cached full-four-arm prediction",
+    "CUDA threshold-near CPU original32-query replay",
+    "normal-only prediction qualification",
+    "evaluation provenance checks before GT"
+  ],
+  "verified": [
+    "prepare reuses original baseline_group SHA checks, HF score/decision and normal pixel rank49 parity, canvas geometry and witness primitives",
+    "full11520 cached observation coverage and receipt identity",
+    "predict preserves original union/support/veto/output order and records",
+    "all3840 feature payloads read and authenticated even baseline negatives",
+    "evaluation retains score/threshold/witness/map identities and old scientific gates",
+    "source and resource execution pins and immutable output boundaries"
+  ],
+  "tests": {
+    "existing_adapter": 2,
+    "existing_evaluator": 17,
+    "added_adapter": 2,
+    "differential": {
+      "status": "PASS",
+      "kind": "independent_synthetic_full_scope_differential",
+      "decisions_equal": 46080,
+      "query_conditions": 3840,
+      "modes": [
+        "baseline_negative",
+        "all_supported_veto",
+        "partly_supported_retain",
+        "ineligible_witness_retain"
+      ],
+      "compares": "decoded complete original CPU predict vs cached adapter decisions and match records",
+      "GPU_used": false,
+      "real_data_used": false,
+      "limits": "Mocked deterministic matching/maps/descriptor; actual CUDA parity separately required"
+    },
+    "malformed": {
+      "status": "PASS",
+      "valid_cache_observations": 11520,
+      "malformed_cases": [
+        {
+          "case": "missing_row",
+          "status": "REJECTED",
+          "message": "cached observation coverage"
+        },
+        {
+          "case": "duplicate_row",
+          "status": "REJECTED",
+          "message": "cached observation identity"
+        },
+        {
+          "case": "changed_pixel_threshold",
+          "status": "REJECTED",
+          "message": "pixel threshold"
+        },
+        {
+          "case": "inconsistent_HF_decision",
+          "status": "REJECTED",
+          "message": "cached HF decision"
+        },
+        {
+          "case": "changed_HF_score",
+          "status": "REJECTED",
+          "message": "Preparation HF baseline changed"
+        },
+        {
+          "case": "changed_image_threshold",
+          "status": "REJECTED",
+          "message": "Preparation HF baseline changed"
+        },
+        {
+          "case": "changed_rawmap_identity",
+          "status": "REJECTED",
+          "message": "Preparation raw map identity"
+        }
+      ],
+      "GT_read": false,
+      "metadata_only": true
+    },
+    "retained_tests_patch_sha256": "d2bd82c92c8b34c218f09f1ba7671f86ce512bb853c1dfcc00af074f5ab1abbe"
+  },
+  "required_runtime_gates": [
+    "actual12normal/36arm no-exclusion CUDA qualification must pass before fullprediction",
+    "complete cache seal and export controller chain required",
+    "complete prediction seal and evaluator validation before GT"
+  ],
+  "limits": [
+    "CPU synthetic differential uses deterministic mocked maps/search/descriptors; not full real CUDA equivalence",
+    "source review does not independently recompute all future witnesses from rawmaps",
+    "original exporter controller chain is reauthenticated by producer; evaluator binds saved chain/audit and does not rerun exporter",
+    "No criterion or threshold changes; no scientific gain inferred"
+  ]
+}
