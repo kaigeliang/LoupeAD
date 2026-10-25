@@ -361,6 +361,72 @@ rsync -a TAI:/mnt/data/kaigeliang/local_response_diagnosis_v1_20261025_retry02/e
 
 </details>
 
+#### 5.2.6 新候选：用正常对应区域验证报警
+
+`OUR_HYPOTHESIS / UNVERIFIED`，候选记为 **ContextNormal-v1**。本节是设计，不是已运行方法或完整执行冻结。主问题是：**在少量reference没有覆盖正常外观时，能否用另一正常图中相似的周围结构解释热点，同时识别“周围相似、中心却不相容”的真实缺陷？** 不把面积、峰值、图像边缘距离或分支投票作为删除条件；这些量在§5.2.5的困难小缺陷上没有稳定方向。
+
+核心区别是保存可追溯的正常对应：query周围结构 → normal图中的对应位置 → **该同一位置的中心**。中心不能再去另一处找更有利的最近邻。正常纹理/产品边缘有可能在正常图中找到相容中心；裂纹、孔洞或缺口即使周围正常，中心也可能不相容。后一句是待检验预测；DINO特征可能忽略微小缺陷，正常支持并不证明无缺陷。
+
+```mermaid
+flowchart LR
+  A[原HiFusion报警] --> B{有超阈值像素区域?}
+  B -- 否 --> K[保留原报警]
+  B -- 是 --> C[提取全部报警见证位置的周围特征]
+  C --> D[仅按周围结构检索两张正常图]
+  D --> E[核对同一对应位置的中心外观]
+  E --> F{所有位置都得到两张图的支持?}
+  F -- 否或缺失 --> K
+  F -- 是 --> G[候选撤销报警并记录全部对应]
+```
+
+**固定一个最小实现，不扫参。** 以下参数是为机制pilot事先选择的工作规格，不是从新预测成绩选出的最优值。原六类/K4/seeds17、29、43/四条件/50 fit+50 threshold身份与HF完全继承；只使用既有H分支特征做验证，不增加encoder、合成缺陷、学习网络或类别例外。将原50 fit图同时用作test-time支持库，必须如实标为 **K4基线 +50正常支持图 +50阈值图**；总图像预算未增，但正常图的用途和检索容量改变了，不能简称纯4-shot改进。
+
+| 部件 | 设计定义 |
+|---|---|
+| 中心与周围 | H的每个32×32 tile上，中心向量为原384维L2-normalized token。周围为5×5外框减去3×3中心区域，16个token；四组各4个：top=`dy=-2, dx=-2..1`；right=`dx=2, dy=-2..1`；bottom=`dy=2, dx=-1..2`；left=`dx=-2, dy=-1..2`。每组均值L2归一化，四组拼接并除2，得1536维单位向量。角点恰出现一次，不跨tile拼环、不裁半环；任一组零范数、非有限或越界即无支持 |
+| 支持库 | 每类50张clean normal-fit原图，每张4个H tile，只收完整环的28×28中心；共156,800项，保留原图ID/hash、tile、row/col、原图坐标、中心与周围的一一对应。不给fit图补旋转/扰动，不读异常或threshold图构库；已知相同源/内容副本不能算两个donor，来源组未知仍披露 |
+| 检索 | 对每个query中心q，先在每张支持原图内按周围cosine distance找argmin，再在已知同源/副本排除组内只留最小者，最后取距离最小的2组。未知来源暂以原图ID作排除键，不称独立采集组。ties按image ID、tile、row、col固定打破。全部选择仅看周围；中心检查失败后不能重选位置或搜第三组。少于2个可用排除组时推理保留HF、拟合资格失败。距离均为`max(0,1-dot)` |
+| 中心核对 | 对两个已选donor j分别计算周围距离`d_ctx(q,j)`和同位置中心距离`d_ctr(q,j)`。定义`C(q)=max_j d_ctx`、`R(q)=max_j d_ctr`；仅当`C≤t_ctx AND R≤t_ctr`时该位置有支持。两张图必须都通过，不取更有利的一票；不再追加含糊的“置信度”分数 |
+| 正常拟合 | 逐一把fit原图所在已知排除组全部移出支持库，对其全部合格中心计算C/R。同一query中心须两个donor有效且C/R均有限，才同时进入两个拟合序列；不分别删值，记录每图无效数/原因，非有限输入/计算属资格失败。每图分别对这同一批中心的C/R取固定q95，再对50张图的结果取q95，分别得`t_ctx/t_ctr`；统一使用升序第`ceil(.95*n)`项，不插值。任一图没有合格记录即资格失败，不能删掉该图继续。这样每图等权；每次记录剩余原图/组数，49图仅在query排除组为单图时成立；部署名义50图，组去重与拟合差异必须披露。界限每类拟合一次，跨reference seed和condition共享 |
+| 阈值语义 | q95只定义normal compatibility，不是缺陷概率、95%安全或conformal保证。LOIO样本相关且图库大小有差异；50 threshold图只保留旧HF报警阈值，不拿来挑支持界限、参数或目标FPR。所有测试条件共享clean拟合结果 |
+
+这里排除的是**特征网格的中心位置**。ViT周围token已通过self-attention看过中心RGB，不能写成“真正遮住中心”“中心盲检索”或上下文因果实验。若以后需要隔离中心可见性，应另设同采样几何的编码干预；不借本设计启动新GPU。
+
+**报警见证与保留规则。** 不能只验证一个blob峰值。对原HF阳性图，先要求原pixel-positive集合非空，否则直接保持HF；这避免重演上一轮pixel-empty图像的100次small-FN。见证像素集合为：全部HF像素阈值以上的位置，联合HF最大的2,007个像素及第2,007位的所有ties。max已经包含在内；集合和threshold都不使用GT。
+
+见证像素按pixel-center经已冻结crop几何映射到H的名义token cell，收集覆盖该像素的**全部重叠tile**的cell并去重；cell用半开边界和floor定义。它只是对应坐标，不声称是Gaussian平滑或ViT的精确因果足迹。映射须先做整数/边界/重叠CPU核对；无法映射、任一所需cell无完整环或任何一个cell无支持，整图都保留原报警。不要因为遇到难例而跳过tile、保留半环或仅取最好donor。只有全部见证cell都有两张normal原图支持，才置撤销标记`V=1`。
+
+最终只增加一个可撤回的决策层：`G_new=G_HF AND NOT V`；HF连续分数/热图/像素阈值保存原值，另存V与匹配证据，不把二值gate冒充新连续AUROC/AP。实际呈现的最终像素结果仍为`G_new * B_HF`：撤销pixel-positive报警会删除其整幅最终mask，必须计入小组件hit/coverage损失和二值背景FPR，不能拿未门控热图不变来声称定位受保护。未知、缺失和无支持仅表示**保留原决策**，不是人工拒判或新TP。
+
+对于此veto-only候选，`FP_new≤FP_HF`、`TP_new≤TP_HF`是代数性质；它不能救回任何旧FN。真正困难的目标是减少FP时不撤销TP，normal-only拟合无法给出未知异常召回保证。若要绝对保证所有原TP保留而又不知道标签，最一般的做法只能不撤销任何报警；本设计提供的是可检验风险约束，不是保证。
+
+**四臂足以先反证，不启动大矩阵。** 所有新增臂共享同一50图支持库、两donor规则、normal拟合流程、坐标/回退和HF gate；各臂仅用fit数据按同一q95公式拟合自己的距离界限，不用测试FPR对齐。
+
+| 臂 | 唯一差异 | 能回答什么 |
+|---|---|---|
+| HF | 原系统，原分数与阈值 | 固定主对照，不重判旧NO_GO |
+| CenterNormal | 每图按中心距离找对应、按同一排除组规则取最小2个；只验证两者中心距离，忽略周围条件；仍要求同一完整环候选域及相同见证位置资格 | 同50图额外memory的简单中心匹配是否已足够；不能把扩大正常覆盖的收益归给上下文 |
+| ContextNormal-v1 | 先周围检索，再核对同位置中心 | 唯一拟议候选，不从三个新臂中挑赢家 |
+| ShuffledPair | 周围描述/检索位置不变，在每张支持原图内对完整中心列表做固定随机排列，破坏中心与周围对应；保留同原图donor身份与边际中心分布 | 是否真的依赖“同一个位置”的配对；相同表现则撤销对应机制主张 |
+
+ShuffledPair按class/image ID排序，使用独立固定seed20261025的显式PCG64置换；保存所有置换数组/hash和库版本，不在query之间重抽。fit与query对同一支持图使用同一置换。不得追加面积、边缘、W/H投票或按类别切换规则来挽救不通过的主候选。已有PatchCore/LDKNN等仍是后续论文必要强对照；这四臂仅是第一轮机制反证，不能代替原作者设定的完整基准比较。
+
+**评价与停止条件。** 第一步只做正常数据的坐标/配对/LOIO隔离和资源检查；通过并补齐源码、cache、映射与预算冻结后，才在旧六类全部960图×3seed×4condition上一次性评价四臂，HF可认证复用。不能只跑64图或仅提交修好的例子；新特征缺失时不以旧heatmap反推向量。先封存预测与撤销清单，再由独立评价器读取GT。
+
+- 主screen要求总体FP严格减少、每条件macro FPR不升；同时每条件macro Recall不降、**全部含小缺陷图像零新增FN**、原已报告small-component hit零丢失且coverage不降。像素指标报告raw map与gated结果的区别。任一保护项失败即此版本NO_GO，不调q95、donor数或环宽续跑。
+- 特别列三层交叉身份：旧242次失败观测、旧64张原图的全部seed/condition、全体小缺陷；另列small-only/mixed、原pixel-empty/pixel-positive、small-hit/off-GT/large-only、每类/seed/条件。总Recall不降可排除大缺陷代价，不能只报告small子集。
+- 报告每类支持率、回退原因、实际撤销数、撤销正常/异常原图数，以及两normal对应的原图和局部RGB。匹配可视化是模型核查，不是human gold。任一近重复/采集组UNKNOWN保留；两不同ID并不保证独立证据。
+- 以同一原图跨seed/condition配对bootstrap 2,000次，沿用seed20261023与class/label分层，披露来源组未知和development选择。零观察到损失不等于总体风险为零；不把不显著差异解释为非劣保证。
+- 若CenterNormal已达到同样保护与误报收益，优先简单解释；若ShuffledPair与候选不能区分，保留机制未支持。强机制证据的预定主效应为全四条件等权class/seed/condition macro FPR差，候选分别减CenterNormal、ShuffledPair。两项比较分别取同一配对bootstrap的97.5%双侧百分位区间（两个比较的Bonferroni名义5%族水平；条件于已暴露development，不能认证选择后泛化），要求上界均<0、每条件差的方向一致、候选不付出更大TP损失且先过保护门槛。这是严格的充分/Pareto门槛；控制若减少更多FP却损失更多TP，候选未过此门槛也只能记INCONCLUSIVE，不能说上下文已被反证。低样本情形不靠挑类宣称成功。
+
+**与已有工作的边界。** [PNI，ICCV 2023](https://openaccess.thecvf.com/content/ICCV2023/html/Bae_PNI__Industrial_Anomaly_Detection_using_Position_and_Neighborhood_Information_ICCV_2023_paper.html)的[arXiv v3 §3.2式(7)](https://arxiv.org/html/2211.12634v3)已明确排除中心feature，利用邻域MLP预测正常中心的coreset类别，再以邻域/位置先验筛选匹配。因此“排除中心、用周围判断正常中心”也不是空白。此次定向核查另读[RegAD §4.1–4.3](https://arxiv.org/html/2207.07361)的正常参考配准与位置Gaussian、[WinCLIP+ §4.3式(4)](https://arxiv.org/html/2303.14814)的多尺度正常reference检索、[UniAD §3.2–3.3](https://arxiv.org/html/2206.03687)的neighbor-masked正常特征重建；实际阅读/代码核验边界见[准备回执](../research/outputs/cvpr_feasibility_v1/context_normal_preparation.json)，未运行作者实现或完成穷尽novelty search。§4列出的RAID、CostFilter-AD等也覆盖对应/匹配约束。本设计暂可测试的区别是显式normal对应、无新网络训练、报警撤销记录和全部小缺陷保护，**这些组合尚未构成已核验的创新性**。同一图库中仅缩小NN候选集合时最小距离只会不减，不能单凭“更严格匹配”解释降误报；本候选的实际变化还包括额外fit-normal支持和正常兼容性阈值，必须由上述控制拆开。
+
+**执行缺口。** [资产检查](../research/outputs/cvpr_feasibility_v1/context_normal_preparation.json)在kliang-server确认正常H/L bundle的元数据哈希、1,342个声明数组存在及总计14.697GB，覆盖300 fit、300 threshold和71 reference；本轮没有重新hash全部向量payload。它支持准备对应检索，但没有clean test或stress H/L条目。完整测试/扰动H特征、见证位置投影的端点一致性、拟合与部署耗时、冻结runner和完整manifest仍须另行落实。现有heatmap/最近邻距离不足以恢复原token或对应索引；compact blob只有peak/bbox，没有完整阳性像素集合，须从冻结原maps重建见证位置，不能用bbox填充近似。
+
+按完整50图、每图3,136个有效中心估算，每类context+center float32 payload约1.204GB（不含额外数组）；单类全LOIO的context点积约37.0万亿MAC，六类约222.1万亿MAC，尚不含其他控制、I/O与评价。实际已知组排除可能降低计算数。这是解析计算量，**不是实测耗时或GPU小时**；查询只为报警见证cell分块检索并可跨HF seeds复用，不分配全query×bank矩阵。
+
+下一步normal-only接口检查拟限六类：每类按fit ID排序取前2张作query、接着2张作donor；每query在四tile各取`row,col∈{2,11,20,29}`共64中心，总768查询中心。只检验坐标、环覆盖、donor/center同一位置、原图排除、ties、打乱配对与缺失回退；不拟合q95或产出方法成绩，不代表完整50图库资格通过。固定单CPU线程、峰值RSS≤2GiB、30分钟硬停止，先保存源码/输入清单；超额停止而不静默扩容。完整LOIO与测试检索另按实测成本排资源；不把大型dense检索称为轻量CPU检查。本轮交付设计与资产核查，真实预测、方法收益和跨数据集确认均为NOT_RUN。
+
 ### 5.3 后续机制实验的设计约束
 
 - 首轮只在已暴露development上做机制辨别，先支持一个主解释；不直接启动十二类×多模型×多候选的搜索。
