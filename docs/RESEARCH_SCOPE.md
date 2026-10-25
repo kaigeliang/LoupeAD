@@ -493,6 +493,10 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 后续评价使用[并行版evaluator amendment](../research/outputs/context_normal_v1/parallel_fit/evaluator_amendment.json)；旧GPU amendment保持原字节。17项评价器测试由独立review重复通过；[评价器审核](../research/outputs/context_normal_v1/parallel_fit/evaluator_review.json)明确边界：producer验证parallel probe及复用pins/H/q95，evaluator验证封存scheduler、六类partition、worker来源和normal-only字段，未独立重放整个parallel-probe与旧run复用来源链。GPU后端的数值兼容结论和科学协议不变；无空转负载、未操作其他用户进程或用户另一训练任务。
 
+**完整正常库拟合验收。** 三类并行阶段约北京时间17:26完成，wall 1150.30秒、峰parent+workers RSS5.67GiB；最终六类300图、900条逐图臂记录完整，无failure、所有worker退出。[完成摘要](../research/outputs/context_normal_v1/parallel_fit/completion_summary.json)与[独立审核](../research/outputs/context_normal_v1/parallel_fit/final_audit.json)核验300份PCG64 permutation、30个外层q95标量、56次artifact哈希、复用/新child与聚合一致、300个H保存SHA及资格链。未重新读取正常H payload或重算原始检索/inner q95，不是检测效果验收。原字节结果保存在[压缩归档及逐文件manifest](../research/outputs/context_normal_v1/parallel_fit/completed_fit_manifest.json)，远端canonical根保持。
+
+**测试H导出执行桥。** 保留原科学protocol、exporter/helper、logical source URI与plan SHA，新增 `run_context_normal_export.py` 读取[独立执行授权](../research/outputs/context_normal_v1/test_export/execution.json)，只覆盖effective GPU权限/资源/runtime。TAI上的972张固定test/parity RGB、冻结权重/源码共1170文件258,838,545B按原内容SHA复制到KG新inputs目录；[传输核验](../research/outputs/context_normal_v1/test_export/input_transfer_verified.json)通过。Controller先以canonical URI重建原plan，再显式映射physical I/O root与KG原normal bundle；逻辑/物理路径和controller/execution身份同时记录于receipt与bundle lineage，不伪装为从原TAI路径读取。原PREFLIGHT_PASS回执保持字节；reauthenticate重核原文件/源码/12H，实际parity/export再逐图重算view hash。GPU0共享已获用户授权，batch4、CPU1、6GiB allocated上限，parity600秒/export7200秒；固定48+15360 encoder views。5项CPU测试与[独立source审核](../research/outputs/context_normal_v1/test_export/source_review.json)通过，真实数值parity尚待完成。预测前还须单独认证新增controller执行链，不能把旧runner忽略附加字段称为完整新链审核。
+
 测试H仍未编码：CPU view hash不是H特征，正常encoder数值parity也未运行。用户已允许GPU，但旧GPU导出协议仍保留原false状态；任何实际GPU导出需要选定设备/预算并建立一致的plan/preflight/parity/export链，不能直接回写冻结协议或复用异协议回执。本轮范围只有完整正常fit；测试预测、真实评价和跨数据集确认均NOT_RUN。
 
 ### 5.3 后续机制实验的设计约束

@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。ContextNormal完整正常库拟合已升级为kgliang-server三类并行：前三类150张结果经校验复用，后三类由3个nice=0 worker执行，最新核验161/300张、暂无报错；旧串行GPU worker已停止并保留输出。全量阈值与测试评价尚未验收，64图旧诊断维持NO_GO。未改MVTec流水线、EA暂停状态或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-25。ContextNormal完整正常库拟合已完成并通过独立metadata/artifact验收：六类300图、900条逐图臂记录、固定permutation及外层q95完整，无failure，三worker已退出；后三类并行部分19.17分钟。正在进入12图/48views正常encoder parity，再导出完整测试H；测试效果仍未评价，旧NO_GO不变。未改MVTec流水线、EA暂停或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 正常结构与缺陷上下文 / 本线程，独立agent复核 | CLASS_PARALLEL_FIT_RUNNING：复用150张，后三类worker 1027694/1027695/1027696并行；已核验161/300张、无failure，旧串行worker已回收；不是方法GO | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)与[并行迁移回执](research/outputs/context_normal_v1/parallel_fit/migration_receipt.json)：3worker/nice0，整体16GiB RSS、每worker8GiB CUDA allocator、6h停止预算；GPU后端/科学协议保持。完整fit及缺失测试H编码/预测/评价尚未验收，不改判旧负结果 |
+| 正常结构与缺陷上下文 / 本线程，独立agent复核 | FIT_COMPLETE_VERIFIED_NOT_EVALUATED：6类300图、900条臂记录完整，无failure；GPU已释放，正常encoder parity准备就绪 | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)与[fit验收](research/outputs/context_normal_v1/parallel_fit/completion_summary.json)：KG新副本1170文件/972RGB/259MB哈希通过；原method/plan保持，独立execution授权12图48views parity → 3840测试H/15360views export；拟合完成不代表检测有效 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
 | B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
