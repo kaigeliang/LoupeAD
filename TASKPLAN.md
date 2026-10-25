@@ -6,7 +6,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 新方向：局部信息路径 / 本任务 | EXECUTION_FROZEN / CPU_PREFLIGHT_PASS；[Draft PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)待团队复核；用户已授权GPU执行，正在启动 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：旧缓存同采样支撑0对；8正常源+8donor的128输入已校验，固定392次前向上限，原始/末2层/全层正控制；共享A6000授权已记录，零训练/不调参 |
+| 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[Draft PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)待团队复核 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
 | B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
@@ -38,7 +38,7 @@
 
 | 分支 | 用途与下一步 |
 |---|---|
-| `research/locality-intervention` | 新方案文献筛选与CPU输入准备；[Draft PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)→dev；运行、方法有效性与团队科学验收均未完成 |
+| `research/locality-intervention` | 局部信息路径完整实验与负结果；[Draft PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)→dev；运行及数值核验完成，固定末2层候选NO_GO；团队科学验收待完成 |
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |

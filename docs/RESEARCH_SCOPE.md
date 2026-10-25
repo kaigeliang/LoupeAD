@@ -381,7 +381,7 @@ python3 scripts/research/audit_calibration_budget.py --output /absolute/fresh-ca
 
 ### 5.8 新候选：固定局部像素的远处信息干预
 
-前述Hi/Lo、检索及读出结果尚不能分离encoder的信息混合问题。新方向先检查同一块像素在位置/网格固定时是否受远处画面影响，再考察固定末两层attention路径干预能否保留局部差异。文献、与RHPM/DPM等既有路线的区别、CPU缓存资格、128输入准备及停止规则统一见[实验入口](../research/outputs/locality_intervention_v1/README.md)。DVT与PL-SCEA等已有近邻，故不主张修改attention或小adapter本身新颖。这里是正常数据的机制准备，不是缺陷检测收益、课程最终方法或CVPR研究GO。
+前述Hi/Lo、检索及读出结果尚不能分离encoder的信息混合问题。新方向先检查同一块像素在位置/网格固定时是否受远处画面影响，再考察固定末两层attention路径干预能否保留局部差异。文献、与RHPM/DPM等既有路线的区别、CPU缓存资格、固定392次前向及停止规则统一见[实验入口](../research/outputs/locality_intervention_v1/README.md)。DVT与PL-SCEA等已有近邻，故不主张修改attention或小adapter本身新颖。这里是正常数据上的机制诊断，不是缺陷检测收益、课程最终方法或CVPR研究GO。
 
 
 ## 6. 独立确认与数据预算

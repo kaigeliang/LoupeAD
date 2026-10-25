@@ -1,6 +1,31 @@
 # 局部像素不变时，远处画面会不会把特征带偏？
 
-本轮已完成新方向筛选、CPU缓存资格和受控输入准备；用户随后授权执行固定实验，并明确允许在kliang-server现有负载下使用GPU。当前模型runner及执行协议已冻结，结果尚未产生。 当前候选研究 encoder 内的信息混合路径；不是继续 ContextNormal 的外环检索。新颖性和检测有效性均未建立。
+**实验已完成：392次前向、零训练，工程核验通过；固定末两层候选为 `NO_GO_FOR_FIXED_LATE2_CANDIDATE`。** 四种远处干预的稳定性门槛全部失败，局部合成变化保留10/10组通过。没有真实缺陷检出改善结论；本版本停止，不自动扩层数、半径或训练。
+
+## 本次结果与决定
+
+运行源码冻结于 `52057f75870ea757ff59744b946ef50a964c8d6f`，所有数值容差和候选资格线在输出前写入[执行协议](execution_protocol.json)。按用户授权在kliang-server共享RTX A6000上执行一次，392/392前向完成，wall 34.90秒、前向段累计19.74秒（包含hooks/同步），GPU峰值allocated 217.68 MiB、reserved 242 MiB。计时受并发影响，不作为独占效率基准；进程已结束并释放GPU。
+
+**固定末两层的限制没有降低远处干扰，反而放大了三个条件的中位漂移。** 下表距离均为固定中心的cosine distance，百分比是两臂中位数之比减1，不是检测率变化。
+
+| 远处编辑 / 输入保护区 | 原模型中位漂移 | 末两层干预 | 相对变化 | 预设至少下降20% |
+|---|---:|---:|---:|---|
+| 换同类画面 / 9×9 | 0.017895 | 0.021236 | +18.7% | FAIL；8/8源增大 |
+| 外围变暗 / 9×9 | 0.037682 | 0.069858 | +85.4% | FAIL；8/8源增大 |
+| 换同类画面 / 17×17 | 0.006614 | 0.006382 | −3.5% | FAIL；仅3/8源下降 |
+| 外围变暗 / 17×17 | 0.004114 | 0.004490 | +9.1% | FAIL；4/8源下降 |
+
+局部编辑的10组配对响应保留中位数为 **1.155–1.285倍**，各组均过门槛；来源间平均距离为1.484倍、有效秩为1.011倍。故本轮失败不是表征整体坍缩，而是**局部变化响应和周围干扰未被选择性分开**。更强的合成响应不等价于真实缺陷召回提升。
+
+![本轮固定候选的响应比](response_ratios.png)
+
+逐层记录也显示：原模型在第3层时，四种远处干预就已使中心表示改变，所有32个来源×context点位的cosine distance均大于9.8e-5；此前patch embedding的保护岛哈希完全相同。第3/6/9层在original与late2两臂逐元素相同，符合只干预最后两层的实现。可支持的是“这些合成输入中的远处信息在早期已影响局部表示”。“早层混合无法被末层阻断消除”是合理解释，但最后两层为何反而放大扰动，本轮没有分离早期残留、attention重新归一化或可能的后层校正机制；不能将其中任何一种写成已证明原因。
+
+实现检查：8次全允许mask对原代码的4层全部1024patch输出误差为0；24组identity对照、全层隔离正控制及late2前层不变检查误差均为0；384次保护岛patch embedding哈希一致；参数/缓冲运行前后哈希一致。全层隔离的远处漂移为0是计算结构保证，仅说明阻断实现正确，不能拿它替代失败候选宣布方法有效。
+
+完整[数值结果](evaluation.json)、[远处变化表](remote_context.csv)、[局部保留表](local_response.csv)、[运行回执](run_receipt.json)与[第二公式复算](numeric_audit.json)可复查。复算不导入主分析器，使用long-double点积cosine和Gram特征值：392份数组SHA、2880个标量、14组×2000次来源bootstrap及资格判定均通过，最大标量差3.99e-16。它由同一执行agent完成，是不同实现的自核验，不冒充第二位研究者或人工科学验收。
+
+样本仅8张已暴露candle正常来源、8张context donor；合成暗线和棋盘是敏感度探针，不能证明真实微缺陷保留。外围拼接仍可能制造不自然接缝；guard变化同时改变距离和编辑面积。故保留本轮机制观察及负结果，停止当前late2候选，不自动向真实异常/新类/GPU训练扩展。
 
 ## 1. 为什么先研究这一点
 
@@ -88,7 +113,7 @@
 
 ## 6. 与报告的关系及复现
 
-该问题对应Part3的具体鲁棒性失败，骨干权重保持冻结，符合课程允许的研究范围。若最终无收益，受控实验与负结果仍可作为失败分析；当前未改 `report/` 或Overleaf，未承诺替换最终方法。
+该问题对应Part3的具体鲁棒性失败，骨干权重保持冻结，符合课程允许的研究范围。若最终无收益，受控实验与负结果仍可作为失败分析；本轮未改 `report/` 或Overleaf，未替换最终方法。
 
 在仓库根目录用有numpy/Pillow的Python运行，输出路径必须全新：
 
@@ -97,4 +122,12 @@ python scripts/research/audit_context_sampling.py --selection /path/selection.js
 python scripts/research/prepare_locality_inputs.py --selection /path/selection.json --raw-root /path/raw --recipe research/outputs/locality_intervention_v1/input_recipe.json --output /new/locality_inputs
 ```
 
-本轮仅新增具有独立复现用途的两项CPU脚本、机器证据和一个阅读入口；文献子任务的替代协议没有并入执行入口。未删除历史冻结证据、原始缓存或其他任务文件。检查记录见 `review_receipt.json`；科学复核仍需团队成员验收，agent复核不等于人工盲评。
+本轮保留输入/几何、encoder执行、分析、第二公式审核和作图的复现入口，所有结果仍从本页进入；文献子任务的替代协议没有并入执行入口。未删除历史冻结证据、原始缓存或其他任务文件。检查记录见 `review_receipt.json`；科学复核仍需团队成员验收，agent复核不等于人工盲评。
+
+模型原始数组与完整日志保留于服务器 `/data/disk1/home/kgliang033/runs/locality_intervention_20261025_v1`，本地镜像为 `/Users/kaigeliang/course/y3/cv/outputs/locality_intervention_20261025_v1`。Git仅存协议、SHA、compact数字和自制结果图，不含原始数据、模型权重或全部向量。分析新增0次encoder调用：
+
+```sh
+python scripts/research/evaluate_locality_intervention.py --results /path/results --inputs research/outputs/locality_intervention_v1/input_receipt.json --protocol research/outputs/locality_intervention_v1/execution_protocol.json --output /new/evaluation
+python scripts/research/audit_locality_intervention.py --results /path/results --evaluation /new/evaluation/evaluation.json --inputs research/outputs/locality_intervention_v1/input_receipt.json --protocol research/outputs/locality_intervention_v1/execution_protocol.json --output /new/numeric_audit.json
+python scripts/research/plot_locality_intervention.py --evaluation /new/evaluation/evaluation.json --output /new/response_ratios.png
+```
