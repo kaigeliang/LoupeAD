@@ -425,7 +425,11 @@ ShuffledPair按class/image ID排序，使用独立固定seed20261025的显式PCG
 
 按完整50图、每图3,136个有效中心估算，每类context+center float32 payload约1.204GB（不含额外数组）；单类全LOIO的context点积约37.0万亿MAC，六类约222.1万亿MAC，尚不含其他控制、I/O与评价。实际已知组排除可能降低计算数。这是解析计算量，**不是实测耗时或GPU小时**；查询只为报警见证cell分块检索并可跨HF seeds复用，不分配全query×bank矩阵。
 
-下一步normal-only接口检查拟限六类：每类按fit ID排序取前2张作query、接着2张作donor；每query在四tile各取`row,col∈{2,11,20,29}`共64中心，总768查询中心。只检验坐标、环覆盖、donor/center同一位置、原图排除、ties、打乱配对与缺失回退；不拟合q95或产出方法成绩，不代表完整50图库资格通过。固定单CPU线程、峰值RSS≤2GiB、30分钟硬停止，先保存源码/输入清单；超额停止而不静默扩容。完整LOIO与测试检索另按实测成本排资源；不把大型dense检索称为轻量CPU检查。本轮交付设计与资产核查，真实预测、方法收益和跨数据集确认均为NOT_RUN。
+**正常CPU接口检查已完成。** [执行前协议](../research/outputs/context_normal_v1/cpu_interface/protocol.json)（SHA256 `6d84f4d9…`）固定六类每类按fit ID排序前2张作query、接着2张作donor；每query四tile各取`row,col∈{2,11,20,29}`共64中心，总768。24张normal H的file/payload SHA均复核，执行源码及输入在运行前提交封存。采用1200秒producer +600秒独立审核的合计1800秒上限，实际Linux单线程、2GiB address-space/RSS限制；没有自动重试。
+
+[运行回执](../research/outputs/context_normal_v1/cpu_interface/output/receipt.json)和[独立审核](../research/outputs/context_normal_v1/cpu_interface/independent_audit.json)均PASS：768查询×3新臂=2,304条、4,608个donor身份/同位置中心配对、全部300fit置换及native/canvas坐标一致，最大距离误差0。producer 25.573秒、审核9.015秒，合计34.589秒；producer峰RSS187,162,624B（约178.5MiB），审核133,787,648B，所有实际线程观测为1。数值实现明确float32 sector mean → float64 norm/division → float32 descriptor，再用float32 GEMM；两实现独立描述与选择逻辑，但共享NumPy GEMM原语。
+
+这是真实正常H与坐标/检索接口资格，**不是方法GO或完整50图库资格**。真实HF maps、异常特征、q95拟合、完整测试预测、encoder/GPU均0；HF witness映射、空集合回退和最终gate只做合成回归，不能冒充已验证真实误报收益。完整原始运行/审计日志与launcher保存在`cache/context_normal_cpu_interface_20261025_v1/`及远端`/data/disk1/home/kgliang033/runs/context_normal_cpu_interface_20261025_v1/`；本节只链接一份可移植数值证据，不新增并列阶段文档。完整LOIO与测试检索仍须独立明确资源预算，真实方法收益与跨数据集确认保持NOT_RUN。
 
 ### 5.3 后续机制实验的设计约束
 

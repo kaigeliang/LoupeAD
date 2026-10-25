@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。64图局部响应诊断维持NO_GO；本轮设计ContextNormal-v1，以正常图的周围—中心对应验证报警，并保留同容量中心匹配与打乱配对对照。方法尚未运行；完整测试特征、坐标检查、源码和运行预算待冻结。未改MVTec流水线、EA暂停状态或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-25。ContextNormal正常CPU接口与独立复算PASS（24图、768查询、误差0）；四臂runner与缺失H导出流程正在CPU回归/来源链复核。没有完整拟合、测试预测或GPU运行；64图旧诊断维持NO_GO。未改MVTec流水线、EA暂停状态或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 正常结构与缺陷上下文 / 本线程，独立agent设计复核 | DESIGN_ONLY / NOT_RUN：ContextNormal-v1单一候选；50 fit图转为显式支持库，先周围检索再核对同位置中心；缺失/无支持保留HF | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：先做极小normal-only CPU接口资格检查；完整测试/扰动H特征缺失，映射/runner/预算未冻结，不运行真实预测或GPU。新候选不改判旧pixel-supported/top-only负结果 |
+| 正常结构与缺陷上下文 / 本线程，独立agent复核 | NORMAL_CPU_INTERFACE_PASS：24正常图、768查询/2,304臂/4,608对应独立一致，合计约35秒；不是方法GO | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：四臂runner/导出流程收尾；完整测试/扰动H特征缺失，完整拟合/预测与GPU均未运行。用户本轮明确禁止GPU；不改判旧pixel-supported/top-only负结果 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
 | B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
