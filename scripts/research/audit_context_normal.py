@@ -269,7 +269,7 @@ def validate_population(p, bundle, plan, known):
                         [[2, x] for x in (-1, 0, 1, 2)], [[y, -2] for y in (-1, 0, 1, 2)]]
     require(p['sector_offsets'] == expected_sectors, 'Frozen context sectors changed')
     require(p['numeric']['comparison_atol'] == 2e-6 and p['numeric']['coordinate_atol'] == 1e-9, 'Tolerance changed')
-    require(p['numeric'].get('q_chunk', 32) == 32, 'GEMM query chunk changed')
+    require(p['numeric']['query_chunk'] == 32, 'GEMM query chunk changed')
     limits = p['resources']
     require(limits['threads'] == 1 and 0 < limits['max_wall_seconds'] <= 1200 and
             limits['max_rss_bytes'] <= 2 * 1024**3 and limits['independent_audit_max_seconds'] <= 600 and
@@ -356,7 +356,9 @@ def audit_preflight(protocol_path, expected_protocol_sha, result_root, output):
     receipt = read(result_root/'receipt.json')
     require(receipt['status'] == 'PASS_NORMAL_CPU_INTERFACE_ONLY' and receipt['protocol_sha256'] == expected_protocol_sha, 'Producer receipt/protocol mismatch')
     require(receipt['q95_fitted'] is False and receipt['candidate_predictions'] is False and
-            all(receipt[k] == 0 for k in ('anomaly_features_read', 'new_encoder_forwards', 'new_gpu_jobs')), 'Forbidden producer work')
+            all(receipt[k] == 0 for k in ('anomaly_features_read', 'new_encoder_forwards', 'new_gpu_jobs', 'real_hf_maps_read')), 'Forbidden producer work')
+    require(receipt['real_checks'] == ['normal_H_payloads', '768fixednormalcenter_matches', 'normal_token_coordinates'] and
+            receipt['synthetic_only_checks'] == ['HF_witness_mapping', 'binary_veto_gate'], 'Interface qualification scope changed')
     require(receipt['query_records'] == 768 and receipt['arm_records'] == 2304 and receipt['selected_normal_files'] == 24, 'Producer population mismatch')
     require(0 <= receipt['elapsed_seconds'] <= p['resources']['max_wall_seconds'], 'Producer wall budget exceeded')
     budget = Budget(receipt['elapsed_seconds'], min(600, p['resources']['independent_audit_max_seconds']))
@@ -370,7 +372,7 @@ def audit_preflight(protocol_path, expected_protocol_sha, result_root, output):
     result = dict(status='FAILED_INDEPENDENT_NORMAL_CPU_AUDIT', protocol_sha256=expected_protocol_sha,
                   auditor_sha256=sha(__file__), producer_receipt_sha256=sha(result_root/'receipt.json'),
                   normal_only=True, anomaly_features_read=0, q95_fitted=False, candidate_predictions=False,
-                  new_encoder_forwards=0, new_gpu_jobs=0)
+                  new_encoder_forwards=0, new_gpu_jobs=0, real_hf_maps_read=0)
     try:
         budget.check('startup')
         required_meta = {'plan', 'bundle', 'token_geometry', 'recipe_H', 'export_receipt', 'geometry_source', 'design'}
@@ -458,6 +460,7 @@ def audit_preflight(protocol_path, expected_protocol_sha, result_root, output):
                       max_abs_distance_error=max_error, distance_atol=2e-6, coordinate_atol=1e-9,
                       source_sha256=verified, output_sha256=receipt['output_sha256'],
                       limitations=['Only 24 normal H arrays and 768 fixed query centers; not full50-fit calibration or test evaluation.',
+                                   'Real HF witness mapping and veto decisions are not exercised by this normal-feature interface audit.',
                                    'Independent formulas and reductions; shared NumPy float32 GEMM primitive and frozen precision.',
                                    'Unknown source groups remain unknown; two different IDs do not prove independence.'])
     except Exception as exc:
