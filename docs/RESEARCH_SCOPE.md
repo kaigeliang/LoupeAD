@@ -421,7 +421,7 @@ ShuffledPair按class/image ID排序，使用独立固定seed20261025的显式PCG
 
 **与已有工作的边界。** [PNI，ICCV 2023](https://openaccess.thecvf.com/content/ICCV2023/html/Bae_PNI__Industrial_Anomaly_Detection_using_Position_and_Neighborhood_Information_ICCV_2023_paper.html)的[arXiv v3 §3.2式(7)](https://arxiv.org/html/2211.12634v3)已明确排除中心feature，利用邻域MLP预测正常中心的coreset类别，再以邻域/位置先验筛选匹配。因此“排除中心、用周围判断正常中心”也不是空白。此次定向核查另读[RegAD §4.1–4.3](https://arxiv.org/html/2207.07361)的正常参考配准与位置Gaussian、[WinCLIP+ §4.3式(4)](https://arxiv.org/html/2303.14814)的多尺度正常reference检索、[UniAD §3.2–3.3](https://arxiv.org/html/2206.03687)的neighbor-masked正常特征重建；实际阅读/代码核验边界见[准备回执](../research/outputs/cvpr_feasibility_v1/context_normal_preparation.json)，未运行作者实现或完成穷尽novelty search。§4列出的RAID、CostFilter-AD等也覆盖对应/匹配约束。本设计暂可测试的区别是显式normal对应、无新网络训练、报警撤销记录和全部小缺陷保护，**这些组合尚未构成已核验的创新性**。同一图库中仅缩小NN候选集合时最小距离只会不减，不能单凭“更严格匹配”解释降误报；本候选的实际变化还包括额外fit-normal支持和正常兼容性阈值，必须由上述控制拆开。
 
-**执行缺口。** [资产检查](../research/outputs/cvpr_feasibility_v1/context_normal_preparation.json)在kliang-server确认正常H/L bundle的元数据哈希、1,342个声明数组存在及总计14.697GB，覆盖300 fit、300 threshold和71 reference；本轮没有重新hash全部向量payload。它支持准备对应检索，但没有clean test或stress H/L条目。完整测试/扰动H特征、见证位置投影的端点一致性、拟合与部署耗时、冻结runner和完整manifest仍须另行落实。现有heatmap/最近邻距离不足以恢复原token或对应索引；compact blob只有peak/bbox，没有完整阳性像素集合，须从冻结原maps重建见证位置，不能用bbox填充近似。
+**执行缺口。** [资产检查](../research/outputs/cvpr_feasibility_v1/context_normal_preparation.json)在kliang-server确认正常H/L bundle的元数据哈希、1,342个声明数组存在及总计14.697GB，覆盖300 fit、300 threshold和71 reference；本轮没有重新hash全部向量payload。它支持准备对应检索，但没有clean test或stress H/L条目。本轮已冻结四臂runner、完整测试导出manifest及评价接口，并通过真实正常坐标与合成见证投影检查；完整测试/扰动H特征、真实HF见证投影、完整拟合与部署耗时仍未取得。现有heatmap/最近邻距离不足以恢复原token或对应索引；compact blob只有peak/bbox，没有完整阳性像素集合，须从冻结原maps重建见证位置，不能用bbox填充近似。
 
 按完整50图、每图3,136个有效中心估算，每类context+center float32 payload约1.204GB（不含额外数组）；单类全LOIO的context点积约37.0万亿MAC，六类约222.1万亿MAC，尚不含其他控制、I/O与评价。实际已知组排除可能降低计算数。这是解析计算量，**不是实测耗时或GPU小时**；查询只为报警见证cell分块检索并可跨HF seeds复用，不分配全query×bank矩阵。
 
@@ -430,6 +430,35 @@ ShuffledPair按class/image ID排序，使用独立固定seed20261025的显式PCG
 [运行回执](../research/outputs/context_normal_v1/cpu_interface/output/receipt.json)和[独立审核](../research/outputs/context_normal_v1/cpu_interface/independent_audit.json)均PASS：768查询×3新臂=2,304条、4,608个donor身份/同位置中心配对、全部300fit置换及native/canvas坐标一致，最大距离误差0。producer 25.573秒、审核9.015秒，合计34.589秒；producer峰RSS187,162,624B（约178.5MiB），审核133,787,648B，所有实际线程观测为1。数值实现明确float32 sector mean → float64 norm/division → float32 descriptor，再用float32 GEMM；两实现独立描述与选择逻辑，但共享NumPy GEMM原语。
 
 这是真实正常H与坐标/检索接口资格，**不是方法GO或完整50图库资格**。真实HF maps、异常特征、q95拟合、完整测试预测、encoder/GPU均0；HF witness映射、空集合回退和最终gate只做合成回归，不能冒充已验证真实误报收益。完整原始运行/审计日志与launcher保存在`cache/context_normal_cpu_interface_20261025_v1/`及远端`/data/disk1/home/kgliang033/runs/context_normal_cpu_interface_20261025_v1/`；本节只链接一份可移植数值证据，不新增并列阶段文档。完整LOIO与测试检索仍须独立明确资源预算，真实方法收益与跨数据集确认保持NOT_RUN。
+
+**四臂执行准备已封存，完整实验仍NOT_RUN。** [实验协议](../research/outputs/context_normal_v1/experiment_protocol.json)的SHA256为`0ecdd1e6d6cb1dc250e6951c2624ca08e8c3a1fc9c17650ec897c5c1e3fb1d2f`，在计划检查前提交；绑定76份baseline元数据、1,260个fit/test RGB身份、正常bundle、源码与旧像素阈值。当前GPU授权为false；[fit](../research/outputs/context_normal_v1/fit_execution_template.json)与[predict](../research/outputs/context_normal_v1/predict_execution_template.json)执行模板均disabled、完整运行的wall/RSS预算留空，不能用接口检查的35秒推算全库耗时。
+
+| 入口与阶段 | 已做的CPU检查 / 下一阶段条件 |
+|---|---|
+| [run_context_normal.py](../scripts/research/run_context_normal.py) `plan → fit → predict` | [plan回执](../research/outputs/context_normal_v1/runner_plan/receipt.json)为PREPARED_NOT_RUN：960原图×4condition×3seed×4arm=46,080决策。fit仅300正常fit图，逐组排除；predict必须完整测试H、完整fit回执及单独封存的CPU执行预算。没有缺失feature兜底重编码；缺完整输入即停止。正常内容不支持或几何不完整则按方法保留HF |
+| [export_context_normal_features.py](../scripts/research/export_context_normal_features.py) `plan → preflight → parity → export` | [plan回执](../research/outputs/context_normal_v1/export_plan/receipt.json)为PLAN_COMPLETE_NOT_PREFLIGHT。全部960测试ID×4condition，共3,840个`[4,32,32,384]` float32 H数组；payload 24,159,191,040B，含NPY头24,159,682,560B，另加元数据。未来测试15,360视图，加12正常图的48视图数值parity，共15,408次编码；三seed复用，不训练backbone。此次未做完整RGB变换preflight，更未启动encoder |
+| [evaluate_context_normal.py](../scripts/research/evaluate_context_normal.py) `--check-seal / --run [--bootstrap]` | 先验全部决策、HF不变、witness/V代数、匹配及feature来源，再读取GT。输出图像FP/FN、small/only-small、组件hit/coverage、raw/gated背景pixel FPR及旧242/64/全small交叉。`--bootstrap`显式开启预定2,000次配对重采样；未算CI时机制状态为NOT_ASSESSED_CI_STAGE_REQUIRED，不以point screen代替机制通过 |
+
+runner在读取真实测试前验证`PREFLIGHT_PASS → PASS_PARITY → EXPORT_COMPLETE → bundle`来源链，正常数值parity固定每类前2张fit、atol2e-5/rtol0，export runtime必须与通过parity的runtime相同。fit/predict目录保存执行文件原字节及哈希，包括资源限制和三条导出回执路径/hash；评价器验证封存文件，但不再次重放外部导出回执链、不重新遍历32GB原heatmap，仅核对producer/map身份、旧HF分数及既有GT组件侧车。这是独立评价的具体边界，不能写成原maps已独立重建。
+
+[准备检查回执](../research/outputs/context_normal_v1/preparation_receipt.json)记录64项CPU合成回归与独立源码/配置复核。包括空像素报警、重叠tile与边界、同组排除、固定shuffle、来源链不一致拒绝、阈值ties、撤销TP仍判NO_GO、背景像素计数与小组件损失。正常H接口PASS与这些合成回归合起来仍不能证明降低真实误报或保护未知小缺陷。
+
+安全复查仅执行元数据计划；在仓库根、具备NumPy的Python环境运行，输出目录须不存在：
+
+```sh
+python -B scripts/research/run_context_normal.py --stage plan \
+  --protocol research/outputs/context_normal_v1/experiment_protocol.json \
+  --protocol-sha256 0ecdd1e6d6cb1dc250e6951c2624ca08e8c3a1fc9c17650ec897c5c1e3fb1d2f \
+  --baseline-root research/outputs/p3_crop_boundary_v1/evidence/crop6_v1 \
+  --output /tmp/context-normal-runner-plan-recheck
+python -B scripts/research/export_context_normal_features.py --stage plan \
+  --protocol research/outputs/context_normal_v1/experiment_protocol.json \
+  --protocol-sha256 0ecdd1e6d6cb1dc250e6951c2624ca08e8c3a1fc9c17650ec897c5c1e3fb1d2f \
+  --repo-root . --source-root /mnt/data/kaigeliang/p3_native_crop6_v1_20261023 \
+  --output /tmp/context-normal-export-plan-recheck
+```
+
+下一次真正执行前须在选定主机上让原RGB/权重/maps与正常bundle可访问并复核hash（目前分别在TAI与kliang-server），完成全量CPU导出preflight，再依据当时明确的运行范围封存CPU/GPU资源。当前协议禁止GPU阶段；未来若授权GPU，创建新的执行协议副本并重做同SHA的plan/preflight/parity链，不回写本轮封存文件、不复用旧协议回执冒充新链。本轮完整fit、测试预测、真实评价和跨数据集确认均NOT_RUN。
 
 ### 5.3 后续机制实验的设计约束
 
