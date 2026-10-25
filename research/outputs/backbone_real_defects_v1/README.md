@@ -16,6 +16,10 @@
 
 ## 运行与复算
 
+已完成的证据：[CPU preflight](preflight.json)、[输入manifest](manifest.json)、[V2启动回执](launch_dinov2.json)、[V2推理回执](dinov2_receipt.json)、[保存产物CPU复核](dinov2_artifact_audit.json)。源码冻结`2fd880a`，V2共1098forward、181.39秒，其中encoder段30.65秒、1NN段50.52秒；峰值allocated269.29MiB/reserved288MiB。三类各一张查询与历史特征逐元素最大差为0，CPU/GPU cosine最大差7.16e−7；811文件哈希、4860组score/map-max、18组正常阈值复核通过，分数与map-max重算差0。该复核由同一agent以单独公式完成，不是独立人审。这里只完成对照臂，不构成两模型结果或方法有效证据；尚未读GT做本轮指标。
+
+[V3环境回执](environment_dinov3.json)只确认隔离依赖和CPU接口；未加载权重、未forward。初次CPU探针误以为library默认register数为4，实际为0；改用明确S16目标配置检查通过。冻结推理代码本就检查实际加载配置为4，未为此修改实验源码。获权后仍须核验官方config与完整加载信息，不把环境准备称为V3模型验收。
+
 入口：[run_backbone_real_defects.py](../../../scripts/research/run_backbone_real_defects.py)。阶段 `prepare` 仅做 CPU身份/解码/角色检查；`infer` 不读取GT内容；`evaluate` 必须先验证两个模型的完整回执与预测哈希才读取GT。每次输出目录不可覆盖、不可自动恢复失败运行。
 
 本轮服务器根目录 `/data/disk1/home/kgliang033/runs/backbone_real_defects_20261026_v1`，其中 `source/` 为冻结源码，`artifacts/` 为 manifest、评分网格和运行回执。资产根 `/data/disk1/home/kgliang033/projects/aiaa3201`；数据为 `data/visa_course/raw`。仅使用kliang-server的A6000，用户明确允许共享占用卡，不操作其他进程。每模型最多1098次forward/1800秒，两模型共2196次/3600秒，零训练；共享时序不能声称isolated效率。源文件/权重/输入变化或数值parity失败立即停止并保留失败回执。
@@ -28,10 +32,14 @@ RUN=/data/disk1/home/kgliang033/runs/backbone_real_defects_20261026_v1/artifacts
 $PY scripts/research/run_backbone_real_defects.py prepare --output "$RUN" --data "$ASSETS/data/visa_course/raw"
 $PY scripts/research/run_backbone_real_defects.py infer --model dinov2 --assets "$ASSETS" --output "$RUN" --data "$ASSETS/data/visa_course/raw"
 # V3需要已获授权的官方 config.json/model.safetensors 目录和固定Transformers依赖
+export PYTHONPATH=/data/disk1/home/kgliang033/runs/backbone_real_defects_20261026_v1/deps
 $PY scripts/research/run_backbone_real_defects.py infer --model dinov3 --weights /absolute/path/to/authorized_official_hf_snapshot --assets "$ASSETS" --output "$RUN" --data "$ASSETS/data/visa_course/raw"
 $PY scripts/research/run_backbone_real_defects.py evaluate --output "$RUN" --data "$ASSETS/data/visa_course/raw"
+$PY scripts/research/verify_backbone_artifacts.py --run "$RUN" --model dinov3
 ```
 
 V2每类首张查询与历史 common448 特征逐元素比较，另做 GPU cosine 与 NumPy精确计算比较（容差2e−5）；推理后验证权重不变。保留逐seed/class/head分数、正常阈值、逐图FP/FN和原图组件覆盖。结果需另一个人复核后才能集成；同一agent的测试/公式复核不能冒充独立审查。
+
+本轮验证另运行3项既有正常顺序阈值/像素ranking oracle/零FPR完美定位回归测试，全部通过。已移除本轮一次性测试副本及pytest缓存；保留运行源码、网格、日志和回执。复核器为两臂可复用入口，原有基线/报告/其他worktree未作清理。
 
 来源阅读范围：官方 [DINOv3 model card](https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m)、[官方实现说明](https://github.com/facebookresearch/dinov3)、HF公开模型metadata（读取2026-10-26）；仅用于模型身份与接口核验，不表示复现论文指标或全文审读。旧 ContextNormal/局部注意力、RHPM/RDR/DPM和其他负结果不在本轮修改范围内。
