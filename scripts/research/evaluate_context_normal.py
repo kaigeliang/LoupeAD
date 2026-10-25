@@ -98,12 +98,35 @@ def check_artifacts(root, bindings):
 def execution_profile(root, bindings, protocol_sha, stage):
     require('execution.json' in bindings, 'Missing sealed execution profile')
     e = read(safe_file(root, 'execution.json'))
-    require(e.get('schema') == 'context-normal-cpu-execution-v1' and
-            e.get('protocol_sha256') == protocol_sha and e.get('authorized') is True and
-            e.get('stage') == stage and e.get('device') == 'cpu' and e.get('threads') == 1,
+    cpu = e.get('schema') == 'context-normal-cpu-execution-v1' and e.get('device') == 'cpu' and e.get('threads') == 1
+    cuda_fit = e.get('schema') == 'context-normal-cuda-execution-v1' and e.get('device') == 'cuda:0' and stage == 'fit'
+    require((cpu or cuda_fit) and e.get('protocol_sha256') == protocol_sha and
+            e.get('authorized') is True and e.get('stage') == stage,
             'Execution profile scope mismatch')
     require(all(type(e.get(k)) is int and e[k] > 0 for k in ('max_wall_seconds','max_rss_bytes')),
             'Execution resource limits missing')
+    if cuda_fit:
+        require(type(e.get('max_gpu_reserved_bytes')) is int and e['max_gpu_reserved_bytes'] > 0,
+                'CUDA resource limit missing')
+        pin = e.get('qualification_receipt', {})
+        require(set(pin) == {'path', 'sha256'} and Path(pin['path']).is_absolute(), 'CUDA qualification lineage missing')
+        qp = Path(pin['path'])
+        require(sha(qp) == pin['sha256'], 'CUDA qualification receipt SHA mismatch')
+        q, fit_receipt = read(qp), read(Path(root)/'receipt.json')
+        runtime = e.get('runtime')
+        require(isinstance(runtime, dict) and set(runtime) ==
+                {'torch','cuda','numpy','gpu','gpu_uuid','tf32','cpu_blas_threads'} and
+                all(isinstance(runtime[k], str) and runtime[k] for k in ('torch','cuda','numpy','gpu','gpu_uuid')) and
+                runtime['tf32'] is False and runtime['cpu_blas_threads'] == 1, 'CUDA runtime identity missing')
+        require(q.get('status') == 'CUDA_QUALIFICATION_PASS' and q.get('protocol_sha256') == protocol_sha
+                and q.get('source_sha256') == e.get('source_sha256') == fit_receipt.get('source_sha256')
+                and q.get('runtime') == e.get('runtime') == fit_receipt.get('runtime'), 'CUDA qualification lineage mismatch')
+        require(set(e.get('source_sha256', {})) == {'context_normal_gpu.py', 'run_context_normal_gpu.py'}, 'CUDA source scope')
+        for value in e['source_sha256'].values(): digest(value)
+        check_artifacts(qp.parent, q['artifacts'])
+        require(q['feature_sha256'] == fit_receipt['feature_sha256'], 'CUDA qualification feature identity')
+        require(q.get('GT_read') is False and q.get('test_features_read') is False
+                and q.get('new_encoder_forwards') == 0, 'CUDA qualification scope')
     if stage == 'predict':
         for name in ('export_receipt','parity_receipt','export_preflight_receipt'):
             pin = e.get(name)
@@ -260,14 +283,29 @@ def check_decision_group(rows, baseline, support, feature_sha):
     return result
 
 
-def authenticate_predictions(protocol_path, protocol_sha, prediction_root, fit_root, test_bundle, baseline_root):
+def evaluator_identity(protocol, protocol_sha, amendment_path=None, amendment_sha=None):
+    actual = sha(__file__)
+    if amendment_path is None:
+        require(amendment_sha is None and protocol['evaluation_source_sha256'] == actual, 'Frozen evaluator source changed')
+        return None
+    require(amendment_sha and sha(amendment_path) == amendment_sha, 'Evaluator amendment SHA mismatch')
+    a = read(amendment_path)
+    require(a.get('schema') == 'context-normal-evaluator-amendment-v1' and
+            a.get('protocol_sha256') == protocol_sha and a.get('prior_evaluator_sha256') == protocol['evaluation_source_sha256']
+            and a.get('effective_evaluator_sha256') == actual and
+            a.get('scope') == 'qualified_cuda_fit_lineage_only', 'Evaluator amendment scope/identity')
+    return amendment_sha
+
+
+def authenticate_predictions(protocol_path, protocol_sha, prediction_root, fit_root, test_bundle, baseline_root,
+                             amendment_path=None, amendment_sha=None):
     """Complete GT-free seal/coverage/evidence validation before legacy GT access."""
     require(sha(protocol_path)==protocol_sha, 'Experiment protocol hash')
     p=read(protocol_path)
     require(p['schema']=='context-normal-experiment-v1' and tuple(p['arms'])==ARMS and
             tuple(p['scope']['classes'])==CLASSES and tuple(p['scope']['seeds'])==SEEDS and tuple(p['scope']['conditions'])==CONDITIONS, 'Fixed experiment scope')
     require(p['scope']['test_image_count']==960 and p['scope']['normal_fit_per_class']==50, 'Fixed cohort size')
-    require(p['evaluation_source_sha256']==sha(__file__), 'Frozen evaluator source changed')
+    evaluator_identity(p, protocol_sha, amendment_path, amendment_sha)
     require(p['evaluation_reader_sha256']==sha(Path(legacy.__file__)) and p['evaluation_sidecar_protocol_sha256']==legacy.PROTOCOL_SHA256, 'Frozen evaluator/sidecar identity')
     for name,value in p['runner_source_sha256'].items():
         require(Path(name).name==name and sha(Path(__file__).with_name(name))==value, 'Frozen runner source changed')
@@ -495,13 +533,15 @@ def mechanism_status(result,intervals,conditions=CONDITIONS):
 def evaluate(args):
     start=time.monotonic()
     require(not args.output.exists(),'Never overwrite evaluation output')
-    sealed=authenticate_predictions(args.protocol,args.protocol_sha256,args.predictions,args.fit_root,args.test_bundle,args.baseline_root)
+    amendment_path, amendment_sha = getattr(args, 'source_amendment', None), getattr(args, 'source_amendment_sha256', None)
+    sealed=authenticate_predictions(args.protocol,args.protocol_sha256,args.predictions,args.fit_root,args.test_bundle,args.baseline_root,
+                                    amendment_path, amendment_sha)
     # No GT-reader call can precede successful completion of the entire seal.
     if args.check_seal:
         args.output.mkdir(parents=True)
         legacy.write_json(args.output/'receipt.json',dict(status='GT_FREE_PREDICTION_SEAL_VERIFIED',protocol_sha256=args.protocol_sha256,
             prediction_receipt_sha256=sealed['receipt_sha256'],decisions_verified=46080,GT_read=False,
-            raw_hf_maps_recomputed=False,method_evaluated=False))
+            raw_hf_maps_recomputed=False,method_evaluated=False, evaluator_amendment_sha256=amendment_sha))
         return
     observations,prior242,prior64,verified=legacy_after_seal(args.repo_root,sealed)
     result=evaluate_counts(observations,prior242,prior64)
@@ -526,7 +566,8 @@ def evaluate(args):
     legacy.write_json(args.output/'mechanism.json',mechanism)
     if intervals is not None: legacy.write_json(args.output/'bootstrap.json',intervals)
     legacy.write_json(args.output/'receipt.json',dict(status='EVALUATED_POST_SEAL',protocol_sha256=args.protocol_sha256,
-        evaluator_sha256=sha(__file__),legacy_reader_sha256=sha(legacy.__file__),prediction_receipt_sha256=sealed['receipt_sha256'],
+        evaluator_sha256=sha(__file__), evaluator_amendment_sha256=amendment_sha,
+        legacy_reader_sha256=sha(legacy.__file__),prediction_receipt_sha256=sealed['receipt_sha256'],
         prediction_artifacts_sha256=sealed['receipt']['artifacts'],decisions_verified=46080,observations=11520,
         export_receipt_chain_replayed_by_evaluator=False,
         export_lineage='Producer verified the full chain; exact execution profile with receipt pins is retained as a hashed prediction artifact.',
@@ -544,6 +585,8 @@ def main():
     for name in ('protocol','predictions','fit-root','test-bundle','baseline-root','repo-root','output'):
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--protocol-sha256',required=True)
+    p.add_argument('--source-amendment',type=Path)
+    p.add_argument('--source-amendment-sha256')
     mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--check-seal',action='store_true');mode.add_argument('--run',action='store_true')
     p.add_argument('--bootstrap',action='store_true')
     args=p.parse_args();require(not args.bootstrap or args.run,'--bootstrap requires explicit --run')

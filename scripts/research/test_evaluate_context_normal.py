@@ -66,6 +66,67 @@ def matched_record(R=.25, C=.25, arm='ContextNormal'):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_evaluator_amendment_pins_old_and_new_source_without_rewriting_protocol(self):
+        protocol = {'evaluation_source_sha256':'a'*64}
+        with self.assertRaisesRegex(ValueError,'Frozen evaluator'):
+            ev.evaluator_identity(protocol, 'b'*64)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)/'amendment.json'
+            a = dict(schema='context-normal-evaluator-amendment-v1', protocol_sha256='b'*64,
+                     prior_evaluator_sha256='a'*64, effective_evaluator_sha256=ev.sha(ev.__file__),
+                     scope='qualified_cuda_fit_lineage_only')
+            p.write_text(json.dumps(a)); digest = ev.sha(p)
+            self.assertEqual(ev.evaluator_identity(protocol, 'b'*64, p, digest), digest)
+            with self.assertRaisesRegex(ValueError,'scope/identity'):
+                ev.evaluator_identity(protocol, 'c'*64, p, digest)
+            a['effective_evaluator_sha256']='d'*64; p.write_text(json.dumps(a))
+            with self.assertRaisesRegex(ValueError,'SHA mismatch'):
+                ev.evaluator_identity(protocol, 'b'*64, p, digest)
+            with self.assertRaisesRegex(ValueError,'scope/identity'):
+                ev.evaluator_identity(protocol, 'b'*64, p, ev.sha(p))
+
+    def test_cuda_fit_requires_qualified_same_source_runtime_and_features(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); qualification = root/'qualification'; qualification.mkdir()
+            (qualification/'parity.json').write_text('{"status":"PASS"}')
+            sources = {'context_normal_gpu.py':'b'*64, 'run_context_normal_gpu.py':'c'*64}
+            runtime = dict(torch='test', cuda='test', numpy='test', gpu='test', gpu_uuid='test', tf32=False, cpu_blas_threads=1)
+            shared = dict(source_sha256=sources, runtime=runtime, feature_sha256={'normal':'d'*64})
+            q = dict(status='CUDA_QUALIFICATION_PASS', protocol_sha256='a'*64, **shared,
+                     GT_read=False, test_features_read=False, new_encoder_forwards=0,
+                     artifacts={'parity.json':ev.sha(qualification/'parity.json')})
+            qp = qualification/'receipt.json'; qp.write_text(json.dumps(q))
+            (root/'receipt.json').write_text(json.dumps(shared))
+            e = dict(schema='context-normal-cuda-execution-v1', protocol_sha256='a'*64,
+                     authorized=True, stage='fit', device='cuda:0', max_wall_seconds=60,
+                     max_rss_bytes=1024, max_gpu_reserved_bytes=1024, source_sha256=sources,
+                     runtime=shared['runtime'], qualification_receipt={'path':str(qp),'sha256':ev.sha(qp)})
+            p = root/'execution.json'; p.write_text(json.dumps(e)); bindings={'execution.json':ev.sha(p)}
+            self.assertEqual(ev.execution_profile(root, bindings, 'a'*64, 'fit'), e)
+            with self.assertRaisesRegex(ValueError,'scope'):
+                ev.execution_profile(root, bindings, 'a'*64, 'predict')
+            e['runtime']=dict(runtime, torch='different'); p.write_text(json.dumps(e))
+            with self.assertRaisesRegex(ValueError,'lineage'):
+                ev.execution_profile(root, bindings, 'a'*64, 'fit')
+            e['runtime']=shared['runtime']; p.write_text(json.dumps(e))
+            for field in ('feature_sha256', 'source_sha256'):
+                wrong = copy.deepcopy(shared); wrong[field] = {'wrong':'e'*64}
+                (root/'receipt.json').write_text(json.dumps(wrong))
+                with self.assertRaisesRegex(ValueError,'identity|lineage'):
+                    ev.execution_profile(root, bindings, 'a'*64, 'fit')
+            (root/'receipt.json').write_text(json.dumps(shared))
+            q.pop('runtime'); e.pop('runtime'); shared.pop('runtime')
+            qp.write_text(json.dumps(q)); e['qualification_receipt']['sha256'] = ev.sha(qp)
+            p.write_text(json.dumps(e)); (root/'receipt.json').write_text(json.dumps(shared))
+            with self.assertRaisesRegex(ValueError,'runtime'):
+                ev.execution_profile(root, bindings, 'a'*64, 'fit')
+            q['runtime']=e['runtime']=shared['runtime']=runtime
+            qp.write_text(json.dumps(q)); e['qualification_receipt']['sha256']=ev.sha(qp)
+            p.write_text(json.dumps(e)); (root/'receipt.json').write_text(json.dumps(shared))
+            (qualification/'parity.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError,'SHA mismatch'):
+                ev.execution_profile(root, bindings, 'a'*64, 'fit')
+
     def test_execution_profile_requires_authorized_scope_and_lineage(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/'execution.json'

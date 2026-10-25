@@ -477,11 +477,15 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 独立复核已重算300正常图的跨主机身份、3840测试条件、12parity、36条计时与预算公式。此审核只重算已取回metadata/认证回执，不声称再次读取远端全部RGB/H。原始结果在两机的`context_normal_full_preflight_20261025_v1/`新目录与本地`cache/context_normal_full_preflight_20261025_v1/`；Git保留可移植压缩记录，解压原字节SHA见[映射](../research/outputs/context_normal_v1/full_cpu_preflight/portable_artifacts.json)。源包、CPU环境与12-H副本供复现保留，本轮临时传输副本清理后不另建状态文档。
 
-**完整正常库拟合已启动，尚未验收。** 用户于2026-10-25明确要求按上述预算启动，并允许GPU。[新执行文件](../research/outputs/context_normal_v1/full_fit/execution.json)单独置authorized=true（SHA `bfa4a8fe…`），保留原停用预算和科学协议；独立审核确认只有权限/说明改变，数据、方法与资源均未变。冻结runner仅支持NumPy CPU，因此本任务继续CPU执行；GPU许可不被扩大为另开encoder、测试导出或换算法。
+**CPU完整拟合启动记录（后续GPU迁移见下）。** 用户于2026-10-25明确要求按上述预算启动，并允许GPU。[新执行文件](../research/outputs/context_normal_v1/full_fit/execution.json)单独置authorized=true（SHA `bfa4a8fe…`），保留原停用预算和科学协议；独立审核确认只有权限/说明改变，数据、方法与资源均未变。当时冻结runner仅支持NumPy CPU，启动沿用了CPU预算；后续用户明确要求GPU加速，新增执行后端而不修改该冻结版本。
 
 [启动回执](../research/outputs/context_normal_v1/full_fit/launch.json)：北京时间2026-10-25 15:44在kgliang-server启动，wrapper PID 1019403、worker PID 1019404；单线程/nice10、4GiB RSS/6GiB地址空间，36h停止预算对应北京时间2026-10-27 03:44（不是承诺完成时间），不自动重试。启动前重新核验76份元数据与300份H文件共1.887GB，内存/磁盘通过门槛、无重复fit任务。[进程核验](../research/outputs/context_normal_v1/full_fit/startup_verification.json)确认UID/命令、实际1线程、nice10、CUDA_VISIBLE_DEVICES为空、执行文件原字节封存；首个观测CPU已累计约54秒、RSS约1.18GiB，无failure回执或日志报错。完整类别/q95结果尚未完成，不能将进程启动写为FIT_COMPLETE。
 
 第一次调度被新鲜度断言拦截：服务器时间显示旧预检已过期，未创建锁或拟合进程；[拦截记录](../research/outputs/context_normal_v1/full_fit/dispatch_guard_stop.json)保留。随后在同次操作中重新做全部校验并启动，此为调度前刷新，不是失败拟合的自动重试。原始旧预检留在远端与本地cache。
+
+**CUDA拟合迁移。** 用户明确要求GPU加速后，新增 `context_normal_gpu.py` 与 `run_context_normal_gpu.py`：完整bank驻留GPU、FP32穷举、TF32关闭，ContextNormal/ShuffledPair复用相同context检索；32-query边界内的近并列cell/group以原CPU GEMM回放。保持原科学协议、300正常图、LOIO、两不同group donor、固定shuffle和nested q95。[真实资格回执](../research/outputs/context_normal_v1/gpu_fit/qualification/receipt.json)及[逐项对照](../research/outputs/context_normal_v1/gpu_fit/qualification/parity.json)覆盖六类各32个空间采样query，另含candle全部3136query；三臂匹配身份/valid/reasons全相同，最大C/R误差1.85e-6（门槛2e-5）。完整图CPU164.34秒、GPU16.05秒，约10.24倍；全量外推与6h/8GiB RSS/8GiB CUDA allocator上限见[预算](../research/outputs/context_normal_v1/gpu_fit/budget.json)。资格阶段580.74秒、峰RSS2.01GiB、GPU reserved2.47GiB；存在无关同卡进程，不能作为isolated效率结论。5项真实CUDA合成测试、16项CPU评价器测试及[独立源码复核](../research/outputs/context_normal_v1/gpu_fit/source_review.json)通过。GPU实现是实测数值兼容后端，不声称全输入逐bit相等，也未独立逐条核验每个donor距离。
+
+评价器仅新增已认证CUDA fit来源支持；原协议绑定的evaluator源码仍受保护。后续评价须显式传入 `--source-amendment` 与对应SHA，使用[源码修正绑定](../research/outputs/context_normal_v1/gpu_fit/evaluator_amendment.json)关联原protocol/原evaluator与新evaluator；默认仍拒绝变更源码。新fit先确认首图进度再停止旧CPU wrapper，运行中冻结源码/原输出均保留；正式GPU拟合结果尚未验收。
 
 测试H仍未编码：CPU view hash不是H特征，正常encoder数值parity也未运行。用户已允许GPU，但旧GPU导出协议仍保留原false状态；任何实际GPU导出需要选定设备/预算并建立一致的plan/preflight/parity/export链，不能直接回写冻结协议或复用异协议回执。本轮范围只有完整正常fit；测试预测、真实评价和跨数据集确认均NOT_RUN。
 
