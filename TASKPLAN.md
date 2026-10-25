@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。ContextNormal全量CPU preflight与跨主机对齐PASS：300正常H/RGB及960测试图×4条件；kgliang-server六类计时完成，完整正常库拟合粗估23.8小时，预算单线程/4GiB RSS/36小时上限，执行仍停用。没有完整拟合、测试预测或GPU运行；64图旧诊断维持NO_GO。未改MVTec流水线、EA暂停状态或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-25。ContextNormal全量CPU preflight与跨主机对齐PASS：300正常H/RGB及960测试图×4条件；kgliang-server六类计时完成，完整正常库拟合已于北京时间10-25 15:44在kgliang-server启动（worker PID 1019404），预算单线程/4GiB RSS/36小时上限，尚未完成。测试预测未运行；用户已允许GPU，本任务沿用冻结CPU实现、未使用GPU；64图旧诊断维持NO_GO。未改MVTec流水线、EA暂停状态或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 正常结构与缺陷上下文 / 本线程，独立agent复核 | FULL_CPU_PREFLIGHT_PASS / FIT_BUDGET_PREPARED：300正常H完整校验、300原图/crop对齐、960×4全量预处理通过；不是方法GO | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：正常库校验/成本采样在kgliang-server，原图预处理在TAI；全fit预算单CPU、4GiB RSS/6GiB地址空间、36h停止上限，authorized=false。完整fit、缺失测试H编码及预测未运行；本轮GPU为0，不改判旧负结果 |
+| 正常结构与缺陷上下文 / 本线程，独立agent复核 | FULL_NORMAL_FIT_RUNNING：300正常图、3新臂LOIO已启动；worker PID 1019404，启动校验CPU/内存/日志正常；不是方法GO | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：正常库校验/成本采样在kgliang-server，原图预处理在TAI；全fit按单CPU、4GiB RSS/6GiB地址空间、36h停止上限执行，当前新执行文件authorized=true；缺失测试H编码及预测未运行。GPU已获用户许可，但冻结fit runner仅用CPU；不改判旧负结果 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
 | B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
@@ -42,7 +42,7 @@
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
-| `research/rank-error-bridge` | 前轮[PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16)已合入dev；本轮[Draft PR #18](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/18) → dev：64图诊断负结果已核验，追加ContextNormal正常CPU接口及全量preflight PASS、跨主机对齐与完整fit资源预算；四臂工具/64项合成回归已交付，新方法效果NOT_RUN，不自动合并 |
+| `research/rank-error-bridge` | 前轮[PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16)已合入dev；本轮[Draft PR #18](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/18) → dev：64图诊断负结果已核验，追加ContextNormal正常CPU接口及全量preflight PASS、跨主机对齐与完整fit预算；完整正常fit已启动、结果待验收，四臂真实测试效果NOT_RUN，不自动合并 |
 
 PR #9–#13及旧基线/裁块/文档任务的十个历史分支已于2026-10-24归档删除；冻结提交保留于远端 `archive/2026-10-24/<原分支名>` tags，可据tag重建分支。含未跟踪产物/缓存的本地目录保留，不能据旧分支表删除目录。
 本次文档/研究目录整理通过独立 `docs/navigation-cleanup` 分支交付；已对照 #6/#8 消解状态冲突，保留论文写作授权与最新研究结论。审核通过 66 项 CPU 测试、1,280 项 compact 独立核算、369 份冻结证据及 25 份交付文件哈希检查；未重跑 GPU。完整归档与目录盘点见下方恢复记录。

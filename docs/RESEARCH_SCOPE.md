@@ -469,15 +469,21 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 独立审核指出旧监控在父进程中断时可能留下子进程，本轮真实任务启动前以[wrapper amendment](../research/outputs/context_normal_v1/full_cpu_preflight/wrapper_amendment.json)修正；原协议与未执行的旧wrapper保持。success、timeout、SIGTERM三项小进程检查均确认子进程已回收；最终合规同时检查0.25秒RSS采样和child `ru_maxrss`。四个真实CPU阶段均exit0、实际单线程、nice10、无超限且子进程已退出。两端NumPy1.26.4、Pillow11.0.0、OpenCV4.10.0已外部严格断言；TAI使用新建独立CPU环境，没有修改既有环境。
 
-**完整正常库拟合预算已定，未启动。** [fit_budget.json](../research/outputs/context_normal_v1/full_cpu_preflight/fit_budget.json)按kgliang-server（AMD EPYC 7763、可见12逻辑CPU）的实测制定：六类各首张fit图、32个固定中心、完整50图支持库排除query后49图，三臂各重复2次，共36条计时；18组repeat匹配digest完全一致。采样479.3秒，描述构造合计444.1秒，峰RSS1.227GiB。正常拟合跨seed/condition共享，完整规模是300图×3,136中心×3新臂=2,822,400个距离查询，不再乘3seed或4condition。
+**完整正常库拟合预算与运行。** [fit_budget.json](../research/outputs/context_normal_v1/full_cpu_preflight/fit_budget.json)按kgliang-server（AMD EPYC 7763、可见12逻辑CPU）的实测制定：六类各首张fit图、32个固定中心、完整50图支持库排除query后49图，三臂各重复2次，共36条计时；18组repeat匹配digest完全一致。采样479.3秒，描述构造合计444.1秒，峰RSS1.227GiB。正常拟合跨seed/condition共享，完整规模是300图×3,136中心×3新臂=2,822,400个距离查询，不再乘3seed或4condition。
 
 按各class/arm的32-query计时乘`50×3136/32=4900`，加每类一次描述构造，min/mean/max-repeat外推为23.36/23.78/24.20小时。小调用重复支付bank校验、索引/复制等setup开销，完整3136-query调用能摊薄这些开销；该估算偏保守、只有每类一张图和两次重复，**不是准确ETA或保证上界**。共享主机负载变化也会影响耗时。
 
-预算固定为kgliang-server、1线程、nice10、仅1个拟合作业、4GiB RSS、6GiB address-space、36小时停止上限；启动前要求可用RAM≥8GiB、可用磁盘≥4GiB，输出预留1GiB。36h取`1.4×max-repeat外推+0.5h`向上取整到6h倍数。完整query的临时匹配字典会更大，内存余量同样不保证成功；超限/中断保留部分输出，不自动重试。预算文件仍`authorized=false`，没有排队、后台等待或完整fit任务。
+预算固定为kgliang-server、1线程、nice10、仅1个拟合作业、4GiB RSS、6GiB address-space、36小时停止上限；启动前要求可用RAM≥8GiB、可用磁盘≥4GiB，输出预留1GiB。36h取`1.4×max-repeat外推+0.5h`向上取整到6h倍数。完整query的临时匹配字典会更大，内存余量同样不保证成功；超限/中断保留部分输出，不自动重试。准备阶段预算文件保持`authorized=false`；后续用户显式启动授权由独立执行文件记录，见下段。
 
 独立复核已重算300正常图的跨主机身份、3840测试条件、12parity、36条计时与预算公式。此审核只重算已取回metadata/认证回执，不声称再次读取远端全部RGB/H。原始结果在两机的`context_normal_full_preflight_20261025_v1/`新目录与本地`cache/context_normal_full_preflight_20261025_v1/`；Git保留可移植压缩记录，解压原字节SHA见[映射](../research/outputs/context_normal_v1/full_cpu_preflight/portable_artifacts.json)。源包、CPU环境与12-H副本供复现保留，本轮临时传输副本清理后不另建状态文档。
 
-下一步若明确启动完整CPU fit，应创建单独授权的执行文件并重查当时资源/输入，不改写停用预算。测试H仍未编码：CPU view hash不是H特征，正常encoder数值parity也未运行。若未来授权GPU，须建立同协议SHA的plan/preflight/parity/export链；当前GPU授权继续false，不复用旧协议回执冒充新链。完整fit、测试预测、真实评价和跨数据集确认均NOT_RUN。
+**完整正常库拟合已启动，尚未验收。** 用户于2026-10-25明确要求按上述预算启动，并允许GPU。[新执行文件](../research/outputs/context_normal_v1/full_fit/execution.json)单独置authorized=true（SHA `bfa4a8fe…`），保留原停用预算和科学协议；独立审核确认只有权限/说明改变，数据、方法与资源均未变。冻结runner仅支持NumPy CPU，因此本任务继续CPU执行；GPU许可不被扩大为另开encoder、测试导出或换算法。
+
+[启动回执](../research/outputs/context_normal_v1/full_fit/launch.json)：北京时间2026-10-25 15:44在kgliang-server启动，wrapper PID 1019403、worker PID 1019404；单线程/nice10、4GiB RSS/6GiB地址空间，36h停止预算对应北京时间2026-10-27 03:44（不是承诺完成时间），不自动重试。启动前重新核验76份元数据与300份H文件共1.887GB，内存/磁盘通过门槛、无重复fit任务。[进程核验](../research/outputs/context_normal_v1/full_fit/startup_verification.json)确认UID/命令、实际1线程、nice10、CUDA_VISIBLE_DEVICES为空、执行文件原字节封存；首个观测CPU已累计约54秒、RSS约1.18GiB，无failure回执或日志报错。完整类别/q95结果尚未完成，不能将进程启动写为FIT_COMPLETE。
+
+第一次调度被新鲜度断言拦截：服务器时间显示旧预检已过期，未创建锁或拟合进程；[拦截记录](../research/outputs/context_normal_v1/full_fit/dispatch_guard_stop.json)保留。随后在同次操作中重新做全部校验并启动，此为调度前刷新，不是失败拟合的自动重试。原始旧预检留在远端与本地cache。
+
+测试H仍未编码：CPU view hash不是H特征，正常encoder数值parity也未运行。用户已允许GPU，但旧GPU导出协议仍保留原false状态；任何实际GPU导出需要选定设备/预算并建立一致的plan/preflight/parity/export链，不能直接回写冻结协议或复用异协议回执。本轮范围只有完整正常fit；测试预测、真实评价和跨数据集确认均NOT_RUN。
 
 ### 5.3 后续机制实验的设计约束
 
