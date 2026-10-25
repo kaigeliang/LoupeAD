@@ -184,6 +184,54 @@ class ExportBoundaryTests(unittest.TestCase):
         self.assertFalse(failure['automatic_retry'])
 
 
+    def test_export_runtime_drift_rejected_before_first_test_forward(self):
+        versions = dict(python='3.x', numpy='1.x', Pillow='10.x', opencv='4.x',
+                        torch='2.x', cuda='12.x', cudnn=90000)
+        cfg = gpu_config(self.root)
+        path = self.protocol(cfg)
+        context = export.load_context(path, export.sha(path), ROOT, self.root / 'missing-source')
+        parity_rows = [dict(**r, baseline_H={'payload_sha256': 'b' * 64})
+                       for r in context['plan']['parity_images']]
+        parity = dict(status='PASS_PARITY', atol=2e-5, rtol=0, encoder_views=48,
+            images=[dict(image_id=r['image_id'], class_name=r['class_name'],
+                         max_abs_error=0., baseline_payload_sha256='b' * 64,
+                         new_payload_sha256='c' * 64) for r in parity_rows])
+        parity_dir = self.root / 'parity'; parity_dir.mkdir()
+        export.write(parity_dir / 'parity.json', parity)
+        for kind in ('same', 'changed', 'missing'):
+            prior = dict(runtime_versions=dict(versions), preflight_receipt_sha256='d' * 64,
+                         preflight_manifest_sha256='e' * 64,
+                         parity_sha256=export.sha(parity_dir / 'parity.json'))
+            if kind == 'missing': prior.pop('runtime_versions')
+            observed = dict(versions)
+            if kind == 'changed': observed['torch'] = 'changed'
+            encoder = mock.Mock(versions=observed, views=0)
+            helper = export.frozen_helper()
+            args = self.args(path, 'export') + ['--authorize-gpu-export',
+                '--preflight-receipt-sha256', 'd' * 64,
+                '--parity-receipt', str(parity_dir / 'receipt.json'),
+                '--parity-receipt-sha256', 'f' * 64]
+            output = self.root / ('runtime-' + kind)
+            args[args.index('--output') + 1] = str(output)
+            with self.subTest(kind=kind), \
+                 mock.patch.object(export, 'frozen_helper', return_value=helper), \
+                 mock.patch.object(helper, 'Encoder', return_value=encoder), \
+                 mock.patch.object(export, 'geometry_module', return_value=None), \
+                 mock.patch.object(export, 'reauthenticate_preflight', return_value=(
+                     {'parity_images': parity_rows}, {'preflight_manifest_sha256': 'e' * 64})), \
+                 mock.patch.object(export, 'checked_receipt', return_value=prior), \
+                 mock.patch.object(export, 'export_arrays', side_effect=RuntimeError('export-loop-reached')) as dispatch:
+                self.assertEqual(export.main(args), 1)
+                failure = export.read(output / 'failure.json')
+                if kind == 'same':
+                    dispatch.assert_called_once()
+                    self.assertEqual(failure['error'], 'export-loop-reached')
+                else:
+                    dispatch.assert_not_called()
+                    self.assertIn('runtime differs', failure['error'])
+                encoder.encode.assert_not_called()
+
+
 class GeometryParityTests(unittest.TestCase):
     def test_all_four_conditions_match_pinned_native_load_views(self):
         helper = export.frozen_helper()

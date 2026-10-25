@@ -504,6 +504,10 @@ def main(argv=None):
                         receipt['parity_receipt_sha256'] = args.parity_receipt_sha256
                     execution = {'resources': config['gpu_resources'], 'required_runtime_versions': config.get('required_runtime_versions', {})}
                     encoder = helper.Encoder(execution, context['source_root'], args.allow_shared_gpu)
+                    if args.stage == 'export':
+                        require(isinstance(prior.get('runtime_versions'), dict) and
+                                encoder.versions == prior['runtime_versions'],
+                                'export runtime differs from the successful normal parity runtime')
                     if args.stage == 'parity':
                         receipt['parity_sha256'] = write(output / 'parity.json', numerical_parity(context, preflight, helper, geometry, encoder))
                         receipt['status'] = 'PASS_PARITY'
