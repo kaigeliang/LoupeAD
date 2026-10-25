@@ -501,7 +501,22 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **四臂预测执行准备。** 用户要求继续预测评价后新增 [GPU预测适配器](../scripts/research/run_context_normal_predict.py)，原runner/core、科学协议和已拟合阈值保持。为避免32GB热图的慢速跨机传输，CPU prepare在TAI调用原baseline_group/hf_map_and_score/witness_cells，重新核对原rawmaps字节、score/decision及正常pixel rank49，封存全部11520条原HF观察（含阴性）与每条map SHA/witness；不读GT。KG只使用封存的HF观察与完整H执行三臂检索，HF作为原始对照，输出3840query/46080决策。CUDA使用已有FP32检索后端；距冻结支持阈值4e-5内的query按原32-query块重放CPU，三臂共享检索。独立GPU资格须先在每类前2正常图各32token、无组排除（匹配预测语义）验证36组donor/valid/reasons、距离及支持布尔值。
 
-[独立源码审核](../research/outputs/context_normal_v1/prediction/source_review.json)及4项adapter/17项evaluator CPU测试通过；合成全矩阵与原CPU loop的46080决策/6912匹配记录完全相同，7项缺失/重复/篡改缓存拒绝通过。此为实现检查，不是检测效果。评价器以[显式source amendment](../research/outputs/context_normal_v1/prediction/evaluator_amendment.json)认证新GPU资格与CPU准备链，逐条要求预测witness/mapSHA等于准备记录，完整封存后才读GT；原metric、门槛、旧HF重放与bootstrap不变。[CPU准备独立验收](../research/outputs/context_normal_v1/prediction/prepared_summary.json)通过：11520条原HF观察，239.38秒；另独立重读6份rawmaps/10.69GB、复算300正常map与6个rank49、抽取12个测试观察完整HF map/witness相等，不读GT。[真实正常GPU资格](../research/outputs/context_normal_v1/prediction/qualification_summary.json)通过：36组donor/valid/reasons/support一致，最大误差1.5497e-6，532.37秒、峰RSS1.87GiB/reserved2.47GiB；未更改容差。完整预测运行态只见TASKPLAN，真实评价及跨数据集确认未完成，旧NO_GO不变。首次独立调度脚本因shell引号损坏在启动预测前报SyntaxError；修复脚本并检查语法后启动，错误日志保留，模型/输入/预算不变。
+[独立源码审核](../research/outputs/context_normal_v1/prediction/source_review.json)及4项adapter/17项evaluator CPU测试通过；合成全矩阵与原CPU loop的46080决策/6912匹配记录完全相同，7项缺失/重复/篡改缓存拒绝通过。此为实现检查，不是检测效果。评价器以[显式source amendment](../research/outputs/context_normal_v1/prediction/evaluator_amendment.json)认证新GPU资格与CPU准备链，逐条要求预测witness/mapSHA等于准备记录，完整封存后才读GT；原metric、门槛、旧HF重放与bootstrap不变。[CPU准备独立验收](../research/outputs/context_normal_v1/prediction/prepared_summary.json)通过：11520条原HF观察，239.38秒；另独立重读6份rawmaps/10.69GB、复算300正常map与6个rank49、抽取12个测试观察完整HF map/witness相等，不读GT。[真实正常GPU资格](../research/outputs/context_normal_v1/prediction/qualification_summary.json)通过：36组donor/valid/reasons/support一致，最大误差1.5497e-6，532.37秒、峰RSS1.87GiB/reserved2.47GiB；未更改容差。完整预测评价结果见下；跨数据集确认未运行，旧NO_GO不变。首次独立调度脚本因shell引号损坏在启动预测前报SyntaxError；修复脚本并检查语法后启动，错误日志保留，模型/输入/预算不变。
+
+
+**四臂真实结果：全部输出不变，NO_GO。** [完整结果摘要](../research/outputs/context_normal_v1/prediction/completion_summary.json)与[汇总表](../research/outputs/context_normal_v1/prediction/results/summary.csv)覆盖960原图×4条件×3seed、46080四臂决策和59826匹配记录。GPU预测893.67秒、峰RSS2.08GiB/reserved2.47GiB，完整GT-free封存检查通过后才评价，CPU评价及固定2000次bootstrap约52秒；正式三个阶段均exit0，没有model failure。本次四臂预测无新encoder forward。
+
+| 全四条件/三seed | HF | CenterNormal | ContextNormal | ShuffledPair |
+|---|---:|---:|---:|---:|
+| FP / FN（观察次数） | 407 / 908 | 407 / 908 | 407 / 908 | 407 / 908 |
+| 宏平均FPR | 9.6111% | 9.6111% | 9.6111% | 9.6111% |
+| 宏平均召回 | 87.3889% | 87.3889% | 87.3889% | 87.3889% |
+| 含小缺陷图像召回 | 83.4813% | 83.4813% | 83.4813% | 83.4813% |
+| 减少FP / 新增小缺陷FN | — | 0 / 0 | 0 / 0 | 0 / 0 |
+
+所有图像决策和小组件命中/覆盖均未改变；三新臂都只在“总FP必须严格减少”这一保护筛选条件失败。相对HF及两个主对照的宏FPR差值区间均[0,0]，机制状态为INCONCLUSIVE_MECHANISM_NOT_ESTABLISHED，不宣称上下文假设被普遍证伪，也不支持有效性或跨数据集泛化。
+
+[独立预测审核](../research/outputs/context_normal_v1/prediction/prediction_audit.json)重读4140份特征共26.05GB，依据保存的donor距离/冻结q95重算59826个支持判断与46080决策；未重跑穷举NN距离。[独立评价审核](../research/outputs/context_normal_v1/prediction/evaluation_audit.json)从经SHA核验的组件侧车重算288 cells、20汇总和34560配对变化，未重新提取GT mask。零变化确实来自门槛未触发：6699个原HF报警中，815可进入正常支持判断，5533因incomplete_ring、351因空像素报警保留；407个FP只有48个可进入判断，且均为candle。实际完成336个query条件、每臂19942个cell检索且全部valid；CenterNormal/ContextNormal/ShuffledPair分别有3541/2322/2826个支持cell，但没有任何观察的全部witness都获支持，因此三臂均0撤销。召回保持来自原输出未变；不能把它解释为已实现有效的误报—召回取舍。所有类别都是已暴露development；冻结v1到此保留负结果，不按这些测试表现回写阈值或自动扩跑。
 
 ### 5.3 后续机制实验的设计约束
 
