@@ -6,7 +6,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| ContextNormal局部机制 / 本任务 | COMPLETE / NO_ADDED_VALUE_ESTABLISHED；独立人员复核待PR | [机制检查](research/outputs/context_normal_mechanism_v1/README.md)：8正常+8异常完成，Context/Center局部AUROC 0.859/0.969；仅1异常具干净GT外环；不晋级、不扩实验 |
+| ContextNormal局部机制 / 本任务 | COMPLETE / NO_ADDED_VALUE_ESTABLISHED；[Draft PR #21](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/21)待独立复核 | [机制检查](research/outputs/context_normal_mechanism_v1/README.md)：8正常+8异常完成，Context/Center局部AUROC 0.859/0.969；仅1异常具干净GT外环；不晋级、不扩实验 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
 | B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
