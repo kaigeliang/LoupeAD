@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import collections
 from pathlib import Path
 import numpy as np
 
@@ -70,5 +71,11 @@ out=dict(status='DESCRIPTIVE_DEVELOPMENT_DIAGNOSIS',visual_reviewer='Codex; not 
          annotation_sha256=sha('visual_annotations.json'),blind_key_sha256=sha('blind_key.json'),
          matches_sha256=sha('result/matches.json'),
          interpretation='GT-picked local positions, eight image pairs, score-hidden model visual ratings, previously exposed cohort. No detection or generalization claim; no threshold fitting.')
+out['correspondence_rating_counts']={arm:dict(collections.Counter(x for r in rows for x in r[arm]['ratings'])) for arm in ['ContextNormal','CenterNormal']}
+out['GT_context_applicability']=dict(defect_points=8,clean_ring_points=sum(r['ring_GT_fraction']==0 for r in rows if r['label']),
+    contaminated_ring_points=sum(r['ring_GT_fraction']>0 for r in rows if r['label']),
+    meaning='Pixel-mask overlap in nominal ring. Even zero pixel overlap does not make DINO ring features center-blind.')
+out['decision']='NO_ADDED_VALUE_ESTABLISHED_FOR_CURRENT_CONTEXT_ROUTE'
+out['causal_limit']='Only one clean-GT-ring defect point; pure normal-context/abnormal-center hypothesis remains underidentified. Coarse visual agreement is not ground-truth registration.'
 (P/'evaluation.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
 print(json.dumps({k:v for k,v in out.items() if k not in ['rows','pairwise']},indent=2,ensure_ascii=False))

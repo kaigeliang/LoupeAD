@@ -70,4 +70,4 @@
 
 - [排序与真实错误及小缺陷保护](../../docs/RESEARCH_SCOPE.md#524-排序与真实错误及小缺陷保护)：六类Hi/Lo逐图桥接及固定HF top-only；CPU完成并独立核验，top-only NO_GO，保留新增FP/FN和小缺陷损失。
 
-- [ContextNormal局部机制检查](context_normal_mechanism_v1/README.md)：固定16点位的诊断入口；执行状态见TASKPLAN，非独立确认。
+- [ContextNormal局部机制检查](context_normal_mechanism_v1/README.md)：固定16点位诊断完成；结构对应更合理但额外区分收益未建立；干净外环不足，非独立确认。
