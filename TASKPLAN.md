@@ -38,7 +38,7 @@
 | 分支 | 用途与下一步 |
 |---|---|
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
-| `ci/cpu-checks` | 轻量 CPU CI配置与验证中；只运行合成测试和保存证据审核，不操作服务器或启动实验 |
+| `ci/cpu-checks` | [PR #19](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/19) 待审：轻量 CPU CI已配置，本地37项测试及保存证据审核通过；GitHub执行状态见PR Checks，不操作服务器或启动实验 |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
