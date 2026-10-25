@@ -95,6 +95,24 @@ def check_artifacts(root, bindings):
         require(sha(safe_file(root, name)) == expected, 'Artifact SHA mismatch: '+name)
 
 
+def execution_profile(root, bindings, protocol_sha, stage):
+    require('execution.json' in bindings, 'Missing sealed execution profile')
+    e = read(safe_file(root, 'execution.json'))
+    require(e.get('schema') == 'context-normal-cpu-execution-v1' and
+            e.get('protocol_sha256') == protocol_sha and e.get('authorized') is True and
+            e.get('stage') == stage and e.get('device') == 'cpu' and e.get('threads') == 1,
+            'Execution profile scope mismatch')
+    require(all(type(e.get(k)) is int and e[k] > 0 for k in ('max_wall_seconds','max_rss_bytes')),
+            'Execution resource limits missing')
+    if stage == 'predict':
+        for name in ('export_receipt','parity_receipt','export_preflight_receipt'):
+            pin = e.get(name)
+            require(isinstance(pin,dict) and set(pin)=={'path','sha256'} and
+                    Path(pin['path']).is_absolute(), 'Export receipt lineage pin missing')
+            digest(pin['sha256'])
+    return e
+
+
 def baseline_metadata(protocol, baseline_root):
     """Read only frozen producer roles/scores/thresholds; never evaluation/GT."""
     check_artifacts(baseline_root, protocol['baseline_metadata_sha256'])
@@ -142,6 +160,7 @@ def read_fit(fit_root, protocol_sha, expected_receipt_sha, manifest):
             'Fit status/protocol')
     require(receipt['test_features_read'] is False and receipt['GT_read'] is False and receipt['new_encoder_forwards'] == 0, 'Invalid fit role boundary')
     check_artifacts(fit_root, receipt['artifacts'])
+    execution_profile(fit_root, receipt['artifacts'], protocol_sha, 'fit')
     thresholds = read(Path(fit_root)/'thresholds.json'); permutations = read(Path(fit_root)/'permutations.json')
     require(set(thresholds) == set(permutations) == set(CLASSES), 'Fit class coverage')
     for cls in CLASSES:
@@ -256,8 +275,11 @@ def authenticate_predictions(protocol_path, protocol_sha, prediction_root, fit_r
     require(receipt['status']=='PREDICTIONS_SEALED_NOT_EVALUATED' and receipt['protocol_sha256']==protocol_sha and
             receipt['GT_read'] is False and receipt['metrics_computed'] is False and receipt['new_encoder_forwards']==0, 'Predictions not sealed before GT')
     require(receipt['decisions']==46080 and receipt['unique_image_conditions']==3840, 'Full decision matrix not sealed')
-    require(set(receipt['artifacts'])=={'decisions.jsonl.gz','matches.jsonl.gz'}, 'Unexpected prediction artifacts')
+    require(set(receipt['artifacts'])=={'decisions.jsonl.gz','matches.jsonl.gz','execution.json'}, 'Unexpected prediction artifacts')
     check_artifacts(prediction_root,receipt['artifacts'])
+    execution = execution_profile(prediction_root,receipt['artifacts'],protocol_sha,'predict')
+    require(execution['test_bundle_sha256']==receipt['test_bundle_sha256'] and
+            execution['fit_receipt_sha256']==receipt['fit_receipt_sha256'], 'Execution input pins differ')
     manifest,base,raw_hashes=baseline_metadata(p,baseline_root)
     thresholds,perms,source_groups,fit_feature_seals=read_fit(fit_root,protocol_sha,receipt['fit_receipt_sha256'],manifest)
     require(sha(test_bundle)==receipt['test_bundle_sha256'] and receipt['normal_bundle_sha256']==p['normal_bundle_sha256'], 'Feature bundle identity')
@@ -308,6 +330,7 @@ def legacy_after_seal(repo_root, sealed):
         require(r['baseline'] is d['baseline'] and r['baseline']==sealed['baseline'][k]['G_HF'], 'Legacy HF decision mismatch')
         require(r['pixel_positive']==bool(d['positive_pixels']), 'Legacy HF pixel-support mismatch')
         r['predictions']=d['predictions']
+        r['positive_pixels']=d['positive_pixels']
         r['witness_eligible']=d['witness_eligible'];r['witness_reason']=d['witness_reason']
     failures,_,_,_=legacy.prior_diagnosis(Path(repo_root),protocol,observations)
     selected={legacy.key(r) for r in failures}; originals={r['image'] for r in failures}
@@ -316,7 +339,28 @@ def legacy_after_seal(repo_root, sealed):
 
 
 SUM_FIELDS=('TP','FP','FN','TN','small_images','small_image_TP','only_small_images','only_small_TP',
-            'small_components','gated_small_hits','gated_small_coverage_sum','all_components','gated_all_hits','gated_all_coverage_sum')
+            'small_components','gated_small_hits','gated_small_coverage_sum','all_components','gated_all_hits','gated_all_coverage_sum',
+            'pixel_background_count','pixel_foreground_count','raw_pixel_FP','gated_pixel_FP','raw_pixel_TP','gated_pixel_TP')
+
+
+def binary_pixel_counts(rows, arm):
+    """Disjoint sealed GT components plus full-mask count suffice; no new maps."""
+    total = dict.fromkeys(('pixel_background_count','pixel_foreground_count','raw_pixel_FP',
+                          'gated_pixel_FP','raw_pixel_TP','gated_pixel_TP'), 0)
+    for r in rows:
+        foreground = sum(c['area'] for c in r['components'])
+        true_pixels = sum(c['hits']['HF'] for c in r['components'])
+        positive = r['positive_pixels']; background = 448**2 - foreground
+        require(type(positive) is int and 0 <= true_pixels <= foreground <= 448**2 and
+                true_pixels <= positive <= true_pixels + background, 'Inconsistent binary pixel counts')
+        false_pixels = positive - true_pixels; gate = int(r['predictions'][arm])
+        for name, value in dict(pixel_background_count=background,pixel_foreground_count=foreground,
+                raw_pixel_FP=false_pixels,gated_pixel_FP=gate*false_pixels,
+                raw_pixel_TP=true_pixels,gated_pixel_TP=gate*true_pixels).items():
+            total[name] += value
+    den = total['pixel_background_count']
+    return dict(total,raw_background_pixel_fpr=total['raw_pixel_FP']/den if den else None,
+                gated_background_pixel_fpr=total['gated_pixel_FP']/den if den else None)
 
 
 def summaries(cells,conditions=CONDITIONS):
@@ -331,7 +375,9 @@ def summaries(cells,conditions=CONDITIONS):
                 macro_fpr=statistics.mean(r['fpr'] for r in rr),macro_recall=statistics.mean(r['recall'] for r in rr),
                 small_image_recall=ratio('small_image_TP','small_images'),only_small_image_recall=ratio('only_small_TP','only_small_images'),
                 gated_small_hit_rate=ratio('gated_small_hits','small_components'),
-                gated_small_mean_coverage=ratio('gated_small_coverage_sum','small_components')))
+                gated_small_mean_coverage=ratio('gated_small_coverage_sum','small_components'),
+                raw_background_pixel_fpr=ratio('raw_pixel_FP','pixel_background_count'),
+                gated_background_pixel_fpr=ratio('gated_pixel_FP','pixel_background_count')))
     return output
 
 
@@ -373,6 +419,7 @@ def evaluate_counts(observations,prior242,prior64,conditions=CONDITIONS):
                               all_witnesses_supported_observations=revoked if arm!='HF' else None,
                               all_witnesses_supported_fraction=revoked/eligible if arm!='HF' and eligible else None,
                               witness_reason_counts=dict(collections.Counter(r.get('witness_reason','synthetic_unspecified') for r in rr)),
+                              **binary_pixel_counts(rr,arm),
                               **legacy.binary_metrics(rr,[r['predictions'][arm] for r in rr])))
     summary=summaries(cells,conditions); ss={(r['scope'],r['method']):r for r in summary}; gates={}
     for arm in NEW_ARMS:
@@ -481,6 +528,8 @@ def evaluate(args):
     legacy.write_json(args.output/'receipt.json',dict(status='EVALUATED_POST_SEAL',protocol_sha256=args.protocol_sha256,
         evaluator_sha256=sha(__file__),legacy_reader_sha256=sha(legacy.__file__),prediction_receipt_sha256=sealed['receipt_sha256'],
         prediction_artifacts_sha256=sealed['receipt']['artifacts'],decisions_verified=46080,observations=11520,
+        export_receipt_chain_replayed_by_evaluator=False,
+        export_lineage='Producer verified the full chain; exact execution profile with receipt pins is retained as a hashed prediction artifact.',
         cells=288,summary_rows=20,old_HF_cells_reproduced=72,prior_failure_observations=242,prior_failure_unique_images=64,
         sidecar_sha256=verified,GT_read_after_complete_prediction_seal=True,raw_hf_maps_recomputed=False,
         raw_map_identity='Pinned producer/source-map seals, unchanged hash per observation across four arms, unchanged original readouts/component statistics; no fresh raw-map byte traversal.',

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
+import tempfile
 import unittest
 from unittest import mock
 import evaluate_context_normal as ev
@@ -17,6 +18,7 @@ def observation(image, label, components, predictions, seed=17, condition='clean
     stats=ev.legacy.component_stats(components)
     return dict(class_name='candle',seed=seed,condition=condition,image=image,label=label,
                 components=components,stats=stats,predictions=predictions,baseline=predictions['HF'],
+                positive_pixels=sum(c['hits']['HF'] for c in components)+3,
                 pixel_positive=True,stratum=ev.legacy.failure_stratum(True,stats['small_hits'],stats['large_hits']))
 
 
@@ -64,6 +66,40 @@ def matched_record(R=.25, C=.25, arm='ContextNormal'):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_execution_profile_requires_authorized_scope_and_lineage(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'execution.json'
+            e=dict(schema='context-normal-cpu-execution-v1',protocol_sha256='a'*64,
+                   authorized=True,stage='predict',device='cpu',threads=1,max_wall_seconds=60,max_rss_bytes=1024)
+            for name in ('export_receipt','parity_receipt','export_preflight_receipt'):
+                e[name]={'path':'/sealed/'+name+'.json','sha256':'b'*64}
+            p.write_text(json.dumps(e));bindings={'execution.json':ev.sha(p)}
+            ev.check_artifacts(td,bindings)
+            self.assertEqual(ev.execution_profile(td,bindings,'a'*64,'predict'),e)
+            e['authorized']=False;p.write_text(json.dumps(e))
+            with self.assertRaisesRegex(ValueError,'SHA mismatch'):ev.check_artifacts(td,bindings)
+            with self.assertRaisesRegex(ValueError,'scope'):ev.execution_profile(td,bindings,'a'*64,'predict')
+            e['authorized']=True;del e['parity_receipt'];p.write_text(json.dumps(e))
+            with self.assertRaisesRegex(ValueError,'lineage'):ev.execution_profile(td,bindings,'a'*64,'predict')
+
+    def test_background_pixel_counts_keep_raw_mask_and_measure_gated_loss(self):
+        obs=synthetic_observations();rr=[r for r in obs.values() if r['condition']=='clean']
+        hf=ev.binary_pixel_counts(rr,'HF');candidate=ev.binary_pixel_counts(rr,'ContextNormal')
+        self.assertEqual(hf['raw_pixel_FP'],9);self.assertEqual(candidate['raw_pixel_FP'],9)
+        self.assertEqual(candidate['gated_pixel_FP'],3)
+        self.assertEqual(candidate['gated_pixel_TP'],2)
+        self.assertEqual(candidate['gated_background_pixel_fpr'],3/(3*448**2-10))
+        center=ev.binary_pixel_counts(rr,'CenterNormal')
+        self.assertEqual(center['gated_pixel_TP'],0)
+        rr[-1]['positive_pixels']=1
+        with self.assertRaisesRegex(ValueError,'Inconsistent'):ev.binary_pixel_counts(rr,'HF')
+
+    def test_invalid_match_cannot_claim_support(self):
+        m=matched_record();m.update(valid=False,supported=False,C=None,R=None,reason='zero_sector_norm',donors=[])
+        self.assertFalse(ev.match_support(m,{},set(),{},{}))
+        m['supported']=True
+        with self.assertRaisesRegex(ValueError,'abstain'):ev.match_support(m,{},set(),{},{} )
+
     def test_complete_decision_group_and_veto_algebra(self):
         rows,base,support=decision_fixture()
         result=ev.check_decision_group(rows,base,support,'b'*64)

@@ -516,6 +516,10 @@ def main():
                 'output inside immutable input root')
     out.mkdir(parents=True)
     try:
+        # Preserve the exact separately sealed execution/resource and lineage pins
+        # as a hashed prediction/fit artifact, so later audits can replay them.
+        (out/'execution.json').write_bytes(Path(args.execution).read_bytes())
+        require(sha(out/'execution.json') == args.execution_sha256, 'execution changed after validation')
         if args.stage == 'fit':
             fit(p, m, features, out, guard, args.protocol_sha256)
         else:
