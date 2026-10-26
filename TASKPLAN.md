@@ -1,11 +1,12 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。PR #16已作为诊断及负结果归档合入dev；排序—真实FP/FN桥接及HF top-only检查完成，独立CPU审核PASS、方法筛选NO_GO；本次集成未运行新实验。新增误报和小缺陷损失已完整保留。既有十二类基线验收、MVTec冻结执行及EA收尾暂停保持；分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-26（本轮仅更新服务器清理记录）。PR #16已作为诊断及负结果归档合入dev；排序—真实FP/FN桥接及HF top-only检查完成，独立CPU审核PASS、方法筛选NO_GO；本次集成未运行新实验。新增误报和小缺陷损失已完整保留。既有十二类基线验收、MVTec冻结执行及EA收尾暂停保持；分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| kliang-server 旧产物清理 / 本线程 | COMPLETE：按用户指令删除 208,923 个旧文件（282.07 GiB）；231,377 份保留文件 SHA256 复核通过，服务器可用约299 GiB | [生命周期回执](research/archive/20261026-server-cleanup/receipt.json)：服务器与 Mac 各保留一份4.38 GiB记录归档；当前 MVTec、新骨干对比、基础数据及共享必需权重保留。旧数组/权重已退役，重算需再生成；历史结论不变 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
 | B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
