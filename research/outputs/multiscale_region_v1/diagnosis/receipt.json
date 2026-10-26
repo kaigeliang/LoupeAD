@@ -1,0 +1,110 @@
+{
+  "status": "POST_HOC_DIAGNOSTIC_COMPLETE_NO_NEW_METHOD",
+  "input_sha256": {
+    "prediction/receipt.json": "2d332023f6b35bed16646561e2f54710adda0005020df01096cbf0e1961ac469",
+    "prediction/predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd",
+    "results/receipt.json": "9799c5736a19876d31ac98d9be962e9d96c0037839082caf4ddb6317fe511750",
+    "results/summary.csv": "7c282acfab5ba54fcf9bbdcb67ef3bdd8c673fcbc3c8f71f15789d14434b4cd5",
+    "results/paired_images.csv.gz": "d31b00029740be25bd5e8cf775ce2821d24ffe32ba6391bd3887c999b0f2d81f",
+    "results/small_component_changes.csv.gz": "4f028c75c1a24cad87e571902345e3ed57c4504b60379c52d62a93b1ad4846aa",
+    "results/old64_cells.csv": "095de3a7e8ee686e06fb3d8d69116c6fddb3f260744c428d893c301be13c4dd1",
+    "results/old64_summary.csv": "e19751b863569f259b932009fe1b80d87b99196a374d3e101c5ca7a8750961c0",
+    "results/class_condition_protection.csv": "e9ff6aa14bdae0c53ba650fcec00e101d282336455ea559ab51a6eb6dec52dba",
+    "results/gates.json": "da105e898fe321139c6dba6e07d35103093d80ef2bae4c49a009809cf3d172c6",
+    "results/witness_overlap.csv.gz": "21b7ae92577aafd05d3f623bbc6ed2f8ffb0feb0cdfec4de1cb01962b4ae3fb9",
+    "results/cells.csv": "d79f7d89c4ae308d040686a485058beadd98bd9e128174f8425455d0bc80b5c0",
+    "results/bootstrap_samples.npz": "3fa382273221a29dfb8ffbcad442040ce2a6019b1d77574586c2427e9ef187a6",
+    "results/error_changes.csv.gz": "4f6eb456a18667a171438d5bb50eeb034aa4ccae70434d6d6e527465d3874556",
+    "cpu_preflight/receipt.json": "e596f453041b0414ac853cf710550fe5904e4437b1975ea83e36c3be82cb3085",
+    "cpu_preflight/normal_readouts.json.gz": "341afe8dcec8a107755b7f10c1979c75bb44b33f3c69983f05f5c00fb8140fa1",
+    "cpu_preflight/numerical_audit.json": "7637ec4d26e6b01b2fbb311f2b3523d8fc901fec7243d3f5ef85b5f6a8ca0659",
+    "cpu_preflight/normal_calibration.json": "ea06052071ce5aa7cb2425cb5adfddf187b5b8d6de0b7d8e19cd943fb0aacd1f",
+    "cpu_preflight/permutation.npy": "14006bdec1d9477b00ac9854e89bcba04fc6d6ae6cc9ffba07dfaadacd77a5b8"
+  },
+  "source_sha256": "e4d3c8b5596c79b57d38882478e58b60edf615e01d073fcd854ca8953503cf58",
+  "cohort_decomposition": {
+    "new_FN": {
+      "observations": 106,
+      "unique_images": 62,
+      "mechanism_counts": {
+        "no_single_scale_pass": 13,
+        "BOX_pass_joint_fail": 58,
+        "MAX_pass_joint_fail": 35
+      },
+      "width_counts": {
+        "1": 32,
+        "56": 36,
+        "14": 7,
+        "28": 25,
+        "7": 6
+      },
+      "p_3_over_51": 80,
+      "previous_local_hit_observations": 15,
+      "previous_local_hit_components": 19,
+      "witness_any_GT": 63,
+      "only_small": 55
+    },
+    "new_small_FN": {
+      "observations": 67,
+      "unique_images": 41,
+      "mechanism_counts": {
+        "no_single_scale_pass": 8,
+        "BOX_pass_joint_fail": 36,
+        "MAX_pass_joint_fail": 23
+      },
+      "width_counts": {
+        "1": 27,
+        "56": 19,
+        "14": 4,
+        "28": 11,
+        "7": 6
+      },
+      "p_3_over_51": 50,
+      "previous_local_hit_observations": 15,
+      "previous_local_hit_components": 19,
+      "witness_any_GT": 34,
+      "only_small": 55
+    },
+    "corrected_FP": {
+      "observations": 96,
+      "unique_images": 69,
+      "mechanism_counts": {
+        "MAX_pass_joint_fail": 17,
+        "BOX_pass_joint_fail": 64,
+        "no_single_scale_pass": 15
+      },
+      "width_counts": {
+        "1": 22,
+        "28": 23,
+        "56": 45,
+        "7": 1,
+        "14": 5
+      },
+      "p_3_over_51": 52,
+      "previous_local_hit_observations": 0,
+      "previous_local_hit_components": 0,
+      "witness_any_GT": 0,
+      "only_small": 0
+    }
+  },
+  "groups_joint_threshold_above_MAX": 11,
+  "groups": 18,
+  "theorem": "With fixed scores and strict alarm s>tau, retaining every protected positive requires tau<min protected score; therefore every normal with s>=min protected score must alarm. Apply independently per allowed threshold group, then sum FP and macro per-cell FPR. This relaxes normal-only calibration and other recall constraints, so a violation is an optimistic impossibility certificate, not a deployable threshold.",
+  "interpretation_limits": [
+    "Uses previously exposed test GT post hoc; no independent confirmation",
+    "No threshold is proposed or installed; no threshold or scale search",
+    "Rules conditional on extra image evidence or new features are outside this fixed-score scalar-threshold bound",
+    "Separate single-scale PASS is a counterfactual explanation, not authorization to OR independently calibrated decisions",
+    "p=3/51 proximity does not establish calibration sampling variance; larger calibration budgets have not been tested",
+    "No raw-feature-resolution, alternative geometry, backbone or training experiment performed",
+    "Zero-new-small-miss is this experiment protection gate, not a universal publication requirement"
+  ],
+  "frozen_scientific_parameters_changed": false,
+  "new_encoder_calls": 0,
+  "GPU_calls": 0,
+  "artifacts": {
+    "threshold_feasibility.csv": "e521ba994741653a40a7e76863f24af3087426766e7f60fee67e413a3a2cd159",
+    "REGION_forced_FP_certificate.json": "ac7577e404bd9547f7a70660e80477eccd267a1e09062653eabeb267e6da7935",
+    "revoked_alarm_decomposition.csv": "4f52509b911d4835a27102f2eb4d0dd9acd800c17309885a94609e6edd2f992b"
+  }
+}

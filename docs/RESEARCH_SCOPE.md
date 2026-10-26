@@ -584,6 +584,28 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 此前kgliang副本根回执相同但内容不全：66文件缺失、4文件大小不符，800条部分预测后安全停止；[失败回执](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/stop_receipt.json)及原日志/部分分数保留。恢复后先检查全库，再在TAI新目录完成全矩阵；未用部分结果选方法。临时本地bundle/GT解压仅任务工作副本，验真后删除；冻结源码、缓存、失败与结果保留。以上全部仍是旧六类development证据，不是独立泛化或CVPR创新认证。
 
+**方向还是设置：封存结果的事后诊断（2026-10-26）。** 用户要求归因后，仅对已封存score/正常校准/GT侧车做CPU分析；不改冻结门槛、不新增模型评分，不改NO_GO。[诊断回执](../research/outputs/multiscale_region_v1/diagnosis/receipt.json)、[逐图归因](../research/outputs/multiscale_region_v1/diagnosis/revoked_alarm_decomposition.csv)及[可行性界](../research/outputs/multiscale_region_v1/diagnosis/threshold_feasibility.csv)可复核，工具为[diagnose_region_scan.py](../scripts/research/diagnose_region_scan.py)。
+
+- **没有证据表明主要是计算bug。** 原HF精确重放、积分图/直接窗口、校准、seal和指标检查已通过；这不等于实现绝对无错。新方法未重编码，singleton响应完整保留，所以新增67次不能统称为新发生的特征压缩。
+- **可精确归因的设计问题是联合校准的取舍。** REGION=max(MAX,BOX7,BOX14,BOX28,BOX56)的标准化分数，因此其正常rank49阈值不低于各单尺度的rank49；18组中11组高于MAX阈值。67次新small-FN中，23次MAX独立报警、36次MAX不报警但至少一个BOX独立报警，共59次被联合边界挡住；另外8次所有单尺度均不报警，而HF依赖原非空间top分支。对应96次纠正FP，17/64/15次落在同样三种情形，说明这个边界同时承担了误报收益。不能直接OR单尺度报警而沿用原误报保证。
+- **接近阈值不等于调低即可解决。** 50/67次新small-FN的p=3/51≈5.88%，但52/96次纠正FP也在同一p档。50张校准尾部离散值得关注，但尚未用新正常样本检验其抽样不稳定性，不能据此归咎于校准样本太少。
+
+**固定排序的阈值可行性证据。** 设P为原HF已报警、含small的所有保护观测，单个class/seed阈值跨四条件固定。strict报警s>τ要保住P，必须τ<min(P的分数)，因此每个分数≥该最小值的正常观测都必须报警。这个GT事后oracle放宽了normal-only校准和其他召回约束，是有利于方法的下界，**不能作为部署阈值或新算法成绩**。这里没有扫参或提出新阈值。
+
+| 固定分数与阈值规则 | 保住全部原HF含small报警时，最少FP | 最低macro FPR |
+|---|---:|---:|
+| HF原分数，class/seed跨条件固定 | 347 | 8.03% |
+| REGION，原跨条件固定规则 | 513 | 11.83% |
+| BOX14，原跨条件固定规则 | 540 | 12.31% |
+| MULTITOP，原跨条件固定规则 | 406 | 9.53% |
+| REGION，额外允许每个condition独立oracle阈值 | 418 | 9.625% |
+
+原HF实际407 FP / 9.6111% macro FPR。因此当前REGION排序即使使用标签挑最有利阈值，也无法同时实现零新增small图像漏检和误报下降；额外允许condition单独设阈值仍不够。该结论仅覆盖这些固定分数的单调标量阈值，不排除利用新图像证据、不同表示或条件化规则改变排序。它也不证明HF的oracle改善可被正常校准实际实现。[513次强制误报证据](../research/outputs/multiscale_region_v1/diagnosis/REGION_forced_FP_certificate.json)记录每组保护观测与被其排序强制包含的正常ID；[第二公式复核](../research/outputs/multiscale_region_v1/diagnosis/audit.json)用逐对排序关系核对40个界和202次撤销报警，同作者复核，不冒充独立人审。
+
+**需要区分保护目标与机制价值。** 67次是含small图像报警损失，其中仅15次原HF二值像素map实际命中small组件，共19次组件hit损失；其余52次不能据图像标签声称原模型曾定位到小缺陷。若只保护“原HF已局部命中的small”，REGION的oracle误报下界为273 / 6.22%，固定分数层面尚未被排除，但这不构成可实现收益，更不改写本轮全体含small保护门槛。67次中有34次REGION获胜矩形仍与某个GT相交，27次获胜尺度为singleton；相交仅是诊断，不证明语义识别或像素命中质量。
+
+**研究判断。** 减少正常高响应误报并保护小缺陷的任务仍有价值，BOX14和REGION的平均点值显示读出确有可用信息；当前五尺度max联合校准并未证明强于非空间/单尺度简单法。它存在可解释的设置机制，但已造成固定分数排序与严格目标不相容，不能期待只调一个阈值解决。零新增small图像FN是我们事前选的保护标准，不是所有CVPR文章必须满足的通用规则；即便放宽这条，现有机制对照和开发集局限仍然存在。方窗形状、均值对细长缺陷的影响、backbone分辨率、正常校准样本量是否关键均未受控验证，不能替它们作失败归因。下一项有价值的工作应先明确保护的是图像报警还是已定位的局部证据，并证明有新增信息能改善这些强制误报/漏检对的排序；不依据本诊断自动启动训练、语义模型或继续阈值/尺度搜索。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束
