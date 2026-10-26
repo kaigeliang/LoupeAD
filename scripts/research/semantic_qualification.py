@@ -284,6 +284,10 @@ def loio(rows,role_key):
 
 
 def evaluate():
+    raise RuntimeError('Initial LOIO evaluation is frozen at commit 1ea7d6d; use corrected stage for current interpretation')
+
+
+def _frozen_evaluate_reference():
     assert not (OUT/'results.json').exists(), 'Do not overwrite evaluated result'
     began=time.perf_counter();p=read(OUT/'protocol.json');seal=read(OUT/'proxy_seal.json')
     assert sha(OUT/'protocol.json')==seal['protocol_sha256']
@@ -379,9 +383,127 @@ def evaluate():
     print(json.dumps({'intact_gate':summary[:2],'intact_auc':macro[:4]},indent=2))
 
 
+def verify_frozen():
+    """Verify frozen Git source plus all current scientific input/output bindings."""
+    amendment=read(OUT/'audit_amendment.json')
+    for name,value in amendment['bindings'].items():
+        assert sha(OUT/name)==value, 'Frozen input changed: '+name
+    seal=read(OUT/'proxy_seal.json')
+    source=subprocess.check_output(['git','show',amendment['frozen_commit']+':scripts/research/semantic_qualification.py'],cwd=REPO)
+    assert sha_bytes(source)==seal['source_sha256']
+    assert sha(OUT/'blinded_manifest.json')==seal['blinded_manifest_sha256']
+    assert sha(CACHE/'review/index.html')==seal['page_sha256']
+    assert sha(CACHE/'proxy/masks.npz')==seal['masks_sha256']
+    er=read(OUT/'evaluation_receipt.json');assert er['source_sha256']==sha_bytes(source)
+    for name,value in er['outputs'].items():assert sha(OUT/name)==value
+    cohort=read(OUT/'cohort.json')
+    for name,value in cohort['source_hashes'].items():assert sha(SOURCE/name)==value
+    cases={r['case_id']:r for r in cohort['cases']}
+    for row in read(OUT/'blinded_manifest.json'):
+        assert row['canvas_sha256']==cases[row['case_id']]['canvas_sha256']
+        assert sha(CACHE/'review'/row['image'])==row['canvas_sha256']
+    return amendment
+
+
+def lpo(rows,role_key):
+    """Compare both classes with the same fitted likelihood in every image pair."""
+    images={label:sorted({r['case_id'] for r in rows if r['label']==label}) for label in (0,1)}
+    if min(map(len,images.values()))<2:
+        return None,[], 'NOT_ESTIMABLE_NO_OTHER_IMAGE_OF_EACH_CLASS'
+    role_count=3 if role_key=='geometry' else (3 if rows[0]['class_name']=='candle' else 4)
+    counts=Counter(r['case_id'] for r in rows);pairs=[]
+    for negative in images[0]:
+        for positive in images[1]:
+            excluded={negative,positive}
+            training=[r for r in rows if r['case_id'] not in excluded]
+            hist=np.ones((2,role_count));denom=np.full(2,role_count,dtype=float)
+            for row in training:
+                role=row[role_key]
+                if role==255:continue
+                w=1/counts[row['case_id']]
+                hist[row['label'],role]+=w;denom[row['label']]+=w
+            likelihood=hist/denom[:,None]
+            def score(row):
+                role=row[role_key]
+                if role==255 or role_key=='class_only':return .5
+                return float(likelihood[1,role]/likelihood[:,role].sum())
+            neg=[r for r in rows if r['case_id']==negative]
+            pos=[r for r in rows if r['case_id']==positive]
+            ns=[score(r) for r in neg];ps=[score(r) for r in pos]
+            value=auc([0]*len(ns)+[1]*len(ps),ns+ps,[1/len(ns)]*len(ns)+[1/len(ps)]*len(ps))
+            pairs.append(dict(negative_case=negative,positive_case=positive,auc=value,
+                negative_scores=ns,positive_scores=ps,
+                training_image_ids=sorted({r['case_id'] for r in training})))
+    return float(np.mean([p['auc'] for p in pairs])),pairs,'DESCRIPTIVE_ONLY'
+
+
+def corrected():
+    assert not (OUT/'corrected_diagnostics.json').exists(), 'Do not overwrite correction'
+    amendment=verify_frozen();results=[];allpairs=[]
+    rows=read(OUT/'blob_roles.json');protocol=read(OUT/'protocol.json')
+    for variant in protocol['perturbations']:
+        for cls in protocol['classes']:
+            selected=[r for r in rows if r['variant']==variant and r['class_name']==cls and 'label' in r]
+            for control in protocol['diagnostics']['controls']:
+                value,pairs,status=lpo(selected,control)
+                results.append(dict(variant=variant,class_name=cls,control=control,auc=value,status=status,image_pairs=len(pairs)))
+                for pair in pairs:allpairs.append(dict(**pair,variant=variant,class_name=cls,control=control))
+    masks=np.load(CACHE/'proxy/masks.npz',allow_pickle=False)
+    cases=read(OUT/'cohort.json')['cases'];blobs=defaultdict(list)
+    for b in read(SOURCE/'blobs.json.gz'):blobs[identity(b)].append(b)
+    matches={identity(r):r for r in read(SOURCE/'matches.json.gz')}
+    miss=[]
+    for case in cases:
+        cid=case['case_id'];mask=masks[cid+'_part'];changed=perturb(mask,'missing_one_part_unknown',cid)
+        changed[(mask!=255)&(changed==255)]=0
+        key=identity(case);bm={b['blob_id']:b for b in matches.get(key,{}).get('blob_matches',[])}
+        before=set();after=set();removed=[]
+        for b in blobs[key]:
+            small={c['component_id'] for c in bm.get(b['blob_id'],{}).get('gt_intersections',[]) if c['small']}
+            before|=small;x0,y0,x1,y1=b['bbox_xyxy']
+            if np.all(changed[y0:y1,x0:x1]==0):removed.append(b['blob_id'])
+            else:after|=small
+        miss.append(dict(case_id=cid,class_name=case['class_name'],cohort=case['cohort'],
+            removed_blob_ids=removed,small_hit_before=sorted(before),lost_small_components=sorted(before-after)))
+    summary=[]
+    for cls in protocol['classes']:
+        group=[r for r in miss if r['class_name']==cls];fp=[r for r in group if r['cohort']=='FP']
+        summary.append(dict(class_name=cls,fp_blobs_removed=sum(len(r['removed_blob_ids']) for r in fp),
+            fp_images_with_any_removed_blob=sum(bool(r['removed_blob_ids']) for r in fp),
+            originally_hit_small_components=sum(len(r['small_hit_before']) for r in group),
+            lost_small_components=sum(len(r['lost_small_components']) for r in group)))
+    write(OUT/'corrected_diagnostics.json',dict(status='QUALIFICATION_ONLY_NO_SEMANTIC_BENEFIT_ESTABLISHED',
+        source_sha256=sha(__file__),amendment_sha256=sha(OUT/'audit_amendment.json'),
+        original_loio_status=amendment['original_loio_status'],paired_lpo=results,
+        missing_part_as_background=summary,missing_part_cases=miss,human_gold=0,gpu_used=False))
+    write(OUT/'paired_lpo_predictions.json',allpairs)
+    print(json.dumps(dict(intact=[r for r in results if r['variant']=='intact'],silent_missing=summary),indent=2))
+
+
+def review():
+    verify_frozen()
+    blinded=read(OUT/'blinded_manifest.json');annotations=read(OUT/'proxy_annotations.json')
+    fingerprint=sha_bytes((sha(OUT/'protocol.json')+sha(OUT/'blinded_manifest.json')).encode())
+    by_id={r['case_id']:r for r in blinded};payload=[]
+    for ann in annotations:
+        row=by_id[ann['case_id']]
+        payload.append(dict(**ann,canvas_sha256=row['canvas_sha256'],
+            protocol_sha256=sha(OUT/'protocol.json'),review_fingerprint=fingerprint,
+            image_data='data:image/png;base64,'+base64.b64encode((CACHE/'review'/row['image']).read_bytes()).decode()))
+    template=(REPO/'scripts/research/semantic_review.html').read_text()
+    page=CACHE/'review/annotate.html'
+    page.write_text(template.replace('__PAYLOAD__',json.dumps(payload).replace('</','<\\/')))
+    write(OUT/'review_package_receipt.json',dict(status='READY_FOR_HUMAN_REVIEW',human_gold=0,
+        fingerprint=fingerprint,canvas_count=len(payload),source_sha256=sha(__file__),
+        template_sha256=sha(REPO/'scripts/research/semantic_review.html'),page_sha256=sha(page),
+        protocol_sha256=sha(OUT/'protocol.json'),blinded_manifest_sha256=sha(OUT/'blinded_manifest.json'),
+        annotation_sha256=sha(OUT/'proxy_annotations.json'),page=str(page.relative_to(REPO))))
+    print('Review page ready: '+str(page))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['prepare','proxy','evaluate'])
+    parser.add_argument('stage',choices=['prepare','proxy','evaluate','corrected','review'])
     args=parser.parse_args()
     globals()[args.stage]()
 

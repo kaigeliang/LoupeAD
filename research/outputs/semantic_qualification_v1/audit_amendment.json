@@ -1,0 +1,19 @@
+{
+  "version": "semantic_qualification_v1_audit_amendment",
+  "frozen_commit": "1ea7d6d30807cb57a9147240351ff394d787f3a9",
+  "reason": "Original pooled LOIO AUC compares scores from different class-count folds, producing spurious ordering even for identical role values. Retain original result but do not interpret its AUC. No case, proxy, feature or hyperparameter retuning.",
+  "original_loio_status": "SUPERSEDED_CROSS_FOLD_AUC_BIAS",
+  "lpo": "Within class, leave out one whole FP original image and one whole small-hit original image together. Train same Laplace role likelihood on remaining images, equal image mass, equal class prior. Compare both held-out images within SAME fold, blob pairs weighted equally within each image pair; average original-image pair concordance equally. Require at least one remaining image of each label, otherwise NOT_ESTIMABLE. Ontology unchanged. Unknown remains .5.",
+  "additional_stress": "missing_one_part_background: choose exact same role as missing_one_part_unknown, but silently assign that role to background. Unsafe parser failure simulation only; not a recommended decision rule. All other pixels, RGB, cached HF blobs, GT remain fixed. Added after initial results, frozen before this additional computation.",
+  "binding_timing": "POST_INITIAL_RUN_PRE_CORRECTED_DIAGNOSTIC; initial bindings independently checked, not retrospective proof of prior tamper resistance.",
+  "bindings": {
+    "protocol.json": "8b1becc4320b226120b441e04c45ae7697008b4f98178f78e43195fa0fcd605a",
+    "cohort.json": "538eb06f2f08de763494513497255923f8dbf29aee9899acbf8c2c64682823d1",
+    "blinded_manifest.json": "f9466a9abfd92b0f764d2943fc922f0eddd91e0196ff101fbc3c6670cf418503",
+    "proxy_annotations.json": "ee53a2d1033dd7d2b8ae088bbb7ceca39017b6ae1c56d2d51561a292a04ff851",
+    "proxy_seal.json": "b9cfba148b97e42454e8f9fd6fadb6ae46417f9dafdd991b3fc92240fcc14264",
+    "results.json": "f822a275a3dd390de1678182d3dd93beef5ade3d84ddf2acb03c078bf4eca304",
+    "evaluation_receipt.json": "f537d0211efdda57f51bb713aa04f19beaf382099ae94e92331f1eb511d3e342"
+  },
+  "human_gold": 0
+}

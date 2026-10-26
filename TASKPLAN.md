@@ -1,11 +1,12 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。ContextNormal完整正常fit、3840测试H和四臂预测评价全部完成；46080决策、59826匹配记录封存后读取GT，288 cells/20汇总及2000次bootstrap完成。四臂逐观察输出完全相同：均407 FP/908 FN，宏FPR9.6111%、宏召回87.3889%、含小缺陷图像召回83.4813%；新三臂均0撤销、0减少FP、0新增小缺陷FN，NO_GO；机制INCONCLUSIVE。独立预测/评价验收全部通过，完整结果已归档。未改MVTec流水线、EA暂停或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-26。部件代理31图CPU资格实验与隐藏评价标签的标注页已完成，human_gold=0；原始代理没有消除误报区域，14px边界偏移和漏部件误标背景暴露小缺陷损失；没有建立语义收益，不启动大规模训练。初版跨折AUROC偏差已记录并用同折留对比较修正，保留原始证据。ContextNormal完整四臂仍为原NO_GO；未修改MVTec、EA暂停或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 部件语义资格 / 本线程，独立agent复核 | PROXY_DIAGNOSTIC_COMPLETE / CORRECT_SEMANTICS_UNVERIFIED；31图、人审0、GPU0；独立最终复核PASS（80汇总/1200图对/341门控） | [研究路线§5.2.7](docs/RESEARCH_SCOPE.md#527-部件代理资格实验与人工审阅入口)：标注页已可编辑和导出；等待人工部件审阅，不扩大训练。代理结果不支持晋级，原图级FPR没有重算 |
 | 正常结构与缺陷上下文 / 本线程，独立agent复核 | EVALUATED_POST_SEAL / NO_GO：三新臂输出均等于HF，0误报减少、0新增漏检；独立结果验收通过 | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：实际检索336个query条件/19942cells；6699原报警仅815满足几何条件，407 FP中仅48可处理且全部candle；没有任何报警满足全部witness支持。当前v1收尾；不调阈值、不扩矩阵，后续仅另立有依据的新方案 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
@@ -42,7 +43,7 @@
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
-| `research/rank-error-bridge` | 前轮[PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16)已合入dev；本轮[Draft PR #18](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/18) → dev：64图诊断负结果已核验，追加ContextNormal正常CPU接口及全量preflight PASS、跨主机对齐与完整fit预算；完整正常fit已完成独立验收，正常encoder parity误差0、完整测试H与四臂预测评价完成、真实效果为零变化NO_GO，独立结果验收通过，不自动合并 |
+| `research/rank-error-bridge` | 前轮[PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16)已合入dev；本轮[Draft PR #18](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/18) → dev：64图诊断负结果已核验，追加ContextNormal正常CPU接口及全量preflight PASS、跨主机对齐与完整fit预算；完整正常fit已完成独立验收，正常encoder parity误差0、完整测试H与四臂预测评价完成、真实效果为零变化NO_GO，独立结果验收通过；追加31图部件代理资格与盲审页，结果未建立语义收益、human_gold=0，不自动合并 |
 
 PR #9–#13及旧基线/裁块/文档任务的十个历史分支已于2026-10-24归档删除；冻结提交保留于远端 `archive/2026-10-24/<原分支名>` tags，可据tag重建分支。含未跟踪产物/缓存的本地目录保留，不能据旧分支表删除目录。
 本次文档/研究目录整理通过独立 `docs/navigation-cleanup` 分支交付；已对照 #6/#8 消解状态冲突，保留论文写作授权与最新研究结论。审核通过 66 项 CPU 测试、1,280 项 compact 独立核算、369 份冻结证据及 25 份交付文件哈希检查；未重跑 GPU。完整归档与目录盘点见下方恢复记录。

@@ -57,5 +57,21 @@ class ProxyInvariants(unittest.TestCase):
         self.assertEqual([p['score'] for p in pred],[.5,.5])
         self.assertEqual(sq.auc([0,1],[.1,.9],[1,1]),1)
 
+    def test_lpo_identical_roles_tie_with_unequal_class_counts(self):
+        rows=[dict(case_id=str(i),blob_id=0,label=int(i>=3),part_proxy=1,class_name='candle') for i in range(7)]
+        value,pairs,status=sq.lpo(rows,'part_proxy')
+        self.assertEqual(value,.5)
+        self.assertEqual(len(pairs),12)
+        for pair in pairs:
+            self.assertEqual(pair['positive_scores'],pair['negative_scores'])
+            self.assertNotIn(pair['positive_case'],pair['training_image_ids'])
+            self.assertNotIn(pair['negative_case'],pair['training_image_ids'])
+
+    def test_lpo_does_not_estimate_without_other_negative_image(self):
+        rows=[dict(case_id=str(i),blob_id=0,label=int(i>0),part_proxy=1,class_name='fryum') for i in range(4)]
+        value,pairs,status=sq.lpo(rows,'part_proxy')
+        self.assertIsNone(value);self.assertEqual(pairs,[])
+        self.assertTrue(status.startswith('NOT_ESTIMABLE'))
+
 
 if __name__=='__main__':unittest.main()
