@@ -1,0 +1,30 @@
+{
+  "status": "PASS_CODE_AND_SCORE_SEAL_REVIEW_WITH_DISCLOSURE_NOTE",
+  "reviewer": "/root/region_full_review",
+  "review_type": "separate agent read-only code and seal review",
+  "source_commit": "96efa6a063ccbef59670b8d6691dd76fcdb7c3c6",
+  "source_sha256": {
+    "region_scan.py": "37a184e31bafedd015e27c1b1d0506cefb76e18ab7642abd63bc0e6b8945ac74",
+    "preflight_region_scan.py": "53133616eeaa8a2ac4cdc05dd6209bdef654add0e647cae9d35943b3e808188a",
+    "run_region_scan.py": "00cd98ac4b44c6bf49f001a9196c0796b9343917d35e3583b3c0174200c5db89",
+    "evaluate_region_scan.py": "36738614c30dcd4d6b5194f21adb1d55317e7721482a1b60a2144ad8a14b9727",
+    "analyze_pixel_supported_gate.py": "40144b5337e454cce2616d1180c52f283a666e40ed7fc8cf271d9364140adc08",
+    "test_region_scan.py": "7d7858ed56ca9380ef6ede1d6ca2246f400a1776565dc4e103229fcb7f95901f",
+    "test_region_evaluation.py": "e962f16a5c1a5a2ae7f9304ba0166c539f9b39ca5fbd3dd02891a5fe98ecac82"
+  },
+  "prediction_receipt_sha256": "2d332023f6b35bed16646561e2f54710adda0005020df01096cbf0e1961ac469",
+  "verified": [
+    "10 frozen arms and normal fit/threshold separation",
+    "One shared permutation and exact original HF threshold",
+    "GT evaluation reader occurs only after complete score seal",
+    "Tied ROC partial area and original-image stratified paired bootstrap",
+    "Per-observation small FN and per-component gated-hit loss without net cancellation",
+    "Seven execution source hashes and full local score seal"
+  ],
+  "disclosure_note": "Frozen predictor receipt reused_normal_scores=18000 overstates explicitly materialized normal arm scores: 9000 calibration arm scores are stored; 900 fit maps have descriptors and fitted parameters, not another 9000 stored arm scores. Test count 115200 is correct. Preserve original receipt and apply this annotation.",
+  "limitations": [
+    "No independent full raw-map recomputation",
+    "Independent numerical result review was interrupted and is NOT_COMPLETED; result_consistency_audit.json is same-author review",
+    "Code/seal PASS is not efficacy PASS"
+  ]
+}

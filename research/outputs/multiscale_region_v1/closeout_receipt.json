@@ -1,0 +1,199 @@
+{
+  "status": "COMPLETE_FULL_CPU_QUALIFICATION_NO_GO",
+  "protocol_sha256": "0dc640ba167babc6e4aa8ef14ab3c679f7f1d8cc779fca4501ffcdf35d16c2bb",
+  "source_commit": "96efa6a063ccbef59670b8d6691dd76fcdb7c3c6",
+  "prediction_receipt_sha256": "2d332023f6b35bed16646561e2f54710adda0005020df01096cbf0e1961ac469",
+  "evaluation_receipt_sha256": "9799c5736a19876d31ac98d9be962e9d96c0037839082caf4ddb6317fe511750",
+  "same_author_result_audit_sha256": "4960f5b0b2d17de04a573bdf5c9d2fb52401c08229d118e78f2943e28b2f8b8e",
+  "independent_code_seal_review_sha256": "bd6bbdbeef2737e857a9ad8b0deea6797827b838b2b3a9f8cb79d48650fd2d32",
+  "counts": {
+    "unique_test_images": 960,
+    "test_observations": 11520,
+    "sealed_test_arm_scores": 115200,
+    "explicit_normal_calibration_scores": 9000,
+    "normal_fit_map_descriptors": 900,
+    "total_explicit_arm_scores": 124200
+  },
+  "normal_score_count_correction": "Frozen predictor receipt reused_normal_scores=18000 overstates explicitly materialized normal arm scores: 9000 calibration arm scores are stored; 900 fit maps have descriptors and fitted parameters, not another 9000 stored arm scores. Test count 115200 is correct. Preserve original receipt and apply this annotation.",
+  "gates": {
+    "status": "NO_GO",
+    "operational_pass": false,
+    "mechanism_pass": false,
+    "operational": {
+      "FPR_drop_at_least_1pp_and_CI_below_zero": true,
+      "macro_recall_not_lower": true,
+      "zero_new_small_FN": false,
+      "zero_lost_small_hits": false,
+      "all_class_condition_bounds": false
+    },
+    "mechanism": {
+      "beats_MULTITOP": {
+        "delta": 0.0013210935423833003,
+        "passed": false,
+        "lower": -0.012063191043356309,
+        "upper": 0.014543967387572868,
+        "replicates": 2000
+      },
+      "beats_SHUFFLED_REGION": {
+        "delta": 0.021650687880653607,
+        "passed": false,
+        "lower": -0.006525860297273811,
+        "upper": 0.04643858333216415,
+        "replicates": 2000
+      },
+      "simple_control_deltas": {
+        "MAX": 0.011993151478244424,
+        "TOP2007": 0.04598201944696223,
+        "BOX7": 0.004316789579329239,
+        "BOX14": -0.004106657455389406,
+        "BOX28": 0.008325929384607633,
+        "BOX56": 0.08322025145640799
+      },
+      "simple_controls_not_match_or_dominate": false
+    },
+    "REGION_minus_HF_macro_fpr": -0.013101851851851865,
+    "REGION_minus_HF_macro_recall": 0.0,
+    "new_small_FN": 67,
+    "lost_small_component_hits": 19,
+    "intervals": {
+      "REGION_minus_HF_macro_fpr": {
+        "lower": -0.020047453703703706,
+        "upper": -0.006620370370370373,
+        "replicates": 2000
+      },
+      "REGION_minus_MULTITOP_macro_small_pauc": {
+        "lower": -0.012063191043356309,
+        "upper": 0.014543967387572868,
+        "replicates": 2000
+      },
+      "REGION_minus_SHUFFLED_REGION_macro_small_pauc": {
+        "lower": -0.006525860297273811,
+        "upper": 0.04643858333216415,
+        "replicates": 2000
+      }
+    }
+  },
+  "arm_error_changes": {
+    "HF": {
+      "error_transitions": {},
+      "new_small_FN": 0,
+      "new_small_FN_unique_images": 0,
+      "lost_small_hits": 0
+    },
+    "MAX": {
+      "error_transitions": {
+        "new_FN": 188,
+        "corrected_FP": 163,
+        "new_FP": 32,
+        "corrected_FN": 89
+      },
+      "new_small_FN": 100,
+      "new_small_FN_unique_images": 52,
+      "lost_small_hits": 0
+    },
+    "TOP2007": {
+      "error_transitions": {
+        "corrected_FN": 212,
+        "new_FN": 274,
+        "new_FP": 242,
+        "corrected_FP": 45
+      },
+      "new_small_FN": 242,
+      "new_small_FN_unique_images": 64,
+      "lost_small_hits": 244
+    },
+    "BOX7": {
+      "error_transitions": {
+        "corrected_FN": 109,
+        "new_FN": 158,
+        "corrected_FP": 155,
+        "new_FP": 38
+      },
+      "new_small_FN": 87,
+      "new_small_FN_unique_images": 54,
+      "lost_small_hits": 4
+    },
+    "BOX14": {
+      "error_transitions": {
+        "corrected_FN": 125,
+        "new_FN": 114,
+        "new_FP": 43,
+        "corrected_FP": 135
+      },
+      "new_small_FN": 65,
+      "new_small_FN_unique_images": 44,
+      "lost_small_hits": 8
+    },
+    "BOX28": {
+      "error_transitions": {
+        "new_FN": 167,
+        "corrected_FN": 164,
+        "corrected_FP": 94,
+        "new_FP": 99
+      },
+      "new_small_FN": 132,
+      "new_small_FN_unique_images": 50,
+      "lost_small_hits": 79
+    },
+    "BOX56": {
+      "error_transitions": {
+        "new_FN": 505,
+        "corrected_FN": 214,
+        "corrected_FP": 112,
+        "new_FP": 226
+      },
+      "new_small_FN": 439,
+      "new_small_FN_unique_images": 103,
+      "lost_small_hits": 411
+    },
+    "MULTITOP": {
+      "error_transitions": {
+        "corrected_FN": 45,
+        "new_FP": 44,
+        "new_FN": 34,
+        "corrected_FP": 12
+      },
+      "new_small_FN": 17,
+      "new_small_FN_unique_images": 14,
+      "lost_small_hits": 9
+    },
+    "REGION": {
+      "error_transitions": {
+        "corrected_FN": 106,
+        "new_FN": 106,
+        "corrected_FP": 96,
+        "new_FP": 41
+      },
+      "new_small_FN": 67,
+      "new_small_FN_unique_images": 41,
+      "lost_small_hits": 19
+    },
+    "SHUFFLED_REGION": {
+      "error_transitions": {
+        "new_FN": 147,
+        "corrected_FN": 221,
+        "corrected_FP": 133,
+        "new_FP": 314
+      },
+      "new_small_FN": 79,
+      "new_small_FN_unique_images": 48,
+      "lost_small_hits": 29
+    }
+  },
+  "resources": {
+    "prediction_seconds": 317.0690422113985,
+    "prediction_peak_rss_bytes": 142032896,
+    "evaluation_seconds": 3.7588487500324845,
+    "evaluation_peak_rss_bytes": 1065238528,
+    "CPU_threads": 1,
+    "GPU_calls": 0,
+    "encoder_calls": 0
+  },
+  "failures_preserved": {
+    "kgliang_stop_receipt_sha256": "7077af7979eec8154e28d7be7a24c9c228c6202fdad72ebd95833ce0ab2e9d48",
+    "recovery": "User requested DIRECT; TAI reconnected, all 18 groups fully hashed before restart in distinct output"
+  },
+  "interpretation": "FPR benefit observed, but 67 new small-containing misses (41 originals), 19 lost small-component hits, subgroup regressions, and no qualified advantage over simple controls. Stop fixed v1; no threshold/scale search or winner renaming.",
+  "independent_result_review": "NOT_COMPLETED_INTERRUPTED",
+  "confirmation": "Previously exposed six-class development only; no generalization or fresh deployment risk guarantee"
+}

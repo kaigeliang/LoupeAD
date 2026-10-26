@@ -1,0 +1,58 @@
+{
+  "status": "NO_GO",
+  "operational_pass": false,
+  "mechanism_pass": false,
+  "operational": {
+    "FPR_drop_at_least_1pp_and_CI_below_zero": true,
+    "macro_recall_not_lower": true,
+    "zero_new_small_FN": false,
+    "zero_lost_small_hits": false,
+    "all_class_condition_bounds": false
+  },
+  "mechanism": {
+    "beats_MULTITOP": {
+      "delta": 0.0013210935423833003,
+      "passed": false,
+      "lower": -0.012063191043356309,
+      "upper": 0.014543967387572868,
+      "replicates": 2000
+    },
+    "beats_SHUFFLED_REGION": {
+      "delta": 0.021650687880653607,
+      "passed": false,
+      "lower": -0.006525860297273811,
+      "upper": 0.04643858333216415,
+      "replicates": 2000
+    },
+    "simple_control_deltas": {
+      "MAX": 0.011993151478244424,
+      "TOP2007": 0.04598201944696223,
+      "BOX7": 0.004316789579329239,
+      "BOX14": -0.004106657455389406,
+      "BOX28": 0.008325929384607633,
+      "BOX56": 0.08322025145640799
+    },
+    "simple_controls_not_match_or_dominate": false
+  },
+  "REGION_minus_HF_macro_fpr": -0.013101851851851865,
+  "REGION_minus_HF_macro_recall": 0.0,
+  "new_small_FN": 67,
+  "lost_small_component_hits": 19,
+  "intervals": {
+    "REGION_minus_HF_macro_fpr": {
+      "lower": -0.020047453703703706,
+      "upper": -0.006620370370370373,
+      "replicates": 2000
+    },
+    "REGION_minus_MULTITOP_macro_small_pauc": {
+      "lower": -0.012063191043356309,
+      "upper": 0.014543967387572868,
+      "replicates": 2000
+    },
+    "REGION_minus_SHUFFLED_REGION_macro_small_pauc": {
+      "lower": -0.006525860297273811,
+      "upper": 0.04643858333216415,
+      "replicates": 2000
+    }
+  }
+}

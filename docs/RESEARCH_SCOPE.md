@@ -520,7 +520,7 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 ### 5.2.7 多尺度区域检验：资格协议与 CPU 准备
 
-2026-10-26，`OUR_HYPOTHESIS / UNVERIFIED`。用户授权先固定资格实验、对照和缓存复用，执行 CPU 检查；GPU、训练、新测试预测及效果评价均未启动。本节为本轮唯一说明入口，[机器协议](../research/outputs/multiscale_region_v1/protocol.json)在真实新读出前封存。旧 ContextNormal、EA、RHPM/RDR/DPM、已撤回部件代理均不改判、不重启。
+2026-10-26，`OUR_EXPERIMENT / VERIFIED`：完整10臂CPU预测与评价已完成，固定v1为 **NO_GO**，机制门和小缺陷保护门均未通过。先冻结协议与CPU预检，后按用户授权完成测试；无GPU、encoder或训练。本节为本轮唯一说明入口，[机器协议](../research/outputs/multiscale_region_v1/protocol.json)在真实新读出前封存。旧 ContextNormal、EA、RHPM/RDR/DPM、已撤回部件代理均不改判、不重启。
 
 **问题与依据。** 固定 HF 热图的 top-only 丢失244次已报告小组件命中，说明图像读出可以损伤已有局部证据；它不能解释原HF的全部漏检。多尺度A/HF曾改善定位，正常热点校正、RDR及JOINT203又说明新分支/归一化可能抬高有效阈值。当前只检查“连续区域及其尺度是否提供超出非空间top-k的判别信息”，不假定语义、正常上下文或合成训练有效。
 
@@ -541,7 +541,7 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **定位边界。** REGION的图像分数与报警证据矩形使用同一尺度/区域统计量，避免另一个不相关的平均分否决该证据。矩形是证据范围，不是缺陷分割。原HF热图和像素阈值不变，独立PixelAP/AUPRO不应变化；后续分别报告原HF像素mask经新图像报警门控后的组件命中/coverage，以及矩形与GT交集的诊断。最小尺度保留不保证重新校准后旧报警全部保留，必须数新增small-FN。
 
-**后续资格评价已固定，但本轮不执行。** 全960图×3seed×4condition，共11520测试观测×10臂=115200分数；另1800正常map记录，总133200行。先封存所有预测及witness，再读GT，不能只选旧64张图。小缺陷沿用nearest448、8连通、面积≤196；旧64是development子集，不是holdout。
+**事前冻结的资格评价。** 全960图×3seed×4condition，共11520测试观测×10臂=115200分数。另有1800正常map描述：900 fit、900 threshold；显式保存9000个threshold臂分数，fit记录保存描述及拟合参数。原计划133200包含未物化的9000 fit臂分数，不能称它们已全部封存。先封存所有预测及witness，再读GT，不能只选旧64张图。小缺陷沿用nearest448、8连通、面积≤196；旧64是development子集，不是holdout。
 
 - 机制门：四条件macro small-containing image的normalized partial-AUROC(FPR≤.05)相对MULTITOP和SHUFFLED_REGION各至少+1pp，配对95%区间下界>0；点值不低于MAX/TOP2007及每个固定BOX。ROC只做诊断，不用测试标签设部署阈值。普通对照匹配/支配时不宣称复杂机制有独立收益。
 - 操作点门：相对HF，四条件macro FPR至少下降1pp且配对区间上界<0，宏图像Recall不降，全矩阵零新增含small图像FN、零丢失原已报告small组件hit；每class/condition的seed均值FPR增幅≤2pp、Recall跌幅≤2pp。门槛是本实验的资格标准，不是课程要求或理论保证。
@@ -551,11 +551,38 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 保留入口：[数值模块](../scripts/research/region_scan.py)、[CPU预检](../scripts/research/preflight_region_scan.py)、[行为测试](../scripts/research/test_region_scan.py)。本地合成检查命令：`PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s scripts/research -p test_region_scan.py -v`。预检CLI为 `preflight_region_scan.py --root <冻结crop6根> --protocol <protocol.json> --expected-protocol-sha256 <实际SHA> --output <不存在的新目录>`，单CPU线程、1800秒、RSS≤2GiB、零torch/CUDA/encoder/训练；失败保留，无自动重试。只在完整CPU结果后记录实际缓存复用资格和资源估算，不以文件存在代替payload验真。
 
-**CPU预检完成，真实效果尚未评价。** 源码与协议先以`154c47b`封存，协议SHA为`0dc640ba167babc6e4aa8ef14ab3c679f7f1d8cc779fca4501ffcdf35d16c2bb`。[预检回执](../research/outputs/multiscale_region_v1/cpu_preflight/receipt.json)确认18份原rawmaps共32,080,529,664字节完整SHA一致、13,320记录角色完整；1800正常地图、18组×10臂正常校准全部完成且无IQR退化。正常HF原评分/决策及rank49重放通过；36正常图/360次FFT及直接窗口核验通过。本机和TAI各13项行为测试通过。TAI实测173.01秒、峰RSS372,523,008字节（约355.3MiB）、1线程，未导入torch/CuPy，encoder/GPU/训练/新测试预测/GT读取均0。测试热图仅被作为原文件字节做哈希认证。
+**预检阶段完成（当时尚未评价效果）。** 源码与协议先以`154c47b`封存，协议SHA为`0dc640ba167babc6e4aa8ef14ab3c679f7f1d8cc779fca4501ffcdf35d16c2bb`。[预检回执](../research/outputs/multiscale_region_v1/cpu_preflight/receipt.json)确认18份原rawmaps共32,080,529,664字节完整SHA一致、13,320记录角色完整；1800正常地图、18组×10臂正常校准全部完成且无IQR退化。正常HF原评分/决策及rank49重放通过；36正常图/360次FFT及直接窗口核验通过。本机和TAI各13项行为测试通过。TAI实测173.01秒、峰RSS372,523,008字节（约355.3MiB）、1线程，未导入torch/CuPy，encoder/GPU/训练/新测试预测/GT读取均0。测试热图仅被作为原文件字节做哈希认证。
 
-[第二公式审核](../research/outputs/multiscale_region_v1/calibration_audit.json)不导入producer/core，用排序线性插值重新计算正常拟合与校准：9756项标量差最大0、9000项校准决策相同；另核对singleton/空间置换不变性、连续窗口不超过同数量全局top-k及矩形范围。它没有重新读取远端rawmaps，也不是独立人员审阅。[审核器](../scripts/research/audit_region_scan_preflight.py)可复用，人员复核仍PENDING。
+[第二公式审核](../research/outputs/multiscale_region_v1/calibration_audit.json)不导入producer/core，用排序线性插值重新计算正常拟合与校准：9756项标量差最大0、9000项校准决策相同；另核对singleton/空间置换不变性、连续窗口不超过同数量全局top-k及矩形范围。它没有重新读取远端rawmaps，也不是独立人员审阅。[审核器](../scripts/research/audit_region_scan_preflight.py)可复用。后续另有独立agent代码/seal复核，范围见下方。
 
-**复用结论与剩余工作。** 资格实验需要的完整热图在TAI已验真，不需要新Hi/Lo导出、编码、训练或GPU；本地只保留小型normal读出、校准表、置换与审计。原评价mask/index本轮仅stat确认存在，完整测试评价前仍须重验旧GT侧车绑定。远端本轮`/mnt/data/kaigeliang/multiscale_region_preflight_20261026_154c47b/`保存冻结源码、原日志及结果，原crop6根只读。预检173秒按13320/1800粗线性外推约21.3分钟，包含整库哈希和额外oracle，**不是完整预测实测**；后续CPU全量评分可先按1线程、60分钟/2GiB RSS硬预算设计，需按块读取/释放mmap页面避免整组测试页驻留。预检阶段未实现或启动测试predict/evaluate，当时人员复核、完整评分封存和GT评价均未完成，不能称方法GO。[准备交付回执](../research/outputs/multiscale_region_v1/preparation_receipt.json)集中记录来源、资源和边界。
+**完整执行与核验。** 源码以`96efa6a`和[执行清单](../research/outputs/multiscale_region_v1/execution/execution.json)在新测试评分前封存，本机/TAI/kgliang各18项测试通过，补充2000次合成bootstrap检查确认按原图配对。用户要求直连后，将HKUST切为DIRECT恢复TAI；[全库检查](../research/outputs/multiscale_region_v1/execution/tai_full_cache_audit.json)重验18组32.08GB。冻结方法无改动，原crop6只读。完整[预测回执](../research/outputs/multiscale_region_v1/prediction/receipt.json)封存115200分数后才读取GT；HF分数差0，115200直接窗口检查通过。预测317.07秒、135.45MiB峰RSS；[评价](../research/outputs/multiscale_region_v1/results/receipt.json)3.76秒、约1015.89MiB，均1线程、0GPU/encoder。原173秒预检线性外推21.3分钟被本次实测取代。远端根`/mnt/data/kaigeliang/multiscale_region_full_20261026_96efa6a/`保留源码与日志。
+
+正常预算仍为每类50-fit+50-threshold，bootstrap按原图clean GT分三层并共享全部seed/condition；每条件指标用对应变换GT。**计数勘误：** 预测回执的`reused_normal_scores=18000`包括未物化的fit分数；实际显式分数为115200测试+9000正常校准，共124200，另900 fit-map描述。旧回执不回写，[收尾回执](../research/outputs/multiscale_region_v1/closeout_receipt.json)记录这一披露更正，测试矩阵不受影响。
+
+**全部10臂结果。** 下表FPR/Recall为72个class×seed×condition单元的macro，小缺陷召回为全部含small观测的pooled比例；pAUC是FPR≤.05的面积除以.05。FP/FN及新增/丢失均为重复观测次数，不是独立原图数。[完整汇总](../research/outputs/multiscale_region_v1/results/summary.csv)保留全部条件及指标。
+
+| 臂 | FP / FN | macro FPR | macro Recall | 小缺陷图像Recall | small pAUC | 新small FN / 丢失small组件hit |
+|---|---:|---:|---:|---:|---:|---:|
+| HF | 407 / 908 | 9.61% | 87.39% | 83.48% | 0.7532 | 0 / 0 |
+| MAX | 276 / 1007 | 6.38% | 86.01% | 82.52% | 0.7438 | 100 / 0 |
+| TOP2007 | 604 / 970 | 15.00% | 86.53% | 81.41% | 0.7098 | 242 / 244 |
+| BOX7 | 290 / 957 | 6.65% | 86.71% | 83.11% | 0.7515 | 87 / 4 |
+| BOX14 | 315 / 897 | 7.46% | 87.54% | 83.90% | 0.7599 | 65 / 8 |
+| BOX28 | 412 / 911 | 10.07% | 87.35% | 83.06% | 0.7475 | 132 / 79 |
+| BOX56 | 521 / 1199 | 12.84% | 83.35% | 76.18% | 0.6726 | 439 / 411 |
+| MULTITOP | 439 / 897 | 10.50% | 87.54% | 83.90% | 0.7545 | 17 / 9 |
+| REGION | 352 / 908 | 8.30% | 87.39% | 83.65% | 0.7558 | 67 / 19 |
+| SHUFFLED_REGION | 588 / 834 | 11.99% | 88.42% | 85.26% | 0.7342 | 79 / 29 |
+
+**主方案判断：误报收益存在，联合资格失败。** REGION纠正96次FP、新增41次FP，净少55次；macro FPR由9.6111%到8.3009%，下降1.3102pp，2000次原图配对bootstrap的95%区间为[-2.0047,-0.6620]pp。宏召回保持87.3889%，但这是纠正106次FN、又新增106次FN相互抵消。新增含小缺陷FN为67次，涉及41张原图：candle19/capsules12/cashew8/chewinggum1/fryum27；其中15次原来具有HF小组件局部命中。丢失19次旧small组件hit，同时新增16次，净少3次，不能用净变化掩盖损失。小缺陷pooled召回虽从83.4813%微升到83.6538%，仍未守住已命中的样本。
+
+四个class/condition保护失败：candle clean/shift的Recall分别下降2.667/3.000pp，capsules shift的FPR上升2.778pp，fryum bright的Recall下降3.333pp。新增small FN在clean/dim/bright/shift分别14/14/21/18次。旧64张原图的全部768次观测，HF→REGION命中565→564、gated small hits627→622；不是只挑之前242次失败观测评价。[错误ID](../research/outputs/multiscale_region_v1/results/error_changes.csv.gz)、[组件变化](../research/outputs/multiscale_region_v1/results/small_component_changes.csv.gz)和[逐类保护](../research/outputs/multiscale_region_v1/results/class_condition_protection.csv)均已保存。
+
+**机制门未通过。** REGION相对MULTITOP的small pAUC仅+0.001321，95%区间[-0.012063,+0.014544]；相对SHUFFLED_REGION为+0.021651，但区间[-0.006526,+0.046439]仍跨0。单一BOX14的0.759916还高于REGION的0.755809。BOX14有较好的平均点值，但也新增65次small FN、丢失8次旧small组件hit，不能事后更名为已合格主方案。结果支持“读出会改变真实错误取舍”，不支持“多尺度空间聚合已提供可靠且独立的优势”。按[冻结门槛结果](../research/outputs/multiscale_region_v1/results/gates.json)，当前v1停止，不扫阈值/尺度、不中途换主臂，不启动新GPU或跨数据集实验。
+
+**审核范围与失败保留。** [独立agent代码/seal复核](../research/outputs/multiscale_region_v1/independent_code_seal_review.json)通过，指出上述normal分数计数披露问题；其完整数值结果审阅被中断，未完成，不能称独立全结果验收。[同作者结果复算](../research/outputs/multiscale_region_v1/result_consistency_audit.json)核对720单元、5002条错误变化、944条组件变化、3个CI及全部门槛，跨主机800条预测差0；评价器另做2160项sklearn指标核验。原HF像素指标因map与像素阈值完全不变而认证复用，没有重算新的分割指标；新图像门控后的组件命中/coverage已重算，witness交集仅诊断。
+
+此前kgliang副本根回执相同但内容不全：66文件缺失、4文件大小不符，800条部分预测后安全停止；[失败回执](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/stop_receipt.json)及原日志/部分分数保留。恢复后先检查全库，再在TAI新目录完成全矩阵；未用部分结果选方法。临时本地bundle/GT解压仅任务工作副本，验真后删除；冻结源码、缓存、失败与结果保留。以上全部仍是旧六类development证据，不是独立泛化或CVPR创新认证。
 
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
@@ -679,7 +706,3 @@ G1/G2属于机制证据，G3属于系统替换判断，G4属于泛化；三个�
 | 论文级扩展 | 按主张补强方法、跨数据集/模型或自然变化验证，形成可复现论文证据 | G1–G3支持后安排；不预先承诺通用插件或特定投稿期限 |
 
 首轮可行性阶段建议按约两周的工作量规划，属于排期建议，不是 GPU 授权或成功承诺；实际排期与剩余任务只更新TASKPLAN。所有阶段复用现有证据入口，新的CPU审计只保存脚本和机器回执，不另建同义计划/总结文档。
-
-**完整CPU执行授权与复核（2026-10-26）。** 用户随后授权复核后完成10臂预测与评价，禁止GPU。原机器协议及核心字节保持，新增[执行清单](../research/outputs/multiscale_region_v1/execution/execution.json)和[复核回执](../research/outputs/multiscale_region_v1/execution/review.json)记录阶段授权与源码绑定。18项合成测试通过；这是同作者代码/第二公式审阅，不能冒充独立人员复核。补充明确：bootstrap按原图clean GT分正常/含小缺陷/其他异常三层，每次重采样保留全部seed与condition；每条件指标仍用对应变换GT。旧64图诊断覆盖其全部条件/seed。简单对照相等不构成机制增益。预测按单条raw记录读取，1线程、60分钟/2GiB；评价1线程、30分钟/2GiB。先封存全部115200测试分数，再读取GT评价；沿用18000正常分数，合计133200臂分数。不使用GT重新拟合、扫参或变更失败门槛。
-
-**执行受阻，未产生完整效果结论。** 执行版本`96efa6a`已在本机与kgliang-server各通过18项测试，TAI在上传前SSH断连，本机HKUST-VPN服务出现登录失败且1080未监听。kgliang镜像根回执一致，但实际只部分复制完整：逐组认证在candle_s17完成800条/8000臂分数后，发现candle_s29的score_receipt缺失并停止；后续全目录盘点发现66个文件缺失、4个已存在文件大小不符。[失败记录](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/failure.json)、[日志](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/prediction.log)及[镜像盘点](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/mirror_inventory.json)保留。**完整115200测试分数没有封存，GT评价未运行；不能据800条部分预测判断是否减少误报或保住召回。** 已向用户请求恢复VPN。恢复完整缓存后先核齐全库，再在新目录继续同一冻结执行版本；不自动修改科学参数或接受缺组评价。独立人员科学审查仍未完成。
