@@ -60,3 +60,11 @@
 每次改文档同时清掉本次产生的重复状态和过时待办；完成任务退到结果索引。先搜代码路径、Markdown 链接、manifest/hash，再决定整理范围：冻结或复现依赖保持路径和字节，历史身份由目录标明。可恢复归档记录原文、原/恢复路径、基准 commit 和 SHA256；小修订用 Git，不堆叠总结文档。
 
 提交前核对当前状态单一来源、每轮单一入口、活动链接及锚点、恢复哈希、保护文件和 diff；不运行无关 GPU 实验。不清理不确定用途的数据、权重、他人内容或未合并分支。
+
+## 轻量 CPU CI
+
+`.github/workflows/cpu-checks.yml` 在指向 `dev` 的 PR及 `dev` 推送时运行，使用 GitHub 托管 Ubuntu/Python 3.11，10分钟上限、只读仓库权限。新提交取消同一 PR/分支的旧检查。实现遵循 [GitHub workflow 语法](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)。
+
+检查入口为 `bash scripts/ci/check.sh`；独立 Python 环境安装 `scripts/ci/requirements.txt` 后可本地复核。仅运行显式列出的 MVTec 合成合同、EA 校准及地图提取合成测试，资料/链接验证，以及 #16 保存分数的独立审核。不会调用实验 runner、下载模型、连接服务器或使用 self-hosted GPU runner。临时审核回执自动清理，封存结果不覆盖。
+
+这是有限的 CPU 回归与证据检查，不是全部模型测试、原 maps/GT 重建或科学有效性验收；NO_GO 结果可正常通过 CI。资料验证器缺失的可选本地报告/PDF/代码缓存会单独报告，不算已核验。首次配置不改变分支保护规则，绿色检查也不自动授权合并或实验。
