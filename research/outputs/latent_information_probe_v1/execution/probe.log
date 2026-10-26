@@ -1,0 +1,293 @@
+{"stage": "fit", "regime": "GROUP5", "group": "0", "elapsed": 1.1690370421856642}
+{"stage": "fit", "regime": "GROUP5", "group": "1", "elapsed": 2.084952542092651}
+{"stage": "fit", "regime": "GROUP5", "group": "2", "elapsed": 2.9710755422711372}
+{"stage": "fit", "regime": "GROUP5", "group": "3", "elapsed": 3.8647971670143306}
+{"stage": "fit", "regime": "GROUP5", "group": "4", "elapsed": 4.785896750167012}
+{"stage": "fit", "regime": "LOCO", "group": "candle", "elapsed": 5.7032073750160635}
+{"stage": "fit", "regime": "LOCO", "group": "capsules", "elapsed": 6.760908416938037}
+{"stage": "fit", "regime": "LOCO", "group": "cashew", "elapsed": 7.7406101250089705}
+{"stage": "fit", "regime": "LOCO", "group": "chewinggum", "elapsed": 8.862056666985154}
+{"stage": "fit", "regime": "LOCO", "group": "fryum", "elapsed": 9.966027750167996}
+{"stage": "fit", "regime": "LOCO", "group": "pipe_fryum", "elapsed": 11.00907150004059}
+{
+  "gates": {
+    "LOCO_small_gain_001": false,
+    "paired_small_CI_lower_positive": false,
+    "LOCO_pAUC_gain_001": false,
+    "no_class_small_drop_over_002": false
+  },
+  "overall": [
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "RAW_HF",
+      "AUROC": 0.9704449074074074,
+      "small_AUROC": 0.9593457169155184,
+      "pAUROC05": 0.9023884140550807,
+      "FP": 192,
+      "FN": 881,
+      "small_FN": 617,
+      "gated_small_hits": 11225,
+      "oracle_new_small_FN_vs_RAW": 0,
+      "oracle_rescued_small_FN_vs_RAW": 0,
+      "oracle_old_small_hits_lost": 0
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "SCALAR",
+      "AUROC": 0.9700847222222223,
+      "small_AUROC": 0.9592496949823279,
+      "pAUROC05": 0.9020132953466287,
+      "FP": 192,
+      "FN": 882,
+      "small_FN": 617,
+      "gated_small_hits": 11238,
+      "oracle_new_small_FN_vs_RAW": 35,
+      "oracle_rescued_small_FN_vs_RAW": 35,
+      "oracle_old_small_hits_lost": 8
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "DIRECTION",
+      "AUROC": 0.9608847222222222,
+      "small_AUROC": 0.9501932471259289,
+      "pAUROC05": 0.8928205128205128,
+      "FP": 192,
+      "FN": 1091,
+      "small_FN": 746,
+      "gated_small_hits": 11038,
+      "oracle_new_small_FN_vs_RAW": 316,
+      "oracle_rescued_small_FN_vs_RAW": 187,
+      "oracle_old_small_hits_lost": 238
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "ABS_DIRECTION",
+      "AUROC": 0.9530675925925927,
+      "small_AUROC": 0.9397610034546564,
+      "pAUROC05": 0.880175688509022,
+      "FP": 192,
+      "FN": 1171,
+      "small_FN": 824,
+      "gated_small_hits": 11061,
+      "oracle_new_small_FN_vs_RAW": 304,
+      "oracle_rescued_small_FN_vs_RAW": 97,
+      "oracle_old_small_hits_lost": 201
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "INSTANCE",
+      "AUROC": 0.9625300925925926,
+      "small_AUROC": 0.953474914332516,
+      "pAUROC05": 0.8876353276353277,
+      "FP": 192,
+      "FN": 1083,
+      "small_FN": 779,
+      "gated_small_hits": 10937,
+      "oracle_new_small_FN_vs_RAW": 397,
+      "oracle_rescued_small_FN_vs_RAW": 235,
+      "oracle_old_small_hits_lost": 352
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "RANDOM_SIGN",
+      "AUROC": 0.9437009259259259,
+      "small_AUROC": 0.9260372784099982,
+      "pAUROC05": 0.8571747388414056,
+      "FP": 192,
+      "FN": 1450,
+      "small_FN": 1022,
+      "gated_small_hits": 10865,
+      "oracle_new_small_FN_vs_RAW": 464,
+      "oracle_rescued_small_FN_vs_RAW": 59,
+      "oracle_old_small_hits_lost": 380
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "RAW_HF",
+      "AUROC": 0.9704449074074074,
+      "small_AUROC": 0.9593457169155184,
+      "pAUROC05": 0.9023884140550807,
+      "FP": 192,
+      "FN": 881,
+      "small_FN": 617,
+      "gated_small_hits": 11225,
+      "oracle_new_small_FN_vs_RAW": 0,
+      "oracle_rescued_small_FN_vs_RAW": 0,
+      "oracle_old_small_hits_lost": 0
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "SCALAR",
+      "AUROC": 0.9702828703703703,
+      "small_AUROC": 0.9595848432593844,
+      "pAUROC05": 0.9011348528015195,
+      "FP": 192,
+      "FN": 880,
+      "small_FN": 611,
+      "gated_small_hits": 11236,
+      "oracle_new_small_FN_vs_RAW": 29,
+      "oracle_rescued_small_FN_vs_RAW": 35,
+      "oracle_old_small_hits_lost": 8
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "DIRECTION",
+      "AUROC": 0.9386495370370369,
+      "small_AUROC": 0.9203551972862181,
+      "pAUROC05": 0.8547815764482432,
+      "FP": 192,
+      "FN": 1524,
+      "small_FN": 1056,
+      "gated_small_hits": 10757,
+      "oracle_new_small_FN_vs_RAW": 563,
+      "oracle_rescued_small_FN_vs_RAW": 124,
+      "oracle_old_small_hits_lost": 506
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "ABS_DIRECTION",
+      "AUROC": 0.9538898148148147,
+      "small_AUROC": 0.9403073300477635,
+      "pAUROC05": 0.8795251661918329,
+      "FP": 192,
+      "FN": 1199,
+      "small_FN": 849,
+      "gated_small_hits": 11016,
+      "oracle_new_small_FN_vs_RAW": 318,
+      "oracle_rescued_small_FN_vs_RAW": 86,
+      "oracle_old_small_hits_lost": 236
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "INSTANCE",
+      "AUROC": 0.9019245370370369,
+      "small_AUROC": 0.8827162762352574,
+      "pAUROC05": 0.7968566001899335,
+      "FP": 192,
+      "FN": 2372,
+      "small_FN": 1584,
+      "gated_small_hits": 9257,
+      "oracle_new_small_FN_vs_RAW": 1096,
+      "oracle_rescued_small_FN_vs_RAW": 129,
+      "oracle_old_small_hits_lost": 2019
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "RANDOM_SIGN",
+      "AUROC": 0.9416430555555557,
+      "small_AUROC": 0.9245406844923895,
+      "pAUROC05": 0.8594729344729344,
+      "FP": 192,
+      "FN": 1435,
+      "small_FN": 991,
+      "gated_small_hits": 10921,
+      "oracle_new_small_FN_vs_RAW": 440,
+      "oracle_rescued_small_FN_vs_RAW": 66,
+      "oracle_old_small_hits_lost": 329
+    }
+  ],
+  "intervals": [
+    {
+      "regime": "GROUP5",
+      "contrast": "DIRECTION-SCALAR",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.016709443854328244,
+        -0.0009182261852997073
+      ]
+    },
+    {
+      "regime": "GROUP5",
+      "contrast": "DIRECTION-RAW_HF",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.017099393242588256,
+        -0.0006163359121655299
+      ]
+    },
+    {
+      "regime": "GROUP5",
+      "contrast": "DIRECTION-RANDOM_SIGN",
+      "metric": "small_AUROC",
+      "CI95": [
+        0.014963414763060703,
+        0.03425123205981853
+      ]
+    },
+    {
+      "regime": "GROUP5",
+      "contrast": "INSTANCE-DIRECTION",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.0034736053476892175,
+        0.009734448942028361
+      ]
+    },
+    {
+      "regime": "GROUP5",
+      "contrast": "ABS_DIRECTION-DIRECTION",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.019097255782138615,
+        -0.0027352029536833306
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "DIRECTION-SCALAR",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.04834612825371263,
+        -0.0302103687042044
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "DIRECTION-RAW_HF",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.04797922101618728,
+        -0.029705446992119567
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "DIRECTION-RANDOM_SIGN",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.014057704337355141,
+        0.006040286472675304
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "INSTANCE-DIRECTION",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.05278356555914676,
+        -0.022913177563625545
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "ABS_DIRECTION-DIRECTION",
+      "metric": "small_AUROC",
+      "CI95": [
+        0.010797609059160135,
+        0.028586449080935283
+      ]
+    }
+  ]
+}

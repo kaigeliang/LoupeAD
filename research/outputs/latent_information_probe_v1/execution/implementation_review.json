@@ -1,0 +1,33 @@
+{
+  "status": "PASS_SAME_AUTHOR_IMPLEMENTATION_REVIEW_BEFORE_FITS",
+  "probe_source_sha256": "dd493456bb8cc6444fa3ee58ae5f3eaa89242a797be3324da7a120c95a9b7020",
+  "row_keys": 11520,
+  "query_request_has_no_GT_metadata": true,
+  "reference_query_identity_disjoint": true,
+  "feature_columns": {
+    "SCALAR": 2,
+    "DIRECTION": 386,
+    "ABS_DIRECTION": 386,
+    "INSTANCE": 770,
+    "RANDOM_SIGN": 386
+  },
+  "checks": [
+    "Frozen peak on every image, not only old errors",
+    "One identical q/n pair and HF/distance columns shared across all learned arms",
+    "Original grouping and LOCO replay exactly match prior split audit",
+    "Fit-only scaler and class-label balanced weights",
+    "Fixed logistic solver and five learned arms across 11 splits",
+    "Primary unchanged; secondary contrasts cannot rescue failed primary",
+    "Saved probability scores frozen before metrics and oracle rank threshold",
+    "Runtime pinned locally after discovering shared TAI sklearn has drifted to 1.9.0; shared environment untouched"
+  ],
+  "GPU_calls": 0,
+  "limitation": "Code inspection and CPU contracts by same author; no independent agent review, unseen data, or new model result.",
+  "planned_pair_audit": {
+    "source_sha256": "34fb345f8ff3a4352ccaa8d344e7036720421b0d83f8c11cbc0c95576cb2f7e9",
+    "all_vector_norms": 11520,
+    "full_bank_direct_queries": 36,
+    "bank_vectors_per_query": 131072,
+    "CPU_wall_limit_seconds": 300
+  }
+}

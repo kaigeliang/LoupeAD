@@ -738,21 +738,42 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 [第二公式审核](../research/outputs/cached_information_probe_v1/audit.json)以逐对计分重算AUC、独立ROC积分重算pAUC、整数rank复算oracle操作点，1152单元/8064标量检查最大误差2.22e-16，11个split原图隔离和LOCO类别隔离通过。bootstrap对固定已拟合模型条件化，不包含重新训练不确定性。原normal-only负结果不改判，继续停止其参数搜索。
 
-**下一可区分问题：完整patch向量还是标量压缩丢失信息？（PLANNED，不是新方法）** 当前42维探针只读取已经压缩的峰值、区域统计与RGB残差，未检查冻结DINOv2的384维patch向量。因此不能把它的失败归因为backbone本身看不到缺陷。下一资格检查应在同一GT-free峰值、同一K4正常参考、同一按原图/整类留出划分下，对照距离标量、完整有方向的query−normal残差、query及normal实例特征；训练器/预算固定、全部候选同坐标覆盖，GT不得选峰。先核验旧H缓存及native→canvas→token/旋转映射，再抽取向量，避免同时换encoder、参考库与读出而失去归因。若向量相对同预算标量确有迁移增益，才有依据研究如何用正常扰动或合成微缺陷学习这类信息；否则应重新评估表征/分辨率，而非继续组合现有统计量。该问题与ResAD、HNQ-GAD已有工作相邻，不能仅因使用有方向残差就主张新颖性。当前未启动向量探针或新编码。 [实时缓存核查](../research/outputs/cached_information_probe_v1/cache_readiness.json)发现KG旧test bundle与normal bundle哈希仍匹配，但测试export目录只剩metadata，`arrays/`与首个6MiB样本文件已不在原位置。runs内maxdepth5搜索该样本及maxdepth3搜索arrays均未找到，本机工作区未找到对应样本/命名导出archive；这不证明所有迁移副本均不存在。历史3840数组/24.16GB导出完成记录不被改写，但当前不能称缓存READY。连接有两次banner超时，最终目录检查成功；没有重新导出、删除或修改远端文件。
+**完整patch向量的信息资格检查（OUR_HYPOTHESIS，后续已完成）。** 前一42维探针只读取压缩后的峰值、区域统计与RGB残差，未检查冻结DINOv2的384维patch向量，不能把其失败归因为backbone本身看不到缺陷。本轮在同一GT-free峰值、同一K4正常参考、同一按原图/整类留出划分下，对照距离标量、完整方向残差、query及normal实例特征；不同时换encoder和参考库。该问题与ResAD、HNQ-GAD相邻，不能仅因使用有方向残差主张新颖性。输入准备、执行与负结果如下。
 
-**完整向量诊断准备（2026-10-26，CPU通过，模型结果NOT_RUN）。** 后续核对[退役证据](../research/outputs/latent_information_probe_v1/retirement_evidence.json)：另一任务根据用户“保留纪录文档”的清理指令，已移除3840个测试H数组（24,159,682,560 bytes）及旧完整参考数组，归档仅含记录，不能用于恢复payload。TAI实际只保留12张正常parity数组，不能当作完整正常库。此前“未找到”的判断由该逐文件清单补全，历史成功导出事实仍保留。
+**完整向量诊断的输入与协议。** 后续核对[退役证据](../research/outputs/latent_information_probe_v1/retirement_evidence.json)：另一任务根据用户“保留纪录文档”的清理指令，已移除3840个测试H数组（24,159,682,560 bytes）及旧完整参考数组，归档仅含记录，不能用于恢复payload。TAI实际只保留12张正常parity数组，不能当作完整正常库。此前“未找到”的判断由该逐文件清单补全，历史成功导出事实仍保留。
 
 [当前冻结协议](../research/outputs/latent_information_probe_v1/execution/protocol.json)对所有960原图/11520观测取旧HF全局最高点，包括无正blob图；通过native半开裁块坐标取边缘余量最大的H tile，在32×32网格双线性采样后L2归一化。同一K4、8旋转、4裁块的131072正常token库进行FP64精确最近邻匹配。该新描述符**不等于原HF分数重建**，六臂共用同一位置与匹配：RAW_HF、SCALAR（HF+残差L2）、DIRECTION（另加384维单位有符号残差）、ABS_DIRECTION、INSTANCE（q与n）、RANDOM_SIGN（按原图固定随机通道符号，只作用于方向通道）。训练器固定为train-only StandardScaler+L2 logistic，沿用GROUP5/LOCO；使用真实development标签，因此不是normal-only新方法或独立确认。主门为LOCO方向相对标量small AUC至少+1pp且配对95%下界>0、pAUC05至少+1pp，无类别下降超过2pp，同时披露原HF、随机对照及小缺陷损伤；不据AUC直接晋级。
 
 [完整CPU回执](../research/outputs/latent_information_probe_v1/execution/preflight/receipt.json)核对1043原图、7229像素view、197个vendor源文件和12个旧正常H数组；30个真实向量的分块NN与独立直接距离枚举一致，最大距离误差0，耗时574.32秒，0GPU/encoder。首次运行选用了manifest顺序的normal-fit ID，因不在12份保留数组内而失败；[准备修正记录](../research/outputs/latent_information_probe_v1/amendment.json)改为每类字典序前二并增加vendor哈希检查，原协议/源码/失败日志保留，未读取新缺陷结果。采样、边界、tie以及[未授权导出保护](../research/outputs/latent_information_probe_v1/execution/export_guard.json)检查通过。
 
-补编码预算为4909测试裁块+2272参考裁块+24正常parity裁块，合计7205 encoder views。测试网格即时采样后释放，只留11,520×384向量；参考数组约3.57GB，不恢复24GB完整测试缓存。拟用kgliang-server原Python3.11.14/torch2.5.1+cu121/NumPy1.26.4/Pillow11环境，最多6GiB GPU、2 CPU线程、30分钟；预计6–15分钟仅为历史吞吐推算，不是本轮实测。须先通过12图/24view旧正常特征数值parity（maxabs≤2e-5），失败即停。TAI当前GPU占用较高，不安排在TAI编码。[待授权配置](../research/outputs/latent_information_probe_v1/execution/gpu_execution.pending.json)保持authorized=false；共享目标GPU须新授权，并在启动时重新检查进程与显存，不停止其他进程。补编码会产生新lineage，不能声称恢复旧数组字节。
+补编码预算为4909测试裁块+2272参考裁块+24正常parity裁块，合计7205 encoder views。测试网格即时采样后释放，只留11,520×384向量；参考数组约3.57GB，不恢复24GB完整测试缓存。使用kgliang-server原Python3.11.14/torch2.5.1+cu121/NumPy1.26.4/Pillow11环境，最多6GiB GPU、2 CPU线程、30分钟；预计6–15分钟仅为历史吞吐推算，不是本轮实测。须先通过12图/24view旧正常特征数值parity（maxabs≤2e-5），失败即停。准备时TAI的GPU占用较高，本轮选择kgliang-server。[待授权配置](../research/outputs/latent_information_probe_v1/execution/gpu_execution.pending.json)保持authorized=false；随后取得本次明确授权并复查进程/显存，共享GPU、不停止其他进程。补编码产生新lineage，不声称恢复旧数组字节。
 
 [目标机CPU回执](../research/outputs/latent_information_probe_v1/execution/target_transfer_receipt.json)确认1256个传输文件及1043原图、12个正常数组哈希匹配，目标环境另重算48个正常像素view一致；完整7229像素view检查在TAI完成，GPU编码时仍逐view复验。[启动参数](../research/outputs/latent_information_probe_v1/execution/launch_plan.json)与[准备回执](../research/outputs/latent_information_probe_v1/execution/preparation_receipt.json)已保存。本轮为同作者代码/输入复核，未做独立agent审查。
 
 用户随后明确授权“允许这次 GPU 补编码及后续 CPU 比较”；[本次授权配置](../research/outputs/latent_information_probe_v1/execution/gpu_execution.authorized.json)独立于保留的pending配置。CPU比较的[执行规格](../research/outputs/latent_information_probe_v1/execution/probe_execution.json)与[实现](../scripts/research/probe_latent_information.py)已在新结果前冻结：55次拟合，固定NumPy2.4.6/sklearn1.8.0、最多2线程/30分钟；随机符号仅作用方向通道，沿用旧pAUC05的“全部异常对正常”定义。没有改变原主比较或资格门。
 
-可复用入口为[准备与preflight](../scripts/research/prepare_latent_probe.py)、[采样/CPU精确匹配](../scripts/research/latent_probe_core.py)、[受限导出与CPU匹配CLI](../scripts/research/export_latent_probe.py)。GPU输入、导出与匹配已准备；向量探针拟合和完整评价尚未执行，其实现需在读取新结果前完成并复核。当前只支持“接口及输入准备通过”，不支持“方向信息有效”或CVPR创新结论。
+可复用入口为[准备与preflight](../scripts/research/prepare_latent_probe.py)、[采样/CPU精确匹配](../scripts/research/latent_probe_core.py)、[受限导出与CPU匹配CLI](../scripts/research/export_latent_probe.py)。导出、CPU匹配、拟合与评价现均已完成，结果如下；准备通过本身不支持“方向信息有效”或CVPR创新结论。
+
+**完整向量诊断结果：当前固定方向读出不合格（NO_GO，不改门槛）。** [编码回执](../research/outputs/latent_information_probe_v1/encoding/receipt.json)记录7205 views/11520 query vectors/71 reference images，573.84秒，峰值GPU allocated 200,688,128 bytes；实际nvidia-smi进程占用更高，二者不混用。12张正常图/24views最大误差4.8727e-6，低于2e-5；[GPU收尾](../research/outputs/latent_information_probe_v1/execution/gpu_closeout.json)确认本轮进程已退出，原服务保持。日志只有预期的xFormers禁用提示，无运行报错。
+
+[CPU匹配](../research/outputs/latent_information_probe_v1/matching/receipt.json)耗时161.67秒；[完整库直接距离审核](../research/outputs/latent_information_probe_v1/execution/pair_audit.json)核对全部11520残差范数与邻居身份，并对固定36个query遍历131072向量，独立于快速内积公式，选择与距离一致。[55次固定拟合及评价](../research/outputs/latent_information_probe_v1/run/receipt.json)耗时12.12秒，所有模型收敛，最高492次迭代，没有追加训练器/超参搜索。下表为macro small-versus-normal AUROC；两种划分仍都只使用旧development。
+
+| 同条件输入 | GROUP5：按原图留出 | LOCO：按物品类留出 |
+|---|---:|---:|
+| RAW_HF | 95.9346% | 95.9346% |
+| SCALAR：HF+同点距离 | 95.9250% | 95.9585% |
+| DIRECTION：另加384维方向 | 95.0193% | 92.0355% |
+| ABS_DIRECTION：方向绝对值 | 93.9761% | 94.0307% |
+| INSTANCE：另加q和n | 95.3475% | 88.2716% |
+| RANDOM_SIGN：按原图打乱方向符号 | 92.6037% | 92.4541% |
+
+主比较LOCO DIRECTION−SCALAR为 **−3.9230pp，配对1000原图bootstrap 95%CI[−4.8346,−3.0210]pp**；pAUROC05下降4.6353pp，六类small AUC全部下降，其中fryum−7.3930pp、cashew−5.4247pp，四个信息资格门全失败。GROUP5同一差值亦为−0.9056pp，CI[−1.6709,−0.0918]pp。方向在GROUP5优于破坏符号的对照，但在LOCO没有建立该优势（差值−0.4185pp，CI[−1.4058,+0.6040]pp）；这不能作为超过标量的收益。INSTANCE跨类退化更大，亦不晋级。
+
+在每个测试cell使用正常测试图95%经验rank的**oracle诊断阈值**下，各臂均为192次FP。RAW_HF为881次FN/617次small FN；DIRECTION为1524/1056，新增563次small FN（涉及155张原图）、挽救124次（涉及68张原图，两组可因条件不同而重叠），另损失506次旧small组件命中。全部次数均为原图×seed×condition重复观察，不能当作独立图片数；这也不是把原部署FP407“降低到192”的结果。SCALAR为880次FN/611次small FN，但仍新增29次small FN，不能据净改善宣称小缺陷保护通过。完整细分见[汇总](../research/outputs/latent_information_probe_v1/run/summary.csv)及[决策复算](../research/outputs/latent_information_probe_v1/decision_audit.json)。
+
+[第二公式审核](../research/outputs/latent_information_probe_v1/audit.json)重算864指标单元/6048标量，最大误差2.22e-16；588项汇总计数复算通过，旧HF分数与11个split成员精确重放。均为同作者不同公式复核，不冒充独立人工验收。完整向量缓存保存在本地工作区外及kgliang-server新run，仓库只提交结果和哈希位置，不能按此前旧缓存清理范围删除它们。
+
+**可支持的结论及停止边界。** 目前没有证据支持“把完整残差方向交给固定线性分类器，就能改善小缺陷报警”；该版本停止，不因负结果扫C、换分类器或扩backbone。编码/坐标/匹配和统计检查通过，使明显管线错误的解释较不可能，但并未排除有限样本、高维估计、线性读出能力或类别偏移等因素。尤其不能从此推出表征没有缺陷信息、距离压缩完全没损失信息，或所有学习式方法均不可行。后续若继续研究，应另立能区分这些因素的最小反证与文献差异，而不是将本轮当作CVPR创新已经成立。
 
 **相关工作重叠检查。** [来源与实际阅读范围](../research/outputs/cached_information_probe_v1/literature.json)记录六项primary sources。SimpleNet（CVPR2023）已有feature adapter和合成异常判别器；DeSTSeg（CVPR2023）已有合成异常约束与学习式融合；ReConPatch（WACV2024）已有正常特征的对比度量适配；ResAD/ResAD++已有跨类残差学习，因此“增加分类头/adapter”不能单独构成创新。[HNQ-GAD（CVPR2026）](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)官方索引摘要更直接指出细微缺陷可产生低残差、正常变化可产生高残差，提出残差引导的实例正常性学习。当前只核对摘要和元数据，直读返回403，全文/代码/具体监督预算尚未核验，不能声称与作者方法已完成实证区别。我们的负结果与这个问题相符，但不是首次发现。探针首先判断已有标量信息是否值得继续建模；任何后续新方法需另有可检验机制和未用于选择的数据验证。
 
