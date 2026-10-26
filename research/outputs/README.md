@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| PhotoMaxCal-v1 normal-only阈值候选 | STOPPED_PARITY_FAIL：clean E_mean parity最大误差4.28e-6，超过冻结1e-6；候选效果未评估，未读测试结果/GT | [结果入口](photomaxcal_v1/README.md) |
 | 经典 MVTec AD P1/P2 | 15类435组、58,725预测已完成数值审核及30例模型视觉检查；独占效率仍阻塞，非完整提交就绪 | [结果与收尾入口](course_p1p2_mvtec_ad_v1/README.md) |
 | 正常H/L×检索容量与同特征评分对照 | 原12臂21,600行/216组、6头对照129,600行/1,296组及独立审核完成；固定评分适配未消除正常排序残差，未建立检测收益或研究GO | [研究路线§5.2.3](../../docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口) |
 | 64图局部响应与命中保护 | 12描述/3,456固定方向AUC及88例图册完成；pixel-supported减少163次FP、新增188次FN（100次small），NO_GO；已报告像素命中不变 | [研究路线§5.2.5](../../docs/RESEARCH_SCOPE.md#525-局部高响应与已命中小缺陷保护) |

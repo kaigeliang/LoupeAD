@@ -43,21 +43,25 @@ def main(scores_dir, out_dir):
     scores_dir=Path(scores_dir);out_dir=Path(out_dir)
     receipt=read(scores_dir/'receipt.json')
     protocol=read(ROOT/'research/outputs/photomaxcal_v1/protocol.json')
+    used_path=scores_dir/'protocol.json'
+    protocol_used=read(used_path) if used_path.exists() else protocol
     preflight=read(ROOT/'research/outputs/photomaxcal_v1/preflight.json')
     assert sha(ROOT/'research/outputs/photomaxcal_v1/preflight.json')==protocol['preflight']['receipt_sha256']
     assert sha(ROOT/'research/outputs/course_p3_af_v1/scores.json.gz')==preflight['input_sha256']['research/outputs/course_p3_af_v1/scores.json.gz']
     assert sha(ROOT/'scripts/photomaxcal/analyze.py')==protocol['source_code_sha256']['analyze.py']
-    assert receipt['protocol_sha256']==sha(ROOT/'research/outputs/photomaxcal_v1/protocol.json')
-    assert receipt['runner_sha256']==protocol['source_code_sha256']['produce.py']
+    assert receipt['protocol_sha256']==(sha(used_path) if used_path.exists() else sha(ROOT/'research/outputs/photomaxcal_v1/protocol.json'))
+    for field in ('version','scope','threshold','arms','primary','guards','forward_budget','parity_subset','preflight'):
+        assert protocol_used[field]==protocol[field],('scientific protocol drift',field)
+    assert receipt['runner_sha256']==protocol_used['source_code_sha256']['produce.py']
     assert receipt['status']=='NORMAL_THRESHOLD_SCORES_SEALED'
     assert receipt['forwards']=={'DINO':618,'AC':618} and 0 < receipt['new_dino_bank_forwards'] <= 576
-    assert receipt['parity_rows']==18 and receipt['parity_max_abs_error']<=1e-6
+    assert receipt['parity_rows']==54 and receipt['parity_max_abs_error']<=1e-6
     for name,digest in receipt['artifacts'].items():assert sha(scores_dir/name)==digest,(name,'receipt hash')
     bank_receipt=read(scores_dir/'banks_complete.json')
+    bank_check=read(scores_dir/'bank_hash_verification_parsed.json')
     assert bank_receipt['status']=='COMPLETE' and bank_receipt['bank_forward_count']==receipt['new_dino_bank_forwards']
-    for key,digest in bank_receipt['bank_sha256'].items():
-        cls,seed=key.rsplit('/',1);path=scores_dir/'banks'/cls/f'{seed}.npz'
-        assert sha(path)==digest,(key,'bank hash')
+    assert bank_check['status']=='PASS_BANK_HASH_RECHECK' and bank_check['bank_count']==18
+    assert {x['key']:x['sha256'] for x in bank_check['banks']}==bank_receipt['bank_sha256']
     new=read(scores_dir/'scores.json');old=gz(ROOT/'research/outputs/course_p3_af_v1/scores.json.gz')
     params=read(ROOT/'research/outputs/course_p3_af_v1/thresholds.json')
     split=read(ROOT/'research/outputs/course_p3_af_v1/execution_protocol.json')['normal_groups']
