@@ -20,13 +20,21 @@ def main(out):
     score_rows=json.load(gzip.open(scores_path,'rt'))
     params_path=ROOT/'research/outputs/course_p3_crossmodel_v1/parameters/primary.json'
     thresholds_path=ROOT/'research/outputs/course_p3_af_v1/thresholds.json'
+    split_path=ROOT/'research/outputs/p3_design_20261022/normal_split_design.json'
+    inventory_path=ROOT/'research/outputs/course_p3_af_v1/input_inventory.json.gz'
+    bank_manifest_path=ROOT/'research/outputs/course_p3_af_v1/bank_selection_manifest.json.gz'
     params=read(params_path); old_thresholds=read(thresholds_path)
+    split=read(split_path)['classes']
+    inventory=json.load(gzip.open(inventory_path,'rt'))
+    bank_manifest=json.load(gzip.open(bank_manifest_path,'rt'))
     assert p['normal_threshold']==50 and p['threshold_rank']==49 and p['strict_threshold'] is True
     assert set(p['classes'])==set(CLASSES)
-    counts={}; fit_ids={}; threshold_ids={}; test_ids={}
+    counts={}; fit_ids={}; threshold_ids={}; test_ids={}; content_sha={}; reference_ids={}
     for cls in CLASSES:
         # The original execution protocol repeats the same frozen split by configuration.
         b=p['normal_groups'][cls]
+        assert split[cls]['normal_fit']==b['normal_fit']
+        assert split[cls]['normal_threshold']==b['normal_threshold']
         threshold_ids[cls]=set(b['normal_threshold'])
         fit_ids[cls]=set(b['normal_fit'])
         test_ids[cls]={r['image'] for r in score_rows if r['class_name']==cls and r['role']=='test'}
@@ -34,6 +42,18 @@ def main(out):
         assert not threshold_ids[cls]&fit_ids[cls]
         assert not threshold_ids[cls]&test_ids[cls]
         assert not fit_ids[cls]&test_ids[cls]
+        refs=set()
+        for seed in SEEDS:
+            got=next(r['references'] for r in bank_manifest if r['class_name']==cls and r['seed']==seed)
+            expected=read(ROOT/'research/outputs/course_p1p2/manifest.json')['classes'][cls]['references'][str(seed)]['4']
+            assert got==expected,(cls,seed,'bank reference identity mismatch')
+            refs.update(got)
+        reference_ids[cls]=refs
+        assert not refs&fit_ids[cls] and not refs&threshold_ids[cls] and not refs&test_ids[cls]
+        for image in threshold_ids[cls]|refs:
+            relative='data/visa_course/raw/'+image
+            assert relative in inventory,('missing raw image identity',relative)
+            content_sha[image]=inventory[relative]
         assert len(test_ids[cls])>=100
         for seed in SEEDS:
             assert set(params[f'ad_common448_k4_s{seed}'][cls]['normal_threshold'])==threshold_ids[cls]
@@ -54,7 +74,8 @@ def main(out):
             assert len(set(per_condition.values()))==1 and next(iter(per_condition.values()))>0
     assert all('E_mean' in r['scores'] for r in score_rows)
     inputs=[ROOT/'research/outputs/course_p3_af_v1/execution_protocol.json',scores_path,
-            thresholds_path,params_path,ROOT/'research/course/p3_af.py',ROOT/'research/course/models.py',
+            thresholds_path,params_path,split_path,inventory_path,bank_manifest_path,
+            ROOT/'research/outputs/course_p1p2/manifest.json',ROOT/'research/course/p3_af.py',ROOT/'research/course/models.py',
             ROOT/'research/outputs/course_p3_af_v1/score_receipt.json',
             ROOT/'research/outputs/course_p3_crossmodel_v1/score_receipt.json']
     receipt={'status':'PASS_CPU_IDENTITIES_AND_SPLITS_ONLY','class_seed_configs':18,
@@ -63,6 +84,9 @@ def main(out):
       'test_score_records':len(test_records),'test_outcomes_read':False,
       'forward_budget':{'DINO':1194,'AC':618,'wall_seconds':3600,'allocator_fraction':0.20,'cpu_threads':2},
       'counts_by_class':counts,'input_sha256':{str(x.relative_to(ROOT)):sha(x) for x in inputs},
+      'source_image_sha256':content_sha,
+      'reference_ids_by_class':{k:sorted(v) for k,v in reference_ids.items()},
+      'preflight_code_sha256':sha(Path(__file__)),
       'scope':'identity, disjointness, frozen split, and budget check; no score aggregation or GT access'}
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(receipt,indent=2)+'\n')

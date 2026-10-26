@@ -51,7 +51,7 @@
       "dim_070",
       "bright_130"
     ],
-    "paired_max_shuffled_ids": "clean scores paired with dim/bright scores from fixed SHA256-sorted circularly shifted IDs"
+    "paired_max_shuffled_ids": "within class, sort image IDs by SHA256(\"photomaxcal-v1-shuffle|\" + class + \"|\" + image_id), pair clean at each ID with dim/bright from the next ID in cyclic order; same permutation across seeds"
   },
   "primary": {
     "endpoint": "macro FPR on bright_130 normal test images",
@@ -59,7 +59,7 @@
     "minimum_meaningful_delta_pp": -1.0,
     "paired_bootstrap_replicates": 2000,
     "bootstrap_seed": 20261027,
-    "interval": "percentile 95%, resample image IDs within class, macro after per-class FPR; source groups unknown"
+    "interval": "percentile 95%, sample normal image IDs within class with replacement, share draws across seeds and arms, average seeds within class then six-class macro; source groups unknown"
   },
   "guards": {
     "clean_macro_recall_loss_max_pp": 1.0,
@@ -68,31 +68,46 @@
     "small_component_joint_tp": "not validated; per-image map-hit intersections unavailable"
   },
   "forward_budget": {
-    "DINO": 1194,
+    "DINO_max_total": 1194,
+    "DINO_query": 618,
+    "DINO_new_common448_reference_bank_max": 576,
     "AC": 618,
     "wall_seconds": 3600,
     "allocator_fraction": 0.2,
+    "minimum_free_gpu_mib": 12000,
     "cpu_threads": 2,
     "batch_size": 1,
-    "new_reference_banks": "K4 x 8 rotations for 18 class-seed configs"
+    "bank": "K4 x 8 rotations for 18 class-seed configs; only common448 full bank required by E_mean"
   },
+  "parity_subset": "Per class, three threshold IDs sorted by SHA256(\"photomaxcal-parity-v1|\" + image_id), clean condition only; require max absolute E_mean error <=1e-6.",
   "preflight": {
     "status": "PASS_CPU_IDENTITIES_AND_SPLITS_ONLY",
-    "receipt_sha256": "b831fd99dc9688dd86c74e88dffbdc37b6826cc685af3b8715e2a641dcfffbf2",
+    "receipt_sha256": "839a35e591eb0075bca97c347c29b9fd3e9cfa116df21b3fcfe6d4ac1a45580c",
     "input_sha256": {
       "research/outputs/course_p3_af_v1/execution_protocol.json": "317e36052f0f5bfb9d28e7d53126c70b9ad0c67ae1d4cb67f8bdcabcdfef0fe7",
       "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
       "research/outputs/course_p3_af_v1/thresholds.json": "51cafe9ff569e5a8cfad5534bba0086b8f397597c012b183e2945b7001f1a727",
       "research/outputs/course_p3_crossmodel_v1/parameters/primary.json": "ad6d4be6a6c51db9864ba90f1ceba57b949b6c1ee5c3fa71c57bd08fcb96a296",
+      "research/outputs/p3_design_20261022/normal_split_design.json": "3cb5226d7b6fa34399321db79227a7b6242d3f2c2604c07c8f27f685b5313198",
+      "research/outputs/course_p3_af_v1/input_inventory.json.gz": "c9818f56a6b96d522dcc6a6e46433ded01714200df588bb4d5541937482028bf",
+      "research/outputs/course_p3_af_v1/bank_selection_manifest.json.gz": "ea0e0d04142f8b59d0c7f291466389d637f0492311922b1f1f3efbac8101bf23",
+      "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
       "research/course/p3_af.py": "7d072b7a8fe03ecf7e750fa2188c62dcf009b4777fe8f1d09920004283fe2813",
       "research/course/models.py": "89134608454efd6c51128196853146141a9ab9b7c0abd05f2864eeb4b1a60bc2",
       "research/outputs/course_p3_af_v1/score_receipt.json": "cb8a56b0e9c81748c40c310cda513a7a844d8057ba3203114d16daa9ba488fd7",
       "research/outputs/course_p3_crossmodel_v1/score_receipt.json": "ba152f787b16305ead6aff2597d16054afdef4625093f75d38c193039e89905b"
-    }
+    },
+    "source_image_sha256_count": 371
+  },
+  "source_code_sha256": {
+    "preflight.py": "f32353e38c621f17f00011aa4732679fefdb2930467b946c3e7541fb90361e60",
+    "produce.py": "bdf09752cd49806e28975ed195abe35c15634c2d71e19a5d4e1163ce6bf9d156",
+    "analyze.py": "c8ff42c42f8e75e6f8a1778cb61186389807a433a1688f4c8dfcc9cdbe9bf08b"
   },
   "limitations": [
     "No ranking, pixel-map, localization, or small-component joint improvement claim.",
     "Historical VisA test evidence is exposed development evidence; no confirmation claim.",
-    "Source/near-duplicate groups unknown, so bootstrap interval is image-level only."
+    "Source/near-duplicate groups unknown, so bootstrap interval is image-level only.",
+    "Synthetic photometric transforms do not establish robustness to real acquisition changes."
   ]
 }
