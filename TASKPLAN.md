@@ -2,11 +2,13 @@
 
 文档更新：2026-10-26。多尺度区域10臂完整CPU预测/评价完成：115200测试分数、720指标单元，0GPU。REGION误报407→352、FN908→908，但新增67次含小缺陷漏检、丢失19次旧small组件命中；机制和操作点门均NO_GO。代码/seal独立agent复核通过，完整结果的同作者一致性审核通过，独立数值结果复核未完成。直连恢复和旧镜像失败均保留；追加封存分数归因：59/67次新small-FN有独立单尺度报警；固定REGION排序保住全部原small报警至少需513 FP，不能靠单调阈值调节实现原目标。新增15次实际局部命中损失的CPU诊断完成（12原图/19组件）：盲选峰值blob均与small相交；624项比较、208项汇总复核通过。位置/分支贡献仅有条件性线索，三次无匹配正常对照，尚无已验证排序改善；原NO_GO不改判。REGION版本停止；RGB上下文/中心配对CPU资格检查已完成并NO_GO：11737个blob、5臂，0GPU。旧15次有互补线索，但未优于FULL_RESID与原HF峰值，capsules对照稀疏；33样本数值和37480项比较复核通过，未建立新报警器。RGB弱区间辅助HF六臂完整CPU评价亦已完成NO_GO：FP407→393、FN908→920，49次新small FN/15次组件hit损失；强区间保护成立但弱小缺陷仍受伤，69,120分数第二公式复核通过，版本停止，零GPU。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
+当前追加：正常样本局部配准撤警资格检查 `rgb_witness_verifier_v1` 已冻结并在TAI运行；1807正常query的全量CPU preflight通过，完整测试证据/六臂评价尚未完成。零GPU，不调原HF阈值；唯一说明仍为研究路线§5.2.7。
+
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 多尺度区域检验 / 本线程 | COMPLETE_CPU / NO_GO；115200分数，零GPU；代码/seal独立复核通过，结果一致性审核通过 | [唯一入口：研究路线§5.2.7](docs/RESEARCH_SCOPE.md#527-多尺度区域检验资格协议与-cpu-准备)。FP少55，但67次新small FN/19次组件命中损失；未优于全部简单对照。15次真实局部命中损失诊断已完成：候选仍在，简单峰值/环带/W-H一致性不足，RGB配对5臂资格检查已完成NO_GO：旧难例有互补线索，但遮挡未优于完整块残差；另行辅助融合六臂已完整评价NO_GO：FP少14但FN多12，新small FN49次；不混淆前一阶段的无报警资格检查。当前版本停止，不扩大或改阈值 |
+| 多尺度区域检验 / 本线程 | COMPLETE_CPU / NO_GO；115200分数，零GPU；代码/seal独立复核通过，结果一致性审核通过 | [唯一入口：研究路线§5.2.7](docs/RESEARCH_SCOPE.md#527-多尺度区域检验资格协议与-cpu-准备)。FP少55，但67次新small FN/19次组件命中损失；未优于全部简单对照。15次真实局部命中损失诊断已完成：候选仍在，简单峰值/环带/W-H一致性不足，RGB配对5臂资格检查已完成NO_GO：旧难例有互补线索，但遮挡未优于完整块残差；另行辅助融合六臂已完整评价NO_GO：FP少14但FN多12，新small FN49次；不混淆前一阶段的无报警资格检查。旧版本停止；另立配准正常见证六臂CPU资格检查，当前RUNNING，按冻结覆盖/保护门槛评价 |
 | 正常结构与缺陷上下文 / 本线程，独立agent复核 | EVALUATED_POST_SEAL / NO_GO：三新臂输出均等于HF，0误报减少、0新增漏检；独立结果验收通过 | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：实际检索336个query条件/19942cells；6699原报警仅815满足几何条件，407 FP中仅48可处理且全部candle；没有任何报警满足全部witness支持。当前v1收尾；不调阈值、不扩矩阵，后续仅另立有依据的新方案 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |

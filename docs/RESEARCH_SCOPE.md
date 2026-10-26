@@ -691,6 +691,14 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **审核与停止。** [审核器](../scripts/research/audit_rgb_hf_aux.py)以手写linear quantile、指数形式tanh、逐对AUROC复核5400个校准分数、69120个测试分数及432个AUROC/FP/FN单元，最大公式误差3.55e-15；校准rank/p-value/决策一致，旧HF精确重放407 FP/908 FN。审核为同作者第二公式，不冒充独立人审。六项冻结门槛均未通过，停止本版本，不改变弱区间、权重、符号、尺度或校准来重试。保留负结果、正常补齐缓存和全部旧版本；没有GPU、训练更新、新像素map或人工语义标注。后续研究若要否定HF报警，需先建立比单个RGB残差低更可信的正常解释证据；本轮不把该想法写成已有效方法。
 
+**局部配准后的多正常样本撤警资格检查（冻结方案）。** [协议](../research/outputs/rgb_witness_verifier_v1/protocol.json)与[请求](../research/outputs/rgb_witness_verifier_v1/request.json.gz)固定后，另立 `HI_ALIGN_3`：在原RGB直接生成的896视图上，仅用中心外上下文选择位移和逐通道仿射亮度校正，再检查未参与配准的中心残差。五个不同正常原图中至少三个同时支持上下文与中心，且图上全部阳性热点都支持，才撤销HF报警；无热点/支持不足保持原HF决策和原阈值。它不能挽救HF原漏检，不代表语义理解或正常性保证。
+
+低分辨率448、无位移、单样本支持、中心配对打乱为四个必要对照；两种分辨率均搜索相同物理范围的225个位移，不额外增加高分辨率搜索位置。正常拟合每组50原图、独立正常校准50原图；尺度按每图汇总后取中位数，接受门槛固定为正常校准第13个升序值。该下侧25%兼容区不是异常误撤概率保证。使用1807正常query、11671测试blob与全部11520图像观测；50-normal拟合库预算另行披露，不伪装为只用K4。
+
+冻结门槛为macro FPR至少降1pp且配对原图bootstrap95%上界<0、零新FN、零新small FN/旧small组件hit损失，并不能被任一简单对照在FP/FN上弱支配（相同效果也不足以建立新增机制）。只做一个操作点，不搜索阈值、权重或邻居数；失败即停止此版本。CPU上限30分钟/2GiB、零GPU/encoder。原10臂及RGB负结果保持原样，当前运行状态见TASKPLAN。
+
+复现顺序：[`run_rgb_witness_verifier.py`](../scripts/research/run_rgb_witness_verifier.py) 的 `score` 接收认证RGB缓存/旧gallery/冻结请求，正常全量preflight通过后计算测试像素证据；`decide` 在证据封存后只读正常数据与HF；[`evaluate_rgb_witness_verifier.py`](../scripts/research/evaluate_rgb_witness_verifier.py) 再读取GT评价并独立枚举见证票数。所有输出必须写新目录；详细参数见各命令 `--help` 和[派发记录](../research/outputs/rgb_witness_verifier_v1/dispatch.json)。本轮为既有development资格检查，未宣称方法新颖性或独立迁移。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束

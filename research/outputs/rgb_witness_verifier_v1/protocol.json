@@ -1,0 +1,79 @@
+{
+  "version": "REGISTERED_HIGH_RES_NORMAL_WITNESS_QUALIFICATION_V1",
+  "state": "FROZEN_BEFORE_NEW_REGISTERED_PIXEL_EVIDENCE",
+  "source_sha256": {
+    "rgb_witness_core.py": "6e585e2ce4ae6dd4bc2b3978f9b478eb0b92e2f102127f1dca20e6f70a986c2f",
+    "run_rgb_witness_verifier.py": "17868b257afd61fccee43b99897d067ea4a44d7d299af1b2a893f3272760ad0e"
+  },
+  "request_sha256": "b5ec1e2b861745983837bd73e7b85b6608915b860c3dc44e526be76687dcc5c4",
+  "input_sha256": {
+    "research/outputs/rgb_context_probe_v1/request.json.gz": "0b3d0bcaa2ab506d2699337d1d6b106d715213d2468ea241b74a8ab0bcc959cf",
+    "research/outputs/rgb_context_probe_v1/scores/receipt.json": "6c97951b3f78858387a3a45beee591b210f8a37d5f25edbb85246a81ba0091f5",
+    "research/outputs/rgb_hf_aux_v1/normal_request.json.gz": "072df27c83e2a7af79f3d11ed5a8fb3804b3431a50b8e11bbc94a986d7a4a436",
+    "research/outputs/local_response_diagnosis_v1/map_extract/blobs.json.gz": "8ff3dc09b16d1c662c2305b8c6654b5b69c37b73bbc2c5b538a6f146444e01a8",
+    "research/outputs/multiscale_region_v1/prediction/predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd"
+  },
+  "hypothesis": "Context-aligned higher-resolution center agreement across distinct normal images may supply evidence to veto a false HF alarm; insufficient evidence retains the original decision.",
+  "novelty": "No claim of novel registration/retrieval/abstention or semantic understanding. Qualification of specific additional pixel evidence only.",
+  "scope": "Six old development classes, K4, three seeds, four test conditions; complete11520 image-level decisions. All11671 positive test blobs scored. 1800 normal image peaks plus7 additional positive normal blobs =1807 normal queries. No test labels select scoring queries.",
+  "views": "448 and896 RGB views resized directly from stressed original RGB;896 is a higher-resolution view, not necessarily native resolution. Same physical patch56/448 and held-out center14/448.",
+  "gallery": "Reuse50 clean normal-fit originals/class and the sealed51200-patch coarse448 context gallery. Five nearest distinct normal images; fit queries exclude own original image. No test or normal-threshold images in gallery.",
+  "alignment": {
+    "translation_grid": "225 identical physical shifts per resolution: dx,dy integers -7..7 in448 coordinates; high-res shifts are doubled, no extra subpixel search.",
+    "selection": "Minimize RGB context squared error after per-channel affine photometry; center excluded. OpenCV cross-correlation moments select shift, direct float64 photometry/measurement at selected shift.",
+    "gain": "Channel covariance/variance with variance denominator floor1e-8; gain clipped[0.5,2], bias matches context mean; no output clipping.",
+    "error": "Both context RMS and center mean top20(low)/80(high) pixel RMS divided by query context pooled-channel standard deviation floored0.05 inRGB[0,1].",
+    "boundaries": "Reflect padding, all positions retained; no foreground masks, GT, scale/rotation/learned alignment.",
+    "tie": "First row-major minimum of computed context objective; bounded numeric audit, no claim of exact tie equivalence."
+  },
+  "arms": [
+    "HF",
+    "HI_ALIGN_3",
+    "LO_ALIGN_3",
+    "HI_FIXED_3",
+    "HI_ALIGN_1",
+    "HI_SHUFFLE_3"
+  ],
+  "main": "HI_ALIGN_3",
+  "controls": {
+    "LO_ALIGN_3": "Same physical field/translation grid at448; resolution control.",
+    "HI_FIXED_3": "896, photometry on context but zero translation; registration control.",
+    "HI_ALIGN_1": "Same five computed witnesses, only one needs to support; consensus control, not lower inference cost.",
+    "HI_SHUFFLE_3": "Keep aligned context/photometry, replace center with fixed PCG64 seed20261026 within-image permuted normal patch, using same offset."
+  },
+  "normality": {
+    "scale": "For each family and dimension(context,center), take each fit image max-over-blobs of min-over-five-witnesses error, then median over50 fit images; require finite scale>1e-8 else stop.",
+    "witness": "max(context/fit_scale_context,center/fit_scale_center). Lower is more normal-compatible.",
+    "blob": "third-smallest witness score; first-smallest for one-witness arm.",
+    "image": "maximum across all positive HF blobs; normal images without positives use their cached global peak surrogate for fitting/calibration.",
+    "calibration": "Separate50 normal-threshold image scores/class/seed. Fixed rank13 ascending, accept<=value (nominal lower25% region, report ties). Not a bound on abnormal images falsely accepted as normal.",
+    "decision": "Only veto an existing HF alarm when at least one positive blob exists AND every blob meets image criterion. Otherwise exact HF decision fallback. Original HF threshold unchanged; no false-negative rescue and no new positive alarms."
+  },
+  "evaluation": {
+    "metrics": [
+      "FP,FN,FPR,Recall perclass/seed/condition",
+      "new/corrected errors and small-containing/only-small protection",
+      "lost old small-component gated hits",
+      "all original15 hard cases",
+      "eligible/support/abstain coverage and normal calibration acceptance"
+    ],
+    "gates": [
+      "Main macro FPR reduction>=0.01 and paired original-image stratified2000-bootstrap95% upper bound<0",
+      "No lower macro Recall than HF; since veto-only, no new FN",
+      "Zero newly missed small-containing observations and zero old small-component hits lost",
+      "Main not weakly dominated by any of the four controls in FP and FN; equality with a control does not establish extra mechanism"
+    ],
+    "bootstrap": "class/label-stratified original-image weights shared across seeds/conditions;2000 replicates, seed20261026.",
+    "score_boundary": "Decision-only verifier; no new global anomaly ranking, so do not claim new AUROC/AP.",
+    "exposure": "Previously explored development; prior failures informed this hypothesis. No unseen confirmation."
+  },
+  "stop": "Single predeclared calibration point, no threshold/weight/patch-size/neighbor/search tuning. If coverage is insufficient or real small defects are vetoed, stop this version and do not rename it a success.",
+  "resources": {
+    "CPU_threads": 2,
+    "OpenCV_threads": 1,
+    "max_wall_seconds": 1800,
+    "max_RSS_bytes": 2147483648,
+    "GPU_calls": 0,
+    "encoder_calls": 0
+  }
+}
