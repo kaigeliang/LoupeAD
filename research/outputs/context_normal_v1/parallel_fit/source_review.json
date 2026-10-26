@@ -1,0 +1,31 @@
+{
+  "status": "SOURCE_AND_PARALLEL_PROBE_PASS",
+  "reviewer": "/root/parallel_fit_review",
+  "source_sha256": {
+    "run_context_normal_parallel.py": "dd01143e016a8024451e8a8b2094263a94394be3bf20ae69cc8142d592a7ba98",
+    "test_context_normal_parallel.py": "6eb1559781d966784348f0144314be329b9f71ee603a4e6d0c1942360aef417e"
+  },
+  "probe_receipt_sha256": "082c5c140a9ae5d9869bc32486547d997b2942be106afd80dc54ddc0724a6667",
+  "checks": [
+    "fresh subprocesses; CUDA not initialized in parent",
+    "whole six-class permutation stream unchanged",
+    "reuse class verifies input/execution/progress/50-image cohort/LOIO/nested quantiles",
+    "worker exact 50 H identity, runtime/source/nice/scope binding",
+    "aggregate 6 classes and 300 H; disjoint new and reused classes",
+    "parent RSS/wall limits; identity-checked TERM/KILL/wait cleanup",
+    "Linux CPU regression 3 tests PASS; independent macOS validation 1 PASS and 2 Linux-only SKIP"
+  ],
+  "probe": {
+    "seconds": 153.14594695199048,
+    "peak_total_rss_bytes": 6071451648,
+    "classes": 3,
+    "full_query_images": 6,
+    "CPU_parity_comparisons": 18,
+    "CPU_parity_queries_per_image": 32
+  },
+  "limitations": [
+    "Shared GPU and CPU timings; no isolated throughput or linear-scaling claim.",
+    "Old serial run continues during transition; its RSS is separately recorded in launch snapshot.",
+    "Backend retains empirical float32 parity tolerance, not universal bitwise equivalence."
+  ]
+}

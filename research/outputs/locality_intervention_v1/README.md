@@ -124,7 +124,7 @@ python scripts/research/prepare_locality_inputs.py --selection /path/selection.j
 
 本轮保留输入/几何、encoder执行、分析、第二公式审核和作图的复现入口，所有结果仍从本页进入；文献子任务的替代协议没有并入执行入口。未删除历史冻结证据、原始缓存或其他任务文件。检查记录见 `review_receipt.json`；科学复核仍需团队成员验收，agent复核不等于人工盲评。
 
-模型原始数组与完整日志保留于服务器 `/data/disk1/home/kgliang033/runs/locality_intervention_20261025_v1`，本地镜像为 `/Users/kaigeliang/course/y3/cv/outputs/locality_intervention_20261025_v1`。Git仅存协议、SHA、compact数字和自制结果图，不含原始数据、模型权重或全部向量。分析新增0次encoder调用：
+原服务器运行位置为 `/data/disk1/home/kgliang033/runs/locality_intervention_20261025_v1`；2026-10-26授权清理已退役其中数组，日志/记录保留。可复算的本地镜像仍位于 `/Users/kaigeliang/course/y3/cv/outputs/locality_intervention_20261025_v1`。2026-10-27集成时从该镜像重新核验392份数组SHA、2880个标量及14组bootstrap，原NO_GO判定一致；未执行模型前向，也不称独立人工验收。Git仅存协议、SHA、compact数字和自制结果图，不含原始数据、模型权重或全部向量。分析新增0次encoder调用：
 
 ```sh
 python scripts/research/evaluate_locality_intervention.py --results /path/results --inputs research/outputs/locality_intervention_v1/input_receipt.json --protocol research/outputs/locality_intervention_v1/execution_protocol.json --output /new/evaluation

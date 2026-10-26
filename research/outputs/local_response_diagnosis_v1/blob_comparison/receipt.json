@@ -1,0 +1,63 @@
+{
+  "status": "COMPLETE_DESCRIPTIVE_LOCAL_RESPONSE_COMPARISON",
+  "protocol_sha256": "d5391a5d59d913c9398cb4e6e2f1603c50e99704dd51df2d9bb4fd40d8790177",
+  "analyzer_sha256": "5d33b79011dac719b5ddd3d5b0096275c9869470c57970ba5c995988ec9436c2",
+  "extractor_receipt_sha256": "6ef35b889eb19e6ee63bc2e3c126533032cd70efa46724cd0bb5431443816753",
+  "features": [
+    "area",
+    "area_fraction",
+    "bbox_fill",
+    "peak_over_pixel_threshold",
+    "mean_excess_over_pixel_threshold",
+    "peak_border_distance",
+    "border14_fraction",
+    "ring_contrast_ratio",
+    "W_support_fraction",
+    "H_support_fraction",
+    "L_support_fraction",
+    "WH_contribution_ratio"
+  ],
+  "images": 13320,
+  "test_observations": 11520,
+  "blobs": 11737,
+  "blob_population_by_role": {
+    "normal_fit": 48,
+    "normal_threshold": 18,
+    "test": 11671
+  },
+  "test_blob_labels": 11671,
+  "class_condition_seed_groups": 96,
+  "feature_contrasts": 3456,
+  "group_coverage_rows": 672,
+  "failure242": 242,
+  "failure64": 64,
+  "method_fitted": false,
+  "feature_or_sign_selected": false,
+  "input_sha256": {
+    "research/outputs/rank_error_bridge_v1/protocol.json": "96660bab601e032789687640d3297985189dc800b9e02e3e9e74aa68afb36017",
+    "research/outputs/rank_error_bridge_v1/results/receipt.json": "a0e8c417ab14c0cf645b6f07331d9ec1178818b6120d8f60c7b89728a4921ab0",
+    "research/outputs/rank_error_bridge_v1/results/paired_images.csv.gz": "fa942fda32beabf741b43de35aad8352241c05199fb2ae434a640ae01e5b1410",
+    "research/outputs/rank_error_bridge_v1/results/cells.csv": "18a67be61c199b6db2fc7da171fe8221b335236dc7e54ec6270dd206c4c76cf6",
+    "research/outputs/rank_error_bridge_v1/map_extract/receipt.json": "5c5be0812ba419011bacb4fc26f52c4c63bab81a1fc60f5e21d6c82efbf23955",
+    "research/outputs/rank_error_bridge_v1/map_extract/readouts.json.gz": "b19b8309526796cf2cb2f869ca3a2d255aefeb0e12ccd87b7addfd2615f09164",
+    "research/outputs/rank_error_bridge_v1/map_extract/components.json.gz": "68c8ec782a551c29913b99411414f1a2102d6941d5ee0bae325628b85ba41a0a",
+    "research/outputs/rank_error_bridge_v1/independent_audit.json": "4c467c7f224d0e7ba645cd00d555b24bc19a311a4677343d32b6f1209aab6c14"
+  },
+  "output_sha256": {
+    "blob_gt_labels.csv.gz": "bddbec44fb10db4d3e58e43382e063f2db67ef0b78f87672ee82745be1888c3a",
+    "feature_contrasts.csv": "6ef79a9f744f7b017ce39df89b607a2122eea1dfdb9be960112e0f6a88bb9d4d",
+    "feature_distributions.csv": "d8549d83be353b648aaea2ae1e9455f534c250a49b9bfa19f684b64c98194c29",
+    "group_coverage.csv": "3834c7bc8a35d7e01003712a27e7f4bd8bd099c635b2e008eb5a18fb3b89f8d5",
+    "image_feature_medians.csv.gz": "6f0628366eb1640de7e3a0b90f0344c266e7766ee0be0309af7a726ca2e506d1"
+  },
+  "limits": [
+    "All six classes are exposed development. No causal or generalization guarantee from local shape association.",
+    "Max-dominance of selected top-only losses is algebraically forced, not new causal evidence.",
+    "W/H/L share backbone/reference; HF is built from W/H. Agreement is not independent voting.",
+    "Size refers to transformed448 GT, not physical defect size. Pixel any-hit alone does not certify full localization.",
+    "GT-overlap eligibility favors large blobs; image-level medians reduce region multiplicity but do not remove this selection bias.",
+    "Normal-FP versus matched-small descriptive AUC conditions on old errors, localization and repeated observations, not unseen detection performance.",
+    "Pooled-seed descriptive AUC includes cross-reference-seed image pairs; separate per-seed values are retained.",
+    "Empty or all-invalid groups have null AUC. No p-value or independence claim."
+  ]
+}
