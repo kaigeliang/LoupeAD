@@ -1,0 +1,75 @@
+{
+  "status": "MODEL_VISUAL_REVIEW_COMPLETE_FOR_LISTED_VIEWS",
+  "human_annotated": false,
+  "contact_sheets_reviewed": [
+    "contact_01.png",
+    "contact_02.png",
+    "contact_03.png"
+  ],
+  "full_case_panels_reviewed": [
+    "case_04.png",
+    "case_06.png",
+    "case_13.png",
+    "case_14.png"
+  ],
+  "contact_target_observations": 15,
+  "observations": [
+    {
+      "cases": [
+        4,
+        5
+      ],
+      "description": "Capsules: localized darker surface mark visible near target hotspot; normal comparison shows boundary/background or highlight. Case04 full view locates control near the left image frame."
+    },
+    {
+      "cases": [
+        6
+      ],
+      "description": "Cashew: target has small dark surface spots; normal control hotspot is at product/background boundary. HF peak severity is similar, so peak alone does not describe this appearance distinction."
+    },
+    {
+      "cases": [
+        8,
+        10,
+        11,
+        12,
+        15
+      ],
+      "description": "Fryum contact zooms show localized reddish/dark marks; several normal controls show bright rim/junction regions. These are visual impressions, not official defect-type annotations."
+    },
+    {
+      "cases": [
+        1,
+        2,
+        3
+      ],
+      "description": "No exact-stratum normal FP with local support. Contrast conclusions cannot be drawn from missing normal pairs."
+    },
+    {
+      "cases": [
+        7,
+        9,
+        13,
+        14
+      ],
+      "description": "Some target marks are subtle or low contrast at displayed resolution; particularly bright130 cases13/14 do not justify the universal claim that all missed defects are obvious dark spots."
+    }
+  ],
+  "limits": [
+    "Model visual review, not human semantic acceptance.",
+    "Cohort selected using GT; RGB views are 448-pixel transformed images and 96-pixel crops, not native-resolution examination.",
+    "Blind peak centers the displayed crop; it intersects a GT-hit blob, but peak pixel is outside small GT in four cases.",
+    "12 visual pairs reuse six original normal images.",
+    "Other saved full case panels were not separately reviewed in this stage.",
+    "Visual difference is not a fitted score or demonstrated ranking improvement."
+  ],
+  "view_sha256": {
+    "contact_01.png": "1dbf67d9234722c7b77871314bcc36a4b6c799b8e040b527fb6864e6ce0fe269",
+    "contact_02.png": "5790055d797d089fc156a519254a12072cf4a1c62a25d8c87d62ef84890b45dd",
+    "contact_03.png": "5e38d608f59d631938008d731b78769f876324f3861c3387544a09ad3a998c49",
+    "case_04.png": "0497e2293b05bed04d204193fd15dce26c0dba01939b280eee4aa585016aec1a",
+    "case_06.png": "49a2e5f67631a42da5610d3a8b909b234906623ea64fcd6effd0c1ee70b39a49",
+    "case_13.png": "1561c8040c884ac47bfef613fe91acca556793a24193097e1b72e016c90aff3e",
+    "case_14.png": "0df9f32e4a2fa42c7ca60b4d1798341d1900958660453a930b739ed5550287c8"
+  }
+}

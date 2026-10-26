@@ -1,0 +1,49 @@
+{
+  "stage": "POST_HOC_CPU_LOCAL_EVIDENCE_DIAGNOSIS",
+  "source_sha256": "8def69806931a642c89160f9d2e70b6b39cfd1824a0c09acf302983ec8d80372",
+  "input_sha256": {
+    "research/outputs/multiscale_region_v1/prediction/receipt.json": "2d332023f6b35bed16646561e2f54710adda0005020df01096cbf0e1961ac469",
+    "research/outputs/multiscale_region_v1/prediction/predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd",
+    "research/outputs/multiscale_region_v1/results/paired_images.csv.gz": "d31b00029740be25bd5e8cf775ce2821d24ffe32ba6391bd3887c999b0f2d81f",
+    "research/outputs/multiscale_region_v1/diagnosis/revoked_alarm_decomposition.csv": "4f52509b911d4835a27102f2eb4d0dd9acd800c17309885a94609e6edd2f992b",
+    "research/outputs/local_response_diagnosis_v1/map_extract/receipt.json": "6ef35b889eb19e6ee63bc2e3c126533032cd70efa46724cd0bb5431443816753",
+    "research/outputs/local_response_diagnosis_v1/map_extract/images.json.gz": "3c6abc3779b9c652fd6366921dcf45a58cdb34a5d5ac00ce3bd3c3b17a286123",
+    "research/outputs/local_response_diagnosis_v1/map_extract/blobs.json.gz": "8ff3dc09b16d1c662c2305b8c6654b5b69c37b73bbc2c5b538a6f146444e01a8",
+    "research/outputs/local_response_diagnosis_v1/map_extract/matches.json.gz": "899babb4e4ab988e8a4b41d027eb3553758f4ab05f892da2f1cd9fd2f96014b3",
+    "research/outputs/local_response_diagnosis_v1/map_extract/thresholds.json": "dfc5f108621985df1b444b84d7d55037eebcef2a83e412fecff8e62f9d53c6a0"
+  },
+  "features": [
+    "area",
+    "area_fraction",
+    "bbox_fill",
+    "peak_over_pixel_threshold",
+    "mean_excess_over_pixel_threshold",
+    "peak_border_distance",
+    "border14_fraction",
+    "ring_contrast_ratio",
+    "W_support_fraction",
+    "H_support_fraction",
+    "L_support_fraction",
+    "WH_contribution_ratio",
+    "other_seed_nearby_fraction"
+  ],
+  "control_policies": [
+    "all_normal_FP_with_local_support",
+    "revoked_normal_FP_same_p"
+  ],
+  "matching": "same class, seed and condition; no fallback for empty controls; all eligible controls for contrasts, nearest absolute log peak/threshold ratio for visual pair",
+  "selectors": {
+    "primary": "blind highest HF blob peak, first blob id ties; same selector on normal",
+    "oracle": "median over blobs overlapping small GT on defects; median over all blobs on normal; diagnostic selection bias"
+  },
+  "direction": "report higher-feature directional AUC without sign flipping; equal original-image weight, also each class; descriptive selected cohorts, no detector performance or significance claims",
+  "extra_seed_feature": "fraction of other two seeds with any positive HF blob peak within Euclidean14 pixels of this peak; GT-free but three-bank budget",
+  "visual": "all 15 target observations and their nearest severity normal control if available; GT overlay and GT-selected zoom are explicitly diagnostic",
+  "stop": "No classifier, feature combination weights, threshold or scale fitting; no new GPU/encoder; no claim of confirmed ranking improvement",
+  "resources": {
+    "CPU_threads": 1,
+    "GPU_calls": 0,
+    "remote_visual_wall_seconds": 900,
+    "remote_visual_rss_limit_bytes": 2147483648
+  }
+}

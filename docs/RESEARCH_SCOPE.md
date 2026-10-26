@@ -606,6 +606,31 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **研究判断。** 减少正常高响应误报并保护小缺陷的任务仍有价值，BOX14和REGION的平均点值显示读出确有可用信息；当前五尺度max联合校准并未证明强于非空间/单尺度简单法。它存在可解释的设置机制，但已造成固定分数排序与严格目标不相容，不能期待只调一个阈值解决。零新增small图像FN是我们事前选的保护标准，不是所有CVPR文章必须满足的通用规则；即便放宽这条，现有机制对照和开发集局限仍然存在。方窗形状、均值对细长缺陷的影响、backbone分辨率、正常校准样本量是否关键均未受控验证，不能替它们作失败归因。下一项有价值的工作应先明确保护的是图像报警还是已定位的局部证据，并证明有新增信息能改善这些强制误报/漏检对的排序；不依据本诊断自动启动训练、语义模型或继续阈值/尺度搜索。
 
+**15次实际局部命中损失的CPU诊断（2026-10-26，OUR_EXPERIMENT / VERIFIED descriptive）。** [收尾回执](../research/outputs/multiscale_region_v1/lost_local_hits/closeout.json)、[逐例特征](../research/outputs/multiscale_region_v1/lost_local_hits/analysis/case_features.csv)、[完整比较](../research/outputs/multiscale_region_v1/lost_local_hits/analysis/feature_summary.csv)和[模型视觉复核](../research/outputs/multiscale_region_v1/lost_local_hits/visual_review.json)保存本轮证据。15次是12张原图的重复condition观测，覆盖capsules/cashew/fryum，合计19次small组件hit；不是15张独立图片。复用旧GT-free HF连通区域描述子与认证rawmaps/RGB，不启动GPU/encoder，不拟合分类器或改阈值。
+
+- **局部候选仍在。** 不看GT、直接选最高HF峰值所在连通区域，15/15与small GT相交；峰值像素本身仅11/15落在small内。因而本组的报警损失不能归因于局部候选全部消失。全部15次均是MAX独立报警、REGION联合校准不报警，p=3/51；这不等于其余52次含small漏检也有可用局部定位。
+- **严格匹配与覆盖缺口。** 正常对照要求同class/seed/condition、HF整图误报且有HF像素热点。3次无合格对照，保留NA；其余12次/10张原图比较到24次/18张正常原图。更严格的“REGION也撤销、同p档”对照只有15次/12张正常原图。逐例视觉配对只按峰值强度最接近选择，12对复用了7次/6张正常原图，不能按12个独立配对算显著性。
+- **比较规则。** 主分析对两类都取盲选最高峰blob；另保存GT选中small blob的oracle中位数诊断，不能混成主结果。13项特征均报告，方向固定为“特征越大越像本组缺陷”，先平均同原图重复观测再平均原图。下面是受选择的条件排序比例（并列记0.5），**不是检测器AUROC、独立泛化或已实现的排序提升**；不据此挑权重或报显著性。
+
+| 盲选热点特征 | 全部合格正常FP对照 | 同p档被撤销正常FP对照 | 当前解释 |
+|---|---:|---:|---|
+| 峰值/原像素阈值 | 0.440 | 0.671 | 更强的峰值不能统一区分 |
+| 热点面积 | 0.429 | 0.700 | “更小就是缺陷”依赖对照选择 |
+| 峰值到448图像外框的距离 | 0.800 | 0.800 | 有位置线索；不是到物体轮廓的距离，可能是构图/shift代理 |
+| 热点与周围环带的HF对比 | 0.480 | 0.448 | 不是可用的普适分隔规则 |
+| W在W+H中的贡献占比 | 0.725 | 0.748 | 有分支线索，但不能概括为全局增加W权重 |
+| 其余两个seed在14像素内有热点的比例 | 0.578 | 0.800 | 对照依赖强；需要三套参考库，不是免费证据 |
+
+环带特征是`(peak - ring_median)/peak`，环带为峰值外Chebyshev距离14–28像素、排除所有HF阳性像素。W贡献占比基于blob内归一化分支均值。跨seed特征检查欧氏距离≤14；它与相同像素强度不等价，且三seed共享同一原图。全部特征和分类别结果见完整CSV，表中未展示项也未删除。
+
+**反例与可保留线索。** 15次没有一例同时满足`W_support_fraction>0`和`H_support_fraction>0`，所以把两分支独立越阈值当必要条件会拒绝全部15次。HF融合越过自己的阈值而两分支均未越过各自阈值并非计算矛盾。位置线索在覆盖的capsules仅2张、cashew仅1张，不能据此屏蔽图像边缘。跨seed稳定性在capsules全FP对照方向比例仅0.25，fryum约0.611；同p档fryum升至0.857，不能把对照选择效应当稳健增益。历史更广的`all_HF_positive_small`检查中，capsules的W占比在clean/dim/bright方向比例约0.10，而shift约0.892；pipe_fryum在dim/bright/shift约0.425/0.440/0.381。该历史分析使用GT匹配blob中位数，**选择器不同**，只能提示反例风险，不能当作本轮盲峰值复现或独立验证；来源与哈希见[第二公式审核](../research/outputs/multiscale_region_v1/lost_local_hits/audit.json)。
+
+**原图证据（模型观察，非人工语义标注）。** [cashew 065逐例图](../research/outputs/multiscale_region_v1/lost_local_hits/atlas/case_06.png)中，真命中是表面小暗点，对照正常130的热点在物体/背景轮廓；[capsules 036](../research/outputs/multiscale_region_v1/lost_local_hits/atlas/case_04.png)有表面局部暗痕，而对照457热点贴近图像左侧外框。若干fryum命中表现为小色斑、正常热点落在明亮轮廓或交界，但[case13](../research/outputs/multiscale_region_v1/lost_local_hits/atlas/case_13.png)和[case14](../research/outputs/multiscale_region_v1/lost_local_hits/atlas/case_14.png)在bright条件、448图像下低对比，不能断言同一种外观机制。三张contact sheet覆盖全部15例；详细复核case04/06/13/14，其余完整面板已保存但不冒充逐面板人审。缩略图中心来自盲选峰值；cohort资格来自GT，仍是有选择偏差的事后分析。
+
+**对下一方案的约束（OUR_HYPOTHESIS / UNVERIFIED）。** 可继续问“这个局部峰值由正常轮廓/反光解释，还是局部外观破坏”，以及“分支分歧何时仍提供可靠证据”；优先研究候选可靠性，而非再用区域均值或两分支一致性硬门槛。现有ring/形状统计并未实现这种解释，RGB视觉差异也没有被量化为可部署分数。任何新规则必须另冻协议，以正常数据构建、对全部保护样本与正常图评价，并同时对照单峰值、分支比例、位置和额外参考库预算，不能只把这12张重新排对就宣称成功。本轮仅发现弱、类别相关的候选信息，**尚无经验证的误报/小缺陷召回共同改善；原NO_GO不变**。
+
+**复现与收尾。** [分析器](../scripts/research/analyze_lost_local_hits.py)以`--repo . --spec research/outputs/multiscale_region_v1/lost_local_hits/execution.json --output <新目录>`重放；[审核器](../scripts/research/audit_lost_local_hits.py)以`--repo . --output <新JSON>`复核624项条件比较、208项汇总及输入/图集哈希，属于同作者第二公式审核。图集[渲染器](../scripts/research/render_lost_local_hits.py)需认证TAI缓存根和已保存`visual_request.json`，CPU 23.78秒、RSS约392MiB，0GPU/encoder。初次字典遍历时产生缺失key的工程异常发生在输出前，原脚本/日志保留于`initial_failure/`；修复仅改为非变异查询，初始科学定义未改变。旧冻结结果均保留；无可删除的唯一证据或重复文档，远端GT临时解压已自动清理。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束
