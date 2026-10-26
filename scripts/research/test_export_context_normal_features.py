@@ -172,6 +172,7 @@ class ExportBoundaryTests(unittest.TestCase):
         path = self.protocol(gpu_config(self.root))
         helper = export.frozen_helper()
         with mock.patch.object(helper, 'Encoder') as encoder, \
+             mock.patch.object(export.shutil, 'disk_usage', return_value=mock.Mock(free=1 << 40)), \
              mock.patch.object(export, 'frozen_helper', return_value=helper), \
              mock.patch.object(export, 'geometry_module', return_value=None), \
              mock.patch.object(export, 'reauthenticate_preflight', return_value=({}, {'preflight_manifest_sha256': 'a' * 64})):
@@ -182,6 +183,18 @@ class ExportBoundaryTests(unittest.TestCase):
         self.assertIn('PASS_PARITY receipt required', failure['error'])
         self.assertTrue(failure['partial_output_preserved'])
         self.assertFalse(failure['automatic_retry'])
+
+    def test_insufficient_disk_cannot_construct_encoder(self):
+        path = self.protocol(gpu_config(self.root))
+        helper = export.frozen_helper()
+        with mock.patch.object(helper, 'Encoder') as encoder, \
+             mock.patch.object(export.shutil, 'disk_usage', return_value=mock.Mock(free=0)), \
+             mock.patch.object(export, 'frozen_helper', return_value=helper):
+            code = export.main(self.args(path, 'export') + ['--authorize-gpu-export', '--preflight-receipt-sha256', 'b' * 64])
+        self.assertEqual(code, 1)
+        encoder.assert_not_called()
+        failure = export.read(self.root / 'output/failure.json')
+        self.assertIn('insufficient free disk/reserve', failure['error'])
 
 
     def test_export_runtime_drift_rejected_before_first_test_forward(self):
@@ -214,6 +227,7 @@ class ExportBoundaryTests(unittest.TestCase):
             output = self.root / ('runtime-' + kind)
             args[args.index('--output') + 1] = str(output)
             with self.subTest(kind=kind), \
+                 mock.patch.object(export.shutil, 'disk_usage', return_value=mock.Mock(free=1 << 40)), \
                  mock.patch.object(export, 'frozen_helper', return_value=helper), \
                  mock.patch.object(helper, 'Encoder', return_value=encoder), \
                  mock.patch.object(export, 'geometry_module', return_value=None), \
