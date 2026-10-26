@@ -85,6 +85,30 @@ def main(base, run_dir, score_source, preflight, protocol, cpu_preflight_only=Fa
     start=time.time();run_dir.mkdir(parents=True)
     save(run_dir/'resource_start.json',dict(snapshot=initial,processes=processes,shared=bool(processes),allocator_fraction=.20,cpu_threads=2,
         base_commit='5f4004ad736a59565c9b7be63baae5c2213a5b91',source_score_sha256=sha(score_source)))
+    # The archived P3 feature cache is absent. Rebuild clean features online using
+    # the exact original preprocessing instead of assuming a cache exists.
+    def feature_from_raw(self,image,condition='clean',size=448,angle=0,synthetic_spec=None):
+        tag='|'.join(map(str,[image,condition,size,angle,synthetic_spec]))
+        dest=run_dir/'features'/f'{af.key(tag)}.npz';meta_path=dest.with_suffix('.json')
+        if dest.exists() and meta_path.exists():
+            with np.load(dest) as z:f=z['features'].astype(np.float32);keep=z['keep'].astype(bool)
+            return f,keep,af.read(meta_path)
+        assert synthetic_spec is None
+        rgb=af.stress(af.source_rgb(image),condition)
+        if angle:rgb=self.rotate(rgb,angle)
+        if size!=448:rgb=cv2.resize(rgb,(size,size),interpolation=cv2.INTER_LINEAR)
+        tensor=TF.normalize(TF.to_tensor(rgb),(.485,.456,.406),(.229,.224,.225))
+        torch.cuda.synchronize();t=time.perf_counter()
+        f=self.wrapper.extract_features(tensor).astype(np.float32)
+        torch.cuda.synchronize();encoder=time.perf_counter()-t;grid=(size//14,size//14)
+        t=time.perf_counter();keep=self.mask(f,grid);mask_seconds=time.perf_counter()-t
+        dest.parent.mkdir(parents=True,exist_ok=True);np.savez(dest,features=f,keep=keep.astype(np.uint8))
+        info=dict(image=image,condition=condition,size=size,angle=angle,synthetic_spec=None,
+            encoder_seconds=encoder,new_forward=1,inherited_sha256=None,mask_seconds=mask_seconds,
+            sha256=sha(dest),generation=None)
+        save(meta_path,info);time.sleep(.005)
+        return f,keep,info
+    af.Engine.feature=feature_from_raw
     def task_gpu_init():
         snapshot=af.gpu_snapshot()
         torch.set_num_threads(2);cv2.setNumThreads(1)
@@ -97,7 +121,7 @@ def main(base, run_dir, score_source, preflight, protocol, cpu_preflight_only=Fa
         return snapshot
     af.init_gpu=task_gpu_init
     # Rebuild only the frozen common448 full bank used by E_mean; omit unused 672 banks/coresets.
-    engine=af.Engine(); bank_forward_count=0
+    engine=af.Engine(); bank_forward_count=0;bank_feature_keys=set()
     manifest=read(base/'research/outputs/course_p1p2/manifest.json')['classes']
     for cls in CLASSES:
         for seed in SEEDS:
@@ -105,7 +129,10 @@ def main(base, run_dir, score_source, preflight, protocol, cpu_preflight_only=Fa
             for image in refs:
                 for angle in range(0,360,45):
                     f,_,meta=engine.feature(image,angle=angle)
-                    features.append(f);bank_forward_count+=int(meta['new_forward'])
+                    features.append(f)
+                    feature_key=(image,angle)
+                    if feature_key not in bank_feature_keys:
+                        bank_feature_keys.add(feature_key);bank_forward_count+=int(meta['new_forward'])
             bank=F.normalize(torch.from_numpy(np.concatenate(features)).cuda(),dim=1)
             dest=run_dir/'banks'/cls/f'{seed}.npz';dest.parent.mkdir(parents=True,exist_ok=True)
             np.savez(dest,bank=bank.cpu().numpy())
