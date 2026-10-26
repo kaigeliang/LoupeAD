@@ -1,0 +1,15 @@
+{"stage": "reference_RGB_views_checked", "views": 2272, "elapsed": 13.696014540269971}
+Traceback (most recent call last):
+  File "/mnt/data/kaigeliang/latent_information_probe_v1_20261026/prepare_latent_probe.py", line 130, in <module>
+    else:preflight(args.root,args.normal_root,args.stage,args.output)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/kaigeliang/latent_information_probe_v1_20261026/prepare_latent_probe.py", line 99, in preflight
+    file=normal_root/r['old_H']['path'];assert sha(file)==r['old_H']['sha256'];a=np.load(file,allow_pickle=False);helper.validate_features(a,(4,32,32,384));normal_arrays[r['image']]=a
+                                               ^^^^^^^^^
+  File "/mnt/data/kaigeliang/latent_information_probe_v1_20261026/prepare_latent_probe.py", line 16, in sha
+    with Path(p).open('rb') as f:
+         ^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/kaigeliang/miniconda3/envs/football-asr/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/kaigeliang/context_normal_full_preflight_20261025_v1/inputs/normal_export/arrays/444babf01fe6265ef47511a9_H.npy'

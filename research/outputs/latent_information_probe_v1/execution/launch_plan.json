@@ -1,0 +1,48 @@
+{
+  "state": "READY_FOR_BOUNDED_ENCODING_AFTER_NEW_GPU_AUTHORIZATION",
+  "authorized": false,
+  "host": "kliang-server",
+  "working_directory": "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/execution",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "encode_argv": [
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "-u",
+    "export_latent_probe.py",
+    "encode",
+    "--root",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/inputs/source",
+    "--normal-root",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/inputs/normal",
+    "--stage",
+    ".",
+    "--preflight",
+    "preflight",
+    "--execution",
+    "gpu_execution.authorized.json",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/encoded",
+    "--authorize-gpu"
+  ],
+  "match_argv": [
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "-u",
+    "export_latent_probe.py",
+    "match",
+    "--stage",
+    ".",
+    "--encoded",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/encoded",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/matched"
+  ],
+  "authorization_requirement": "Create a separate authorized execution only after explicit user permission; pending template stays frozen. Refresh GPU process ownership/free memory first.",
+  "not_yet_implemented_or_run": [
+    "Latent logistic probe runner and full evaluator; frozen scientific specification only"
+  ],
+  "scope": "No backbone training, no expanded feature cache, no changes to existing processes",
+  "random_sign_clarification": "Only the 384 direction channels get original-ID-seeded random signs; HF and norm scalar channels remain unchanged in every learned arm."
+}
