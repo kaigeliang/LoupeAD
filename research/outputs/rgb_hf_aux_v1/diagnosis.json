@@ -1,0 +1,66 @@
+{
+  "status": "POST_HOC_SCORE_CALIBRATION_ATTRIBUTION",
+  "input_sha256": {
+    "audit/attribution.csv": "b94bf7b95c255825cfdeca3590b5b69181a63b63e9b285f40f679ab2617492a3",
+    "prediction/normal_fit_calibration.json": "9d8bd44b3ace6edf41cf5570b89d32e8cef15147fb738c41b3debce70374e48a",
+    "evaluation/receipt.json": "ed7e9f915854fd9ab0109e1d74a87043aacd0ea5effe61b435e4c51ce978d3d4"
+  },
+  "changed_threshold_groups": [
+    {
+      "group": "candle_s17",
+      "HF_normalized_threshold": -0.3916988755047427,
+      "WEAK_FULL_threshold": -0.4243906935637347
+    },
+    {
+      "group": "cashew_s17",
+      "HF_normalized_threshold": -0.4672050421660743,
+      "WEAK_FULL_threshold": -0.408067622081404
+    },
+    {
+      "group": "cashew_s43",
+      "HF_normalized_threshold": -0.1097307626650237,
+      "WEAK_FULL_threshold": -0.09127701168270783
+    },
+    {
+      "group": "chewinggum_s17",
+      "HF_normalized_threshold": -0.07637237563458565,
+      "WEAK_FULL_threshold": -0.11225437925083818
+    },
+    {
+      "group": "fryum_s17",
+      "HF_normalized_threshold": -0.15649173042417497,
+      "WEAK_FULL_threshold": 0.4048899935055871
+    },
+    {
+      "group": "pipe_fryum_s29",
+      "HF_normalized_threshold": 0.5372228106866748,
+      "WEAK_FULL_threshold": 0.28569164425671717
+    }
+  ],
+  "normal_calibration_positive_blobs": 18,
+  "normal_calibration_weak_eligible": 10,
+  "no_blob_changes": {
+    "corrected_FN": 10,
+    "new_FN": 11,
+    "new_FP": 3,
+    "corrected_FP": 5
+  },
+  "old15_lost_example": {
+    "class_name": "capsules",
+    "seed": "29",
+    "condition": "bright_130",
+    "image": "capsules/Data/Images/Anomaly/042.JPG",
+    "change": "new_FN",
+    "has_small": "True",
+    "small_local_hits": "1",
+    "has_pixel_support": "True",
+    "attribution": "score_only_sufficient",
+    "old_score": "0.8905294146282361",
+    "new_score": "0.41368096591983283",
+    "old_threshold": "0.8404143222717694",
+    "new_threshold": "0.8404143222717694",
+    "rgb_z": "-0.06325170001128039"
+  },
+  "interpretation": "In this one old15 loss, calibration threshold is unchanged and RGB z is near zero: equal weighting compresses a valid weak HF alarm. It is a counterexample to treating absence of RGB residual evidence as sufficient reason to suppress HF, not proof that every auxiliary strategy fails.",
+  "limits": "Crossed thresholds are attribution only, not a new fitted/deployable arm. Strong-band guarantee applies outside the fixed fit-defined band; it does not protect all small defects."
+}

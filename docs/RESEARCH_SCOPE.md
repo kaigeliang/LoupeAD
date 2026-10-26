@@ -672,6 +672,25 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 [预测器](../scripts/research/run_rgb_hf_aux.py)只读正常拟合/阈值、旧HF与RGB分数，封存后由[评价器](../scripts/research/evaluate_rgb_hf_aux.py)读取GT侧车。2 CPU线程，正常补齐上限10分钟/2GiB RSS，零GPU/encoder。此为旧development上的正常数据构建规则，历史校准复用不支持新的形式化风险保证；当前状态以TASKPLAN与本版本回执为准。
 
+**完整六臂结果：NO_GO_RGB_HF_AUX。** [正常补齐回执](../research/outputs/rgb_hf_aux_v1/normal_extension/receipt.json)记录16.41秒、约303MiB RSS、600正常原图/1800观测；59个旧阳性正常观测重放误差≤2.39e-7。[预测封存](../research/outputs/rgb_hf_aux_v1/prediction/receipt.json)覆盖11520图像观测/69120臂决策，其中906次满足弱区间+阳性热点条件，5051次明确无热点分数回退。[评价回执](../research/outputs/rgb_hf_aux_v1/evaluation/receipt.json)、[432单元指标](../research/outputs/rgb_hf_aux_v1/evaluation/metrics.csv)和[逐例变化](../research/outputs/rgb_hf_aux_v1/evaluation/changes.csv)保存所有臂，未因结果换主方法。
+
+| 臂 | FP | FN | macro FPR | macro Recall | 相对HF新增含small图像FN | 丢失原small组件hit |
+|---|---:|---:|---:|---:|---:|---:|
+| HF | 407 | 908 | 9.6111% | 87.3889% | 0 | 0 |
+| WEAK_FULL（主候选） | 393 | 920 | 9.2639% | 87.2222% | 49 | 15 |
+| GLOBAL_FULL | 399 | 903 | 9.3981% | 87.4583% | 50 | 17 |
+| WEAK_CTX | 394 | 918 | 9.2917% | 87.2500% | 49 | 15 |
+| WEAK_SHUFFLED | 390 | 980 | 9.3056% | 86.3889% | 59 | 31 |
+| WEAK_ZERO | 399 | 927 | 9.4028% | 87.1250% | 26 | 13 |
+
+主候选纠正22次FP、增加8次FP，纠正44次FN、增加56次FN；49次新small FN对应26张原图。原small组件hit丢失15次、获得7次，净11306→11298；原15次实际局部命中保护集丢失1次。macro FPR下降0.3472pp，原图分层2000次bootstrap的95%区间为[-0.6809,-0.0417]pp，但小于事前1pp门槛；macro Recall下降0.1667pp，95%区间[-0.5972,+0.2361]pp。不能用平均AUROC略升（0.970445→0.970970）或GLOBAL_FULL净FP/FN同时略降，遮盖新增small漏检。GLOBAL_FULL不是新赢家：它也新增50次small图像FN并丢失17次组件hit。fryum/bright的seed均值Recall还下降2.3333pp，违反逐类条件保护。
+
+**强区间保护成立，但不足以保护小缺陷。** 四个WEAK臂的37508项区间外决策检查全部保持HF结果，故不是强区间保护代码失效。只要真实小缺陷处于弱区间，仍会受融合影响。仅10/900正常校准观测满足弱区间修正，主候选也改变了6/18组阈值；29次无热点观测的报警变化全部来自重校准（5次纠正FP、3次新FP、10次纠正FN、11次新FN）。这说明“分数回退到HF”不能自动推出“报警回退到HF”。
+
+**直接修正与校准的事后分解。** [第二公式审核及归因](../research/outputs/rgb_hf_aux_v1/audit/receipt.json)以旧/新分数与旧/新阈值交叉检查，不提出新部署门槛。49次新small FN中，24次仅分数修正足以造成损失、16次仅阈值变化足够、2次两者各自都足够、7次需要两者共同作用。因而仅修校准不能解释或修复全部问题。[具体反例](../research/outputs/rgb_hf_aux_v1/diagnosis.json)：capsules/seed29/bright的异常042原`u=0.890529`超过阈值`0.840414`，但RGB标准化残差`z=-0.063252`接近正常中位数；融合把分数变成`0.413681`，阈值完全未变，旧small局部命中因此失去图像报警。当前等权公式把“RGB没有强异常证据”当成压低HF的理由，无法区分“不支持”与“足以否定”。这是当前公式的反例，不证明所有辅助策略不可能有效。
+
+**审核与停止。** [审核器](../scripts/research/audit_rgb_hf_aux.py)以手写linear quantile、指数形式tanh、逐对AUROC复核5400个校准分数、69120个测试分数及432个AUROC/FP/FN单元，最大公式误差3.55e-15；校准rank/p-value/决策一致，旧HF精确重放407 FP/908 FN。审核为同作者第二公式，不冒充独立人审。六项冻结门槛均未通过，停止本版本，不改变弱区间、权重、符号、尺度或校准来重试。保留负结果、正常补齐缓存和全部旧版本；没有GPU、训练更新、新像素map或人工语义标注。后续研究若要否定HF报警，需先建立比单个RGB残差低更可信的正常解释证据；本轮不把该想法写成已有效方法。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束

@@ -1,0 +1,80 @@
+{
+  "status": "CLOSED_NO_GO_RGB_HF_AUX_CPU",
+  "protocol_commit": "e08054b",
+  "parent_rgb_probe_commit": "854fa05",
+  "result": {
+    "new_FP": 8,
+    "corrected_FP": 22,
+    "new_FN": 56,
+    "corrected_FN": 44,
+    "new_small_FN": 49,
+    "lost_small_component_hits": 15,
+    "gained_small_component_hits": 7,
+    "original15_lost": 1,
+    "no_blob_decision_changes": 29,
+    "outside_band_decision_changes": 0
+  },
+  "baseline": {
+    "FP": 407,
+    "FN": 908
+  },
+  "main": {
+    "FP": 393,
+    "FN": 920
+  },
+  "complete_image_observations": 11520,
+  "arms": 6,
+  "normal_fit_observations": 900,
+  "normal_calibration_observations": 900,
+  "audits": {
+    "calibration_score_checks": 5400,
+    "test_score_checks": 69120,
+    "metric_cells": 432,
+    "outside_band_checks": 37508,
+    "max_formula_error": 3.552713678800501e-15,
+    "independent_personnel": false
+  },
+  "GPU_calls": 0,
+  "encoder_calls": 0,
+  "training_updates": 0,
+  "normal_parameter_fitting": true,
+  "current_version": "STOPPED_AFTER_FROZEN_GATE_FAILURE; no parameter sweep or winner substitution",
+  "cleanup": "No disposable temporary files created. Unique normal extension, predictions, evaluation, post-hoc attribution and remote normal run retained. Existing source/protocol/results and report files unchanged; no gallery duplication or raw-map export.",
+  "remote_normal_run": "/mnt/data/kaigeliang/rgb_hf_aux_v1_20261026",
+  "limitations": [
+    "Old-six development only; no independent confirmation.",
+    "Normal fit RGB uses leave-one-image-out49 versus calibration/query50; disclosed inherited gallery protocol.",
+    "No-blob score fallback does not guarantee unchanged weak-band alarm after recalibration.",
+    "Crossed score/threshold analysis is post-hoc attribution, not an alternative detector.",
+    "Global fusion has slightly better aggregate FP/FN but still violates small-defect protection; not promoted."
+  ],
+  "source_sha256": {
+    "scripts/research/extend_rgb_normal_peaks.py": "c63013be8713d3794ec8a6e28373288b1409a8b322b8bdcfa3c17c99610ec66f",
+    "scripts/research/run_rgb_hf_aux.py": "bc5266ca9ec2d92536818b55b29ab6bee4dfbbad30847db379dd066c4760664a",
+    "scripts/research/evaluate_rgb_hf_aux.py": "ac439671c965cfc978a4730e100432f2902a77741649e66fa7dfeef30609e67f",
+    "scripts/research/audit_rgb_hf_aux.py": "d44fc06088e1a0864ca68c8f0742778a64dd4f20d8f560c6743a6b935258776c"
+  },
+  "artifacts": {
+    "audit/attribution.csv": "b94bf7b95c255825cfdeca3590b5b69181a63b63e9b285f40f679ab2617492a3",
+    "audit/receipt.json": "1453267141bb1cfed3b77f150580d7e43d27bb4624f74337d9478c8515aa5b0a",
+    "diagnosis.json": "df04fcb2c05022ebc92b8724209e5a51cde1ac876dc1c3849be798aeffaab71e",
+    "dispatch.json": "0ab00c3efd7b1d548937fec6978bf9ece11902a68adc2f62b4b0f5efa29a9ae3",
+    "evaluation/bootstrap.json": "7bf45ac81755c0ed22c5163ddd1953c93ec4f616536f1df26772117f37ce8c86",
+    "evaluation/changes.csv": "6fd111abe2beb85e9c7038b8d8beba22a0bdebb6880f452da0f26057fc1eb72c",
+    "evaluation/class_condition.csv": "007f9781695cb7b9e1dca7cca0f1213e278002768356aaca005835ac6dc3cc57",
+    "evaluation/component_changes.csv": "499fbb96244eede1e66928a852801841c28d6736ab65a2ff1ef0b0004c97ff38",
+    "evaluation/metrics.csv": "53b903335e0bd7c540cb09e19848b5d6382c2e50e5f28c8b00e8ebdb137286e0",
+    "evaluation/receipt.json": "ed7e9f915854fd9ab0109e1d74a87043aacd0ea5effe61b435e4c51ce978d3d4",
+    "evaluation/summary.csv": "840b72f4de4ce6fa8fdc12690dd69c4487ddc22edaf3bd874d731f9b21bd29b8",
+    "execution.json": "9a05fceb1ad086bf63ea2e3b1b60b87775fd4a89084f0d170d3d22c33f2a5815",
+    "normal_extension/normal_peaks.json.gz": "f54fe6df0a8720f0d94cd3d2eab2f08331f97072175475cce6e94e5b0d759399",
+    "normal_extension/receipt.json": "cf179d38faed35f3152e4c2de0a677d013ff96f0758f82fc56e04a7dbe08d5ea",
+    "normal_request.json.gz": "072df27c83e2a7af79f3d11ed5a8fb3804b3431a50b8e11bbc94a986d7a4a436",
+    "normal_run.log": "777f20cbbd3c49a5c09cc50bc5482bce8a16be20e3be86382fc15435177cce08",
+    "prediction/normal_fit_calibration.json": "9d8bd44b3ace6edf41cf5570b89d32e8cef15147fb738c41b3debce70374e48a",
+    "prediction/predictions.jsonl.gz": "f830fce8481744730cc1511fa9ea973a9d3f59ca098c653145320d6ba23e8a11",
+    "prediction/preflight.json": "8b3e4035a714dee83e02a8971ab7e601809fc73be8c0041275f90e200c143f32",
+    "prediction/receipt.json": "07d05f5d40f49a5fed789a323035f4668b8936951d068eed038208896d766bd1",
+    "protocol.json": "2c3c2f93ba4809259f878efd92ad9485364d38bf91a859ae46bab6e992210f0b"
+  }
+}
