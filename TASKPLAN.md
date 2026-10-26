@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-27（本轮审查并串行集成开放PR）。PR #16已作为诊断及负结果归档合入dev；排序—真实FP/FN桥接及HF top-only检查完成，独立CPU审核PASS、方法筛选NO_GO；本次集成未运行新实验。新增误报和小缺陷损失已完整保留。既有十二类基线验收、MVTec冻结执行及EA收尾暂停保持；分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-27（按用户授权审查并串行集成 PR #18–#24）。本轮完成 CPU 检查、保存证据复算与归档；原 NO_GO 结论不变，未运行新实验。DINOv3 对照未运行，MVTec 独占效率仍未完成；分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
@@ -8,6 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
 | 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)负结果归档；本轮保存向量复算通过，非人工科学验收 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |
 | ContextNormal局部机制 / 本任务 | COMPLETE / NO_ADDED_VALUE_ESTABLISHED；[PR #21](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/21)诊断归档；本轮CPU复算通过，非独立人工验收 | [机制检查](research/outputs/context_normal_mechanism_v1/README.md)：8正常+8异常完成，Context/Center局部AUROC 0.859/0.969；仅1异常具干净GT外环；不晋级、不扩实验 |
@@ -31,6 +32,8 @@
 
 ## 分支与交接
 
+2026-10-27 批量集成：按用户授权处理 PR #18–#24；#19、#20、#18、#21、#22、#23 已通过各自最新 GitHub CPU 检查并合入 dev，#24 交付最后的状态协调与清理记录。[合并前核验回执](research/archive/pr18_24_merge_review.json)记录复算、文件完整性与限制；最终合并及 CI 状态以各 PR 为准。279 份冻结代码/证据保持原字节，仅修正磁盘相关测试夹具并增加低磁盘拒绝测试；未运行 GPU、新模型前向或修改报告/Overleaf。工程合入不等于新增人工科学验收。
+
 2026-10-25 集成：按用户授权审查并合入 [PR #17](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/17)（`223c1bc`）。收尾规则及5个冗余入口/一次性脚本清理已生效；与最新dev合并后的资料、链接、依赖及Git恢复检查通过，原有测试和实验文件不变。删除原文见[恢复记录](research/archive/20261025-repository-hygiene/recovery.json)；此为代码/资料审查，不是新增实验或人工科学验收。
 
 2026-10-25 集成：PR #16已转为Ready并合入dev（`d3f51da`，审阅head `bd0e099`）。11项合成测试、分析器/审核器自检及保存结果独立复核通过（504 cells、57,600配对、36,000排序记录）；交付哈希一致，无合并冲突。GitHub未配置CI检查。HF top-only五项保护门槛全部失败，保留NO_GO及开发集证据边界；原maps/GT及bootstrap未独立重建。main、MVTec冻结源码/产物、既有基线和EA50/EA203保持；未启动实验或操作服务器流水线。
@@ -43,13 +46,13 @@
 
 | 分支 | 用途与下一步 |
 |---|---|
-| `research/locality-intervention` | 局部信息路径完整实验与负结果；[Draft PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)→dev；运行及数值核验完成，固定末2层候选NO_GO；团队科学验收待完成 |
+| `research/locality-intervention` | 局部信息路径完整实验与负结果；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)已合入 dev；运行及数值核验完成，固定末2层候选NO_GO；团队科学验收待完成 |
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
-| `ci/cpu-checks` | [PR #19](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/19) 待审：轻量 CPU CI已配置，本地37项测试及保存证据审核通过；GitHub执行状态见PR Checks，不操作服务器或启动实验 |
+| `ci/cpu-checks` | [PR #19](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/19) 已合入 dev：轻量 CPU CI及后续ContextNormal测试已配置；最新GitHub检查通过，详情见PR Checks，不操作服务器或启动实验 |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
-| `research/rank-error-bridge` | 前轮[PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16)已合入dev；本轮[Draft PR #18](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/18) → dev：64图诊断负结果已核验，追加ContextNormal正常CPU接口及全量preflight PASS、跨主机对齐与完整fit预算；完整正常fit已完成独立验收，正常encoder parity误差0、完整测试H与四臂预测评价完成、真实效果为零变化NO_GO，独立结果验收通过，不自动合并 |
+| `research/rank-error-bridge` | 前轮[PR #16](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/16)已合入dev；本轮[PR #18](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/18) 已合入 dev：64图诊断负结果已核验，追加ContextNormal正常CPU接口及全量preflight PASS、跨主机对齐与完整fit预算；完整正常fit已完成独立验收，正常encoder parity误差0、完整测试H与四臂预测评价完成、真实效果为零变化NO_GO，原有独立结果验收记录保留，本轮仅工程审查归档 |
 
 PR #9–#13及旧基线/裁块/文档任务的十个历史分支已于2026-10-24归档删除；冻结提交保留于远端 `archive/2026-10-24/<原分支名>` tags，可据tag重建分支。含未跟踪产物/缓存的本地目录保留，不能据旧分支表删除目录。
 本次文档/研究目录整理通过独立 `docs/navigation-cleanup` 分支交付；已对照 #6/#8 消解状态冲突，保留论文写作授权与最新研究结论。审核通过 66 项 CPU 测试、1,280 项 compact 独立核算、369 份冻结证据及 25 份交付文件哈希检查；未重跑 GPU。完整归档与目录盘点见下方恢复记录。
