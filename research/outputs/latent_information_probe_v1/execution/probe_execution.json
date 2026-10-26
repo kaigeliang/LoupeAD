@@ -1,0 +1,49 @@
+{
+  "state": "FROZEN_BEFORE_LATENT_PROBE_FITS",
+  "source_sha256": "dd493456bb8cc6444fa3ee58ae5f3eaa89242a797be3324da7a120c95a9b7020",
+  "protocol_sha256": "7401945391e108233ef6fda2300e3d79f23c3358606f7f23866d9c34ea219b7b",
+  "request_sha256": "e6cba8b58682d9d3f1d05eb6d279a36c7429211fb92a5a63392c061b52c1964d",
+  "prior_sha256": {
+    "protocol.json": "99b41e64aeeea01757a8e784b07b2cc1c675391edce33d5be76f3067c9e29cb3",
+    "rows.json": "0fccf3cc5123e0d1948b7d5399ee2f16bf8d96bdbe4e7aaf8c24a6daf20e4bc7",
+    "matrix.npz": "496ab838c73566e41a5fbdb11a4a068b8578483d0745d54c33743ba122dd1b80",
+    "run/split_audit.json": "cae57a7c84531679241dcd22d13feab22935aa20ced06bbd16f9f5db4630de7d"
+  },
+  "dependency_sha256": {
+    "probe_cached_information.py": "1401d33fbb75c313d1d3c3633109b313d7f2986079525159ea362724b8641e7e",
+    "audit_cached_information.py": "3c42e9fb67b9c5d38089b838146ca7e33bf5812a8f1e4df35e4688317e506b88",
+    "export_crop_features.py": "3785c1b67c27e2ba0138172f519a2c3fe53f07250a8cb4170ddff34c32abfdb9"
+  },
+  "arms": [
+    "RAW_HF",
+    "SCALAR",
+    "DIRECTION",
+    "ABS_DIRECTION",
+    "INSTANCE",
+    "RANDOM_SIGN"
+  ],
+  "fits": 55,
+  "resources": {
+    "CPU_threads": 2,
+    "GPU_calls": 0,
+    "encoder_calls": 0,
+    "wall_limit_seconds": 1800
+  },
+  "required_runtime": {
+    "numpy": "2.4.6",
+    "sklearn": "1.8.0"
+  },
+  "random_sign": "Only 384 direction columns multiplied by deterministic per-original signs; two scalar columns unchanged. Seed is first 8 SHA256 bytes of latent-sign-20261026/+original ID, little-endian.",
+  "metrics": "Same frozen cached-information definitions: pAUROC05 is all anomalies versus normal; small_AUROC uses has_small. 72 class/seed/condition cells per arm/regime. Test-normal oracle rank95 only diagnostic.",
+  "bootstrap_contrasts": [
+    "DIRECTION-SCALAR",
+    "DIRECTION-RAW_HF",
+    "DIRECTION-RANDOM_SIGN",
+    "INSTANCE-DIRECTION",
+    "ABS_DIRECTION-DIRECTION"
+  ],
+  "primary": "Only DIRECTION-SCALAR on LOCO applies original four information gates. Secondary contrasts do not rescue failed primary.",
+  "synthetic_feature_checks": "PASS_ZERO_RESIDUAL_SCALAR_INVARIANCE_DIRECTION_NORM_AND_DETERMINISM",
+  "supervision": "Real old development labels. No independent confirmation, no normal-only claim, no deployment threshold.",
+  "not_read": "New feature fit scores, labels-conditioned selection or metrics were not read for this freeze."
+}

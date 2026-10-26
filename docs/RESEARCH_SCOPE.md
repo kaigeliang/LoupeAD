@@ -750,6 +750,8 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 [目标机CPU回执](../research/outputs/latent_information_probe_v1/execution/target_transfer_receipt.json)确认1256个传输文件及1043原图、12个正常数组哈希匹配，目标环境另重算48个正常像素view一致；完整7229像素view检查在TAI完成，GPU编码时仍逐view复验。[启动参数](../research/outputs/latent_information_probe_v1/execution/launch_plan.json)与[准备回执](../research/outputs/latent_information_probe_v1/execution/preparation_receipt.json)已保存。本轮为同作者代码/输入复核，未做独立agent审查。
 
+用户随后明确授权“允许这次 GPU 补编码及后续 CPU 比较”；[本次授权配置](../research/outputs/latent_information_probe_v1/execution/gpu_execution.authorized.json)独立于保留的pending配置。CPU比较的[执行规格](../research/outputs/latent_information_probe_v1/execution/probe_execution.json)与[实现](../scripts/research/probe_latent_information.py)已在新结果前冻结：55次拟合，固定NumPy2.4.6/sklearn1.8.0、最多2线程/30分钟；随机符号仅作用方向通道，沿用旧pAUC05的“全部异常对正常”定义。没有改变原主比较或资格门。
+
 可复用入口为[准备与preflight](../scripts/research/prepare_latent_probe.py)、[采样/CPU精确匹配](../scripts/research/latent_probe_core.py)、[受限导出与CPU匹配CLI](../scripts/research/export_latent_probe.py)。GPU输入、导出与匹配已准备；向量探针拟合和完整评价尚未执行，其实现需在读取新结果前完成并复核。当前只支持“接口及输入准备通过”，不支持“方向信息有效”或CVPR创新结论。
 
 **相关工作重叠检查。** [来源与实际阅读范围](../research/outputs/cached_information_probe_v1/literature.json)记录六项primary sources。SimpleNet（CVPR2023）已有feature adapter和合成异常判别器；DeSTSeg（CVPR2023）已有合成异常约束与学习式融合；ReConPatch（WACV2024）已有正常特征的对比度量适配；ResAD/ResAD++已有跨类残差学习，因此“增加分类头/adapter”不能单独构成创新。[HNQ-GAD（CVPR2026）](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)官方索引摘要更直接指出细微缺陷可产生低残差、正常变化可产生高残差，提出残差引导的实例正常性学习。当前只核对摘要和元数据，直读返回403，全文/代码/具体监督预算尚未核验，不能声称与作者方法已完成实证区别。我们的负结果与这个问题相符，但不是首次发现。探针首先判断已有标量信息是否值得继续建模；任何后续新方法需另有可检验机制和未用于选择的数据验证。
