@@ -518,28 +518,6 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 [独立预测审核](../research/outputs/context_normal_v1/prediction/prediction_audit.json)重读4140份特征共26.05GB，依据保存的donor距离/冻结q95重算59826个支持判断与46080决策；未重跑穷举NN距离。[独立评价审核](../research/outputs/context_normal_v1/prediction/evaluation_audit.json)从经SHA核验的组件侧车重算288 cells、20汇总和34560配对变化，未重新提取GT mask。零变化确实来自门槛未触发：6699个原HF报警中，815可进入正常支持判断，5533因incomplete_ring、351因空像素报警保留；407个FP只有48个可进入判断，且均为candle。实际完成336个query条件、每臂19942个cell检索且全部valid；CenterNormal/ContextNormal/ShuffledPair分别有3541/2322/2826个支持cell，但没有任何观察的全部witness都获支持，因此三臂均0撤销。召回保持来自原输出未变；不能把它解释为已实现有效的误报—召回取舍。所有类别都是已暴露development；冻结v1到此保留负结果，不按这些测试表现回写阈值或自动扩跑。
 
-### 5.2.7 部件代理资格实验与人工审阅入口
-
-**CPU 代理实验完成；尚未建立语义收益，不进入大规模训练。** 用户确认没有人工部件标注，先准备隐藏评价标签的审阅页和代理压力测试。本轮 `human_gold=0`；模型看过全部31张 RGB/覆盖图，仅是 [MODEL_VISUAL_REVIEW_ONLY](../research/outputs/semantic_qualification_v1/model_visual_review.json)。fryum 的径向外圈/辐条/中心代理和 candle 的灯芯邻域都不是精确部件标注，不能称为正确语义上限；目前主要反映颜色与几何。ContextNormal v1 的原 NO_GO 和原始图像决策保持。
-
-[冻结协议](../research/outputs/semantic_qualification_v1/protocol.json)选取 clean/seed17 的31个唯一原图：7 FP、12个已有小组件命中、4个小组件未命中、4 TN、4 normal-fit；每类/角色按原路径SHA排序确定。另有2张正常图用于定义代理、未进入31图，已列入 [cohort](../research/outputs/semantic_qualification_v1/cohort.json) 的设计暴露清单。所有均为已暴露 development，不是独立确认。RGB逐文件匹配历史协议SHA，448画布使用原bilinear几何。没有训练、GPU或encoder调用。
-
-| 固定代理压力测试 | 被移除的FP区域 / 10 | 原命中小组件损失 / 75 | 解释 |
-|---|---:|---:|---|
-| 原始代理，整个blob外接框均为可靠背景才删除 | 0 | 0 | 75/75保留来自没有有效改变误报，不能称收益 |
-| 缺失部件标为unknown并保留原报警 | 0 | 0 | 明确拒判的回退可避免本批样本被压掉 |
-| 代理向下偏移14px | 0 | 1 | `bf717eaaa354` 的组件2失去支持；仅保守外接框规则仍不足以保证召回 |
-| 其余固定平移与边界不确定性扰动 | 0 | 0 | 7/14px均指448画布，不代表真实parser鲁棒性 |
-| 部件静默漏检并误标背景（结果后另行冻结的负向压力测试） | 3 | 2 | 影响2张FP图，却丢失 `a684ba3ab14c` 的组件2、4；不能接受这种交换 |
-
-以上计数来自 [组件保留记录](../research/outputs/semantic_qualification_v1/component_retention.json) 与 [追加诊断](../research/outputs/semantic_qualification_v1/corrected_diagnostics.json)。这是局部区域删除模拟，没有重新计算图像读出分数，**不能写成降低了3次image-level FP或改变了图像召回率**。已有漏检不会由这种抑制规则恢复。
-
-部件角色的监督可分性诊断也未建立优势。初版LOIO把不同训练折的分数混合计算AUROC，遇到类别计数变化可产生虚假排序；[初版结果](../research/outputs/semantic_qualification_v1/results.json)按原字节保留，AUROC标为 `SUPERSEDED_CROSS_FOLD_AUC_BIAS`。修正属于结果后的估计器审计，[amendment](../research/outputs/semantic_qualification_v1/audit_amendment.json)在追加计算前冻结，未换样本、代理或参数。新指标是同一训练折排除一正一负原图的 **image-balanced leave-pair-out concordance**：candle实际5张有pixel blob的FP × 6张小组件命中图，共30原图对；class-only 0.500、几何0.592、部件代理0.417、跨图不一致角色shuffle 0.217。第6张candle FP没有pixel blob，仍保留在门控分母；fryum只有1张FP，留对后没有负类训练原图，记 `NOT_ESTIMABLE`，不补造macro值。这些是标签选择病例上的监督描述性诊断，不是 normal-only detector 成绩，也不意味着将分数反向即可得到新方法。
-
-**人工审阅入口。** 本地 [标注页](../cache/semantic_qualification_v1/review/annotate.html) 内嵌31张RGB，支持覆盖层切换、多边形修正、unknown、撤销、审阅说明和JSON导入/导出；只显示opaque ID与物品类别，不显示原文件名、FP/FN、GT或热图。原图可见缺陷无法隐藏，所以是“隐藏评价标签的语义审阅”，不是完全盲法。默认全部待审，模型没有填写人工接受。每图canvas SHA、协议SHA与集合fingerprint绑定到导出、导入和浏览器缓存；[包回执](../research/outputs/semantic_qualification_v1/review_package_receipt.json)保存身份。审阅本轮已接触这些样本，只能升级部件标注质量，不能把病例集改称未见测试。后续仍需 normal-only 同预算对照与独立确认集，当前不启动大规模训练。
-
-**复现与交付。** [CPU runner](../scripts/research/semantic_qualification.py) 和 [页面模板](../scripts/research/semantic_review.html)保留；初版完整科学代码/输入/结果冻结于 `1ea7d6d30807cb57a9147240351ff394d787f3a9`，原LOIO错误记录不覆盖。当前 `corrected` 阶段检查冻结Git源码、协议、cohort、RGB、原页面、proxy masks及原结果绑定；`review` 阶段重新生成当前审阅页。[独立验收](../research/outputs/semantic_qualification_v1/independent_audit.json)以有理数重算80项留对汇总/1200原图对，另用独立整数平移/缺失实现重算310旧门控及31新增门控，全部一致；7项冻结绑定、旧Git源码与31张RGB身份通过。8项CPU回归覆盖unknown回退、平移不环绕、整图排除、跨图shuffle、相同role留对必平局与稀疏类不估计。页面交互已检查切图/覆盖层/画多边形/撤销/导出触发，下载文件内容及浏览器导入尚未端到端验收，边界见 [UI回执](../research/outputs/semantic_qualification_v1/ui_smoke.json)。本地RGB、mask、预览和HTML留在忽略的cache，不随Git发布；没有触及课程报告、MVTec或旧实验产物。
-
 ### 5.3 后续机制实验的设计约束
 
 - 首轮只在已暴露development上做机制辨别，先支持一个主解释；不直接启动十二类×多模型×多候选的搜索。
