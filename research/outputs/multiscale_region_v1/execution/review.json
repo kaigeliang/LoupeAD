@@ -1,0 +1,35 @@
+{
+  "status": "PASS_SAME_AUTHOR_CODE_AND_FORMULA_REVIEW",
+  "independent_personnel_review": false,
+  "protocol_sha256": "0dc640ba167babc6e4aa8ef14ab3c679f7f1d8cc779fca4501ffcdf35d16c2bb",
+  "source_sha256": {
+    "region_scan.py": "37a184e31bafedd015e27c1b1d0506cefb76e18ab7642abd63bc0e6b8945ac74",
+    "preflight_region_scan.py": "53133616eeaa8a2ac4cdc05dd6209bdef654add0e647cae9d35943b3e808188a",
+    "run_region_scan.py": "00cd98ac4b44c6bf49f001a9196c0796b9343917d35e3583b3c0174200c5db89",
+    "evaluate_region_scan.py": "36738614c30dcd4d6b5194f21adb1d55317e7721482a1b60a2144ad8a14b9727",
+    "analyze_pixel_supported_gate.py": "40144b5337e454cce2616d1180c52f283a666e40ed7fc8cf271d9364140adc08",
+    "test_region_scan.py": "7d7858ed56ca9380ef6ede1d6ca2246f400a1776565dc4e103229fcb7f95901f",
+    "test_region_evaluation.py": "e962f16a5c1a5a2ae7f9304ba0166c539f9b39ca5fbd3dd02891a5fe98ecac82"
+  },
+  "tests": 18,
+  "tests_sha256": "a83af3923ec5f66b2129d4a3f88453fd37728a425cc7ee5c33e78273ab533efc",
+  "checks": [
+    "Frozen 10 arms/scales/calibration unchanged; no parameter selection",
+    "HF original threshold used bit-for-bit and exact decision replay enforced",
+    "All test scores sealed before evaluator GT access; predictor has no GT reader",
+    "Single-record raw reads bound RSS; no torch/CuPy or encoder",
+    "All scores checked by separate scalar formula and tied ROC against sklearn",
+    "2000 original-image paired bootstrap, not 11520 independent observations",
+    "Full small-image and small-component loss identities, old64 and all cohorts",
+    "Prior normal-only 360 FFT/direct checks and 9756-scalar calibration audit retained"
+  ],
+  "clarifications": [
+    "Bootstrap strata use original clean GT at seed17; strata fixed per original ID, all seeds/conditions travel together; transformed GT defines per-condition metrics",
+    "Simple-control equality gives no added-value qualification, as already stated in protocol; point >= still reported",
+    "Small-image recall is reported macro and pooled; operational gate requires no newly missed small-containing observation",
+    "Old64 diagnostic includes all 12 observations for each of the 64 image IDs, not only earlier failed observations",
+    "No new-method segmentation: unchanged HF raw pixel metrics are authenticated/reused; gated original component hit and coverage recomputed",
+    "Existing historical sidecar schema/examples inspected during implementation; no new 10-arm test outcome available or used"
+  ],
+  "preparation_test_fix": "Synthetic fixture initially omitted boxes; corrected fixture before execution; no production failure or scientific parameter change"
+}
