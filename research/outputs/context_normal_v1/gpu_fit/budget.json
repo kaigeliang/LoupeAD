@@ -1,0 +1,35 @@
+{
+  "status": "AUTHORIZED_GPU_FIT_READY",
+  "protocol_sha256": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+  "source_sha256": {
+    "context_normal_gpu.py": "2a7e9ead032181f139345577da3725f092acce3df2aeb60250a0b4db8d4aa78b",
+    "run_context_normal_gpu.py": "9abbb78bf2e8c82c7f3d826b708bac8aa43f27d58cc0e08a00ff9d973478e37d"
+  },
+  "scope": "300 normal images, 6 classes, 3 arms, LOIO, no encoder/test/GT",
+  "device": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "numpy": "1.26.4",
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "tf32": false,
+    "cpu_blas_threads": 1
+  },
+  "max_wall_seconds": 21600,
+  "max_rss_bytes": 8589934592,
+  "max_gpu_reserved_bytes": 8589934592,
+  "projected_seconds": {
+    "full_candle_image_extrapolation": 5198.570438520517,
+    "six_class_32_query_extrapolation": 8484.395271940855
+  },
+  "full_image_gpu_seconds": 16.052406931004953,
+  "full_image_cpu_seconds": 164.3424338430632,
+  "full_image_speedup": 10.237868660408711,
+  "max_parity_error": 1.8477439880371094e-06,
+  "limitations": [
+    "One full image and six 32-query samples only; projections are not guarantees.",
+    "Shared GPU with existing unrelated process; not isolated benchmark timing.",
+    "6h stop cap; preserve partial results; no automatic retry."
+  ],
+  "authorization": "User explicitly requested GPU acceleration; keep old CPU until GPU first image progress, then stop only identity-verified owned CPU wrapper."
+}

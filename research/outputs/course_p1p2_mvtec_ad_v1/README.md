@@ -1,6 +1,58 @@
 # P1/P2 第二基准：经典 MVTec AD
 
-本轮先补齐课程基线的跨数据集覆盖，再讨论 P3 方法扩展。当前执行状态只维护在 [TASKPLAN](../../../TASKPLAN.md)；本页集中说明协议、复现和后续结果，准备完成不等于实验完成。
+主流水线已于 **2026-10-25 04:38（北京时间）**完成。本轮已完成全量独立公式复算及30例模型视觉检查，结果可用于带边界的基线分析；**独占效率补测仍受其他GPU进程阻塞，完整收尾门槛尚未全部通过**。当前工作与待审PR只维护在 [TASKPLAN](../../../TASKPLAN.md)，本页为结果唯一入口。
+
+## 已核验结果与收尾边界
+
+执行源码固定为 `009a6ea9da76eb87e33f2f734d15f8bcd0c8c146`。[执行回执](execution_receipt.json)确认全部阶段正常退出；[汇总回执](evaluation_receipt.json)包含435个class-config、29个完整配置宏平均；[分数冻结](score_freeze.json)对应58,725条预测（50,025 test +8,700 calibration），复用1,725张唯一test图，不能把重复配置当作新增样本。本轮新增模型forward为0。
+
+[独立公式审核](result_audit/review.json)逐份校验并解码全部58,725份预测，重算全部图像阈值、AUROC/AP、FPR/recall及宏平均/三seed样本标准差。图像指标最大绝对差 `4.4408920985e-16`，汇总最大差 `5.5511151231e-16`。审核工具原13项数值/损坏输入测试再次通过；[测试日志](closeout/tool_tests.log)和[执行记录](closeout/launch.json)区分工具资格与真实数据验收。
+
+[固定像素oracle](result_audit/pixel_oracle.json)的21组全部通过：3类×7配置，每组8图，共168个map实例、24张唯一图；比较精确排序/区域积分与原直方图算子，最大绝对差 `0.00006012669`，低于预先固定的 `.001`。这仅资格化固定数值子集，**不等于全15类像素指标全部做了精确排序重算**。审核采用另一套公式，由本执行者运行，不称为另一人的端到端复现。
+
+以下均为15类等权宏平均、百分数；DINO为三个reference seeds的均值，完整K=1/2/4/8及标准差见[总表](tables/macro_mean_std.csv)，逐类见[全部配置](tables/per_class_all_configurations.csv)与[DINO逐类均值/标准差](tables/ad_per_class_mean_std.csv)。
+
+| 方法与几何 | K | Image AUROC | Pixel AP | AUPRO@0.30 | FPR | Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Template，common448 | 4 | 69.84 | 20.71 | 56.76 | 8.80 | 23.80 |
+| Template，无配准，common448 | 4 | 68.41 | 18.18 | 53.69 | 8.78 | 24.14 |
+| ConvAE，common448 | — | 69.83 | 21.65 | 64.07 | 12.14 | 39.23 |
+| AnomalyCLIP，common448 | 0 | 91.29 | 34.18 | 85.21 | 4.08 | 67.12 |
+| AnomalyCLIP，native518 | 0 | 91.55 | 34.54 | 85.22 | 1.01 | 65.68 |
+| AnomalyDINO，common448 | 4 | 97.94 | 58.32 | 92.85 | 7.98 | 87.11 |
+| AnomalyDINO，common448 | 8 | 98.17 | 58.39 | 93.10 | 8.06 | 89.34 |
+| AnomalyDINO，native448 | 4 | 97.94 | 57.27 | 92.58 | 8.67 | 87.33 |
+| AnomalyDINO，native448 | 8 | 98.24 | 57.42 | 92.84 | 8.27 | 89.17 |
+
+观察限于本基线：DINO排序指标强于本轮其他基线，但较高AUROC不意味着固定阈值下没有漏检。common448/K4的screw、capsule、transistor三seed平均recall分别为51.26%、53.82%、58.33%；整体FPR约7.98%，不能把校准目标5%写成测试FPR保证。native448/K8的Image AUROC为98.24±0.29%，common448/K8的Pixel AP为58.39±0.24%；两种几何各有取舍，不只挑单一最好数值。该结果是第二基准覆盖，不是新方法有效或CVPR创新性证据。
+
+## 错误案例与模型视觉检查
+
+[全量错误索引](result_audit/fp_fn_index.csv)含9,382条图像—配置错误记录，涉及1,242张至少被一个配置误判的唯一测试图；不是9,382张不同图。图册按图像哈希选择不同图，先覆盖7配置的FP/FN，再覆盖全部15类，最后补至30例；属于事后解释样本，不用其比例估计总体错误率，也不据此选超参数。
+
+已实际查看6页全部30例（8 FP、22 FN），[逐例视觉记录](closeout/visual_review.json)已完成；这是模型视觉检查，human_review=false。原始[渲染回执](closeout/gallery/receipt.json)保持生成时的pending状态，后续视觉检查由独立回执承接。
+
+[第1页 M01–05](closeout/gallery/cases_1.png) · [第2页 M06–10](closeout/gallery/cases_2.png) · [第3页 M11–15](closeout/gallery/cases_3.png) · [第4页 M16–20](closeout/gallery/cases_4.png) · [第5页 M21–25](closeout/gallery/cases_5.png) · [第6页 M26–30](closeout/gallery/cases_6.png)
+
+可见的不同问题包括：M01/M03正常皮革纹理误报，M18正常晶体管的板边热点，M08胶囊小印字缺陷附近已有响应但未过阈值，以及M14/M26/M29已有局部响应却只覆盖约5.19%/0.46%/19.24%的GT。22个选中FN中有19个二值mask为空。这些例子区分连续热图、图像判断和固定像素决策；热图逐图自动缩放，亮色本身不表示过阈值。单次图像观察不能确定是参考匹配、表征还是决策规则导致错误，未做因果干预或参数调整。
+
+图册使用MVTec AD原图、GT及冻结预测；原图/GT哈希和图像身份在生成时复核，沿用下文数据来源与许可。
+
+## 效率与唯一未完成门槛
+
+[历史成本表](closeout/historical_cost_components.csv)已逐份核对50,025条test预测元数据，覆盖435组；[成本回执](closeout/historical_cost_receipt.json)保留各阶段秒数、显存峰值及memory-bank信息。这些来自原共享流水线，DINO的encoder/参考距离曾跨K和seed摊销，显存峰值包含驻留参考并集，**不能相加包装为独占端到端延迟**。
+
+本轮已有[资源检查](closeout/efficiency_availability.json)发现其他用户进程PID1100978；新隔离测时工具的[CPU preflight](closeout/efficiency_preflight/preflight.json)也在加载模型前返回阻塞。没有停止他人进程，没有执行额外GPUforward。固定[补测方案](closeout/efficiency_preflight/plan.json)为15类、seed17、13配置/类、每组8个等距官方test ID与2个warm-up，共1,560次测量/390次warm-up；图像forward上限5,250（含正常参考），45分钟、6GiB allocated上限。每个query必须同时通过冻结score与map的`2e-5`数值一致性检查；准备完毕不代表GPU算子资格或效率测量已通过。
+
+[收尾回执](closeout/receipt.json)因此明确 `full_closeout_complete=false`：数值与模型视觉材料已完成，独占效率仍为外部阻塞项，人工验收、课程/论文提交另计。恢复时先重新检查资源及方案，只有实际无其他GPU计算进程时才能用新输出目录执行：
+
+```bash
+python scripts/mvtec_ad/benchmark_isolated.py --root <frozen_MVTec_root> --out <fresh_preflight_dir>
+# --run 是显式执行开关；先满足资源/来源条件并检查已冻结方案。
+python scripts/mvtec_ad/benchmark_isolated.py --root <frozen_MVTec_root> --out <fresh_measurement_dir> --run
+```
+
+模型推理原始目录继续保留；后续补测无需重跑435组完整基准。报告和Overleaf未在本轮修改。
 
 ## 范围与比较边界
 
@@ -57,11 +109,11 @@ python scripts/mvtec_ad/run_pipeline.py
 
 完成标准是 435 个 class-config 与 58,725 条预测齐全，嵌套 references/缓存身份正确，全部图像与定位指标完成，并独立检查阈值、代表性 FP/FN 和作者算子一致性。只在实际回执存在后添加成绩；不能用计划数量填充完成数量。
 
-[独立结果审核脚本](../../../scripts/mvtec_ad/review_results.py)对全部预测的身份/数组做一次流式核验，独立重算 n=20 阈值、tied-score 图像指标、macro 和三 seed sample SD，并输出 FP/FN 索引。固定 21×8 像素子集以 exact 排序/region oracle 对照 histogram kernel，容差 .001 于正式结果访问前固定，失败不换样本。脚本在本地和正式服务器各通过 13 项 synthetic tests，并经另一 agent 复核，见[工具资格回执](result_audit_tool_receipt.json)；这不代表真实结果审核已经完成。
+[独立结果审核脚本](../../../scripts/mvtec_ad/review_results.py)对全部预测的身份/数组做一次流式核验，独立重算 n=20 阈值、tied-score 图像指标、macro 和三 seed sample SD，并输出 FP/FN 索引。固定 21×8 像素子集以 exact 排序/region oracle 对照 histogram kernel，容差 .001 于正式结果访问前固定，失败不换样本。脚本在本地和正式服务器各通过 13 项 synthetic tests，并经另一 agent 复核，见历史[工具资格回执](result_audit_tool_receipt.json)；本轮真实结果审核通过的证据另见[实际审核回执](result_audit/review.json)。
 
 ```bash
 python scripts/mvtec_ad/review_results.py --root . \
   --out research/outputs/course_p1p2_mvtec_ad_v1/result_audit
 ```
 
-仅在主流水线结束、全部分数冻结和评价齐全后执行。运行中的源码保持 `009a6ea`，结果审核工具从独立路径执行，不改变模型源码身份。
+仅在主流水线结束、全部分数冻结和评价齐全后执行。原实验源码保持 `009a6ea`，本轮结果审核工具从独立路径执行，未改变模型源码身份；上述审核已完成，不需重复运行。

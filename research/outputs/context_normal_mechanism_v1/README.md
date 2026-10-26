@@ -19,7 +19,7 @@
 
 **假设适用范围：** 8个异常图只有020.JPG存在中心GT>0、外环GT=0的完整网格候选（2个）；其余7图分别检查全部完整网格后均无此候选。本轮按预定回退规则保留，不换例；所选环GT覆盖6.5%–28.8%。因此纯正常context机制不能从这批点得到充分因果检验。DINO的环特征本身也可能通过attention看到中心。GT选点只用于诊断，不能作为部署策略或阈值拟合依据。
 
-CPU匹配150.86秒、峰RSS139,517,952 bytes；66份H数组file/payload哈希、16个RGB及64个H视图像素哈希通过。64个返回参照用另一FP64数值路径复算，最大误差3.71e−7；未独立重跑全库最近邻。另用像素积分图复算GT中心/环覆盖及选点，用秩和公式核对AUROC，见[verification.json](verification.json)。这是同任务检查，独立人员复核待PR。
+CPU匹配150.86秒、峰RSS139,517,952 bytes；66份H数组file/payload哈希、16个RGB及64个H视图像素哈希通过。64个返回参照用另一FP64数值路径复算，最大误差3.71e−7；未独立重跑全库最近邻。另用像素积分图复算GT中心/环覆盖及选点，用秩和公式核对AUROC，见[verification.json](verification.json)。这是同任务检查。2026-10-27集成时从本地保留材料复核7份Git记录身份，并重新执行评价、GT像素选点及秩和审核；评价结果一致。该复算仍不等于独立人工科学验收。
 
 证据入口：[选样](selection.json)、[揭示前视觉记录](visual_annotations.json)、[匿名映射](blind_key.json)、[CPU回执](result/receipt.json)、[匹配记录](result/matches.json)、[选点](result/points.json)、[执行日志](run.log)。
 
@@ -40,6 +40,8 @@ CPU匹配150.86秒、峰RSS139,517,952 bytes；66份H数组file/payload哈希、
 CPU匹配上限：1200秒、最多2个BLAS线程、峰RSS目标2GiB；新GPU/encoder预算0。失败保留日志，不自动扩预算或换样本。原始RGB、mask、特征不入Git，保存本地任务证据目录；机器选样/协议及结果通过本入口交付。
 
 ## 复现与交付位置
+
+2026-10-26授权清理已退役下列kliang-server正常/测试H缓存；原路径仅标识历史来源。以下本机图证仍保留，本轮CPU数值复核使用其原始mask和封存匹配记录；全库匹配复现需重新准备已删除的H数组。Git中的协议、选择、视觉标注和数值回执保持原字节。
 
 协议/runner在运行前提交`726eaab`；原core来自`33077a45fd029124fe433cc69385ac1b2fd76254:scripts/research/context_normal_core.py`（`research/rank-error-bridge`，另一个研究PR的冻结来源），字节哈希写入selection。本分支从dev创建，没有复制或修改该冻结源码；可用`git show <commit>:<path>`导出到仓库外再运行，不能静默替换成后来版本。
 
