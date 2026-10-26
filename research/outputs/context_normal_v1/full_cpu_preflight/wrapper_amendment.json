@@ -1,0 +1,14 @@
+{
+  "schema": "context-normal-cpu-wrapper-amendment-v1",
+  "protocol_sha256": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+  "superseded_unexecuted_wrapper_sha256": "ba55147e298a49fddf854372baf8fe52f32a018b50a964f4d9f4872cee8740a2",
+  "effective_wrapper_sha256": "ce728a57e42aa75380ea9e9251ccc50020a0ed6743b5c3e838fe51e62f251ea3",
+  "reason": "Independent review found monitor exit could orphan its CPU child. Use finally cleanup of only the process group created by this wrapper, record child ru_maxrss and retain failures. No stage has run under the old wrapper.",
+  "method_input_and_budget_changes": false,
+  "required_external_runtime_check": {
+    "numpy": "1.26.4",
+    "Pillow": "11.0.0",
+    "opencv": "4.10.0"
+  },
+  "timing_limitation": "4900x sample includes repeated per-call bank setup overhead not paid per block by full fit. Use only as rough conservative costing, not exact ETA or guaranteed bound."
+}

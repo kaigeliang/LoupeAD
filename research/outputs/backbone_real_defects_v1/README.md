@@ -2,6 +2,8 @@
 
 本轮回答：相同检测器下，替换 frozen backbone 是否改善实际误报、漏检和小缺陷定位？这是 `OUR_EXPERIMENT`，使用已暴露 development 数据。更好的基础模型本身不是方法创新，也不能替代课程规定的 DINOv2 基线。当前进度、申请状态与 PR 只维护在 [TASKPLAN](../../../TASKPLAN.md)。
 
+本PR归档的是已完成的V2对照及未执行的V3准备代码，**完整双模型比较尚未完成**；合并不构成实验成功或恢复运行。
+
 ## 冻结范围
 
 机器协议：[protocol.json](protocol.json)。按现有共同六类顺序取前三类，使用全部既有 test-role 图：candle 200、capsules 160、cashew 150，共510图（210正常、300异常）。不把这批已开发数据称为独立测试。K4、seed17/29/43，每类12张互异 reference；另有100张独立正常校准图/类，零适配图、零训练。正常参照、校准、查询的 ID 和内容哈希分别核验。
@@ -17,6 +19,8 @@
 ## 运行与复算
 
 已完成的证据：[CPU preflight](preflight.json)、[输入manifest](manifest.json)、[V2启动回执](launch_dinov2.json)、[V2推理回执](dinov2_receipt.json)、[保存产物CPU复核](dinov2_artifact_audit.json)。源码冻结`2fd880a`，V2共1098forward、181.39秒，其中encoder段30.65秒、1NN段50.52秒；峰值allocated269.29MiB/reserved288MiB。三类各一张查询与历史特征逐元素最大差为0，CPU/GPU cosine最大差7.16e−7；811文件哈希、4860组score/map-max、18组正常阈值复核通过，分数与map-max重算差0。该复核由同一agent以单独公式完成，不是独立人审。这里只完成对照臂，不构成两模型结果或方法有效证据；尚未读GT做本轮指标。
+
+2026-10-27集成时只读核验服务器811份V2文件、receipt及manifest哈希，全部匹配；未见V3目录或推理回执，见[当前资产检查](integration_artifact_check.json)。本次未重算全部map或指标、未加载模型，也不改写原V2验收回执。
 
 [V3环境回执](environment_dinov3.json)只确认隔离依赖和CPU接口；未加载权重、未forward。初次CPU探针误以为library默认register数为4，实际为0；改用明确S16目标配置检查通过。冻结推理代码本就检查实际加载配置为4，未为此修改实验源码。获权后仍须核验官方config与完整加载信息，不把环境准备称为V3模型验收。
 
@@ -38,7 +42,7 @@ $PY scripts/research/run_backbone_real_defects.py evaluate --output "$RUN" --dat
 $PY scripts/research/verify_backbone_artifacts.py --run "$RUN" --model dinov3
 ```
 
-V2每类首张查询与历史 common448 特征逐元素比较，另做 GPU cosine 与 NumPy精确计算比较（容差2e−5）；推理后验证权重不变。保留逐seed/class/head分数、正常阈值、逐图FP/FN和原图组件覆盖。结果需另一个人复核后才能集成；同一agent的测试/公式复核不能冒充独立审查。
+V2每类首张查询与历史 common448 特征逐元素比较，另做 GPU cosine 与 NumPy精确计算比较（容差2e−5）；推理后验证权重不变。保留逐seed/class/head分数、正常阈值、逐图FP/FN和原图组件覆盖。本轮按用户明确指令归档V2对照和准备代码，尚无双臂结果可供科学验收；同一agent的测试/公式复核不能冒充独立审查。
 
 本轮验证另运行3项既有正常顺序阈值/像素ranking oracle/零FPR完美定位回归测试，全部通过。已移除本轮一次性测试副本及pytest缓存；保留运行源码、网格、日志和回执。复核器为两臂可复用入口，原有基线/报告/其他worktree未作清理。
 
