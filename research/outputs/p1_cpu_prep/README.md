@@ -1,6 +1,6 @@
 # P1 CPU 准备交接 · 2026-10-21
 
-状态：**PREPARED_WAIT_FOR_USER_GPU_COMMAND**。用户本轮只授权数据、权重、代码和CPU检查；GPU推理尚未获准，也未排队。
+历史状态：**PREPARED_WAIT_FOR_USER_GPU_COMMAND**（2026-10-21）。此前未进行真实模型forward；2026-10-27 用户已明确授权新的独立首轮诊断，旧准备文件和冻结样本继续作为输入。当前运行见[RotRef minimal v1](../rotref_minimal_v1/README.md)及其[冻结协议](../rotref_minimal_v1/protocol.json)。
 主比较只包含A0原版八角度旋转与A1关闭旋转。它们共享query、reference IDs、PCA mask与评分方式。本轮没有真实模型forward、特征提取、检测指标或算法有效性结论。
 
 ## 资产与数据
