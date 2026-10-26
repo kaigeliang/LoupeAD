@@ -22,6 +22,17 @@ def save(path,value):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('x') as f:json.dump(value,f,indent=2,allow_nan=False);f.write('\n')
 
+def transform(ac,ad,parameters):
+    """Apply the frozen D039 scalar normalization and E_mean fusion."""
+    from research.course.p3_readout import scores
+    from research.course.p3_crossmodel import align,fuse
+    aligned={}
+    for name,row in (('AC',ac),('AD',ad)):
+        base,_,_=scores(row['global_score'],row['local_max'],row['top1'],parameters['experts'][name]['fit'])
+        aligned[name]=align(base['P'],parameters['experts'][name]['alignment'])
+    result=fuse(aligned['AC'],aligned['AD'])
+    return {name:float(value) for name,value in result.items()}
+
 def main(base, run_dir, score_source, preflight, protocol, cpu_preflight_only=False):
     import cv2, torch
     from PIL import Image
@@ -39,7 +50,6 @@ def main(base, run_dir, score_source, preflight, protocol, cpu_preflight_only=Fa
     sys.path.insert(0,str(base))
     import scripts.course.run_p3_af as af
     from research.course import models
-    from scripts.ea_calibration.common import transform
     af.WORK=run_dir; af.RUN=run_dir; af.OUT=run_dir
     af.source_rgb=lambda image:models.rgb(image,size=448)
     af.check();models.verify_sources()
