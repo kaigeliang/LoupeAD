@@ -1,0 +1,134 @@
+{
+  "status": "POSTHOC_OPERATING_DIAGNOSIS_NO_RULE_CHANGES",
+  "coverage": {
+    "HI_ALIGN_3": {
+      "normal": {
+        "eligible_HF_alarms": 244,
+        "vetoed": 64
+      },
+      "anomaly": {
+        "eligible_HF_alarms": 6104,
+        "vetoed": 221
+      }
+    },
+    "LO_ALIGN_3": {
+      "normal": {
+        "eligible_HF_alarms": 244,
+        "vetoed": 60
+      },
+      "anomaly": {
+        "eligible_HF_alarms": 6104,
+        "vetoed": 205
+      }
+    },
+    "HI_FIXED_3": {
+      "normal": {
+        "eligible_HF_alarms": 244,
+        "vetoed": 59
+      },
+      "anomaly": {
+        "eligible_HF_alarms": 6104,
+        "vetoed": 229
+      }
+    },
+    "HI_ALIGN_1": {
+      "normal": {
+        "eligible_HF_alarms": 244,
+        "vetoed": 60
+      },
+      "anomaly": {
+        "eligible_HF_alarms": 6104,
+        "vetoed": 195
+      }
+    },
+    "HI_SHUFFLE_3": {
+      "normal": {
+        "eligible_HF_alarms": 244,
+        "vetoed": 29
+      },
+      "anomaly": {
+        "eligible_HF_alarms": 6104,
+        "vetoed": 377
+      }
+    }
+  },
+  "main_by_class": {
+    "candle": {
+      "corrected_FP": 37,
+      "new_FN": 92,
+      "new_small_FN": 32
+    },
+    "capsules": {
+      "corrected_FP": 3,
+      "new_FN": 19,
+      "new_small_FN": 18
+    },
+    "cashew": {
+      "corrected_FP": 0,
+      "new_FN": 84,
+      "new_small_FN": 52
+    },
+    "chewinggum": {
+      "corrected_FP": 12,
+      "new_FN": 4,
+      "new_small_FN": 4
+    },
+    "fryum": {
+      "corrected_FP": 7,
+      "new_FN": 15,
+      "new_small_FN": 15
+    },
+    "pipe_fryum": {
+      "corrected_FP": 5,
+      "new_FN": 7,
+      "new_small_FN": 7
+    }
+  },
+  "calibration_acceptance_counts": {
+    "groups": 90,
+    "minimum": 13,
+    "maximum": 13,
+    "denominator": 50
+  },
+  "main_old15_losses": [
+    {
+      "class_name": "capsules",
+      "seed": "29",
+      "condition": "bright_130",
+      "image": "capsules/Data/Images/Anomaly/042.JPG",
+      "arm": "HI_ALIGN_3",
+      "change": "new_FN",
+      "has_small": "True",
+      "small_local_hits": "1",
+      "old15": "True",
+      "blob_count": "1",
+      "normality": "1.0149548032531848",
+      "threshold": "1.1244638708265255"
+    },
+    {
+      "class_name": "fryum",
+      "seed": "29",
+      "condition": "bright_130",
+      "image": "fryum/Data/Images/Anomaly/090.JPG",
+      "arm": "HI_ALIGN_3",
+      "change": "new_FN",
+      "has_small": "True",
+      "small_local_hits": "4",
+      "old15": "True",
+      "blob_count": "1",
+      "normality": "1.2510884623462903",
+      "threshold": "1.3914247182277337"
+    }
+  ],
+  "formulas": {
+    "eligible": "HF alarm AND positive blob exists",
+    "vetoed": "all positive blobs satisfy their frozen normal witness acceptance rule",
+    "classes": "count changed observations grouped by class and existing label; no fitting"
+  },
+  "sources": {
+    "research/outputs/rgb_witness_verifier_v1/prediction/predictions.jsonl.gz": "547873bef2c2f4a26c28040b48c0a69013cbf8b2b8708141dc21079a8379a50c",
+    "research/outputs/rgb_witness_verifier_v1/prediction/normal_fit_calibration.json": "987e4e556b90593253d83e272b9293c83b5b509000d1e325a4ea89542a7ea188",
+    "research/outputs/rgb_witness_verifier_v1/evaluation/changes.csv": "d7e64691b3dc425fd2dc289052cffd2341edab401bb91782afd0cf52ffa08195",
+    "research/outputs/multiscale_region_v1/results/paired_images.csv.gz": "d31b00029740be25bd5e8cf775ce2821d24ffe32ba6391bd3887c999b0f2d81f"
+  }
+}

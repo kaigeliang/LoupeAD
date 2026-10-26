@@ -1,0 +1,61 @@
+{
+  "status": "COMPLETE_CPU_VERIFIED_NO_GO",
+  "source_commit": "63ef91386316fcb830a9a1775ff6a31b3df12a38",
+  "remote_root": "/mnt/data/kaigeliang/rgb_witness_verifier_v1_20261026",
+  "remote_host": "TAI",
+  "artifacts_verified": 21,
+  "source_sha256": {
+    "scripts/research/rgb_witness_core.py": "6e585e2ce4ae6dd4bc2b3978f9b478eb0b92e2f102127f1dca20e6f70a986c2f",
+    "scripts/research/run_rgb_witness_verifier.py": "17868b257afd61fccee43b99897d067ea4a44d7d299af1b2a893f3272760ad0e",
+    "scripts/research/evaluate_rgb_witness_verifier.py": "1331e7bb139107a714f5bb13c6b21faa045c862230da735cc62be14719ccc598",
+    "scripts/research/audit_rgb_witness_pixels.py": "73bf93caaa73a59cc388362aee7d2af5b48e4c9ee865592024901b61e5d5a914"
+  },
+  "GPU_calls": 0,
+  "new_training": false,
+  "threshold_tuning": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.4.6",
+    "opencv": "4.10.0",
+    "pillow": "12.2.0"
+  },
+  "review": "Same-author vote enumeration and bounded independent numerical formula; no independent personnel review",
+  "exposure": "Existing development. Historical GT sidecar key/hash checks occurred before seal; scoring/normal calibration/decisions do not read GT. Outcome evaluation follows prediction seal.",
+  "cleanup": {
+    "removed": "Task-specific temporary transfer directory and redundant remote verification_inputs.tar.gz after extraction verification",
+    "preserved": "All frozen versions, raw RGB/gallery caches, new evidence, source and negative results; other worktrees unchanged"
+  },
+  "artifacts": {
+    "dispatch.json": "b08b8b3f464e44b89a948f94520d337691275a5f318712bb299e5077e5276075",
+    "evaluation/bootstrap.json": "aee01a54165bdb457bcb5f67b037e16a11b352aa5c1336e6f830c61cf6440aaf",
+    "evaluation/changes.csv": "d7e64691b3dc425fd2dc289052cffd2341edab401bb91782afd0cf52ffa08195",
+    "evaluation/component_changes.csv": "a0d87b07018c4d462857cd22065d8a8ba1ab19c5680107715ef0e1b6d3496a2e",
+    "evaluation/metrics.csv": "2d7ea85be46e9092026bf3b96f9c0e4570662f9bd724525bc290648b4fca14e3",
+    "evaluation/receipt.json": "3ff08161d5de81e4b842f2dcba91cc6a6bb20cacd79b51aa8d0d148caf341b9c",
+    "evaluation/summary.csv": "0bc3d39793fe9a106c62bff10a5b8a04e4df4769233cf85e91f576c7f5db38bc",
+    "evaluation_binding.json": "9c5bc9170af84f7fc859ea43fcad7e55b6e7fc8f32902c702ce138f7596c33c8",
+    "evidence/candle_normal.jsonl.gz": "bd5d1c819f79d5c52dc8ff604ec46751b6639464c97edc22452f27234bb1122e",
+    "evidence/candle_test.jsonl.gz": "534b3c058f945780461b6778d5ebb0b8045ee5d565d048e42ca1e5826e824bfc",
+    "evidence/capsules_normal.jsonl.gz": "97e99cf0e73cb21e6bf995ffa72bab02e43042557dd1eb682674ae59ba4ec8e8",
+    "evidence/capsules_test.jsonl.gz": "db9dd2ae39e2285f9c6a1e1924377a7bd3f08a3c3187cefddcb6571c61c2517a",
+    "evidence/cashew_normal.jsonl.gz": "fd47f246082da3d853845b3fe966e073b960472530d2715eb2e60d144131693b",
+    "evidence/cashew_test.jsonl.gz": "ab14442619fabe2ced8ac63235f30f4c5ca0f42f5c0b12189302d04c32a80045",
+    "evidence/chewinggum_normal.jsonl.gz": "fe9244d50a10d1cb62d644c9e530d2c0ad4d80b37b49a253e3815ff548c1fa7f",
+    "evidence/chewinggum_test.jsonl.gz": "6c3c3fd3570f0179edb8da87eface0e2016780ab634e965eb8188ba5c42c2327",
+    "evidence/fryum_normal.jsonl.gz": "a234374e6ce22884528645846c0ad500fc0dd2f7bee9b0d0473bd3784c6bb2ed",
+    "evidence/fryum_test.jsonl.gz": "860f8a1b0bfb28cbcfb99077a532f5d485b50bf1a1fc3cc3df3cef94b8ee257a",
+    "evidence/normal_preflight.json": "45a17c97512758de8fcad3c3e0c5982dc88a94e7190bf90de61f15b7f165d92e",
+    "evidence/pipe_fryum_normal.jsonl.gz": "5389f076b2ac1982b606782b417f72406dd5d98d704b575fe0fa42755db861ef",
+    "evidence/pipe_fryum_test.jsonl.gz": "6f5153881bb3de30bc4bf6222ee55a706f0f2e867ca5b66555ad7c36c259ce04",
+    "evidence/receipt.json": "f5251d8248a4fd6f41522a4a0e68205b16489e99b7f460c06bba656b4ceb1f5d",
+    "evidence/synthetic_checks.json": "ca8192e933e3394970c4410f11878dadff876ea0fa99c6733ef65241dd21a502",
+    "operating_diagnosis.json": "0067ebd2ceac7a80e61f4c109b2c067d268e1be21016429695748b61bafee9d6",
+    "pixel_audit.json": "24677d58f6c2678224245aed96e8f2dbae6eca5323969820bf66194449bb26fb",
+    "prediction/normal_fit_calibration.json": "987e4e556b90593253d83e272b9293c83b5b509000d1e325a4ea89542a7ea188",
+    "prediction/predictions.jsonl.gz": "547873bef2c2f4a26c28040b48c0a69013cbf8b2b8708141dc21079a8379a50c",
+    "prediction/receipt.json": "315e33370a0a17e94e86c8a9e25232ee5d6a02ffbe13c5e0be4c5b6b1362b97c",
+    "protocol.json": "1d71b69473a2d2d1ed404452068ece64478ba683952a6d5997401ebe91bf8e2f",
+    "request.json.gz": "b5ec1e2b861745983837bd73e7b85b6608915b860c3dc44e526be76687dcc5c4",
+    "run.log": "adf22142ab00715124d3eb1e44c9de500e8e8e51302c4de49d5f44debbc53a9f"
+  }
+}

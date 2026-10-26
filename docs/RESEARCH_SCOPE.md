@@ -699,6 +699,25 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 复现顺序：[`run_rgb_witness_verifier.py`](../scripts/research/run_rgb_witness_verifier.py) 的 `score` 接收认证RGB缓存/旧gallery/冻结请求，正常全量preflight通过后计算测试像素证据；`decide` 在证据封存后只读正常数据与HF；[`evaluate_rgb_witness_verifier.py`](../scripts/research/evaluate_rgb_witness_verifier.py) 再读取GT评价并独立枚举见证票数。所有输出必须写新目录；详细参数见各命令 `--help` 和[派发记录](../research/outputs/rgb_witness_verifier_v1/dispatch.json)。本轮为既有development资格检查，未宣称方法新颖性或独立迁移。
 
+**局部配准正常见证结果：NO_GO_REGISTERED_NORMAL_WITNESS。** [像素证据](../research/outputs/rgb_witness_verifier_v1/evidence/receipt.json)、[决策封存](../research/outputs/rgb_witness_verifier_v1/prediction/receipt.json)、[完整评价](../research/outputs/rgb_witness_verifier_v1/evaluation/receipt.json)覆盖原定13478个query、11520个图像观测和六臂/432个指标单元。全部完成，用时1058.77秒、峰值388.79MiB RSS，0GPU/encoder；规则未更改。
+
+| 臂 | FP | FN | 新small图像FN | 丢失旧small组件hit |
+|---|---:|---:|---:|---:|
+| HF | 407 | 908 | 0 | 0 |
+| HI_ALIGN_3（主候选） | 343 | 1129 | 128 | 151 |
+| LO_ALIGN_3 | 347 | 1113 | 126 | 152 |
+| HI_FIXED_3 | 348 | 1137 | 137 | 149 |
+| HI_ALIGN_1 | 347 | 1103 | 109 | 95 |
+| HI_SHUFFLE_3 | 378 | 1285 | 197 | 310 |
+
+主候选减少64次误报（407的15.72%），macro FPR从9.6111%降至8.3611%，变化-1.25pp、原图配对bootstrap95%区间[-1.9676,-0.6481]pp，误报收益门通过；但新增221次FN，macro Recall87.3889%→84.3194%，变化-3.0694pp、95%区间[-4.0281,-2.1667]pp。128次新small FN涉及37张原图，旧small门控hit11306→11155，原15次难例再次丢失2次（capsules异常042/bright/seed29、fryum异常090/bright/seed29）。计数单位是跨seed/condition的观测，不是128张独立图像。
+
+[覆盖与逐类诊断](../research/outputs/rgb_witness_verifier_v1/operating_diagnosis.json)：6699次原报警中6348次有阳性blob可审，含244次FP和6104次真阳性；主方法分别撤销64/244和221/6104。总285次撤警中64次为正确撤警，其余为真实缺陷误撤。5051次无blob观测在全部五个新臂上保持HF决策，没有旧融合的重校准连带变化。正常校准90组均恰好13/50被接受，没有ties扩张；但正常样本上的兼容不能约束缺陷误撤。candle与cashew分别新增92/84次FN，cashew没有纠正任何FP，因此不是仅capsules异常或旧15次过拟合才能解释。
+
+**对机制的限定结论。** 与中心打乱相比，正确配对同时减少FP/FN，说明局部配对确实包含有用信息；但该证据仍不足以支持安全撤警。相对低分辨率，896视图只净少4次FP而多16次FN；相对不配准，配准净少5次FP/8次FN但small组件hit反而多丢2次，不能用总体改善替代小缺陷保护。三样本支持相对单样本支持净少4次FP但多26次FN；由于各臂各自按相同正常接受比例校准，“三票”不自动对应更严格的最终操作点。以上仅为冻结单操作点的消融，不能推断完整ROC支配。主臂未被某个简单对照同时在FP/FN上支配，但三项召回/小缺陷保护门均失败，停止本版本，不扫阈值或切换赢家。
+
+**数值核验与边界。** 评价器用独立见证票数枚举复核57600项新决策，HF精确重放407/908；[像素审核](../research/outputs/rgb_witness_verifier_v1/pixel_audit.json)在事先固定的每类首个正常/测试query上重算480个残差，最大误差5.15e-14。24次真实配准各直接枚举225位移，最优位移全部一致；合成检查验证中心内容不影响上下文位移/亮度拟合。这是同作者第二公式及有界像素抽查，不是独立人审或全量像素重算。旧GT侧车身份在预测完成前做过只读键/哈希检查，指标与错误变化在预测封存后计算；本轮从不声称未见数据盲验。未发现实现错误可解释损失；结论限于当前RGB表征、局部几何和正常拟合/校准规则，不证明所有学习式局部验证都无效，也没有建立可继续大规模训练的有效方法。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束
