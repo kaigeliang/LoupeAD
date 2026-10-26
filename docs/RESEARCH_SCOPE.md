@@ -718,6 +718,12 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **数值核验与边界。** 评价器用独立见证票数枚举复核57600项新决策，HF精确重放407/908；[像素审核](../research/outputs/rgb_witness_verifier_v1/pixel_audit.json)在事先固定的每类首个正常/测试query上重算480个残差，最大误差5.15e-14。24次真实配准各直接枚举225位移，最优位移全部一致；合成检查验证中心内容不影响上下文位移/亮度拟合。这是同作者第二公式及有界像素抽查，不是独立人审或全量像素重算。旧GT侧车身份在预测完成前做过只读键/哈希检查，指标与错误变化在预测封存后计算；本轮从不声称未见数据盲验。未发现实现错误可解释损失；结论限于当前RGB表征、局部几何和正常拟合/校准规则，不证明所有学习式局部验证都无效，也没有建立可继续大规模训练的有效方法。
 
+**现有缓存的信息诊断：先区分读出能力与表征信息（OUR_HYPOTHESIS）。** 上述RGB撤警版本停止后，另冻[标签辅助探针协议](../research/outputs/cached_information_probe_v1/protocol.json)：960张旧development原图/11520观测，42项无GT输入，比较HF分数2维、加入热图区域/盲峰值描述21维、再加正常配准RGB见证摘要42维。固定线性logistic与浅层ExtraTrees，以及整原图标签打乱对照；不增加encoder/GPU，不改旧报警器。它直接使用真实development异常标签训练，**不是normal-only方法成绩、不是严格能力上界、也不是独立确认**。
+
+每张原图的全部3seed×4condition必须同fold，固定五折分组与整物品类留出（LOCO）；不将路径、类别名、condition、seed、GT大小、命中/错误标签作为输入。拟合scaler只读训练fold，目标类别原有正常校准仍属于已用预算，近重复/生产来源分组未认证。预处理和分组[CPU检查](../research/outputs/cached_information_probe_v1/preflight.json)已通过；具体运行状态见TASKPLAN。主问题为LOCO中TREE_ALL相对TREE_MAP的small-vs-normal AUROC增益，要求≥1pp且原图配对bootstrap95%下界>0，低FPR标准化pAUROC增益≥1pp、无类别small AUC下降超过2pp；只是信息资格门，不能替代先前误报/小缺陷保护门。排序指标之外还报告以测试正常图95%经验rank作阈值的**oracle曲线诊断**，不作为可部署操作点或重新调试旧阈值。全部77次固定小模型拟合限CPU10分钟，不按结果换特征/参数/主比较。
+
+**相关工作重叠检查。** [来源与实际阅读范围](../research/outputs/cached_information_probe_v1/literature.json)记录六项primary sources。SimpleNet（CVPR2023）已有feature adapter和合成异常判别器；DeSTSeg（CVPR2023）已有合成异常约束与学习式融合；ReConPatch（WACV2024）已有正常特征的对比度量适配；ResAD/ResAD++已有跨类残差学习，因此“增加分类头/adapter”不能单独构成创新。[HNQ-GAD（CVPR2026）](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)官方索引摘要更直接指出细微缺陷可产生低残差、正常变化可产生高残差，提出残差引导的实例正常性学习。当前只核对摘要和元数据，直读返回403，全文/代码/具体监督预算尚未核验，不能声称与作者方法已完成实证区别。我们的负结果与这个问题相符，但不是首次发现。探针首先判断已有标量信息是否值得继续建模；任何后续新方法需另有可检验机制和未用于选择的数据验证。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束

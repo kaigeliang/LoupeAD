@@ -4,6 +4,8 @@
 
 当前追加：局部配准正常见证六臂完整CPU资格检查已完成 `NO_GO_REGISTERED_NORMAL_WITNESS`：FP407→343，但FN908→1129，新增128次small图像FN（37原图）/丢失151次small组件hit；原15次损失2次。57600项决策与有界480残差/24次穷举配准复核通过。0GPU，原HF阈值不变；停止该版本、不调阈值或扩大训练。唯一说明仍为研究路线§5.2.7。
 
+当前探索：`cached_information_probe_v1` 已冻结42维特征、原图分组五折/整类留出和固定轻量学习器，CPU preflight通过，77次CPU诊断拟合运行中。明确使用旧development真实标签，不是normal-only新方法成绩；无GPU/encoder或阈值扫参。
+
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |

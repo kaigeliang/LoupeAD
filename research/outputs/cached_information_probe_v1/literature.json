@@ -1,0 +1,56 @@
+{
+  "status": "TARGETED_PRIMARY_SOURCE_OVERLAP_CHECK",
+  "retrieval_date": "2026-10-26",
+  "claim_type": "AUTHOR_DESCRIPTION_NOT_REPRODUCTION",
+  "items": [
+    {
+      "title": "SimpleNet: A Simple Network for Image Anomaly Detection and Localization",
+      "venue": "CVPR 2023",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Liu_SimpleNet_A_Simple_Network_for_Image_Anomaly_Detection_and_Localization_CVPR_2023_paper.html",
+      "read_scope": "Official abstract and bibliographic metadata only",
+      "claim": "Feature adapter, Gaussian synthetic anomaly features and binary discriminator already constitute an established approach.",
+      "relation": "Adding a classifier or adapter alone is not our novelty."
+    },
+    {
+      "title": "DeSTSeg: Segmentation Guided Denoising Student-Teacher for Anomaly Detection",
+      "venue": "CVPR 2023",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Zhang_DeSTSeg_Segmentation_Guided_Denoising_Student-Teacher_for_Anomaly_Detection_CVPR_2023_paper.pdf",
+      "read_scope": "Retrieved abstract and introduction p3914; no full-paper or figure review",
+      "claim": "Synthetic corruption constrains a denoising student and provides supervision for feature fusion.",
+      "relation": "Lack of explicit abnormal constraints is an existing concern, not a new theoretical discovery here."
+    },
+    {
+      "title": "ReConPatch: Contrastive Patch Representation Learning for Industrial Anomaly Detection",
+      "venue": "WACV 2024",
+      "url": "https://openaccess.thecvf.com/content/WACV2024/papers/Hyun_ReConPatch_Contrastive_Patch_Representation_Learning_for_Industrial_Anomaly_Detection_WACV_2024_paper.pdf",
+      "read_scope": "Retrieved sections2,3,3.1 p2053; no complete reproduction",
+      "claim": "Learns target-oriented patch representation via contextual pseudo-similarities and contrastive metric learning.",
+      "relation": "Metric learning and normal-feature adaptation already exist; full embeddings differ from our cached scalar probe."
+    },
+    {
+      "title": "ResAD++: Towards Class Agnostic Anomaly Detection via Residual Feature Learning",
+      "venue": "arXiv:2509.23741",
+      "url": "https://arxiv.org/abs/2509.23741",
+      "read_scope": "Abstract page only, first submission 2025-09-28",
+      "claim": "Class-agnostic residual feature learning is an established research direction.",
+      "relation": "A generalizable residual head is not itself a distinct proposed contribution."
+    },
+    {
+      "title": "Hunting Normality from Query Sample via Residual Learning for Generalist Anomaly Detection",
+      "venue": "CVPR 2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html",
+      "read_scope": "Official CVF indexed abstract and metadata; subsequent direct open returned403, full paper and code NOT_VERIFIED",
+      "claim": "Abstract explicitly describes subtle-defect low residual and diverse-normal high residual; uses residual-guided instance normality learning.",
+      "relation": "Direct overlap with our observed failure; phenomenon alone cannot be claimed novel. Exact method, supervision and comparisons need full-paper verification."
+    },
+    {
+      "title": "Catching Both Gray and Black Swans: Open-Set Supervised Anomaly Detection",
+      "venue": "CVPR 2022",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Ding_Catching_Both_Gray_and_Black_Swans_Open-Set_Supervised_Anomaly_Detection_CVPR_2022_paper.pdf",
+      "read_scope": "Retrieved abstract and introduction p7388; no figure inspection or full review",
+      "claim": "Known anomaly supervision can overfit seen anomaly types; open-set detection explicitly studies generalization beyond them.",
+      "relation": "Our labeled probe requires heldout-original and heldout-class checks; object-class transfer is not equivalent to unseen defect-type transfer."
+    }
+  ],
+  "novel_method_claim": false
+}
