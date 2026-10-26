@@ -1,6 +1,6 @@
 # PhotoMaxCal-v1：parity gate stop
 
-**状态：`STOPPED_PARITY_FAIL / CANDIDATE_EFFECT_NOT_EVALUATED`.** 本轮只完成正常阈值图的特征/分数采集与 clean-score parity 检查。54个 clean parity checks（18张图×3 seeds）中，最大 E_mean 绝对差为 `4.281144053874808e-6`，超过冻结门槛 `1e-6`。按协议在重算阈值、评估测试条件或访问GT前停止。这个执行门槛失败不等于 PhotoMaxCal 方法效果为NO_GO；方法效果没有被测量。
+**状态：`STOPPED_PARITY_FAIL / CANDIDATE_EFFECT_NOT_EVALUATED`.** 本结果通过 [Draft PR #26](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/26) 交付到 `dev`。 本轮只完成正常阈值图的特征/分数采集与 clean-score parity 检查。54个 clean parity checks（18张图×3 seeds）中，最大 E_mean 绝对差为 `4.281144053874808e-6`，超过冻结门槛 `1e-6`。按协议在重算阈值、评估测试条件或访问GT前停止。这个执行门槛失败不等于 PhotoMaxCal 方法效果为NO_GO；方法效果没有被测量。
 
 首个 GPU 尝试在任何 encoder forward 前因旧 common448 feature cache 缺失而退出。隔离重跑补上等价在线特征构造，完成 568 个 common448 reference-bank forwards、618 个 DINO query forwards和618个 AC forwards。随后发现 runner 的最终断言把18张 parity images错当成18条 seed-expanded rows；CPU-only审计确认正确是54条，并重现 parity 门槛失败。原始运行日志和所有中间标量均保留；没有重复GPU前向。远端bank 18/18 SHA-256回核通过；shared A6000 run 总时长约216秒，结束后显存恢复到360MiB used/48,191MiB free、0% utilization（仍有1个共享compute process）；[资源收尾快照](remote_retry01/resource_end.json)已保存。
 
