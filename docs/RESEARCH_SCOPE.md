@@ -555,7 +555,7 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 [第二公式审核](../research/outputs/multiscale_region_v1/calibration_audit.json)不导入producer/core，用排序线性插值重新计算正常拟合与校准：9756项标量差最大0、9000项校准决策相同；另核对singleton/空间置换不变性、连续窗口不超过同数量全局top-k及矩形范围。它没有重新读取远端rawmaps，也不是独立人员审阅。[审核器](../scripts/research/audit_region_scan_preflight.py)可复用，人员复核仍PENDING。
 
-**复用结论与剩余工作。** 资格实验需要的完整热图在TAI已验真，不需要新Hi/Lo导出、编码、训练或GPU；本地只保留小型normal读出、校准表、置换与审计。原评价mask/index本轮仅stat确认存在，完整测试评价前仍须重验旧GT侧车绑定。远端本轮`/mnt/data/kaigeliang/multiscale_region_preflight_20261026_154c47b/`保存冻结源码、原日志及结果，原crop6根只读。预检173秒按13320/1800粗线性外推约21.3分钟，包含整库哈希和额外oracle，**不是完整预测实测**；后续CPU全量评分可先按1线程、60分钟/2GiB RSS硬预算设计，需按块读取/释放mmap页面避免整组测试页驻留。本轮不实现或启动测试predict/evaluate，人员复核、完整评分封存和GT评价均未完成，不能称方法GO。[准备交付回执](../research/outputs/multiscale_region_v1/preparation_receipt.json)集中记录来源、资源和边界。
+**复用结论与剩余工作。** 资格实验需要的完整热图在TAI已验真，不需要新Hi/Lo导出、编码、训练或GPU；本地只保留小型normal读出、校准表、置换与审计。原评价mask/index本轮仅stat确认存在，完整测试评价前仍须重验旧GT侧车绑定。远端本轮`/mnt/data/kaigeliang/multiscale_region_preflight_20261026_154c47b/`保存冻结源码、原日志及结果，原crop6根只读。预检173秒按13320/1800粗线性外推约21.3分钟，包含整库哈希和额外oracle，**不是完整预测实测**；后续CPU全量评分可先按1线程、60分钟/2GiB RSS硬预算设计，需按块读取/释放mmap页面避免整组测试页驻留。预检阶段未实现或启动测试predict/evaluate，当时人员复核、完整评分封存和GT评价均未完成，不能称方法GO。[准备交付回执](../research/outputs/multiscale_region_v1/preparation_receipt.json)集中记录来源、资源和边界。
 
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
@@ -681,3 +681,5 @@ G1/G2属于机制证据，G3属于系统替换判断，G4属于泛化；三个�
 首轮可行性阶段建议按约两周的工作量规划，属于排期建议，不是 GPU 授权或成功承诺；实际排期与剩余任务只更新TASKPLAN。所有阶段复用现有证据入口，新的CPU审计只保存脚本和机器回执，不另建同义计划/总结文档。
 
 **完整CPU执行授权与复核（2026-10-26）。** 用户随后授权复核后完成10臂预测与评价，禁止GPU。原机器协议及核心字节保持，新增[执行清单](../research/outputs/multiscale_region_v1/execution/execution.json)和[复核回执](../research/outputs/multiscale_region_v1/execution/review.json)记录阶段授权与源码绑定。18项合成测试通过；这是同作者代码/第二公式审阅，不能冒充独立人员复核。补充明确：bootstrap按原图clean GT分正常/含小缺陷/其他异常三层，每次重采样保留全部seed与condition；每条件指标仍用对应变换GT。旧64图诊断覆盖其全部条件/seed。简单对照相等不构成机制增益。预测按单条raw记录读取，1线程、60分钟/2GiB；评价1线程、30分钟/2GiB。先封存全部115200测试分数，再读取GT评价；沿用18000正常分数，合计133200臂分数。不使用GT重新拟合、扫参或变更失败门槛。
+
+**执行受阻，未产生完整效果结论。** 执行版本`96efa6a`已在本机与kgliang-server各通过18项测试，TAI在上传前SSH断连，本机HKUST-VPN服务出现登录失败且1080未监听。kgliang镜像根回执一致，但实际只部分复制完整：逐组认证在candle_s17完成800条/8000臂分数后，发现candle_s29的score_receipt缺失并停止；后续全目录盘点发现66个文件缺失、4个已存在文件大小不符。[失败记录](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/failure.json)、[日志](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/prediction.log)及[镜像盘点](../research/outputs/multiscale_region_v1/failed_attempt_kgliang/mirror_inventory.json)保留。**完整115200测试分数没有封存，GT评价未运行；不能据800条部分预测判断是否减少误报或保住召回。** 已向用户请求恢复VPN。恢复完整缓存后先核齐全库，再在新目录继续同一冻结执行版本；不自动修改科学参数或接受缺组评价。独立人员科学审查仍未完成。

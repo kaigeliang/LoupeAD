@@ -1,0 +1,16 @@
+{"group": "candle_s17", "observations": 800, "seconds": 45.232049115991686}
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/runs/multiscale_region_full_20261026_96efa6a/source/run_region_scan.py", line 109, in <module>
+    x=a.parse_args();run(x.root,x.bundle,x.output)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/runs/multiscale_region_full_20261026_96efa6a/source/run_region_scan.py", line 53, in run
+    raw,lookup,old,parameters,checked=authenticate_group(root,name,parent,p,manifest,guard)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/runs/multiscale_region_full_20261026_96efa6a/source/preflight_region_scan.py", line 61, in authenticate_group
+    receipt_path = safe(root, binding['receipt'])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/runs/multiscale_region_full_20261026_96efa6a/source/preflight_region_scan.py", line 49, in safe
+    r.require(p.is_relative_to(root.resolve()) and p.is_file(), 'missing or escaping cache path: '+name)
+  File "/data/disk1/home/kgliang033/runs/multiscale_region_full_20261026_96efa6a/source/region_scan.py", line 16, in require
+    raise ValueError(message)
+ValueError: missing or escaping cache path: groups/candle_s29/score_receipt.json

@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-文档更新：2026-10-26。多尺度区域资格实验进入用户授权的完整10臂CPU预测/评价准备：冻结核心、正常预检与第二公式审核保留，完整runner/evaluator已完成同作者代码复核和18项合成回归。执行清单在真实新测试评分前封存；尚无效果结果，不启动GPU。独立人员科学验收仍未完成。此前ContextNormal零变化NO_GO与其他历史结论保持。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-26。多尺度区域10臂CPU runner/evaluator已冻结为96efa6a，本机与kgliang-server各18项测试通过。TAI连接中断；kgliang历史镜像不完整，预测在800/11520条后因缺组回执停止，失败证据保留，未封存完整分数、未评价，无GPU。等待恢复TAI可达性后继续同一固定方案；不能报告方法收益。此前ContextNormal零变化NO_GO与其他历史结论保持。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 多尺度区域检验 / 本线程 | CPU_EXECUTION_READY / NOT_EVALUATED；10臂，禁止GPU；同作者复核与18项测试通过 | [唯一入口：研究路线§5.2.7](docs/RESEARCH_SCOPE.md#527-多尺度区域检验资格协议与-cpu-准备)。先封存115200个测试分数，再评价误报/小缺陷保护和机制门槛；原64图仅诊断，完整矩阵为主 |
+| 多尺度区域检验 / 本线程 | BLOCKED_CACHE_ACCESS / NOT_EVALUATED；完整缓存TAI暂不可达，镜像不完整；禁止GPU | [唯一入口：研究路线§5.2.7](docs/RESEARCH_SCOPE.md#527-多尺度区域检验资格协议与-cpu-准备)。800条部分预测后安全停止，无完整score seal；保留失败日志。恢复TAI后先核齐全库，用冻结96efa6a在新输出目录执行，不改参数、不用部分数据评价 |
 | 正常结构与缺陷上下文 / 本线程，独立agent复核 | EVALUATED_POST_SEAL / NO_GO：三新臂输出均等于HF，0误报减少、0新增漏检；独立结果验收通过 | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：实际检索336个query条件/19942cells；6699原报警仅815满足几何条件，407 FP中仅48可处理且全部candle；没有任何报警满足全部witness支持。当前v1收尾；不调阈值、不扩矩阵，后续仅另立有依据的新方案 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
@@ -40,7 +40,7 @@
 | 分支 | 用途与下一步 |
 |---|---|
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
-| `research/multiscale-region-qualification` | 本轮10臂协议、CPU预检和校准复算；基于本线程`d3f6db2`，源码冻结`154c47b`；未合并dev、未改旧PR #18，完整测试效果NOT_EVALUATED |
+| `research/multiscale-region-qualification` | 本轮10臂协议/预检`154c47b`、完整CPU执行源码`96efa6a`；未合并dev、未改旧PR #18，TAI断连/镜像缺失导致全量未完成，效果NOT_EVALUATED |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
