@@ -659,6 +659,19 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **验证与退出。** [正常CPU预检](../research/outputs/rgb_context_probe_v1/scores/preflight.json)通过中心遮挡不泄漏、边缘处理、同图排除、不同原图witness及直接距离检查。[33个blob数值复核](../research/outputs/rgb_context_probe_v1/numeric_audit.json)覆盖六类首尾样本、正常样本和全部15次旧损失；独立块均值计算误差≤1.53e-5，float64直接距离与残差重算误差≤7.67e-7。[第二公式汇总审核](../research/outputs/rgb_context_probe_v1/aggregation_audit.json)复核37480项配对比例、672项汇总。以上是同作者CPU审核，不冒充独立人审。没有发现主要计算错误；当前RGB上下文遮挡方案按冻结规则停止，不据负结果改尺度、邻居数、归一化或阈值。保留所有源代码、正常图库、分数和局限；旧REGION/ContextNormal的NO_GO保持，后续如研究RGB残差的互补性需另冻联合规则、全体保护目标和新的正常对照覆盖。
 
+**RGB辅助HF的完整报警资格实验（2026-10-26）。** 用户授权继续检验互补性后，另冻[单次六臂协议](../research/outputs/rgb_hf_aux_v1/protocol.json)，不修改上述RGB残差或REGION失败版本。主候选WEAK_FULL使用较简单的FULL_RESID，不把已失败的“遮挡中心”重新标为主贡献。六臂为HF、WEAK_FULL、GLOBAL_FULL、WEAK_CTX、WEAK_SHUFFLED、WEAK_ZERO；无GT拟合、无组合权重搜索。
+
+原RGB热点库只有41/900正常拟合观测和18/900正常阈值观测有阳性热点，不能据此估计完整正常RGB分布。[正常补齐器](../scripts/research/extend_rgb_normal_peaks.py)利用已封存singleton峰值坐标，对全部900+900正常观测计算RGB残差；已有阳性blob沿用旧峰值坐标以保持重放。复用每类50图正常图库，fit查询排除自身原图，只读取600张正常RGB，不重读32GB maps、不重新编码或读取GT。fit/cal角色保持分离；test仍复用旧阳性blob分数。
+
+公式在新融合拟合/预测前冻结：每class/seed由50张normal-fit HF分数确定`a=quantile(.98)`、`s=IQR`，令`u=(HF-a)/s`；RGB残差用同50张完整正常峰值分数的median/IQR得到`z`。仅当有旧HF阳性blob且`|u|≤1`时，WEAK_FULL令`g=(u+tanh(z_FULL))/2`，否则`g=u`。每臂用另50张clean normal-threshold的rank49、strict `>`形成一次阈值，跨四条件不变。任何IQR退化即停止，不补floor或换规则。
+
+- 弱区间修正后仍落在[-1,1]内，因此rank49重校准不能改变区间外观测的HF决策；完整预测逐条核验该性质。**这不保证区间内的小缺陷安全**，仍须完整保护门槛。
+- 5051个无阳性blob测试观测显式回退`u`，这是分数回退；重校准仍可能改变区间内报警，需单列计数，不能称为无条件决策回退。
+- WEAK_ZERO仅把同一弱区间分数改成`u/2`，检查压缩/热点选择本身的作用。GLOBAL_FULL对所有有热点观测应用同一融合，去掉弱区间限制。WEAK_CTX与WEAK_SHUFFLED检查旧上下文配对；SHUFFLED仅是CTX的严格配对消融，与FULL相比还存在检索选择器差异。
+- 使用全部11520测试观测和原像素mask，评价完整FP/FN、small-containing/only-small召回、原small组件的图像门控命中及原15次保护；原15次本来已被HF报警，不能记为新挽救HF漏检。主门槛保持macro FPR至少下降1pp且原图分层bootstrap95%上界<0、总体召回不下降、零新增small图像FN/零原small组件hit损失、逐类条件保护，并要求优于无RGB/打乱对照；失败不自动换赢家。
+
+[预测器](../scripts/research/run_rgb_hf_aux.py)只读正常拟合/阈值、旧HF与RGB分数，封存后由[评价器](../scripts/research/evaluate_rgb_hf_aux.py)读取GT侧车。2 CPU线程，正常补齐上限10分钟/2GiB RSS，零GPU/encoder。此为旧development上的正常数据构建规则，历史校准复用不支持新的形式化风险保证；当前状态以TASKPLAN与本版本回执为准。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束

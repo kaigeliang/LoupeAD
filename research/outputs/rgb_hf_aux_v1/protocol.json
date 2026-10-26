@@ -1,0 +1,86 @@
+{
+  "version": "RGB_HF_NORMAL_ONLY_WEAK_BAND_V1",
+  "state": "FROZEN_BEFORE_FUSION_FIT_OR_TEST_DECISIONS",
+  "hypothesis": "RGB center residual may be useful as bounded auxiliary evidence for weak HF scores while strong HF decisions stay fixed.",
+  "main": "WEAK_FULL",
+  "arms": [
+    "HF",
+    "WEAK_FULL",
+    "GLOBAL_FULL",
+    "WEAK_CTX",
+    "WEAK_SHUFFLED",
+    "WEAK_ZERO"
+  ],
+  "source_sha256": {
+    "extend_rgb_normal_peaks.py": "c63013be8713d3794ec8a6e28373288b1409a8b322b8bdcfa3c17c99610ec66f",
+    "run_rgb_hf_aux.py": "bc5266ca9ec2d92536818b55b29ab6bee4dfbbad30847db379dd066c4760664a"
+  },
+  "input_sha256": {
+    "research/outputs/local_response_diagnosis_v1/map_extract/images.json.gz": "3c6abc3779b9c652fd6366921dcf45a58cdb34a5d5ac00ce3bd3c3b17a286123",
+    "research/outputs/local_response_diagnosis_v1/map_extract/blobs.json.gz": "8ff3dc09b16d1c662c2305b8c6654b5b69c37b73bbc2c5b538a6f146444e01a8",
+    "research/outputs/local_response_diagnosis_v1/map_extract/receipt.json": "6ef35b889eb19e6ee63bc2e3c126533032cd70efa46724cd0bb5431443816753",
+    "research/outputs/rgb_context_probe_v1/scores/receipt.json": "6c97951b3f78858387a3a45beee591b210f8a37d5f25edbb85246a81ba0091f5",
+    "research/outputs/multiscale_region_v1/cpu_preflight/normal_readouts.json.gz": "341afe8dcec8a107755b7f10c1979c75bb44b33f3c69983f05f5c00fb8140fa1",
+    "research/outputs/multiscale_region_v1/cpu_preflight/normal_calibration.json": "ea06052071ce5aa7cb2425cb5adfddf187b5b8d6de0b7d8e19cd943fb0aacd1f",
+    "research/outputs/multiscale_region_v1/prediction/predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd"
+  },
+  "normal_request_sha256": "072df27c83e2a7af79f3d11ed5a8fb3804b3431a50b8e11bbc94a986d7a4a436",
+  "input_scope": "6 old development classes, K4, seeds17/29/43, four conditions, all11520 test observations; existing frozen HF and RGB gallery, no new test RGB scoring.",
+  "normal_extension": "Complete900 normal_fit +900 normal_threshold peak RGB observations at cached singleton max coordinates; existing positive top-blob coordinates retained for replay. Same50 fit RGB gallery, self-image excluded on fit queries. Only600 normal originals, no GT/test RGB needed.",
+  "calibration": {
+    "fit_images_per_class_seed": 50,
+    "threshold_images": 50,
+    "rank": 49,
+    "comparison": "strict >",
+    "across_conditions": "One clean threshold/class/seed reused unchanged across all4 conditions",
+    "risk_claim": "None: old development/calibration reuse and fixed historical hotspot selection do not establish fresh split-conformal guarantees."
+  },
+  "formula": {
+    "HF_scale": "IQR of50 normal-fit HF scores; fail if degenerate, do not floor or switch.",
+    "anchor": "linear0.98 quantile of50 normal-fit HF scores",
+    "u": "(HF-anchor)/HF_fit_IQR",
+    "RGB_z": "(residual-fit_median)/fit_IQR, independently for FULL/CTX/SHUFFLED, using all50 normal peak residuals, no anomaly labels.",
+    "eligibility": "Cached HF-positive blob exists AND abs(u)<=1; top blob by highest peak, lower blob ID tie.",
+    "WEAK": "If eligible, g=(u+tanh(z_RGB))/2; otherwise g=u.",
+    "WEAK_ZERO": "Same eligibility, g=u/2; controls for score compression and hotspot selection without RGB.",
+    "GLOBAL_FULL": "If a positive blob exists, g=(u+tanh(z_FULL))/2 regardless of abs(u); otherwise g=u.",
+    "missing": "Explicit score fallback to u for5051 no-blob test observations. Recalibration can still change decisions inside weak band; quantify this, do not claim decision fallback.",
+    "strong_preservation": "All modified WEAK scores stay inside[-1,1]. Rank49 recalibration cannot change any outside-band decision relative to original HF (subject to exact baseline replay); audit all four weak arms.",
+    "baseline": "HF original scores and decisions replay exactly."
+  },
+  "controls": {
+    "FULL": "Main uses simpler full-patch residual because masked context had no advantage.",
+    "WEAK_CTX": "Masked-context auxiliary comparison, not a promoted winner.",
+    "WEAK_SHUFFLED": "Pairing negative control matched to WEAK_CTX; not a pure one-factor shuffle control for WEAK_FULL.",
+    "WEAK_ZERO": "No-RGB nuisance/compression control.",
+    "GLOBAL_FULL": "Same residual transform with weak-band restriction removed."
+  },
+  "evaluation": {
+    "primary_metrics": [
+      "per class/seed/condition and macro FPR,Recall,AUROC,AP",
+      "small-containing and small-only recall",
+      "new/corrected FP/FN identities",
+      "lost/gained old HF image-gated small-component hits",
+      "original15 protected observations",
+      "no-blob and strong-band decision changes"
+    ],
+    "gate": [
+      "WEAK_FULL macro FPR-HF <=-0.01 and paired95% bootstrap upper bound<0",
+      "WEAK_FULL macro Recall-HF>=0",
+      "Zero newly missed small-containing observations and zero lost previously HF-gated small-component hits",
+      "Each class/condition seed-mean FPR increase<=0.02 and recall decrease<=0.02",
+      "Main strictly fewer FP than WEAK_ZERO and WEAK_SHUFFLED, with no lower macro recall than either; other controls reported without winner substitution"
+    ],
+    "bootstrap": "2000 class-and-label-stratified original-image bootstrap replicates, RNG20261026; original multiplicity shared across seeds/conditions, percentile95%, no observation-level resampling.",
+    "boundary": "Complete image-level decisions; original HF raw pixel masks unchanged. Any gated component benefit depends on image alarm; no new pixel localization score."
+  },
+  "stop": "Run this single frozen matrix once. Failure stops v1: no changing band width, anchor, tanh, weights, signs or thresholds based on test outcomes.",
+  "resources": {
+    "CPU_threads": 2,
+    "normal_extension_wall_seconds": 600,
+    "max_RSS_bytes": 2147483648,
+    "GPU_calls": 0,
+    "encoder_calls": 0
+  },
+  "provenance": "Old15 were already HF positives, so retaining them is protection, not rescuing HF false negatives. Entire old-six is development, no independent CVPR confirmation."
+}
