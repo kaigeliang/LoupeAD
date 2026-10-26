@@ -131,4 +131,18 @@ A负责共同规则、候选与机制对照；B负责数据协议和新增六类
 
 本条只约束本分支授权的实验资源，不改变上文十二类协议的科学门槛：本 Goal 的GPU作业仅允许部署到 `kliang-server`（kgliang033）；不使用或为本任务检查 TAI、school-server 或其他服务器GPU。运行前重新读取UUID、显存、利用率和进程快照；按仓库 `AGENTS.md` 的共享策略安排有用作业和并行度，不终止他人进程、不空转占卡，并记录共享测时。截止本条写入时，本任务未启动GPU进程。2026-10-27曾只读查询TAI（在本限制收到前）：四张卡当时100%利用率；后续不再查询。
 
-当前首候选仍处于G0审查，尚无可执行冻结协议：拟检查AnomalyDINO旋转reference组的匹配来源是否影响方向/结构敏感缺陷；候选队列、作者原文/源码与输入身份、arm公式、数据角色、指标效应量、统计与forward/时长上限尚待核验后填齐。不得将本段当作实验授权、回执或已运行结果。
+### PhotoMaxCal-v1 候选冻结（2026-10-27）
+
+状态：**G1 候选协议冻结；尚未完成 CPU preflight，也未启动新 GPU 推理。** 原“旋转 reference 归因”候选因 AnomalyDINO 作者论文/补充材料及官方代码已直接包含 rotation informed/agnostic 对照而撤出主线；不得把它写成新机制。PhotoMaxCal 是 `OUR_HYPOTHESIS`，不是新颖性或普适性主张。
+
+**问题与范围。** 对同一 E-mean detector，只用每类既有 50 张独立正常 threshold IDs，在 clean、dim_070、bright_130 三种图像上计算冻结的 E-mean 连续图像分数；不读 GT、不用异常图、不改特征、score、排序或 map。测试仍使用同一阈值评估四个既定条件。阈值是正常开发集上的 operating-point calibration，不是模型/表征改进。本轮限原六类 candle/capsules/cashew/chewinggum/fryum/pipe_fryum、K4、seeds 17/29/43；全部明确为 development，测试异常已历史暴露，不作确认集。
+
+**校准公式与臂。** 对图像 ID `i` 定义 `m_i(S)=max_{c∈S} E_mean(i,c)`。按类、seed 独立计算：`tau(S)=sort({m_i(S): i in 50 normal-threshold IDs})[49]`（一基序，严格 `score > tau` 判异常，等于阈值判正常）。五臂为：`clean_only`（S={clean}，旧阈值/复用旧分数）；`clean_dim_max`（{clean,dim_070}）；`clean_bright_max`（{clean,bright_130}）；`clean_dim_bright_max`（{clean,dim_070,bright_130}，唯一 primary）；`paired_max_shuffled_ids`（clean 原图与按类固定 SHA256 排序循环移位后的另一 ID 的 dim/bright 分数逐 ID 取最大；permutation 对所有 seed 固定，作为破坏图像配对的 negative control）。threshold IDs 是同50张，normal fit、reference bank与 test 集保持旧冻结 split，不增样本、不重选ID。clean-only 值必须与历史阈值精确一致。
+
+**预声明判据。** 唯一 primary endpoint 是 `bright_130` 正常测试图上的每类 FPR，先类内计数再六类等权 macro；唯一 primary contrast 是 `clean_dim_bright_max − clean_only`。最小有意义变化 `δ=−1.0 percentage point`（方向为FPR下降）。以同一图像配对 bootstrap 2000 次、seed `20261027`、按类内原始图像重采样并在每次重采样后先类后 macro，报告百分位95%区间；来源组缺失，明确是 image-level 区间且独立性未知。筛选支持需 macro 点估计≤−1pp、95%区间上界<0，且 clean macro recall loss≤1pp、每类×seed×condition recall loss≤2pp、任一条件 macro FPR 增幅≤2pp；各量同时列整数TP/FP/FN变化。否则记 `NO_GO` 或 `INCONCLUSIVE`，不改规则。检验只是development筛选；不做“holdout confirmation”。五臂都报告，不按结果删臂或另选 primary。
+
+**不变项与小缺陷限制。** 阈值更改不影响连续 score 排序、I-AUROC、I-AP、map及像素指标，应逐字节/数值证明其不变；不得声称排序或定位改善。当前逐图 `small-component joint TP` 所需的完整图像级 map-hit 交叉表不可用，因此本轮不把小缺陷联合保护判为通过；在取得可哈希匹配的冻结 per-image map-hit 表前，不得声称阈值臂已保护小缺陷联合检出，也不得据小组件汇总表推断图像级交集。线性亮度纠偏 NO_GO、EA203 与 JOINT203 结果保持原结论。
+
+**计算、输入与资源边界。** 复用本地冻结逐图分数 `research/outputs/course_p3_af_v1/scores.json.gz` 和 `thresholds.json`；新模型推理只覆盖同一批 threshold-normal IDs 的 dim/bright 条件。另在18张固定 clean threshold 图（每类3张，按 image ID 的 SHA256 前序选取）做 DINO/AC clean score parity。旧 reference bank 缺失时，只在独立新 runs 根下按原 K4×8-angle 与冻结 source snapshot 重建，不访问或覆盖旧 runs。执行前 CPU 核对数据身份、split 不交叠、公式、输入SHA、代码/权重SHA、forward 数和输出schema；无异常结果访问。预算硬上限：DINO 1,194 forward（600 photometric threshold + 576 bank + 18 clean parity），AC 618（600 photometric threshold + 18 parity），墙钟3600秒；2个CPU线程、每进程CUDA allocator上限20%、batch1、原精度与确定性配置。数量有变即停止并修订新版本；不以空转等待资源。GPU仅可用 kliang-server/kgliang033，本次启动时重新快照；共享运行计时标`shared`。
+
+**已知输入缺口。** 服务器旧 `course_p3_af_v1/{banks,features,predictions}` 不存在，故需从冻结源码/权重重建最小 banks；在新作业中对固定 clean parity 子集比对历史 E-mean，任何超过预注册容差 `1e-6` 的差异停止。最终阈值计算及全部测试对照需在服务器输出与冻结旧逐图分数的哈希/ID对应核对通过后才运行。六类属于已暴露 development；即使筛选通过，也只能提出另一个独立、合资格数据源的确认协议，不能将 VisA 新类别或历史暴露样本改称确认。

@@ -1,0 +1,98 @@
+{
+  "version": "PhotoMaxCal-v1",
+  "status": "FROZEN_CANDIDATE_PROTOCOL",
+  "frozen_on": "2026-10-27",
+  "scope": {
+    "classes": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "all_evidence": "development_only"
+  },
+  "score": "Existing E_mean, unchanged; calibrate image decision threshold only",
+  "normal_ids": {
+    "fit": 50,
+    "threshold": 50,
+    "per_id_conditions": [
+      "clean",
+      "dim_070",
+      "bright_130"
+    ],
+    "shared_across_seeds": true
+  },
+  "threshold": {
+    "statistic": "per_image maximum across arm conditions, then across 50 normal threshold IDs",
+    "rank_one_based": 49,
+    "decision": "score > tau is anomaly; equality is normal"
+  },
+  "arms": {
+    "clean_only": [
+      "clean"
+    ],
+    "clean_dim_max": [
+      "clean",
+      "dim_070"
+    ],
+    "clean_bright_max": [
+      "clean",
+      "bright_130"
+    ],
+    "clean_dim_bright_max": [
+      "clean",
+      "dim_070",
+      "bright_130"
+    ],
+    "paired_max_shuffled_ids": "clean scores paired with dim/bright scores from fixed SHA256-sorted circularly shifted IDs"
+  },
+  "primary": {
+    "endpoint": "macro FPR on bright_130 normal test images",
+    "contrast": "clean_dim_bright_max minus clean_only",
+    "minimum_meaningful_delta_pp": -1.0,
+    "paired_bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261027,
+    "interval": "percentile 95%, resample image IDs within class, macro after per-class FPR; source groups unknown"
+  },
+  "guards": {
+    "clean_macro_recall_loss_max_pp": 1.0,
+    "per_class_seed_condition_recall_loss_max_pp": 2.0,
+    "any_condition_macro_fpr_increase_max_pp": 2.0,
+    "small_component_joint_tp": "not validated; per-image map-hit intersections unavailable"
+  },
+  "forward_budget": {
+    "DINO": 1194,
+    "AC": 618,
+    "wall_seconds": 3600,
+    "allocator_fraction": 0.2,
+    "cpu_threads": 2,
+    "batch_size": 1,
+    "new_reference_banks": "K4 x 8 rotations for 18 class-seed configs"
+  },
+  "preflight": {
+    "status": "PASS_CPU_IDENTITIES_AND_SPLITS_ONLY",
+    "receipt_sha256": "b831fd99dc9688dd86c74e88dffbdc37b6826cc685af3b8715e2a641dcfffbf2",
+    "input_sha256": {
+      "research/outputs/course_p3_af_v1/execution_protocol.json": "317e36052f0f5bfb9d28e7d53126c70b9ad0c67ae1d4cb67f8bdcabcdfef0fe7",
+      "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+      "research/outputs/course_p3_af_v1/thresholds.json": "51cafe9ff569e5a8cfad5534bba0086b8f397597c012b183e2945b7001f1a727",
+      "research/outputs/course_p3_crossmodel_v1/parameters/primary.json": "ad6d4be6a6c51db9864ba90f1ceba57b949b6c1ee5c3fa71c57bd08fcb96a296",
+      "research/course/p3_af.py": "7d072b7a8fe03ecf7e750fa2188c62dcf009b4777fe8f1d09920004283fe2813",
+      "research/course/models.py": "89134608454efd6c51128196853146141a9ab9b7c0abd05f2864eeb4b1a60bc2",
+      "research/outputs/course_p3_af_v1/score_receipt.json": "cb8a56b0e9c81748c40c310cda513a7a844d8057ba3203114d16daa9ba488fd7",
+      "research/outputs/course_p3_crossmodel_v1/score_receipt.json": "ba152f787b16305ead6aff2597d16054afdef4625093f75d38c193039e89905b"
+    }
+  },
+  "limitations": [
+    "No ranking, pixel-map, localization, or small-component joint improvement claim.",
+    "Historical VisA test evidence is exposed development evidence; no confirmation claim.",
+    "Source/near-duplicate groups unknown, so bootstrap interval is image-level only."
+  ]
+}
