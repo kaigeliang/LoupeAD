@@ -1,6 +1,6 @@
 # RotRef minimal v1 — stage 1
 
-**Status: `RUNNING / DEVELOPMENT_DIAGNOSTIC_NOT_INTERPRETED` (`rotref-minimal-v1.2`, attempt 03).** The initial screen and its limits are preserved below. This remains the first candidate within the continuing Luna research Goal; a stop or negative result closes this candidate only.
+**Status: `STAGE1_COMPLETE / MECHANISM_NOT_ESTABLISHED` (`rotref-minimal-v1.2`, attempt 03).** This closes only the rotation-reference screen; the broader Luna research Goal remains active.
 
 ## Frozen question and arms
 
@@ -26,15 +26,19 @@ The source selection contains 47 unique reference images, 128 disjoint calibrati
 
 Attempt 01 used repeated CPU FAISS index builds/searches. It was stopped at 178 seconds after observed progress (2 query rows in 30 seconds) projected a run beyond the frozen 900-second cap. It produced 5 query metadata files and 168 trace NPZs, but no sealed score table, completion receipt, or interpreted result. This is an operational runtime failure, not scientific evidence. Its files and interruption receipt remain at the original remote `source/runs/stage1/` and [local interruption receipt](attempt01_interruption.json); attempt 02 has a fresh output folder and does not overwrite or resume it.
 
-Attempt 02 (`rotref-minimal-v1.1`) completed 600 forwards in 146.64 seconds and passed 72 GPU/FAISS distance checks (maximum absolute error `1.103e-6`; zero nearest-index disagreements). Its four-arm screen and development-only descriptive metrics are saved under [attempt02](attempt02/summary.json). It suggested strong development patch-level association between nonzero-angle nearest matches and lower distances, while image-metric effects were small and heterogeneous. The planned random single-view arm was not enough to separate rotation diversity from the count of unique bank tokens, so these findings are not a mechanism conclusion. Attempt 03 adds the frozen equal-cardinality random-token control and will use a new output directory.
+Attempt 02 (`rotref-minimal-v1.1`) completed 600 forwards in 146.64 seconds and passed 72 GPU/FAISS distance checks (maximum absolute error `1.103e-6`; zero nearest-index disagreements). It suggested nonzero-angle nearest matches on development anomaly cells, but image-metric effects were small and heterogeneous. Its equal-row single-view arm did not isolate full rotation diversity from unique bank size, so it is not a mechanism conclusion.
+
+Attempt 03 (`rotref-minimal-v1.2`) added the equal-cardinality random token subset, completed 600 forwards in 164.86 seconds, and emitted 6,720 score rows / 120 metric groups. The GPU/FAISS distance gate passed 96 checks (maximum absolute error `1.132e-6` vs `2e-5`); one nearest-index disagreement occurred in the `capsules`, seed 43, K1 A4 probe, so exact source provenance for that probe cell is numerically ambiguous. The 1,344 A1/A2 paired score rows matched exactly.
+
+Across the 24 class×seed×K cells, A0 vs A1 image AUROC/AP signs split 11 positive, 11 negative, and 2 ties; mean differences were `-0.00029` AUROC and `-0.00221` AP. A0 beat the single frozen A4 token subset in 19/24 AUROC and 20/24 AP cells, but this does not separate extra unique token coverage from rotation semantics, and per-class effects remain heterogeneous. Of 4,740 annotated development cells, 2,950 had an A0 nearest match from a nonzero angle with strict distance reduction; that association does not establish a semantic false match or causal detection harm. No independent confirmation, bootstrap, pixel metric, complete localization evaluation, or method GO/NO_GO was performed. See [attempt03 summary](attempt03/summary.json), [full score rows](attempt03/scores.json), [trace audit](attempt03/analysis/patch_trace_summary.json), and [artifact hashes](attempt03/evidence_manifest.json).
 
 ## Live execution
 
 - Host: `kliang-server` / account `kgliang033`, GPU-0 `GPU-33996de9-eec4-e94b-5ce9-97e14150f401` (RTX A6000).
 - Start snapshot: 48,191 MiB free, 0% GPU utilization, one unrelated 352 MiB process; run is shared and does not interfere with that process.
 - Remote isolated root: `/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/`.
-- Current run PID: `1131841`; PID file: `launch_fullcontrols01.pid`; log: `logs/stage1_fullcontrols01.log`.
-- Current output directory: `source/runs/stage1_fullcontrols01/`.
+- Completed attempt PID: `1131841`; PID file: `launch_fullcontrols01.pid`; log: `logs/stage1_fullcontrols01.log`.
+- Output directory: `source/runs/stage1_fullcontrols01/`.
 - Fresh start snapshot: GPU-0 had 48,191 MiB free, 0% utilization, and one unrelated 352 MiB process; shared GPU execution was permitted by the task rules.
 - Command:
 
@@ -45,4 +49,4 @@ CUDA_VISIBLE_DEVICES=0 /data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/pytho
   --output /data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source/runs/stage1_fullcontrols01
 ```
 
-No conclusion is recorded until the remote log, completion/failure receipt, score counts, and frozen budget are checked. All results remain development-only. A supported mechanism would lead to a separately frozen full control/ablation plan; a negative result will be retained and followed by another evidence-based direction under the same ongoing Goal.
+All results remain development-only. This candidate has not established a usable method; preserve it as unresolved and continue the wider Goal with a different evidence-based direction. Do not expand or retune this candidate based only on these descriptive effects.

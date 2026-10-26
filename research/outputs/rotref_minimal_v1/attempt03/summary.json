@@ -1,0 +1,327 @@
+{
+  "status": "STAGE1_DEVELOPMENT_SCREEN_COMPLETE_NOT_FULL_ABLATION",
+  "conclusion_boundary": "Descriptive screening only. No confirmation inference, no GO, and no generalization/effectiveness claim. Candidate-level mechanism is not considered supported until reviewed with per-class/seed distributions.",
+  "counts": {
+    "score_rows": 6720,
+    "metric_groups": 120,
+    "trace_groups": 288,
+    "classes": [
+      "capsules",
+      "cashew",
+      "macaroni1",
+      "pcb1"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "shots": [
+      1,
+      4
+    ],
+    "roles": {
+      "normal_calibration_per_class": 32,
+      "development_queries_per_class": 24
+    }
+  },
+  "runtime": {
+    "control_arms": [
+      "A0_rotation",
+      "A1_no_rotation",
+      "A2_duplicate_identity",
+      "A3_random_single_rotation",
+      "A4_random_token_compression"
+    ],
+    "elapsed_seconds": 164.85757380898576,
+    "forward_images": 600,
+    "gpu_faiss_parity_checks": 96,
+    "note": "Metrics and go/no-go require separate analysis; no automatic algorithm search",
+    "status": "STAGE1_CONTROL_SCORES_AND_TRACES_WRITTEN_NOT_YET_INTERPRETED",
+    "training_updates": 0
+  },
+  "gpu_faiss_parity": {
+    "status": "PASS",
+    "checked_rows": 96,
+    "tolerance": 2e-05,
+    "max_abs_distance_error": 1.1324882507324219e-06,
+    "max_mean_abs_error": 2.2464276128175698e-07,
+    "nearest_index_disagreements": 1
+  },
+  "arm_mean_metrics": {
+    "A0_rotation": {
+      "image_auroc": 0.8952546296296297,
+      "image_ap": 0.9015491218020123,
+      "fpr": 0.048611111111111105,
+      "fnr": 0.40972222222222227
+    },
+    "A1_no_rotation": {
+      "image_auroc": 0.8955439814814815,
+      "image_ap": 0.9037606015769435,
+      "fpr": 0.052083333333333336,
+      "fnr": 0.3819444444444444
+    },
+    "A2_duplicate_identity": {
+      "image_auroc": 0.8955439814814815,
+      "image_ap": 0.9037606015769435,
+      "fpr": 0.052083333333333336,
+      "fnr": 0.3819444444444444
+    },
+    "A3_random_single_rotation": {
+      "image_auroc": 0.7583912037037037,
+      "image_ap": 0.8033439485486397,
+      "fpr": 0.03125,
+      "fnr": 0.579861111111111
+    },
+    "A4_random_token_compression": {
+      "image_auroc": 0.8611111111111112,
+      "image_ap": 0.8792150048806114,
+      "fpr": 0.03472222222222222,
+      "fnr": 0.4861111111111111
+    }
+  },
+  "mean_contrasts": {
+    "A0_rotation - A1_no_rotation": {
+      "image_auroc": -0.0002893518518518601,
+      "image_ap": -0.002211479774931191,
+      "fpr": -0.0034722222222222307,
+      "fnr": 0.027777777777777846
+    },
+    "A0_rotation - A4_random_token_compression": {
+      "image_auroc": 0.03414351851851849,
+      "image_ap": 0.02233411692140086,
+      "fpr": 0.013888888888888888,
+      "fnr": -0.07638888888888884
+    },
+    "A4_random_token_compression - A1_no_rotation": {
+      "image_auroc": -0.03443287037037035,
+      "image_ap": -0.02454559669633205,
+      "fpr": -0.01736111111111112,
+      "fnr": 0.10416666666666669
+    },
+    "A3_random_single_rotation - A1_no_rotation": {
+      "image_auroc": -0.1371527777777778,
+      "image_ap": -0.10041665302830383,
+      "fpr": -0.020833333333333336,
+      "fnr": 0.19791666666666663
+    },
+    "A2_duplicate_identity - A1_no_rotation": {
+      "image_auroc": 0.0,
+      "image_ap": 0.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    }
+  },
+  "per_class_mean_metrics": {
+    "capsules": {
+      "A0_rotation": {
+        "image_auroc": 0.9756944444444445,
+        "image_ap": 0.978441697191697,
+        "fpr": 0.06944444444444443,
+        "fnr": 0.16666666666666666
+      },
+      "A1_no_rotation": {
+        "image_auroc": 0.9664351851851852,
+        "image_ap": 0.9711563899063899,
+        "fpr": 0.05555555555555555,
+        "fnr": 0.2777777777777778
+      },
+      "A2_duplicate_identity": {
+        "image_auroc": 0.9664351851851852,
+        "image_ap": 0.9711563899063899,
+        "fpr": 0.05555555555555555,
+        "fnr": 0.2777777777777778
+      },
+      "A3_random_single_rotation": {
+        "image_auroc": 0.9328703703703703,
+        "image_ap": 0.9454211171477683,
+        "fpr": 0.013888888888888888,
+        "fnr": 0.4444444444444444
+      },
+      "A4_random_token_compression": {
+        "image_auroc": 0.9513888888888888,
+        "image_ap": 0.9568719679013796,
+        "fpr": 0.027777777777777776,
+        "fnr": 0.25
+      }
+    },
+    "cashew": {
+      "A0_rotation": {
+        "image_auroc": 0.9421296296296297,
+        "image_ap": 0.9551520012797187,
+        "fpr": 0.0,
+        "fnr": 0.3333333333333333
+      },
+      "A1_no_rotation": {
+        "image_auroc": 0.9259259259259259,
+        "image_ap": 0.9424639279605178,
+        "fpr": 0.0,
+        "fnr": 0.34722222222222215
+      },
+      "A2_duplicate_identity": {
+        "image_auroc": 0.9259259259259259,
+        "image_ap": 0.9424639279605178,
+        "fpr": 0.0,
+        "fnr": 0.34722222222222215
+      },
+      "A3_random_single_rotation": {
+        "image_auroc": 0.8969907407407408,
+        "image_ap": 0.9204200538994224,
+        "fpr": 0.08333333333333333,
+        "fnr": 0.2916666666666667
+      },
+      "A4_random_token_compression": {
+        "image_auroc": 0.9212962962962963,
+        "image_ap": 0.9424760402581693,
+        "fpr": 0.013888888888888888,
+        "fnr": 0.34722222222222227
+      }
+    },
+    "macaroni1": {
+      "A0_rotation": {
+        "image_auroc": 0.7280092592592592,
+        "image_ap": 0.7272899316590706,
+        "fpr": 0.06944444444444443,
+        "fnr": 0.75
+      },
+      "A1_no_rotation": {
+        "image_auroc": 0.7060185185185185,
+        "image_ap": 0.716670266189044,
+        "fpr": 0.09722222222222221,
+        "fnr": 0.7083333333333334
+      },
+      "A2_duplicate_identity": {
+        "image_auroc": 0.7060185185185185,
+        "image_ap": 0.716670266189044,
+        "fpr": 0.09722222222222221,
+        "fnr": 0.7083333333333334
+      },
+      "A3_random_single_rotation": {
+        "image_auroc": 0.5752314814814815,
+        "image_ap": 0.6507487141199478,
+        "fpr": 0.027777777777777776,
+        "fnr": 0.8333333333333334
+      },
+      "A4_random_token_compression": {
+        "image_auroc": 0.6620370370370371,
+        "image_ap": 0.6932145291610029,
+        "fpr": 0.08333333333333333,
+        "fnr": 0.736111111111111
+      }
+    },
+    "pcb1": {
+      "A0_rotation": {
+        "image_auroc": 0.9351851851851852,
+        "image_ap": 0.945312857077563,
+        "fpr": 0.05555555555555555,
+        "fnr": 0.3888888888888889
+      },
+      "A1_no_rotation": {
+        "image_auroc": 0.9837962962962963,
+        "image_ap": 0.9847518222518222,
+        "fpr": 0.05555555555555555,
+        "fnr": 0.19444444444444442
+      },
+      "A2_duplicate_identity": {
+        "image_auroc": 0.9837962962962963,
+        "image_ap": 0.9847518222518222,
+        "fpr": 0.05555555555555555,
+        "fnr": 0.19444444444444442
+      },
+      "A3_random_single_rotation": {
+        "image_auroc": 0.6284722222222222,
+        "image_ap": 0.6967859090274203,
+        "fpr": 0.0,
+        "fnr": 0.75
+      },
+      "A4_random_token_compression": {
+        "image_auroc": 0.9097222222222223,
+        "image_ap": 0.924297482201894,
+        "fpr": 0.013888888888888888,
+        "fnr": 0.611111111111111
+      }
+    }
+  },
+  "A1_A2_duplicate_identity_score_audit": {
+    "paired_rows": 1344,
+    "max_abs_difference": 0.0
+  },
+  "A0_patch_trace_on_development_anomalies": {
+    "annotated_cells": 4740,
+    "rotated_match_cells": 2950,
+    "strictly_reduced_annotated_cells": 2950,
+    "reduced_and_rotated_and_kept": 2768,
+    "weighted_mean_A1_minus_A0_distance": 0.02283683447624097,
+    "nonzero_rotation_match_fraction": 0.6223628691983122,
+    "strict_A0_reduction_fraction": 0.6223628691983122,
+    "strict_reduction_and_nonzero_rotation_fraction": 0.5839662447257384
+  },
+  "analysis_limits": [
+    "Class\u00d7seed\u00d7K means are descriptive; no bootstrap or significance testing.",
+    "All four classes and labels are exposed development data; no independent confirmation.",
+    "No pixel AUROC/AP/AUPRO, postprocessed map comparison, or complete localization evaluation.",
+    "Nearest-source angle is a geometric association; it does not establish semantic false matching or causality.",
+    "The A2 duplicate control is algebraically expected to match A1 for exact 1NN.",
+    "The randomized A4 token sample is one frozen draw; it is not a distribution over random banks."
+  ],
+  "paired_group_direction_counts": {
+    "A0_rotation minus A1_no_rotation": {
+      "image_auroc": {
+        "positive": 11,
+        "negative": 11,
+        "zero": 2
+      },
+      "image_ap": {
+        "positive": 11,
+        "negative": 11,
+        "zero": 2
+      },
+      "fpr": {
+        "positive": 4,
+        "negative": 4,
+        "zero": 16
+      },
+      "fnr": {
+        "positive": 9,
+        "negative": 6,
+        "zero": 9
+      }
+    },
+    "A0_rotation minus A4_random_token_compression": {
+      "image_auroc": {
+        "positive": 19,
+        "negative": 5,
+        "zero": 0
+      },
+      "image_ap": {
+        "positive": 20,
+        "negative": 4,
+        "zero": 0
+      },
+      "fpr": {
+        "positive": 7,
+        "negative": 3,
+        "zero": 14
+      },
+      "fnr": {
+        "positive": 1,
+        "negative": 11,
+        "zero": 12
+      }
+    }
+  },
+  "candidate_interpretation": "No consistent image-level effect of full rotation over identity is established: mean AUROC/AP differences are near zero and signs split across the 24 class\u00d7seed\u00d7K cells; development patch traces show lower distances with rotated nearest matches, but not semantic causality. A0 exceeds the one frozen A4 random token subset descriptively, which could reflect the larger unique-token set. Candidate remains exploratory; no GO/NO_GO method decision or full ablation.",
+  "parity_index_disagreements_detail": [
+    {
+      "arm": "A4_random_token_compression",
+      "cells": 1536,
+      "class_name": "capsules",
+      "k": 1,
+      "max_abs_distance_error": 8.940696716308594e-07,
+      "mean_abs_distance_error": 2.143594173276142e-07,
+      "nearest_index_disagreements": 1,
+      "seed": 43
+    }
+  ],
+  "next_step": "Treat rotation-over-invariance as unresolved; maintain candidate-level status. Continue the broader Goal with another evidence-backed direction after reviewing this screen; do not use confirmation data."
+}
