@@ -30,8 +30,8 @@ def main(base, run_dir, score_source, preflight, protocol):
     from torchvision.transforms import functional as TF
     base,run_dir,score_source,preflight,protocol=map(Path,(base,run_dir,score_source,preflight,protocol))
     assert not run_dir.exists(), 'OUTPUT_ALREADY_EXISTS'
-    assert sha(score_source)=='1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc'
     cpu=read(preflight);assert cpu['status']=='PASS_CPU_IDENTITIES_AND_SPLITS_ONLY'
+    assert sha(score_source)==cpu['normal_threshold_clean_scores_sha256']
     frozen=read(protocol)
     assert sha(preflight)==frozen['preflight']['receipt_sha256']
     assert sha(Path(__file__))==frozen['source_code_sha256']['produce.py']
@@ -99,8 +99,9 @@ def main(base, run_dir, score_source, preflight, protocol):
         bank_forward_count=bank_forward_count,bank_forward_budget=576,bank_sha256={
             f'{c}/{s}':sha(run_dir/'banks'/c/f'{s}.npz') for c in CLASSES for s in SEEDS}))
     params=read(base/'research/outputs/course_p3_crossmodel_v1/parameters/primary.json')
-    old_rows=json.load(gzip.open(score_source,'rt'))
-    old={(r['class_name'],r['seed'],r['image']):r['scores']['E_mean'] for r in old_rows if r['role']=='calibration' and r['condition']=='clean'}
+    old_rows=read(score_source)
+    assert len(old_rows)==900 and all(r['role']=='normal_threshold' and r['condition']=='clean' for r in old_rows)
+    old={(r['class_name'],r['seed'],r['image']):float(r['E_mean']) for r in old_rows}
     # Deterministic parity subset: first three threshold IDs by SHA256 order per class.
     parity={c:sorted(split[c]['normal_threshold'],key=lambda x:hashlib.sha256(('photomaxcal-parity-v1|'+x).encode()).hexdigest())[:3] for c in CLASSES}
     dino_raw=[]; forwards={'DINO':0,'AC':0}

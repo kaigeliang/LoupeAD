@@ -72,7 +72,15 @@ def main(out):
             block=[r for r in test_records if r['class_name']==cls and r['seed']==seed]
             per_condition={c:sum(r['condition']==c for r in block) for c in condition_set}
             assert len(set(per_condition.values()))==1 and next(iter(per_condition.values()))>0
-    assert all('E_mean' in r['scores'] for r in score_rows)
+    assert all('E_mean' in r['scores'] for r in score_rows if r['role']=='calibration' and r['condition']=='clean')
+    clean_threshold_scores=[dict(class_name=r['class_name'],seed=r['seed'],image=r['image'],
+        condition='clean',role='normal_threshold',E_mean=float(r['scores']['E_mean']))
+        for r in score_rows if r['role']=='calibration' and r['condition']=='clean'
+        and r['image'] in threshold_ids[r['class_name']]]
+    assert len(clean_threshold_scores)==900
+    clean_path=out.parent/'normal_threshold_clean_scores.json'
+    clean_path.parent.mkdir(parents=True,exist_ok=True)
+    clean_path.write_text(json.dumps(clean_threshold_scores,separators=(',',':'),allow_nan=False)+'\n')
     inputs=[ROOT/'research/outputs/course_p3_af_v1/execution_protocol.json',scores_path,
             thresholds_path,params_path,split_path,inventory_path,bank_manifest_path,
             ROOT/'research/outputs/course_p1p2/manifest.json',ROOT/'research/course/p3_af.py',ROOT/'research/course/models.py',
@@ -86,6 +94,8 @@ def main(out):
       'counts_by_class':counts,'input_sha256':{str(x.relative_to(ROOT)):sha(x) for x in inputs},
       'source_image_sha256':content_sha,
       'reference_ids_by_class':{k:sorted(v) for k,v in reference_ids.items()},
+      'normal_threshold_clean_scores_count':len(clean_threshold_scores),
+      'normal_threshold_clean_scores_sha256':sha(clean_path),
       'preflight_code_sha256':sha(Path(__file__)),
       'scope':'identity, disjointness, frozen split, and budget check; no score aggregation or GT access'}
     out.parent.mkdir(parents=True,exist_ok=True)
