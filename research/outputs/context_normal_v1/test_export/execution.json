@@ -1,0 +1,46 @@
+{
+  "schema": "context-normal-export-execution-v1",
+  "authorized": true,
+  "protocol_sha256": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+  "controller_sha256": "0f7d813a4948f3b838f63c4a451cbee9930b0c72a3cbee13a234408fafeea71b",
+  "exporter_sha256": "15d22361f0bbc71a2d2d87d5109cf2c78e30f54993bd139cb9caea3a14f81339",
+  "helper_sha256": "3785c1b67c27e2ba0138172f519a2c3fe53f07250a8cb4170ddff34c32abfdb9",
+  "canonical_source_root": "/mnt/data/kaigeliang/p3_native_crop6_v1_20261023",
+  "canonical_normal_bundle": "/mnt/data/kaigeliang/context_normal_full_preflight_20261025_v1/inputs/normal_export/bundle.json",
+  "physical_source_root": "/data/disk1/home/kgliang033/runs/context_normal_test_export_20261025_v1/inputs",
+  "physical_normal_bundle": "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/export/bundle.json",
+  "normal_bundle_sha256": "dede3ad78cd440ca2c28541bf039c842e173b3c9dc4b81212256c2946383a329",
+  "plan_sha256": "475d1d683e2181f251e5e853fe75f6cdbb5ed7b1c5940edbed34a076f01a53ae",
+  "preflight_receipt": {
+    "path": "/data/disk1/home/kgliang033/runs/context_normal_test_export_20261025_v1/preflight/receipt.json",
+    "sha256": "807d5061adf86a6b8fcce43e07654f70ee89496c71ca9a2d7761ed5fa2fc6114"
+  },
+  "input_transfer_manifest_sha256": "7f1d69c5c2cb51e4bc5bd00617d56b1db016d4c27accbd740556c1300022e451",
+  "input_transfer_verification_sha256": "ad0c98799992cb2def161dea311d65e1ade5a0eb4bde1f5d1593dd91f0f2fa1f",
+  "encoder_views": {
+    "parity": 48,
+    "export": 15360
+  },
+  "gpu_resources": {
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "batch_size": 4,
+    "cpu_threads": 1,
+    "max_memory_fraction": 0.2,
+    "max_allocated_bytes": 6442450944,
+    "min_free_gpu_memory_mib": 8192,
+    "allow_shared_gpu": true,
+    "stage_timeout_seconds": {
+      "parity": 600,
+      "export": 7200
+    }
+  },
+  "required_runtime_versions": {
+    "numpy": "1.26.4",
+    "Pillow": "11.0.0",
+    "opencv": "4.10.0",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "authorization": "User: check completion/errors and continue next step; previous explicit permission for GPU and shared GPU retained. Freeze original scientific method/thresholds; only normal parity then full fixed test feature export.",
+  "automatic_retry": false
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "locality-execution-v1",
+  "freeze_stage": "BEFORE_MODEL_OUTPUTS",
+  "authorization": "User 2026-10-25 asked to start experiment, then explicitly directed use of kliang-server GPU despite existing occupancy",
+  "device": "cuda",
+  "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "concurrent_gpu_use_user_authorized": true,
+  "max_image_forwards": 392,
+  "main_forwards": 384,
+  "parity_forwards": 8,
+  "training_updates": 0,
+  "wall_seconds_cap": 1800,
+  "torch_cpu_threads": 2,
+  "batch_size": 1,
+  "precision": "FP32; TF32 off; deterministic algorithms; math SDPA only",
+  "cuda_memory_fraction": 0.2,
+  "runner_sha256": "a145e69547d697c3369ea7e7ebffb43cf084c5191bdf14789e69959f89f362d2",
+  "asset_manifest_sha256": "80d47d9d37a2634714a76a2a6c3c5973aa2b0acdbb69ebccf71252dd5e87e449",
+  "input_receipt_sha256": "6b27a29aa76835e1a77d7ae33b575ce0ccc4bf75aa72d15f893df43c28bc1a95",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "arms": {
+    "original": "unchanged pretrained implementation",
+    "late2": "island queries may use only island keys in blocks11,12",
+    "isolated": "same restriction in all12 blocks, implementation control only",
+    "parity": "all12 attention wrappers with all-allowed mask, only8 original inputs"
+  },
+  "geometry": {
+    "grid": [
+      32,
+      32
+    ],
+    "center": [
+      16,
+      16
+    ],
+    "mask_radius": 4,
+    "island_tokens": 81,
+    "prefix_keys_blocked": true,
+    "input_guards": [
+      4,
+      8
+    ],
+    "model_mask_changes_with_guard": false
+  },
+  "readout": {
+    "depths": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "center_raw": "post-block before final model LayerNorm",
+    "center_norm": "shared frozen model final LayerNorm applied at each selected depth, same as get_intermediate_layers(norm=True)",
+    "distance": "float64 cosine via L2 normalized stored LayerNorm features",
+    "island_norm": "all81 last-layer tokens after final model LayerNorm",
+    "primary_depth": 12
+  },
+  "tolerances": {
+    "feature_max_abs": 0.0001,
+    "feature_unit_l2": 1e-05,
+    "identifiable_cosine_floor": 1e-06,
+    "explicit_fp64_attention": 1e-12
+  },
+  "candidate_qualification": {
+    "status": "Preregistered pragmatic diagnostic gates; not a detector threshold, power calculation or statistical generalization test",
+    "remote_contexts": [
+      "swap_r4",
+      "dim_r4",
+      "swap_r8",
+      "dim_r8"
+    ],
+    "remote_ratio": "median_s D_late2(s,c,none) / median_s D_original(s,c,none), separately each context",
+    "remote_ratio_max_each_context": 0.8,
+    "local_ratio": "median_s [L_late2(s,c,e)/L_original(s,c,e)], separately each of5contexts x2edits",
+    "local_median_ratio_min_each_group": 0.9,
+    "local_min_source_ratio_min_each_group": 0.5,
+    "between_source_mean_cosine_ratio_min": 0.9,
+    "between_source_effective_rank_ratio_min": 0.9,
+    "effective_rank": "exp entropy of normalized squared singular values of centered unit features of8 original-normal anchors",
+    "denominator_rule": "Any required original local response <=1e-6 or original context group median<=1e-6 makes that group unidentifiable; no exclusion or replacement. Qualification cannot pass with unidentifiable groups.",
+    "full_isolation_not_candidate": true,
+    "pass_label": "MECHANISM_PROBE_QUALIFIED_NOT_DETECTION_GO",
+    "fail_label": "NO_GO_FOR_FIXED_LATE2_CANDIDATE",
+    "inconclusive_label": "INCONCLUSIVE_PROBE_SIGNAL_TOO_SMALL"
+  },
+  "statistics": {
+    "bootstrap_draws": 2000,
+    "seed": 20261025,
+    "unit": "original source image, paired across arms and interventions",
+    "scope": "exploratory source-cluster intervals, n8 singleclass previously exposed normal_fit; no new holdout"
+  },
+  "runtime_estimate": "Not benchmarked before launch; report elapsed and occupied-GPU forward time separately. Hard cap1800s. No extra warmup forwards.",
+  "remote_root": "/data/disk1/home/kgliang033/runs/locality_intervention_20261025_v1"
+}

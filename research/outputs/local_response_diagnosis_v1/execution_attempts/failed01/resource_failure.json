@@ -1,0 +1,46 @@
+{
+  "status": "STOPPED_RESOURCE_PROTOCOL_VIOLATION",
+  "reason": "Observed Threads=152 after OpenCV geometry calls despite frozen CPU single-thread requirement; suspected default cv2 worker pool",
+  "stop_signal": "SIGTERM",
+  "pid": 922999,
+  "verified_command": [
+    "/mnt/data/kaigeliang/miniconda3/envs/football-asr/bin/python",
+    "-u",
+    "/mnt/data/kaigeliang/local_response_diagnosis_v1_20261025/code/extract_local_responses.py",
+    "--root",
+    "/mnt/data/kaigeliang/p3_native_crop6_v1_20261023",
+    "--out",
+    "/mnt/data/kaigeliang/local_response_diagnosis_v1_20261025/extraction",
+    "--inputs-root",
+    "/mnt/data/kaigeliang/local_response_diagnosis_v1_20261025/inputs",
+    "--protocol",
+    "/mnt/data/kaigeliang/local_response_diagnosis_v1_20261025/code/protocol.json"
+  ],
+  "stop_time_utc": "2026-10-24T18:58:29.439047+00:00",
+  "elapsed_seconds": 298.236208,
+  "process_exited": true,
+  "proc_status_before": "Name:\tpython\nUmask:\t0002\nState:\tR (running)\nTgid:\t922999\nNgid:\t0\nPid:\t922999\nPPid:\t1\nTracerPid:\t0\nUid:\t1014\t1014\t1014\t1014\nGid:\t1015\t1015\t1015\t1015\nFDSize:\t64\nGroups:\t1006 1015 \nNStgid:\t922999\nNSpid:\t922999\nNSpgid:\t922999\nNSsid:\t922999\nKthread:\t0\nVmPeak:\t16573152 kB\nVmSize:\t14103060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t 2446988 kB\nVmRSS:\t 1440584 kB\nRssAnon:\t  164376 kB\nRssFile:\t 1276208 kB\nRssShmem:\t       0 kB\nVmData:\t 1495076 kB\nVmStk:\t     132 kB\nVmExe:\t    2372 kB\nVmLib:\t  172484 kB\nVmPTE:\t    4440 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t152\nSigQ:\t0/2061810\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffffff,ffffffff,ffffffff,ffffffff,ffffffff\nCpus_allowed_list:\t0-151\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000003\nMems_allowed_list:\t0-1\nvoluntary_ctxt_switches:\t11981\nnonvoluntary_ctxt_switches:\t383\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+  "proc_io_before": "rchar: 8325172605\nwchar: 771610982\nsyscr: 2576\nsyscw: 133\nread_bytes: 7672840192\nwrite_bytes: 771674112\ncancelled_write_bytes: 0\n",
+  "extractor_sha256": "033a82b2925c2b85194438535aae8b0f5ff01a50c3fa2a9c9f17b3df962e5e7b",
+  "protocol_sha256": "d5391a5d59d913c9398cb4e6e2f1603c50e99704dd51df2d9bb4fd40d8790177",
+  "partial_outputs_preserved": true,
+  "automatic_retry": false,
+  "partial_files": {
+    "extraction.log": {
+      "bytes": 1319,
+      "sha256": "370694f9f88f5e14960bc15480d522d72030f6e1c8a56a172b24d454b2afffc1"
+    },
+    "extraction/images.json.gz": {
+      "bytes": 571483,
+      "sha256": "800f647f0aa08a53cc6dbf6f4a682710b8dfb9dd221c31cc053950a437c784d5"
+    },
+    "extraction/blobs.json.gz": {
+      "bytes": 211408,
+      "sha256": "111ca15693228bf71833c889806f00341cad4f2fa5ef48588ad77568a87186ce"
+    },
+    "extraction/matches.json.gz": {
+      "bytes": 92929,
+      "sha256": "4d43f537f43d7d3999ea032700f099701d1dad9db012d6c2e5d7377e1a50ba03"
+    }
+  }
+}

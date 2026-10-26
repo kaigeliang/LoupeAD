@@ -1,0 +1,186 @@
+{
+  "schema": "context-normal-full-cpu-preflight-receipt-v1",
+  "status": "FULL_CPU_PREFLIGHT_PASS_FIT_BUDGET_PREPARED",
+  "date": "2026-10-25",
+  "protocol_sha256": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+  "wrapper_amendment_sha256": "96fefd2957d6fe42fb39697126442c15f87ff17704016a745868728e11f11118",
+  "pre_execution_commits": [
+    "5ea8801",
+    "1589431"
+  ],
+  "host_roles": {
+    "kliang-server": "300-fit H qualification and 6-class normal cost sample; proposed full CPU fit host",
+    "TAI": "Original RGB/weights/source alignment and 960x4 exporter CPU preflight; only 12 parity H arrays copied"
+  },
+  "stages": {
+    "normal_H": {
+      "host": "kliang",
+      "status": "PASS_CPU_NORMAL",
+      "receipt_sha256": "1e3a06c8ee0afc17064fe1416a31ff671ce43c1d87294e80aa28e75d3b56e814",
+      "resource_receipt_sha256": "5c32ded4413ed209fc573ab8bbb2f888822ad6ffe4d1102809f82e8f7af04d49",
+      "elapsed_seconds": 18.560293506016023,
+      "child_peak_rss_bytes": 75485184,
+      "observed_threads": 1,
+      "child_reaped": true
+    },
+    "normal_RGB_views": {
+      "host": "tai",
+      "status": "PASS_CPU_SOURCE",
+      "receipt_sha256": "a8d711f11d7bea61de519250d3b2cfcb74934f177291ed5e998410f95155cc37",
+      "resource_receipt_sha256": "a06e10540307dda77e5c1890b8e7082d1db7f8fbddd988aef99bb64adc5251e3",
+      "elapsed_seconds": 12.548411313444376,
+      "child_peak_rss_bytes": 113311744,
+      "observed_threads": 1,
+      "child_reaped": true
+    },
+    "full_export_preflight": {
+      "host": "tai",
+      "status": "PREFLIGHT_PASS",
+      "receipt_sha256": "807d5061adf86a6b8fcce43e07654f70ee89496c71ca9a2d7761ed5fa2fc6114",
+      "resource_receipt_sha256": "e6038cf75316e3fb6313c2e9d4f71ac200c230f4f2a0a1426a7a4838ea8b1db4",
+      "elapsed_seconds": 337.50356261245906,
+      "child_peak_rss_bytes": 193912832,
+      "observed_threads": 1,
+      "child_reaped": true
+    },
+    "normal_cost_sample": {
+      "host": "kliang",
+      "status": "PASS_CPU_BENCHMARK",
+      "receipt_sha256": "ab84b817a4fd1c9dcadeda51d378588cf14e56078f5148b8d67aed599c431005",
+      "resource_receipt_sha256": "8d22fd9741da239903b19280b0fda1bbc0734ed7a2e9c0b79dd237cd64ce8782",
+      "elapsed_seconds": 479.5561579759815,
+      "child_peak_rss_bytes": 1317314560,
+      "observed_threads": 1,
+      "child_reaped": true
+    }
+  },
+  "cross_host_alignment": {
+    "status": "PASS_CROSS_HOST_ALIGNMENT",
+    "protocol_sha256": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+    "normal_fit_images_joined": 300,
+    "source_RGB_identity_matches": 300,
+    "normal_H_files_and_payloads_verified": 300,
+    "normal_crop_view_hashes_reproduced": 1200,
+    "test_unique_images": 960,
+    "test_image_conditions": 3840,
+    "test_crop_views_hashed": 15360,
+    "normal_parity_images": 12,
+    "parity_H_cross_host_payload_matches": 12,
+    "per_class_test_arrays": {
+      "candle": 800,
+      "capsules": 640,
+      "cashew": 600,
+      "chewinggum": 600,
+      "fryum": 600,
+      "pipe_fryum": 600
+    },
+    "source_receipt_sha256": "a8d711f11d7bea61de519250d3b2cfcb74934f177291ed5e998410f95155cc37",
+    "normal_receipt_sha256": "1e3a06c8ee0afc17064fe1416a31ff671ce43c1d87294e80aa28e75d3b56e814",
+    "export_preflight_receipt_sha256": "807d5061adf86a6b8fcce43e07654f70ee89496c71ca9a2d7761ed5fa2fc6114",
+    "export_preflight_manifest_sha256": "6640e86e40f8cf0d267af5e17151f8a27a0bdadec346a879652248e91993ac15",
+    "new_encoder_forwards": 0,
+    "GPU_jobs": 0,
+    "full_normal_fit_run": false,
+    "GT_read": false,
+    "limitations": [
+      "Test H arrays still missing: CPU view hashes are not encoded features.",
+      "Normal H encoder numerical parity is not run; this check authenticates saved H payloads and reproduces their input RGB/crop views.",
+      "Raw baseline map files were stat-checked and metadata-authenticated but not rehashed in this turn."
+    ]
+  },
+  "fit_budget_sha256": "e72b73887d15e4c3de8c82d5f123308fe08701e62281272a5b5aa724beef7252",
+  "fit_budget_summary": {
+    "host": "kliang-server",
+    "threads": 1,
+    "nice": 10,
+    "RSS_bytes": 4294967296,
+    "address_space_bytes": 6442450944,
+    "wall_seconds": 129600,
+    "estimated_seconds": {
+      "minimum_repeat": 84108.5642937966,
+      "mean_repeat": 85615.61744878587,
+      "maximum_repeat": 87122.67060377513
+    },
+    "authorized": false,
+    "queued": false
+  },
+  "independent_review": {
+    "reviewer": "rank_error_protocol_review",
+    "status": "PASS_METADATA_REPLAY",
+    "normal_fit_IDs": 300,
+    "normal_crop_hashes": 1200,
+    "test_condition_records": 3840,
+    "normal_parity_images": 12,
+    "timing_records": 36,
+    "repeat_digest_pairs_equal": 18,
+    "max_recorded_H_norm_error": 1.225872647836468e-07,
+    "timing_projection_and_budget_recomputed": true,
+    "scope": "Independently replayed local authenticated metadata, joins, pins, resource records and arithmetic. Did not re-read all remote RGB/H bytes or run encoder/full fit."
+  },
+  "wrapper_regression": {
+    "cases": [
+      "successful exit",
+      "wall timeout",
+      "SIGTERM interruption"
+    ],
+    "all_own_children_reaped": true,
+    "status": "PASS"
+  },
+  "remote_result_files_verified_after_transfer": 36,
+  "original_baseline_metadata_match": 76,
+  "original_rawmap_files_present": 18,
+  "original_rawmap_bytes": 32080529664,
+  "original_rawmaps_rehashed_this_turn": false,
+  "new_GPU_jobs": 0,
+  "new_encoder_forwards": 0,
+  "GT_read": false,
+  "full_fit_started": false,
+  "test_H_export_started": false,
+  "test_predictions_started": false,
+  "method_effectiveness": "NOT_ASSESSED",
+  "prior_NO_GO": "UNCHANGED",
+  "transport_note": "Two SSH transport closes occurred before any kliang CPU stage launched. Connection multiplexing restored deployment; no scientific stage was retried.",
+  "cleanup_sha256": "0f1e7b06d199683525e21f9060f4b493d1552b13a8f8bd3ff7462b29657ab0a7",
+  "portable_mapping_sha256": "8ee8c0714177e37abd22d19d08ff275d0926001a7335b882d17301ff66c24ed6",
+  "artifacts_sha256": {
+    "cleanup.json": "0f1e7b06d199683525e21f9060f4b493d1552b13a8f8bd3ff7462b29657ab0a7",
+    "cpu_environment_install.log": "2852b28eb3d17d50d23ee0e47ad9ee8e69dfd71e425abe28f8c8aa614bf2e524",
+    "cross_host_alignment.json": "ad85875f858052372851917b391e9d0a983b5c5134b3af93f9c56393309b297d",
+    "deployment.json": "cc54505f424be750c798a03188167f7baaebbf1941afd68a56099bcadada6e90",
+    "fit_budget.json": "e72b73887d15e4c3de8c82d5f123308fe08701e62281272a5b5aa724beef7252",
+    "kliang/benchmark_monitor/resource_receipt.json.gz": "fdc5be847261a3433f3b30341ba1664c5201be184aeb4312d2a203a260c24f60",
+    "kliang/deployment_verified.json": "99c13a3db2497b7f4849cac58067ac86883cea6e6fa3fe8f37701ed3a2e706e6",
+    "kliang/normal_cache_qualification/receipt.json": "1e3a06c8ee0afc17064fe1416a31ff671ce43c1d87294e80aa28e75d3b56e814",
+    "kliang/normal_cache_qualification/records.json.gz": "d6b21dca757f8bb6740b4a6dacfba69678a1c709f97a01d14c1c8f5d0949fe04",
+    "kliang/normal_cost_sample/receipt.json": "ab84b817a4fd1c9dcadeda51d378588cf14e56078f5148b8d67aed599c431005",
+    "kliang/normal_cost_sample/records.json": "e2587f5a348ffa20568cf4e0b92a69de7600754724ab66533ad7719f1707d629",
+    "kliang/normal_monitor/resource_receipt.json": "5c32ded4413ed209fc573ab8bbb2f888822ad6ffe4d1102809f82e8f7af04d49",
+    "kliang/result_manifest.json": "5a09df8de547aa8c81f4864153bef24c0f5e11dbd9bfbac2c3596b6b4001c44b",
+    "kliang/runtime.json": "6cc9dbc07b60edff256367a093c26c93f79b2ed45807af0f071f86cc5bc1d5e1",
+    "portable_artifacts.json": "8ee8c0714177e37abd22d19d08ff275d0926001a7335b882d17301ff66c24ed6",
+    "protocol.json": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+    "source/bounded_cpu.py": "ba55147e298a49fddf854372baf8fe52f32a018b50a964f4d9f4872cee8740a2",
+    "source/bounded_cpu_checked.py": "ce728a57e42aa75380ea9e9251ccc50020a0ed6743b5c3e838fe51e62f251ea3",
+    "source/deploy.py": "f3b3ceaaa0583d6bbeb3a6f4af0a40c530d28818c46ad79b07e394aa88f932e2",
+    "source/inspect_and_time.py": "fe8d2665048a591c23080989c504127935316f2bc8ca39bbf422ed99d513d41d",
+    "tai/baseline_location_check.json": "8a71030629a39298bf378382cafca4e2a3094c8a0e58cae7705c13e2256c16b5",
+    "tai/deployment_verified.json": "ef6f2b9a31656e67334c1020884a28c5b970720a00f365fcf18fd1516fb3b793",
+    "tai/full_preflight/preflight_manifest.json.gz": "920361f0757f2e51d13ac70796c10ce7ba783865a9c26adb001becf5279b3874",
+    "tai/full_preflight/receipt.json": "807d5061adf86a6b8fcce43e07654f70ee89496c71ca9a2d7761ed5fa2fc6114",
+    "tai/normal_source_alignment/receipt.json": "a8d711f11d7bea61de519250d3b2cfcb74934f177291ed5e998410f95155cc37",
+    "tai/normal_source_alignment/records.json.gz": "c768468036690503ba12b0a7585083673a08c5d17e3aa8efbf6fa21f3c17dcf4",
+    "tai/preflight_monitor/resource_receipt.json.gz": "59272c9378cfd8a44498b940059e594337bf2366d4f49785f906ca01d445372e",
+    "tai/result_manifest.json": "4db11f428978c2cecfdbd55b61e09202d07ebd01c9a4821653d90db6dff17adb",
+    "tai/runtime.json": "4ccb02e8b6312f7f0f168f76f3915e60282bee3910d76264d10fad39bd49607a",
+    "tai/source_monitor/resource_receipt.json": "a06e10540307dda77e5c1890b8e7082d1db7f8fbddd988aef99bb64adc5251e3",
+    "tai/wrapper_checks.json": "2f22f7c2cb8715bbe689e95694454e935ecef2a5af44ecfceaece2b8462c0a98",
+    "wrapper_amendment.json": "96fefd2957d6fe42fb39697126442c15f87ff17704016a745868728e11f11118"
+  },
+  "limitations": [
+    "Full test H still missing; view hashes are not encoded features.",
+    "Numerical encoder parity remains NOT_RUN.",
+    "4900x small-block timing repeats setup work; 23.8h is a rough conservative sizing estimate, not exact ETA or a guaranteed bound.",
+    "36h is a stop budget, not a completion promise; full-query memory is not fully measured.",
+    "Frozen development set remains exposed; no generalization claim."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "checked_on": "2026-10-25",
+  "scope": "Targeted primary-source review; not exhaustive novelty search; no paper reproduced",
+  "classification": "AUTHOR_METHOD; verified only to listed reading scope",
+  "provenance_notes_sha256": {
+    "feature_literature.json": "2705230b8d02d5e6ef66c064f0f72dcac8ad2d0556040ead1d4cff116dc6d101",
+    "locality_literature.json": "cda10fb232ffc72ba974fa44affb9f358161dda9b17fb3b078d56b23034d4f5a"
+  },
+  "papers": [
+    {
+      "id": "DCP-SFR",
+      "title": "Defect Cue-Preserved Structural Feature Refinement for Few-Shot Anomaly Detection",
+      "venue_status": "CVPR 2026 main，CVF正式条目",
+      "primary_urls": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Defect_Cue-Preserved_Structural_Feature_Refinement_for_Few-Shot_Anomaly_Detection_CVPR_2026_paper.html",
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Jiang_Defect_Cue-Preserved_Structural_Feature_Refinement_for_Few-Shot_Anomaly_Detection_CVPR_2026_paper.pdf"
+      ],
+      "actual_reading": "正式PDF §3.1–3.4全部、§4.1–4.4；Fig.2原图视觉核看；Table1/2。web原PDF返回403，直接从同一CVF URL下载HTTP200，未依赖第三方论文笔记。",
+      "backbone": "§4.1明确CLIP ViT-L/14@336和DINOv2都冻结。训练prompt、放大器、cross-attention和分类/聚合小网络；不是直接微调DINO主干。",
+      "data_and_labels": {
+        "normal_support": "1/2/4正常reference",
+        "ground_truth_supervision": "Eq12边缘Dice使用分割GT；Eq14图像CE使用y；Eq15/16 focal/Dice使用像素GT s。§4.1写MVTec训练→VisA测试及反向。",
+        "synthetic_anomalies": "未发现本方法合成异常生成步骤；不要由此推断完整数据权限。",
+        "unresolved": "未充分说明每个训练query具体划分、正常/异常数量及全部训练protocol；不能认作normal-only或独立证明不存在数据泄漏。"
+      },
+      "code_status": "PDF及CVF无官方代码链接；定向标题/GitHub搜索未确认作者仓库或权重。这是未找到，不是证明不存在。",
+      "evidence_class": "AUTHOR_METHOD_VERIFIED_FROM_PAPER; NOT_REPRODUCED"
+    },
+    {
+      "id": "ReConPatch",
+      "title": "ReConPatch: Contrastive Patch Representation Learning for Industrial Anomaly Detection",
+      "venue_status": "WACV 2024；arXiv v3方法版本未逐项比对正式版",
+      "primary_urls": [
+        "https://openaccess.thecvf.com/content/WACV2024/html/Hyun_ReConPatch_Contrastive_Patch_Representation_Learning_for_Industrial_Anomaly_Detection_WACV_2024_paper.html",
+        "https://arxiv.org/html/2305.16713v3",
+        "https://openaccess.thecvf.com/content/WACV2024/supplemental/Hyun_ReConPatch_Contrastive_Patch_WACV_2024_supplemental.pdf"
+      ],
+      "actual_reading": "arXiv v3 §3.1–3.3，Eq1–10；官方补充A和B的实现设置。",
+      "backbone": "固定预训练CNN；只学习特征后处理线性层，主干不更新。",
+      "data_and_labels": {
+        "normal_support": "正常训练图；原协议是通常全量normal，不等于K=1/2/4 few-shot。",
+        "real_anomaly_labels": "不用于表示训练。",
+        "synthetic_anomalies": "无需输入增强或合成缺陷；伪标签是正常patch之间相似度。"
+      },
+      "code_status": "原文未见作者代码链接；定向搜索仅确认社区实现，未核实官方实现。补充材料给出WRN50/101、120epoch等细节。",
+      "evidence_class": "AUTHOR_METHOD_VERIFIED_FROM_PAPER; NOT_REPRODUCED"
+    },
+    {
+      "id": "Dinomaly",
+      "title": "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection",
+      "venue_status": "CVPR 2025 main；方法阅读arXiv v3及正式补充",
+      "primary_urls": [
+        "https://arxiv.org/html/2405.14325v3",
+        "https://openaccess.thecvf.com/content/CVPR2025/papers/Guo_Dinomaly_The_Less_Is_More_Philosophy_in_Multi-Class_Unsupervised_Anomaly_CVPR_2025_paper.pdf",
+        "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Guo_Dinomaly_The_Less_CVPR_2025_supplemental.pdf",
+        "https://github.com/guojiajeremy/Dinomaly",
+        "https://raw.githubusercontent.com/guojiajeremy/Dinomaly/master/dinomaly_mvtec_sep.py"
+      ],
+      "actual_reading": "§3.1–3.4、§4.1数据设置；正式supplementary B实现细节；作者README及dinomaly_mvtec_sep.py训练参数组/数据读取段。未安装运行，未固定git commit。",
+      "backbone": "encoder固定，训练bottleneck和8层decoder。官方脚本132/143行trainable/optimizer只含bottleneck、decoder。不是很小的adapter。",
+      "data_and_labels": {
+        "normal_support": "训练只用正常图，主结果用全量多类别normal；通常类别单独版本也非few-shot。",
+        "real_anomaly_labels": "不用于训练损失。",
+        "synthetic_anomalies": "dropout可解释为feature corruption；无带缺陷mask的手工图像合成监督。"
+      },
+      "code_status": "官方仓库及训练脚本可访问，Apache-2.0；有近期Dinomaly2扩展链接，但本笔记没有精读v2，不能据v1排除v2重叠。GitHub连接器报Unknown tool，代码读取用官方raw URL。",
+      "evidence_class": "AUTHOR_METHOD_AND_CODE_EXCERPTS_VERIFIED; NOT_REPRODUCED"
+    },
+    {
+      "id": "ConceptADapt",
+      "title": "ConceptADapt: Concept-guided Adaptive Feature Reconstruction with Dynamic Attention for Few-Shot Industrial Anomaly Detection",
+      "venue_status": "arXiv 2608.05743v1，2026-08-06预印本；未确认会议录用",
+      "primary_urls": [
+        "https://arxiv.org/abs/2608.05743",
+        "https://arxiv.org/html/2608.05743v1"
+      ],
+      "actual_reading": "Method三部分及Alg1、Eq1–9；Experiments/Implementation Details及Comparison to SOTA；未读完sparsemax理论推导。",
+      "backbone": "冻结DINOv2-Reg ViT-B/14（-4/-5层均值）；训练MLP瓶颈、attention、FFN及概念。引言称FFN用LoRA，正文没有充分给出LoRA rank/部署细节；不能称微调DINO attention。",
+      "data_and_labels": {
+        "normal_support": "K=1/2/4正常图，无异常图/标签，训练最多150iteration，45度间隔旋转。",
+        "real_anomaly_labels": "无训练异常标签。",
+        "synthetic_anomalies": "未见合成缺陷训练。",
+        "test_time_exposure": "每张query有5/10/15更新步（依数据集）；按低重建误差patch选择更新，属于无标签query适配，不能与固定推理权限混同。"
+      },
+      "code_status": "本次原文/摘要及定向搜索未确认作者代码/权重；不是确认代码不存在。",
+      "evidence_class": "AUTHOR_METHOD_VERIFIED_FROM_PREPRINT; NOT_REPRODUCED"
+    },
+    {
+      "name": "Denoising Vision Transformers (DVT)",
+      "status": "ECCV 2024 Oral, verified in author repository",
+      "paper": "https://arxiv.org/html/2401.02957v2",
+      "official_implementation": "https://github.com/Jiawei-Yang/Denoising-ViT",
+      "read_scope": "Abstract, sections 2, 3, 4.1-4.3, 5.1, appendix H evaluation, author README. PDF fetch failed; no independent visual inspection of figures.",
+      "verified_mechanism": "Factors features into image semantics, position-dependent artifacts, and interaction residual. Per-image neural fields enforce cross-view consistency; a single Transformer block learns a generalizable denoiser on frozen ViT outputs. DINOv2 and register variants are included.",
+      "overlap": "Normal-data cross-view consistency, positional denoising, and a small frozen-backbone adapter are already explicit precedents, not sufficient novelty.",
+      "boundary": "Dense semantic/geometric tasks, not evidence that removing position information preserves tiny industrial defects. Position artifacts are not equivalent to distant-context contamination. No result here establishes our encoder is the failure source."
+    },
+    {
+      "name": "PL-SCEA: Reconfiguring Pretrained Attention for Few-Shot Industrial Anomaly Detection",
+      "status": "arXiv 2609.03655v1, 2026-09-03 preprint; conference acceptance not verified",
+      "paper": "https://arxiv.org/html/2609.03655v1",
+      "official_implementation": null,
+      "implementation_status": "No author implementation link located in the read paper; not a claim that none exists.",
+      "read_scope": "Introduction, related work, complete attention equations 1-10, implementation details, fixed-support attention ablations and component-comparison discussion. PDF text inspected; figures not independently visually inspected.",
+      "verified_mechanism": "Frozen RADIOv3 final attention first contextualizes V with QK, computes normalized self-correlations, standardizes per token, retains positive relations and applies power-law weights, then reaggregates V. Residual, normalization, MLP remain. Includes VAE and memory-bank readouts.",
+      "overlap": "Directly changing frozen encoder token interactions for few-shot industrial anomaly localization is already studied. This is a particularly close warning against presenting 'change the eyes' as an unexplored direction.",
+      "boundary": "RADIOv3 rather than our DINOv2; published comparison scores mix source baselines and local runs. Controlled attention ablations are one support seed. Positive results do not identify our nuisance mechanism or justify copying the intervention."
+    },
+    {
+      "name": "What DINO saw: ALiBi positional encoding reduces positional bias in Vision Transformers",
+      "status": "arXiv 2603.16840v1, 2026-03-17 preprint; conference acceptance not verified",
+      "paper": "https://arxiv.org/html/2603.16840v1",
+      "official_implementation": "https://github.com/tldr-group/dino-saw",
+      "read_scope": "Abstract/introduction, sections 3.1-3.2, selected positional-bias discussion and code availability. Repository code not independently audited.",
+      "verified_mechanism": "Measures coordinate predictability from frozen features; replaces learned positional embeddings with normalized 2D ALiBi biases and fine-tunes DINOv2 using original embeddings as teacher targets. Targets microscopy/material segmentation.",
+      "overlap": "Diagnosing coordinate leakage and reducing positional bias are established research directions.",
+      "boundary": "Backbone fine-tuning exceeds a frozen-backbone-only arm. Coordinate predictability alone does not prove harmful bias: industrial layout can legitimately encode position. It also does not isolate sub-patch phase or global-context effects."
+    }
+  ],
+  "unresolved": [
+    "Attention modification, adapter and positional denoising are established; novelty not demonstrated",
+    "Paper data budgets and implementation equivalence require audit before quantitative comparison",
+    "SCLIP/NACLIP/AnomalyCLIP attention precedents and Dinomaly2 not fully audited in this round"
+  ]
+}

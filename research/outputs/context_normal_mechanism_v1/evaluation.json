@@ -1,0 +1,1741 @@
+{
+  "status": "DESCRIPTIVE_DEVELOPMENT_DIAGNOSIS",
+  "visual_reviewer": "Codex; not independent human ground truth",
+  "all_point_metrics": {
+    "ContextNormal": {
+      "AUROC": 0.859375,
+      "normal_points": 8,
+      "defect_points": 8,
+      "normal_median_R": 0.17050716280937195,
+      "defect_median_R": 0.6587343811988831,
+      "original_support_normal": 6,
+      "original_support_defect": 0
+    },
+    "CenterNormal": {
+      "AUROC": 0.96875,
+      "normal_points": 8,
+      "defect_points": 8,
+      "normal_median_R": 0.050018250942230225,
+      "defect_median_R": 0.2899746596813202,
+      "original_support_normal": 7,
+      "original_support_defect": 1
+    }
+  },
+  "context_both_adequate_counts": {
+    "0": 7,
+    "1": 5
+  },
+  "conditional_interpretation_eligible": true,
+  "conditional_context_adequate_metrics": {
+    "ContextNormal": {
+      "AUROC": 1.0,
+      "normal_points": 7,
+      "defect_points": 5,
+      "normal_median_R": 0.1500290036201477,
+      "defect_median_R": 0.6504788994789124,
+      "original_support_normal": 6,
+      "original_support_defect": 0
+    },
+    "CenterNormal": {
+      "AUROC": 1.0,
+      "normal_points": 7,
+      "defect_points": 5,
+      "normal_median_R": 0.04217207431793213,
+      "defect_median_R": 0.29335033893585205,
+      "original_support_normal": 7,
+      "original_support_defect": 0
+    }
+  },
+  "paired_bootstrap_AUROC_delta_context_minus_center": {
+    "replicates": 2000,
+    "seed": 20261025,
+    "estimate": -0.109375,
+    "percentile95": [
+      -0.375,
+      0.03125
+    ]
+  },
+  "pairwise": [
+    {
+      "pair": 1,
+      "defect": "P01A",
+      "normal": "P01N",
+      "ContextNormal": {
+        "defect_R": 0.6504788994789124,
+        "normal_R": 0.1909853219985962,
+        "defect_larger": true
+      },
+      "CenterNormal": {
+        "defect_R": 0.3653254508972168,
+        "normal_R": 0.05786442756652832,
+        "defect_larger": true
+      }
+    },
+    {
+      "pair": 2,
+      "defect": "P02A",
+      "normal": "P02N",
+      "ContextNormal": {
+        "defect_R": 0.7112746834754944,
+        "normal_R": 0.5398093461990356,
+        "defect_larger": true
+      },
+      "CenterNormal": {
+        "defect_R": 0.4207722544670105,
+        "normal_R": 0.004767000675201416,
+        "defect_larger": true
+      }
+    },
+    {
+      "pair": 3,
+      "defect": "P03A",
+      "normal": "P03N",
+      "ContextNormal": {
+        "defect_R": 0.5245601534843445,
+        "normal_R": 0.14328783750534058,
+        "defect_larger": true
+      },
+      "CenterNormal": {
+        "defect_R": 0.0804908275604248,
+        "normal_R": 0.08019441366195679,
+        "defect_larger": true
+      }
+    },
+    {
+      "pair": 4,
+      "defect": "P04A",
+      "normal": "P04N",
+      "ContextNormal": {
+        "defect_R": 0.6844715476036072,
+        "normal_R": 0.7762202024459839,
+        "defect_larger": false
+      },
+      "CenterNormal": {
+        "defect_R": 0.29335033893585205,
+        "normal_R": 0.11705625057220459,
+        "defect_larger": true
+      }
+    },
+    {
+      "pair": 5,
+      "defect": "P05A",
+      "normal": "P05N",
+      "ContextNormal": {
+        "defect_R": 0.6669898629188538,
+        "normal_R": 0.05082857608795166,
+        "defect_larger": true
+      },
+      "CenterNormal": {
+        "defect_R": 0.28659898042678833,
+        "normal_R": 0.03844165802001953,
+        "defect_larger": true
+      }
+    },
+    {
+      "pair": 6,
+      "defect": "P06A",
+      "normal": "P06N",
+      "ContextNormal": {
+        "defect_R": 0.5706907510757446,
+        "normal_R": 0.04817080497741699,
+        "defect_larger": true
+      },
+      "CenterNormal": {
+        "defect_R": 0.22382891178131104,
+        "normal_R": 0.029202640056610107,
+        "defect_larger": true
+      }
+    },
+    {
+      "pair": 7,
+      "defect": "P07A",
+      "normal": "P07N",
+      "ContextNormal": {
+        "defect_R": 0.6461844444274902,
+        "normal_R": 0.32976973056793213,
+        "defect_larger": true
+      },
+      "CenterNormal": {
+        "defect_R": 0.352949857711792,
+        "normal_R": 0.08821427822113037,
+        "defect_larger": true
+      }
+    },
+    {
+      "pair": 8,
+      "defect": "P08A",
+      "normal": "P08N",
+      "ContextNormal": {
+        "defect_R": 0.6850359439849854,
+        "normal_R": 0.1500290036201477,
+        "defect_larger": true
+      },
+      "CenterNormal": {
+        "defect_R": 0.22086113691329956,
+        "normal_R": 0.04217207431793213,
+        "defect_larger": true
+      }
+    }
+  ],
+  "rows": [
+    {
+      "point_id": "P01A",
+      "pair": 1,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/061.JPG",
+      "cell": [
+        3,
+        24,
+        21
+      ],
+      "center_GT_fraction": 1.0,
+      "ring_GT_fraction": 0.2879464285714286,
+      "clean_ring_candidate_available": false,
+      "opaque_id": "X09",
+      "visual_note": "A/B在下部蜡面内部，环内缺少查询右下斜边；C/D保持右下边缘的外部结构。查询边缘有局部凸起，不能要求参照复制异常形状。",
+      "ContextNormal": {
+        "C": 0.2956390380859375,
+        "R": 0.6504788994789124,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0999.JPG",
+            "group_id": "candle/Data/Images/Normal/0999.JPG",
+            "tile": 3,
+            "row": 24,
+            "col": 21,
+            "center_tile": 3,
+            "center_row": 24,
+            "center_col": 21,
+            "d_ctx": 0.2922018766403198,
+            "d_ctr": 0.6053215265274048,
+            "selection_distance": 0.2922018766403198,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0167.JPG",
+            "group_id": "candle/Data/Images/Normal/0167.JPG",
+            "tile": 3,
+            "row": 25,
+            "col": 20,
+            "center_tile": 3,
+            "center_row": 25,
+            "center_col": 20,
+            "d_ctx": 0.2956390380859375,
+            "d_ctr": 0.6504788994789124,
+            "selection_distance": 0.2956390380859375,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.48181235790252686,
+        "R": 0.3653254508972168,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0342.JPG",
+            "group_id": "candle/Data/Images/Normal/0342.JPG",
+            "tile": 0,
+            "row": 19,
+            "col": 15,
+            "center_tile": 0,
+            "center_row": 19,
+            "center_col": 15,
+            "d_ctx": 0.48181235790252686,
+            "d_ctr": 0.358351469039917,
+            "selection_distance": 0.358351469039917,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0568.JPG",
+            "group_id": "candle/Data/Images/Normal/0568.JPG",
+            "tile": 3,
+            "row": 23,
+            "col": 16,
+            "center_tile": 3,
+            "center_row": 23,
+            "center_col": 16,
+            "d_ctx": 0.43463557958602905,
+            "d_ctr": 0.3653254508972168,
+            "selection_distance": 0.3653254508972168,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "wrong",
+          "wrong"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P01N",
+      "pair": 1,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0869.JPG",
+      "cell": [
+        3,
+        24,
+        21
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X08",
+      "visual_note": "四个参照均为右下圆边；有轻微曲率变化，未见明显区域或方向错配。",
+      "ContextNormal": {
+        "C": 0.0639079213142395,
+        "R": 0.1909853219985962,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0732.JPG",
+            "group_id": "candle/Data/Images/Normal/0732.JPG",
+            "tile": 3,
+            "row": 24,
+            "col": 21,
+            "center_tile": 3,
+            "center_row": 24,
+            "center_col": 21,
+            "d_ctx": 0.06267726421356201,
+            "d_ctr": 0.1909853219985962,
+            "selection_distance": 0.06267726421356201,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0880.JPG",
+            "group_id": "candle/Data/Images/Normal/0880.JPG",
+            "tile": 3,
+            "row": 24,
+            "col": 21,
+            "center_tile": 3,
+            "center_row": 24,
+            "center_col": 21,
+            "d_ctx": 0.0639079213142395,
+            "d_ctr": 0.05896812677383423,
+            "selection_distance": 0.0639079213142395,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      },
+      "CenterNormal": {
+        "C": 0.11251020431518555,
+        "R": 0.05786442756652832,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0582.JPG",
+            "group_id": "candle/Data/Images/Normal/0582.JPG",
+            "tile": 3,
+            "row": 24,
+            "col": 20,
+            "center_tile": 3,
+            "center_row": 24,
+            "center_col": 20,
+            "d_ctx": 0.07654052972793579,
+            "d_ctr": 0.050788044929504395,
+            "selection_distance": 0.050788044929504395,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0232.JPG",
+            "group_id": "candle/Data/Images/Normal/0232.JPG",
+            "tile": 3,
+            "row": 24,
+            "col": 20,
+            "center_tile": 3,
+            "center_row": 24,
+            "center_col": 20,
+            "d_ctx": 0.11251020431518555,
+            "d_ctr": 0.05786442756652832,
+            "selection_distance": 0.05786442756652832,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      }
+    },
+    {
+      "point_id": "P02A",
+      "pair": 2,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/084.JPG",
+      "cell": [
+        3,
+        12,
+        19
+      ],
+      "center_GT_fraction": 0.413265306122449,
+      "ring_GT_fraction": 0.06505102040816327,
+      "clean_ring_candidate_available": false,
+      "opaque_id": "X16",
+      "visual_note": "D的上方圆边位置较接近；A/B的圆边距离及曲率存疑；C用烛芯邻域对应查询靠上缘位置，结构错误。查询纹理延伸到遮挡之外。",
+      "ContextNormal": {
+        "C": 0.3159791827201843,
+        "R": 0.7112746834754944,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0567.JPG",
+            "group_id": "candle/Data/Images/Normal/0567.JPG",
+            "tile": 3,
+            "row": 12,
+            "col": 18,
+            "center_tile": 3,
+            "center_row": 12,
+            "center_col": 18,
+            "d_ctx": 0.31253838539123535,
+            "d_ctr": 0.6860674619674683,
+            "selection_distance": 0.31253838539123535,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0410.JPG",
+            "group_id": "candle/Data/Images/Normal/0410.JPG",
+            "tile": 3,
+            "row": 12,
+            "col": 18,
+            "center_tile": 3,
+            "center_row": 12,
+            "center_col": 18,
+            "d_ctx": 0.3159791827201843,
+            "d_ctr": 0.7112746834754944,
+            "selection_distance": 0.3159791827201843,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "questionable",
+          "questionable"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.42672741413116455,
+        "R": 0.4207722544670105,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0567.JPG",
+            "group_id": "candle/Data/Images/Normal/0567.JPG",
+            "tile": 3,
+            "row": 11,
+            "col": 19,
+            "center_tile": 3,
+            "center_row": 11,
+            "center_col": 19,
+            "d_ctx": 0.3735421895980835,
+            "d_ctr": 0.40407466888427734,
+            "selection_distance": 0.40407466888427734,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0354.JPG",
+            "group_id": "candle/Data/Images/Normal/0354.JPG",
+            "tile": 1,
+            "row": 15,
+            "col": 16,
+            "center_tile": 1,
+            "center_row": 15,
+            "center_col": 16,
+            "d_ctx": 0.42672741413116455,
+            "d_ctr": 0.4207722544670105,
+            "selection_distance": 0.4207722544670105,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "wrong",
+          "adequate"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P02N",
+      "pair": 2,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0648.JPG",
+      "cell": [
+        3,
+        12,
+        19
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X14",
+      "visual_note": "均为靠近右上缘的内部蜡面，主要边界方向与所处区域相近。",
+      "ContextNormal": {
+        "C": 0.06001096963882446,
+        "R": 0.5398093461990356,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0999.JPG",
+            "group_id": "candle/Data/Images/Normal/0999.JPG",
+            "tile": 3,
+            "row": 11,
+            "col": 19,
+            "center_tile": 3,
+            "center_row": 11,
+            "center_col": 19,
+            "d_ctx": 0.05406153202056885,
+            "d_ctr": 0.277538001537323,
+            "selection_distance": 0.05406153202056885,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0202.JPG",
+            "group_id": "candle/Data/Images/Normal/0202.JPG",
+            "tile": 3,
+            "row": 11,
+            "col": 19,
+            "center_tile": 3,
+            "center_row": 11,
+            "center_col": 19,
+            "d_ctx": 0.06001096963882446,
+            "d_ctr": 0.5398093461990356,
+            "selection_distance": 0.06001096963882446,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.08903110027313232,
+        "R": 0.004767000675201416,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0993.JPG",
+            "group_id": "candle/Data/Images/Normal/0993.JPG",
+            "tile": 3,
+            "row": 12,
+            "col": 19,
+            "center_tile": 3,
+            "center_row": 12,
+            "center_col": 19,
+            "d_ctx": 0.08903110027313232,
+            "d_ctr": 0.004132568836212158,
+            "selection_distance": 0.004132568836212158,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0913.JPG",
+            "group_id": "candle/Data/Images/Normal/0913.JPG",
+            "tile": 3,
+            "row": 12,
+            "col": 19,
+            "center_tile": 3,
+            "center_row": 12,
+            "center_col": 19,
+            "d_ctx": 0.07846724987030029,
+            "d_ctr": 0.004767000675201416,
+            "selection_distance": 0.004767000675201416,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      }
+    },
+    {
+      "point_id": "P03A",
+      "pair": 3,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/098.JPG",
+      "cell": [
+        1,
+        11,
+        24
+      ],
+      "center_GT_fraction": 1.0,
+      "ring_GT_fraction": 0.1839923469387755,
+      "clean_ring_candidate_available": false,
+      "opaque_id": "X01",
+      "visual_note": "A/D右缘方向与相对位置接近；B/C仍为右缘，但环内蜡面/背景分界偏移，精确对应存疑。",
+      "ContextNormal": {
+        "C": 0.12901532649993896,
+        "R": 0.5245601534843445,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0993.JPG",
+            "group_id": "candle/Data/Images/Normal/0993.JPG",
+            "tile": 1,
+            "row": 12,
+            "col": 25,
+            "center_tile": 1,
+            "center_row": 12,
+            "center_col": 25,
+            "d_ctx": 0.12345445156097412,
+            "d_ctr": 0.5245601534843445,
+            "selection_distance": 0.12345445156097412,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0474.JPG",
+            "group_id": "candle/Data/Images/Normal/0474.JPG",
+            "tile": 1,
+            "row": 10,
+            "col": 24,
+            "center_tile": 1,
+            "center_row": 10,
+            "center_col": 24,
+            "d_ctx": 0.12901532649993896,
+            "d_ctr": 0.08308804035186768,
+            "selection_distance": 0.12901532649993896,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "questionable",
+          "adequate"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.16508102416992188,
+        "R": 0.0804908275604248,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0043.JPG",
+            "group_id": "candle/Data/Images/Normal/0043.JPG",
+            "tile": 1,
+            "row": 10,
+            "col": 24,
+            "center_tile": 1,
+            "center_row": 10,
+            "center_col": 24,
+            "d_ctx": 0.15571671724319458,
+            "d_ctr": 0.07342493534088135,
+            "selection_distance": 0.07342493534088135,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0993.JPG",
+            "group_id": "candle/Data/Images/Normal/0993.JPG",
+            "tile": 1,
+            "row": 11,
+            "col": 24,
+            "center_tile": 1,
+            "center_row": 11,
+            "center_col": 24,
+            "d_ctx": 0.16508102416992188,
+            "d_ctr": 0.0804908275604248,
+            "selection_distance": 0.0804908275604248,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "questionable"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": true
+      }
+    },
+    {
+      "point_id": "P03N",
+      "pair": 3,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0725.JPG",
+      "cell": [
+        1,
+        11,
+        24
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X05",
+      "visual_note": "B/C/D右缘结构基本对应；A曲率和下方边界位置偏移较多。",
+      "ContextNormal": {
+        "C": 0.046717047691345215,
+        "R": 0.14328783750534058,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0201.JPG",
+            "group_id": "candle/Data/Images/Normal/0201.JPG",
+            "tile": 1,
+            "row": 11,
+            "col": 24,
+            "center_tile": 1,
+            "center_row": 11,
+            "center_col": 24,
+            "d_ctx": 0.043487548828125,
+            "d_ctr": 0.14328783750534058,
+            "selection_distance": 0.043487548828125,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0711.JPG",
+            "group_id": "candle/Data/Images/Normal/0711.JPG",
+            "tile": 1,
+            "row": 11,
+            "col": 24,
+            "center_tile": 1,
+            "center_row": 11,
+            "center_col": 24,
+            "d_ctx": 0.046717047691345215,
+            "d_ctr": 0.06910133361816406,
+            "selection_distance": 0.046717047691345215,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      },
+      "CenterNormal": {
+        "C": 0.14368462562561035,
+        "R": 0.08019441366195679,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0711.JPG",
+            "group_id": "candle/Data/Images/Normal/0711.JPG",
+            "tile": 1,
+            "row": 11,
+            "col": 24,
+            "center_tile": 1,
+            "center_row": 11,
+            "center_col": 24,
+            "d_ctx": 0.04671686887741089,
+            "d_ctr": 0.06910127401351929,
+            "selection_distance": 0.06910127401351929,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0021.JPG",
+            "group_id": "candle/Data/Images/Normal/0021.JPG",
+            "tile": 3,
+            "row": 12,
+            "col": 23,
+            "center_tile": 3,
+            "center_row": 12,
+            "center_col": 23,
+            "d_ctx": 0.14368462562561035,
+            "d_ctr": 0.08019441366195679,
+            "selection_distance": 0.08019441366195679,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "questionable",
+          "adequate"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": true
+      }
+    },
+    {
+      "point_id": "P04A",
+      "pair": 4,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/024.JPG",
+      "cell": [
+        2,
+        15,
+        23
+      ],
+      "center_GT_fraction": 0.9591836734693877,
+      "ring_GT_fraction": 0.0663265306122449,
+      "clean_ring_candidate_available": false,
+      "opaque_id": "X06",
+      "visual_note": "A/B/D为同向右缘；C把右缘配到了左缘，前景背景左右关系相反。",
+      "ContextNormal": {
+        "C": 0.1805974245071411,
+        "R": 0.6844715476036072,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0880.JPG",
+            "group_id": "candle/Data/Images/Normal/0880.JPG",
+            "tile": 2,
+            "row": 15,
+            "col": 23,
+            "center_tile": 2,
+            "center_row": 15,
+            "center_col": 23,
+            "d_ctx": 0.1714257001876831,
+            "d_ctr": 0.6844715476036072,
+            "selection_distance": 0.1714257001876831,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0220.JPG",
+            "group_id": "candle/Data/Images/Normal/0220.JPG",
+            "tile": 2,
+            "row": 16,
+            "col": 23,
+            "center_tile": 2,
+            "center_row": 16,
+            "center_col": 23,
+            "d_ctx": 0.1805974245071411,
+            "d_ctr": 0.41211748123168945,
+            "selection_distance": 0.1805974245071411,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.5799062252044678,
+        "R": 0.29335033893585205,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0001.JPG",
+            "group_id": "candle/Data/Images/Normal/0001.JPG",
+            "tile": 2,
+            "row": 12,
+            "col": 23,
+            "center_tile": 2,
+            "center_row": 12,
+            "center_col": 23,
+            "d_ctx": 0.22731292247772217,
+            "d_ctr": 0.24185752868652344,
+            "selection_distance": 0.24185752868652344,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0211.JPG",
+            "group_id": "candle/Data/Images/Normal/0211.JPG",
+            "tile": 0,
+            "row": 11,
+            "col": 6,
+            "center_tile": 0,
+            "center_row": 11,
+            "center_col": 6,
+            "d_ctx": 0.5799062252044678,
+            "d_ctr": 0.29335033893585205,
+            "selection_distance": 0.29335033893585205,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "wrong"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P04N",
+      "pair": 4,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0964.JPG",
+      "cell": [
+        2,
+        15,
+        23
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X12",
+      "visual_note": "A右缘最接近；B/D虽同侧但边界倾斜和中心相对位置有偏移；C为左下缘，方向及前景背景关系不同。",
+      "ContextNormal": {
+        "C": 0.07801556587219238,
+        "R": 0.7762202024459839,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0474.JPG",
+            "group_id": "candle/Data/Images/Normal/0474.JPG",
+            "tile": 2,
+            "row": 14,
+            "col": 23,
+            "center_tile": 2,
+            "center_row": 14,
+            "center_col": 23,
+            "d_ctx": 0.07678455114364624,
+            "d_ctr": 0.7273685932159424,
+            "selection_distance": 0.07678455114364624,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0913.JPG",
+            "group_id": "candle/Data/Images/Normal/0913.JPG",
+            "tile": 2,
+            "row": 15,
+            "col": 23,
+            "center_tile": 2,
+            "center_row": 15,
+            "center_col": 23,
+            "d_ctx": 0.07801556587219238,
+            "d_ctr": 0.7762202024459839,
+            "selection_distance": 0.07801556587219238,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "questionable"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.5325883626937866,
+        "R": 0.11705625057220459,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0166.JPG",
+            "group_id": "candle/Data/Images/Normal/0166.JPG",
+            "tile": 1,
+            "row": 20,
+            "col": 9,
+            "center_tile": 1,
+            "center_row": 20,
+            "center_col": 9,
+            "d_ctx": 0.5325883626937866,
+            "d_ctr": 0.11331343650817871,
+            "selection_distance": 0.11331343650817871,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0880.JPG",
+            "group_id": "candle/Data/Images/Normal/0880.JPG",
+            "tile": 2,
+            "row": 13,
+            "col": 23,
+            "center_tile": 2,
+            "center_row": 13,
+            "center_col": 23,
+            "d_ctx": 0.12292194366455078,
+            "d_ctr": 0.11705625057220459,
+            "selection_distance": 0.11705625057220459,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "wrong",
+          "questionable"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P05A",
+      "pair": 5,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/020.JPG",
+      "cell": [
+        0,
+        7,
+        10
+      ],
+      "center_GT_fraction": 0.35714285714285715,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X04",
+      "visual_note": "B/D较接近查询的左上斜边；A/C更接近顶部圆弧，环内分界高度与方向有偏差。",
+      "ContextNormal": {
+        "C": 0.13712942600250244,
+        "R": 0.6669898629188538,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0066.JPG",
+            "group_id": "candle/Data/Images/Normal/0066.JPG",
+            "tile": 0,
+            "row": 5,
+            "col": 11,
+            "center_tile": 0,
+            "center_row": 5,
+            "center_col": 11,
+            "d_ctx": 0.13088548183441162,
+            "d_ctr": 0.6669898629188538,
+            "selection_distance": 0.13088548183441162,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0211.JPG",
+            "group_id": "candle/Data/Images/Normal/0211.JPG",
+            "tile": 0,
+            "row": 6,
+            "col": 10,
+            "center_tile": 0,
+            "center_row": 6,
+            "center_col": 10,
+            "d_ctx": 0.13712942600250244,
+            "d_ctr": 0.6584432125091553,
+            "selection_distance": 0.13712942600250244,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "questionable"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.20248031616210938,
+        "R": 0.28659898042678833,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0211.JPG",
+            "group_id": "candle/Data/Images/Normal/0211.JPG",
+            "tile": 0,
+            "row": 4,
+            "col": 13,
+            "center_tile": 0,
+            "center_row": 4,
+            "center_col": 13,
+            "d_ctx": 0.20248031616210938,
+            "d_ctr": 0.2842174768447876,
+            "selection_distance": 0.2842174768447876,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0173.JPG",
+            "group_id": "candle/Data/Images/Normal/0173.JPG",
+            "tile": 1,
+            "row": 6,
+            "col": 11,
+            "center_tile": 1,
+            "center_row": 6,
+            "center_col": 11,
+            "d_ctx": 0.18355131149291992,
+            "d_ctr": 0.28659898042678833,
+            "selection_distance": 0.28659898042678833,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "questionable",
+          "adequate"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P05N",
+      "pair": 5,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0659.JPG",
+      "cell": [
+        0,
+        7,
+        10
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X15",
+      "visual_note": "四个参照均为左上边缘，外环轮廓大体对齐。",
+      "ContextNormal": {
+        "C": 0.08701401948928833,
+        "R": 0.05082857608795166,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0001.JPG",
+            "group_id": "candle/Data/Images/Normal/0001.JPG",
+            "tile": 0,
+            "row": 7,
+            "col": 10,
+            "center_tile": 0,
+            "center_row": 7,
+            "center_col": 10,
+            "d_ctx": 0.054512977600097656,
+            "d_ctr": 0.03373616933822632,
+            "selection_distance": 0.054512977600097656,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0993.JPG",
+            "group_id": "candle/Data/Images/Normal/0993.JPG",
+            "tile": 0,
+            "row": 7,
+            "col": 10,
+            "center_tile": 0,
+            "center_row": 7,
+            "center_col": 10,
+            "d_ctx": 0.08701401948928833,
+            "d_ctr": 0.05082857608795166,
+            "selection_distance": 0.08701401948928833,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      },
+      "CenterNormal": {
+        "C": 0.18165475130081177,
+        "R": 0.03844165802001953,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0001.JPG",
+            "group_id": "candle/Data/Images/Normal/0001.JPG",
+            "tile": 0,
+            "row": 6,
+            "col": 11,
+            "center_tile": 0,
+            "center_row": 6,
+            "center_col": 11,
+            "d_ctx": 0.1173858642578125,
+            "d_ctr": 0.029583752155303955,
+            "selection_distance": 0.029583752155303955,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0622.JPG",
+            "group_id": "candle/Data/Images/Normal/0622.JPG",
+            "tile": 0,
+            "row": 6,
+            "col": 11,
+            "center_tile": 0,
+            "center_row": 6,
+            "center_col": 11,
+            "d_ctx": 0.18165475130081177,
+            "d_ctr": 0.03844165802001953,
+            "selection_distance": 0.03844165802001953,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      }
+    },
+    {
+      "point_id": "P06A",
+      "pair": 6,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/023.JPG",
+      "cell": [
+        1,
+        21,
+        23
+      ],
+      "center_GT_fraction": 0.9846938775510204,
+      "ring_GT_fraction": 0.10459183673469388,
+      "clean_ring_candidate_available": false,
+      "opaque_id": "X03",
+      "visual_note": "A/B为近竖直右缘，查询为右下斜边，方向不符；C/D为对应的右下轮廓。",
+      "ContextNormal": {
+        "C": 0.15635567903518677,
+        "R": 0.5706907510757446,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0166.JPG",
+            "group_id": "candle/Data/Images/Normal/0166.JPG",
+            "tile": 1,
+            "row": 21,
+            "col": 22,
+            "center_tile": 1,
+            "center_row": 21,
+            "center_col": 22,
+            "d_ctx": 0.154859721660614,
+            "d_ctr": 0.51871657371521,
+            "selection_distance": 0.154859721660614,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0173.JPG",
+            "group_id": "candle/Data/Images/Normal/0173.JPG",
+            "tile": 1,
+            "row": 21,
+            "col": 21,
+            "center_tile": 1,
+            "center_row": 21,
+            "center_col": 21,
+            "d_ctx": 0.15635567903518677,
+            "d_ctr": 0.5706907510757446,
+            "selection_distance": 0.15635567903518677,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.33387577533721924,
+        "R": 0.22382891178131104,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0220.JPG",
+            "group_id": "candle/Data/Images/Normal/0220.JPG",
+            "tile": 2,
+            "row": 16,
+            "col": 23,
+            "center_tile": 2,
+            "center_row": 16,
+            "center_col": 23,
+            "d_ctx": 0.32994693517684937,
+            "d_ctr": 0.21456420421600342,
+            "selection_distance": 0.21456420421600342,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0321.JPG",
+            "group_id": "candle/Data/Images/Normal/0321.JPG",
+            "tile": 1,
+            "row": 16,
+            "col": 25,
+            "center_tile": 1,
+            "center_row": 16,
+            "center_col": 25,
+            "d_ctx": 0.33387577533721924,
+            "d_ctr": 0.22382891178131104,
+            "selection_distance": 0.22382891178131104,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "wrong",
+          "wrong"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P06N",
+      "pair": 6,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0690.JPG",
+      "cell": [
+        1,
+        21,
+        23
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X07",
+      "visual_note": "四个参照均对应右下斜圆边，分界相对遮挡框位置基本一致。",
+      "ContextNormal": {
+        "C": 0.039820313453674316,
+        "R": 0.04817080497741699,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0030.JPG",
+            "group_id": "candle/Data/Images/Normal/0030.JPG",
+            "tile": 1,
+            "row": 21,
+            "col": 23,
+            "center_tile": 1,
+            "center_row": 21,
+            "center_col": 23,
+            "d_ctx": 0.037120938301086426,
+            "d_ctr": 0.04817080497741699,
+            "selection_distance": 0.037120938301086426,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0232.JPG",
+            "group_id": "candle/Data/Images/Normal/0232.JPG",
+            "tile": 1,
+            "row": 21,
+            "col": 23,
+            "center_tile": 1,
+            "center_row": 21,
+            "center_col": 23,
+            "d_ctx": 0.039820313453674316,
+            "d_ctr": 0.0347098708152771,
+            "selection_distance": 0.039820313453674316,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      },
+      "CenterNormal": {
+        "C": 0.05068916082382202,
+        "R": 0.029202640056610107,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0778.JPG",
+            "group_id": "candle/Data/Images/Normal/0778.JPG",
+            "tile": 1,
+            "row": 21,
+            "col": 23,
+            "center_tile": 1,
+            "center_row": 21,
+            "center_col": 23,
+            "d_ctx": 0.04007411003112793,
+            "d_ctr": 0.027289271354675293,
+            "selection_distance": 0.027289271354675293,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0167.JPG",
+            "group_id": "candle/Data/Images/Normal/0167.JPG",
+            "tile": 1,
+            "row": 21,
+            "col": 22,
+            "center_tile": 1,
+            "center_row": 21,
+            "center_col": 22,
+            "d_ctx": 0.05068916082382202,
+            "d_ctr": 0.029202640056610107,
+            "selection_distance": 0.029202640056610107,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      }
+    },
+    {
+      "point_id": "P07A",
+      "pair": 7,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/065.JPG",
+      "cell": [
+        2,
+        11,
+        11
+      ],
+      "center_GT_fraction": 1.0,
+      "ring_GT_fraction": 0.2232142857142857,
+      "clean_ring_candidate_available": false,
+      "opaque_id": "X11",
+      "visual_note": "A/C为左上圆边；B/D为下部蜡面内部，未对应查询环内的左上边界。",
+      "ContextNormal": {
+        "C": 0.31337451934814453,
+        "R": 0.6461844444274902,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0030.JPG",
+            "group_id": "candle/Data/Images/Normal/0030.JPG",
+            "tile": 2,
+            "row": 11,
+            "col": 10,
+            "center_tile": 2,
+            "center_row": 11,
+            "center_col": 10,
+            "d_ctx": 0.29710668325424194,
+            "d_ctr": 0.5870688557624817,
+            "selection_distance": 0.29710668325424194,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0161.JPG",
+            "group_id": "candle/Data/Images/Normal/0161.JPG",
+            "tile": 2,
+            "row": 11,
+            "col": 12,
+            "center_tile": 2,
+            "center_row": 11,
+            "center_col": 12,
+            "d_ctx": 0.31337451934814453,
+            "d_ctr": 0.6461844444274902,
+            "selection_distance": 0.31337451934814453,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.38667023181915283,
+        "R": 0.352949857711792,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0201.JPG",
+            "group_id": "candle/Data/Images/Normal/0201.JPG",
+            "tile": 0,
+            "row": 18,
+            "col": 14,
+            "center_tile": 0,
+            "center_row": 18,
+            "center_col": 14,
+            "d_ctx": 0.3768709897994995,
+            "d_ctr": 0.3119821548461914,
+            "selection_distance": 0.3119821548461914,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0202.JPG",
+            "group_id": "candle/Data/Images/Normal/0202.JPG",
+            "tile": 1,
+            "row": 19,
+            "col": 15,
+            "center_tile": 1,
+            "center_row": 19,
+            "center_col": 15,
+            "d_ctx": 0.38667023181915283,
+            "d_ctr": 0.352949857711792,
+            "selection_distance": 0.352949857711792,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "wrong",
+          "wrong"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P07N",
+      "pair": 7,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0172.JPG",
+      "cell": [
+        2,
+        11,
+        11
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X10",
+      "visual_note": "A/B为相近左上圆边；C更深入蜡面，D更靠外缘，分界相对中心位置存疑。",
+      "ContextNormal": {
+        "C": 0.06007319688796997,
+        "R": 0.32976973056793213,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0911.JPG",
+            "group_id": "candle/Data/Images/Normal/0911.JPG",
+            "tile": 2,
+            "row": 11,
+            "col": 11,
+            "center_tile": 2,
+            "center_row": 11,
+            "center_col": 11,
+            "d_ctx": 0.05890190601348877,
+            "d_ctr": 0.2793635129928589,
+            "selection_distance": 0.05890190601348877,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0093.JPG",
+            "group_id": "candle/Data/Images/Normal/0093.JPG",
+            "tile": 2,
+            "row": 11,
+            "col": 11,
+            "center_tile": 2,
+            "center_row": 11,
+            "center_col": 11,
+            "d_ctx": 0.06007319688796997,
+            "d_ctr": 0.32976973056793213,
+            "selection_distance": 0.06007319688796997,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      },
+      "CenterNormal": {
+        "C": 0.22436589002609253,
+        "R": 0.08821427822113037,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0560.JPG",
+            "group_id": "candle/Data/Images/Normal/0560.JPG",
+            "tile": 2,
+            "row": 10,
+            "col": 12,
+            "center_tile": 2,
+            "center_row": 10,
+            "center_col": 12,
+            "d_ctx": 0.22436589002609253,
+            "d_ctr": 0.0639600157737732,
+            "selection_distance": 0.0639600157737732,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0147.JPG",
+            "group_id": "candle/Data/Images/Normal/0147.JPG",
+            "tile": 2,
+            "row": 13,
+            "col": 11,
+            "center_tile": 2,
+            "center_row": 13,
+            "center_col": 11,
+            "d_ctx": 0.16060346364974976,
+            "d_ctr": 0.08821427822113037,
+            "selection_distance": 0.08821427822113037,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "questionable",
+          "questionable"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": true
+      }
+    },
+    {
+      "point_id": "P08A",
+      "pair": 8,
+      "label": 1,
+      "image_id": "candle/Data/Images/Anomaly/018.JPG",
+      "cell": [
+        1,
+        20,
+        22
+      ],
+      "center_GT_fraction": 0.9948979591836735,
+      "ring_GT_fraction": 0.09151785714285714,
+      "clean_ring_candidate_available": false,
+      "opaque_id": "X13",
+      "visual_note": "B/C为右下圆边；A为底部近水平圆边、D为上侧右缘，其边界方向不同。",
+      "ContextNormal": {
+        "C": 0.11421847343444824,
+        "R": 0.6850359439849854,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0776.JPG",
+            "group_id": "candle/Data/Images/Normal/0776.JPG",
+            "tile": 1,
+            "row": 20,
+            "col": 22,
+            "center_tile": 1,
+            "center_row": 20,
+            "center_col": 22,
+            "d_ctx": 0.11330407857894897,
+            "d_ctr": 0.6850359439849854,
+            "selection_distance": 0.11330407857894897,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0905.JPG",
+            "group_id": "candle/Data/Images/Normal/0905.JPG",
+            "tile": 1,
+            "row": 19,
+            "col": 23,
+            "center_tile": 1,
+            "center_row": 19,
+            "center_col": 23,
+            "d_ctx": 0.11421847343444824,
+            "d_ctr": 0.6723827123641968,
+            "selection_distance": 0.11421847343444824,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": false
+      },
+      "CenterNormal": {
+        "C": 0.3400946259498596,
+        "R": 0.22086113691329956,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0474.JPG",
+            "group_id": "candle/Data/Images/Normal/0474.JPG",
+            "tile": 3,
+            "row": 26,
+            "col": 16,
+            "center_tile": 3,
+            "center_row": 26,
+            "center_col": 16,
+            "d_ctx": 0.3230808973312378,
+            "d_ctr": 0.22072851657867432,
+            "selection_distance": 0.22072851657867432,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0993.JPG",
+            "group_id": "candle/Data/Images/Normal/0993.JPG",
+            "tile": 1,
+            "row": 12,
+            "col": 25,
+            "center_tile": 1,
+            "center_row": 12,
+            "center_col": 25,
+            "d_ctx": 0.3400946259498596,
+            "d_ctr": 0.22086113691329956,
+            "selection_distance": 0.22086113691329956,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "wrong",
+          "wrong"
+        ],
+        "both_visually_adequate": false,
+        "original_point_support": false
+      }
+    },
+    {
+      "point_id": "P08N",
+      "pair": 8,
+      "label": 0,
+      "image_id": "candle/Data/Images/Normal/0402.JPG",
+      "cell": [
+        1,
+        20,
+        22
+      ],
+      "center_GT_fraction": 0.0,
+      "ring_GT_fraction": 0.0,
+      "clean_ring_candidate_available": true,
+      "opaque_id": "X02",
+      "visual_note": "四个参照均为右下圆边，邻域的轮廓方向和相对位置基本一致。",
+      "ContextNormal": {
+        "C": 0.06001436710357666,
+        "R": 0.1500290036201477,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0913.JPG",
+            "group_id": "candle/Data/Images/Normal/0913.JPG",
+            "tile": 1,
+            "row": 21,
+            "col": 22,
+            "center_tile": 1,
+            "center_row": 21,
+            "center_col": 22,
+            "d_ctx": 0.04793649911880493,
+            "d_ctr": 0.04518622159957886,
+            "selection_distance": 0.04793649911880493,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0137.JPG",
+            "group_id": "candle/Data/Images/Normal/0137.JPG",
+            "tile": 1,
+            "row": 20,
+            "col": 22,
+            "center_tile": 1,
+            "center_row": 20,
+            "center_col": 22,
+            "d_ctx": 0.06001436710357666,
+            "d_ctr": 0.1500290036201477,
+            "selection_distance": 0.06001436710357666,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      },
+      "CenterNormal": {
+        "C": 0.08458304405212402,
+        "R": 0.04217207431793213,
+        "donors": [
+          {
+            "image_id": "candle/Data/Images/Normal/0030.JPG",
+            "group_id": "candle/Data/Images/Normal/0030.JPG",
+            "tile": 1,
+            "row": 20,
+            "col": 22,
+            "center_tile": 1,
+            "center_row": 20,
+            "center_col": 22,
+            "d_ctx": 0.07096034288406372,
+            "d_ctr": 0.038836121559143066,
+            "selection_distance": 0.038836121559143066,
+            "paired_center_valid": true
+          },
+          {
+            "image_id": "candle/Data/Images/Normal/0321.JPG",
+            "group_id": "candle/Data/Images/Normal/0321.JPG",
+            "tile": 3,
+            "row": 21,
+            "col": 23,
+            "center_tile": 3,
+            "center_row": 21,
+            "center_col": 23,
+            "d_ctx": 0.08458304405212402,
+            "d_ctr": 0.04217207431793213,
+            "selection_distance": 0.04217207431793213,
+            "paired_center_valid": true
+          }
+        ],
+        "ratings": [
+          "adequate",
+          "adequate"
+        ],
+        "both_visually_adequate": true,
+        "original_point_support": true
+      }
+    }
+  ],
+  "annotation_sha256": "c73600791dbff79a8d09cc1ab4d43c08196ce4c78d9cbdeec083d334966516c7",
+  "blind_key_sha256": "ddc8d4637ce6a261ebbdebcac07a20aef4eac33f899b8d3ae987c67b241857e9",
+  "matches_sha256": "9fc3862e659f5b25114bc3f2f99cdfda4cb89e0a7be60f7d78179362f91e5ac9",
+  "interpretation": "GT-picked local positions, eight image pairs, score-hidden model visual ratings, previously exposed cohort. No detection or generalization claim; no threshold fitting.",
+  "correspondence_rating_counts": {
+    "ContextNormal": {
+      "adequate": 27,
+      "questionable": 5
+    },
+    "CenterNormal": {
+      "wrong": 11,
+      "adequate": 15,
+      "questionable": 6
+    }
+  },
+  "GT_context_applicability": {
+    "defect_points": 8,
+    "clean_ring_points": 1,
+    "contaminated_ring_points": 7,
+    "meaning": "Pixel-mask overlap in nominal ring. Even zero pixel overlap does not make DINO ring features center-blind."
+  },
+  "decision": "NO_ADDED_VALUE_ESTABLISHED_FOR_CURRENT_CONTEXT_ROUTE",
+  "causal_limit": "Only one clean-GT-ring defect point; pure normal-context/abnormal-center hypothesis remains underidentified. Coarse visual agreement is not ground-truth registration."
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "context-normal-cpu-execution-v1",
+  "status": "AUTHORIZED_FOR_FULL_NORMAL_FIT",
+  "stage": "fit",
+  "authorized": true,
+  "protocol_sha256": "1287966a777e0c62efb14d5b4d5713e203957894404702fe30ab0071483eac5b",
+  "host": "kliang-server",
+  "device": "cpu",
+  "threads": 1,
+  "nice": 10,
+  "max_wall_seconds": 129600,
+  "max_rss_bytes": 4294967296,
+  "max_address_space_bytes": 6442450944,
+  "minimum_available_RAM_before_launch_bytes": 8589934592,
+  "minimum_free_disk_before_launch_bytes": 4294967296,
+  "planned_output_allowance_bytes": 1073741824,
+  "concurrent_fit_jobs": 1,
+  "automatic_retry": false,
+  "GPU_jobs": 0,
+  "new_encoder_forwards": 0,
+  "scope": {
+    "classes": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "normal_fit_images": 300,
+    "normal_library_images_per_class": 50,
+    "LOIO_donor_images_this_verified_cohort": 49,
+    "query_centers_per_image": 3136,
+    "fit_arms": [
+      "CenterNormal",
+      "ContextNormal",
+      "ShuffledPair"
+    ],
+    "distance_queries": 2822400,
+    "excludes": [
+      "test feature export",
+      "test image retrieval",
+      "GT evaluation",
+      "bootstrap"
+    ]
+  },
+  "source_paths": {
+    "normal_bundle": "/data/disk1/home/kgliang033/runs/cvpr_feature_controls_normal_v1_20261024/export/bundle.json",
+    "frozen_repo": "/data/disk1/home/kgliang033/runs/context_normal_full_preflight_20261025_v1/repo"
+  },
+  "evidence": {
+    "timing_receipt_sha256": "ab84b817a4fd1c9dcadeda51d378588cf14e56078f5148b8d67aed599c431005",
+    "timing_records_sha256": "e2587f5a348ffa20568cf4e0b92a69de7600754724ab66533ad7719f1707d629",
+    "normal_qualification_receipt_sha256": "1e3a06c8ee0afc17064fe1416a31ff671ce43c1d87294e80aa28e75d3b56e814",
+    "alignment_sha256": "ad85875f858052372851917b391e9d0a983b5c5134b3af93f9c56393309b297d",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "sample_max_rss_bytes": 1317314560,
+    "sample_seconds": 479.2575917459908,
+    "repeat_match_digest_equal": true
+  },
+  "cost_projection": {
+    "seconds": {
+      "minimum_repeat": 84108.5642937966,
+      "mean_repeat": 85615.61744878587,
+      "maximum_repeat": 87122.67060377513
+    },
+    "class_descriptor_build_seconds": {
+      "candle": 72.5989829970058,
+      "capsules": 75.39247643301496,
+      "cashew": 75.3352400159929,
+      "chewinggum": 67.18216967803892,
+      "fryum": 76.74003988801269,
+      "pipe_fryum": 76.86066579102771
+    },
+    "formula": "sum over 18 class-arm cells of repeat statistic * (50*3136/32), plus one descriptor build per class",
+    "cap_formula": "round up to 6 hours: 1.4 * maximum-repeat projection + 0.5 hour",
+    "limitations": [
+      "One selected normal image per class, two repeats only; the full fit has not run.",
+      "32-query calls repeat donor validation/indexing/bank-copy setup that full 3136-query calls amortize; projection is a rough conservative sizing estimate, not an accurate ETA or guaranteed upper bound.",
+      "Shared-host contention and CPU frequency may change elapsed time.",
+      "Full-query temporary match dictionaries are larger than sampled ones; 4GiB RSS and 6GiB address-space caps include headroom, not a proof of completion."
+    ]
+  },
+  "launch_conditions": [
+    "This newly sealed execution file authorizes one full normal fit on kliang-server under the unchanged budget.",
+    "Require fresh source/protocol/normal H hashes, no concurrent fit, RAM >=8GiB and free disk >=4GiB.",
+    "Use the checked cleanup wrapper with 36h/4GiB RSS/6GiB address bounds, single CPU thread, nice10; preserve partial outputs and do not auto-retry."
+  ],
+  "authorization": {
+    "user_instruction": "按这个预算在 kgliang-server 上启动完整正常库拟合，可以启动gpu",
+    "date_local": "2026-10-25",
+    "GPU_permitted_by_user": true,
+    "selected_implementation": "Frozen NumPy CPU runner under the previously measured CPU budget; no GPU implementation substitution or encoder launch."
+  },
+  "preparation_authorization_superseded": true
+}
