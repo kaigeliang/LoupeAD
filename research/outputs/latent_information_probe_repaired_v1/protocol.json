@@ -1,0 +1,71 @@
+{
+  "version": "DIRECTION_VS_SCALAR_CORRECTED_COORDINATES_V1",
+  "state": "COORDINATE_REPAIR_CPU_PREPARED_GPU_NOT_AUTHORIZED",
+  "request_sha256": "61cc46766547c33b35c6c74a51be0eae7fbb642c0c34274dc842cf85803fd9bb",
+  "input_sha256": {
+    "research/outputs/cvpr_feasibility_v1/feature_control_protocol.json": "896f44bf8c890a462a4c21440b813b28a20e1d608ba0572b63ce7e4d891e30f5",
+    "research/outputs/multiscale_region_v1/prediction/predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd"
+  },
+  "source_sha256": {
+    "prepare_latent_probe.py": "b8a28f5b51b6a976fd6811a181854d0cbe88d7ab59c009d05f7f77c57be55200",
+    "latent_probe_core.py": "11baa84460245b581217b97e27ad87e8714324172905b616a4778b0c39c69cb9",
+    "export_crop_features.py": "3785c1b67c27e2ba0138172f519a2c3fe53f07250a8cb4170ddff34c32abfdb9"
+  },
+  "old_bundle_sha256": {
+    "test": "84a945856408b2902c44410d82d0b6e7d7cd804f93bb4993bc1e7d7512d4a5b9",
+    "normal": "dede3ad78cd440ca2c28541bf039c842e173b3c9dc4b81212256c2946383a329",
+    "normal_views": "71a67503942b0c6f5604d96732154b6a5e77b1979b54183a50d0348a086889f1"
+  },
+  "geometry_sha256": "424aaf1250198e1cdac8374798fbc46240cba6ff2a64dc1b7a7722407c1a498f",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "source_inventory_sha256": "237f3fd6010eb1ea8973cd7d0a2c3a4c5da5386964feb828e272b8bc4651a4c7",
+  "question": "Does full local feature direction retain transferable defect information beyond the norm of exactly the same residual?",
+  "peak": "TRUE frozen HF global maximum: explicit [box[1],box[0]] conversion from source yx boxes. All images included, no GT/error-selected peaks.",
+  "coordinates": "Canvas pixel center mapped through exact native dimensions and native half-open crop boxes; choose containing tile with largest normalized edge margin, ties TL/TR/BL/BR. Bilinear sample32grid with edge clamp, then L2 normalize. This is a new sampled descriptor, NOT exact HF score reconstruction.",
+  "reference": "Same original K4 IDs per seed, all8rotations*4crops*1024tokens=131072. No coreset, normal-fit expansion, or GT-selected reference. FP64 chunked exact Euclidean search; first bank-order tie.",
+  "arms": {
+    "RAW_HF": "Existing score, diagnostic baseline",
+    "SCALAR": "HF score and selected residual L2 norm",
+    "DIRECTION": "SCALAR plus unit signed residual384 (zero if norm<=1e-12)",
+    "ABS_DIRECTION": "SCALAR plus absolute unit residual384; sign control",
+    "INSTANCE": "SCALAR plus q384 and nearest-normal n384",
+    "RANDOM_SIGN": "DIRECTION multiplied by original-ID-seeded independent random +/-1 channel signs; preserves residual length/dimension, destroys common coordinate sign across originals without cross-image feature mixing"
+  },
+  "probe": "Fixed training-only StandardScaler plus L2 LogisticRegression C=1,lbfgs,max_iter=3000,tol1e-6; same old GROUP5 and LOCO partitions, per class/label-balanced original weights. Real development labels used, NOT normal-only or strict upper bound.",
+  "primary": "LOCO DIRECTION-SCALAR: small AUROC gain>=0.01 with paired original bootstrap95% lower>0, standardized pAUROC05 gain>=0.01, no class small-AUC drop<-0.02. Also report comparisons to RAW_HF and RANDOM_SIGN, all oracle FP/FN and small-hit changes; no baseline promotion from AUC alone.",
+  "secondary": "INSTANCE versus DIRECTION assesses whether instance information remains useful beyond residual direction; ABS_DIRECTION checks signed information. No classifier/threshold/seed sweep.",
+  "evaluation": "Reuse fixed old development row IDs, labels, small components, GROUP5/LOCO partitions and1000 conditional paired-bootstrap definition. Test-normal oracle threshold remains diagnostic only. No deployable new threshold.",
+  "selected_export": "Reuse hash-authenticated old71 normal reference arrays and exact query vector matches. Reencode only4899 missing true-peak test views plus24 normal parity. Store all11520 repaired query vectors. No GT anchors or new fitting arms.",
+  "parity": "12 surviving normal H arrays: six batch1 and six batch3 selected crops,24views; per-token maxabs<=2e-5, rtol0, reject before reference/test encoding if failed.",
+  "resources": {
+    "GPU_authorized": false,
+    "GPU_max_allocated_bytes": 6442450944,
+    "GPU_wall_limit_seconds": 1800,
+    "CPU_threads": 2,
+    "CPU_match_RSS_limit_bytes": 2147483648,
+    "CPU_match_wall_limit_seconds": 900,
+    "minimum_free_disk_bytes": 10737418240
+  },
+  "budget": {
+    "test_images": 960,
+    "test_conditions": 3837,
+    "query_rows": 11520,
+    "unique_test_views": 4899,
+    "reference_images": 71,
+    "reference_views": 0,
+    "reused_reference_images": 71,
+    "parity_views": 24,
+    "reused_query_rows": 56,
+    "query_vector_bytes": 17694720,
+    "reference_npy_bytes": 0,
+    "temporary_full_test_feature_cache_bytes": 0,
+    "total_encoder_views": 4923
+  },
+  "stop": "Missing input/identity/parity or resource limit stops. No automatic GPU, restart, hypothesis change or broader export. Not a novel residual-learning claim.",
+  "repair_generator_sha256": "81e78613184e0839c3816653ad8d8144c235914bf2bac5f422d90868cf8761e8",
+  "coordinate_adapter_sha256": "38459fc5fe00b9de4f9cceb097bd133cc31b494bc1eb3e8f4f8232268ae50d2a",
+  "old_protocol_sha256": "7401945391e108233ef6fda2300e3d79f23c3358606f7f23866d9c34ea219b7b",
+  "old_encoding_receipt_sha256": "ae4da1585abec389b2b2853ca6f4df05a57a426dd30804c679fe1b785e1055f1",
+  "old_invalidation_sha256": "221a15aa219d54f79dce3f06e6f2ec9536e0097f12188f84ccdc46c69af85461",
+  "repair": "Interpret source boxes as y0,x0,y1,x1 and pass x0,y0 to native geometry. Scientific arms/splits/learner/gates unchanged. No GT-selected points in this repair."
+}

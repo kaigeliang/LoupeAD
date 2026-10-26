@@ -1,0 +1,111 @@
+{
+  "state": "READY_CPU_PREFLIGHT_PASSED_WAITING_FOR_NEW_GPU_AUTHORIZATION",
+  "authorized": false,
+  "host": "kliang-server",
+  "working_directory": "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "CPU_environment": {
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "encode_argv": [
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "-u",
+    "export_corrected_peak_features.py",
+    "--root",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/inputs/source",
+    "--normal-root",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/inputs/normal",
+    "--old-encoded",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_v1_20261026/encoded",
+    "--stage",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027",
+    "--execution",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/gpu_execution.authorized.json",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/encoded",
+    "--authorize-gpu"
+  ],
+  "match_argv": [
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "-u",
+    "export_latent_probe.py",
+    "match",
+    "--stage",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027",
+    "--encoded",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/encoded",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/matched"
+  ],
+  "pair_audit_argv": [
+    "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+    "-u",
+    "audit_latent_pairs.py",
+    "--stage",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027",
+    "--encoded",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/encoded",
+    "--matched",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/matched",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/pair_audit.json"
+  ],
+  "matched_transfer": {
+    "remote": "/data/disk1/home/kgliang033/runs/latent_information_probe_repaired_v1_20261027/matched",
+    "local": "/Users/kaigeliang/course/y3/cv/outputs/latent_information_probe_repaired_v1_20261027/matched",
+    "verify": "All matched receipt artifact hashes before local fits"
+  },
+  "local_probe_argv": [
+    "uv",
+    "run",
+    "--with",
+    "numpy==2.4.6",
+    "--with",
+    "scikit-learn==1.8.0",
+    "python",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/scripts/research/probe_latent_information.py",
+    "run",
+    "--stage",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1",
+    "--prior",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/cached_information_probe_v1",
+    "--matched",
+    "/Users/kaigeliang/course/y3/cv/outputs/latent_information_probe_repaired_v1_20261027/matched",
+    "--plan",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/probe_execution.json",
+    "--output",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/run"
+  ],
+  "local_audit_argv": [
+    "uv",
+    "run",
+    "--with",
+    "numpy==2.4.6",
+    "--with",
+    "scikit-learn==1.8.0",
+    "python",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/scripts/research/probe_latent_information.py",
+    "audit",
+    "--stage",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1",
+    "--plan",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/probe_execution.json",
+    "--output",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/run",
+    "--audit-output",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/audit.json"
+  ],
+  "GPU_wall_limit_seconds": 1800,
+  "estimate": "8-12 minutes GPU encoding estimated from previous run; not guaranteed. CPU matching and55fits follow.",
+  "authorization_requirement": "Fresh explicit approval,then separate authorized execution. Refresh live GPU PID ownership/free memory. Pending template remains unchanged.",
+  "source_sha256": {
+    "export_corrected_peak_features.py": "ef73b5e5b26fe6ca146905ca6aca5240d2f347c301f6b3ff177f532cbc94082b",
+    "export_latent_probe.py": "b7a9688d2a3fa7e97cc2bbd87c3f4ed09744cc8d796d27bc4d1c392e32fc3e06",
+    "audit_latent_pairs.py": "34fb345f8ff3a4352ccaa8d344e7036720421b0d83f8c11cbc0c95576cb2f7e9",
+    "probe_latent_information.py": "dd493456bb8cc6444fa3ee58ae5f3eaa89242a797be3324da7a120c95a9b7020"
+  }
+}

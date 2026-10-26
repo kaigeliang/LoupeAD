@@ -1,0 +1,44 @@
+{
+  "version": "DEFECT_EVIDENCE_LOCATION_DIAGNOSTIC_V1",
+  "state": "FROZEN_BEFORE_NEW_AGGREGATION",
+  "source_sha256": "43f16a228be2bb9231ebc7fbb78c03076edbba69cf3c9b1617e9d3f09513793f",
+  "input_sha256": {
+    "research/outputs/local_response_diagnosis_v1/map_extract/receipt.json": "6ef35b889eb19e6ee63bc2e3c126533032cd70efa46724cd0bb5431443816753",
+    "research/outputs/local_response_diagnosis_v1/map_extract/images.json.gz": "3c6abc3779b9c652fd6366921dcf45a58cdb34a5d5ac00ce3bd3c3b17a286123",
+    "research/outputs/local_response_diagnosis_v1/map_extract/blobs.json.gz": "8ff3dc09b16d1c662c2305b8c6654b5b69c37b73bbc2c5b538a6f146444e01a8",
+    "research/outputs/local_response_diagnosis_v1/map_extract/matches.json.gz": "899babb4e4ab988e8a4b41d027eb3553758f4ab05f892da2f1cd9fd2f96014b3",
+    "research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluation/index.json": "234a54e3796511011999ff47a01347b0878acf23c7c3aca34efd90140294a75a",
+    "research/outputs/multiscale_region_v1/prediction/predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd",
+    "research/outputs/multiscale_region_v1/results/paired_images.csv.gz": "d31b00029740be25bd5e8cf775ce2821d24ffe32ba6391bd3887c999b0f2d81f",
+    "research/outputs/cached_information_probe_v1/rows.json": "0fccf3cc5123e0d1948b7d5399ee2f16bf8d96bdbe4e7aaf8c24a6daf20e4bc7",
+    "research/outputs/latent_information_probe_v1/execution/request.json.gz": "e6cba8b58682d9d3f1d05eb6d279a36c7429211fb92a5a63392c061b52c1964d",
+    "research/outputs/latent_information_probe_v1/execution/protocol.json": "7401945391e108233ef6fda2300e3d79f23c3358606f7f23866d9c34ea219b7b",
+    "research/outputs/latent_information_probe_v1/run/scores.npz": "fe2a4d0bb399e8a8aff8bf48472628c95784467c76953f86512dc2be1a1d799f",
+    "research/outputs/latent_information_probe_v1/run/receipt.json": "a083dda41fb871416f1de71df943713db210aceb927e4cb282b7bb2c696db864",
+    "research/outputs/latent_information_probe_v1/encoding/references.json": "d8fb7a1678f4388e06bf63573908caf676d47f70806c1b563e99a9b78bba7afd"
+  },
+  "masks_sha256": "854ad7ccdd0c52431b9352c6203cd679e71582ddf326d5a0bf4baf9c86cc1e47",
+  "dependency_sha256": {
+    "prepare_latent_probe.py": "b8a28f5b51b6a976fd6811a181854d0cbe88d7ab59c009d05f7f77c57be55200",
+    "latent_probe_core.py": "11baa84460245b581217b97e27ad87e8714324172905b616a4778b0c39c69cb9"
+  },
+  "population": "All960 old development originals /11520 seed-condition observations. No new holdout.",
+  "small": "8-connected components with area<=196 on exact old448 mask. Verify all sidecar components and blob peak memberships.",
+  "candidates": "K=1,3,5 fixed. Global HF peak first, then distinct positive-blob peaks sorted by descending frozen peak/pixel-threshold, row-major ties. If no positive blobs, only global point. Report actual candidate counts; no below-threshold secondary peak enumeration.",
+  "measurements": [
+    "point inside small/large/background",
+    "nominal bilinear-token input footprint intersects small; not effective receptive field or proof of encoded information",
+    "any old positive blob intersects small",
+    "candidate K point and nominal-footprint coverage",
+    "actual HF FN versus TP, only-small subset and fixed prior DIRECTION oracle new/rescued small FN"
+  ],
+  "GT_anchor": "One farthest-interior pixel per small component, row-major tie, selected from GT only. Diagnostic feature request, never deployable candidate or detection score.",
+  "reuse": "Compare exact image/condition/tile/token-coordinate request keys to saved prior global-peak query vectors. Full test grids were discarded; matching tile alone does not make new points available. Existing71 normal reference arrays may be reused after live identity check.",
+  "scope": "Localization and coverage diagnosis only. No fit, feature separability claim, new classifier, threshold, or GPU. GT-conditioned coverage is not anomaly detection performance; normal hotspot count is not new FPR.",
+  "resources": {
+    "CPU_threads": 2,
+    "max_wall_seconds": 600,
+    "GPU_calls": 0,
+    "encoder_calls": 0
+  }
+}

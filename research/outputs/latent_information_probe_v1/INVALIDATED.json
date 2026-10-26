@@ -1,0 +1,18 @@
+{
+  "status": "INVALIDATED_FOR_INTENDED_HF_PEAK_HYPOTHESIS",
+  "reason": "Coordinate contract mismatch yx interpreted as xy;11473/11520 sampled locations differ from intended HF peaks.",
+  "erratum": "research/outputs/defect_evidence_location_v1/corrected/erratum.json",
+  "erratum_sha256": "394cdb4cca045e7cf97df736b608d01c293b65bfea998952f34a562f3982433b",
+  "affected_arms": [
+    "SCALAR",
+    "DIRECTION",
+    "ABS_DIRECTION",
+    "INSTANCE",
+    "RANDOM_SIGN"
+  ],
+  "unaffected_scores": [
+    "RAW_HF"
+  ],
+  "clarification": "SCALAR contains selected residual distance and is also affected. Original HF and earlier map-only scalar experiments are unaffected. Existing negative qualification cannot be used to reject the intended vector hypothesis.",
+  "action": "Preserve old source/results; explicit corrected point requests and new authorized encoding required before any rerun. No GPU started by this diagnostic."
+}
