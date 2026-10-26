@@ -22,7 +22,7 @@ def save(path,value):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('x') as f:json.dump(value,f,indent=2,allow_nan=False);f.write('\n')
 
-def main(base, run_dir, score_source, preflight, protocol):
+def main(base, run_dir, score_source, preflight, protocol, cpu_preflight_only=False):
     import cv2, torch
     from PIL import Image
     from scipy.ndimage import gaussian_filter
@@ -47,6 +47,10 @@ def main(base, run_dir, score_source, preflight, protocol):
         assert sha(base/relative)==digest,('REMOTE_INPUT_DRIFT',relative)
     for image,digest in cpu['source_image_sha256'].items():
         assert sha(base/'data/visa_course/raw'/image)==digest,('RAW_IMAGE_DRIFT',image)
+    weights={'weights/dinov2_vits14_pretrain.pth':'b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9',
+        'weights/ViT-L-14-336px.pt':'3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02',
+        'third_party/AnomalyCLIP/checkpoints/9_12_4_multiscale_visa/epoch_15.pth':'415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4'}
+    for relative,digest in weights.items():assert sha(base/relative)==digest,('WEIGHT_DRIFT',relative)
     split=read(base/'research/outputs/p3_design_20261022/normal_split_design.json')['classes']
     refs=read(base/'research/outputs/course_p1p2/manifest.json')['classes']
     bank_manifest=json.load(gzip.open(base/'research/outputs/course_p3_af_v1/bank_selection_manifest.json.gz','rt'))
@@ -56,6 +60,11 @@ def main(base, run_dir, score_source, preflight, protocol):
             assert refs[cls]['references'][str(seed)]['4']==next(
                 r for r in bank_manifest
                 if r['class_name']==cls and r['seed']==seed)['references']
+    if cpu_preflight_only:
+        print(json.dumps(dict(status='PASS_REMOTE_CPU_INPUT_PREFLIGHT',hashed_source_images=len(cpu['source_image_sha256']),
+            pinned_weights=len(weights),base_commit='5f4004ad736a59565c9b7be63baae5c2213a5b91',
+            candidate_run_dir=str(run_dir),GPU_used=False,GT_decoded=False),indent=2),flush=True)
+        return
     initial=subprocess.check_output(['nvidia-smi','--query-gpu=uuid,name,memory.used,memory.free,utilization.gpu','--format=csv,noheader'],text=True).strip()
     processes=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,process_name,used_memory','--format=csv,noheader'],text=True).strip()
     free=int(subprocess.check_output(['nvidia-smi','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip())
@@ -196,4 +205,5 @@ def main(base, run_dir, score_source, preflight, protocol):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for n in ('base','run-dir','score-source','preflight','protocol'):p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--cpu-preflight-only',action='store_true')
     main(**{k.replace('-','_'):v for k,v in vars(p.parse_args()).items()})
