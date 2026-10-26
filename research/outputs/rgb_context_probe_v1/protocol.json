@@ -1,0 +1,69 @@
+{
+  "version": "RGB_CONTEXT_PAIRING_CPU_QUALIFICATION_V1",
+  "status": "FROZEN_BEFORE_NEW_RGB_SCORES",
+  "hypothesis": "Normal surrounding RGB can retrieve a normal explanation of the center; a genuinely altered center may retain residual evidence.",
+  "novelty": "No novelty or semantic-understanding claim; mechanistic descriptor qualification only.",
+  "source_sha256": "99bd9e9f1ddcb523cfebb6348aa91547643debed3e13eaad86a98f9af7a29721",
+  "request_sha256": "0b3d0bcaa2ab506d2699337d1d6b106d715213d2468ea241b74a8ab0bcc959cf",
+  "input_sha256": {
+    "research/outputs/local_response_diagnosis_v1/map_extract/receipt.json": "6ef35b889eb19e6ee63bc2e3c126533032cd70efa46724cd0bb5431443816753",
+    "research/outputs/local_response_diagnosis_v1/map_extract/images.json.gz": "3c6abc3779b9c652fd6366921dcf45a58cdb34a5d5ac00ce3bd3c3b17a286123",
+    "research/outputs/local_response_diagnosis_v1/map_extract/blobs.json.gz": "8ff3dc09b16d1c662c2305b8c6654b5b69c37b73bbc2c5b538a6f146444e01a8"
+  },
+  "cohorts": {
+    "scope": "All 11737 cached positive HF blobs: 66 normal fit/calibration and 11671 test; 6 development classes/3 seeds/4 test conditions. No GT chooses score queries.",
+    "primary": "Blind highest-HF-peak blob per image, tie lower blob ID. Positive comparison: HF image alarm and this blob overlaps small GT. Negative comparison: HF false-positive image with a positive blob. Same class/seed/condition only; empty strata remain NA.",
+    "protected_components": "All small components with an HF image alarm and any cached HF-positive blob intersection; report coverage of scored overlapping blobs without inventing new alarm decisions.",
+    "secondary": "Original 15 lost-local-hit observations and controls, plus oracle median of all GT-small-matched blob descriptors. Explicit post-hoc selection bias.",
+    "missing": "Images with no positive HF blob have no RGB score; preserve counts and do not claim complete image detector evaluation."
+  },
+  "gallery": {
+    "images": "Exactly same 50 clean normal_fit originals per class, shared across 3 seeds, disjoint from threshold50 and tests. Additional use of these pixels is disclosed.",
+    "grid": "32x32 centers (7+14i,7+14j), 51200 normal patches/class; keep all positions including background and boundary.",
+    "patch": "56x56 offsets [-28,27], reflect padding, held-out14x14 center offsets[-7,6].",
+    "context": "8x8 means of non-overlapping7x7 RGB blocks, omit central2x2 blocks. Subtract context channel mean; divide by pooled context-block standard deviation floored at0.05 on RGB[0,1].",
+    "center": "196 RGB pixels normalized with context mean/scale; no GT/encoder/segmentation.",
+    "neighbors": "Exhaustive squared distance; best patch per normal image, five nearest distinct images; fit queries exclude own original image.",
+    "residual": "For each witness, mean top20 of196 per-pixel RGB RMS errors; take minimum across5 witnesses. Center is used to choose residual witness after context shortlist; not pure context-only prediction.",
+    "shuffling": "One fixed PCG64 seed20261026 permutation of1024 center positions within each normal image, preserving LOO and marginal center pool."
+  },
+  "arms": [
+    "CTX_RESID",
+    "FULL_RESID",
+    "SHUFFLED_RESID",
+    "FULL_DISTANCE",
+    "CONTEXT_DISTANCE"
+  ],
+  "controls": {
+    "FULL_RESID": "Same residual computed for five full8x8 RGB-block nearest witnesses including center; tests whether masking center matters.",
+    "FULL_DISTANCE": "Nearest full8x8 normalized RGB-block distance, simple patch matching.",
+    "CONTEXT_DISTANCE": "Nearest masked-context distance; separates context mismatch from center residual.",
+    "SHUFFLED_RESID": "Same context shortlist, permuted normal centers; tests context-center pairing.",
+    "historical": [
+      "peak_over_pixel_threshold",
+      "peak_border_distance",
+      "WH_contribution_ratio"
+    ]
+  },
+  "evaluation": {
+    "direction": "Higher scores mean more abnormal; no sign search, weights or thresholds.",
+    "aggregate": "Within each target observation compute fraction exceeding same-stratum normal FP scores, ties0.5; average within original image then original images, report each class and condition. Fixed negative pool is not independent confirmation.",
+    "screen_gate": "All conditions required: CTX_RESID overall original-equal-weight pair fraction exceeds EACH of FULL_RESID,SHUFFLED_RESID,FULL_DISTANCE,CONTEXT_DISTANCE and three historical scalar controls by >=0.02; each represented class has CTX_RESID>=0.5; old15 covered-original fraction>=0.65. This point-estimate development screen is not a statistical significance or deployment gate.",
+    "stop": "If screen fails, stop candidate; no sign flip, scale/neighbor/floor search or score fitting.",
+    "operational": "NOT_EVALUATED: no new image alarms, thresholds, FP/FN or recall claims. Passing this screen would only justify a separately frozen image-level qualification, protecting all small-containing images and previously hit components."
+  },
+  "resources": {
+    "CPU_threads": 2,
+    "max_wall_seconds": 1800,
+    "max_RSS_bytes": 2147483648,
+    "gallery_disk_estimate_bytes": 1200000000,
+    "GPU_calls": 0,
+    "encoder_calls": 0
+  },
+  "preflight": [
+    "Synthetic masked-center invariance and direct distance tests",
+    "All six normal galleries and normal-only scores before test scoring",
+    "Pinned source/request/RGB/geometry; disjoint IDs; no GT read in scorer"
+  ],
+  "evidence_boundary": "Existing development and prior15 influenced hypothesis; no untouched holdout or CVPR validation."
+}

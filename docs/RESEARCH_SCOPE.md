@@ -631,6 +631,15 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **复现与收尾。** [分析器](../scripts/research/analyze_lost_local_hits.py)以`--repo . --spec research/outputs/multiscale_region_v1/lost_local_hits/execution.json --output <新目录>`重放；[审核器](../scripts/research/audit_lost_local_hits.py)以`--repo . --output <新JSON>`复核624项条件比较、208项汇总及输入/图集哈希，属于同作者第二公式审核。图集[渲染器](../scripts/research/render_lost_local_hits.py)需认证TAI缓存根和已保存`visual_request.json`，CPU 23.78秒、RSS约392MiB，0GPU/encoder。初次字典遍历时产生缺失key的工程异常发生在输出前，原脚本/日志保留于`initial_failure/`；修复仅改为非变异查询，初始科学定义未改变。旧冻结结果均保留；无可删除的唯一证据或重复文档，远端GT临时解压已自动清理。
 
+**RGB上下文与中心配对资格检查（2026-10-26）。** 用户授权开始验证额外外观证据后，新冻[RGB protocol](../research/outputs/rgb_context_probe_v1/protocol.json)，保留旧REGION/ContextNormal及所有负结果。[CPU scorer](../scripts/research/rgb_context_probe.py)使用[无GT请求](../research/outputs/rgb_context_probe_v1/request.json.gz)，[评价器](../scripts/research/evaluate_rgb_context_probe.py)只在评分封存后读取旧标注。此为手工RGB描述子的机制筛查，不是新语义模型，也不声称上下文检索本身有新颖性。
+
+- 每类只用原50张clean normal-fit的RGB；32×32固定网格产生51200正常patch，三seed共享同一图库。正常threshold50不入库，测试图不入库；normal-fit自查询排除整张自身原图。相比K4 backbone参考，额外使用50张拟合图的像素和检索成本明确披露。
+- 热点周围固定56×56窗口，遮去14×14中心。用7×7块均值形成8×8 RGB描述子，去掉中心2×2块；仅用周围块的每通道均值与pooled标准差归一化，标准差下限0.05。所有位置保留，图像外reflect padding，不使用GT/前景mask或坐标筛除。
+- 找到5张不同正常图中上下文最像的窗口。比较196个中心像素的RGB RMS误差，取最高20像素均值，再取5个候选中的最小残差。中心参与最终witness选择，不能称为完全由上下文预测中心。5臂固定为CTX_RESID、FULL_RESID（完整块检索后同样计算中心残差）、FULL_DISTANCE、CONTEXT_DISTANCE、SHUFFLED_RESID（每张正常图内部固定打乱中心，保持LOO与边际库）。
+- 对全部11737个旧HF阳性blob评分（正常fit/calibration66，测试11671），非仅15次难例。主比较使用盲峰值命中small且原HF已报警的观测，与同class/seed/condition正常FP比较；另外报告全体原small组件命中的覆盖、GT匹配blob中位数oracle、原15次子集和无热点/无正常对照缺口。无热点图不伪造RGB分数。
+- 事前点值筛查要求：CTX_RESID的原图等权配对排序比例，比其余4个RGB臂和旧peak/位置/W占比各高至少0.02；各有覆盖类别不低于0.5；原15次有对照子集不低于0.65。全部满足才支持继续另冻整图实验；这是development筛查，非统计显著性/部署保证。不拟合组合权重或新阈值，不产生新的FP/FN/召回数字，失败即停止本版本。
+- 资源上限：2 CPU线程、30分钟、2GiB RSS，0GPU/encoder。先完成六类正常图库和正常评分预检，再计算测试分数；所有源码/请求/RGB/geometry留哈希。初始状态为CPU执行中，正式结果以封存评分和评价回执为准。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束
