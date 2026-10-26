@@ -3,7 +3,8 @@
     "A0_rotation": "Existing agnostic baseline: same K references, every source image represented at 0,45,...,315 degrees (8 views; 8x bank rows).",
     "A1_no_rotation": "Identity/no-rotation baseline: same reference IDs, only 0 degrees (1x bank rows).",
     "A2_duplicate_identity": "Exact-size placebo: repeat each 0-degree reference feature view eight times (8x rows); exact 1NN score must equal A1 within numerical tolerance.",
-    "A3_random_single_rotation": "Equal-cardinality rotation control: one angle selected deterministically per reference from the same eight-angle set using SHA256(\"rotref-minimal-v1|class|seed|K|reference-id\") mod 8; same number of rows as A1."
+    "A3_random_single_rotation": "Equal-cardinality rotation control: one angle selected deterministically per reference from the same eight-angle set using SHA256(\"rotref-minimal-v1|class|seed|K|reference-id\") mod 8; same number of rows as A1.",
+    "A4_random_token_compression": "For each selected reference independently, uniformly sample exactly one grid worth of tokens (1024 here) without replacement from its full 8-angle × 1024-token pool; combined bank rows equal A1 exactly while retaining random rotated-patch diversity. SHA256(\"rotref-minimal-v1.2|class|seed|K|reference-id\") fixes the per-reference sampling seed."
   },
   "budget": {
     "auto_retry": false,
@@ -73,15 +74,16 @@
     "A0 vs A2 is a same-cardinality, duplicate-identity diagnostic; A0 vs A3 separates full-view diversity from a single rotated view at equal cardinality.",
     "Failure of this candidate ends only this candidate; continue the broader research goal with a distinct, evidence-based direction."
   ],
-  "primary_diagnostic": "Paired per-query per-seed/K distance differences and source-angle provenance on fixed development anomaly GT cells, interpreted with A0 vs A1, A2 and A3. Report image-level AUROC/AP and FPR/FNR at the frozen 32-normal calibration threshold per arm as descriptive development metrics only.",
+  "primary_diagnostic": "Paired development patch-distance/source-angle traces and descriptive image metrics across the frozen five arms. A0 vs A4 is the equal-cardinality test of full-angle token diversity against a deterministic random subset from the same rotated pool; A4 vs A1 contrasts random rotation-derived tokens with identity-only tokens at equal row count.",
   "question": "Does eight-angle reference augmentation reduce anomaly distances through useful orientation support, or does the result follow from having more reference bank rows?",
   "runtime_execution": {
-    "artifacts": "Image scores for all fixed development/calibration rows. Save per-patch distances and nearest-source provenance only for frozen development anomalies; no full postprocessed pixel-map evaluation in stage 1.",
+    "artifacts": "Image scores for all fixed development/calibration rows. Save per-patch distances and nearest-source provenance only for frozen development anomalies; no full postprocessed pixel-map evaluation in this diagnostic.",
+    "attempt02_screen": "The completed four-arm v1.1 screen showed descriptive, heterogeneous image metrics and many nonzero-rotation matches on development anomaly cells, but lacked a random-token subset of the full rotation bank; it is not interpreted as separating unique bank size from rotation diversity. See attempt02/summary.json.",
     "capacity_failure_handling": "Attempt 01 was stopped early after measured CPU FAISS throughput projected beyond the 900-second cap; no completed scores. It is preserved as an operational capacity failure. Attempt 02 changes retrieval implementation only and uses a new output folder.",
     "implementation": "Cached per-class/per-seed/K/arm banks; exact float32 normalized-L2/2 search via CUDA matrix multiplication on GPU-0; bank and query vectors remain float32, TF32 disabled.",
-    "pre-scoring_parity_gate": "For the first fixed development-normal query in each class, compare all distinct arm/seed/K GPU distances against pinned FAISS CPU; maximum absolute distance error must be <=2e-5. Report nearest-index disagreements, which may occur only at ties. If distance gate fails, abort before scoring remaining samples."
+    "pre-scoring_parity_gate": "For the first fixed development-normal query in each class, compare all distinct arms A0/A1/A3/A4 over each seed/K against pinned CPU FAISS; 96 checks total, absolute distance tolerance <=2e-5. Report nearest-index disagreements. A2 is audited against A1 on every scored query. Abort a class/run on any gate failure."
   },
-  "schema": "rotref-minimal-v1.1",
+  "schema": "rotref-minimal-v1.2",
   "scope": "Stage-1 development-only causal-mechanism diagnostic on four preselected VisA classes. This is not a method proposal, full ablation, confirmation, or effectiveness claim.",
   "shared_invariants": [
     "same raw image IDs and role labels",
@@ -99,7 +101,7 @@
     "original_config_sha256": "1e4e9cc82b302cd6c140f4a88ddc2b183079c877a072c0fd9f359d7f72b1425a",
     "original_runner_sha256": "cdc61604ff29ca8a41c5256546106aa6fdba8378572a8bb9266447dc0e45f028",
     "prepared_files_receipt_sha256": "d61226a0f21f9c18536a2ab01700be944b6dabc3345c5757a57395bc9deccd06",
-    "runner_sha256": "f09a65f092bd0ce76653b727c85ce84784987cca62e81f185d8c03e9f4893a11",
+    "runner_sha256": "8bf8ec05acc95aff65fed195032fd4ec6e591b4055814751f750b44591aea2fe",
     "selection_manifest_sha256": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
     "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
     "task_branch": "research/luna-experiment-loop",
@@ -115,6 +117,7 @@
     "Any arm score/map has non-finite values or mismatched query/mask identity.",
     "No automatic retry, threshold change, sample replacement, seed expansion, or arm selection after observing outcomes.",
     "On first query per class, abort if any GPU-versus-FAISS distance parity error exceeds 2e-5; no sample outcomes may be interpreted before the parity gate passes.",
-    "A2 duplicate-identity distances must agree with A1 within absolute tolerance 2e-5 for every query/configuration."
+    "A2 duplicate-identity distances must agree with A1 within absolute tolerance 2e-5 for every query/configuration.",
+    "A4 row count must equal A1 exactly for every class/seed/K; a cardinality mismatch stops before query scoring."
   ]
 }
