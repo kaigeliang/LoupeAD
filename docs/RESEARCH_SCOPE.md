@@ -518,6 +518,41 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 [独立预测审核](../research/outputs/context_normal_v1/prediction/prediction_audit.json)重读4140份特征共26.05GB，依据保存的donor距离/冻结q95重算59826个支持判断与46080决策；未重跑穷举NN距离。[独立评价审核](../research/outputs/context_normal_v1/prediction/evaluation_audit.json)从经SHA核验的组件侧车重算288 cells、20汇总和34560配对变化，未重新提取GT mask。零变化确实来自门槛未触发：6699个原HF报警中，815可进入正常支持判断，5533因incomplete_ring、351因空像素报警保留；407个FP只有48个可进入判断，且均为candle。实际完成336个query条件、每臂19942个cell检索且全部valid；CenterNormal/ContextNormal/ShuffledPair分别有3541/2322/2826个支持cell，但没有任何观察的全部witness都获支持，因此三臂均0撤销。召回保持来自原输出未变；不能把它解释为已实现有效的误报—召回取舍。所有类别都是已暴露development；冻结v1到此保留负结果，不按这些测试表现回写阈值或自动扩跑。
 
+### 5.2.7 多尺度区域检验：资格协议与 CPU 准备
+
+2026-10-26，`OUR_HYPOTHESIS / UNVERIFIED`。用户授权先固定资格实验、对照和缓存复用，执行 CPU 检查；GPU、训练、新测试预测及效果评价均未启动。本节为本轮唯一说明入口，[机器协议](../research/outputs/multiscale_region_v1/protocol.json)在真实新读出前封存。旧 ContextNormal、EA、RHPM/RDR/DPM、已撤回部件代理均不改判、不重启。
+
+**问题与依据。** 固定 HF 热图的 top-only 丢失244次已报告小组件命中，说明图像读出可以损伤已有局部证据；它不能解释原HF的全部漏检。多尺度A/HF曾改善定位，正常热点校正、RDR及JOINT203又说明新分支/归一化可能抬高有效阈值。当前只检查“连续区域及其尺度是否提供超出非空间top-k的判别信息”，不假定语义、正常上下文或合成训练有效。
+
+**冻结的主方案 REGION。** 输入是原 `rawmaps.npy` 中W/H按原fit参数生成的float32 HF 448×448地图，keep/stitch/sigma4不变。方窗边长为 **1/7/14/28/56**，来自singleton及14像素patch间距的半/一/二/四倍，不依据GT选尺度；这些是已插值/平滑地图像素，不是独立token或新图像细节。所有有效stride1窗口、无padding、无边界删除。float64积分图计算每窗均值，各尺度取最大值；按原clean fit50图的尺度最大值median/IQR标准化，再跨尺度取max。IQR退化直接停止，不补floor、不删尺度。主方案输出得分及其argmax矩形，平局按尺度顺序、row-major决定。
+
+| 臂 | 作用与固定定义 |
+|---|---|
+| HF | 原max-z(top2007,max)及原阈值，完整复现锚 |
+| MAX / TOP2007 | 相同地图与正常预算的两个强简单读出 |
+| BOX7 / BOX14 / BOX28 / BOX56 | 四个单尺度区域均值最大值；全部报告，不挑赢家重命名 |
+| MULTITOP | k=1/49/196/784/3136的非连续top-k均值，各k独立fit标准化后max，整体校准；隔离自适应数量与空间邻接 |
+| REGION | 唯一主候选，五尺度连续区域检验 |
+| SHUFFLED_REGION | 一份PCG64(seed20261026)像素置换用于全部图/类/seed/条件，独立fit与校准，保留分数多重集合、打破空间结构；仅机制对照 |
+
+总计10臂。未经尺度归一化的“多尺度区域均值再max”因含singleton必然等于原map-max，作为数学零效应检查，不充作新臂。空间打乱还改变平滑性，不能把差异独自解释成语义因果证据。
+
+**正常划分与最终报警。** 原六类、K4、seeds17/29/43，原fit50和threshold50不变；每class/seed/arm在完整扫描分数上取第49顺位，strict `>`，与 `(1+#cal>=query)/51 <= .05`等价。阈值跨clean/dim/bright/shift固定，不逐尺度设阈值后直接OR。有效无ties尾概率为2/51，最小p为1/51，不能以50图宣称非平凡1%控制。本轮正常校准已用于历次开发，**不能宣称它认证了新的部署误报保证**；形式保证仍需评分器固定、未参与选择的校准数据及交换性等假设，不能覆盖任意shift或小缺陷召回。
+
+**定位边界。** REGION的图像分数与报警证据矩形使用同一尺度/区域统计量，避免另一个不相关的平均分否决该证据。矩形是证据范围，不是缺陷分割。原HF热图和像素阈值不变，独立PixelAP/AUPRO不应变化；后续分别报告原HF像素mask经新图像报警门控后的组件命中/coverage，以及矩形与GT交集的诊断。最小尺度保留不保证重新校准后旧报警全部保留，必须数新增small-FN。
+
+**后续资格评价已固定，但本轮不执行。** 全960图×3seed×4condition，共11520测试观测×10臂=115200分数；另1800正常map记录，总133200行。先封存所有预测及witness，再读GT，不能只选旧64张图。小缺陷沿用nearest448、8连通、面积≤196；旧64是development子集，不是holdout。
+
+- 机制门：四条件macro small-containing image的normalized partial-AUROC(FPR≤.05)相对MULTITOP和SHUFFLED_REGION各至少+1pp，配对95%区间下界>0；点值不低于MAX/TOP2007及每个固定BOX。ROC只做诊断，不用测试标签设部署阈值。普通对照匹配/支配时不宣称复杂机制有独立收益。
+- 操作点门：相对HF，四条件macro FPR至少下降1pp且配对区间上界<0，宏图像Recall不降，全矩阵零新增含small图像FN、零丢失原已报告small组件hit；每class/condition的seed均值FPR增幅≤2pp、Recall跌幅≤2pp。门槛是本实验的资格标准，不是课程要求或理论保证。
+- 2000次配对bootstrap按class和normal/small-containing/other-anomaly分层，以原图ID为单位，共享其全部seed/condition，seed20261026。来源组未知，区间不消除开发选择偏差。失败保留收益/代价，当前版本停止，不扫尺度/k/alpha/类别参数。
+
+**缓存与CPU检查。** 原始热图在TAI `/mnt/data/kaigeliang/p3_native_crop6_v1_20261023`。现有标量/组件侧车不包含区域形状，不能直接替代热图；KG的H特征无须重新导出或传输。CPU预检完整SHA核对18份rawmaps及角色/metadata/原源码链，只数值读取每组50fit+50threshold，共1800正常地图；测试地图仅作文件字节哈希，不产生新测试分数，不读GT。每组按字典序首尾fit图取2张，共36图，在原空间和打乱空间、五尺度下作360次完整FFT卷积独立公式对照及直接窗口复算。同一执行者的双公式检查不冒充独立人审。
+
+保留入口：[数值模块](../scripts/research/region_scan.py)、[CPU预检](../scripts/research/preflight_region_scan.py)、[行为测试](../scripts/research/test_region_scan.py)。本地合成检查命令：`PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s scripts/research -p test_region_scan.py -v`。预检CLI为 `preflight_region_scan.py --root <冻结crop6根> --protocol <protocol.json> --expected-protocol-sha256 <实际SHA> --output <不存在的新目录>`，单CPU线程、1800秒、RSS≤2GiB、零torch/CUDA/encoder/训练；失败保留，无自动重试。只在完整CPU结果后记录实际缓存复用资格和资源估算，不以文件存在代替payload验真。
+
+**文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
+
 ### 5.3 后续机制实验的设计约束
 
 - 首轮只在已暴露development上做机制辨别，先支持一个主解释；不直接启动十二类×多模型×多候选的搜索。

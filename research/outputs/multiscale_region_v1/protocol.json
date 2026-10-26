@@ -1,0 +1,191 @@
+{
+  "version": "multiscale-region-v1",
+  "evidence": "OUR_HYPOTHESIS / UNVERIFIED; previously exposed development; not a novel-method or confirmation claim",
+  "authorization": {
+    "stage": "CPU_PREPARATION_AND_NORMAL_PREFLIGHT",
+    "gpu": false,
+    "training": false,
+    "test_predictions": false,
+    "GT_read": false,
+    "future_full_evaluation": "PLANNED_NOT_RUN"
+  },
+  "scope": {
+    "classes": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "conditions": [
+      "clean",
+      "dim_070",
+      "bright_130",
+      "shift_12_m8"
+    ],
+    "K": 4,
+    "unique_test_images": 960,
+    "test_observations": 11520,
+    "fit_map_observations": 900,
+    "threshold_map_observations": 900,
+    "raw_map_records": 13320,
+    "future_score_rows": 133200
+  },
+  "inputs": {
+    "primary_host": "TAI",
+    "primary_root": "/mnt/data/kaigeliang/p3_native_crop6_v1_20261023",
+    "pins": {
+      "score_receipt.json": "ca6eceb8e73732195e75773d5579cfcb0cf26a1c790f2d324331a10be29cb235",
+      "protocol.json": "8286675a76c49506f572848194ae6cc8f09ed675adef497916631c92eb7532e9",
+      "assets/manifest.json": "44052e584d86d32adafb3e69e1397d955f76eb05f6ae005623bf53696e414529"
+    },
+    "map": "Original float32 HF = .5*W/IQR_W + .5*H/IQR_H; frozen keep/stitch/sigma4/448 geometry unchanged",
+    "feature_export_required": false,
+    "GT_dependency": "Only later evaluation: existing nearest448 masks/component sidecar under original rank-error protocol; not opened in preflight"
+  },
+  "method": {
+    "widths": [
+      1,
+      7,
+      14,
+      28,
+      56
+    ],
+    "units": "pixels of existing 448 fused map, not independent tokens",
+    "scale_rationale": "singleton plus half/one/two/four 14-pixel backbone patch pitches; no GT-sized or class-specific widths",
+    "window": "all valid stride1 squares; no padding; no border exclusion; end-exclusive y0,x0,y1,x1",
+    "reducer": "float64 integral-image mean, maximum over all windows at each width",
+    "normalization": "per class/seed/scale median and linear-quantile IQR of 50 clean fit-image maxima",
+    "aggregate": "max of standardized scale maxima; calibrate aggregate once",
+    "permutation_seed": 20261026,
+    "permutation": "PCG64 one fixed permutation of 448*448 pixels shared across all classes/roles/conditions/seeds; its own fit/calibration; artifact hash required",
+    "tie_policy": "first listed scale then row-major coordinate in float64 output",
+    "numerical_ties": "FFT maxima coordinates need not match when effectively tied; values and direct witness means must agree within tolerance",
+    "witness": "argmax rectangle explains score; not a segmentation mask; shuffled witness has no original-coordinate localization meaning"
+  },
+  "arms": [
+    "HF",
+    "MAX",
+    "TOP2007",
+    "BOX7",
+    "BOX14",
+    "BOX28",
+    "BOX56",
+    "MULTITOP",
+    "REGION",
+    "SHUFFLED_REGION"
+  ],
+  "arm_definitions": {
+    "HF": "frozen max-z(top2007,peak), unchanged threshold; certify replay",
+    "MAX": "standardized singleton maximum; threshold rank invariant to positive affine normalization",
+    "TOP2007": "top2007 mean, normal median/IQR, rank49",
+    "BOX7": "single width7 maximum mean",
+    "BOX14": "single width14 maximum mean",
+    "BOX28": "single width28 maximum mean",
+    "BOX56": "single width56 maximum mean",
+    "MULTITOP": "top-k means with k=1,49,196,784,3136; separate per-k fit scaling and joint rank49; no adjacency",
+    "REGION": "sole main candidate: calibrated multiscale connected-square scan",
+    "SHUFFLED_REGION": "same REGION procedure after fixed spatial permutation; mechanistic negative control, not deployable candidate"
+  },
+  "calibration": {
+    "fit_images": 50,
+    "threshold_images": 50,
+    "alpha": 0.05,
+    "rank": 49,
+    "comparison": "strict >",
+    "conformal": "(1+count(calibration_score>=query_score))/51 <= .05",
+    "effective_marginal_tail_without_ties": "2/51, conditional on required assumptions; minimum p=1/51 so no nontrivial 1% claim",
+    "freeze_across_conditions": true,
+    "separate_fit_for_shuffle_and_multitop": true,
+    "degenerate_IQR": "fail if <=1e-6*max(1,max(abs(fit))) for any required scale; no floor, scale removal, or fallback",
+    "guarantee_boundary": "Current reused developmental calibration does not certify fresh deployment risk. Exchangeability/fixed scorer and untouched calibration needed for formal split-conformal claim; no shift/conditional recall guarantee"
+  },
+  "preflight": {
+    "normal_maps": "all clean normal_fit50+normal_threshold50 in each of 18 groups; no test map numerical interpretation",
+    "payload_hashing": "all 18 rawmaps files including test bytes, plus metadata, source pins and role checks; byte hashing is not prediction",
+    "oracle_sample": "lexicographic first and last normal_fit image per class/seed =36 maps; original+shuffled *5 widths=360 full-map FFT comparisons plus direct witness means",
+    "normal_outputs": "1800 descriptors, 18*10 fitted thresholds, baseline replay and strict rank checks; no method efficacy gate"
+  },
+  "numerics": {
+    "relative_map_atol": 2e-10,
+    "HF_score_atol": 2e-05,
+    "HF_score_rtol": 2e-05,
+    "HF_decisions": "exact equality",
+    "summation": "float64; frozen HF construction float32",
+    "zero_effect": "unstandardized max over all regional means including singleton equals map max; do not count as additional method",
+    "multiset_control": "permutation must preserve raw max and all top-k values"
+  },
+  "resources": {
+    "cpu_threads": 1,
+    "max_wall_seconds": 1800,
+    "max_rss_bytes": 2147483648,
+    "hash_chunk_bytes": 8388608,
+    "GPU_calls": 0,
+    "encoder_calls": 0,
+    "normalization_fit_only": true,
+    "retry_policy": "stop and retain failures; no automatic retry or parameter change",
+    "future_full_cpu_budget": "estimate only after measured preflight; this protocol does not execute tests"
+  },
+  "future_qualification": {
+    "status": "PLANNED_NOT_RUN; no predictor/evaluator dispatch in this preflight",
+    "prediction_seal": "all 115200 test arm-scores and REGION witnesses sealed before evaluator reads GT; full matrix, not selected 64 images",
+    "primary_baseline": "HF; MAX/TOP2007/four fixed BOX/MULTITOP/SHUFFLED_REGION are all mandatory controls, no winner relabeling",
+    "metrics": [
+      "macro image FPR/Recall/AUROC/AP",
+      "small-containing and small-only image Recall",
+      "new/corrected FP and FN identities",
+      "raw HF pixel metrics unchanged",
+      "image-gated original HF pixel-mask component any-hit and coverage",
+      "witness rectangle overlap as diagnostic only",
+      "per-class/seed/condition and old64/full cohorts",
+      "normalized image partial-AUROC FPR[0,.05] on small-containing anomalies versus all normals"
+    ],
+    "partial_auc": "empirical tied-score ROC, linear interpolation at .05; integrate/0.05; diagnostic only, no deployment threshold picked from labels; compute per class/seed/condition then macro",
+    "mechanism_gate": {
+      "main_vs_MULTITOP_and_SHUFFLED_REGION": "pooled-four-condition small-image partial-AUROC improvement >=.01 absolute over each; paired 95% interval lower bound >0 for each",
+      "main_vs_MAX_TOP2007_and_each_fixed_BOX": "same partial-AUROC point value >= each; if simple control matches/fully dominates, no added mechanism established",
+      "interpretation": "development evidence only; permutation also alters smoothness, not a causal proof of semantics"
+    },
+    "operational_gate": {
+      "macro_FPR": "REGION-HF <= -.01 across four conditions and 95% paired interval upper bound <0",
+      "macro_image_recall": "REGION-HF >=0 across four conditions",
+      "small_image_protection": "zero newly missed small-containing observations relative to HF over entire matrix, including clean/dim/bright/shift",
+      "component_protection": "zero loss of previously image-gated HF small-component any-hit; not claim full defect coverage",
+      "per_class_condition": "seed-mean FPR increase <=.02 and overall image Recall decrease <=.02 for every class/condition",
+      "calibration": "same frozen clean-normal thresholds for shifts; no per-condition threshold fitting"
+    },
+    "uncertainty": "2000 paired bootstrap resamples of original image IDs, stratified by class and normal/small-containing/other-anomaly; keep all seeds and conditions of each sampled image together; fixed RNG20261026; independent-source groups unknown",
+    "stop": "any engineering failure stops scoring; failed mechanism or operational gate stops this fixed version; no scale/k/alpha/class-specific search; retain partial gains and all negative results",
+    "limitations": "No guarantee of anomaly recall; min-scale inclusion does not guarantee retained baseline alarms after joint calibration; no exact small-defect semantic labels; old64 are not holdout",
+    "next_confirmation": "requires frozen method plus newly qualified non-development samples and budget-matched baselines; neither twelve-class nor MVTec new method run is authorized here"
+  },
+  "literature": [
+    {
+      "url": "https://arxiv.org/abs/2205.11611",
+      "scope": "abstract: industrial multiscale a contrario is prior art"
+    },
+    {
+      "url": "https://arxiv.org/abs/2211.12353",
+      "scope": "abstract: U-Flow unsupervised statistical segmentation thresholds"
+    },
+    {
+      "url": "https://arxiv.org/abs/2104.08279",
+      "scope": "abstract/theoretical background; conformal validity assumptions not new contribution"
+    },
+    {
+      "url": "https://academic.oup.com/jrsssb/article/87/2/510/7829180",
+      "scope": "abstract and scan construction: multiscale scanning and nuisance-parameter calibration are prior art"
+    }
+  ],
+  "source_sha256": {
+    "region_scan.py": "37a184e31bafedd015e27c1b1d0506cefb76e18ab7642abd63bc0e6b8945ac74",
+    "preflight_region_scan.py": "53133616eeaa8a2ac4cdc05dd6209bdef654add0e647cae9d35943b3e808188a",
+    "test_region_scan.py": "7d7858ed56ca9380ef6ede1d6ca2246f400a1776565dc4e103229fcb7f95901f"
+  }
+}
