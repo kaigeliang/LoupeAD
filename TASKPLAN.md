@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。ContextNormal完整正常fit、3840测试H和四臂预测评价全部完成；46080决策、59826匹配记录封存后读取GT，288 cells/20汇总及2000次bootstrap完成。四臂逐观察输出完全相同：均407 FP/908 FN，宏FPR9.6111%、宏召回87.3889%、含小缺陷图像召回83.4813%；新三臂均0撤销、0减少FP、0新增小缺陷FN，NO_GO；机制INCONCLUSIVE。独立预测/评价验收全部通过，完整结果已归档。未改MVTec流水线、EA暂停或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-26。多尺度区域资格实验10臂协议已封存，CPU预检及第二公式审核通过：18份完整热图、1800正常map、9756标量/9000阈值决策核验；无GPU、训练、新测试预测或GT读取。正式资格评分/评价尚未运行，人员复核待完成。此前ContextNormal仍为四臂零变化NO_GO/机制INCONCLUSIVE，旧实验不改判。未改MVTec流水线、EA暂停或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 多尺度区域检验 / 本线程 | PROTOCOL_FIXED / CPU_PREFLIGHT_PENDING；10臂、零GPU/训练/新测试预测 | [唯一入口：研究路线§5.2.7](docs/RESEARCH_SCOPE.md#527-多尺度区域检验资格协议与-cpu-准备)。检查原HF热图18组身份和1800正常map；不改旧结果，资格效果未评价 |
+| 多尺度区域检验 / 本线程 | CPU_PREFLIGHT_PASS / NOT_EVALUATED；10臂，零GPU/训练/新测试预测；人员复核PENDING | [唯一入口：研究路线§5.2.7](docs/RESEARCH_SCOPE.md#527-多尺度区域检验资格协议与-cpu-准备)。原HF热图18组/32.08GB完整SHA与1800正常map通过；第二公式9756标量误差0、9000判断一致。完整预测/evaluator尚未实现运行，资格效果未评价 |
 | 正常结构与缺陷上下文 / 本线程，独立agent复核 | EVALUATED_POST_SEAL / NO_GO：三新臂输出均等于HF，0误报减少、0新增漏检；独立结果验收通过 | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：实际检索336个query条件/19942cells；6699原报警仅815满足几何条件，407 FP中仅48可处理且全部candle；没有任何报警满足全部witness支持。当前v1收尾；不调阈值、不扩矩阵，后续仅另立有依据的新方案 |
 | 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
@@ -40,6 +40,7 @@
 | 分支 | 用途与下一步 |
 |---|---|
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
+| `research/multiscale-region-qualification` | 本轮10臂协议、CPU预检和校准复算；基于本线程`d3f6db2`，源码冻结`154c47b`；未合并dev、未改旧PR #18，完整测试效果NOT_EVALUATED |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |

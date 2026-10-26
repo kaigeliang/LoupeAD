@@ -551,6 +551,12 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 保留入口：[数值模块](../scripts/research/region_scan.py)、[CPU预检](../scripts/research/preflight_region_scan.py)、[行为测试](../scripts/research/test_region_scan.py)。本地合成检查命令：`PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s scripts/research -p test_region_scan.py -v`。预检CLI为 `preflight_region_scan.py --root <冻结crop6根> --protocol <protocol.json> --expected-protocol-sha256 <实际SHA> --output <不存在的新目录>`，单CPU线程、1800秒、RSS≤2GiB、零torch/CUDA/encoder/训练；失败保留，无自动重试。只在完整CPU结果后记录实际缓存复用资格和资源估算，不以文件存在代替payload验真。
 
+**CPU预检完成，真实效果尚未评价。** 源码与协议先以`154c47b`封存，协议SHA为`0dc640ba167babc6e4aa8ef14ab3c679f7f1d8cc779fca4501ffcdf35d16c2bb`。[预检回执](../research/outputs/multiscale_region_v1/cpu_preflight/receipt.json)确认18份原rawmaps共32,080,529,664字节完整SHA一致、13,320记录角色完整；1800正常地图、18组×10臂正常校准全部完成且无IQR退化。正常HF原评分/决策及rank49重放通过；36正常图/360次FFT及直接窗口核验通过。本机和TAI各13项行为测试通过。TAI实测173.01秒、峰RSS372,523,008字节（约355.3MiB）、1线程，未导入torch/CuPy，encoder/GPU/训练/新测试预测/GT读取均0。测试热图仅被作为原文件字节做哈希认证。
+
+[第二公式审核](../research/outputs/multiscale_region_v1/calibration_audit.json)不导入producer/core，用排序线性插值重新计算正常拟合与校准：9756项标量差最大0、9000项校准决策相同；另核对singleton/空间置换不变性、连续窗口不超过同数量全局top-k及矩形范围。它没有重新读取远端rawmaps，也不是独立人员审阅。[审核器](../scripts/research/audit_region_scan_preflight.py)可复用，人员复核仍PENDING。
+
+**复用结论与剩余工作。** 资格实验需要的完整热图在TAI已验真，不需要新Hi/Lo导出、编码、训练或GPU；本地只保留小型normal读出、校准表、置换与审计。原评价mask/index本轮仅stat确认存在，完整测试评价前仍须重验旧GT侧车绑定。远端本轮`/mnt/data/kaigeliang/multiscale_region_preflight_20261026_154c47b/`保存冻结源码、原日志及结果，原crop6根只读。预检173秒按13320/1800粗线性外推约21.3分钟，包含整库哈希和额外oracle，**不是完整预测实测**；后续CPU全量评分可先按1线程、60分钟/2GiB RSS硬预算设计，需按块读取/释放mmap页面避免整组测试页驻留。本轮不实现或启动测试predict/evaluate，人员复核、完整评分封存和GT评价均未完成，不能称方法GO。[准备交付回执](../research/outputs/multiscale_region_v1/preparation_receipt.json)集中记录来源、资源和边界。
+
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 
 ### 5.3 后续机制实验的设计约束
