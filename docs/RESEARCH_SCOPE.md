@@ -638,7 +638,26 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 - 找到5张不同正常图中上下文最像的窗口。比较196个中心像素的RGB RMS误差，取最高20像素均值，再取5个候选中的最小残差。中心参与最终witness选择，不能称为完全由上下文预测中心。5臂固定为CTX_RESID、FULL_RESID（完整块检索后同样计算中心残差）、FULL_DISTANCE、CONTEXT_DISTANCE、SHUFFLED_RESID（每张正常图内部固定打乱中心，保持LOO与边际库）。
 - 对全部11737个旧HF阳性blob评分（正常fit/calibration66，测试11671），非仅15次难例。主比较使用盲峰值命中small且原HF已报警的观测，与同class/seed/condition正常FP比较；另外报告全体原small组件命中的覆盖、GT匹配blob中位数oracle、原15次子集和无热点/无正常对照缺口。无热点图不伪造RGB分数。
 - 事前点值筛查要求：CTX_RESID的原图等权配对排序比例，比其余4个RGB臂和旧peak/位置/W占比各高至少0.02；各有覆盖类别不低于0.5；原15次有对照子集不低于0.65。全部满足才支持继续另冻整图实验；这是development筛查，非统计显著性/部署保证。不拟合组合权重或新阈值，不产生新的FP/FN/召回数字，失败即停止本版本。
-- 资源上限：2 CPU线程、30分钟、2GiB RSS，0GPU/encoder。先完成六类正常图库和正常评分预检，再计算测试分数；所有源码/请求/RGB/geometry留哈希。初始状态为CPU执行中，正式结果以封存评分和评价回执为准。
+- 资源上限：2 CPU线程、30分钟、2GiB RSS，0GPU/encoder。先完成六类正常图库和正常评分预检，再计算测试分数；所有源码/请求/RGB/geometry留哈希。已完成：983张RGB验真，正常预检约34秒，总评分116.28秒，峰值RSS约470MiB；远端`/mnt/data/kaigeliang/rgb_context_probe_v1_20261026`保留约1.18GB正常图库，未复制入Git。
+
+**RGB资格结果：NO_GO_RGB_CONTEXT_SCREEN，保留有限互补线索。** [评分封存](../research/outputs/rgb_context_probe_v1/scores/receipt.json)、[评价回执](../research/outputs/rgb_context_probe_v1/evaluation/receipt.json)、[完整分类别/条件结果](../research/outputs/rgb_context_probe_v1/evaluation/summary.csv)及[逐项比较](../research/outputs/rgb_context_probe_v1/evaluation/comparisons.csv)记录所有臂。下表是“缺陷描述子分数高于同条件正常FP描述子的比例”，并列记0.5、先同原图内平均再原图等权；**不是检测准确率、完整图像AUROC或召回**。
+
+| 固定描述子 | 原15次中有对照部分（12次/10原图） | 全体盲峰值已命中small的可比较部分（2219次/265原图） |
+|---|---:|---:|
+| 原HF峰值/像素阈值 | 0.4396 | 0.8788 |
+| CTX_RESID：遮挡中心检索后的残差 | 0.8479 | 0.7987 |
+| FULL_RESID：完整块检索后的同一残差 | 0.8479 | 0.8014 |
+| SHUFFLED_RESID：打乱正常中心对应 | 0.5617 | 0.6898 |
+| FULL_DISTANCE：完整RGB块直接距离 | 0.6446 | 0.7435 |
+| CONTEXT_DISTANCE：周围RGB直接距离 | 0.6550 | 0.6840 |
+
+原主cohort有2493次/265原图，274次缺少同条件正常FP对照，明确保留NA；原15次仍有3次缺口。全部11520测试观测中5051次没有HF阳性blob，因此本轮无RGB热点分数，不能填零后冒充完整检测器。另对原HF报警且实际局部命中small的2742次观测保留oracle中位数比较，其中2454次/281原图可比较，CTX/FULL残差为0.8019/0.8033、HF峰值0.8455；没有因更换选择器逆转总体解释。全部11306次原small组件命中的相交blob都有保存分数，**只说明诊断覆盖完整，不表示新方法保住召回**。
+
+**可以支持的结论。** RGB中心残差在先前15次困难观测上提供了HF单峰值之外的条件性排序线索，真实配对也高于打乱配对。但CTX未超过FULL_RESID，两个残差臂在11671个测试blob中有8046个分数在1e-7内相同；遮挡中心没有显示必要性。全体比较中CTX低于HF峰值约0.0801，不能用它直接替换原排序。本轮冻结的“相对每个简单对照至少+0.02”门槛失败，原15次≥0.65门槛通过；这不排除未来研究互补融合，但没有拟合融合或证明误报/召回改善。
+
+**类别反例与对照稀疏。** CTX按类别的条件排序比例为candle0.8934、capsules0.3807、cashew0.6161、chewinggum0.9106、fryum0.9089、pipe_fryum0.9159，故逐类≥0.5门槛也失败。capsules clean/dim/bright分别仅0.1765/0.1875/0.1034，但三种条件的正常FP原图都只有`303.JPG`；shift有16张正常对照，CTX约0.7169。多次seed/condition不等于更多独立正常图，不能据此断言整个capsules类别不适合RGB。[固定选取的反例](../research/outputs/rgb_context_probe_v1/counterexample.json)显示seed17/clean异常000原HF峰值1.2823高于正常303的1.1440，而CTX残差2.0327低于正常303的2.2734；正常303的上下文距离反而更低。这个反例说明“周围更像正常”不必然使中心残差成为可靠异常证据，不能只靠context-distance门槛解释本次失败。
+
+**验证与退出。** [正常CPU预检](../research/outputs/rgb_context_probe_v1/scores/preflight.json)通过中心遮挡不泄漏、边缘处理、同图排除、不同原图witness及直接距离检查。[33个blob数值复核](../research/outputs/rgb_context_probe_v1/numeric_audit.json)覆盖六类首尾样本、正常样本和全部15次旧损失；独立块均值计算误差≤1.53e-5，float64直接距离与残差重算误差≤7.67e-7。[第二公式汇总审核](../research/outputs/rgb_context_probe_v1/aggregation_audit.json)复核37480项配对比例、672项汇总。以上是同作者CPU审核，不冒充独立人审。没有发现主要计算错误；当前RGB上下文遮挡方案按冻结规则停止，不据负结果改尺度、邻居数、归一化或阈值。保留所有源代码、正常图库、分数和局限；旧REGION/ContextNormal的NO_GO保持，后续如研究RGB残差的互补性需另冻联合规则、全体保护目标和新的正常对照覆盖。
 
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
 

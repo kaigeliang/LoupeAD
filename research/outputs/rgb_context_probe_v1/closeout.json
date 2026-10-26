@@ -1,0 +1,66 @@
+{
+  "status": "CLOSED_NO_GO_CPU_RGB_CONTEXT_SCREEN",
+  "protocol_commit": "2c4d925",
+  "parent_diagnosis_commit": "9f7fcb4",
+  "CPU_only": true,
+  "GPU_calls": 0,
+  "encoder_calls": 0,
+  "normal_blob_rows": 66,
+  "test_blob_rows": 11671,
+  "score_arms": 5,
+  "normal_gallery": "50 clean normal_fit originals per class, 51200 patches/class, disjoint from tests and threshold images; shared across seeds.",
+  "result": "Selected old15 shows complementary RGB residual information; masking center does not outperform full-patch residual. Overall peak baseline stronger; per-class gate fails on sparse capsules controls.",
+  "screen_gates": {
+    "all_control_gains_at_least_002": false,
+    "each_represented_class_at_least_05": false,
+    "lost15_at_least_065": true
+  },
+  "operational_evaluation": "NOT_EVALUATED: no new alarms, FP/FN, recall or thresholds.",
+  "audits": {
+    "numeric_samples": 33,
+    "numeric_max_error": 7.668738205568459e-07,
+    "comparisons": 37480,
+    "summary_rows": 672,
+    "independent_human_review": false
+  },
+  "preservation": "Old frozen source/protocol/results untouched. New normal gallery remains in remote run; no gallery or raw RGB copied into Git. Disposable unused illustration request removed after extracting its unique counterexample record.",
+  "remote_run": "/mnt/data/kaigeliang/rgb_context_probe_v1_20261026",
+  "limits": [
+    "Development cohorts, no held-out confirmation.",
+    "Original15 has only12 covered observations/10 originals; three empty control strata retained.",
+    "All-primary coverage is2219/2493 observations; all265 originals represented at least once.",
+    "Capsules clean/dim/bright normal FP pool contains only original303.",
+    "5051 test observations without positive HF blob have no RGB descriptor score.",
+    "Screen failure does not rule out a separately tested complementary combination, which was not fitted."
+  ],
+  "source_sha256": {
+    "scripts/research/rgb_context_probe.py": "99bd9e9f1ddcb523cfebb6348aa91547643debed3e13eaad86a98f9af7a29721",
+    "scripts/research/evaluate_rgb_context_probe.py": "edd2dc441fd93beab9250dac40825ca79f16f0c1b9e5aed0a0bf526e4ad9018a",
+    "scripts/research/audit_rgb_context_probe.py": "8d698666344425342c45c251bf69d7d0f326c7642eaccf2d402259ed3b18488f"
+  },
+  "artifacts": {
+    "aggregation_audit.json": "be022f8c034da9e7ab23f010927a7dc86fb393a98288cb11956ae385895a3cf6",
+    "audit.log": "d7176484f357f1f181ada43f91acc752d7990f2a305dd532400bf313e6a1aa4f",
+    "audit_queries.json": "1a6338ee7942df4af835962f5ebd5b38d4eaef7471d855a3afcb4dfbc8a73379",
+    "counterexample.json": "3e5ae611e89bcf267015df584eaeaa7d10086527ad01e2a3b1289494c0f16c7b",
+    "dispatch.json": "f452811cad722ec4591e371eaca730cafce61f9c7e6050366e053907384d289e",
+    "evaluation/comparisons.csv": "256912bc1f2b06cd5b8139f9f022268d70f1046d5809bff4ada9d2148dfd15ce",
+    "evaluation/coverage.csv": "8d4ff55fb520dc53e4fee49c0c01c107da55474ec9042b59bf65e8c45a96ff41",
+    "evaluation/protected_components.csv": "f42fa887e91355686535ddd01809e7e5b5468fa81073b127b2b0862a7f2471ca",
+    "evaluation/receipt.json": "011eb23fbbbf16aa6e1c1ea784c67e3987772fc00abe778655c836144d86dc26",
+    "evaluation/summary.csv": "d95f0a18f1448f1a45f6768a9b43fe8ccd8f7129a2f32e42d63da48bdf2ec4ae",
+    "numeric_audit.json": "c88853e3a5302e3d834f52b5bf58d838809387bb93cc80b7cfe67d8131c277a1",
+    "protocol.json": "c8260683e87151fe43916ae859a265a03bce2839e4f921c86fa133814e945a41",
+    "request.json.gz": "0b3d0bcaa2ab506d2699337d1d6b106d715213d2468ea241b74a8ab0bcc959cf",
+    "run.log": "4f9182ab327140459533fc0b8ba7649f377447b693870ef6732ef883ff212f6a",
+    "scores/candle_scores.json": "627d1b98a3a08d5987b386ba7cd6be849946c29f17a0405fcd4e9346b1085cc6",
+    "scores/capsules_scores.json": "eef3b3b7cedffdcc9853da171f36e484e04faa8873fcfd0eff46f35a739e062c",
+    "scores/cashew_scores.json": "b838763670e8d450ccea70052c1105a2f9e130aa0927f6c5b8b292b5cd565d79",
+    "scores/chewinggum_scores.json": "a889ac2fdef96d8553660b8c2228bbffb74ed55f52119829b32ce4a757880b60",
+    "scores/fryum_scores.json": "2fc45fe05e9433b126f78262671ced4a3dcd7c5c90d3020c634bd7f834d8ba58",
+    "scores/normal_scores.json": "2f016f748795f1c9ce4486aa39eef8bbbc56356d96ad3f92eb7fd58e45d526f3",
+    "scores/pipe_fryum_scores.json": "b2bb002d81ecb6729613586e10ca8685c01825bf5100cd3f79f1133641975be9",
+    "scores/preflight.json": "8e00b6d49880f83f4f03d9dd9885ea975db253527b09bf544220c6e621e9e272",
+    "scores/receipt.json": "6c97951b3f78858387a3a45beee591b210f8a37d5f25edbb85246a81ba0091f5"
+  }
+}

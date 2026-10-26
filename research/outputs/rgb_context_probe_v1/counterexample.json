@@ -1,0 +1,63 @@
+{
+  "selection": "First covered clean capsules target in frozen comparison CSV, plus same-seed normal303. Post-hoc illustration, not a new test.",
+  "rows": [
+    {
+      "class_name": "capsules",
+      "seed": 17,
+      "condition": "clean",
+      "image": "capsules/Data/Images/Anomaly/000.JPG",
+      "group": "test",
+      "blob_id": 1,
+      "scores": {
+        "CTX_RESID": 2.032715320587158,
+        "FULL_RESID": 2.032715320587158,
+        "SHUFFLED_RESID": 1.9230175018310547,
+        "FULL_DISTANCE": 0.3998893201351166,
+        "CONTEXT_DISTANCE": 0.3803388774394989
+      },
+      "witness_image": "capsules/Data/Images/Normal/181.JPG",
+      "witness_xy": [
+        315,
+        203
+      ],
+      "witness_context_distance": 0.456716924905777,
+      "nearest_context_distance": 0.3803388774394989,
+      "center_choice_uses_query_center": true,
+      "peak_xy": [
+        162,
+        112
+      ],
+      "HF_peak_over_threshold": 1.2823207363281148
+    },
+    {
+      "class_name": "capsules",
+      "seed": 17,
+      "condition": "clean",
+      "image": "capsules/Data/Images/Normal/303.JPG",
+      "group": "test",
+      "blob_id": 1,
+      "scores": {
+        "CTX_RESID": 2.2734389305114746,
+        "FULL_RESID": 2.2734389305114746,
+        "SHUFFLED_RESID": 1.7440996170043945,
+        "FULL_DISTANCE": 0.23784701526165009,
+        "CONTEXT_DISTANCE": 0.22385863959789276
+      },
+      "witness_image": "capsules/Data/Images/Normal/529.JPG",
+      "witness_xy": [
+        49,
+        63
+      ],
+      "witness_context_distance": 0.30838707089424133,
+      "nearest_context_distance": 0.22385863959789276,
+      "center_choice_uses_query_center": true,
+      "peak_xy": [
+        260,
+        36
+      ],
+      "HF_peak_over_threshold": 1.1440077820891779
+    }
+  ],
+  "status": "POST_HOC_COUNTEREXAMPLE_NOT_AN_IMAGE_RENDER_REQUEST",
+  "interpretation": "Normal303 receives higher RGB residual than true-small-hit000 despite a lower HF peak. Context distances for normal303 are lower, so this selected failure is not explained simply by a higher nearest-context distance. No claim about all capsules."
+}

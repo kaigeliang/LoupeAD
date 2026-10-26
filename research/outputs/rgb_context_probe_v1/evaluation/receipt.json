@@ -1,0 +1,90 @@
+{
+  "status": "NO_GO_RGB_CONTEXT_SCREEN",
+  "evaluator_sha256": "edd2dc441fd93beab9250dac40825ca79f16f0c1b9e5aed0a0bf526e4ad9018a",
+  "protocol_sha256": "c8260683e87151fe43916ae859a265a03bce2839e4f921c86fa133814e945a41",
+  "score_receipt_sha256": "6c97951b3f78858387a3a45beee591b210f8a37d5f25edbb85246a81ba0091f5",
+  "input_sha256": {
+    "research/outputs/rgb_context_probe_v1/scores/candle_scores.json": "627d1b98a3a08d5987b386ba7cd6be849946c29f17a0405fcd4e9346b1085cc6",
+    "research/outputs/rgb_context_probe_v1/scores/pipe_fryum_scores.json": "b2bb002d81ecb6729613586e10ca8685c01825bf5100cd3f79f1133641975be9",
+    "research/outputs/rgb_context_probe_v1/scores/cashew_scores.json": "b838763670e8d450ccea70052c1105a2f9e130aa0927f6c5b8b292b5cd565d79",
+    "research/outputs/rgb_context_probe_v1/scores/chewinggum_scores.json": "a889ac2fdef96d8553660b8c2228bbffb74ed55f52119829b32ce4a757880b60",
+    "research/outputs/rgb_context_probe_v1/scores/capsules_scores.json": "eef3b3b7cedffdcc9853da171f36e484e04faa8873fcfd0eff46f35a739e062c",
+    "research/outputs/rgb_context_probe_v1/scores/normal_scores.json": "2f016f748795f1c9ce4486aa39eef8bbbc56356d96ad3f92eb7fd58e45d526f3",
+    "research/outputs/rgb_context_probe_v1/scores/fryum_scores.json": "2fc45fe05e9433b126f78262671ced4a3dcd7c5c90d3020c634bd7f834d8ba58",
+    "research/outputs/rgb_context_probe_v1/scores/preflight.json": "8e00b6d49880f83f4f03d9dd9885ea975db253527b09bf544220c6e621e9e272",
+    "research/outputs/local_response_diagnosis_v1/map_extract/images.json.gz": "3c6abc3779b9c652fd6366921dcf45a58cdb34a5d5ac00ce3bd3c3b17a286123",
+    "research/outputs/local_response_diagnosis_v1/map_extract/blobs.json.gz": "8ff3dc09b16d1c662c2305b8c6654b5b69c37b73bbc2c5b538a6f146444e01a8",
+    "research/outputs/local_response_diagnosis_v1/map_extract/matches.json.gz": "899babb4e4ab988e8a4b41d027eb3553758f4ab05f892da2f1cd9fd2f96014b3",
+    "research/outputs/multiscale_region_v1/lost_local_hits/analysis/receipt.json": "45bb890b0c7f45e316afe1c68d0d2f0c1721b6487f5f7c25abb7c1113a787c72",
+    "research/outputs/multiscale_region_v1/prediction/predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd",
+    "research/outputs/multiscale_region_v1/cpu_preflight/normal_readouts.json.gz": "341afe8dcec8a107755b7f10c1979c75bb44b33f3c69983f05f5c00fb8140fa1",
+    "research/outputs/multiscale_region_v1/cpu_preflight/normal_calibration.json": "ea06052071ce5aa7cb2425cb5adfddf187b5b8d6de0b7d8e19cd943fb0aacd1f",
+    "research/outputs/multiscale_region_v1/results/paired_images.csv.gz": "d31b00029740be25bd5e8cf775ce2821d24ffe32ba6391bd3887c999b0f2d81f"
+  },
+  "gates": {
+    "all_control_gains_at_least_002": false,
+    "each_represented_class_at_least_05": false,
+    "lost15_at_least_065": true
+  },
+  "primary_overall": {
+    "CTX_RESID": 0.7986980553513572,
+    "FULL_RESID": 0.801422330333887,
+    "SHUFFLED_RESID": 0.6898300750736734,
+    "FULL_DISTANCE": 0.7435297684142586,
+    "CONTEXT_DISTANCE": 0.683984783903079,
+    "peak_over_pixel_threshold": 0.8787999480428725,
+    "peak_border_distance": 0.7176607379602944,
+    "WH_contribution_ratio": 0.6009452269615679
+  },
+  "candidate_minus_controls": {
+    "FULL_RESID": -0.0027242749825298063,
+    "SHUFFLED_RESID": 0.10886798027768374,
+    "FULL_DISTANCE": 0.05516828693709863,
+    "CONTEXT_DISTANCE": 0.11471327144827814,
+    "peak_over_pixel_threshold": -0.08010189269151535,
+    "peak_border_distance": 0.08103731739106279,
+    "WH_contribution_ratio": 0.19775282838978925
+  },
+  "primary_class": {
+    "candle": 0.8933950348432056,
+    "capsules": 0.3806712962962963,
+    "cashew": 0.6160919540229886,
+    "chewinggum": 0.9105509785353535,
+    "fryum": 0.9089352087636401,
+    "pipe_fryum": 0.9159262496762497
+  },
+  "lost15_candidate": 0.8479166666666667,
+  "cohort_observations": {
+    "all_protected_blind_peak": 2493,
+    "lost15_blind_peak": 15,
+    "all_protected_oracle_median": 2742
+  },
+  "cohort_originals": {
+    "all_protected_blind_peak": 265,
+    "lost15_blind_peak": 12,
+    "all_protected_oracle_median": 282
+  },
+  "cohort_unmatched_observations": {
+    "all_protected_blind_peak": 274,
+    "lost15_blind_peak": 3,
+    "all_protected_oracle_median": 288
+  },
+  "HF_small_containing_images": 3386,
+  "protected_component_observations": 11306,
+  "all_protected_blob_scores_present": true,
+  "test_observations": 11520,
+  "test_observations_without_positive_blob": 5051,
+  "GT_used_only_after_score_seal": true,
+  "new_thresholds": false,
+  "new_image_decisions": false,
+  "operational_FP_FN": "NOT_EVALUATED",
+  "GPU_calls": 0,
+  "encoder_calls": 0,
+  "interpretation": "Conditional descriptor ordering on selected development cohorts; not detector AUROC, significance, recall improvement or independent confirmation.",
+  "artifacts": {
+    "protected_components.csv": "f42fa887e91355686535ddd01809e7e5b5468fa81073b127b2b0862a7f2471ca",
+    "summary.csv": "d95f0a18f1448f1a45f6768a9b43fe8ccd8f7129a2f32e42d63da48bdf2ec4ae",
+    "coverage.csv": "8d4ff55fb520dc53e4fee49c0c01c107da55474ec9042b59bf65e8c45a96ff41",
+    "comparisons.csv": "256912bc1f2b06cd5b8139f9f022268d70f1046d5809bff4ada9d2148dfd15ce"
+  }
+}
