@@ -1,0 +1,292 @@
+{
+  "status": "MODEL_VISUAL_REVIEW_COMPLETE",
+  "date": "2026-10-26",
+  "reviewer": "Codex primary agent, all six rendered pages inspected",
+  "human_review": false,
+  "gallery_receipt_sha256": "adbe9827f800ea5534a8e5a1ac5044a0d57ea526475f4ab8c79e9106fd3eb5b0",
+  "pages": [
+    {
+      "path": "gallery/cases_1.png",
+      "sha256": "2fb2c4bd70fd340921104ea71ed893aa883a8d48bb56fb7fbcc6ecdcf7dd7e31"
+    },
+    {
+      "path": "gallery/cases_2.png",
+      "sha256": "ca50bdba8b0c04e7de1102e6b009f15ccd844c51f90e440d0bf797d5c52fb68c"
+    },
+    {
+      "path": "gallery/cases_3.png",
+      "sha256": "486605a3c114c1ed236193083e74e6ccba964b80df65f897758916830756b47e"
+    },
+    {
+      "path": "gallery/cases_4.png",
+      "sha256": "a9389d94f8651b29d414cb368a9e336f8543d9f44d98187071f65f9aee7e863c"
+    },
+    {
+      "path": "gallery/cases_5.png",
+      "sha256": "2dff8228df8e7fd9a2cb5c53f8fb575c77a5485b306f35c6342125387928bedc"
+    },
+    {
+      "path": "gallery/cases_6.png",
+      "sha256": "2ec28d7e92255095c29e0661712bf5cf26fc0f1f85abbf2927a48331bd3420fa"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "M01",
+      "image": "leather/test/good/011.png",
+      "configuration": "template_common448",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常皮革纹理与左上边缘存在较强差分响应，二值误报主要在上缘及少量纹理点。"
+    },
+    {
+      "case_id": "M02",
+      "image": "toothbrush/test/defective/006.png",
+      "configuration": "template_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "刷毛缺陷位于中部；热图在多个刷毛簇上响应，冻结图像和像素阈值均未检出。"
+    },
+    {
+      "case_id": "M03",
+      "image": "leather/test/good/022.png",
+      "configuration": "template_noalign_common448",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常皮革的纹理交点及边缘有分散响应；未配准对照也产生误报，不能由此单独归因于配准。"
+    },
+    {
+      "case_id": "M04",
+      "image": "carpet/test/cut/009.png",
+      "configuration": "template_noalign_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "地毯中部变形有GT标注，热图主要呈广泛纹理响应，没有形成有效二值定位。"
+    },
+    {
+      "case_id": "M05",
+      "image": "hazelnut/test/good/010.png",
+      "configuration": "ae_common448",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常榛子帽部边界响应突出；图像判异常但像素mask为空，两个读出不可混为一谈。"
+    },
+    {
+      "case_id": "M06",
+      "image": "pill/test/faulty_imprint/003.png",
+      "configuration": "ae_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "药片中心刻字缺陷的响应弱于边缘与表面斑点，图像漏检且mask为空。"
+    },
+    {
+      "case_id": "M07",
+      "image": "pill/test/good/017.png",
+      "configuration": "ad_common448_k4_s17",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常药片周边出现较强DINO响应；图像分数过阈值，但像素mask为空。"
+    },
+    {
+      "case_id": "M08",
+      "image": "capsule/test/faulty_imprint/008.png",
+      "configuration": "ad_common448_k4_s17",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "胶囊小印字缺陷附近有集中热点，仍未过图像与像素阈值；热点不等于完成检出。"
+    },
+    {
+      "case_id": "M09",
+      "image": "grid/test/good/010.png",
+      "configuration": "ad_native_ad448_k4_s17",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常网格的多个规则交点共同响应；图像误报，像素mask为空。"
+    },
+    {
+      "case_id": "M10",
+      "image": "capsule/test/crack/013.png",
+      "configuration": "ad_native_ad448_k4_s17",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "胶囊下部细小缺陷邻近有粗尺度热点，但像素决策为空，不能据此证明精确定位。"
+    },
+    {
+      "case_id": "M11",
+      "image": "pill/test/good/000.png",
+      "configuration": "ac_common448",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常药片斑点和边缘出现局部热点；全局图像分数略过阈值，像素mask为空。"
+    },
+    {
+      "case_id": "M12",
+      "image": "screw/test/thread_top/021.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "螺丝螺纹下半部广泛响应，覆盖缺陷邻近但缺乏精确分离，图像与像素均漏检。"
+    },
+    {
+      "case_id": "M13",
+      "image": "bottle/test/good/001.png",
+      "configuration": "ac_native_ac518",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常瓶口环状结构出现热点；图像误报，只有15个像素过像素阈值。"
+    },
+    {
+      "case_id": "M14",
+      "image": "carpet/test/thread/014.png",
+      "configuration": "ac_native_ac518",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "地毯小缺陷附近热图集中；54个预测像素仅覆盖约5.19%的GT，图像仍漏检。"
+    },
+    {
+      "case_id": "M15",
+      "image": "cable/test/cut_inner_insulation/007.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "电缆缺陷所在的上方及右侧线芯附近有宽泛热点，但冻结像素mask为空。"
+    },
+    {
+      "case_id": "M16",
+      "image": "metal_nut/test/bent/011.png",
+      "configuration": "ae_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "螺母上方突出异物有GT标注，较亮响应主要在其他边缘，二值定位为空。"
+    },
+    {
+      "case_id": "M17",
+      "image": "tile/test/crack/013.png",
+      "configuration": "template_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "瓷砖长裂纹可见，热图由大量背景纹理响应主导，没有形成裂纹二值定位。"
+    },
+    {
+      "case_id": "M18",
+      "image": "transistor/test/good/036.png",
+      "configuration": "ad_common448_k4_s17",
+      "result": "FP",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "正常晶体管图像的较亮热点和二值误报主要位于右侧板边附近，非器件主体。"
+    },
+    {
+      "case_id": "M19",
+      "image": "wood/test/liquid/001.png",
+      "configuration": "ae_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "木材横向标注区域在热图中相对较暗，背景竖向纹理仍有响应，mask为空。"
+    },
+    {
+      "case_id": "M20",
+      "image": "zipper/test/squeezed_teeth/005.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "拉链中央小缺陷未形成独立强响应，热图沿拉链及图像上下边缘分布，mask为空。"
+    },
+    {
+      "case_id": "M21",
+      "image": "grid/test/bent/002.png",
+      "configuration": "ae_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "网格多处小缺陷的响应未明显压过规则纹理与图边，mask为空。"
+    },
+    {
+      "case_id": "M22",
+      "image": "carpet/test/color/013.png",
+      "configuration": "ae_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "地毯左边小缺陷响应不突出，图像分数低于阈值，mask为空。"
+    },
+    {
+      "case_id": "M23",
+      "image": "metal_nut/test/bent/018.png",
+      "configuration": "ae_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "螺母左上缺损附近有部分响应，同时其他边缘响应较亮，mask为空。"
+    },
+    {
+      "case_id": "M24",
+      "image": "metal_nut/test/scratch/014.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "螺母下方长划痕对应区域有零散响应，未形成完整划痕定位，mask为空。"
+    },
+    {
+      "case_id": "M25",
+      "image": "screw/test/scratch_neck/017.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "螺丝杆部小缺陷未出现主导热点，螺纹和背景有更显著响应，mask为空。"
+    },
+    {
+      "case_id": "M26",
+      "image": "grid/test/bent/001.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "网格两处缺陷附近有热点，冻结mask仅67像素，GT覆盖约0.46%，图像仍漏检。"
+    },
+    {
+      "case_id": "M27",
+      "image": "cable/test/poke_insulation/009.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "电缆下方标注异常附近有响应，但最亮点偏向外缘，mask为空。"
+    },
+    {
+      "case_id": "M28",
+      "image": "cable/test/cut_inner_insulation/004.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "电缆中部异常附近有局部热点，响应范围与GT不同且未过像素阈值。"
+    },
+    {
+      "case_id": "M29",
+      "image": "leather/test/fold/010.png",
+      "configuration": "ac_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "皮革划痕有清楚的局部响应；二值mask断裂并外溢，覆盖约19.24%的GT，图像仍漏检。"
+    },
+    {
+      "case_id": "M30",
+      "image": "carpet/test/hole/013.png",
+      "configuration": "ae_common448",
+      "result": "FN",
+      "review_status": "MODEL_VISUAL_REVIEW_COMPLETE",
+      "observation": "地毯左下较大缺陷未从背景纹理中突出，图像分数接近但低于阈值，mask为空。"
+    }
+  ],
+  "coverage": {
+    "distinct_images": 30,
+    "classes": 15,
+    "configurations": 7,
+    "FP": 8,
+    "FN": 22
+  },
+  "checks": [
+    "30 rendered image/GT/heatmap/threshold panels inspected; no blank/mismatched/cropped panels found.",
+    "Case identity, score/threshold, image/GT hashes and mask pixel counts were separately checked during rendering."
+  ],
+  "limitations": [
+    "Post-hoc explanatory sample; error types and methods are intentionally stratified, so frequencies are not dataset prevalence.",
+    "Per-image heatmap scaling cannot be used as a shared detection threshold.",
+    "Visual response alone does not establish whether retrieval, representation or decision rules caused an error; no counterfactual intervention was run.",
+    "Model visual inspection is not human acceptance or independent end-to-end model reproduction."
+  ]
+}

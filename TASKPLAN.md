@@ -1,13 +1,15 @@
 # 当前状态与待办
 
-文档更新：2026-10-25。ContextNormal完整正常fit、3840测试H和四臂预测评价全部完成；46080决策、59826匹配记录封存后读取GT，288 cells/20汇总及2000次bootstrap完成。四臂逐观察输出完全相同：均407 FP/908 FN，宏FPR9.6111%、宏召回87.3889%、含小缺陷图像召回83.4813%；新三臂均0撤销、0减少FP、0新增小缺陷FN，NO_GO；机制INCONCLUSIVE。独立预测/评价验收全部通过，完整结果已归档。未改MVTec流水线、EA暂停或课程报告。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-27（本轮审查并串行集成开放PR）。PR #16已作为诊断及负结果归档合入dev；排序—真实FP/FN桥接及HF top-only检查完成，独立CPU审核PASS、方法筛选NO_GO；本次集成未运行新实验。新增误报和小缺陷损失已完整保留。既有十二类基线验收、MVTec冻结执行及EA收尾暂停保持；分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+
+研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
 ## 当前工作
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
 | 正常结构与缺陷上下文 / 本线程，独立agent复核 | EVALUATED_POST_SEAL / NO_GO：三新臂输出均等于HF，0误报减少、0新增漏检；独立结果验收通过 | [研究路线§5.2.6](docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警)：实际检索336个query条件/19942cells；6699原报警仅815满足几何条件，407 FP中仅48可处理且全部candle；没有任何报警满足全部witness支持。当前v1收尾；不调阈值、不扩矩阵，后续仅另立有依据的新方案 |
-| 经典 MVTec AD P1/P2 / 本线程，独立 agent 复核 | 已记录 PIPELINE_RUNNING：数据双审核与CPU preflight通过；固定009a6ea，历史启动PID940064；本次合并未重新查询运行态，结果尚未验收 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)：15 类、435 class-config、58,725 预测；20 calibration +10 AE validation/类；数据/权重/协议审核后运行，优先于 P3 扩展 |
+| 经典 MVTec AD P1/P2 / 收尾 | 数值与模型视觉验收完成：435组/58,725预测、21像素oracle、30例覆盖15类；独占效率仍BLOCKED，完整收尾未全部通过 | [唯一入口](research/outputs/course_p1p2_mvtec_ad_v1/README.md)；[PR #25](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/25)已合入dev。已有共享成本已归档，独占方案/工具已准备但未运行；原冻结结果保持 |
 | 十二类 P1/P2 / 本线程补充交付 | BASELINE_CLOSEOUT_VERIFIED：348 class-config；52,258预测、32,436嵌套检查、42组oracle、20例模型视觉复核及isolated效率通过 | [执行入口](research/outputs/course_p1p2_visa12_v1/README.md)：补充QA已完成：78个class-config/624图isolated efficiency，分数差0；旧六类数值复用PASS，历史字节连续性仍UNKNOWN |
 | B2 moving crop / 本线程 | COMPLETE / NO_GO：`ab25873`，12,554次forward、778.33秒、峰值2.51GiB；168项评价及684项独立图像/阈值复算通过，GPU已释放 | [研究入口](research/outputs/p3_crop_boundary_v1/README.md)：chewinggum/K4/3seed/4condition；七臂，最多12,740forward/1小时。v1 coverage NO_GO保留，v2只在clean-reference范围准入；按冻结联合门槛不晋级；不扫参、不扩矩阵，收益和召回/定位代价见结果 |
 | P3逐图归因与参考来源 / 本线程 | COMPLETE：零forward/GPU；744项复算、1126份历史哈希、696次1NN parity通过 | [诊断入口](research/outputs/p3_crop_boundary_v1/README.md)：moving新增漏检非裁掉；定位诊断净下降89.2%来自OOB whole-only子集。R暂缓；后续单一回退对照见下行 |
@@ -39,6 +41,7 @@
 | 分支 | 用途与下一步 |
 |---|---|
 | `main` | 稳定里程碑 `e46d168`；本轮不合入、不修改 |
+| `ci/cpu-checks` | [PR #19](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/19) 待审：轻量 CPU CI已配置，本地37项测试及保存证据审核通过；GitHub执行状态见PR Checks，不操作服务器或启动实验 |
 | `dev` | A串行集成；保留已验收十二类基线、EA50/EA203与全部负结果；合入基础设施不等于新实验验收 |
 | `exp/mvtec-ad-p1p2` | [PR #15](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/15) 已合入；保留运行冻结commit，后续结果另行验收；不以合并触发实验 |
 | `research/course-to-cvpr-roadmap` | [PR #14](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/14) 已合入dev；正常图诊断完成，不宣称检测收益或CVPR研究GO |
