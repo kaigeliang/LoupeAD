@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>部件代理 · 隐藏评价标签的审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#182435;font:15px system-ui,sans-serif}
+header{background:#142c45;color:white;padding:22px 28px}h1{font-size:23px;margin:0 0 8px}header p{margin:0;color:#cfdeed}
+main{max-width:1220px;margin:20px auto;padding:0 20px}.bar,.panel{background:white;border:1px solid #d5dee7;border-radius:10px;padding:16px;margin-bottom:15px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input,textarea{font:inherit;border:1px solid #b4c3d2;border-radius:5px;padding:8px;background:white;color:#182435}
+button{cursor:pointer}button:hover{background:#eaf2fb}button.primary{background:#185b98;color:white}button:disabled{opacity:.45;cursor:default}
+.layout{display:grid;grid-template-columns:minmax(448px,1fr) 340px;gap:18px}.canvases{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+canvas{width:100%;height:auto;border:1px solid #bccbd8;display:block}#edit{cursor:crosshair}.caption{font-size:13px;color:#546779;margin:8px 0}
+label{display:block;margin:12px 0 5px}textarea,input[type=text]{width:100%}textarea{min-height:90px}small{display:block;color:#516477;line-height:1.6}.notice{background:#fff3d9;border-left:4px solid #be891a;padding:12px;line-height:1.5}.key{display:inline-block;padding:4px 8px;border-radius:4px;background:#e9eff5;margin:3px}.status{font-size:14px;font-weight:600}#message{min-height:24px;color:#80500b}
+@media(max-width:1000px){.layout{display:block}.canvases{max-width:920px}.layout>aside{margin-top:18px}}@media(max-width:600px){.canvases{display:block}.canvases>div{margin-bottom:15px}}
+</style>
+<header><h1>部件代理审阅</h1><p>31 张原图 · 不显示评价标签、缺陷标注、热图或模型分数</p></header>
+<main>
+<div class="notice">当前覆盖层是 RGB / 形状规则产生的代理，尚无人工确认。请只标注物品部件，不依据“是否像缺陷”修改部件定义。无法确定的区域标为 unknown。灯芯邻域不等于精确灯芯 mask。</div>
+<div class="bar"><button id="prev">← 上一张</button><select id="caseSelect" aria-label="选择样本"></select><button id="next">下一张 →</button><span id="progress" class="status"></span><button id="export" class="primary">导出审阅 JSON</button><button id="import">导入审阅</button><input id="file" type="file" accept="application/json" hidden></div>
+<div class="layout"><section class="panel">
+<div class="canvases"><div><canvas id="rgb" width="448" height="448"></canvas><p class="caption">原图（448 × 448）</p></div><div><canvas id="edit" width="448" height="448"></canvas><p class="caption">部件代理，可绘制多边形修正</p></div></div>
+<div class="bar"><select id="role" aria-label="部件名称"></select><button id="finish">完成多边形</button><button id="cancel">取消绘制</button><button id="undo">撤销编辑</button><button id="toggle">隐藏覆盖层</button></div>
+<small>在右图依次点击顶点，再点击“完成多边形”（至少 3 点）。多边形内部赋予所选部件；unknown 用于边界或无法判定的区域。修正 mask 后原审阅结论会重新变为待审。切换样本不会丢失本页内修改。</small>
+<div id="legend"></div><p id="message" role="status"></p>
+</section><aside class="panel">
+<h2 style="font-size:18px;margin-top:0" id="caseTitle"></h2>
+<small id="definition"></small>
+<label for="decision">审阅结论</label><select id="decision"><option value="pending">待审（默认）</option><option value="accept">已检查，可接受此部件代理</option><option value="revise">仍需修正</option><option value="unusable">无法可靠标注</option></select>
+<label for="reviewer">人工审阅者</label><input id="reviewer" type="text" placeholder="填写姓名或审阅者代号">
+<label><input id="human" type="checkbox"> 我已人工检查本图及覆盖层</label>
+<label for="notes">边界、漏部件或不确定性备注</label><textarea id="notes" placeholder="例如：灯芯太小；外圈破损处的部件归属不确定"></textarea>
+<button id="save" class="primary">保存本图审阅</button>
+<p class="caption">只有“可接受”＋人工检查勾选＋审阅者身份齐全，才导出 human_reviewed=true。模型复核不会自动勾选。</p>
+<small>修改会保存在当前浏览器的本地存储（如浏览器允许）。请导出 JSON 留存，再交回用于后续实验。页面不上传图像或标注；刷新前建议导出。</small>
+</aside></div>
+</main>
+<script>
+'use strict';
+const originals=__PAYLOAD__;
+const storeKey='semantic-qualification-v1-review';
+const palette={0:[40,115,210],1:[245,175,35],2:[215,45,135],3:[40,190,120],255:[145,145,145]};
+const names={background:'背景',wax:'蜡体',wick_neighborhood_proxy:'灯芯邻域代理',outer_rim_proxy:'外圈代理',spoke_proxy:'辐条代理',hub_proxy:'中心连接区代理',unknown:'unknown / 不确定'};
+function decode(rle){let a=new Uint8Array(448*448),n=0;for(const [v,count] of rle){if(!Number.isInteger(count)||count<1||n+count>a.length||!Object.hasOwn(palette,v))throw Error('无效 mask');a.fill(v,n,n+count);n+=count}if(n!==a.length)throw Error('mask 大小不匹配');return a}
+function encode(a){let out=[],start=0;for(let i=1;i<=a.length;i++)if(i===a.length||a[i]!==a[start]){out.push([a[start],i-start]);start=i}return out}
+let records=originals.map(x=>({...x,mask:decode(x.mask_rle)}));
+let index=0,points=[],history=[],show=true,activeImage=null;
+const $=id=>document.getElementById(id),ctx=$('edit').getContext('2d'),rgbctx=$('rgb').getContext('2d');
+function message(s){$('message').textContent=s}
+function serial(){return records.map(({image_data,mask,mask_rle,...r})=>({...r,mask_rle:encode(mask)}))}
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify(serial()))}catch(e){message('浏览器未允许本地存储，请使用“导出审阅 JSON”。')}}
+function validatedRows(rows){if(!Array.isArray(rows)||rows.length!==originals.length)throw Error('样本数量不匹配');let by=new Map(rows.map(r=>[r.case_id,r]));if(by.size!==rows.length)throw Error('重复样本');return originals.map(o=>{let r=by.get(o.case_id);if(!r||r.class_name!==o.class_name||JSON.stringify(r.roles)!==JSON.stringify(o.roles))throw Error('样本身份或词表不匹配');if(!['pending','accept','revise','unusable'].includes(r.review_decision))throw Error('未知审阅状态');if(r.human_reviewed&&(!r.reviewer?.trim()||r.review_decision!=='accept'))throw Error('人工审阅声明不完整');const mask=decode(r.mask_rle);for(const v of new Set(mask))if(!Object.hasOwn(o.roles,String(v)))throw Error('类别词表不匹配');return {...o,review_decision:r.review_decision,human_reviewed:r.human_reviewed===true,reviewer:String(r.reviewer||''),notes:String(r.notes||''),status:'REVIEW_EXPORT',mask}})}
+try{const saved=localStorage.getItem(storeKey);if(saved)records=validatedRows(JSON.parse(saved))}catch(e){message('未加载旧存档：'+e.message)}
+function render(){if(!activeImage)return;ctx.clearRect(0,0,448,448);ctx.drawImage(activeImage,0,0,448,448);if(show){let image=ctx.getImageData(0,0,448,448),a=records[index].mask;for(let i=0;i<a.length;i++){let c=palette[a[i]];for(let j=0;j<3;j++)image.data[i*4+j]=image.data[i*4+j]*.62+c[j]*.38}ctx.putImageData(image,0,0)}if(points.length){ctx.strokeStyle='#00ffff';ctx.fillStyle='#00ffff';ctx.lineWidth=2;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();for(const [x,y]of points){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()}}}
+function load(){points=[];history=[];activeImage=null;const r=records[index];$('caseSelect').value=index;$('caseTitle').textContent=`${r.case_id} · ${r.class_name}`;$('role').innerHTML='';$('legend').innerHTML='';for(const [id,name]of Object.entries(r.roles)){const option=new Option(names[name]||name,id);$('role').add(option);const key=document.createElement('span');key.className='key';key.textContent=names[name]||name;key.style.borderLeft=`5px solid rgb(${palette[id]})`;$('legend').append(key)}$('role').value='255';$('definition').textContent=r.class_name==='candle'?'蜡体：可见蜡材料。灯芯邻域代理：灯芯及紧邻安装区域的粗定位，默认形状未必覆盖真实灯芯；可修正，不能当作精确灯芯边界。':'外圈：外缘连续环；辐条：外圈与中心之间的连接材料；中心连接区：辐条交汇材料。孔洞属于背景，边界不清时使用 unknown。';$('decision').value=r.review_decision;$('reviewer').value=r.reviewer;$('notes').value=r.notes;$('human').checked=r.human_reviewed;const approved=records.filter(x=>x.human_reviewed).length;$('progress').textContent=`${index+1} / ${records.length} · 人工接受 ${approved}`;$('prev').disabled=index===0;$('next').disabled=index===records.length-1;$('undo').disabled=true;const wanted=index;const img=new Image();img.onload=()=>{if(index!==wanted)return;activeImage=img;rgbctx.drawImage(img,0,0);render()};img.src=r.image_data}
+function saveInputs(){const r=records[index],decision=$('decision').value,reviewer=$('reviewer').value.trim();if($('human').checked&&(!reviewer||decision!=='accept')){message('人工接受需要填写审阅者，并选择“可接受”。');return false}r.review_decision=decision;r.reviewer=reviewer;r.notes=$('notes').value;r.human_reviewed=$('human').checked;r.status=r.human_reviewed?'HUMAN_REVIEWED_PROXY':'REVIEW_IN_PROGRESS';persist();return true}
+for(let i=0;i<records.length;i++)$('caseSelect').add(new Option(`${i+1}. ${records[i].case_id}`,i));
+function move(n){if(!saveInputs())return;index=n;message('');load()}
+$('prev').onclick=()=>move(index-1);$('next').onclick=()=>move(index+1);$('caseSelect').onchange=e=>move(Number(e.target.value));
+$('save').onclick=()=>{if(saveInputs()){message('本图审阅已保存，请导出 JSON 留存。');load()}};
+$('edit').onclick=e=>{const b=e.currentTarget.getBoundingClientRect();points.push([Math.min(447,Math.max(0,Math.floor((e.clientX-b.left)*448/b.width))),Math.min(447,Math.max(0,Math.floor((e.clientY-b.top)*448/b.height)))]);render()};
+function inside(x,y,p){let ok=false;for(let i=0,j=p.length-1;i<p.length;j=i++){let [xi,yi]=p[i],[xj,yj]=p[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ok=!ok}return ok}
+function invalidate(){records[index].human_reviewed=false;records[index].review_decision='pending';records[index].status='EDITED_PROXY_PENDING_REVIEW';$('human').checked=false;$('decision').value='pending';persist()}
+$('finish').onclick=()=>{if(points.length<3){message('请至少选择 3 个顶点。');return}history.push(records[index].mask.slice());const value=Number($('role').value);for(let y=0;y<448;y++)for(let x=0;x<448;x++)if(inside(x+.5,y+.5,points))records[index].mask[y*448+x]=value;points=[];invalidate();$('undo').disabled=false;message('区域已修改，原人工接受状态已清除。');render()};
+$('cancel').onclick=()=>{points=[];render()};$('undo').onclick=()=>{if(history.length){records[index].mask=history.pop();invalidate();$('undo').disabled=!history.length;render()}};
+$('toggle').onclick=()=>{show=!show;$('toggle').textContent=show?'隐藏覆盖层':'显示覆盖层';render()};
+$('export').onclick=()=>{if(!saveInputs())return;const data={schema:'semantic_part_review_v1',generated_at:new Date().toISOString(),annotation_scope:'human_review_of_coarse_part_proxy_not_official_GT',cases:serial()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='semantic_part_review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('已导出。请保存文件，供后续独立复核及实验使用。')};
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(data.schema!=='semantic_part_review_v1')throw Error('格式不匹配');records=validatedRows(data.cases);persist();load();message('审阅文件已导入。')}catch(err){message('导入失败：'+err.message)}finally{e.target.value=''}};
+load();
+</script></html>
