@@ -1,0 +1,47 @@
+{
+  "status": "BLOCKED_LATENT_PAYLOAD_NOT_AT_FROZEN_PATH",
+  "host": "kliang-server",
+  "test_bundle_path": "/data/disk1/home/kgliang033/runs/context_normal_test_export_20261025_v1/export/bundle.json",
+  "test_bundle_sha256_live": "84a945856408b2902c44410d82d0b6e7d7cd804f93bb4993bc1e7d7512d4a5b9",
+  "test_entries": 3840,
+  "test_roles": {
+    "test": 3840
+  },
+  "expected_array_shape": [
+    4,
+    32,
+    32,
+    384
+  ],
+  "expected_npy_bytes_historical": 24159682560,
+  "expected_array_directory_exists": false,
+  "first_sample_file_exists": false,
+  "first_sample_relative_path": "arrays/1ae49e7c51ff9a5fc7427236223cb6dc7c87e9075019503ade05355fdc860845_H.npy",
+  "live_normal_bundle_sha256": "dede3ad78cd440ca2c28541bf039c842e173b3c9dc4b81212256c2946383a329",
+  "normal_payload_rechecked": false,
+  "bounded_copy_search": {
+    "remote_root": "/data/disk1/home/kgliang033/runs",
+    "sample_file_search_maxdepth": 5,
+    "sample_matches": 0,
+    "arrays_directory_search_maxdepth": 3,
+    "arrays_directory_matches": 0,
+    "local_workspace_sample_or_named_export_archive_matches": 0
+  },
+  "transport_issues": [
+    "Initial inventory returned nonzero; stderr not retained by subprocess check=True",
+    "Two subsequent SSH banner timeouts; retry established connection and returned directory listing"
+  ],
+  "export_directory_listing": [
+    "bundle.json",
+    "bundle_exporter.json",
+    "completed_images.jsonl",
+    "execution.json",
+    "plan.json",
+    "receipt.json"
+  ],
+  "GPU_calls": 0,
+  "encoder_calls": 0,
+  "cache_mutations": 0,
+  "new_vector_probe": "NOT_RUN",
+  "limits": "Missing at recorded path and no copy in bounded search, not proof of global deletion. Full payload hashes cannot be refreshed. Historical export/audit remain valid historical records; no GPU re-export authorized by this task."
+}

@@ -1,0 +1,43 @@
+{
+  "replicates": 1000,
+  "seed": 20261026,
+  "intervals": [
+    {
+      "regime": "GROUP5",
+      "contrast": "TREE_ALL-TREE_MAP",
+      "metric": "small_AUROC",
+      "CI95": [
+        8.285805624195457e-05,
+        0.002369989677750283
+      ]
+    },
+    {
+      "regime": "GROUP5",
+      "contrast": "TREE_MAP-TREE_HF",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.00337619118025879,
+        0.0016004139597346808
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "TREE_ALL-TREE_MAP",
+      "metric": "small_AUROC",
+      "CI95": [
+        0.0005339356064292089,
+        0.0028483082600801964
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "TREE_MAP-TREE_HF",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.005525058883196605,
+        -0.00012344257144663058
+      ]
+    }
+  ],
+  "conditional_on_fitted_probes": true
+}

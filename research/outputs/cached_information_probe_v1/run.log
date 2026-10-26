@@ -1,0 +1,299 @@
+{"regime": "GROUP5", "group": "0", "elapsed": 0.9502080418169498}
+{"regime": "GROUP5", "group": "1", "elapsed": 1.8652558750472963}
+{"regime": "GROUP5", "group": "2", "elapsed": 2.783029249869287}
+{"regime": "GROUP5", "group": "3", "elapsed": 3.6986581250093877}
+{"regime": "GROUP5", "group": "4", "elapsed": 4.613233000040054}
+{"regime": "LOCO", "group": "candle", "elapsed": 5.535217042081058}
+{"regime": "LOCO", "group": "capsules", "elapsed": 6.468090457841754}
+{"regime": "LOCO", "group": "cashew", "elapsed": 7.411297999788076}
+{"regime": "LOCO", "group": "chewinggum", "elapsed": 8.363167749717832}
+{"regime": "LOCO", "group": "fryum", "elapsed": 9.305545082781464}
+{"regime": "LOCO", "group": "pipe_fryum", "elapsed": 10.264349583070725}
+{
+  "gates": {
+    "LOCO_small_gain_001": false,
+    "paired_small_CI_lower_positive": true,
+    "LOCO_pAUC_gain_001": false,
+    "no_class_small_drop_over_002": true
+  },
+  "overall": [
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "RAW_HF",
+      "AUROC": 0.9704449074074074,
+      "small_AUROC": 0.9593457169155184,
+      "pAUROC05": 0.9023884140550807,
+      "FP": 192,
+      "FN": 881,
+      "small_FN": 617,
+      "gated_small_hits": 11225,
+      "oracle_new_small_FN_vs_RAW": 0,
+      "oracle_rescued_small_FN_vs_RAW": 0,
+      "oracle_old_small_hits_lost": 0
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "LINEAR_HF",
+      "AUROC": 0.970099537037037,
+      "small_AUROC": 0.958868146750221,
+      "pAUROC05": 0.903034188034188,
+      "FP": 192,
+      "FN": 871,
+      "small_FN": 614,
+      "gated_small_hits": 11230,
+      "oracle_new_small_FN_vs_RAW": 4,
+      "oracle_rescued_small_FN_vs_RAW": 7,
+      "oracle_old_small_hits_lost": 2
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "LINEAR_MAP",
+      "AUROC": 0.9693699074074075,
+      "small_AUROC": 0.9579389067804467,
+      "pAUROC05": 0.9047815764482432,
+      "FP": 192,
+      "FN": 802,
+      "small_FN": 569,
+      "gated_small_hits": 11291,
+      "oracle_new_small_FN_vs_RAW": 80,
+      "oracle_rescued_small_FN_vs_RAW": 128,
+      "oracle_old_small_hits_lost": 23
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "LINEAR_ALL",
+      "AUROC": 0.9700782407407407,
+      "small_AUROC": 0.9587486206616206,
+      "pAUROC05": 0.9141832858499525,
+      "FP": 192,
+      "FN": 788,
+      "small_FN": 562,
+      "gated_small_hits": 11291,
+      "oracle_new_small_FN_vs_RAW": 87,
+      "oracle_rescued_small_FN_vs_RAW": 142,
+      "oracle_old_small_hits_lost": 30
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "TREE_HF",
+      "AUROC": 0.9695347222222223,
+      "small_AUROC": 0.958017093366976,
+      "pAUROC05": 0.9014862298195632,
+      "FP": 190,
+      "FN": 888,
+      "small_FN": 628,
+      "gated_small_hits": 11222,
+      "oracle_new_small_FN_vs_RAW": 23,
+      "oracle_rescued_small_FN_vs_RAW": 12,
+      "oracle_old_small_hits_lost": 12
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "TREE_MAP",
+      "AUROC": 0.9684782407407408,
+      "small_AUROC": 0.9572459127180785,
+      "pAUROC05": 0.9019753086419752,
+      "FP": 192,
+      "FN": 819,
+      "small_FN": 565,
+      "gated_small_hits": 11305,
+      "oracle_new_small_FN_vs_RAW": 65,
+      "oracle_rescued_small_FN_vs_RAW": 117,
+      "oracle_old_small_hits_lost": 10
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "TREE_ALL",
+      "AUROC": 0.9694314814814816,
+      "small_AUROC": 0.9583866558498849,
+      "pAUROC05": 0.9103703703703704,
+      "FP": 192,
+      "FN": 790,
+      "small_FN": 543,
+      "gated_small_hits": 11314,
+      "oracle_new_small_FN_vs_RAW": 65,
+      "oracle_rescued_small_FN_vs_RAW": 139,
+      "oracle_old_small_hits_lost": 10
+    },
+    {
+      "regime": "GROUP5",
+      "scope": "all",
+      "arm": "TREE_SHUFFLE",
+      "AUROC": 0.6071483796296298,
+      "small_AUROC": 0.6641900229985931,
+      "pAUROC05": 0.5984294871794871,
+      "FP": 192,
+      "FN": 5184,
+      "small_FN": 2770,
+      "gated_small_hits": 3490,
+      "oracle_new_small_FN_vs_RAW": 2216,
+      "oracle_rescued_small_FN_vs_RAW": 63,
+      "oracle_old_small_hits_lost": 7779
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "RAW_HF",
+      "AUROC": 0.9704449074074074,
+      "small_AUROC": 0.9593457169155184,
+      "pAUROC05": 0.9023884140550807,
+      "FP": 192,
+      "FN": 881,
+      "small_FN": 617,
+      "gated_small_hits": 11225,
+      "oracle_new_small_FN_vs_RAW": 0,
+      "oracle_rescued_small_FN_vs_RAW": 0,
+      "oracle_old_small_hits_lost": 0
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "LINEAR_HF",
+      "AUROC": 0.9704449074074074,
+      "small_AUROC": 0.9593457169155184,
+      "pAUROC05": 0.9023884140550807,
+      "FP": 192,
+      "FN": 881,
+      "small_FN": 617,
+      "gated_small_hits": 11225,
+      "oracle_new_small_FN_vs_RAW": 0,
+      "oracle_rescued_small_FN_vs_RAW": 0,
+      "oracle_old_small_hits_lost": 0
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "LINEAR_MAP",
+      "AUROC": 0.9664722222222222,
+      "small_AUROC": 0.9545875536772337,
+      "pAUROC05": 0.9018328584995253,
+      "FP": 192,
+      "FN": 941,
+      "small_FN": 649,
+      "gated_small_hits": 11210,
+      "oracle_new_small_FN_vs_RAW": 109,
+      "oracle_rescued_small_FN_vs_RAW": 77,
+      "oracle_old_small_hits_lost": 49
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "LINEAR_ALL",
+      "AUROC": 0.9678912037037036,
+      "small_AUROC": 0.9563498574928673,
+      "pAUROC05": 0.9112393162393162,
+      "FP": 192,
+      "FN": 894,
+      "small_FN": 625,
+      "gated_small_hits": 11227,
+      "oracle_new_small_FN_vs_RAW": 102,
+      "oracle_rescued_small_FN_vs_RAW": 94,
+      "oracle_old_small_hits_lost": 43
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "TREE_HF",
+      "AUROC": 0.9704263888888889,
+      "small_AUROC": 0.9593251337011641,
+      "pAUROC05": 0.9023836657169989,
+      "FP": 185,
+      "FN": 898,
+      "small_FN": 626,
+      "gated_small_hits": 11213,
+      "oracle_new_small_FN_vs_RAW": 11,
+      "oracle_rescued_small_FN_vs_RAW": 2,
+      "oracle_old_small_hits_lost": 13
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "TREE_MAP",
+      "AUROC": 0.9677870370370371,
+      "small_AUROC": 0.9566499052272321,
+      "pAUROC05": 0.9017260208926877,
+      "FP": 192,
+      "FN": 862,
+      "small_FN": 597,
+      "gated_small_hits": 11302,
+      "oracle_new_small_FN_vs_RAW": 75,
+      "oracle_rescued_small_FN_vs_RAW": 95,
+      "oracle_old_small_hits_lost": 5
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "TREE_ALL",
+      "AUROC": 0.9688974537037036,
+      "small_AUROC": 0.9583200045110823,
+      "pAUROC05": 0.9115622032288699,
+      "FP": 192,
+      "FN": 850,
+      "small_FN": 584,
+      "gated_small_hits": 11310,
+      "oracle_new_small_FN_vs_RAW": 82,
+      "oracle_rescued_small_FN_vs_RAW": 115,
+      "oracle_old_small_hits_lost": 11
+    },
+    {
+      "regime": "LOCO",
+      "scope": "all",
+      "arm": "TREE_SHUFFLE",
+      "AUROC": 0.42225439814814814,
+      "small_AUROC": 0.48283763112506783,
+      "pAUROC05": 0.5769150238573162,
+      "FP": 169,
+      "FN": 5541,
+      "small_FN": 3017,
+      "gated_small_hits": 4032,
+      "oracle_new_small_FN_vs_RAW": 2474,
+      "oracle_rescued_small_FN_vs_RAW": 74,
+      "oracle_old_small_hits_lost": 7242
+    }
+  ],
+  "intervals": [
+    {
+      "regime": "GROUP5",
+      "contrast": "TREE_ALL-TREE_MAP",
+      "metric": "small_AUROC",
+      "CI95": [
+        8.285805624195457e-05,
+        0.002369989677750283
+      ]
+    },
+    {
+      "regime": "GROUP5",
+      "contrast": "TREE_MAP-TREE_HF",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.00337619118025879,
+        0.0016004139597346808
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "TREE_ALL-TREE_MAP",
+      "metric": "small_AUROC",
+      "CI95": [
+        0.0005339356064292089,
+        0.0028483082600801964
+      ]
+    },
+    {
+      "regime": "LOCO",
+      "contrast": "TREE_MAP-TREE_HF",
+      "metric": "small_AUROC",
+      "CI95": [
+        -0.005525058883196605,
+        -0.00012344257144663058
+      ]
+    }
+  ]
+}

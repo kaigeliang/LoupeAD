@@ -722,6 +722,24 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 每张原图的全部3seed×4condition必须同fold，固定五折分组与整物品类留出（LOCO）；不将路径、类别名、condition、seed、GT大小、命中/错误标签作为输入。拟合scaler只读训练fold，目标类别原有正常校准仍属于已用预算，近重复/生产来源分组未认证。预处理和分组[CPU检查](../research/outputs/cached_information_probe_v1/preflight.json)已通过；具体运行状态见TASKPLAN。主问题为LOCO中TREE_ALL相对TREE_MAP的small-vs-normal AUROC增益，要求≥1pp且原图配对bootstrap95%下界>0，低FPR标准化pAUROC增益≥1pp、无类别small AUC下降超过2pp；只是信息资格门，不能替代先前误报/小缺陷保护门。排序指标之外还报告以测试正常图95%经验rank作阈值的**oracle曲线诊断**，不作为可部署操作点或重新调试旧阈值。全部77次固定小模型拟合限CPU10分钟，不按结果换特征/参数/主比较。
 
+**标签辅助探针结果：有微弱互补信息，未通过跨类信息资格门。** [完整回执](../research/outputs/cached_information_probe_v1/run/receipt.json)记录77次固定CPU拟合、11.49秒、960原图/11520观测、0GPU/encoder；[分组记录](../research/outputs/cached_information_probe_v1/run/split_audit.json)保存每折训练/评估原图，全部复制观测隔离。下表为整物品类留出LOCO的macro结果，均属于使用真实开发标签训练的诊断，不与normal-only方法混报。
+
+| 读出 | small-vs-normal AUROC | 标准化pAUROC@0.05 | oracle FN | oracle新增small FN / 挽救small FN |
+|---|---:|---:|---:|---:|
+| 原HF分数 | 95.9346% | 90.2388% | 881 | 0 / 0 |
+| 线性探针：HF+MAP | 95.4588% | 90.1833% | 941 | 109 / 77 |
+| 线性探针：HF+MAP+RGB | 95.6350% | 91.1239% | 894 | 102 / 94 |
+| 树探针：HF+MAP | 95.6650% | 90.1726% | 862 | 75 / 95 |
+| 树探针：HF+MAP+RGB | 95.8320% | 91.1562% | 850 | 82 / 115 |
+
+主比较TREE_ALL−TREE_MAP的small AUC增加0.1670pp，配对原图bootstrap95%区间[0.0534,0.2848]pp：有正互补信号，但低于事前1pp资格要求；低FPR pAUC增加0.9836pp，略低于事前1pp。不能把接近门槛写成“完全无信息”。六类增益均为正，但完整探针small AUC仍低于原HF约0.1026pp。GROUP5中的同一增量为0.1141pp，95%区间[0.0083,0.2370]pp，未提供更强证据；MAP相对TREE_HF的LOCO small AUC变化约-0.2675pp，区间[-0.5525,-0.0123]pp。只比较两个固定学习器，不能推出所有学习模型或完整latent features都无效。
+
+**低误报尾部收益与样本伤害同时存在。** 表中oracle阈值来自各cell的测试正常图95%经验rank；多数臂总FP=192，与原部署式正常校准的407不是同一个操作点，禁止据此宣称实际误报407→192或FN908→850。离散样本和ties使实际FPR不完全等于5%，TREE_HF为185 FP。完整树探针在这个事后操作点净挽救33次small观测，但同时新丢82次small观测及11次旧small组件hit。cashew新增30/挽救9，而capsules新增6/挽救38；存在跨类别取舍。该结果支持继续研究信息保留的可能性，尚不支持替换报警器。标签打乱臂的全图AUROC为GROUP5=0.6071、LOCO=0.4223；只做一次固定排列，不能将其当成严格置换显著性检验或“完全无泄漏”的证明。
+
+[第二公式审核](../research/outputs/cached_information_probe_v1/audit.json)以逐对计分重算AUC、独立ROC积分重算pAUC、整数rank复算oracle操作点，1152单元/8064标量检查最大误差2.22e-16，11个split原图隔离和LOCO类别隔离通过。bootstrap对固定已拟合模型条件化，不包含重新训练不确定性。原normal-only负结果不改判，继续停止其参数搜索。
+
+**下一可区分问题：完整patch向量还是标量压缩丢失信息？（PLANNED，不是新方法）** 当前42维探针只读取已经压缩的峰值、区域统计与RGB残差，未检查冻结DINOv2的384维patch向量。因此不能把它的失败归因为backbone本身看不到缺陷。下一资格检查应在同一GT-free峰值、同一K4正常参考、同一按原图/整类留出划分下，对照距离标量、完整有方向的query−normal残差、query及normal实例特征；训练器/预算固定、全部候选同坐标覆盖，GT不得选峰。先核验旧H缓存及native→canvas→token/旋转映射，再抽取向量，避免同时换encoder、参考库与读出而失去归因。若向量相对同预算标量确有迁移增益，才有依据研究如何用正常扰动或合成微缺陷学习这类信息；否则应重新评估表征/分辨率，而非继续组合现有统计量。该问题与ResAD、HNQ-GAD已有工作相邻，不能仅因使用有方向残差就主张新颖性。当前未启动向量探针或新编码。 [实时缓存核查](../research/outputs/cached_information_probe_v1/cache_readiness.json)发现KG旧test bundle与normal bundle哈希仍匹配，但测试export目录只剩metadata，`arrays/`与首个6MiB样本文件已不在原位置。runs内maxdepth5搜索该样本及maxdepth3搜索arrays均未找到，本机工作区未找到对应样本/命名导出archive；这不证明所有迁移副本均不存在。历史3840数组/24.16GB导出完成记录不被改写，但当前不能称缓存READY。连接有两次banner超时，最终目录检查成功；没有重新导出、删除或修改远端文件。
+
 **相关工作重叠检查。** [来源与实际阅读范围](../research/outputs/cached_information_probe_v1/literature.json)记录六项primary sources。SimpleNet（CVPR2023）已有feature adapter和合成异常判别器；DeSTSeg（CVPR2023）已有合成异常约束与学习式融合；ReConPatch（WACV2024）已有正常特征的对比度量适配；ResAD/ResAD++已有跨类残差学习，因此“增加分类头/adapter”不能单独构成创新。[HNQ-GAD（CVPR2026）](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)官方索引摘要更直接指出细微缺陷可产生低残差、正常变化可产生高残差，提出残差引导的实例正常性学习。当前只核对摘要和元数据，直读返回403，全文/代码/具体监督预算尚未核验，不能声称与作者方法已完成实证区别。我们的负结果与这个问题相符，但不是首次发现。探针首先判断已有标量信息是否值得继续建模；任何后续新方法需另有可检验机制和未用于选择的数据验证。
 
 **文献与新颖性。** [A contrario工业多尺度方法](https://arxiv.org/abs/2205.11611)、[U-Flow](https://arxiv.org/abs/2211.12353)、[conformal outlier检验](https://arxiv.org/abs/2104.08279)及[带nuisance参数的多尺度扫描](https://academic.oup.com/jrsssb/article/87/2/510/7829180)已有相应基础；阅读范围见协议，不冒充全文复现。本方案是机制资格候选，不声称“区域扫描+校准”本身为CVPR创新。完整作者方法复现和未开发数据迁移均仍待后续。
