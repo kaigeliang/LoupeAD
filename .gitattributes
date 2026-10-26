@@ -3,3 +3,6 @@ research/outputs/course_p3_af_v1/*.csv -text whitespace=cr-at-eol
 # MVTec audit receipts bind original artifact bytes, including csv.writer CRLF.
 research/outputs/course_p1p2_mvtec_ad_v1/**/*.csv -text whitespace=cr-at-eol
 research/outputs/course_p1p2_mvtec_ad_v1/**/*.json -text
+
+# Keep hash-bound locality CSV records byte-identical (csv.writer CRLF).
+research/outputs/locality_intervention_v1/*.csv -text whitespace=cr-at-eol
