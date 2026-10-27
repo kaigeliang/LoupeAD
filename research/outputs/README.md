@@ -4,13 +4,14 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 查询-参考-查询双向竞争差额 | 固定筛查未达3/12门槛；比原K4及四旋转漏检更多，独立算术审核通过 | [结果入口](mutual_anchor_gap_v1/README.md) |
 | 跨旋转参考来源一致性 | 固定门槛未过：比原始与四旋转漏检更多，网格AP低于原始及错位对照 | [固定筛查](rotation_source_consistency_v1/README.md) |
 | 旋转×gamma视角交互 | 固定正常拟合交互读出未达门槛；相对纯旋转FN增加、AUROC/AP下降，原32校准对照精确重放 | [筛查结果](rotation_gamma_interaction_v1/README.md) |
 | 旋转×gamma亮度TTA | 固定门槛未过；相对纯旋转288个查询/seed决策完全相同，排序指标略高，查询前向3倍 | [筛查协议](rotation_gamma_tta_v1/README.md) / [正常图幅度检查](rotation_gamma_probe_v1/README.md) |
 | 锚点条件四方向局部残差 | 固定门槛未过：相对K4漏检增加且网格AP下降；打乱关系更差 | [筛查协议](anchor_edge_screen_v1/README.md) |
 | 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |
-| CoinDefect开发集接入 | 首次完整传输与分段传输截断；有界续传在DNS错误停止，尚无完整验证数据 | [续传](coindefect_resume_v1/README.md) / [分段失败](coindefect_ranges_v1/README.md) |
-| CoinDefect开发角色与强基线 | 清单与540图角色方案、重复检查、四臂强基线已冻结并用合成数据测试；真实数据未验证、未运行 | [选择](coindefect_development_selection_v1/README.md) / [物化](coindefect_development_materialization_v1/README.md) / [独立审计](coindefect_materialization_audit_v1/README.md) / [近重复筛查](coindefect_nearduplicate_screen_v1/README.md) / [基线v1.2](coindefect_baseline_v1_2/README.md) |
+| CoinDefect开发集接入 | 完整包已按发布者MD5验证；旧截断及错误转录校验失败记录保留，开发支线不阻塞主线 | [恢复核验](coindefect_archive_recovery_v1/README.md) / [旧续传](coindefect_resume_v1/README.md) |
+| CoinDefect开发角色与强基线 | 540图已物化及独立审计；近重复筛查无标记但物理独立性未建立；基线模型未运行 | [选择](coindefect_development_selection_v1/README.md) / [物化](coindefect_development_materialization_v1/README.md) / [独立审计](coindefect_materialization_audit_v1/README.md) / [近重复筛查](coindefect_nearduplicate_screen_v1/README.md) / [基线v1.2](coindefect_baseline_v1_2/README.md) |
 | MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [新参考复现](mvtec_rotation_newrefs_v1/README.md) / [方向对照](mvtec_direction_pair_audit_v1/README.md) / [配对诊断](mvtec_rotation_paired_audit_v1/README.md) / [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
 | 位置正常尾部有上限扣除 | 15类已曝光开发：相对原基线有收益，但未达打乱位置的预设误报条件；原定位图不变 | [结果入口](spatial_capped_normal_tail_v1/README.md) |
 | 同参考锚点跨深度距离差 | 固定开发筛查未保护原基线，漏检及网格AP恶化；错配与联合检索控制保留 | [结果入口](cross_depth_anchor_engineering_v1_1/README.md) |
@@ -107,4 +108,3 @@
 
 </details>
 
-- [Query–reference–query mutuality gap](mutual_anchor_gap_v1/README.md): fixed screen failed 3/12 gates; candidate FN 16.67 versus original 16.33 and four-rotation 13.67 per 48.
