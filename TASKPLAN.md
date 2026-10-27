@@ -107,3 +107,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执保留，完整发布者校验尚不存在，主线不受影响。
 
 2026-10-27 视角交互CPU筛查：[固定交互与错配/单因素/简单融合](research/outputs/rotation_gamma_interaction_v1/README.md)基于已封存12视角分数，0新前向。候选FP/FN 3.67/15.67，对16校准纯旋转3.67/13.00；AUROC 0.90278对0.92361，7/13固定门槛失败。672矩阵、6720分数和120指标独立复算通过，停止固定候选；不改权重或后选单因素结果。继续机制不同的候选；Goal ACTIVE。
+
+2026-10-27 跨视角参考来源筛查：[固定方案](research/outputs/rotation_source_consistency_v1/README.md)在原K4中心检索后，比较四个逆旋转位置的最近参考文件ID一致性；对照半网格错位、原图、四视角分数均值、对齐均值与纯来源不一致。与先前单视角的每参考距离中位数失败不同；与VisionAD、SCoNE相关，新颖性未建立。预检通过并在kliang-server/kgliang033运行，外层PID 1201282，隔离根 `/data/disk1/home/kgliang033/runs/luna_rotation_source_consistency_v1_20261027`，日志 `logs/attempt01.log`；1272前向、无训练、四类已曝光开发数据、三seed，固定误报漏报及网格AP门槛。PID为启动时快照，运行状态以后续核验为准；不使用确认数据。
