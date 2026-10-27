@@ -16,3 +16,9 @@
 ## 基线工作点的事后检查
 
 [后续CPU审计](posthoc_operating_point_audit.json)仅使用封存的K4全库1NN分数、原selection标签和已复核的GT网格mask覆盖：每类每seed以32张校准正常分数的最大值为阈值、严格大于阈值判异常。48张开发异常图中，15张在三个reference seed下均漏检：capsules 1、cashew 4、macaroni1 8、pcb1 2；其中1张有部分GT网格被查询mask遮住。48张开发正常图中没有图在三个seed下均误报，但6张在至少一个seed下误报（capsules、macaroni1、pcb1各2张）。这不是独立FPR估计，也不证明调低阈值能够在可接受误报下提高召回；每类仅12正常/12异常、seed重用同一图，且这是看过结果后的探索。审计器为 [audit_persistent_operating_point.py](../../../scripts/p1/audit_persistent_operating_point.py)，没有选择新阈值或使用确认数据。
+
+## 持续漏检的事后网格定位检查
+
+[保存网格复核](posthoc_miss_localization_audit.json)重算了48张开发异常图×3 seed的144个全库 patch-grid AP，与原指标最大差0。15张跨seed持续漏检图的图内平均 patch-grid AP为0.386，GT阳性网格占比均值0.0047；其余33张分别为0.671和0.0171。两个组的缺陷占比及类别构成不同，不能把均值差解释为因果效应。15张持续漏检图的每个seed均能确定在全图最高1%分数网格中包含至少一个GT阳性格，33张其余异常图也同样如此；计算对分数边界ties给出上下界。
+
+这表明本样本中图像工作点漏检可与粗粒度网格命中同时出现；任何一个GT阳性格只要求占用大于零，不代表精确定位、区域覆盖、小缺陷保护或有用的最终报警。GT占用和mask均为保存产物，未独立从原图重建；组划分与结果均为观察基于已暴露开发数据后的事后分析，不用于确认或选择阈值。复核脚本为 [audit_persistent_miss_localization.py](../../../scripts/p1/audit_persistent_miss_localization.py)，不执行模型前向。
