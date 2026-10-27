@@ -1,0 +1,50 @@
+{
+  "status": "POST_HOC_SAVED_SCORE_ANALYSIS",
+  "source_sha256": "2031d28ea9b82168a3e4c606c1882d89448d3645d52aa79964c5fd227e2136ed",
+  "inputs": {
+    "research/outputs/cached_information_probe_v1/rows.json": "0fccf3cc5123e0d1948b7d5399ee2f16bf8d96bdbe4e7aaf8c24a6daf20e4bc7",
+    "research/outputs/latent_information_probe_repaired_v1/run/scores.npz": "c04e8b6e7612bc9c8d9313e9198c25755e6a71fc94e5e15f0d0d4811c0b77d65",
+    "research/outputs/latent_information_probe_repaired_v1/run/metrics.csv": "491a9420ca20c502852ef18891df45b36ccd42a62d47cab63e927ed78d6ec022",
+    "research/outputs/latent_information_probe_repaired_v1/run/split_audit.json": "cae57a7c84531679241dcd22d13feab22935aa20ced06bbd16f9f5db4630de7d",
+    "research/outputs/latent_information_probe_repaired_v1/run/receipt.json": "aa33eca5f3eaa4e3d412d53f8df4ccb7d9c05e2b47245e4a1ddd180fa767d087",
+    "research/outputs/latent_information_probe_repaired_v1/probe_execution.json": "ad602c64148696c681677e9f96b47ea1cd0afbc5d09c93410df70cab66d250b0",
+    "research/outputs/latent_information_probe_repaired_v1/request.json.gz": "61cc46766547c33b35c6c74a51be0eae7fbb642c0c34274dc842cf85803fd9bb",
+    "research/outputs/defect_evidence_location_v1/corrected/rows.json.gz": "4bca0946931a992f2073c7d46b8d1033ca1ce02f4033b4157f6ece380c6ece49",
+    "research/outputs/defect_evidence_location_v1/corrected/receipt.json": "e79c3c259088634136e934d1a4a90717e6650529c1f9665bd84a5ae3f6fecc65"
+  },
+  "arms": [
+    "RAW_HF",
+    "SCALAR",
+    "DIRECTION",
+    "ABS_DIRECTION",
+    "INSTANCE",
+    "RANDOM_SIGN"
+  ],
+  "cohorts": [
+    "all_anomaly",
+    "has_small",
+    "only_small"
+  ],
+  "locations": [
+    "small_GT",
+    "large_GT",
+    "outside_GT"
+  ],
+  "fold_scopes": [
+    "all_pairs",
+    "within_fold",
+    "cross_fold"
+  ],
+  "aggregation": "Within cell pair-weighted; then equal macro across class/seed/condition. Subgroup AUC over nonempty cells only; contributions divided by parent pairs and all parent cells.",
+  "definition": "small means 8-connected GT component area <=196 on 448 grid; corrected global peak point, not patch content or ViT receptive field.",
+  "causal_limit": "Descriptive partition of fixed predictions, not effect of moving peaks or correcting training supervision. No counterfactual refit.",
+  "resources": {
+    "GPU_calls": 0,
+    "encoder_calls": 0,
+    "model_fits": 0,
+    "prediction_calls": 0,
+    "CPU_threads": 2
+  },
+  "inference": "No new significance test or independent confirmation; replicas are not independent images.",
+  "oracle_threshold": "Reuse old per-cell test-normal rank95 thresholds for diagnostics only; no new subgroup/fold thresholds."
+}
