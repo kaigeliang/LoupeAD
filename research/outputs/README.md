@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 参考局部密度 | 真实异常开发筛查未达固定条件，原基线、欧氏和密度置换对照均保留 | [结果入口](reference_density_screen_v1/README.md) |
 | 邻域特征配对 | 相对原基线及局部均值/错配的固定开发筛查未达条件，停止候选 | [结果入口](neighborhood_pair_screen_v1/README.md) |
 | 全图描述符互补性 | CLS 未达固定开发筛查线；独立复核通过，仅图像级诊断 | [结果入口](global_descriptor_screen_v1/README.md) |
 | 参考位置约束 | 位置窗口与等候选数随机对照未达开发筛查线；两种完整参考基线与候选不变量复核，未做确认或自然位移评价 | [结果入口](spatial_reference_screen_v1/README.md) |
