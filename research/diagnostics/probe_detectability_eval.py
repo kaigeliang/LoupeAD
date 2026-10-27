@@ -99,7 +99,10 @@ def evaluate(a,p,rows,seal):
     engineering=dict(complete=rec['forwards']==900,
         wall_budget=rec['wall_seconds']<=p['compute']['max_wall_seconds'],
         memory_budget=rec['peak_allocated_bytes']<=p['compute']['max_allocated_bytes'],
-        parity=all(r['feature_max_abs']<=2e-5 and r['distance_max_abs']<=2e-5 for r in rec['parity']),
+        cumulative_budget=rec['cumulative_forwards']<=934,
+        parity=all((r['feature_max_abs'] is None or r['feature_max_abs']<=2e-5) and r['distance_max_abs']<=2e-5
+                   and r['full_grid_distance_max_abs']<=2e-5 and r['keep_equal'] for r in rec['parity'])
+                   and sum(r['feature_max_abs'] is not None for r in rec['parity'])==2,
         sham=all(r['sham_map_max_abs']<=1e-6 and r['sham_score_abs']<=1e-6 for r in rec['sham']))
     support=dict(fit_observations=all(v>=24 for v in fit_counts.values()),
         valid_sources=all(v>=7 for v in nvalid.values()),valid_anchors=len(cells)>=56,

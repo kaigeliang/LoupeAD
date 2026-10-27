@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from research.course.common import read, save, sha, key
 PFILE = ROOT/'research/outputs/probe_detectability_v1/protocol.json'
 CORE = ROOT/'research/diagnostics/probe_detectability.py'
+RECOVERY = ROOT/'research/outputs/probe_detectability_v1/execution_recovery.json'
 
 
 def require(x, message):
@@ -21,12 +22,36 @@ def require(x, message):
 
 
 def source_seal():
-    paths = (Path(__file__), CORE, PFILE,
+    paths = (Path(__file__), CORE, PFILE, RECOVERY,
              ROOT/'research/diagnostics/probe_detectability_eval.py',
              ROOT/'scripts/research/run_backbone_real_defects.py',
              ROOT/'research/course/common.py', ROOT/'research/course/models.py',
              ROOT/'research/course/source_snapshots.json')
     return {str(p.relative_to(ROOT)): sha(p) for p in paths}
+
+
+def check_recovery(a, m):
+    import numpy as np
+    r=read(RECOVERY);old=Path(r['prior_root']);hist=Path(r['historical_root'])
+    require(sha(PFILE)==r['original_protocol_sha256'],'Scientific protocol changed')
+    require(sha(old/'inference/failure.json')==r['prior_failure_sha256'],'Prior failure changed')
+    require(read(old/'inference/failure.json')['forwards']==34,'Prior forward count differs')
+    require(not list((old/'inference/arrays').iterdir()),'Prior experiment outputs unexpectedly exist')
+    require(sha(hist/'receipt.json')==r['historical_receipt_sha256'],'Historical receipt changed')
+    hr=read(hist/'receipt.json')
+    require(hr['weight_sha256']==r['historical_weight_sha256'],'Historical backbone mismatch')
+    old_m=read(old/'manifest.json')
+    require(m==old_m,'Recovery input selection differs')
+    for s in m['parity']:
+        spec=r['parity'][s['image']];path=hist/spec['raw_keep_relative_path']
+        require(sha(path)==spec['sha256']==hr['files'][spec['raw_keep_relative_path']],'Historical parity file mismatch')
+        with np.load(path) as z:
+            require(z['raw_17'].shape==(32,32) and z['keep'].shape==(32,32),'Bad parity arrays')
+        if spec['feature_sha256']:
+            fp=a.assets/'runs/course_p1p2_v1/features/common448'/(key(s['image']+'|0')+'.npz')
+            require(sha(fp)==spec['feature_sha256'],'Historical feature mismatch')
+            with np.load(fp) as z: require(z['features'].shape==(1024,384),'Bad parity features')
+    return r
 
 
 def prepare(a, p):
@@ -62,10 +87,12 @@ def prepare(a, p):
     a.output.mkdir(parents=True)
     save(a.output/'manifest.json', dict(samples=samples, references=references, parity=parity,
          inputs=all_inputs, thresholds=thresholds, protocol_sha256=sha(PFILE)))
+    recovery=check_recovery(a,read(a.output/'manifest.json'))
     save(a.output/'preflight.json', dict(status='CPU_PREFLIGHT_PASS', source_seal=source_seal(),
          manifest_sha256=sha(a.output/'manifest.json'), normal_input_files=44,
          new_normal_probe_budget=32, original_calibration_budget=200,
-         real_test_images_accessed=0, ground_truth_accessed=False, expected_forwards=900))
+         real_test_images_accessed=0, ground_truth_accessed=False, expected_forwards=900,
+         recovery_sha256=sha(RECOVERY),effective_cumulative_forwards=934))
     print('CPU_PREFLIGHT_PASS', flush=True)
 
 
@@ -76,6 +103,7 @@ def authenticate(a):
     m = read(a.output/'manifest.json')
     for s in m['inputs']:
         require(sha(a.data/s['image']) == s['sha256'], 'Source RGB changed')
+    check_recovery(a,m)
     return m
 
 
@@ -153,14 +181,19 @@ def infer(a, p):
                 rgb=canonical(np.asarray(Image.open(a.data/item['image']).convert('RGB')))
                 result=score(rgb,bank)
                 old=a.assets/'runs/course_p1p2_v1/features/common448'/(key(item['image']+'|0')+'.npz')
-                require(old.exists(),'Historical parity cache absent')
-                with np.load(old) as z:
-                    ferr=float(np.max(np.abs(z['features']-result['features'])))
+                recovery=read(RECOVERY);spec=recovery['parity'][item['image']]
+                ferr=None
+                if spec['feature_sha256']:
+                    with np.load(old) as z:
+                        ferr=float(np.max(np.abs(z['features']-result['features'])))
+                with np.load(Path(recovery['historical_root'])/spec['raw_keep_relative_path']) as z:
+                    rawerr=float(np.max(np.abs(z['raw_17']-result['raw'])))
+                    keepeq=bool(np.array_equal(z['keep'],result['keep']))
                 q=result['features'][:8].astype(np.float64);q/=np.linalg.norm(q,axis=1,keepdims=True)
                 bb=bank.cpu().numpy().astype(np.float64);bb/=np.linalg.norm(bb,axis=1,keepdims=True)
                 err=float(np.max(np.abs(np.maximum(0,1-(q@bb.T).max(1))-result['raw'].reshape(-1)[:8])))
-                require(ferr<=2e-5 and err<=2e-5,'Parity failed')
-                parities.append(dict(image=item['image'],feature_max_abs=ferr,distance_max_abs=err))
+                require((ferr is None or ferr<=2e-5) and err<=2e-5 and rawerr<=2e-5 and keepeq,'Parity failed')
+                parities.append(dict(image=item['image'],feature_max_abs=ferr,distance_max_abs=err,full_grid_distance_max_abs=rawerr,keep_equal=keepeq))
             for source in [s for s in m['samples'] if s['class_name']==cls]:
                 image=source['image']; original=np.asarray(Image.open(a.data/image).convert('RGB')).copy()
                 rgb=canonical(original); base=score(rgb,bank); spots=anchors(base['keep'])
@@ -196,6 +229,7 @@ def infer(a, p):
         require(torch.cuda.max_memory_allocated() <= p['compute']['max_allocated_bytes'], 'Final memory budget exceeded')
         save(out/'receipt.json',dict(status='INFERENCE_COMPLETE',forwards=count,wall_seconds=time.monotonic()-start,
             peak_allocated_bytes=torch.cuda.max_memory_allocated(),gpu_uuid=uuid,timing='shared',training_updates=0,
+            recovery_sha256=sha(RECOVERY),prior_failed_forwards=34,cumulative_forwards=count+34,
             source_seal=source_seal(),manifest_sha256=sha(a.output/'manifest.json'),source_pins=pins,
             parity=parities,sham=diagnostics,torch=torch.__version__,runtime={n:__import__(n).__version__ for n in ('numpy','scipy','cv2','PIL')},
             files={str(f.relative_to(out)):sha(f) for f in sorted(out.rglob('*')) if f.is_file()}))
