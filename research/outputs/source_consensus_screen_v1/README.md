@@ -1,5 +1,14 @@
 # K4 reference-source consensus screen v1
 
-**状态：FROZEN / NOT_RUN。** 该固定筛查比较全库1NN与每个参考文件分别1NN后的四值中位数，检验单一参考近邻是否掩盖异常信号；正常图之间的真实外观差异也可能使该选择增加误报。参考文件的采集组独立性未知，不能称为独立采样。本方案没有新颖性主张。
+**状态：`SCREEN_CRITERIA_NOT_MET`；固定四参考文件组中位数候选停止，Luna 滚动研究继续。** 该筛查比较全库1NN与按四个参考文件分别1NN后的距离中位数；等容量随机打乱分组用于检查结果是否依赖文件分组。参考文件的采集组独立性未知；每类和seed只有一个固定随机分组，不作新颖性或因果结论。
 
-[协议](protocol.json)固定三个臂：全库1NN、四参考文件组的最近距离中位数，以及将完全相同的 bank token 随机打乱后按相同组大小分组的中位数。每类和seed只使用一个预先确定的打乱分组；每个查询的两种分组最小值须复现全库距离。K4、三seed、四开发类、查询 mask 与正常校准保持原 RotRef 预算。完成所有评分并封存后才读取开发GT；分析前须核对672行K4全库基线分数。[运行器](../../../scripts/p1/run_source_consensus_screen.py)与[分析器](../../../scripts/p1/analyze_source_consensus_screen.py)已哈希冻结，预算600前向/900秒、不训练；仅 kliang-server / kgliang033。完整定位、独立确认和因果/有效性结论均不在首轮范围内。
+四类文件分组中位数−打乱分组的图像 AUROC 类别均值为 capsules **+0.0231**、cashew **−0.0185**、macaroni1 **−0.0208**、pcb1 **−0.0116**；文件分组−全库1NN分别为 **+0.0185、−0.0278、−0.0347、−0.0116**。异常图 patch-grid AP 的文件分组−打乱分组差分别为 **+0.0267、+0.0066、+0.0009、−0.0187**；文件分组−全库分别为 **+0.0078、−0.0144、−0.0215、−0.0556**。这些结果未达[冻结资格条件](protocol.json)；三个 reference seed 重用同一查询图，不是独立样本。未做bootstrap，patch-grid AP不是 pixel AP 或 AUPRO。
+
+## 运行与核验
+
+- [协议](protocol.json)以提交 `5eb272a` 在 GPU 结果前冻结全库1NN、四文件组最近距离中位数及等大小随机组中位数：相同bank token、K4、三seed、四个已暴露开发类、查询 mask及normal-only校准。47个参考文件、128张校准正常图、96张开发查询、48张开发异常GT；全部分数封存后才读取开发GT。2,066张确认预留未加载。
+- [preflight](attempt01/preflight.log)通过。kliang-server / kgliang033 独立目录 `/data/disk1/home/kgliang033/runs/luna_source_consensus_v1_20261027/`，PID `1155416`，日志 [source_consensus01.log](attempt01/source_consensus01.log)。600次前向、181.50秒、2,016行分数、零训练；进程已结束。该运行与其他GPU进程共享设备，时长不作独占性能测量。
+- 672个K4全库分数与 RotRef A0 完全一致；108次 GPU/FAISS 距离检查最大差 **1.3113e−6**（阈值2e−5），索引分歧0。每个查询单元的文件组和打乱组最小值均在线通过全库距离还原检查；[分组记录](attempt01/partitions.json)保存12组大小及打乱索引哈希。
+- [结果摘要](attempt01/analysis/summary.json)、[图像指标](attempt01/analysis/metrics.json)、[网格指标](attempt01/analysis/patch_metrics.json)及[独立算术审核](attempt01/analysis/independent_audit.json)已保存。审核复算36组图像指标及144组异常图网格指标，最大误差2.23e−16；未独立重建参考分组、预处理、GT占用或encoder。16份本地副本与远端SHA-256一致，见[证据清单](attempt01/evidence_manifest.json)；完整网格分数和GT网格保留在远端。
+
+[运行器](../../../scripts/p1/run_source_consensus_screen.py)、[分析器](../../../scripts/p1/analyze_source_consensus_screen.py)和[算术审核器](../../../scripts/p1/audit_source_consensus_screen.py)用于复核。本轮没有独立确认或完整定位指标，也未建立方法有效性；不调整聚合方式或扫随机种子挽救该固定候选。
