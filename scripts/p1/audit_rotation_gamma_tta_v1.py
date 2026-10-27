@@ -13,7 +13,11 @@ for x in scores:
 maxmetric=0.;decisions={}
 for m in metrics:
  rs=groups[m['class'],m['seed'],m['arm']];cal=[x['score'] for x in rs if x['role']=='calibration'];dev=[x for x in rs if x['role']=='development_query'];assert len(cal)==32 and len(dev)==24;t=max(cal);y=np.array([labels[x['image']] for x in dev]);s=np.array([x['score'] for x in dev]);fp=int(((y==0)&(s>t)).sum());fn=int(((y==1)&(s<=t)).sum());assert fp==m['fp'] and fn==m['fn'];maxmetric=max(maxmetric,abs(t-m['threshold']),abs(roc_auc_score(y,s)-m['auroc']),abs(average_precision_score(y,s)-m['image_ap']),abs(fp/12-m['fpr']),abs(1-fn/12-m['recall']));decisions[m['class'],m['seed'],m['arm']]={r['image']:(labels[r['image']],r['score']>t) for r in dev}
+by_metric={(m['class'],m['seed'],m['arm']):m for m in metrics}
 for x in pairs:
+ cm=by_metric[x['class'],x['seed'],'combined'];bm=by_metric[x['class'],x['seed'],x['combined_vs']]
+ for f in ('fp','fn','recall','fpr','auroc','image_ap'):
+  assert abs(x['delta_'+f]-(cm[f]-bm[f]))<1e-12
  c=decisions[x['class'],x['seed'],'combined'];b=decisions[x['class'],x['seed'],x['combined_vs']];assert c.keys()==b.keys();trans=collections.Counter()
  for im,(y,a) in c.items():
   y2,z=b[im];assert y==y2
