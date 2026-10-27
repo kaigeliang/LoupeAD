@@ -1,0 +1,159 @@
+{
+  "version": "probe-detectability-stage-a-v1",
+  "status_at_freeze": "PLANNED_NOT_RUN",
+  "authorization": "2026-10-27 user explicitly authorized freeze and execute Stage A; Stage B only after frozen Stage A GO. No training or widening.",
+  "classes": [
+    "candle",
+    "capsules"
+  ],
+  "seed": 17,
+  "shots": 4,
+  "source_manifest": "research/outputs/course_p1p2/manifest.json",
+  "source_manifest_sha256": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+  "metrics": "research/outputs/course_p1p2/metrics_by_class.json",
+  "metrics_sha256": "53c2d4869b0f02a927b880a3006284d78281accb6813b2848a623efe513a3f22",
+  "baseline": "ad_common448_k4_s17",
+  "selection": {
+    "per_class": 16,
+    "fit_per_class": 8,
+    "screen_per_class": 8,
+    "salt": "probe-detectability-stage-a-v1",
+    "rule": "sort sha256(salt|class|image); train-role normal only; exclude union of all original K/seed references; first8 fit next8 screen; no replacement; distinct ID/content; physical collection groups unknown; exposed normal development not independent confirmation"
+  },
+  "model": {
+    "name": "dinov2_vits14",
+    "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "angles": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "grid": 32,
+    "dim": 384,
+    "preprocess": "native RGB edit -> PIL BILINEAR448 -> ImageNet normalization; references resize then pinned rotate_image",
+    "head": "exact cosine1NN all K4x8 bank patches; query PCA10 RNG0 recomputed for every edited view; masked distances float64 -> cv2 linear448 -> gaussian sigma4 -> float32; native masked top1% floor10 image score",
+    "diagnostic_raw_only": true
+  },
+  "anchors": {
+    "count": 4,
+    "rule": "original-image PCA keep eroded 3x3; within each 16x16-token quadrant choose closest to quadrant center (7.5/23.5), tie row then col; patch center (col+.5,row+.5)*14; require 28x28 canonical window in bounds; quadrant with no candidate is INVALID, no substitute/fallback; raw diagnostics cannot rescue gate",
+    "roi_canonical_side": 28,
+    "selection_uses": "original keep only, never anomaly distance or GT"
+  },
+  "edit": {
+    "domain": "native uint8 RGB; normalized canonical coordinates map ROI to native bounds; clip and nearest rounding then full-image bilinear448; no post-resize injection",
+    "families": [
+      "line",
+      "chroma"
+    ],
+    "amplitudes": [
+      8,
+      16
+    ],
+    "line": "14 canonical pixel length, 2 pixel width; horizontal on even anchor, vertical odd; all channels; sign by sha256(image|anchor) first byte parity",
+    "chroma": "Gaussian sigma3.5 canonical pixels truncated radius7; color vector rotation of (1,-0.5,-0.5) by anchor mod3; same deterministic sign",
+    "challenge": "within native ROI circular shift by quarter ROI width on even anchor, height on odd; blend with separable sin(pi*t)^2 taper, strengths0.5/1.0; family never contributes to probe fit; may contain synthetic boundary artifacts",
+    "challenge_amplitudes": [
+      0.5,
+      1.0
+    ],
+    "sham": "identity native uint8 copy through identical canonical preprocessing, separately encoded; input byte equality and score/map parity; no claim to rule out synthetic editing artifacts",
+    "single_probe_per_view": true,
+    "invalid_anchor_behavior": "emit unedited copies with valid=false, retain all rows and planned forward budget",
+    "numeric_details": "native ROI bounds use Python round (nearest ties-to-even) on canonical bound*width/448 or height/448; positions pixel centers; quarter-shift max(1,round(native_extent/4)); taper sin(pi*(i+.5)/extent)^2; clipping then np.rint uint8; canonical changed pixel means any RGB channel differs after preprocessing; RMS<=1e-6 noninformative; no replacements. Feature/map axes are row=y,col=x."
+  },
+  "readout": {
+    "roi": "same28x28 canonical region, valid pixels only",
+    "response": "signed mean(masked map edited - base) over ROI / RMS(canonical RGB edited-base in [0,1] over same ROI); RMS<=1e-6 is noninformative; no absolute value or sign inversion",
+    "fit": "Per class and probe family/strength, ECDF midrank from valid informative fit anchors; V=linear25th percentile of all four ECDF values; U=1-V. Fit command opens probes.json only; challenge arrays may be produced earlier but no challenge evaluation/aggregate before fit seal. No target-based normalization or sign selection.",
+    "target_continuous": "mean of two challenge energy-normalized signed map increments per anchor",
+    "target_detection": "image_score>old image threshold AND >=10% of canonical actually changed pixels inside ROI have masked map>old pixel threshold; original already joint-positive at same support is censored for binary only; retained continuous",
+    "controls_risk": {
+      "image_margin": "image threshold - base image score",
+      "local_margin": "pixel threshold - base ROI max",
+      "low_contrast": "negative grayscale ROI std/255",
+      "low_gradient": "negative mean absolute horizontal/vertical grayscale ROI difference/255"
+    },
+    "no_anomaly_labels": true
+  },
+  "evaluation": {
+    "unit": "screen source image, 8 per class; anchors and amplitudes not independent",
+    "bootstrap": 2000,
+    "bootstrap_seed": 20261027,
+    "ci": "percentile95, stratified source-image cluster resampling within class; <=10% undefined draws required",
+    "continuous": "macro class Spearman(V, challenge continuous); compare to strongest absolute Spearman of fixed simple controls conservatively, no direction selection for candidate",
+    "binary": "macro over class x challenge strength of ROC AUC(U, challenge miss) among baseline-not-joint-positive eligible edits; best fixed control selected for comparison on each bootstrap to protect against favorable comparator picking",
+    "gates": {
+      "min_valid_screen_sources_per_class": 7,
+      "min_valid_screen_anchors_total": 56,
+      "min_valid_fit_anchors_per_class": 24,
+      "min_informative_challenge_fraction": 0.9,
+      "sham_max_abs": 1e-06,
+      "parity_feature_max_abs": 2e-05,
+      "parity_distance_max_abs": 2e-05,
+      "min_positive_probe_fraction": 0.6,
+      "min_binary_each_outcome_each_class_strength": 4,
+      "rho_macro_min": 0.3,
+      "rho_each_class_strict_positive": true,
+      "rho_ci_lower_strict_positive": true,
+      "rho_vs_best_abs_control_min": 0.05,
+      "auc_macro_min": 0.65,
+      "auc_ci_lower_gt": 0.5,
+      "auc_vs_best_control_min": 0.05,
+      "auc_gain_ci_lower_strict_positive": true
+    },
+    "decision": "Strict priority: engineering failure=>INVALID_STOP; support failure=>INCONCLUSIVE_STOP; point failure=>NO_GO_STOP; CI failure=>INCONCLUSIVE_STOP; otherwise STAGE_A_GO_FOR_STAGE_B_ONLY. Never tune/retry after outputs.",
+    "denominators": {
+      "complete_screen_anchor": "geometry valid, all4 probes informative, both challenge strengths informative, no partial-probe quantile",
+      "valid_source": "at least3 complete screen anchors",
+      "informative_challenge_fraction": "informative screen challenge edits / all geometry-valid screen challenge edits, including both strengths",
+      "positive_probe_fraction": "per-class, informative geometry-valid screen probe rows with normalized signed response>1e-6 / all informative geometry-valid screen probe rows",
+      "fit_count": "at least24 informative anchors in each class x family x strength ECDF pool",
+      "binary": "complete anchors, independently censored per challenge strength if original joint-positive under the same edited support",
+      "undefined_statistics": "constant candidate Spearman or missing target outcome => undefined/support failure; constant control Spearman=0, tied control AUC=.5; bootstrap undefined draws retained as invalid counts; >=90% valid for every metric"
+    }
+  },
+  "compute": {
+    "host": "kliang-server",
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "experimental_queries": 832,
+    "reference_forwards": 64,
+    "parity_forwards": 4,
+    "max_forwards": 900,
+    "max_wall_seconds": 1800,
+    "batch_size": 1,
+    "torch_threads": 2,
+    "precision": "FP32, eval, TF32 disabled",
+    "max_allocated_bytes": 6442450944,
+    "sharing": "allowed; snapshot owner PID and utilization; do not affect others; label timing shared"
+  },
+  "limitations": [
+    "normal-only synthetic cross-family screen; no natural defect validity",
+    "digital pipeline only, cannot certify optics/acquisition",
+    "PCA anchor eligibility excludes mask-out locations; report coverage, no whole-image certification",
+    "held-out source IDs/content only, acquisition-group independence unknown",
+    "16 screen sources small; conservative screening gates not proof of failure of all probe methods",
+    "known synthetic supports used only for mechanism targets; Stage B positions must be GT-blind",
+    "extra32 normal images for probe fit/screen beyond K4 and100 original calibration per class; all budgets disclosed",
+    "do not read real test images/masks in Stage A"
+  ],
+  "sources": [
+    {
+      "url": "https://link.springer.com/article/10.1007/s10921-025-01262-1",
+      "scope": "methods3.2, synthetic injection/POD precedent"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v337/allaoui26a.html",
+      "scope": "PCU2-3, perturbation uncertainty precedent"
+    },
+    {
+      "url": "https://papers.neurips.cc/paper_files/paper/2023/hash/dc48c738d3ef8c81b6e968453a84a819-Abstract-Conference.html",
+      "scope": "REJEX2-3, abstention precedent"
+    }
+  ]
+}
