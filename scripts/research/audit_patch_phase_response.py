@@ -36,6 +36,13 @@ def main():
     if not a.run or not a.output or not a.protocol: ap.error('--run, --output and --protocol required')
     p=Path(a.run); protocol=read(Path(a.protocol)); seal=read(p/'score_seal.json'); receipt=read(p/'receipt.json')
     if sha(Path(a.protocol))!=seal['protocol_sha256'] or receipt['protocol_sha256']!=seal['protocol_sha256']: raise ValueError('PROTOCOL_MISMATCH')
+    if set(seal['files'])!={'features_manifest.json','grids.npz','raw_aux.json','normalization.json','scores.json','bank_comparison.json'}: raise ValueError('SEAL_CONTENT_MISMATCH')
+    if seal['script_sha256']!=receipt['script_sha256'] or seal['script_sha256']!=protocol['script_sha256']: raise ValueError('SCRIPT_PIN_MISMATCH')
+    for k,v in protocol['sources'].items():
+        if sha(Path(v['path']))!=v['sha256']: raise ValueError('SOURCE_PIN_MISMATCH '+k)
+    normal=read(Path(protocol['sources']['normal_protocol']['path']))
+    for k,v in normal['sources'].items():
+        if sha(Path(v['path']))!=v['sha256']: raise ValueError('NORMAL_SOURCE_PIN_MISMATCH '+k)
     for name,digest in seal['files'].items():
         if sha(p/name)!=digest: raise ValueError('SEAL_MISMATCH '+name)
     if sha(p/'score_seal.json')!=receipt['score_seal_sha256']: raise ValueError('RECEIPT_SEAL_MISMATCH')
@@ -45,7 +52,11 @@ def main():
     raw=read(p/'raw_aux.json'); grids=np.load(p/'grids.npz'); rows=read(p/'scores.json'); norms=read(p/'normalization.json'); labels={(x['class'],x['image']):int(x['label']=='anomaly') for x in read(p/'evaluation_labels.json')}; saved=read(p/'metrics.json')
     max_pool=max(abs(pool(grids[r['id']+'_'+k],grids[r['id']+'_score_keep'])-r[k]) for r in raw for k in MAPS)
     if max_pool>2e-6: raise ValueError('POOL_MISMATCH '+str(max_pool))
-    by={(x['class'],x['seed'],x['image'],x['arm']):x for x in rows}; max_score=0.; max_param=0.
+    arms_expected={'tta_only','phase0','matched_only','tta_matched','tta_querydrift','tta_wronghalf','tta_secondsource','tta_rematchmean','tta_fixedmean','tta_phase0','rematchmean_only','fixedmean_only'}
+    if len(raw)!=672 or len(rows)!=672*12 or len(saved)!=12*12 or {x['arm'] for x in rows}!=arms_expected: raise ValueError('COUNT_OR_ARM_MISMATCH')
+    by={(x['class'],x['seed'],x['image'],x['arm']):x for x in rows};
+    if len(by)!=len(rows): raise ValueError('DUPLICATE_SCORE_KEYS')
+    max_score=0.; max_param=0.
     for n in norms:
         group=[r for r in raw if r['class']==n['class'] and r['seed']==n['seed']]; fit=[r for r in group if r['role']=='fit']; cal=[r for r in group if r['role']=='cal']; assert len(fit)==len(cal)==16
         scales={}
@@ -68,6 +79,18 @@ def main():
         c,seed,arm=item['class'],item['seed'],item['arm']; group=[r for r in raw if r['class']==c and r['seed']==seed and r['role']=='query']; y=[labels[c,r['image']] for r in group]; vals=[by[c,seed,r['image'],arm]['score'] for r in group]; decision=[by[c,seed,r['image'],arm]['score']>by[c,seed,r['image'],arm]['threshold'] for r in group]
         auc,apv=roc_ap(y,vals); fp=sum(z and not t for z,t in zip(decision,y)); fn=sum(not z and t for z,t in zip(decision,y)); max_metric=max(max_metric,abs(auc-item['auroc']),abs(apv-item['average_precision']),abs(fp-item['fp']),abs(fn-item['fn'])); metrics.append({**item,'auroc':auc,'average_precision':apv,'fp':fp,'fn':fn})
     if max_metric>1e-10: raise ValueError('METRIC_MISMATCH')
+    transitions=read(p/'transitions.json'); assert len(transitions)==12*11*8
+    transition_keys=set()
+    for t in transitions:
+        key=(t['class'],t['seed'],t['arm'],t['label'],t['tta_positive'],t['arm_positive']);
+        if key in transition_keys: raise ValueError('DUPLICATE_TRANSITION')
+        transition_keys.add(key)
+        group=[r for r in raw if r['class']==t['class'] and r['seed']==t['seed'] and r['role']=='query']
+        count=0
+        for r in group:
+            b=by[t['class'],t['seed'],r['image'],'tta_only']; z=by[t['class'],t['seed'],r['image'],t['arm']]
+            count+=labels[t['class'],r['image']]==t['label'] and (b['score']>b['threshold'])==t['tta_positive'] and (z['score']>z['threshold'])==t['arm_positive']
+        if count!=t['count']: raise ValueError('TRANSITION_MISMATCH')
     # 12 group-stratified samples, independently interpolate source features with NumPy.
     max_feature=0.; sampled=0
     def load_feature(path): return np.load(p/paths[path]['file'])['features']
@@ -94,6 +117,6 @@ def main():
     rp=protocol['screen_decision']['ranking_path']; up=protocol['screen_decision']['utility_path']; fe=cand['fp']-base['fp']; ne=cand['fn']-base['fn']; ca=cand['auroc']-base['auroc']; ce=(base['fp']+base['fn'])-(cand['fp']+cand['fn'])
     ranking={'auc_gain':ca>=rp['auroc_gain_vs_tta_min'],'ap_loss':base['ap']-cand['ap']<=rp['ap_loss_vs_tta_max'],'best_control_auc_gain':cand['auroc']-bestauc>=rp['auroc_gain_vs_best_control_min'],'fp_increase':fe<=rp['fp_increase_per48_max'],'fn_increase':ne<=rp['fn_increase_per48_max'],'seed_auc':seedauc>=rp['reference_seeds_with_positive_auroc_gain_min']}
     utility={'total_error_reduction':ce>=up['total_fp_fn_reduction_vs_tta_min'],'fp_increase':fe<=up['fp_increase_per48_max'],'fn_increase':ne<=up['fn_increase_per48_max'],'best_control_error':besterr-(cand['fp']+cand['fn'])>=up['total_error_reduction_vs_best_control_min'],'auc_loss':-ca<=up['auroc_loss_vs_tta_max'],'seed_error':seederr>=up['reference_seeds_with_lower_total_error_min']}
-    out={'status':'PASS','sealed_files':len(seal['files']),'features':len(manifest),'rows':len(raw),'max_pool_error':max_pool,'max_score_error':max_score,'max_param_error':max_param,'max_metric_error':max_metric,'feature_groups':12,'feature_coordinates':sampled,'max_feature_error':max_feature,'aggregates':agg,'ranking_path':ranking,'utility_path':utility,'screen_supported':all(ranking.values()) or all(utility.values()),'seed_positive_auc':seedauc,'seed_error_improvement':seederr,'limitations':'Saved features only; no independent encoder, preprocessing, FAISS, or GT reconstruction. Gate calculations require separate preregistered protocol verification.'}
+    out={'status':'PASS','sealed_files':len(seal['files']),'source_pins_checked':len(protocol['sources'])+len(normal['sources']),'transitions_checked':len(transitions),'features':len(manifest),'rows':len(raw),'max_pool_error':max_pool,'max_score_error':max_score,'max_param_error':max_param,'max_metric_error':max_metric,'feature_groups':12,'feature_coordinates':sampled,'max_feature_error':max_feature,'aggregates':agg,'ranking_path':ranking,'utility_path':utility,'screen_supported':all(ranking.values()) or all(utility.values()),'seed_positive_auc':seedauc,'seed_error_improvement':seederr,'limitations':'Saved features only; no independent encoder, preprocessing, FAISS, or GT reconstruction. Gate calculations require separate preregistered protocol verification.'}
     Path(a.output).write_text(json.dumps(out,indent=2)+'\n'); print(json.dumps(out))
 if __name__=='__main__': main()

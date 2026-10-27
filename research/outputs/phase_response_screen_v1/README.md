@@ -1,6 +1,6 @@
 # 配对正常参考的相位响应筛查
 
-当前状态：FROZEN / READY_TO_RUN，尚无检测收益结论。由本聊天Terra子agent实现、查重和独立复算，root串行冻结并启动。仅使用 `kliang-server/kgliang033`；报告、Overleaf和其他任务源码不改。
+当前状态：RUNNING，outer PID1212797（启动快照）；1084次前向已开始，尚无检测收益结论。由本聊天Terra子agent实现、查重和独立复算，root串行冻结并启动。仅使用 `kliang-server/kgliang033`；报告、Overleaf和其他任务源码不改。
 
 ## 假设与先例
 
