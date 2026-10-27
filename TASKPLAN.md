@@ -131,3 +131,5 @@ CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执�
 2026-10-27 匹配块干预结果：[固定筛查](research/outputs/matched_patch_intervention_v1/README.md)完成1615前向，候选FP/FN 1.33/30.00，对identity K4 4.33/15.33、同源错位1.67/32.67、四旋转3.00/13.67；AUROC 0.85359对K4 0.90220及错位0.85417，8/16门槛失败。672基线精确重放，24像素修改重建、672位置记录和84指标独立算术通过；该固定版本停止，不调权重或块大小。继续其他机制，Goal ACTIVE。
 
 2026-10-27 同参考局部位移筛查：[固定筛查](research/outputs/reference_displacement_v1/README.md)完成271前向，候选FP/FN 3.00/16.00，对identity 4.33/15.33、错位3.67/15.33、四旋转3.00/13.67；粗网格AP 0.53949对identity 0.55563，6/15门槛失败。672基线精确重放，144关系网格、84指标及15门槛独立复算通过；固定版本停止。用户建议的正常局部干预响应反演作为下一优先候选，先做原图分组正常数据迁移门，Goal ACTIVE。
+
+2026-10-27 用户建议的正常干预响应反演已采纳并启动：[冻结协议](research/outputs/normal_response_inverse_v1/protocol.json)在正常图拟合局部输入→输出响应核，验证不同原图和不同编辑族的编辑位置反演；包含raw、Gaussian、matched filter和同列范数错位控制，分别检查特征漂移、固定参考锚点及重新检索距离变化。RISE、SPDL、PCU、PatchGuard及反卷积均有相关先例，不声明创新；原图按角色分开且字节/像素无重复，采集组独立性未知。kliang-server隔离根 `/data/disk1/home/kgliang033/runs/luna_normal_response_inverse_v1_20261027`，外层PID 1207617、日志 `logs/attempt01.log`；448前向、无训练、无异常图或GT读取。合成迁移门不等于真实缺陷定位或确认；实际状态以实时核验为准。
