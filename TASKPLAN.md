@@ -101,3 +101,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 2026-10-27 锚点方向残差结果：600前向完成，候选FP/FN 2.67/18.67 对K4的3.00/16.33，粗网格AP 0.54591 对0.58177，未达固定门槛；672基线精确重放、36数值核验和独立算术/图公式审核通过。停止固定版本。用户要求的旋转×亮度组合作为下一固定开发候选，先只用正常图做幅度与饱和检查；简单TTA作为基线不宣称创新。CoinDefect续传因临时DNS失败停于207/565，失败回执保留，主线不等待。
 
 2026-10-27 用户指定组合TTA：线性亮度增益±5%与±10%在正常图新增饱和门槛未通过，原结果保留；单一gamma 0.9/1/1.1在相同正常图门槛通过，gamma同时改变亮度与对比，非物理调整照明方向。已冻结并启动[四臂比较](research/outputs/rotation_gamma_tta_v1/README.md)：原图、四旋转、三gamma、4×3组合，共用12视图；224开发/校准图×12加376参考，3064前向，按各臂相同32正常图分别校准，报告成对图像AUROC/AP与FP/FN和成本，不宣称定位或新颖性。kliang-server隔离目录 `/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027`，外层PID 1199349，评分日志 `logs/attempt01.log`；运行时状态须实时核验。CoinDefect先前DNS失败已归档；DNS恢复后采用新冻结v2从207已核分段继续，外层PID 1199602，仍非已验证数据，不影响主实验。
+
+2026-10-27 旋转×gamma四臂完成：[结果](research/outputs/rotation_gamma_tta_v1/README.md)与[配对数据](research/outputs/rotation_gamma_tta_v1/attempt01/analysis/paired.json)已归档。组合相对四旋转FP/FN均3.00/13.67每48，288个图像/seed决策无变化；macro image AUROC +0.002894、AP +0.001646，查询前向12对4，固定FN改善门槛未过，停止此固定组合。144次距离检查最大差1.163e-6、1次索引不同；672原图及672旋转分数逐一精确重放，独立评分算术通过。图像级开发筛查，无定位或独立确认结论。继续其他有依据的候选，Goal ACTIVE。
