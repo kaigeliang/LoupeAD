@@ -33,6 +33,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('run',type=Path);args=p.parse_args();run=args.run.resolve()
     planpath=ROOT/'research/outputs/scan_readout_screen_v1/protocol.json';plan=json.loads(planpath.read_text())
     if sha256(__file__)!=plan['analyzer_sha256']:raise ValueError('ANALYZER_HASH_MISMATCH')
+    for name,digest in plan['input_sha256'].items():
+        if sha256(ROOT/name)!=digest:raise ValueError('INPUT_HASH_MISMATCH:'+name)
     done=json.loads((run/'completion.json').read_text());seal=json.loads((run/'scoring_seal.json').read_text());cfg=json.loads((run/'run_config.json').read_text())
     if done['forward_images']!=728 or done['score_rows']!=1056 or done['map_files']!=1056 or cfg['protocol_sha256']!=sha256(planpath) or seal['scores_sha256']!=sha256(run/'scores.json') or seal['map_manifest_sha256']!=sha256(run/'map_manifest.json'):raise ValueError('INCOMPLETE_OR_UNSEALED_MAPS')
     maps=json.loads((run/'map_manifest.json').read_text());captured=json.loads((run/'scores.json').read_text())
