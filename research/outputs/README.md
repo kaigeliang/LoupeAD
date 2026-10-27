@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 同参考局部匹配位移 | 6/15门槛未过；误报下降但漏检、AUROC及粗网格AP弱于原identity | [结果入口](reference_displacement_v1/README.md) |
 | 匹配参考块干预响应 | 固定筛查8/16门槛失败；错位源更差但候选FN远高于原K4和四旋转 | [结果入口](matched_patch_intervention_v1/README.md) |
 | 锚点局部gamma方向 | 5/17门槛未过；FN优于identity但不达预设幅度、低于四旋转且网格AP低于局部正常散布PCA | [结果入口](anchor_gamma_direction_v1/README.md) |
 | 像素粘贴合成监督头 | 固定筛查未过：主MLP漏检41.67/48，对K4 16.33，四旋转13.67；128干预重建及算术审核通过 | [结果入口](pixel_paste_head_v1/README.md) |
