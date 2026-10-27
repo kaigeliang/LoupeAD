@@ -5,6 +5,7 @@
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
 | MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [新参考复现](mvtec_rotation_newrefs_v1/README.md) / [方向对照](mvtec_direction_pair_audit_v1/README.md) / [配对诊断](mvtec_rotation_paired_audit_v1/README.md) / [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
+| 正常条件残差融合 | 固定开发筛查未达错配对照门槛，直接均值更好；定位与确认未评 | [结果入口](conditional_score_residual_v1/README.md) |
 | 合成特征噪声判别头 | 工程修订后真实特征复现及固定筛查完成；主MLP漏检增加且网格AP下降，未达门槛，保留v1失败 | [长度干预诊断](noise_head_radial_diagnostic_v1/README.md) / [修订结果](noise_head_engineering_v2/README.md) / [v1失败](noise_head_screen_v1/README.md) |
 | 多尺度空间scan读出 | 独立normal-fit/校准的固定开发筛查未达线；置换、max和旋转分数对照均保留 | [结果入口](scan_readout_screen_v1/README.md) |
 | 持续漏检配对图谱与确认资格 | 12例agent视觉描述；2066预留ID已有项目历史暴露，独立确认资格未成立 | [结果入口](miss_atlas_diagnostic_v1/README.md) |
