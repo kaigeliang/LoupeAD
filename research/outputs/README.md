@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 随机秩校准简单对照 | 开发数据上的随机期望收益与误报代价未达冻结筛查线；可交换性未知，未验证实际FPR | [结果入口](randomized_calibration_screen_v1/README.md) |
 | K4参考文件分组筛查 | 对全库1NN及等容量打乱分组的开发筛查未达晋级条件；来源采集独立性未知，未做确认或完整定位 | [结果入口](source_consensus_screen_v1/README.md) |
 | 参考 token PCA筛选 | 完整库、PCA和等容量随机三臂开发筛查未达晋级条件；两处最近邻索引歧义，未建立语义前景或完整定位效果 | [结果入口](refmask_screen_v1/README.md) |
 | DINOv2 第6层检索筛查 | 开发集固定候选未达晋级条件；与末层基线分数 parity 及独立算术复核通过，无确认或完整定位结论 | [结果入口](depth_screen_v1/README.md) |
