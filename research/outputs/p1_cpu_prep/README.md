@@ -17,7 +17,7 @@
 |开发query|pcb1/macaroni1/capsules/cashew，每类12normal+12anomaly，总96|
 |正常校准|每类32，共128；与reference和开发query不重叠|
 |reference|K1/4，seeds17/29/43，nested无放回；跨seed共47张unique图（capsules11，其他各12）|
-|独立确认保留|2066张official test图的路径已登记，图片/mask未解包/解码|
+|本分支确认候选预留|2066张official test图的路径已登记，本分支初次准备未解包/解码；历史独立资格未成立，见下方更正|
 
 官方归档整体下载只作为数据传输与来源验证；选择仅使用官方CSV路径/标签和预注册seed/hash，不通过全train池图像/特征挑选有利reference。官方公开源未提供本轮可独立核对的SHA256签名；这里是HTTPS来源、ETag/长度与本地SHA冻结，不冒充publisher SHA证明。
 
@@ -63,3 +63,7 @@ CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q tests/test_p1_preparation.
 每个run仅K reference。使用32目标normal校准时叫“K reference+32 calibration”，不叫严格总预算K-shot。另有每类12开发normal和12开发anomaly已用于诊断，须在研究总账披露；跨三seed消费的normal是reference并集+32calibration+12dev，即capsules55、其余56。confirmation与开发集合隔离。
 GPU配置上限608张forward（由冻结清单算出的实际请求数600）、15分钟wallclock、0训练更新；重启/超时不自动追加。actual wallclock是否足够取决于未来硬件，届时先受限验证再决定，不自动扩大预算。
 当前不填任何检测结果表，不断言关闭旋转已经更好或已足够。收到新GPU命令后，先核对主机/环境和文件SHA，再执行A0/A1并检查失败patch来源；若有必要，再请求范围内后续容量/warp控制。
+
+## 2026-10-27 项目级历史暴露更正
+
+本分支准备/筛查未加载预留图，但[跨项目身份审计](../miss_atlas_diagnostic_v1/attempt01/confirmation_exposure_audit.json)发现全部2066个ID出现在既有十二类课程test清单并有解码哈希，其中462个也在已有V2完整推理test清单。此前“独立确认保留”只描述当时本分支的预留意图，不能证明项目级未暴露、采集组独立或最终确认资格。冻结selection和旧回执不改；仍禁止将这些预留ID用于开发选择。
