@@ -54,3 +54,7 @@ All results remain development-only. This candidate has not established a usable
 ## 查询 mask 的事后网格核对
 
 2026-10-27 基于 attempt03 保存的GT占用和A0查询mask进行[事后复核](posthoc_query_mask_audit.json)：48张开发异常图、288个seed/K配置中，mask跨配置一致，保存结果与原trace摘要一致。3/48张图有部分标注网格被遮住（capsules 2张共33/178个标注格，pcb1 1张共8/155个；cashew与macaroni1此样本为0），没有图的全部标注格被遮住。原GT占用和mask未从图像独立重建；一个正像素即可使网格标注为阳性，且网格面积不同于像素面积。该描述不评价撤去mask的得分或因果效果，也不能外推其他类别。这里没有足够证据将普遍取消查询mask作为下一主候选；不根据这3张图调阈值。复核器为 [audit_query_mask_coverage.py](../../../scripts/p1/audit_query_mask_coverage.py)，只读取已保存的开发网格，不访问确认集。
+
+## identity-reference 最近邻位置的事后检查
+
+[保存trace复核](posthoc_reference_displacement.json)只使用四类48张开发异常图、K4、三个seed的未旋转A1 bank，计算kept GT格与同图kept非GT格到各自1NN的**归一化 resized-grid 坐标欧氏距离**；GT/非GT的每图中位数先在seed间平均，再按类别平均。GT格/非GT格平均中位差分别为 capsules **0.133/0.092**、cashew **0.103/0.055**、macaroni1 **0.064/0.035**、pcb1 **0.140/0.051**；44/48张图的GT中位差高于同图非GT中位差。该分析基于看过结果的开发GT；非GT未认证全正常，参考图未证明严格配准、近邻位置不同不代表语义错误，也没有正常查询图或独立确认对照。复核器 [audit_reference_displacement.py](../../../scripts/p1/audit_reference_displacement.py)只读取既存GT网格和A1近邻trace，不重跑encoder或使用确认集。可作为冻结位置约束与等容量随机对照的线索，不可写成机制结论。
