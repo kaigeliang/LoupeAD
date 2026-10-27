@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 多尺度空间scan读出 | 独立normal-fit/校准的固定开发筛查未达线；置换、max和旋转分数对照均保留 | [结果入口](scan_readout_screen_v1/README.md) |
 | 持续漏检配对图谱与确认资格 | 12例agent视觉描述；2066预留ID已有项目历史暴露，独立确认资格未成立 | [结果入口](miss_atlas_diagnostic_v1/README.md) |
 | register骨干替换 | 官方预训练checkpoint与原基线共享mask的开发筛查未达条件；不归因于register | [结果入口](register_backbone_screen_v1/README.md) |
 | 跨筛查配对错误审计 | 10个已暴露候选在同一开发图的误差重叠；并集有明显误报代价，非确认或新方法 | [结果入口](crossscreen_error_audit_v1/README.md) |
