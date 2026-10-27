@@ -5,6 +5,7 @@
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
 | MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [新参考复现](mvtec_rotation_newrefs_v1/README.md) / [方向对照](mvtec_direction_pair_audit_v1/README.md) / [配对诊断](mvtec_rotation_paired_audit_v1/README.md) / [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
+| 位置正常尾部有上限扣除 | 15类已曝光开发：相对原基线有收益，但未达打乱位置的预设误报条件；原定位图不变 | [结果入口](spatial_capped_normal_tail_v1/README.md) |
 | 同参考锚点跨深度距离差 | 固定开发筛查未保护原基线，漏检及网格AP恶化；错配与联合检索控制保留 | [结果入口](cross_depth_anchor_engineering_v1_1/README.md) |
 | 跨参考一致性反向覆盖 | 已曝光开发筛查几乎漏掉所有异常，未达冻结条件；仅图像级 | [结果入口](reference_coverage_screen_v1/README.md) |
 | 正常条件残差融合 | 固定开发筛查未达错配对照门槛，直接均值更好；定位与确认未评 | [结果入口](conditional_score_residual_v1/README.md) |
