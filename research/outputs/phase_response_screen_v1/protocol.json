@@ -1,0 +1,117 @@
+{
+  "schema": "paired-patch-phase-response-v1",
+  "status": "FROZEN",
+  "script_sha256": "b12d971b2f262268a8fae861d77697aa93375e790ae97830f9115b55d6d8fbb5",
+  "encoder_source_root": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source",
+  "mask_base_seed": 20261027,
+  "forward_cap": 1084,
+  "wall_seconds_cap": 1800,
+  "gpu_memory_cap_bytes": 6442450944,
+  "resource": {
+    "host": "kliang-server",
+    "user": "kgliang033",
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "mode": "shared",
+    "cpu_threads_at_most": 2,
+    "training_updates": 0,
+    "external_wall_cap_seconds": 1800
+  },
+  "sources": {
+    "normal_protocol": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_cpu_20261027_v1/normal_protocol.json",
+      "sha256": "5967c1ce6058564e358574a57155484777ebe0bd734e27a80f31c0dcbab0d671"
+    },
+    "tta_scores": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/runs/attempt01/scores.json",
+      "sha256": "05e9fadac087dce85594b9116355df0f5533ec0373e925c2f7a2e52a1b219317"
+    },
+    "common": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source/scripts/p1/common.py",
+      "sha256": "dcc526a38ab97f612eaeff8fa181e75ba21368982bc7ad4fd183ec5b86899104"
+    },
+    "trace_core": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source/scripts/p1/trace_core.py",
+      "sha256": "bd71c9497fd3db758fdd4d7c2e4a7f8ca70aa603696a8ad802b98a3b0cfd7bfe"
+    },
+    "asset_pins": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source/research/outputs/p1_cpu_prep/asset_pins.json",
+      "sha256": "847a968335a118ac7f38788367466f20979f35ae838912c0189c569c3d2285b0"
+    },
+    "old_raw": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_fullgrid_20261027_v1_1/attempt01/raw_aux.json",
+      "sha256": "46783b6d15a882fa5d5922ab62b3e94cb575900d710975e02ab181afd2a8a2a2"
+    },
+    "old_grids": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_fullgrid_20261027_v1_1/attempt01/grids.npz",
+      "sha256": "0f53db6c1d03c6a137b5130e32ba77b6a8f16b2f11a3a4bb2fee88e90002553f"
+    }
+  },
+  "primary_candidate": "tta_matched",
+  "controls": [
+    "tta_querydrift",
+    "tta_wronghalf",
+    "tta_secondsource",
+    "tta_rematchmean",
+    "tta_fixedmean",
+    "tta_phase0"
+  ],
+  "offsets_xy_pixels": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      7,
+      7
+    ]
+  ],
+  "geometry": "Frozen wrapper short edge448 bicubic/ImageNet/right-bottom crop14. Positive reflect shift output[y,x]=input[y-dy,x-dx]. Inverse sample (x+dx/14,y+dy/14) with bilinear grid_sample align_corners=False, L2normalize before and after interpolation. No shift14 control, phase/position/context/padding confounded.",
+  "bank": "Identity K4, only reference tokens jointly valid in all4 aligned fields; no foreground filtering of references. Query keep=path-seeded original PCA & common allphase support. Same support across new arms. Banks shrink relative to prior; record changes.",
+  "method": "Phase0 cosine NN picks fixed anchor A. e=mean_v=1..3 ||(qv-q0)-(rv[A]-r0[A])||^2. B is closest token from another original reference image, not strictly distance matched. Wrong is half-grid modular shift within A source valid rectangle; querydrift omits r term. rematchmean averages four perphase re-retrieved distance maps before pooling; fixedmean averages four same-A distance maps.",
+  "pool": "Mask background=0 then mean highest floor(all_grid_tokens*0.01), max if floor=0; support same for all new maps.",
+  "fusion": "per class/seed normal-fit16 median/IQR standardization; max(z_tta,z_aux); per-arm max of cal16 threshold, strict >",
+  "eligibility": "historically exposed VisA four classes, 48 normal +48 anomaly query images; 3 reference seeds reuse them. Extra 128 calibration normals split16fit/16cal per class. No GT mask files read. Metadata labels qualify roles only; no anomaly labels in fitting or parameter selection; performance after score seal.",
+  "comparison_scope": "Prior TTA uses eight-angle reference bank and four query views, cached scoring/support and prior costs. New arms use common-valid identityK4. Compare phase0/ordinaryphase means with same new bank and support. Do not call oldTTA same-support.",
+  "screen_decision": {
+    "supported_if": "ranking_path OR utility_path, all clauses within selected path; engineering checks must pass",
+    "ranking_path": {
+      "auroc_gain_vs_tta_min": 0.002,
+      "ap_loss_vs_tta_max": 0.002,
+      "auroc_gain_vs_best_control_min": 0.001,
+      "fp_increase_per48_max": 1,
+      "fn_increase_per48_max": 1,
+      "reference_seeds_with_positive_auroc_gain_min": 2
+    },
+    "utility_path": {
+      "total_fp_fn_reduction_vs_tta_min": 1,
+      "fp_increase_per48_max": 0.5,
+      "fn_increase_per48_max": 0.5,
+      "total_error_reduction_vs_best_control_min": 0.5,
+      "auroc_loss_vs_tta_max": 0.002,
+      "reference_seeds_with_lower_total_error_min": 2
+    },
+    "interpretation": "Fixed development screen, not publication threshold or independent confirmation. No all-class/all-metric requirement. Failure stops this paired-phase-response/max-fusion version without tuning."
+  },
+  "engineering_checks": {
+    "source_hashes": "all pinned before model use",
+    "forward_images_exact": 1084,
+    "unique_images_exact": 271,
+    "training_updates": 0,
+    "gt_masks_read": 0,
+    "sampled_gpu_distance_error_max": 2e-05,
+    "preprocess_parity_error_max": 1e-06,
+    "old_phase0_pca_keep_equal": true,
+    "second_source_differs_from_first": true,
+    "second_source_gap_nonnegative_tolerance": 2e-05,
+    "score_seal_before_performance": true
+  },
+  "failure_policy": "Fail stops this fixed paired-response/max-fusion specification; no post-result parameter search. User authorizes next independent mechanism after preserving record. Engineering failures kept distinct from scientific failure."
+}

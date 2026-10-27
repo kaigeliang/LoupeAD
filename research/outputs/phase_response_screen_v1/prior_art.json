@@ -1,0 +1,28 @@
+{
+  "status": "PRIMARY_SOURCE_SEARCH_COMPLETED_NOVELTY_UNESTABLISHED",
+  "date": "2026-10-27",
+  "sources": [
+    {
+      "title": "Phase Marginalization for Patch-Grid Instability in Vision Transformers",
+      "url": "https://arxiv.org/html/2606.08132",
+      "read": "sections3.1-3.4/4.2-4.5 by Terra; root verified primary abstract",
+      "known": "Half-patch phase marginalization, inverse alignment, feature phase variance, variance reliability weighting; segmentation/depth/matching."
+    },
+    {
+      "title": "Reviving Shift Equivariance in Vision Transformers",
+      "url": "https://arxiv.org/abs/2306.07470",
+      "read": "abstract/section2 by Terra",
+      "known": "Patchification/positions/attention break shift-equivariance; polyphase anchoring."
+    }
+  ],
+  "our_hypothesis": "Frozen nearest normal correspondence supplies its own phase response; paired response discrepancy could supplement distance. This exact restricted combination was not established by this search; absence of prior work is not claimed.",
+  "historical_failures_preserved": [
+    "Luna phase_mechanism_v1 had unequal-token-support confound",
+    "Luna phase_equal_window_v1 equal-token halfshift synthetic-only negative",
+    "Luna rotation_source_consistency_v1 sourceID consistency failed",
+    "Luna normal_response_inverse_v1 failed; not repeating inverse localization",
+    "Terra nullspace complement fixed max fusion failed; not tuning it"
+  ],
+  "controls": "samebudget rematch/fixedmean, querydrift, wronghalf, nearest different-source response, phase0 and existingTTA",
+  "selection_caveat": "A matched by nearest descriptor and B from another source has distance gap. Report full gap distribution, do not call B distance matched; no claim that matched residual being smaller alone proves mechanism."
+}
