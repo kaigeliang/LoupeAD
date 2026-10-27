@@ -1,0 +1,3 @@
+# Normal-only patch phase diagnostic
+
+The frozen protocol records a bounded exploratory mechanism test. Half-patch phase averaging is prior art, including [Phase Marginalization for Patch-Grid Instability in Vision Transformers](https://arxiv.org/abs/2606.08132). This diagnostic tests neither a new method nor real-defect localization effectiveness. It uses normal-fit images and normal references only; fixed synthetic perturbations and 14-pixel translation control are specified before scores are observed. Known limitations include unequal support cell counts and confounding from positional embeddings and context.
