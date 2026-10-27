@@ -4,9 +4,9 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
-| 锚点条件四方向局部残差 | 已冻结并启动，强基线与错配对照齐备，结果未出；相关邻域先例存在 | [筛查协议](anchor_edge_screen_v1/README.md) |
+| 锚点条件四方向局部残差 | 固定门槛未过：相对K4漏检增加且网格AP下降；打乱关系更差 | [筛查协议](anchor_edge_screen_v1/README.md) |
 | 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |
-| CoinDefect开发集接入 | 首次完整传输与分段传输均截断；有界续传进行中，尚无完整验证数据 | [续传](coindefect_resume_v1/README.md) / [分段失败](coindefect_ranges_v1/README.md) |
+| CoinDefect开发集接入 | 首次完整传输与分段传输截断；有界续传在DNS错误停止，尚无完整验证数据 | [续传](coindefect_resume_v1/README.md) / [分段失败](coindefect_ranges_v1/README.md) |
 | CoinDefect开发角色与强基线 | 清单与540图角色方案、重复检查、四臂强基线已冻结并用合成数据测试；真实数据未验证、未运行 | [选择](coindefect_development_selection_v1/README.md) / [物化](coindefect_development_materialization_v1/README.md) / [独立审计](coindefect_materialization_audit_v1/README.md) / [近重复筛查](coindefect_nearduplicate_screen_v1/README.md) / [基线v1.2](coindefect_baseline_v1_2/README.md) |
 | MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [新参考复现](mvtec_rotation_newrefs_v1/README.md) / [方向对照](mvtec_direction_pair_audit_v1/README.md) / [配对诊断](mvtec_rotation_paired_audit_v1/README.md) / [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
 | 位置正常尾部有上限扣除 | 15类已曝光开发：相对原基线有收益，但未达打乱位置的预设误报条件；原定位图不变 | [结果入口](spatial_capped_normal_tail_v1/README.md) |

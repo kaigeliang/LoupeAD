@@ -97,3 +97,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 2026-10-27 预执行来源复核：原CoinDefect基线v1.0尚未运行，发现其预检未强制独立对应原ZIP与冻结角色；保留v1.0，新增[540成员独立审计](research/outputs/coindefect_materialization_audit_v1/README.md)和[强制审计的基线v1.1](research/outputs/coindefect_baseline_v1_1/README.md)。合成端到端测试通过，真实数据仍未读取；有完整校验且审计通过后才可运行v1.1。
 
 2026-10-27 主线继续：按用户最新直接指令，CoinDefect有界续传仅作后台支线，不作为现有数据筛查前置。已冻结并在kliang-server/kgliang033启动[锚点条件四方向局部残差筛查](research/outputs/anchor_edge_screen_v1/README.md)：沿用中心1NN锚点、候选四方向差分、参考邻域错配/单独残差/局部均值/四视角对照，固定600前向、无训练、3 seed及误报漏报与粗网格AP门槛；预检通过。远端 `/data/disk1/home/kgliang033/runs/luna_anchor_edge_screen_v1_20261027`，外层PID 1198173，日志 `logs/attempt01.log`。PID为启动时刻快照，实际状态以后续核验为准。PNI/N-pad已研究邻域信息，本候选新颖性待核；失败仅停止固定候选，Goal持续。
+
+2026-10-27 锚点方向残差结果：600前向完成，候选FP/FN 2.67/18.67 对K4的3.00/16.33，粗网格AP 0.54591 对0.58177，未达固定门槛；672基线精确重放、36数值核验和独立算术/图公式审核通过。停止固定版本。用户要求的旋转×亮度组合作为下一固定开发候选，先只用正常图做幅度与饱和检查；简单TTA作为基线不宣称创新。CoinDefect续传因临时DNS失败停于207/565，失败回执保留，主线不等待。
