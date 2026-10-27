@@ -128,7 +128,7 @@ def main():
     runner=Path(normal['sources']['frozen_runner']['path']).resolve()
     wrapper=Path(normal['sources']['preprocess_wrapper']['path']).resolve()
     if runner!=source_root/'scripts/p1/run_rotref_minimal.py' or wrapper!=source_root/'third_party/AnomalyDINO/src/backbones.py': raise ValueError('ENCODER_ROOT_MISMATCH')
-    if Path(normal['sources']['checkpoint']['path']).resolve()!=source_root/'weights/dinov2_vits14_pretrain.pth': raise ValueError('ENCODER_CHECKPOINT_ROOT_MISMATCH')
+    if Path(normal['sources']['checkpoint']['path']).resolve()!=(source_root/'weights/dinov2_vits14_pretrain.pth').resolve(): raise ValueError('ENCODER_CHECKPOINT_ROOT_MISMATCH')
     for name,relative in [('common','scripts/p1/common.py'),('trace_core','scripts/p1/trace_core.py'),('asset_pins','research/outputs/p1_cpu_prep/asset_pins.json')]:
         if Path(p['sources'][name]['path']).resolve()!=(source_root/relative).resolve(): raise ValueError('PINNED_SOURCE_PATH_MISMATCH: '+name)
     sys.path.insert(0,str(source_root/'scripts/p1'))
