@@ -4,7 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
-| 跨旋转参考来源一致性 | 已冻结并运行，来源ID非物理实体，半网格错位控制；结果未出 | [固定筛查](rotation_source_consistency_v1/README.md) |
+| 跨旋转参考来源一致性 | 固定门槛未过：比原始与四旋转漏检更多，网格AP低于原始及错位对照 | [固定筛查](rotation_source_consistency_v1/README.md) |
 | 旋转×gamma视角交互 | 固定正常拟合交互读出未达门槛；相对纯旋转FN增加、AUROC/AP下降，原32校准对照精确重放 | [筛查结果](rotation_gamma_interaction_v1/README.md) |
 | 旋转×gamma亮度TTA | 固定门槛未过；相对纯旋转288个查询/seed决策完全相同，排序指标略高，查询前向3倍 | [筛查协议](rotation_gamma_tta_v1/README.md) / [正常图幅度检查](rotation_gamma_probe_v1/README.md) |
 | 锚点条件四方向局部残差 | 固定门槛未过：相对K4漏检增加且网格AP下降；打乱关系更差 | [筛查协议](anchor_edge_screen_v1/README.md) |
