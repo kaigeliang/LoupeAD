@@ -58,3 +58,7 @@ All results remain development-only. This candidate has not established a usable
 ## identity-reference 最近邻位置的事后检查
 
 [保存trace复核](posthoc_reference_displacement.json)只使用四类48张开发异常图、K4、三个seed的未旋转A1 bank，计算kept GT格与同图kept非GT格到各自1NN的**归一化 resized-grid 坐标欧氏距离**；GT/非GT的每图中位数先在seed间平均，再按类别平均。GT格/非GT格平均中位差分别为 capsules **0.133/0.092**、cashew **0.103/0.055**、macaroni1 **0.064/0.035**、pcb1 **0.140/0.051**；44/48张图的GT中位差高于同图非GT中位差。该分析基于看过结果的开发GT；非GT未认证全正常，参考图未证明严格配准、近邻位置不同不代表语义错误，也没有正常查询图或独立确认对照。复核器 [audit_reference_displacement.py](../../../scripts/p1/audit_reference_displacement.py)只读取既存GT网格和A1近邻trace，不重跑encoder或使用确认集。可作为冻结位置约束与等容量随机对照的线索，不可写成机制结论。
+
+## 开发 GT 文件访问表述更正
+
+`common.verify_selection()` 在preflight和执行开始时对319个已选文件做SHA核对，其中包括48份开发GT mask，因此**评分前确实读取过这些mask的文件字节以计算哈希**。源码未在评分计算中解码或使用mask像素；selection中的图像角色和标签在评分前加载，部分runner依据异常身份决定保存哪些trace，但评分公式不依赖标签。RotRef按类别完成评分后解码该类开发GT，随后继续固定的其他类别评分；后续各轮在全部分数封存后才解码开发GT。既有某些 `scoring_seal.json` 的 `gt_masks_read_before_seal: false` 作为“文件没有被读取”的字面断言不正确，应按本更正理解；原冻结runner、协议和原始回执保留，不改写实验结果。确认预留不在所选319份文件中。来源哈希和逐轮边界见[更正回执](gt_access_clarification.json)。

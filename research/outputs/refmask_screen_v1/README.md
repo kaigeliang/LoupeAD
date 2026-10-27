@@ -12,3 +12,5 @@
 - [结果摘要](attempt01/analysis/summary.json)、[图像指标](attempt01/analysis/metrics.json)、[网格指标](attempt01/analysis/patch_metrics.json)、[保留量](attempt01/reference_retention.json)及[独立算术审核](attempt01/analysis/independent_audit.json)已保存。审核复算72组图像指标与288组异常图网格指标，最大误差2.23e−16；未独立重建参考PCA mask、图像预处理、GT占用或encoder。16份本地副本与远端SHA-256一致，见[证据清单](attempt01/evidence_manifest.json)；完整网格分数和GT网格保留在远端。
 
 [执行器](../../../scripts/p1/run_refmask_screen.py)、[分析器](../../../scripts/p1/analyze_refmask_screen.py)和[算术审核器](../../../scripts/p1/audit_refmask_screen.py)用于复核。本轮没有独立确认或完整定位指标，也未建立方法有效性；不调整 mask 阈值或随机 seed 挽救此固定候选。
+
+**GT访问更正：** 评分前已选开发mask文件被读取用于SHA核验；未在评分中解码或使用mask像素。原回执中 `gt_masks_read_before_seal: false` 不应作为文件读取断言。详见[统一更正](../rotref_minimal_v1/README.md#开发-gt-文件访问表述更正)。

@@ -12,3 +12,5 @@
 - [独立算术审核](attempt01/analysis/independent_audit.json)复算48组图像指标与144组异常图网格指标，最大误差3.34e−16。[不变量审核](attempt01/analysis/invariant_audit.json)从旧查询mask与identity bank几何独立重建144组异常图×seed的位置/随机候选，核对两种基线网格及子集包含关系；基线网格最大差0。未重新编码或逐格独立重算全部子集距离。19份本地副本与远端SHA-256一致，见[证据清单](attempt01/evidence_manifest.json)；完整网格分数和GT占用保留远端。
 
 [运行器](../../../scripts/p1/run_spatial_reference_screen.py)、[分析器](../../../scripts/p1/analyze_spatial_reference_screen.py)、[指标审核器](../../../scripts/p1/audit_spatial_reference_screen.py)和[不变量审核器](../../../scripts/p1/audit_spatial_reference_invariants.py)用于复核。没有独立确认、自然位移条件、完整定位指标或方法有效性结论；不扫描位置半径或随机seed挽救该固定候选。
+
+**GT访问更正：** 评分前已选开发mask文件被读取用于SHA核验；未在评分中解码或使用mask像素。原回执中 `gt_masks_read_before_seal: false` 不应作为文件读取断言。详见[统一更正](../rotref_minimal_v1/README.md#开发-gt-文件访问表述更正)。

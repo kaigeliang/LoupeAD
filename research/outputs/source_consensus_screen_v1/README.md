@@ -22,3 +22,5 @@
 [保存网格复核](posthoc_miss_localization_audit.json)重算了48张开发异常图×3 seed的144个全库 patch-grid AP，与原指标最大差0。15张跨seed持续漏检图的图内平均 patch-grid AP为0.386，GT阳性网格占比均值0.0047；其余33张分别为0.671和0.0171。两个组的缺陷占比及类别构成不同，不能把均值差解释为因果效应。15张持续漏检图的每个seed均能确定在全图最高1%分数网格中包含至少一个GT阳性格，33张其余异常图也同样如此；计算对分数边界ties给出上下界。
 
 这表明本样本中图像工作点漏检可与粗粒度网格命中同时出现；任何一个GT阳性格只要求占用大于零，不代表精确定位、区域覆盖、小缺陷保护或有用的最终报警。GT占用和mask均为保存产物，未独立从原图重建；组划分与结果均为观察基于已暴露开发数据后的事后分析，不用于确认或选择阈值。复核脚本为 [audit_persistent_miss_localization.py](../../../scripts/p1/audit_persistent_miss_localization.py)，不执行模型前向。
+
+**GT访问更正：** 评分前已选开发mask文件被读取用于SHA核验；未在评分中解码或使用mask像素。原回执中 `gt_masks_read_before_seal: false` 不应作为文件读取断言。详见[统一更正](../rotref_minimal_v1/README.md#开发-gt-文件访问表述更正)。

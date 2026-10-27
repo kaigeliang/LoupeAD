@@ -12,3 +12,5 @@
 - [图像与网格指标](attempt01/analysis/)的[独立算术审核](attempt01/analysis/independent_audit.json)复算48组图像指标及144组异常图网格指标，最大误差3.34e−16。[独立逐格审核](attempt01/analysis/independent_map_audit.json)使用之前保存的原始1NN网格和mask，以独立循环重建144张异常图×seed的四臂分数及回退数，最大差0；未独立重建原始预处理、encoder、GT或正常图分数图。19份本地副本与远端SHA-256一致，见[证据清单](attempt01/evidence_manifest.json)；完整网格和GT占用保留在远端。
 
 [执行器](../../../scripts/p1/run_local_contrast_screen.py)、[分析器](../../../scripts/p1/analyze_local_contrast_screen.py)、[指标审核器](../../../scripts/p1/audit_local_contrast_screen.py)和[逐格审核器](../../../scripts/p1/audit_local_contrast_maps.py)用于复核。本轮没有独立确认或完整定位指标，也未建立方法有效性；不扫描环宽、回退条件或打乱seed挽救此固定候选。
+
+**GT访问更正：** 评分前已选开发mask文件被读取用于SHA核验；未在评分中解码或使用mask像素。原回执中 `gt_masks_read_before_seal: false` 不应作为文件读取断言。详见[统一更正](../rotref_minimal_v1/README.md#开发-gt-文件访问表述更正)。
