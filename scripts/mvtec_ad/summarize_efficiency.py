@@ -29,7 +29,7 @@ def table(path, rows):
         writer.writerows(rows)
 
 
-def audit(source, protocol, output):
+def audit(source, protocol, output, frozen_root=None, expected_freeze_sha=None):
     source, output = Path(source), Path(output)
     output.mkdir(parents=True, exist_ok=True)
     p = read(protocol)
@@ -43,6 +43,13 @@ def audit(source, protocol, output):
     groups, identities, hashes = [], set(), {}
     score_error = map_error = mask_disagreements = 0
     by_config = {}
+    frozen_checked, repeat_scores = set(), {}
+    freeze = None
+    if frozen_root is not None:
+        frozen_run = Path(frozen_root) / 'runs/course_p1p2_mvtec_ad_v1'
+        freeze_bytes = (frozen_run / 'score_freeze.json').read_bytes()
+        assert expected_freeze_sha and hashlib.sha256(freeze_bytes).hexdigest() == expected_freeze_sha
+        freeze = json.loads(freeze_bytes)
     for method, track in p['stages']:
         file = source / f'benchmark_{method}_{track}.json'
         if not file.exists():
@@ -72,6 +79,18 @@ def audit(source, protocol, output):
                 score_error = max(score_error, r['formal_score_abs_error'])
                 map_error = max(map_error, r['formal_map_max_abs_error'])
                 mask_disagreements += r['mask_disagreements']
+                if freeze is not None:
+                    key = (cid, cls, r['image'])
+                    meta_path = frozen_run / 'predictions' / cid / cls / (hashlib.sha256(r['image'].encode()).hexdigest()[:20] + '.json')
+                    meta = read(meta_path)
+                    actual_error = abs(r['score'] - meta['score'])
+                    assert actual_error <= p['score_and_map_tolerance']
+                    assert abs(actual_error - r['formal_score_abs_error']) <= 1e-12
+                    repeat_scores.setdefault(key, []).append(r['score'])
+                    if key not in frozen_checked:
+                        assert hashlib.sha256(meta_path.read_bytes()).hexdigest() == freeze['metadata_sha256'][meta_path.relative_to(frozen_run).as_posix()]
+                        assert hashlib.sha256(meta_path.with_suffix('.npz').read_bytes()).hexdigest() == meta['map_sha256']
+                        frozen_checked.add(key)
             times = [r['e2e_seconds'] * 1000 for r in rows]
             repeat_means = [statistics.mean(times[i * 8:(i + 1) * 8]) for i in range(3)]
             assert abs(statistics.mean(times) - g['summary']['mean_e2e_ms']) < 1e-7
@@ -131,6 +150,11 @@ def audit(source, protocol, output):
         measured_mask_disagreements=mask_disagreements,
         resource_snapshots=len(snapshots), other_processes=others,
         observed_gpu_utilization_percent=dict(min=min(utilization), max=max(utilization), mean=statistics.mean(utilization)),
+        frozen_score_and_map_file_audit=dict(
+            status='PASS' if freeze is not None else 'NOT_RUN_LOCAL_TIMING_AUDIT_ONLY',
+            unique_prediction_pairs=len(frozen_checked), repeated_score_rows=sum(map(len, repeat_scores.values())),
+            freeze_sha256=expected_freeze_sha,
+            max_repeat_score_spread=max((max(v) - min(v) for v in repeat_scores.values()), default=0)),
         evidence_sha256=hashes, configuration_summary=config_rows,
         limits='Seed17 only, eight fixed IDs/class, three repeated passes. Pooled p95 reflects image/class mix and shared load. Repetition SD is descriptive, not an independent confidence interval. Model load/bank build excluded from e2e and reported separately. No isolated claim.')
     table(output / 'per_class.csv', groups)
@@ -144,6 +168,8 @@ if __name__ == '__main__':
     ap.add_argument('--source', type=Path, required=True)
     ap.add_argument('--protocol', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--frozen-root', type=Path)
+    ap.add_argument('--expected-freeze-sha')
     a = ap.parse_args()
-    result = audit(a.source, a.protocol, a.out)
+    result = audit(a.source, a.protocol, a.out, a.frozen_root, a.expected_freeze_sha)
     print(json.dumps({k: v for k, v in result.items() if k not in ('configuration_summary', 'evidence_sha256')}))
