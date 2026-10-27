@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 正常干预响应反演迁移门 | 合成正常图7/11未过；反演对已知编辑位置不优于直接最大值，未评真实缺陷 | [结果入口](normal_response_inverse_v1/README.md) |
 | 同参考局部匹配位移 | 6/15门槛未过；误报下降但漏检、AUROC及粗网格AP弱于原identity | [结果入口](reference_displacement_v1/README.md) |
 | 匹配参考块干预响应 | 固定筛查8/16门槛失败；错位源更差但候选FN远高于原K4和四旋转 | [结果入口](matched_patch_intervention_v1/README.md) |
 | 锚点局部gamma方向 | 5/17门槛未过；FN优于identity但不达预设幅度、低于四旋转且网格AP低于局部正常散布PCA | [结果入口](anchor_gamma_direction_v1/README.md) |
