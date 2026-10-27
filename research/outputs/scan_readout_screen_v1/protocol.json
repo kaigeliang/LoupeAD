@@ -24,6 +24,7 @@
     "scripts/p1/run_rotref_minimal.py": "8bf8ec05acc95aff65fed195032fd4ec6e591b4055814751f750b44591aea2fe",
     "scripts/p1/trace_core.py": "bd71c9497fd3db758fdd4d7c2e4a7f8ca70aa603696a8ad802b98a3b0cfd7bfe"
   },
+  "materializer_sha256": "5764fffade2f35f857768f61e69fc3900755d84f966431623a39273bef7c211c",
   "max_forwards": 728,
   "motivation": "Previous grid audits show some image-level misses have nonzero GT cells among high-scoring locations; local ring subtraction failed. This candidate changes the aggregation of the unchanged patch distance map by measuring spatial concentration, not local background subtraction; no novelty claim.",
   "ordering": "Verify input and fit IDs, capture all maps/score scalars, seal and check 672 prior baseline scores. Fit scan on separate normal-fit, compute calibration/development readouts, seal, then load development labels for metrics. Existing metadata includes labels before capture, but no score formula or map-saving decision uses them.",
