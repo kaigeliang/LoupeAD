@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 旋转×gamma亮度TTA | 用户指定四臂已冻结并启动；gamma正常预检通过，数字调色不等于物理照明 | [筛查协议](rotation_gamma_tta_v1/README.md) / [正常图幅度检查](rotation_gamma_probe_v1/README.md) |
 | 锚点条件四方向局部残差 | 固定门槛未过：相对K4漏检增加且网格AP下降；打乱关系更差 | [筛查协议](anchor_edge_screen_v1/README.md) |
 | 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |
 | CoinDefect开发集接入 | 首次完整传输与分段传输截断；有界续传在DNS错误停止，尚无完整验证数据 | [续传](coindefect_resume_v1/README.md) / [分段失败](coindefect_ranges_v1/README.md) |
