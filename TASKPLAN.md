@@ -71,3 +71,5 @@ PR #9–#13及旧基线/裁块/文档任务的十个历史分支已于2026-10-24
 PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/20261023-doc-navigation/structure_recovery.json)中的 `TASKPLAN.md`；D050 原授权与最终检查点见[此前恢复记录](research/archive/20261023-doc-navigation/convergence_recovery.json)。历史授权不自动适用于新实验。
 
 2026-10-27 扩展里程碑：[MVTec 15类四视角评价](research/outputs/mvtec_rotation_expanded_v1/README.md)达到预注册开发门槛，宏召回 +0.02030、FPR −0.00744，三个种子均正；two-view召回增益接近，transistor下降0.08333，四视角需四次查询前向。小组件联合命中不等于定位图改进。已暴露MVTec并非独立确认；距离核对有2处索引差异。继续验证方法机制、强对照、成本与可用确认数据资格，Goal保持ACTIVE。
+
+2026-10-27 CPU事后审计：[四视角与两视角直接配对](research/outputs/mvtec_rotation_paired_audit_v1/README.md)显示宏召回差+0.00124、FPR差−0.00554，两个条件区间均跨0，三个seed仅一个召回差为正；transistor −0.20。确认数据候选MVTec AD 2的来源及官方定位评价边界已初核，资格及项目曝光仍待审，不作独立确认。未运行GPU，原开发门槛不变。
