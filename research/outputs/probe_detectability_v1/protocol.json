@@ -70,7 +70,7 @@
   "readout": {
     "roi": "same28x28 canonical region, valid pixels only",
     "response": "signed mean(masked map edited - base) over ROI / RMS(canonical RGB edited-base in [0,1] over same ROI); RMS<=1e-6 is noninformative; no absolute value or sign inversion",
-    "fit": "Per class and probe family/strength, ECDF midrank from valid informative fit anchors; V=linear25th percentile of all four ECDF values; U=1-V. Fit command opens probes.json only; challenge arrays may be produced earlier but no challenge evaluation/aggregate before fit seal. No target-based normalization or sign selection.",
+    "fit": "Per class and probe family/strength, ECDF midrank from valid informative fit anchors; V=linear25th percentile of all four ECDF values; U=1-V. Fit parses probe observations only; evidence hash checks read challenge bytes without using numeric observations; challenge arrays may be produced earlier but no challenge evaluation/aggregate before fit seal. No target-based normalization or sign selection.",
     "target_continuous": "mean of two challenge energy-normalized signed map increments per anchor",
     "target_detection": "image_score>old image threshold AND >=10% of canonical actually changed pixels inside ROI have masked map>old pixel threshold; original already joint-positive at same support is censored for binary only; retained continuous",
     "controls_risk": {
