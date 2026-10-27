@@ -1,0 +1,3 @@
+# Bounded segmented continuation
+
+A new manually initiated attempt follows the stopped transfer and a successful 21,904-byte missing-tail probe. It copies hash-checked prior chunks into a fresh output, reads remaining ranges in 256 KiB segments and permits at most four positive-progress short-response continuations per 1 MiB chunk. HTTP errors, timeouts, zero progress, range mismatch and failed final checksum stop the attempt. The frozen cap is two hours and four concurrent workers. No archive contents will be listed, decoded, extracted or evaluated during acquisition; only the full publisher size/MD5 can certify the assembled release.
