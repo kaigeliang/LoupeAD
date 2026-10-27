@@ -3,7 +3,7 @@ import argparse,hashlib,json,os,time
 from pathlib import Path
 from common import ROOT,OUT,CONFIG,save_json,sha256,verify_selection
 from run_rotref_minimal import load_frozen_model,nearest_gpu,verify_transferred_pins
-P=ROOT/'research/outputs/anchor_gamma_direction_v1/protocol.json'
+P=ROOT/'research/outputs/anchor_gamma_direction_v1/protocol_v1_1.json'
 def main():
  ap=argparse.ArgumentParser();mode=ap.add_mutually_exclusive_group(required=True);mode.add_argument('--preflight',action='store_true');mode.add_argument('--execute-gpu',action='store_true');ap.add_argument('--output',type=Path);a=ap.parse_args();p=json.loads(P.read_text())
  if sha256(__file__)!=p['runner_sha256']:raise ValueError('RUNNER_PIN')

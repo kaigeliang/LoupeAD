@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score,roc_auc_score
 from common import ROOT,OUT,sha256,save_json
-P=ROOT/'research/outputs/anchor_gamma_direction_v1/protocol.json';ARMS=('identity_1nn','anchor_direction','shifted_direction','global_direction');ALL=ARMS+('full8_1nn','tta_four')
+P=ROOT/'research/outputs/anchor_gamma_direction_v1/protocol_v1_1.json';ARMS=('identity_1nn','anchor_direction','shifted_direction','global_direction');ALL=ARMS+('full8_1nn','tta_four')
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('run',type=Path);a=ap.parse_args();run=a.run;p=json.loads(P.read_text());done=json.loads((run/'completion.json').read_text());seal=json.loads((run/'scoring_seal.json').read_text());rows=json.loads((run/'scores.json').read_text());par=json.loads((run/'parity.json').read_text())['distance_checks'];cfg=json.loads((run/'run_config.json').read_text())
  if sha256(__file__)!=p['analyzer_sha256'] or sha256(P)!=seal['protocol_sha256'] or cfg['protocol_sha256']!=sha256(P) or sha256(run/'scores.json')!=seal['scores_sha256'] or sha256(run/'direction_stats.json')!=seal['direction_stats_sha256'] or done['forwards']!=365 or done['scores']!=4032 or len(par)!=12 or max(x['max_abs'] for x in par)>2e-5:raise ValueError('RUN_SEAL_PARITY')
