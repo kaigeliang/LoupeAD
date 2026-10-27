@@ -50,3 +50,7 @@ CUDA_VISIBLE_DEVICES=0 /data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/pytho
 ```
 
 All results remain development-only. This candidate has not established a usable method; preserve it as unresolved and continue the wider Goal with a different evidence-based direction. Do not expand or retune this candidate based only on these descriptive effects.
+
+## 查询 mask 的事后网格核对
+
+2026-10-27 基于 attempt03 保存的GT占用和A0查询mask进行[事后复核](posthoc_query_mask_audit.json)：48张开发异常图、288个seed/K配置中，mask跨配置一致，保存结果与原trace摘要一致。3/48张图有部分标注网格被遮住（capsules 2张共33/178个标注格，pcb1 1张共8/155个；cashew与macaroni1此样本为0），没有图的全部标注格被遮住。原GT占用和mask未从图像独立重建；一个正像素即可使网格标注为阳性，且网格面积不同于像素面积。该描述不评价撤去mask的得分或因果效果，也不能外推其他类别。这里没有足够证据将普遍取消查询mask作为下一主候选；不根据这3张图调阈值。复核器为 [audit_query_mask_coverage.py](../../../scripts/p1/audit_query_mask_coverage.py)，只读取已保存的开发网格，不访问确认集。
