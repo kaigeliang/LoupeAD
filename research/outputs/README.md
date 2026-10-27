@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 锚点条件四方向局部残差 | 已冻结并启动，强基线与错配对照齐备，结果未出；相关邻域先例存在 | [筛查协议](anchor_edge_screen_v1/README.md) |
 | 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |
 | CoinDefect开发集接入 | 首次完整传输与分段传输均截断；有界续传进行中，尚无完整验证数据 | [续传](coindefect_resume_v1/README.md) / [分段失败](coindefect_ranges_v1/README.md) |
 | CoinDefect开发角色与强基线 | 清单与540图角色方案、重复检查、四臂强基线已冻结并用合成数据测试；真实数据未验证、未运行 | [选择](coindefect_development_selection_v1/README.md) / [物化](coindefect_development_materialization_v1/README.md) / [独立审计](coindefect_materialization_audit_v1/README.md) / [近重复筛查](coindefect_nearduplicate_screen_v1/README.md) / [基线v1.2](coindefect_baseline_v1_2/README.md) |

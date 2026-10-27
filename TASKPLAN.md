@@ -95,3 +95,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 2026-10-27 数据准备续进：新源[开发角色](research/outputs/coindefect_development_selection_v1/README.md)、[540图物化与完全重复门槛](research/outputs/coindefect_development_materialization_v1/README.md)和[四臂图像级强基线](research/outputs/coindefect_baseline_v1/README.md)均已冻结并通过合成数据测试，均未接触真实图像。必须依次取得完整发布者校验、无危险的元数据清单和重复审计通过回执才能执行基线；物理对象/近重复及确认资格仍待核。
 
 2026-10-27 预执行来源复核：原CoinDefect基线v1.0尚未运行，发现其预检未强制独立对应原ZIP与冻结角色；保留v1.0，新增[540成员独立审计](research/outputs/coindefect_materialization_audit_v1/README.md)和[强制审计的基线v1.1](research/outputs/coindefect_baseline_v1_1/README.md)。合成端到端测试通过，真实数据仍未读取；有完整校验且审计通过后才可运行v1.1。
+
+2026-10-27 主线继续：按用户最新直接指令，CoinDefect有界续传仅作后台支线，不作为现有数据筛查前置。已冻结并在kliang-server/kgliang033启动[锚点条件四方向局部残差筛查](research/outputs/anchor_edge_screen_v1/README.md)：沿用中心1NN锚点、候选四方向差分、参考邻域错配/单独残差/局部均值/四视角对照，固定600前向、无训练、3 seed及误报漏报与粗网格AP门槛；预检通过。远端 `/data/disk1/home/kgliang033/runs/luna_anchor_edge_screen_v1_20261027`，外层PID 1198173，日志 `logs/attempt01.log`。PID为启动时刻快照，实际状态以后续核验为准。PNI/N-pad已研究邻域信息，本候选新颖性待核；失败仅停止固定候选，Goal持续。
