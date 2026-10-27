@@ -4,6 +4,8 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |
+| CoinDefect开发集接入 | 首次完整传输与分段传输均截断；没有完整验证数据；原件和失败记录保留 | [分段失败](coindefect_ranges_v1/README.md) / [最初协议](coindefect_development_prep_v1/README.md) |
 | MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [新参考复现](mvtec_rotation_newrefs_v1/README.md) / [方向对照](mvtec_direction_pair_audit_v1/README.md) / [配对诊断](mvtec_rotation_paired_audit_v1/README.md) / [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
 | 位置正常尾部有上限扣除 | 15类已曝光开发：相对原基线有收益，但未达打乱位置的预设误报条件；原定位图不变 | [结果入口](spatial_capped_normal_tail_v1/README.md) |
 | 同参考锚点跨深度距离差 | 固定开发筛查未保护原基线，漏检及网格AP恶化；错配与联合检索控制保留 | [结果入口](cross_depth_anchor_engineering_v1_1/README.md) |

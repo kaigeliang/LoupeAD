@@ -89,3 +89,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 2026-10-27 跨深度锚点筛查：[v1导入错误后的独立工程修订](research/outputs/cross_depth_anchor_engineering_v1_1/README.md)完成，候选FP/FN=3.00/22.67、L12原基线3.00/16.33，粗网格AP差−0.12966，不满足冻结条件；错配和联合匹配对照保留，候选停止。672图及864网格AP独立复算通过，无像素/小缺陷或独立确认结论；继续寻找机制不同的增量。
 
 2026-10-27 位置尾部有上限扣除：[MVTec 15类封存网格筛查](research/outputs/spatial_capped_normal_tail_v1/README.md)完成；候选相对同10正常阈值基线宏FPR −0.00719、召回+0.00911，但相对打乱位置FPR +0.00541（预设要求≤−0.002），SCREEN_CRITERIA_NOT_MET；同期相对打乱召回+0.01688，存在权衡。联合小组件差−0.00231且cap相对无上限无改善；5787网格独立复算通过。固定版本停止，数据已曝光且原定位图不变，不作独立确认或新颖结论。
+
+2026-10-27 相位合成复核与新开发数据接入：[等数量token对照](research/outputs/phase_equal_window_v1/README.md)按先前结果事后设计并事前冻结，三个seed均未达固定门槛，停止该固定候选；同一正常图不构成独立验证。CoinDefect制造缺陷数据仅用于未来开发；两次获取均因截断停止，没有完整MD5验证，部分文件及失败记录保留。接下来只执行[缺失尾部传输诊断](research/outputs/coindefect_tail_probe_v1/protocol.json)；只有完整下载通过发布者校验后才能执行预备的[中心目录元数据审计](research/outputs/coindefect_archive_inventory_v1/protocol.json)。确认数据不参与开发选择，整体Goal保持ACTIVE。
