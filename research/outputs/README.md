@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 查询旋转一致性 | 四视图对齐网格均值未达筛查线，同预算分数平均及错位对照已保存 | [结果入口](query_rotation_screen_v1/README.md) |
 | 输入亮度归一化探针 | 固定median候选在正常像素配对和合成局部对比门槛未通过，未运行模型 | [结果入口](exposure_input_probe_v1/README.md) |
 | 参考局部密度 | 真实异常开发筛查未达固定条件，原基线、欧氏和密度置换对照均保留 | [结果入口](reference_density_screen_v1/README.md) |
 | 邻域特征配对 | 相对原基线及局部均值/错配的固定开发筛查未达条件，停止候选 | [结果入口](neighborhood_pair_screen_v1/README.md) |
