@@ -1,0 +1,46 @@
+{"stage": "CPU_fixed_query_match", "class_name": "candle", "target_seed": 17, "seconds": 16.177170101029333, "RSS_bytes": 571404288}
+{"stage": "CPU_fixed_query_match", "class_name": "candle", "target_seed": 29, "seconds": 27.346195192018058, "RSS_bytes": 618074112}
+{"stage": "CPU_fixed_query_match", "class_name": "candle", "target_seed": 43, "seconds": 39.097915127000306, "RSS_bytes": 618074112}
+{"stage": "CPU_fixed_query_match", "class_name": "capsules", "target_seed": 17, "seconds": 48.96911183098564, "RSS_bytes": 618074112}
+{"stage": "CPU_fixed_query_match", "class_name": "capsules", "target_seed": 29, "seconds": 58.94397844502237, "RSS_bytes": 618074112}
+{"stage": "CPU_fixed_query_match", "class_name": "capsules", "target_seed": 43, "seconds": 69.04307182598859, "RSS_bytes": 618074112}
+{"stage": "CPU_fixed_query_match", "class_name": "cashew", "target_seed": 17, "seconds": 78.57001901703188, "RSS_bytes": 618074112}
+{"stage": "CPU_fixed_query_match", "class_name": "cashew", "target_seed": 29, "seconds": 87.41688170901034, "RSS_bytes": 618074112}
+{"stage": "CPU_fixed_query_match", "class_name": "cashew", "target_seed": 43, "seconds": 97.04050458903657, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "chewinggum", "target_seed": 17, "seconds": 106.59813835500972, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "chewinggum", "target_seed": 29, "seconds": 116.17057380598271, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "chewinggum", "target_seed": 43, "seconds": 125.72222575603519, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "fryum", "target_seed": 17, "seconds": 135.72924823098583, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "fryum", "target_seed": 29, "seconds": 145.33723000000464, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "fryum", "target_seed": 43, "seconds": 156.11878220003564, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "pipe_fryum", "target_seed": 17, "seconds": 166.76777230703738, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "pipe_fryum", "target_seed": 29, "seconds": 177.59009619400604, "RSS_bytes": 625737728}
+{"stage": "CPU_fixed_query_match", "class_name": "pipe_fryum", "target_seed": 43, "seconds": 188.0439942959929, "RSS_bytes": 625737728}
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/runs/fixed_query_reference_sensitivity_v1_20261027/scripts/match_fixed_query_references.py", line 141, in <module>
+    run(args.protocol,args.request,args.encoded,args.old_matched,args.output)
+  File "/data/disk1/home/kgliang033/runs/fixed_query_reference_sensitivity_v1_20261027/scripts/match_fixed_query_references.py", line 117, in run
+    save(out/'direct_audit.json',dict(status='PASS_108_FULL_BANK_DIRECT_CHECKS',rows=audit))
+  File "/data/disk1/home/kgliang033/runs/fixed_query_reference_sensitivity_v1_20261027/scripts/match_fixed_query_references.py", line 39, in save
+    Path(p).write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

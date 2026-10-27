@@ -1,0 +1,54 @@
+{
+  "status": "FROZEN_BEFORE_FIXED_QUERY_REFERENCE_MATCHES",
+  "question": "Do normal-reference changes at identical query features affect true small-defect peaks and normal false-positive peaks differently, and associate with old class-transfer rank loss?",
+  "matching_source_sha256": "e538a11dd0e8a1180c1414057d8d5f744621a68848bcad50fcc1317f57c42af1",
+  "analysis_source_sha256": "a80aa6611af57b2f6eb45f15f4ad74786559038ee568cc1adb9327ecfd6ddc3c",
+  "core_source_sha256": "11baa84460245b581217b97e27ad87e8714324172905b616a4778b0c39c69cb9",
+  "request_sha256": "61cc46766547c33b35c6c74a51be0eae7fbb642c0c34274dc842cf85803fd9bb",
+  "references_sha256": "fcc32231c6ee8f984ac519319a07b0ef498412f27cd90b41d0141440c6c9bdba",
+  "query_sha256": "c35cf7a809e72b745ae6c9224e6160d890263180ecf7efd7a526c830d02164cc",
+  "old_vectors_sha256": "72550b7642f816ccbed41d0cd0395162185944eb605b93ae60b5da4cfdc56d3b",
+  "analysis_inputs": {
+    "research/outputs/cached_information_probe_v1/rows.json": "0fccf3cc5123e0d1948b7d5399ee2f16bf8d96bdbe4e7aaf8c24a6daf20e4bc7",
+    "research/outputs/defect_evidence_location_v1/corrected/rows.json.gz": "4bca0946931a992f2073c7d46b8d1033ca1ce02f4033b4157f6ece380c6ece49",
+    "research/outputs/defect_evidence_location_v1/corrected/receipt.json": "e79c3c259088634136e934d1a4a90717e6650529c1f9665bd84a5ae3f6fecc65",
+    "research/outputs/latent_information_probe_repaired_v1/run/scores.npz": "c04e8b6e7612bc9c8d9313e9198c25755e6a71fc94e5e15f0d0d4811c0b77d65",
+    "research/outputs/latent_information_probe_repaired_v1/run/split_audit.json": "cae57a7c84531679241dcd22d13feab22935aa20ced06bbd16f9f5db4630de7d",
+    "research/outputs/latent_information_probe_repaired_v1/request.json.gz": "61cc46766547c33b35c6c74a51be0eae7fbb642c0c34274dc842cf85803fd9bb",
+    "research/outputs/latent_information_probe_repaired_v1/run/receipt.json": "aa33eca5f3eaa4e3d412d53f8df4ccb7d9c05e2b47245e4a1ddd180fa767d087"
+  },
+  "target_reference_seeds": [
+    17,
+    29,
+    43
+  ],
+  "query_rows": 11520,
+  "matches": 34560,
+  "reference_images": 71,
+  "bank_rows": 131072,
+  "K": 4,
+  "dimensions": 384,
+  "reference": "Same target class only, same three historical seeds, all 8 rotations x 4 crops x 1024 tokens per image; 5 classes disjoint seed banks, fryum one shared donor. No new banks/coreset/capacity changes.",
+  "fixed_query": "All old repaired queries retained, positions AND vector bytes fixed across bank switches. Original seed identifies peak selector, not target reference seed. Not GT-selected encoding.",
+  "primary_cohort": "Small GT point AND original HF alarm versus normal original HF false positives, within class/original-seed/condition. Secondary: all small-GT points, small-GT original misses, and normal TN.",
+  "features": [
+    "distance mean/range/relative range across three banks",
+    "mean/max angle between three residual direction pairs",
+    "normal neighbor displacement"
+  ],
+  "discrimination": "Predeclared smaller sensitivity -> defect (negative relative distance range or negative mean residual angle). Original distance/HF positive controls. AUC within eligible cells, report missing cells and both cell/class macro. No orientation tuning.",
+  "matching_controls": "Deterministic greedy 1:1 without replacement per class/source-seed/condition, symmetric relative distance caliper <=0.10; secondary requires BOTH distance and HF <=0.10, minimizing max gap. Report all counts/coverage and signed differences; no optimized caliper.",
+  "transfer_association": "Within each class/source-seed/condition, Spearman sensitivity versus old same-fold GROUP5-LOCO positive-normal rank loss. Also subtract SCALAR rank loss. min n=8, omit undefined correlations and disclose counts. No new fitted coefficients, counterfactual classifier scores, or causal percentage.",
+  "statistics": "Descriptive development analysis only; replicas are not independent; no inferential CI/significance claim from row counts. No reweighting/threshold/score fusion is selected.",
+  "resources": {
+    "CPU_threads": 2,
+    "wall_limit_seconds": 1200,
+    "max_RSS_bytes": 2147483648,
+    "GPU_calls": 0,
+    "encoder_calls": 0,
+    "model_fits": 0,
+    "prediction_calls": 0
+  },
+  "audit": "71 reference hashes, all original11520 matches exact replay, 108 full-bank direct distance checks, fixed query hash, independent AUC rank formula, saved scores untouched.",
+  "authorization": "User explicitly authorized fixed-query existing-reference CPU analysis only; no training or GPU."
+}

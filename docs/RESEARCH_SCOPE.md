@@ -843,10 +843,10 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 | 优先级与问题 | 最小区分性检查与状态 | 结果如何改变取舍 |
 |---|---|---|
 | 1. 同类/跨类差距有多少来自评价和局部监督？ | COMPLETE_CPU：保存scores的fold内/GT选点分解已完成，见下文。GT只作诊断，不选择部署候选；真实GT内部anchor与场景近重复审计未运行 | 排除fold概率混合为主解释；GT外承载60.41%的方向差距，小GT内仍退化。选点与跨类读出均需关注，监督错配的因果比例未识别 |
-| 2. 残差不稳定来自query选点还是正常参照？ | 固定同一query位置/向量、相同K4和库容量，仅改变已定reference seed或正常donor；分别观察正常误报与真实小缺陷。不能直接把当前跨seed差异都归因于NN，因为HF峰值位置本身也随seed变化 | 只有参考敏感性提供超出距离/类别/位置的区分力，才值得做正常参照条件化机制；不把“稳定”等同缺陷，也不把“不稳定”等同误报 |
+| 2. 残差不稳定来自query选点还是正常参照？ | COMPLETE_CPU：11520固定query×3原K4库，34560匹配、108完整库审核完成。严格距离+HF匹配91对；见下文参考敏感性结果 | 距离波动几乎无区分力，方向稳定性仅弱且类别相反；与跨类退化相关较弱，未建立主要成因或报警规则，不因该结果直接扩训练 |
 | 3. 目标正常变化建模是否有净收益？ | 在前两项支持后，另冻一个正常条件化假设；对照原SCALAR、同容量/同尺度的简单读出、单纯距离/密度或既有PCA，并用错误/打乱正常条件作机制控制。若重训用于归因，固定一次并保存scaler、系数和分项logit，不扫参 | 必须改善未见类的排序及低FPR表现，同时披露新增/挽救small FN；仅缩小域距离、提升normal一致性或降低FP均不够 |
 
-当前保存了scores、split与迭代数，没有训练后scaler/分类器系数；无法从这些文件直接恢复每个通道的判别贡献。第1项保存预测诊断现已完成；第2项可复用已保存query与71参考库做CPU分析，但固定位置跨库匹配仍未执行，不将本次保存预测分解当作参考不确定性的验证。若必须用GT内部anchor，明确标作位置oracle诊断且新增编码另定，不混入部署候选。修复后的结果全部仍来自旧VisA六类development；未来选择好机制后才固定跨数据集/未暴露类别验证，MVTec课程基线本身不能代替新方法迁移验证。
+当前保存了scores、split与迭代数，没有训练后scaler/分类器系数；无法从这些文件直接恢复每个通道的判别贡献。第1项保存预测诊断现已完成；第2项固定位置跨库匹配及参考敏感性分析也已完成，详见下文；与第1项保存预测切片分开记录。若必须用GT内部anchor，明确标作位置oracle诊断且新增编码另定，不混入部署候选。修复后的结果全部仍来自旧VisA六类development；未来选择好机制后才固定跨数据集/未暴露类别验证，MVTec课程基线本身不能代替新方法迁移验证。
 
 **保存预测的fold与选点分解（2026-10-27，OUR_EXPERIMENT / VERIFIED arithmetic）。** 按用户要求仅分析已有预测，没有模型拟合、推理、特征匹配或GPU。新[分析器](../scripts/research/analyze_saved_probe_ranking.py)读取正确坐标重测的scores与split，以`class/seed/condition/image`连接修正GT位置记录，并逐条核对request中的`peak_xy`，不按数组顺序直接拼接，不读取失效旧DIRECTION标签。输入哈希在分析前后不变；[回执](../research/outputs/latent_ranking_diagnosis_v1/receipt.json)记录11520观察、960原图、31104指标行、23328项二公式检查（最大误差0）、12096项旧AUC及分区重构检查；[汇总复核](../research/outputs/latent_ranking_diagnosis_v1/aggregation_audit.json)追加5652项CSV/旧oracle决策重构。均为同作者数值交叉检查，不冒充独立审稿或未暴露数据确认。
 
@@ -881,12 +881,41 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **监督问题量化到这里为止。** 全部7200个异常观察中2184次（30.33%）最高点在GT外，涉及315/600张异常原图。按原split核对训练输入：GROUP5每折异常训练输入的29.74%–31.30%、LOCO的26.70%–32.55%属于GT外点，仍被赋予整图异常标签；[训练构成](../research/outputs/latent_ranking_diagnosis_v1/training_peak_composition.csv)保留逐折/类数字。它们是局部监督可能错配的候选，不能称为已认证的错误标签。此分析没有重训或构造匹配监督对照，故**无法识别监督错配贡献多少，更不能推断把这30%删掉就会修好迁移**；训练样本难度、类别/缺陷类型、正常参考、特征尺度和模型容量仍混杂。
 
-**后续取舍。** 暂不做fold概率校准修补，也不把大规模训练或再调阈值作为下一步。保留两个待区分问题：一是局部训练监督与真实缺陷证据是否一致，二是点已落在小缺陷内时，正常参考/类别变化为何使方向读出失效。在不训练、不编码的范围内，下一个有辨别力的检查仍是固定query位置/向量、K4和容量，仅更换既有正常参考库，比较小GT内、GT外异常及正常误报热点的参考敏感性；当前尚未执行，也不假定不稳定就是误报。局部监督的因果验证则需要之后另冻一次受控拟合对照，不能由本次数据切片替代。全部仍为旧六类development；冻结NO_GO与既有失败版本不改判。
+**后续取舍。** 暂不做fold概率校准修补，也不把大规模训练或再调阈值作为下一步。保留两个待区分问题：一是局部训练监督与真实缺陷证据是否一致，二是点已落在小缺陷内时，正常参考/类别变化为何使方向读出失效。在不训练、不编码的范围内，下一个有辨别力的检查仍是固定query位置/向量、K4和容量，仅更换既有正常参考库，比较小GT内、GT外异常及正常误报热点的参考敏感性；此检查随后按用户授权完成，结果见下文，不假定不稳定就是误报。局部监督的因果验证仍需要另冻一次受控拟合对照，不能由数据切片替代。全部仍为旧六类development；冻结NO_GO与既有失败版本不改判。
 
 复现本次主分析（输出须为不存在的新路径）：
 
 ```sh
 uv run --with numpy==2.4.6 python scripts/research/analyze_saved_probe_ranking.py --repo . --output /absolute/fresh-ranking-analysis
+```
+
+**固定query、更换正常参考库的CPU诊断（2026-10-27，OUR_EXPERIMENT / VERIFIED arithmetic）。** [冻结协议](../research/outputs/fixed_query_reference_sensitivity_v1/protocol.json)在新匹配结果前固定：11520个已修复局部向量逐一检索同类别原seed17/29/43的K4库，每库131072向量，位置、query字节、维度、容量、旋转和裁块均不变。五类三库不重叠，fryum仅有一张共享参考图；没有换成别的物品类别的库。共34560次CPU精确匹配，全部71参考数组核验哈希，11520次原库匹配距离/邻居/索引完全复现；10083唯一点的1437条重复行在三个库上结果完全一致。匹配不读取GT，后续才连接冻结GT分组与原预测。不是新增编码、模型拟合或分类器预测。
+
+[有效匹配回执](../research/outputs/fixed_query_reference_sensitivity_v1/verified_match/receipt.json)及[完整审核](../research/outputs/fixed_query_reference_sensitivity_v1/verified_match/direct_audit.json)记录108次完整131072库的直接减法距离检查，34560个距离和残差方向重建；最大距离误差0、cosine误差1.11e-15，余弦定理独立检查误差5.62e-16。2 CPU线程，18组匹配最后进度约188.04秒，另行恢复审核22.53秒，分析0.42秒；无GPU调用。原匹配末尾保存`direct_audit.json`时因`numpy.int64 query_index`不能JSON序列化而失败；数组已完整保存。[原日志](../research/outputs/fixed_query_reference_sensitivity_v1/match.log)、[失败回执](../research/outputs/fixed_query_reference_sensitivity_v1/matching_failure.json)及一次SSH banner超时均保留。[独立公式审核器](../scripts/research/audit_fixed_query_references.py)从原数组重建证据并另存`verified_match/`，未重跑生产匹配或覆盖失败，未改科学协议。原匹配源码属于冻结运行证据，未以静默修订消除该故障。最终[收尾回执](../research/outputs/fixed_query_reference_sensitivity_v1/completion_receipt.json)区分正常完成的有效结果和已保留故障。
+
+**测量及比较对象。** 对固定q和三个最近邻n，计算三条距离的`(max−min)/mean`及三对残差单位方向的平均夹角；没有零残差，数值均可定义。预先规定“敏感性越小越像真缺陷”的方向，不因结果反转评分。主对照为峰值在small GT且原HF已报警的1119次观察（162原图），对正常HF误报407次（126原图）；小GT内未报警234次（62原图）单列，避免把easy TP当作小缺陷召回。全部仍是原图×seed×condition重复观察，类别/条件间有复用，不能当11520独立样本。
+
+总体上，方向变化幅度确实不小：正常FP、正常TN、小GT内TP、小GT内FN的平均夹角中位数分别55.56°、63.09°、56.87°、57.10°。但这**不是缺陷专属信号**，也不能跨类别直接比较这些混合中位数。以同class/source-seed/condition的TP-vs-FP AUC再做类别等权宏平均，可用61/72单元、六类均有覆盖：原HF为87.38%，原局部距离77.67%，负距离波动63.38%，负方向夹角63.61%。敏感性单独明显弱于原分数；其AUC高于0.5不代表提供超出原分数的净收益，更不是新检测器的全测试AUC。FN-vs-FP的原HF AUC=0由原阈值分组直接决定，不能当额外科学发现。
+
+**控制原始分数后，只剩弱且不一致的方向线索。** [配对明细](../research/outputs/fixed_query_reference_sensitivity_v1/analysis/matched_pairs.csv)在同class/source-seed/condition中做预先指定的一对一无放回greedy配对，距离对称相对差≤10%；更严格版本再要求HF分数差≤10%，没有调caliper。表中“更稳定比例”为真小缺陷敏感性小于正常FP的配对比例，ties计半，不是召回或准确率。
+
+| 固定配对条件 | 观察配对 / small与normal原图数 | 距离波动：真缺陷更稳定 | 方向夹角：真缺陷更稳定 | 真缺陷−正常FP平均夹角 |
+|---|---:|---:|---:|---:|
+| 仅局部距离相近 | 189 / 90与69 | 56.08% | 65.61% | −4.46° |
+| 局部距离和HF都相近 | 91 / 54与40 | 49.45% | 60.44% | −2.29° |
+
+严格配对仅覆盖1119次small TP的8.13%、407次正常FP的22.36%，分布在43/72单元；不能外推到所有异常/误报。严格配对的方向稳定比例按类为：candle64.29%（28对）、capsules18.75%（16对）、cashew100%（5对）、chewinggum25%（4对）、fryum57.89%（19对）、pipe_fryum89.47%（19对）。小样本类别不作成功证据；capsules真缺陷反而平均多变12.28°，不能用统一“多变即正常”规则撤警。没有计算独立样本显著性、没有扫方向或阈值；[汇总](../research/outputs/fixed_query_reference_sensitivity_v1/analysis/matched_summary.csv)保留全部配对和类别差异。
+
+**对跨类退化的解释力有限。** 使用上轮同fold正常对照，逐异常图计算原GROUP5减LOCO的DIRECTION排序胜率损失，并扣除SCALAR对应损失作为对照；这些分数全来自旧预测，没有把更换后的n送入分类器。小GT内敏感性与相对排序损失的cell内Spearman均值：方向夹角+0.133、距离波动+0.075，原局部距离−0.269；方向统计仅58/72单元满足预设至少8样本且非恒定，chewinggum在该子组完全不够数。全部has-small的72单元对应+0.114、+0.073、−0.228。不同类别符号/强弱不一致，不能由此算“解释了多少百分比退化”，也不能把−0.269认定为残差归一化的因果故障。
+
+原LOCO在小GT内新增漏检242次的夹角中位数58.33°，保留原TP的913次为56.52°；前者原距离也更小（0.782 vs 0.834），因而不能把漏检简单归因于参考更不稳定。更换参考库确实能旋转残差，但它不是当前已证实的跨类失败主因：本轮只干预同物品类别的参考样本，未直接干预跨物品类别分布；训练scaler/系数未保存，亦无法无重训地测量分类头对更换参考后的反事实输出。[关联明细](../research/outputs/fixed_query_reference_sensitivity_v1/analysis/rank_loss_associations.csv)和[1276项配对/汇总复核](../research/outputs/fixed_query_reference_sensitivity_v1/analysis_audit.json)保留分母与缺项，均属同作者数值审核。
+
+**研究取舍更新。** 不把“参考不稳定”直接做正常性判据，不晋级统一稳定性分数或撤警模块，也不因60.44%的小样本配对信号扩大训练。保留方向稳定性作为弱、类别相关的诊断变量；当前更值得区分的是：小GT内存在的已见类方向信息，如何被局部监督错配、特征尺度/有效容量和类别特有正常结构影响。下一次若要识别监督因果，应另冻一次同样本预算的CPU拟合对照、保留训练后系数并避免GT用于目标推理；本轮未运行这一步，也不新增GPU。旧NO_GO不改判，本轮未设方法晋级门槛，结论为描述性诊断完成，尚无新报警收益。
+
+主分析可从已认证的`verified_match/`和原本机matched缓存复现，输出须为新目录：
+
+```sh
+uv run --with numpy==2.4.6 python scripts/research/analyze_reference_sensitivity.py --repo . --protocol research/outputs/fixed_query_reference_sensitivity_v1/protocol.json --matched research/outputs/fixed_query_reference_sensitivity_v1/verified_match --old-matched /absolute/repaired/matched --output /absolute/fresh-reference-analysis
 ```
 
 **本轮定向文献复核及新颖性边界。** ResAD已用正常最近邻残差、normal约束及分布估计处理跨类问题；其Appendix A.2明确讨论少量参考样本代表性不足。[ResAD arXiv:2410.20047v1，§3.1–3.4、A.2–A.3](https://arxiv.org/html/2410.20047v1)。ResAD++进一步包含特征分布匹配，因此简单“残差对齐/normal对齐”不是空白：[arXiv:2509.23741v1，Introduction与§2](https://arxiv.org/html/2509.23741v1)。HNQ-GAD的官方摘要已描述微小缺陷低残差、正常变化高残差，并用残差引导实例正常性学习：[CVPR2026官方摘要](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)。后者本次取得官方索引摘要，直接正文访问仍403；未核验全文/实现。Res²CLIP亦研究残差空间对齐：[arXiv:2605.16171v1摘要](https://arxiv.org/abs/2605.16171v1)。以上为定向重叠检查，未复现作者代码、未审读全部图表，不声称穷尽搜索。值得争取的区别只能是可验证的少样本参考失配机制及其小缺陷保护效果；尚不能称为CVPR创新点已经成立。
