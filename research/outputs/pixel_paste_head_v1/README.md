@@ -1,0 +1,7 @@
+# Pixel-copy supervision on frozen DINO features: development screen
+
+This screen asks whether pixel-space copy/paste supervision from normal images learns a useful signal that a failed feature-Gaussian noise discriminator did not. It is a controlled adaptation of established synthetic-anomaly ideas, not a new-method or official reproduction claim. [CutPaste](https://research.google/pubs/cutpaste-self-supervised-learning-for-anomaly-detection-and-localization/) and [DRAEM](https://github.com/VitjanZ/DRAEM) are direct relevant prior work.
+
+A deterministic 3×3-token pixel patch is copied between separated foreground centers in each of 32 normal-fit images per class. The frozen DINO encoder processes paired clean and pasted images. At destination cells, a small MLP learns clean versus pasted features; a linear head and same-architecture half-swapped-label control use identical samples and steps. Each arm is evaluated with 32 separate calibration normals against frozen K4 and four-query-rotation baselines. See the [protocol](protocol.json) for the frozen gates, counts and limitations.
+
+Query and calibration images are already exposed; the three seeds reuse queries. A PCA foreground mask does not prove object segmentation, and synthetic seams are not automatically realistic defects. The fixed screen measures image scores and coarse grid AP only, does not establish pixel localization or independent confirmation, and does not tune the intervention after seeing the real-development outcomes.
