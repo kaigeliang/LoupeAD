@@ -127,3 +127,5 @@ CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执�
 2026-10-27 锚点gamma方向结果：[v1.2固定筛查](research/outputs/anchor_gamma_direction_v1/README.md)365前向完成；候选FP/FN 3.67/15.00，同预算identity 4.33/15.33、错位4.00/15.33、IDEAL启发局部PCA 2.67/15.33、四旋转3.00/13.67，粗网格AP 0.56090低于局部PCA 0.56215；5/17门槛失败。672 identity分数精确重放，12距离检查和84指标/144网格/17门槛独立算术通过；只为开发筛查，停止固定候选。v1.1预检失败和IDEAL/NFAD/SPARC先例纠偏保留；继续不同机制，Goal ACTIVE。
 
 2026-10-27 匹配参考像素干预筛查：[固定协议](research/outputs/matched_patch_intervention_v1/protocol.json)已冻结并在kliang-server/kgliang033启动，外层PID 1206508、隔离根 `/data/disk1/home/kgliang033/runs/luna_matched_patch_intervention_v1_20261027`、日志 `logs/attempt01.log`。每个查询K4最高分token使用匹配参考的同token 14×14像素替换并重新编码，测原锚点残差下降；比较同一参考的半网格错位替换、原top1%、最高token、full8、四查询旋转。参考替换、反事实及合成修复已有先例，具体候选是匹配源相对错位源的可证伪关联，不声明新颖或真实修复；固定1615前向、0训练、16门槛、无独立确认。实际状态以运行核验为准。
+
+2026-10-27 匹配块干预结果：[固定筛查](research/outputs/matched_patch_intervention_v1/README.md)完成1615前向，候选FP/FN 1.33/30.00，对identity K4 4.33/15.33、同源错位1.67/32.67、四旋转3.00/13.67；AUROC 0.85359对K4 0.90220及错位0.85417，8/16门槛失败。672基线精确重放，24像素修改重建、672位置记录和84指标独立算术通过；该固定版本停止，不调权重或块大小。继续其他机制，Goal ACTIVE。
