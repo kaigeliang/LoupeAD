@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 同图非局部匹配 | 逐图transductive固定候选未达开发筛查线；外部基线、同候选数随机控制及不变量复核，不作新颖或确认结论 | [结果入口](selfmatch_screen_v1/README.md) |
 | 局部环形分数对比 | 开发筛查未达冻结条件；全图与打乱对照、144组异常网格独立公式复核，未做确认或完整定位 | [结果入口](local_contrast_screen_v1/README.md) |
 | 随机秩校准简单对照 | 开发数据上的随机期望收益与误报代价未达冻结筛查线；可交换性未知，未验证实际FPR | [结果入口](randomized_calibration_screen_v1/README.md) |
 | K4参考文件分组筛查 | 对全库1NN及等容量打乱分组的开发筛查未达晋级条件；来源采集独立性未知，未做确认或完整定位 | [结果入口](source_consensus_screen_v1/README.md) |
