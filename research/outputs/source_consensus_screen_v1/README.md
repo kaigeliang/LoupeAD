@@ -12,3 +12,7 @@
 - [结果摘要](attempt01/analysis/summary.json)、[图像指标](attempt01/analysis/metrics.json)、[网格指标](attempt01/analysis/patch_metrics.json)及[独立算术审核](attempt01/analysis/independent_audit.json)已保存。审核复算36组图像指标及144组异常图网格指标，最大误差2.23e−16；未独立重建参考分组、预处理、GT占用或encoder。16份本地副本与远端SHA-256一致，见[证据清单](attempt01/evidence_manifest.json)；完整网格分数和GT网格保留在远端。
 
 [运行器](../../../scripts/p1/run_source_consensus_screen.py)、[分析器](../../../scripts/p1/analyze_source_consensus_screen.py)和[算术审核器](../../../scripts/p1/audit_source_consensus_screen.py)用于复核。本轮没有独立确认或完整定位指标，也未建立方法有效性；不调整聚合方式或扫随机种子挽救该固定候选。
+
+## 基线工作点的事后检查
+
+[后续CPU审计](posthoc_operating_point_audit.json)仅使用封存的K4全库1NN分数、原selection标签和已复核的GT网格mask覆盖：每类每seed以32张校准正常分数的最大值为阈值、严格大于阈值判异常。48张开发异常图中，15张在三个reference seed下均漏检：capsules 1、cashew 4、macaroni1 8、pcb1 2；其中1张有部分GT网格被查询mask遮住。48张开发正常图中没有图在三个seed下均误报，但6张在至少一个seed下误报（capsules、macaroni1、pcb1各2张）。这不是独立FPR估计，也不证明调低阈值能够在可接受误报下提高召回；每类仅12正常/12异常、seed重用同一图，且这是看过结果后的探索。审计器为 [audit_persistent_operating_point.py](../../../scripts/p1/audit_persistent_operating_point.py)，没有选择新阈值或使用确认数据。
