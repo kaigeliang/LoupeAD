@@ -135,6 +135,7 @@ def audit(source, protocol, output, frozen_root=None, expected_freeze_sha=None):
             registration_ms=avg('registration_ms'),
             max_gpu_peak_allocated_bytes=max(r['gpu_peak_allocated_bytes'] for r, _ in records),
             mean_bank_bytes=avg('bank_bytes'), max_bank_bytes=max(r['bank_bytes'] for r, _ in records),
+            model_load_seconds_once=records[0][0]['model_load_seconds'],
             mean_bank_build_seconds=avg('bank_build_seconds'),
             mean_class_model_load_seconds=avg('class_model_load_seconds')))
     resource_file = source / 'resources.jsonl'
