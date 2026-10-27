@@ -4,7 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
-| MVTec查询旋转分数均值 | 已暴露4类开发图像级筛查达后续研究线；定位、成本和独立确认未完成 | [结果入口](mvtec_query_rotation_screen_v1/README.md) |
+| MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
 | 合成特征噪声判别头 | 确定性cuBLAS配置失败，88次编码后0次更新；候选效果未评价 | [结果入口](noise_head_screen_v1/README.md) |
 | 多尺度空间scan读出 | 独立normal-fit/校准的固定开发筛查未达线；置换、max和旋转分数对照均保留 | [结果入口](scan_readout_screen_v1/README.md) |
 | 持续漏检配对图谱与确认资格 | 12例agent视觉描述；2066预留ID已有项目历史暴露，独立确认资格未成立 | [结果入口](miss_atlas_diagnostic_v1/README.md) |

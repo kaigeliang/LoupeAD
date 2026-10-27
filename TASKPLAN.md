@@ -69,3 +69,5 @@ PR #9–#13及旧基线/裁块/文档任务的十个历史分支已于2026-10-24
 已完成实验及负结果只查[结果索引](research/outputs/README.md)，每轮一个首读入口。PR #1/#2 的合入依据见[审查记录](research/archive/pr12_merge_review.json)，#3 见[数据核验](research/course/visa12_v1/review_receipt.json)。
 
 PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/20261023-doc-navigation/structure_recovery.json)中的 `TASKPLAN.md`；D050 原授权与最终检查点见[此前恢复记录](research/archive/20261023-doc-navigation/convergence_recovery.json)。历史授权不自动适用于新实验。
+
+2026-10-27 扩展里程碑：[MVTec 15类四视角评价](research/outputs/mvtec_rotation_expanded_v1/README.md)达到预注册开发门槛，宏召回 +0.02030、FPR −0.00744，三个种子均正；two-view召回增益接近，transistor下降0.08333，四视角需四次查询前向。小组件联合命中不等于定位图改进。已暴露MVTec并非独立确认；距离核对有2处索引差异。继续验证方法机制、强对照、成本与可用确认数据资格，Goal保持ACTIVE。
