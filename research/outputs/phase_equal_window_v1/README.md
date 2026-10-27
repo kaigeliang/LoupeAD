@@ -1,0 +1,3 @@
+# Equal-token phase follow-up
+
+This adaptive follow-up was defined after the preceding synthetic screen exposed a one-versus-four support-token confound. It reuses the same normal images, model and interventions; it is not independent replication. The frozen protocol compares a four-token window in every shift, including both the no-shift baseline and the full-patch translation negative control. It records four distances per window, replays the previous support statistics, and checks the intervention and retrieval numerics. A pass would be descriptive only; phase remains confounded by content, spatial position and context, and no actual defect performance is measured.
