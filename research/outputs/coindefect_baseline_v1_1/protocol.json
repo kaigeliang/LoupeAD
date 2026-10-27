@@ -1,0 +1,25 @@
+{
+  "analyzer_sha256": "0528ca05faf4447a969bd0e01cce0d62e23df2d2ee1bb56aebcb5dd9865b34fc",
+  "backbone": "Pinned AnomalyDINO DINOv2 ViT-S/14, float32, official 448 resize/crop, frozen parameters, no training.",
+  "budget": "12*8 reference + (32 fit+32 calibration+260 good+204 bad)*4 query = 2208 forwards, 6336 score rows, 15 GPU/FAISS parity checks; GPU0 shared kliang-server kgliang033, no exclusive timing claim.",
+  "prerequisites": "Publisher size/MD5 verified archive; frozen safe inventory and precommitted roster; 540 selected images pass materialization and exact byte/RGB duplicate audit. Near-duplicate, physical-item and pretraining overlap still unknown. No run before these gates. Additionally, require PASS_INDEPENDENT_PAYLOAD_ROLE_AUDIT with exact manifest, selection, archive and audit-protocol hashes.",
+  "purpose": "Establish unmodified image-level development baselines on a different acquisition source; no candidate method or success gate. Explicitly expose test images and labels to development; independent confirmation is separate.",
+  "query_arms": "identity_single, rotation_single, rotation_two (0 and 180 degree query score mean), rotation_four (0,90,180,270 query score mean). Rotations are exact torch.rot90 after resize/crop, inverse-align grids, share unrotated PCA foreground mask and official top 1% image score. Query scores use no labels.",
+  "reference_arms": "For each of three disjoint normal K4 sets, identity reference bank and eight-angle 0,45,...315 degree reference bank.",
+  "revision": "v1.0 never executed. v1.1 adds a mandatory independent 540-member provenance and roster/role audit receipt, pinned to the manifest and separate audit protocol, before preflight or GPU execution; baseline arms and metric definition unchanged.",
+  "role_counts": {
+    "normal_calibration": 32,
+    "normal_fit": 32,
+    "query_bad": 204,
+    "query_good": 260,
+    "reference_17": 4,
+    "reference_29": 4,
+    "reference_43": 4
+  },
+  "runner_sha256": "509c9c98594fed0b73a0ee091e19b2d888d56983cfe1eff1ef9e93c6a52a2f24",
+  "schema": "coindefect-baseline-v1.1",
+  "scoring": "For each seed/arm independently, max of 32 disjoint normal-calibration scores is threshold, strict >; report FPR and FP/260, recall and FN/204, tie-aware image AUROC, subtype misses, and paired query decision transitions. No threshold tuning, no class-selection gate, no confirmation. Seeds share queries, no pooled independence assumption.",
+  "status": "FROZEN_BEFORE_COIN_INVENTORY_OR_INFERENCE",
+  "stop": "Abort on metadata/selection, image hashes, exact-duplicate, geometry, empty mask, nonfinite score, parity >2e-5, CUDA or budget failure; preserve failure. No automatic retry. No deployment-FPR guarantee or pixel-localization claims.",
+  "wall_seconds_cap": 2700
+}

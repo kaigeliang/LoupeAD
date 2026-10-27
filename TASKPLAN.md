@@ -93,3 +93,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 2026-10-27 相位合成复核与新开发数据接入：[等数量token对照](research/outputs/phase_equal_window_v1/README.md)按先前结果事后设计并事前冻结，三个seed均未达固定门槛，停止该固定候选；同一正常图不构成独立验证。CoinDefect制造缺陷数据仅用于未来开发；两次获取均因截断停止，没有完整MD5验证，部分文件及失败记录保留。[缺失尾部传输诊断](research/outputs/coindefect_tail_probe_v1/result.json)已成功，单次响应不能验证完整压缩包；新[有界续传](research/outputs/coindefect_resume_v1/README.md)已启动，只有完整下载通过发布者校验后才能执行预备的[中心目录元数据审计](research/outputs/coindefect_archive_inventory_v1/protocol.json)。确认数据不参与开发选择，整体Goal保持ACTIVE。
 
 2026-10-27 数据准备续进：新源[开发角色](research/outputs/coindefect_development_selection_v1/README.md)、[540图物化与完全重复门槛](research/outputs/coindefect_development_materialization_v1/README.md)和[四臂图像级强基线](research/outputs/coindefect_baseline_v1/README.md)均已冻结并通过合成数据测试，均未接触真实图像。必须依次取得完整发布者校验、无危险的元数据清单和重复审计通过回执才能执行基线；物理对象/近重复及确认资格仍待核。
+
+2026-10-27 预执行来源复核：原CoinDefect基线v1.0尚未运行，发现其预检未强制独立对应原ZIP与冻结角色；保留v1.0，新增[540成员独立审计](research/outputs/coindefect_materialization_audit_v1/README.md)和[强制审计的基线v1.1](research/outputs/coindefect_baseline_v1_1/README.md)。合成端到端测试通过，真实数据仍未读取；有完整校验且审计通过后才可运行v1.1。
