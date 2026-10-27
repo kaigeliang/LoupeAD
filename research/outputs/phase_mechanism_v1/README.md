@@ -1,3 +1,11 @@
 # Normal-only patch phase diagnostic
 
 The frozen protocol records a bounded exploratory mechanism test. Half-patch phase averaging is prior art, including [Phase Marginalization for Patch-Grid Instability in Vision Transformers](https://arxiv.org/abs/2606.08132). This diagnostic tests neither a new method nor real-defect localization effectiveness. It uses normal-fit images and normal references only; fixed synthetic perturbations and 14-pixel translation control are specified before scores are observed. Known limitations include unequal support cell counts and confounding from positional embeddings and context.
+
+## Attempt 01: descriptive gate passed, attribution unresolved
+
+The fixed normal-only screen completed on 2026-10-27 with 568 encoder forwards in 59.60 s on shared kliang-server GPU 0 (RTX A6000). It used 32 normal-fit images, 47 reference images, and no anomaly images, masks, or confirmation data. The twelve GPU/FAISS checks had maximum absolute error 1.014e-6. The original raw file matched remote SHA-256 `399f9a49ff77f9baf89e7c9d66c8daa052faf09924fa155ef70be8d55e482289`.
+
+The preregistered mean-response gate was met for all three seeds and all four classes. Mean response(7) minus the average of response(0) and response(14) ranged from +0.0629 to +0.1849 across class/seed combinations. This is **DESCRIPTIVE_SUPPORT**, not a real-defect performance or method claim. Because the synthetic 6x6 region intersects one token at shift 7 but four at shifts 0 and 14, the mean conflates phase with the number of tokens. Maxima also differed in the same direction, while summed response differed in the opposite direction in every class/seed combination. Spatial position and context change at all shifts. Thus the gate does not identify the mechanism, and its pass should not be promoted to a candidate.
+
+An independent arithmetic/geometry audit checked 576 rows, 288 clean/synthetic pairs, 32 recorded locations, 12 numerical parity records, and 108 class/seed/shift/metric means. It did not independently re-encode images, reconstruct pixel interventions, or verify unrecorded full token maps. A follow-up, if pursued, needs a preregistered equal-token neighborhood and careful controls before looking at scores; the present data cannot reconstruct that comparison.
