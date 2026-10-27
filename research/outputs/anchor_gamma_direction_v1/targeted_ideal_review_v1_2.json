@@ -1,0 +1,9 @@
+{
+  "candidate_specific_question": "At a baseline-selected nearest normal token, does a direction from paired gamma interventions of that same reference token outperform the direction of local normal-neighbor content scatter, a matched global direction and misaligned reference directions? No anomalous support; no novelty or full IDEAL reproduction claim.",
+  "control": "top-8 nearest original K4 tokens of each query; rank-1 PCA on centered feature scatter, same half removal of squared component energy as candidate. No gamma reference images used for this control beyond the same shared budget; extra top-8 search and eigensolve costs reported.",
+  "existing": "IDEAL NVE forms a nearest-normal residual and estimates a local normal-variation PCA basis using top-k normal neighbors; it partially suppresses the projected residual. Appendix D evaluates NVE as a residual-detector plug-in. The full IDEAL model also uses anomalous support references.",
+  "limits": "Same per-query neighbor direction concept as NVE, but rank, scoring and normal-only evaluation are fixed screen approximations; this is not an official NVE/IDEAL reproduction or comprehensive literature clearance.",
+  "sections": "Section 4.1 equations 1-4, Appendix D",
+  "source": "https://arxiv.org/html/2605.23231v1",
+  "status": "TARGETED_REVIEW_AND_CONTROL_FIXED_BEFORE_SCORING"
+}
