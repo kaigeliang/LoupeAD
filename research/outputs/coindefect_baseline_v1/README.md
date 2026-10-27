@@ -1,0 +1,5 @@
+# Frozen CoinDefect development baselines
+
+This is a prepared, **unrun** image-level baseline, not a novel candidate. It was frozen before this task inspected or decoded the coin archive. It requires publisher verification, the safe inventory and a 540-image materialization with no exact byte or decoded-RGB duplicates. It compares K4 identity references and eight-angle references with one-, two- and four-view query score readouts. A fixed normal-calibration maximum sets each arm's threshold. The planned 2,208-forward GPU run uses only development data, including all 464 public test images; three reference seeds reuse those queries. It does not establish near-duplicate or physical-item independence, pixel localization, independent confirmation, deployment false-alarm rate, or exclusive-GPU timing.
+
+A synthetic score fixture verifies tie-aware AUROC, thresholding, fixed role counts, paired decision transitions and invalid-row rejection. It does not validate model features or real dataset behavior. No coin model inference has run.
