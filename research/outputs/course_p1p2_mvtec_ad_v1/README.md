@@ -1,10 +1,10 @@
 # P1/P2 第二基准：经典 MVTec AD
 
-主流水线已于 **2026-10-25 04:38（北京时间）**完成。本轮已完成全量独立公式复算及30例模型视觉检查，结果可用于带边界的基线分析；**独占效率补测仍受其他GPU进程阻塞，完整收尾门槛尚未全部通过**。当前工作与待审PR只维护在 [TASKPLAN](../../../TASKPLAN.md)，本页为结果唯一入口。
+主流水线已于 **2026-10-25 04:38（北京时间）**完成。本轮已完成全量独立公式复算及30例模型视觉检查，结果可用于带边界的基线分析；**用户已于2026-10-27将剩余效率门槛改为共享评价，补测正在kliang-server执行**。当前工作与待审PR只维护在 [TASKPLAN](../../../TASKPLAN.md)，本页为结果唯一入口。
 
 ## 已核验结果与收尾边界
 
-执行源码固定为 `009a6ea9da76eb87e33f2f734d15f8bcd0c8c146`。[执行回执](execution_receipt.json)确认全部阶段正常退出；[汇总回执](evaluation_receipt.json)包含435个class-config、29个完整配置宏平均；[分数冻结](score_freeze.json)对应58,725条预测（50,025 test +8,700 calibration），复用1,725张唯一test图，不能把重复配置当作新增样本。本轮新增模型forward为0。
+执行源码固定为 `009a6ea9da76eb87e33f2f734d15f8bcd0c8c146`。[执行回执](execution_receipt.json)确认全部阶段正常退出；[汇总回执](evaluation_receipt.json)包含435个class-config、29个完整配置宏平均；[分数冻结](score_freeze.json)对应58,725条预测（50,025 test +8,700 calibration），复用1,725张唯一test图，不能把重复配置当作新增样本。原数值与模型视觉收尾的新增模型forward为0；2026-10-27共享效率补测另行计数。
 
 [独立公式审核](result_audit/review.json)逐份校验并解码全部58,725份预测，重算全部图像阈值、AUROC/AP、FPR/recall及宏平均/三seed样本标准差。图像指标最大绝对差 `4.4408920985e-16`，汇总最大差 `5.5511151231e-16`。审核工具原13项数值/损坏输入测试再次通过；[测试日志](closeout/tool_tests.log)和[执行记录](closeout/launch.json)区分工具资格与真实数据验收。
 
@@ -38,13 +38,13 @@
 
 图册使用MVTec AD原图、GT及冻结预测；原图/GT哈希和图像身份在生成时复核，沿用下文数据来源与许可。
 
-## 效率与唯一未完成门槛
+## 效率评价与协议修订
 
 [历史成本表](closeout/historical_cost_components.csv)已逐份核对50,025条test预测元数据，覆盖435组；[成本回执](closeout/historical_cost_receipt.json)保留各阶段秒数、显存峰值及memory-bank信息。这些来自原共享流水线，DINO的encoder/参考距离曾跨K和seed摊销，显存峰值包含驻留参考并集，**不能相加包装为独占端到端延迟**。
 
-本轮已有[资源检查](closeout/efficiency_availability.json)发现其他用户进程PID1100978；新隔离测时工具的[CPU preflight](closeout/efficiency_preflight/preflight.json)也在加载模型前返回阻塞。没有停止他人进程，没有执行额外GPUforward。固定[补测方案](closeout/efficiency_preflight/plan.json)为15类、seed17、13配置/类、每组8个等距官方test ID与2个warm-up，共1,560次测量/390次warm-up；图像forward上限5,250（含正常参考），45分钟、6GiB allocated上限。每个query必须同时通过冻结score与map的`2e-5`数值一致性检查；准备完毕不代表GPU算子资格或效率测量已通过。
+2026-10-26的历史[资源检查](closeout/efficiency_availability.json)发现其他用户进程PID1100978；新隔离测时工具的[CPU preflight](closeout/efficiency_preflight/preflight.json)也在加载模型前返回阻塞。没有停止他人进程，没有执行额外GPUforward。固定[补测方案](closeout/efficiency_preflight/plan.json)为15类、seed17、13配置/类、每组8个等距官方test ID与2个warm-up，共1,560次测量/390次warm-up；图像forward上限5,250（含正常参考），45分钟、6GiB allocated上限。每个query必须同时通过冻结score与map的`2e-5`数值一致性检查；准备完毕不代表GPU算子资格或效率测量已通过。
 
-[收尾回执](closeout/receipt.json)因此明确 `full_closeout_complete=false`：数值与模型视觉材料已完成，独占效率仍为外部阻塞项，人工验收、课程/论文提交另计。恢复时先重新检查资源及方案，只有实际无其他GPU计算进程时才能用新输出目录执行：
+原[收尾回执](closeout/receipt.json)因此明确 `full_closeout_complete=false`：数值与模型视觉材料已完成，独占效率仍为外部阻塞项，人工验收、课程/论文提交另计。恢复时先重新检查资源及方案，只有实际无其他GPU计算进程时才能用新输出目录执行：
 
 ```bash
 python scripts/mvtec_ad/benchmark_isolated.py --root <frozen_MVTec_root> --out <fresh_preflight_dir>
@@ -52,7 +52,20 @@ python scripts/mvtec_ad/benchmark_isolated.py --root <frozen_MVTec_root> --out <
 python scripts/mvtec_ad/benchmark_isolated.py --root <frozen_MVTec_root> --out <fresh_measurement_dir> --run
 ```
 
-模型推理原始目录继续保留；后续补测无需重跑435组完整基准。报告和Overleaf未在本轮修改。
+2026-10-27用户明确将收尾效率条件改为 **shared**。[共享协议修订](closeout/shared_efficiency/protocol.json)在运行前冻结：保留相同15类/195组/seed17和8个等距test ID，每组2次warm-up后顺序测3遍，共4,680次计时、390次warm-up，7,890次图像forward上限，45分钟及6GiB allocated上限。原始模型、阈值、参考、热图与`2e-5`数值门槛不变；每2秒及每组前后记录并发进程/显卡资源。原独占方案、阻塞回执和上述历史记录原样保留，独占测试仍为NOT_RUN，不作为新收尾条件。
+
+[共享启动回执](closeout/shared_efficiency/launch.json)与[来源preflight](closeout/shared_efficiency/preflight.json)记录本次实际执行。补测在独立run目录进行，原435组基准无需重跑；报告和Overleaf未修改。
+
+```bash
+python scripts/mvtec_ad/benchmark_shared.py --root <frozen_MVTec_root> \
+  --protocol research/outputs/course_p1p2_mvtec_ad_v1/closeout/shared_efficiency/protocol.json \
+  --out <fresh_shared_measurement_dir> --run
+python scripts/mvtec_ad/summarize_efficiency.py --source <shared_measurement_dir> \
+  --protocol research/outputs/course_p1p2_mvtec_ad_v1/closeout/shared_efficiency/protocol.json \
+  --out <audit_dir>
+```
+
+源码SHA由冻结协议绑定；复现该次运行应使用启动回执的固定提交。三遍重复衡量同一小样本的测时波动，不扩大独立样本数；共享结果不代表独占硬件速度，也不保证其他负载下相同延迟。
 
 ## 范围与比较边界
 
