@@ -75,3 +75,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 2026-10-27 CPU事后审计：[四视角与两视角直接配对](research/outputs/mvtec_rotation_paired_audit_v1/README.md)显示宏召回差+0.00124、FPR差−0.00554，两个条件区间均跨0，三个seed仅一个召回差为正；transistor −0.20。确认数据候选MVTec AD 2的来源及官方定位评价边界已初核，资格及项目曝光仍待审，不作独立确认。未运行GPU，原开发门槛不变。
 
 2026-10-27 CPU方向对照：[封存分数的六种两视角组合](research/outputs/mvtec_direction_pair_audit_v1/README.md)完成事后诊断与原注册对照复核；非0°组合仍需原图编码生成PCA掩码，至少三次查询前向，且后选五组不能用于确认或选优。AD 2限于接入准备、有限目录名称检查不能证明未曝光，确认资格仍未完成。
+
+2026-10-27 新参考复现：[冻结的三组全新互不重叠参考](research/outputs/mvtec_rotation_newrefs_v1/README.md)完成；四视角宏召回差+0.00949，低于预设+0.01，DEVELOPMENT_GATE_NOT_MET，seed差−0.00513/+0.01862/+0.01498；两视角FPR相对单视角+0.01109。独立算术复核通过，距差校验2个索引不同，固定TTA不作稳定候选且不改过去结果。旋转TTA有直接先例，不构成新方法贡献；保留为强基线，继续新机制和合格确认数据资格工作。
