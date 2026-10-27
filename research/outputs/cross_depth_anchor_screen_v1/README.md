@@ -9,3 +9,5 @@
 | 层间错配/独立最近邻 | 保持各层参考特征边缘分布，固定置换破坏同token层间对应；如候选没有超越错配则机制缺乏支持。另保留独立最小值均值、浅层单臂、末层及四视角TTA。 |
 
 [冻结协议](protocol.json)覆盖历史曝光四类、K4、3个重复查询seed、32正常校准及96开发查询，预算604编码、0训练；预检会读取48开发mask字节作SHA，评分期间不解码或使用GT，封存后使用既有GT网格。原末层672分数必须与旧运行匹配；36次FAISS检查及4次官方末层特征检查用于核验。粗网格AP不是像素AP/AUPRO，未做小缺陷保护或独立确认。通过门槛也仅允许进一步研究。
+
+原首次执行 **FAILED_IMPORT_BEFORE_MODEL_LOAD**：新运行器在 `load_frozen_model()` 将依赖路径加入Python前导入 `src.utils`，导致ModuleNotFoundError；进程在编码及训练前退出，没有分数或模型效果结果。原日志和PID见[attempt01](attempt01/)。采用独立[工程修订v1.1](../cross_depth_anchor_engineering_v1_1/README.md)，只调整依赖导入顺序和版本路径，保持科学公式、输入、控制、门槛和预算。
