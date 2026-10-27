@@ -1,0 +1,29 @@
+{
+  "status": "CHECKED_NEIGHBORHOOD_PRIORS_NO_NOVELTY_CLAIM",
+  "read_scope": "primary abstracts and official repository descriptions; not full independent reproduction",
+  "sources": [
+    {
+      "title": "PNI: Industrial Anomaly Detection using Position and Neighborhood Information",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Bae_PNI__Industrial_Anomaly_Detection_using_Position_and_Neighborhood_Information_ICCV_2023_paper.html",
+      "known": "Neighborhood-conditioned normal feature distribution via MLP, positional histogram, synthetic refinement; local structure is established."
+    },
+    {
+      "title": "Target before Shooting: Accurate Anomaly Detection and Localization under One Millisecond via Cascade Patch Retrieval",
+      "url": "https://arxiv.org/abs/2308.06748",
+      "known": "Coarse-to-fine normal image/patch retrieval, geometric location and trained local metric; contextual reference matching is established."
+    },
+    {
+      "title": "Towards Total Recall in Industrial Anomaly Detection",
+      "url": "https://arxiv.org/abs/2106.08265",
+      "known": "Locally aggregated patch descriptors and nearest-neighbor memory; local context is not new."
+    }
+  ],
+  "our_hypothesis": "Fixed nearest normal anchor provides a local directional feature difference; subtract it from query directional difference to remove shared vector offsets while preserving local structure breaks. This particular training-free residual is a narrow unverified combination, not proof of novelty.",
+  "controls": "Corresponding point distance average, normalized context descriptor distance, swapped directions, reference local gradient energy, global typical gradient, phase0; all fixed same anchor and support.",
+  "limitations": [
+    "No learned PNI/PatchCore/CPR reproduction; controls isolate limited formulas only",
+    "Normalization and fixed initial NN affect differences; a real physical deformation changes geometry",
+    "Repeated historic development cohort cannot confirm generalization",
+    "Negative prior ContextNormal/phase/nullspace results preserved; this spatial relation is separately frozen"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "fixed-anchor-neighborhood-residual-v1",
+  "status": "FROZEN",
+  "script_sha256": "137be18db008338b49a3334cc13d5bb0da6df9c0063852cfb7e353569899bbb2",
+  "phase_root": "/data/disk1/home/kgliang033/runs/terra_patch_phase_response_20261027_v1/attempt01",
+  "phase_score_seal_sha256": "f9d2bd907a699ee1e155b515e0cd9eb8ccd1eafc44e8a1e8a4bc4568fa649e68",
+  "phase_receipt_sha256": "77e86a10e60a4aebe9c2f167f0e2f91ff97064331a5cff5527ddeb432223bc7a",
+  "wall_seconds_cap": 600,
+  "resource": {
+    "host": "kliang-server",
+    "user": "kgliang033",
+    "mode": "CPU scoring from saved features",
+    "cpu_threads_at_most": 2,
+    "external_wall_cap_seconds": 600,
+    "model_forwards": 0,
+    "training_updates": 0
+  },
+  "sources": {
+    "normal_protocol": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_cpu_20261027_v1/normal_protocol.json",
+      "sha256": "5967c1ce6058564e358574a57155484777ebe0bd734e27a80f31c0dcbab0d671"
+    },
+    "labels": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_phase_response_20261027_v1/attempt01/evaluation_labels.json",
+      "sha256": "c30582cea0ee7e8b8610c1b0ac170499bfa3c2dbf8f374a5331252f22f2215cb"
+    }
+  },
+  "primary_candidate": "tta_gradient",
+  "controls": [
+    "tta_contextmean",
+    "tta_pooledcontext",
+    "tta_swapped",
+    "tta_refdensity",
+    "tta_globalgrad",
+    "tta_phase0"
+  ],
+  "screen_decision": {
+    "supported_if": "ranking_path OR utility_path, all clauses within selected path; engineering checks must pass",
+    "ranking_path": {
+      "auroc_gain_vs_tta_min": 0.002,
+      "ap_loss_vs_tta_max": 0.002,
+      "auroc_gain_vs_best_control_min": 0.001,
+      "fp_increase_per48_max": 1,
+      "fn_increase_per48_max": 1,
+      "reference_seeds_with_positive_auroc_gain_min": 2
+    },
+    "utility_path": {
+      "total_fp_fn_reduction_vs_tta_min": 1,
+      "fp_increase_per48_max": 0.5,
+      "fn_increase_per48_max": 0.5,
+      "total_error_reduction_vs_best_control_min": 0.5,
+      "auroc_loss_vs_tta_max": 0.002,
+      "reference_seeds_with_lower_total_error_min": 2
+    },
+    "interpretation": "Fixed development screen, not publication threshold or independent confirmation. No all-class/all-metric requirement. Failure stops this paired-phase-response/max-fusion version without tuning."
+  },
+  "scoring": {
+    "gradient": "mean_right/down ||(q_neighbor-q_center)-(r_neighbor-r_center)||^2, fixed phase0 nearest anchor from phase run",
+    "contextmean": "mean of three corresponding position cosine distances, not mean descriptor",
+    "pooledcontext": "0.5 squared distance between L2normalized sums of center/right/down features, eps1e-12, fixed original anchor not context rematching",
+    "swapped": "right query compared to down reference and vice versa",
+    "refdensity": "local reference gradient energy mean_right/down ||r_neighbor-r_center||^2; not kNN density",
+    "globalgrad": "reference bank effective tokens per direction/per dimension median gradient; mean_right/down ||qdelta-median_rdelta||^2; no query fit",
+    "phase0": "same stored phase0 nearest distance",
+    "readout": "same native fullgrid top1% pooling, background0, same queryscore_keep; no new bank or nearest search",
+    "fusion": "per class/seed normal-fit16 median/IQR standardization; max(z_tta,z_aux); per-arm max of cal16 threshold, strict >"
+  },
+  "eligibility": "historically exposed VisA four classes, 48 normal +48 anomaly query images; 3 reference seeds reuse them. Extra 128 calibration normals split16fit/16cal per class. No GT mask files read. Metadata labels qualify roles only; no anomaly labels in fitting or parameter selection; performance after score seal.",
+  "comparison_scope": "Reuses sealed phase0 features/anchors/common support from1084forward phase run. Prior TTA has different bank/support and prior cost; no same-support claim. All arms use same normal16fit/16cal. Whole-image development only; no GTmask/pixelclaim.",
+  "failure_policy": "Stops this fixed gradient/max-fusion candidate if both prespecified paths fail; no tuning. Continue different hypothesis after audit.",
+  "engineering_checks": {
+    "phase_source_features_exact": 271,
+    "raw_groups_exact": 672,
+    "arms_exact": 15,
+    "metrics_exact": 180,
+    "transitions_exact": 1344,
+    "model_forwards": 0,
+    "training_updates": 0,
+    "gt_masks_read": 0,
+    "source_hashes": "phase receipt,scoreseal,all sealed files and all271 features before scoring",
+    "label_access": "performance labels opened only after score seal",
+    "phase_distance_parity_error_max": 2e-05
+  }
+}
