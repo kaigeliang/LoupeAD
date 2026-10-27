@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 锚点局部gamma方向 | 5/17门槛未过；FN优于identity但不达预设幅度、低于四旋转且网格AP低于局部正常散布PCA | [结果入口](anchor_gamma_direction_v1/README.md) |
 | 像素粘贴合成监督头 | 固定筛查未过：主MLP漏检41.67/48，对K4 16.33，四旋转13.67；128干预重建及算术审核通过 | [结果入口](pixel_paste_head_v1/README.md) |
 | 传统纹理与四旋转融合 | 仅图像级固定筛查未过6/11门槛；误报减少但漏检增加，LBP单路接近全漏 | [结果入口](lbp_complement_screen_v1/README.md) |
 | 查询-参考-查询双向竞争差额 | 固定筛查未达3/12门槛；比原K4及四旋转漏检更多，独立算术审核通过 | [结果入口](mutual_anchor_gap_v1/README.md) |

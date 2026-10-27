@@ -123,3 +123,5 @@ CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执�
 2026-10-27 像素粘贴监督结果：[固定筛查](research/outputs/pixel_paste_head_v1/README.md)完成480前向、14400次更新；主MLP FP/FN 0.67/41.67，对K4 3.00/16.33、四旋转3.00/13.67，线性2.67/40.67、标签交换MLP 2.00/43.00；四类中三类粗网格AP下降，未达预设门槛。128正常图粘贴像素独立重建、864图、36模型哈希、60指标和432粗网格AP审计通过；未独立重训练，固定候选停止。继续其他机制，Goal ACTIVE。
 
 2026-10-27 锚点gamma方向机制筛查：冻结[v1.2协议](research/outputs/anchor_gamma_direction_v1/protocol_v1_2.json)并在kliang-server/kgliang033启动，外层PID 1205952、隔离根 `/data/disk1/home/kgliang033/runs/luna_anchor_gamma_direction_v1_2_20261027`、日志 `logs/attempt01.log`。候选在原始K4最近邻锚点选定后用该参考token配对gamma方向扣除半量投影能量；同预算原K4、全局方向、半网格错位方向和top-8局部正常散布rank-1 PCA，以及full8/四视角强对照。NFAD有空间选择抑制，SPARC有逐位置子空间，IDEAL已有最近邻局部PCA和部分残差投影；只检验指定锚点干预方向与正常散布/错位是否不同，不作新颖性结论。v1.1预检因缺文件在0前向停止并保留失败，v1.2在任何评分前按近先例加入PCA控制；365前向、0训练，17门槛、开发数据，运行状态以后续核验为准。
+
+2026-10-27 锚点gamma方向结果：[v1.2固定筛查](research/outputs/anchor_gamma_direction_v1/README.md)365前向完成；候选FP/FN 3.67/15.00，同预算identity 4.33/15.33、错位4.00/15.33、IDEAL启发局部PCA 2.67/15.33、四旋转3.00/13.67，粗网格AP 0.56090低于局部PCA 0.56215；5/17门槛失败。672 identity分数精确重放，12距离检查和84指标/144网格/17门槛独立算术通过；只为开发筛查，停止固定候选。v1.1预检失败和IDEAL/NFAD/SPARC先例纠偏保留；继续不同机制，Goal ACTIVE。
