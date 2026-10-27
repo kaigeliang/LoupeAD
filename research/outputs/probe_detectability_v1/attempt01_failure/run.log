@@ -1,0 +1,22 @@
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/attention.py:29: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/runs/probe_detectability_stagea_20261027_v1/source/scripts/research/run_probe_detectability.py", line 245, in <module>
+    main()
+  File "/data/disk1/home/kgliang033/runs/probe_detectability_stagea_20261027_v1/source/scripts/research/run_probe_detectability.py", line 241, in main
+    {'prepare':prepare,'infer':infer,'fit':fit}[a.stage](a,p)
+  File "/data/disk1/home/kgliang033/runs/probe_detectability_stagea_20261027_v1/source/scripts/research/run_probe_detectability.py", line 156, in infer
+    require(old.exists(),'Historical parity cache absent')
+  File "/data/disk1/home/kgliang033/runs/probe_detectability_stagea_20261027_v1/source/scripts/research/run_probe_detectability.py", line 20, in require
+    raise RuntimeError(message)
+RuntimeError: Historical parity cache absent
