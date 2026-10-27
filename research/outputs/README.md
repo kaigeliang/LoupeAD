@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 旋转×gamma视角交互 | 固定正常拟合交互读出未达门槛；相对纯旋转FN增加、AUROC/AP下降，原32校准对照精确重放 | [筛查结果](rotation_gamma_interaction_v1/README.md) |
 | 旋转×gamma亮度TTA | 固定门槛未过；相对纯旋转288个查询/seed决策完全相同，排序指标略高，查询前向3倍 | [筛查协议](rotation_gamma_tta_v1/README.md) / [正常图幅度检查](rotation_gamma_probe_v1/README.md) |
 | 锚点条件四方向局部残差 | 固定门槛未过：相对K4漏检增加且网格AP下降；打乱关系更差 | [筛查协议](anchor_edge_screen_v1/README.md) |
 | 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |

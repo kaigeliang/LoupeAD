@@ -105,3 +105,5 @@ PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/2026
 2026-10-27 旋转×gamma四臂完成：[结果](research/outputs/rotation_gamma_tta_v1/README.md)与[配对数据](research/outputs/rotation_gamma_tta_v1/attempt01/analysis/paired.json)已归档。组合相对四旋转FP/FN均3.00/13.67每48，288个图像/seed决策无变化；macro image AUROC +0.002894、AP +0.001646，查询前向12对4，固定FN改善门槛未过，停止此固定组合。144次距离检查最大差1.163e-6、1次索引不同；672原图及672旋转分数逐一精确重放，独立评分算术通过。图像级开发筛查，无定位或独立确认结论。继续其他有依据的候选，Goal ACTIVE。
 
 CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执保留，完整发布者校验尚不存在，主线不受影响。
+
+2026-10-27 视角交互CPU筛查：[固定交互与错配/单因素/简单融合](research/outputs/rotation_gamma_interaction_v1/README.md)基于已封存12视角分数，0新前向。候选FP/FN 3.67/15.67，对16校准纯旋转3.67/13.00；AUROC 0.90278对0.92361，7/13固定门槛失败。672矩阵、6720分数和120指标独立复算通过，停止固定候选；不改权重或后选单因素结果。继续机制不同的候选；Goal ACTIVE。
