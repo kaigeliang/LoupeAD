@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| DINOv2 第6层检索筛查 | 开发集固定候选未达晋级条件；与末层基线分数 parity 及独立算术复核通过，无确认或完整定位结论 | [结果入口](depth_screen_v1/README.md) |
 | RotRef rotation-reference stage 1 | 4类 development 五臂筛查完成；mean A0/A1 image AUROC/AP近零且类别异质；rotated-match关联不证明因果；无完整pixel/localization或确认评估，机制/方法未建立 | [结果入口](rotref_minimal_v1/README.md) |
 | PhotoMaxCal-v1 normal-only阈值候选 | STOPPED_PARITY_FAIL：clean E_mean parity最大误差4.28e-6，超过冻结1e-6；候选效果未评估，未读测试结果/GT | [结果入口](photomaxcal_v1/README.md) |
 | 经典 MVTec AD P1/P2 | 15类435组、58,725预测已完成数值审核及30例模型视觉检查；独占效率仍阻塞，非完整提交就绪 | [结果与收尾入口](course_p1p2_mvtec_ad_v1/README.md) |
