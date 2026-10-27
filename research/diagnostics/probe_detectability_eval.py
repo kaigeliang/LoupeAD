@@ -97,6 +97,8 @@ def evaluate(a,p,rows,seal):
               if any(r['class_name']==cls and r['role']=='screen' and r['family']!='challenge' and r['valid'] and r['informative'] for r in rows) else 0.
               for cls in p['classes']}
     engineering=dict(complete=rec['forwards']==900,
+        wall_budget=rec['wall_seconds']<=p['compute']['max_wall_seconds'],
+        memory_budget=rec['peak_allocated_bytes']<=p['compute']['max_allocated_bytes'],
         parity=all(r['feature_max_abs']<=2e-5 and r['distance_max_abs']<=2e-5 for r in rec['parity']),
         sham=all(r['sham_map_max_abs']<=1e-6 and r['sham_score_abs']<=1e-6 for r in rec['sham']))
     support=dict(fit_observations=all(v>=24 for v in fit_counts.values()),

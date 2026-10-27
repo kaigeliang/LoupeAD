@@ -24,7 +24,8 @@ def source_seal():
     paths = (Path(__file__), CORE, PFILE,
              ROOT/'research/diagnostics/probe_detectability_eval.py',
              ROOT/'scripts/research/run_backbone_real_defects.py',
-             ROOT/'research/course/common.py', ROOT/'research/course/models.py')
+             ROOT/'research/course/common.py', ROOT/'research/course/models.py',
+             ROOT/'research/course/source_snapshots.json')
     return {str(p.relative_to(ROOT)): sha(p) for p in paths}
 
 
@@ -191,6 +192,8 @@ def infer(a, p):
         save(out/'probes.json',[r for r in rows if r['family']!='challenge'])
         save(out/'challenges.json',[r for r in rows if r['family']=='challenge'])
         save(out/'bases.json',bases)
+        require(time.monotonic()-start <= p['compute']['max_wall_seconds'], 'Final wall budget exhausted')
+        require(torch.cuda.max_memory_allocated() <= p['compute']['max_allocated_bytes'], 'Final memory budget exceeded')
         save(out/'receipt.json',dict(status='INFERENCE_COMPLETE',forwards=count,wall_seconds=time.monotonic()-start,
             peak_allocated_bytes=torch.cuda.max_memory_allocated(),gpu_uuid=uuid,timing='shared',training_updates=0,
             source_seal=source_seal(),manifest_sha256=sha(a.output/'manifest.json'),source_pins=pins,
