@@ -106,3 +106,5 @@
 - [早期研究归档](../archive/20261021-before-course-review/README.md)、[入口整理前快照](../archive/20261023-doc-navigation/README.md)。旧执行安排不作为当前待办。
 
 </details>
+
+- [Query–reference–query mutuality gap](mutual_anchor_gap_v1/README.md): fixed screen failed 3/12 gates; candidate FN 16.67 versus original 16.33 and four-rotation 13.67 per 48.
