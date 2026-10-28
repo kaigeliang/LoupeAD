@@ -8,6 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 探针分组交叉拟合 / 本线程，独立复核 | FROZEN_READY：0新encoder，复用96来源；来源划分与去冗余/nested合同已独立复核封存 | [唯一入口](research/outputs/probe_refit_v1/README.md)；开发重分析，旧INCONCLUSIVE保留，baseline替换未评估 |
 | 局部探针跨算子预测 / 本线程，独立agent复核 | COMPLETE / INCONCLUSIVE：3400前向、96来源完成、GPU已释放；独立协议/数值/措辞复核通过，MAE改善点估计0.618%但CI跨0 | [唯一入口](research/outputs/probe_transfer_v1/README.md)；[PR #31](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/31)待合入dev；原INCONCLUSIVE保留；设置CPU审核发现fit来源敏感、同算子增益仍小，优先重设计拟合稳定性；baseline替换未评估，不自动GPU扩展 |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
