@@ -53,3 +53,24 @@
 独立CPU复算入口：`python scripts/research/audit_probe_transfer.py --repo FROZEN_SOURCE --run COMPLETE_RUN --data RAW --output NEW_AUDIT_JSON`，不导入生产计算模块，不运行encoder。首轮审核器因float32 top10求和顺序产生1 ULP容差失败，保留[audit/receipt_01.json](audit/receipt_01.json)与初版代码；[审核器修正](audit/auditor_amendment_01.json)采用独立float64均值和明确float32舍入误差界，第二次全量审核通过。修改仅涉及审核器，冻结实验源码与输出未变。
 
 本次收尾：协议、结果、成本、复现集中在本入口；保留失败审核回执、冻结依赖与原始数组身份，不清理历史实验或其他任务工作。临时绘图与审核工作副本在归档核验后精确移除。
+
+## 设置审核：post-hoc CPU诊断（2026-10-28）
+
+用户要求核查是否为设置问题，及微小正增益是否代表值得继续研究。原冻结协议、源码、结果和INCONCLUSIVE结论保持。新增诊断只读已有响应，0新增encoder/GPU前向；不扫λ、不选最有利对照、不把post-hoc结果当独立确认。范围在[诊断脚本](../../../scripts/research/audit_probe_transfer_settings.py)运行前写明：聚合/来源影响、同算子与跨算子预测、逐个删除fit来源、设计矩阵与编辑能量。机器结果见[settings_audit/results.json](settings_audit/results.json)，[独立复核](settings_audit/review.json)用SVD公式重算329项，最大误差1.60e−14，105项输入SHA匹配；结论限于事后诊断。
+
+| 设置问题 | 实际检查 | 审核判断 |
+|---|---|---|
+| 95%CI是否把有价值方向直接判死 | 当前仅screen-source重采样，fit/reference/类固定；CI半宽0.04266，大于主点估计0.01343 | INCONCLUSIVE是证据状态，不能独自决定是否值得继续探索；也不能说CI已经把所有不确定性算得太保守 |
+| 双留出是否掩盖了明显收益 | 同一固定ridge：训练集MAE改善4.079%；同算子新来源改善0.852%；跨算子新来源改善0.618% | 跨算子确实增加绝对预测误差，但去掉算子留出也没有出现大的增量改善；不能把当前弱信号主要归咎于这一要求 |
+| 每类8张fit是否足够稳定 | 保持λ与原IQR单位，逐次删除1张fit来源；32种干预中4种使总体Δ变负，范围−0.01491至+0.03945 | 对少量fit来源敏感有实际证据；不能因此断言过拟合已被证明或增样必然改善 |
+| 27/31列是否不合理 | simple矩阵rank23–24，probe27–28；ridge有效自由度（不含截距）约11.66–15.49与13.44–17.83；含确定关系/近冗余特征 | 参数化可改进，重复特征会影响ridge惩罚；不能直接用列数>8证明模型不可用，也未验证去重必定提升 |
+| +0.618%是否普遍存在 | 33/64来源图改善；cashew占simple标准化总误差57.24%；各类相对改善均值−0.601%，与冻结总体相对改善定义不同 | 正信号局部且聚合敏感。保留原主终点，不用新指标追溯改判，也不把0.618%解读为四类普遍改善 |
+| 探针/挑战强度是否处在相近范围 | challenge/probe像素RMS中位数比：candle0.86、capsules4.89、cashew8.09、pipe_fryum0.82 | 类间干预尺度不同是可见设计限制，但最大比值的cashew恰是正收益主来源，不能直接据此归因失败 |
+
+诊断初次启动因把完整run路径误指向封存source内的紧凑输入副本，读取results.json前失败；随后增加显式`--run`路径后一次完成。该路径修正未产生任何拟合结果/前向，也未改变科学计算。
+
+综合判断：未发现原实验失效的数学/泄漏错误；已发现拟合来源敏感性和归因不足。可复现的小增益当然具有研究价值，但本轮只有弱而局部的正点估计，尚不能认定潜力已获证实。上一阶段“暂停GPU扩展”保留；“是否继续低成本方法诊断”应另外判断。优先保留正常图探针方向，下一设计聚焦小样本拟合稳定性与基本可预测性：删去确定冗余表达，按来源分组交叉拟合，若调正则仅用训练折；先同算子，再跨算子。此为未来设计建议，未运行这些新方案；旧screen已暴露，不能用于择优后再冒充独立确认。
+
+统计解释参考[ASA 2016声明，第3/5原则](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf)：显著性不直接衡量研究重要性，决策不应只由单一阈值决定；这也不意味着正点估计就证明真实收益。我们的mean-loss λ=0.1在64训练行下等价于sum-loss α=6.4；[Ridge目标函数文档](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html)给出后一约定，未发现λ被误实现。两来源本轮读取范围分别为3页声明、目标函数和参数说明。
+
+复算：`python scripts/research/audit_probe_transfer_settings.py --repo FROZEN_SOURCE --run COMPLETE_RUN --output NEW_JSON`。诊断和原实验单独保存，原始run各输入SHA前后相同。
