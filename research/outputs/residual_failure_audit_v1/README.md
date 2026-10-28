@@ -72,3 +72,7 @@ python3 scripts/research/diagnose_residual_errors.py \
 只读已冻结compact产物；输入哈希不符、输出目录已存在或原结果不一致时停止。正常fit/cal/query角色互斥、源RGB哈希和原评分seal均核验；不重新解码RGB/GT或重建旧pixel直方图。独立审核不导入producer，以标准库排序分位数、statistics.stdev、最大值重数/次序统计量及pairwise AUROC/tied AP复算。全部432路由、384留一、128同源留一组、24分组和192来源记录通过，21,700项比较最大差7.11e−15。见[独立回执](independent_audit.json)和[审核器](../../../scripts/research/audit_residual_errors.py)。这不重新解码GT几何，也不是独立科学确认。
 
 历史排除依据的源路径和哈希见[上下文来源](context_sources.json)。本轮临时stdout副本及独立审核导入产生的任务字节码已清理；冻结源产物与新结果完整保留。
+
+## mask×平滑四组验证
+
+用户授权后单独冻结[协议](postprocess/protocol.json)，对照仅mask on/off × sigma0/4。原残余错误诊断及其停止范围保持；本节承接新一轮机制验证。四臂都采用简单均值，共用正常校准身份、原尺寸几何与旧参考集。主joint固定原图像门控，完整系统重校准另列；状态只看TASKPLAN。原mask覆盖反证保留，不预设某个环节导致大部分漏检。
