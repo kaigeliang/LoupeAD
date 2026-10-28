@@ -97,6 +97,31 @@ def histogram_ap(pos, neg):
     return np.sum(precision * pos, axis=-1) / pos.sum(axis=-1)
 
 
+def float_count_inputs(multiplicities, histogram):
+    """Use BLAS only after proving all nonnegative integer sums fit float64.
+
+    The total pixel count of any resample bounds every product, partial sum and
+    final bin count.  Four fixed resamples also compare the BLAS outputs directly
+    against the previous int64 multiplication, separately for each histogram.
+    """
+    mi = np.asarray(multiplicities, dtype=np.int64)
+    hi = np.asarray(histogram, dtype=np.int64)
+    assert np.array_equal(mi, multiplicities) and np.array_equal(hi, histogram)
+    assert mi.ndim == hi.ndim == 2 and mi.shape[1] == hi.shape[0]
+    assert (mi >= 0).all() and (hi >= 0).all()
+    maximum_draws = max(sum(map(int, row)) for row in mi)
+    maximum_source_pixels = max(sum(map(int, row)) for row in hi)
+    exact_integer_upper_bound = maximum_draws * maximum_source_pixels
+    assert exact_integer_upper_bound < 2 ** 53, ('FLOAT64_INTEGER_RANGE', exact_integer_upper_bound)
+    mf, hf = mi.astype(np.float64), hi.astype(np.float64)
+    fixed = [0, 501, 999, 1999]
+    assert len(mi) == 2000
+    reference = mi[fixed] @ hi
+    replay = mf[fixed] @ hf
+    assert np.array_equal(reference, replay), 'FLOAT64_INT64_COUNT_PARITY'
+    return mf, hf, exact_integer_upper_bound
+
+
 def render_cv(grid, hw):
     import cv2
     from scipy.ndimage import gaussian_filter
@@ -114,8 +139,24 @@ def self_test():
     auc, ap = rank_metrics([0, 1, 0, 1], [0, 1, 1, 2])
     assert auc == .875 and np.isclose(ap, 5 / 6)
     assert np.isclose(histogram_ap([0, 1, 1], [1, 1, 0]), ap)
+    random = np.random.default_rng(613)
+    multiplicities = np.array([np.bincount(np.r_[random.choice(12, 12), 12 + random.choice(12, 12)], minlength=24) for _ in range(2000)])
+    positive = random.integers(0, 10000, size=(24, 129), dtype=np.int64)
+    negative = random.integers(0, 100000, size=(24, 129), dtype=np.int64)
+    mf, pf, pbound = float_count_inputs(multiplicities, positive)
+    _, nf, nbound = float_count_inputs(multiplicities, negative)
+    assert np.array_equal(multiplicities @ positive, mf @ pf)
+    assert np.array_equal(multiplicities @ negative, mf @ nf)
+    integer_ap = histogram_ap(multiplicities @ positive, multiplicities @ negative)
+    floating_ap = histogram_ap(mf @ pf, mf @ nf)
+    assert np.array_equal(integer_ap, floating_ap)
+    assert np.array_equal(np.quantile(integer_ap, [.025, .975]), np.quantile(floating_ap, [.025, .975]))
     print(json.dumps({'status': 'SELF_TEST_PASS', 'analytic_weights': w.tolist(),
-                      'kkt': residual, 'tied_rank_auc': auc, 'tied_rank_ap': ap}))
+                      'kkt': residual, 'tied_rank_auc': auc, 'tied_rank_ap': ap,
+                      'blas_integer_parity_resamples': 2000,
+                      'blas_integer_parity_bin_products': 2000 * 129 * 2,
+                      'blas_pixel_count_bounds': [pbound, nbound],
+                      'blas_AP_and_CI_exact_parity': True}))
 
 
 def run(args):
@@ -166,7 +207,8 @@ def run(args):
     counts = {'fitted_weight_vectors': 0, 'maps': 0, 'scores': 0,
               'pixel_cal_quantiles': 0, 'support_permutations': 0,
               'image_metric_groups': 0, 'bootstrap_groups': 0, 'kmeans_replays': 0,
-              'upstream_view_scores': 0}
+              'upstream_view_scores': 0, 'blas_int64_parity_resample_rows': 0}
+    max_float_count_bound = 0
     fit_id_set = set()
     for c in p['classes']:
         crows = [r for r in manifest if r['class_name'] == c]
@@ -289,7 +331,7 @@ def run(args):
         query = [r for r in manifest if r['class_name'] == c and r['role'] == 'query']
         assert len(query) == 24
         rrng = rng('bootstrap|' + c)
-        multiplicities = np.array([np.bincount(np.r_[rrng.choice(12, 12), 12 + rrng.choice(12, 12)], minlength=24) for _ in range(2000)], dtype=np.float64)
+        multiplicities = np.array([np.bincount(np.r_[rrng.choice(12, 12), 12 + rrng.choice(12, 12)], minlength=24) for _ in range(2000)], dtype=np.int64)
         for seed in p['seeds']:
             for arm in ARMS:
                 key = c, seed, arm
@@ -315,11 +357,15 @@ def run(args):
                 assert all(r['small_joint_hits'] == r['small_hits'] * int(r['decision']) for r in rows)
                 counts['image_metric_groups'] += 1
                 with np.load(args.evaluation / f'hist_{c}_{seed}_{arm}.npz') as h:
-                    positive, negative = h['positive'].astype(float), h['negative'].astype(float)
+                    float_multiplicities, positive, positive_bound = float_count_inputs(multiplicities, h['positive'])
+                    _, negative, negative_bound = float_count_inputs(multiplicities, h['negative'])
+                    assert positive_bound + negative_bound < 2 ** 53
+                    max_float_count_bound = max(max_float_count_bound, positive_bound + negative_bound)
+                    counts['blas_int64_parity_resample_rows'] += 4 * 2
                     values = np.empty(2000)
                     for offset in range(0, 2000, 50):
-                        values[offset:offset + 50] = histogram_ap(multiplicities[offset:offset + 50] @ positive,
-                                                                 multiplicities[offset:offset + 50] @ negative)
+                        values[offset:offset + 50] = histogram_ap(float_multiplicities[offset:offset + 50] @ positive,
+                                                                 float_multiplicities[offset:offset + 50] @ negative)
                     assert abs(float(histogram_ap(positive.sum(0), negative.sum(0))) - m['pixel_ap']) <= .001
                     boot[key] = values
                 counts['bootstrap_groups'] += 1
@@ -384,6 +430,12 @@ def run(args):
               'counts': counts, 'max_errors': max_errors, 'max_image_metric_error': max_metric_error,
               'elapsed_seconds': time.monotonic() - started, 'new_encoder_forwards': 0,
               'gt_decodes': 0,
+              'bootstrap_matmul': {'implementation': 'float64 BLAS, nonnegative integer exact-range proof',
+                                   'max_total_pixel_count_bound': max_float_count_bound,
+                                   'required_strict_bound': 2 ** 53,
+                                   'fixed_int64_parity_resamples_per_group': [0, 501, 999, 1999],
+                                   'previous_audit_script_sha256': '2c563d737659153160f1f3cf4d3e2c18193978711a3daafdc77c6d7ce731febe',
+                                   'change_reason': 'Explicit exact-range guard and fixed int64 parity for fast BLAS count products; no formula, draws, AP or CI changes.'},
               'limitations': ['No encoder or raw GT replay; pixel histograms retain producer provenance.',
                               'KMeans replay uses same sklearn implementation; assignments and centroid residuals independently inspected.',
                               'Native pixel calibration uses OpenCV bilinear vs producer PyTorch bilinear; Gaussian library shared.',
