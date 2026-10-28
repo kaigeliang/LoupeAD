@@ -68,7 +68,7 @@ primary alpha=.10；alpha=.05只作分辨率诊断。固定保守conformal规则
 ## 审核与复现产物
 
 - [主统计回执](run/results/summary.json)、[class/seed明细](run/results/cells.json)、[等校准数量对照](run/results/equal_calibration_control.json)、[旧指标复算](run/results/preflight.json)。
-- [事前独立协议/代码审核](source_review.json)与13项CPU测试通过；[事后独立组合数学审核](run/independent_audit.json)用stdlib+numpy的math.comb计算全部期望概率、500次部署、10000次bootstrap、区间及判决，12650项检查通过，最大差1.33e-15。独立代理审核不是人工科学验收，也未重跑encoder。
+- [事前独立协议/代码审核](source_review.json)与13项CPU测试通过；[事后独立组合数学审核](run/independent_audit.json)用stdlib+numpy的math.comb计算全部期望概率、500次部署、10000次bootstrap、区间及判决，12650项检查通过，最大差1.33e-15。独立代理审核不是人工科学验收，也未重跑encoder。完整本地CPU CI通过：154 passed、7 skipped（CUDA相关），资料/链接检查及既有保存分数审核通过；不代表新方法有效。
 - 原metadata导出保留于[输入回执](run/inputs/receipt.json)和压缩metadata；6240份原JSON的当前哈希已记录，旧逐文件字节连续性没有原始独立hash清单认证。新输出哈希见[files.json](run/results/files.json)。
 - 完整本地运行：`/Users/kaigeliang/course/y3/cv/outputs/budget_ranking_screen_20261028_v1/`。`results/calibration_orders.json`的300000个排列索引保留该路径及服务器副本，未入Git；冻结seed/算法可以重建，文件hash仍在回执中。其余便携输入、分数数组和统计已入`run/`。
 - 服务器原始导出与冻结源码：`/data/disk1/home/kgliang033/runs/budget_ranking_screen_20261028_v1/`；完整结果、图、执行日志及独立审核已同步至该专属目录，18个新增文件逐项SHA256一致；历史模型产物不覆盖。
