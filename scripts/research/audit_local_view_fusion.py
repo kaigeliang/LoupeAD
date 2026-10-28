@@ -1,0 +1,418 @@
+"""Independent CPU replay of frozen local-view pooling artifacts; no encoder calls.
+
+Covariances use explicit centered products, simplex weights use SLSQP, image
+AUROC uses pair comparisons and AP uses tied score groups.  Pixel bootstrap is
+recomputed from saved per-source histograms.  Optional GT checks are fixed,
+post-seal numerical audits, never parameter fitting or candidate selection.
+"""
+import argparse
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+for _key in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
+    os.environ[_key] = '2'
+import numpy as np
+from scipy.optimize import minimize
+
+ARMS = ['single', 'score_mean', 'map_mean', 'median', 'max', 'zmean',
+        'global_cov', 'global_image_cov', 'local_diag', 'local_cov',
+        'support_shuffle', 'view_shuffle']
+SIMPLE = ['score_mean', 'map_mean', 'median', 'max', 'zmean', 'global_cov',
+          'global_image_cov', 'local_diag']
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def rng(key):
+    return np.random.default_rng(int(hashlib.sha256(key.encode()).hexdigest()[:16], 16))
+
+
+def independent_weights(x, diagonal=False):
+    x = np.asarray(x, dtype=np.float64)
+    centered = x - x.mean(axis=0)
+    cov = centered.T @ centered / (len(x) - 1)
+    diag = np.diag(np.diag(cov))
+    ridge = max(np.trace(cov) / 4 * 1e-8, 1e-12)
+    mat = (diag if diagonal else (cov + diag) / 2) + ridge * np.eye(4)
+    scaled = mat / (np.trace(mat) / 4)
+    if diagonal:
+        u = 1 / np.diag(mat)
+        u /= u.sum()
+    else:
+        result = minimize(lambda u: u @ scaled @ u, np.ones(4) / 4,
+                          jac=lambda u: 2 * scaled @ u, method='SLSQP',
+                          bounds=[(0, 1)] * 4,
+                          constraints=[{'type': 'eq', 'fun': lambda u: u.sum() - 1,
+                                        'jac': lambda u: np.ones(4)}],
+                          options={'ftol': 1e-13, 'maxiter': 500})
+        if not result.success:
+            raise ValueError('INDEPENDENT_QP_FAILED: ' + result.message)
+        u = result.x
+    active = u > 1e-7
+    objective = u @ scaled @ u
+    grad = scaled @ u
+    residual = max(float(np.max(np.abs(grad[active] - objective))),
+                   float(max(0, np.max(objective - grad[~active]))) if (~active).any() else 0.)
+    if residual > 3e-6:
+        raise ValueError(('INDEPENDENT_KKT', residual))
+    return .125 + .5 * u, residual
+
+
+def image_score(grid, keep):
+    values = np.zeros(keep.size, np.float64)
+    values[keep.ravel()] = np.asarray(grid).ravel()[keep.ravel()]
+    n = max(1, int(keep.size * .01))
+    return float(np.partition(values, len(values) - n)[-n:].mean())
+
+
+def rank_metrics(y, s):
+    y = np.asarray(y, bool)
+    s = np.asarray(s, float)
+    pair = s[y, None] - s[~y][None, :]
+    auc = float(np.mean((pair > 0) + .5 * (pair == 0)))
+    total = y.sum()
+    ap = 0.
+    for value in np.unique(s):
+        new = y[s == value].sum()
+        if new:
+            ap += new / total * y[s >= value].mean()
+    return auc, float(ap)
+
+
+def histogram_ap(pos, neg):
+    pos = np.asarray(pos, np.float64)[..., ::-1]
+    neg = np.asarray(neg, np.float64)[..., ::-1]
+    tp = pos.cumsum(axis=-1)
+    seen = (pos + neg).cumsum(axis=-1)
+    precision = np.divide(tp, seen, out=np.zeros_like(tp), where=seen > 0)
+    return np.sum(precision * pos, axis=-1) / pos.sum(axis=-1)
+
+
+def render_cv(grid, hw):
+    import cv2
+    from scipy.ndimage import gaussian_filter
+    h, w = map(int, hw)
+    return gaussian_filter(cv2.resize(np.asarray(grid, np.float32), (w, h),
+                                     interpolation=cv2.INTER_LINEAR), sigma=4)
+
+
+def self_test():
+    w, residual = independent_weights(np.array([[1, 0, 0, 0], [-1, 0, 0, 0],
+                                               [0, 2, 0, 0], [0, -2, 0, 0],
+                                               [0, 0, 3, 0], [0, 0, -3, 0],
+                                               [0, 0, 0, 4], [0, 0, 0, -4]]), True)
+    assert np.isclose(w.sum(), 1) and w.min() >= .125
+    auc, ap = rank_metrics([0, 1, 0, 1], [0, 1, 1, 2])
+    assert auc == .875 and np.isclose(ap, 5 / 6)
+    assert np.isclose(histogram_ap([0, 1, 1], [1, 1, 0]), ap)
+    print(json.dumps({'status': 'SELF_TEST_PASS', 'analytic_weights': w.tolist(),
+                      'kkt': residual, 'tied_rank_auc': auc, 'tied_rank_ap': ap}))
+
+
+def run(args):
+    from sklearn.cluster import KMeans
+    started = time.monotonic()
+    p = read(args.protocol)
+    assert p['status'] == 'FROZEN'
+    ph = sha(args.protocol)
+    for folder, stage in [(args.cache, 'rebuild'), (args.scored, 'score'), (args.evaluation, 'evaluate')]:
+        e = read(folder / 'execution.json')
+        assert e['stage'] == stage and e['protocol_sha256'] == ph
+        assert e['script_sha256'] == p['runner_sha256']
+    cache_receipt = read(args.cache / 'receipt.json')
+    assert cache_receipt['status'] == 'CACHE_REBUILT' and cache_receipt['forwards'] == 1272
+    assert sha(args.cache / 'manifest.json') == cache_receipt['manifest_sha256']
+    manifest = read(args.cache / 'manifest.json')
+    assert len(manifest) == 224 and len({r['image'] for r in manifest}) == 224
+    source_root = Path(p['source_root'])
+    selection = read(source_root / 'research/outputs/p1_cpu_prep/selection_manifest.json')
+    wanted = {}
+    for c in p['classes']:
+        spec = selection['classes'][c]
+        ordered = sorted(spec['calibration'], key=lambda x: hashlib.sha256(x.encode()).hexdigest())
+        for role, paths in [('fit', ordered[:16]), ('cal', ordered[16:]),
+                            ('query', spec['queries']['normal'] + spec['queries']['anomaly'])]:
+            for path in paths:
+                wanted[path] = c, role
+    assert {r['image']: (r['class_name'], r['role']) for r in manifest} == wanted
+    old_scores = {(r['image'], r['seed'], r['rotation_k']): r['score']
+                  for r in read(source_root / p['old_scores']) if r['gamma'] == 1.}
+    seal = read(args.scored / 'seal.json')
+    assert seal['status'] == 'SCORES_SEALED_BEFORE_GT'
+    for name in ['parameters', 'scores', 'artifacts']:
+        assert sha(args.scored / (name + '.json')) == seal[name + '_sha256']
+    for r in manifest:
+        assert sha(args.cache / r['file']) == r['sha256']
+    for r in read(args.scored / 'artifacts.json'):
+        assert sha(args.scored / r['file']) == r['sha256']
+    er = read(args.evaluation / 'receipt.json')
+    assert er['status'] == 'EVALUATED' and er['score_seal_sha256'] == sha(args.scored / 'seal.json')
+    for name, digest in er['artifacts'].items():
+        assert sha(args.evaluation / name) == digest
+    scores = read(args.scored / 'scores.json')
+    score_index = {(r['image'], r['seed'], r['arm']): r for r in scores}
+    assert len(score_index) == len(scores) == 8064
+    params = read(args.scored / 'parameters.json')
+    max_errors = {'weights': 0., 'map': 0., 'score': 0., 'pixel_cal_q': 0., 'centroid': 0., 'kkt': 0., 'upstream_view_score': 0.}
+    counts = {'fitted_weight_vectors': 0, 'maps': 0, 'scores': 0,
+              'pixel_cal_quantiles': 0, 'support_permutations': 0,
+              'image_metric_groups': 0, 'bootstrap_groups': 0, 'kmeans_replays': 0,
+              'upstream_view_scores': 0}
+    fit_id_set = set()
+    for c in p['classes']:
+        crows = [r for r in manifest if r['class_name'] == c]
+        fit = [r for r in crows if r['role'] == 'fit']
+        assert len(fit) == 16 and params[c]['fit_sources'] == [r['image'] for r in fit]
+        fit_id_set.update(r['image'] for r in fit)
+        X, values, owners, image_values = [], [], [], []
+        for j, r in enumerate(fit):
+            with np.load(args.cache / r['file']) as z:
+                select = rng('sample|' + r['image']).choice(np.flatnonzero(z['keep']), 64, replace=False)
+                X.extend(z['features'][select].astype(float))
+                # Independent explicit token-major gathering avoids production transpose.
+                values.extend([z['views'].reshape(3, 4, -1)[:, :, ix] for ix in select])
+                owners.extend([j] * 64)
+                image_values.append([[image_score(v, z['keep']) for v in views] for views in z['views']])
+        X, values, owners = np.asarray(X), np.asarray(values), np.asarray(owners)
+        centers = np.asarray(params[c]['centers'])
+        replay_kmeans = KMeans(n_clusters=8, n_init=1, random_state=0,
+                              max_iter=100, algorithm='lloyd').fit(X)
+        assert np.allclose(centers, replay_kmeans.cluster_centers_, atol=1e-12, rtol=0)
+        counts['kmeans_replays'] += 1
+        distances = np.sum(X * X, axis=1)[:, None] + np.sum(centers * centers, axis=1)[None] - 2 * X @ centers.T
+        labels = np.argmin(distances, axis=1)
+        for k in range(8):
+            members = labels == k
+            expected = {'tokens': int(members.sum()), 'sources': int(len(np.unique(owners[members])))}
+            assert expected == params[c]['clusters'][k]
+            if members.any():
+                err = float(np.max(np.abs(X[members].mean(axis=0) - centers[k])))
+                max_errors['centroid'] = max(max_errors['centroid'], err)
+                # sklearn may stop by tolerance before an exact Lloyd fixed point.
+                # Record that residual rather than falsely rejecting its frozen output.
+        for si, seed in enumerate(p['seeds']):
+            par = params[c]['per_seed'][si]
+            generated = {}
+            generated['global_cov'], kkt = independent_weights(values[:, si])
+            max_errors['kkt'] = max(max_errors['kkt'], kkt)
+            generated['global_image_cov'], kkt = independent_weights(np.asarray(image_values)[:, si])
+            max_errors['kkt'] = max(max_errors['kkt'], kkt)
+            generated['local_cov'], generated['local_diag'] = [], []
+            for k in range(8):
+                info = params[c]['clusters'][k]
+                fallback = info['tokens'] < 32 or info['sources'] < 4
+                assert fallback == par['fallback'][k]
+                data = values[:, si] if fallback else values[labels == k, si]
+                for key, diagonal in [('local_cov', False), ('local_diag', True)]:
+                    w, kkt = independent_weights(data, diagonal)
+                    generated[key].append(w)
+                    max_errors['kkt'] = max(max_errors['kkt'], kkt)
+            for key in generated:
+                err = float(np.max(np.abs(np.asarray(generated[key]) - np.asarray(par[key]))))
+                max_errors['weights'] = max(max_errors['weights'], err)
+                assert err < 5e-6, (c, seed, key, err)
+                counts['fitted_weight_vectors'] += len(generated[key]) if key.startswith('local') else 1
+            assert np.allclose(par['median'], np.median(values[:, si], axis=0), atol=1e-12, rtol=0)
+            iqr = np.maximum(np.percentile(values[:, si], 75, axis=0) - np.percentile(values[:, si], 25, axis=0), 1e-8)
+            assert np.allclose(par['iqr'], iqr, atol=1e-12, rtol=0)
+        for r in crows:
+            with np.load(args.cache / r['file']) as z, np.load(args.scored / r['file']) as dest:
+                keep = z['keep'].astype(bool)
+                feat = z['features'].astype(float)
+                d = np.sum(feat * feat, axis=1)[:, None] + np.sum(centers * centers, axis=1)[None] - 2 * feat @ centers.T
+                cl = d.argmin(axis=1)
+                assert np.array_equal(cl, dest['cluster']) and np.array_equal(keep, dest['keep'])
+                ids = np.flatnonzero(keep)
+                perm = rng('shuffle|' + r['image']).permutation(len(ids))
+                for si, seed in enumerate(p['seeds']):
+                    par = params[c]['per_seed'][si]
+                    raw = z['views'][si].astype(float)
+                    for vi, grid in enumerate(raw):
+                        error = abs(image_score(grid, keep) - old_scores[r['image'], seed, vi])
+                        max_errors['upstream_view_score'] = max(max_errors['upstream_view_score'], error)
+                        assert error <= 2e-5
+                        counts['upstream_view_scores'] += 1
+                    w = np.asarray(par['local_cov'])[cl].T.reshape(raw.shape)
+                    wd = np.asarray(par['local_diag'])[cl].T.reshape(raw.shape)
+                    assert np.allclose(dest['weights'][si], w, atol=3e-8, rtol=0)
+                    shuffled = w.reshape(4, -1).copy()
+                    for position, source in zip(ids, ids[perm]):
+                        shuffled[:, position] = w.reshape(4, -1)[:, source]
+                    shuffled = shuffled.reshape(w.shape)
+                    counts['support_permutations'] += 1
+                    maps = {'single': raw[0], 'score_mean': raw[0], 'map_mean': sum(raw) / 4,
+                            'median': np.median(raw, axis=0), 'max': np.max(raw, axis=0),
+                            'zmean': np.maximum((raw - np.asarray(par['median'])[:, None, None]) / np.asarray(par['iqr'])[:, None, None], 0).mean(axis=0),
+                            'global_cov': sum(raw[v] * par['global_cov'][v] for v in range(4)),
+                            'global_image_cov': sum(raw[v] * par['global_image_cov'][v] for v in range(4)),
+                            'local_cov': sum(raw[v] * w[v] for v in range(4)),
+                            'local_diag': sum(raw[v] * wd[v] for v in range(4)),
+                            'support_shuffle': sum(raw[v] * shuffled[v] for v in range(4)),
+                            'view_shuffle': sum(raw[v] * w[(v - 1) % 4] for v in range(4))}
+                    for ai, arm in enumerate(ARMS):
+                        masked = np.where(keep, maps[arm], 0).astype(np.float32)
+                        error = float(np.max(np.abs(masked - dest['maps'][si, ai])))
+                        max_errors['map'] = max(max_errors['map'], error)
+                        assert error < 2e-7, ('MAP_REPLAY', r['image'], seed, arm, error)
+                        expected = np.mean([image_score(v, keep) for v in raw]) if arm == 'score_mean' else image_score(maps[arm], keep)
+                        actual = score_index[r['image'], seed, arm]
+                        error = abs(expected - actual['score'])
+                        max_errors['score'] = max(max_errors['score'], error)
+                        assert error < 1e-12
+                        if r['role'] == 'cal':
+                            q = float(np.quantile(render_cv(masked, z['original_hw']), .999))
+                            error = abs(q - actual['pixel_cal_q999'])
+                            max_errors['pixel_cal_q'] = max(max_errors['pixel_cal_q'], error)
+                            assert error < 3e-6, ('PIXEL_QUANTILE', error)
+                            counts['pixel_cal_quantiles'] += 1
+                        counts['maps'] += 1
+                        counts['scores'] += 1
+        print('AUDIT_MAPS', c, round(time.monotonic() - started, 1), flush=True)
+    # No query/calibration source was used to fit clustering or covariance.
+    assert not fit_id_set.intersection(r['image'] for r in manifest if r['role'] != 'fit')
+    metrics = read(args.evaluation / 'metrics.json')
+    summary = read(args.evaluation / 'summary.json')
+    decision_rows = read(args.evaluation / 'decisions.json')
+    di = {(r['image'], r['seed'], r['arm']): r for r in decision_rows}
+    boot = {}
+    max_metric_error = 0.
+    for c in p['classes']:
+        query = [r for r in manifest if r['class_name'] == c and r['role'] == 'query']
+        assert len(query) == 24
+        rrng = rng('bootstrap|' + c)
+        multiplicities = np.array([np.bincount(np.r_[rrng.choice(12, 12), 12 + rrng.choice(12, 12)], minlength=24) for _ in range(2000)], dtype=np.float64)
+        for seed in p['seeds']:
+            for arm in ARMS:
+                key = c, seed, arm
+                m = next(r for r in metrics if (r['class_name'], r['seed'], r['arm']) == key)
+                rows = [di[r['image'], seed, arm] for r in query]
+                y = np.asarray([r['label'] for r in rows], bool)
+                assert not y[:12].any() and y[12:].all()
+                s = np.asarray([score_index[r['image'], seed, arm]['score'] for r in query])
+                cal = [r for r in scores if r['class_name'] == c and r['seed'] == seed and r['arm'] == arm and r['role'] == 'cal']
+                threshold = max(r['score'] for r in cal)
+                pred = s > threshold
+                auc, ap = rank_metrics(y, s)
+                recomputed = {'image_auroc': auc, 'image_ap': ap, 'fpr': pred[~y].mean(), 'recall': pred[y].mean()}
+                for k, value in recomputed.items():
+                    error = abs(float(value) - m[k])
+                    max_metric_error = max(max_metric_error, error)
+                    assert error < 1e-12, (key, k, error)
+                assert all(r['decision'] == bool(v) and r['threshold'] == threshold for r, v in zip(rows, pred))
+                assert m['fp'] == int(pred[~y].sum()) and m['fn'] == int((~pred[y]).sum())
+                assert m['small_components'] == sum(r['small_components'] for r in rows)
+                assert m['small_hits'] == sum(r['small_hits'] for r in rows)
+                assert m['small_joint_hits'] == sum(r['small_joint_hits'] for r in rows)
+                assert all(r['small_joint_hits'] == r['small_hits'] * int(r['decision']) for r in rows)
+                counts['image_metric_groups'] += 1
+                with np.load(args.evaluation / f'hist_{c}_{seed}_{arm}.npz') as h:
+                    positive, negative = h['positive'].astype(float), h['negative'].astype(float)
+                    values = np.empty(2000)
+                    for offset in range(0, 2000, 50):
+                        values[offset:offset + 50] = histogram_ap(multiplicities[offset:offset + 50] @ positive,
+                                                                 multiplicities[offset:offset + 50] @ negative)
+                    assert abs(float(histogram_ap(positive.sum(0), negative.sum(0))) - m['pixel_ap']) <= .001
+                    boot[key] = values
+                counts['bootstrap_groups'] += 1
+        print('AUDIT_METRICS', c, round(time.monotonic() - started, 1), flush=True)
+    for arm in ARMS:
+        for key, actual in summary['macro'][arm].items():
+            values = [r for r in metrics if r['arm'] == arm]
+            if key == 'small_joint_rate':
+                den = sum(r['small_components'] for r in values)
+                expected = sum(r['small_joint_hits'] for r in values) / den if den else None
+            else:
+                expected = np.mean([r[key] for r in values])
+            assert actual is None and expected is None or abs(actual - expected) < 1e-12
+    bm = {a: np.mean([boot[c, s, a] for c in p['classes'] for s in p['seeds']], axis=0) for a in ARMS}
+    for arm, actual in summary['contrasts'].items():
+        delta = bm['local_cov'] - bm[arm]
+        assert np.allclose(np.quantile(delta, [.025, .975]), actual['ci95'], atol=1e-12, rtol=0)
+        if arm in SIMPLE:
+            assert np.allclose(np.quantile(delta, [.05 / 16, 1 - .05 / 16]), actual['simultaneous_ci95'], atol=1e-12, rtol=0)
+        assert abs(summary['macro']['local_cov']['pixel_ap'] - summary['macro'][arm]['pixel_ap'] - actual['delta']) < 1e-12
+    numeric = read(args.evaluation / 'numeric.json')
+    numerical_band = {a: float(np.mean([max(r['pixel_ap_histogram_delta'], r['pixel_ap_exact_subset_delta']) + r['bootstrap_ap_delta']
+                                       for r in numeric if r['arm'] == a])) for a in ARMS}
+    def classify(interval, band):
+        if interval[0] > band:
+            return 'SUPPORTED_CONDITIONAL_DEVELOPMENT'
+        if interval[1] < -band:
+            return 'NO_POSITIVE_EFFECT_SUPPORTED'
+        if interval[0] > 0 or interval[1] < 0:
+            return 'NUMERICALLY_UNCERTAIN'
+        return 'UNCERTAIN'
+    con = summary['contrasts']
+    dec = summary['decision']
+    for a, row in con.items():
+        band = numerical_band['local_cov'] + numerical_band[a]
+        assert abs(row['empirical_numerical_band'] - band) < 1e-12
+        if a in SIMPLE:
+            assert dec['strong_control_gain'][a] == classify(row['simultaneous_ci95'], band)
+    for field, arm in [('primary_gain', 'map_mean'), ('mechanism_global', 'global_cov'),
+                       ('mechanism_shuffle', 'support_shuffle')]:
+        assert dec[field] == classify(con[arm]['ci95'], con[arm]['empirical_numerical_band'])
+    expected_stop = con['map_mean']['delta'] < -con['map_mean']['empirical_numerical_band'] and (
+        con['global_cov']['delta'] < -con['global_cov']['empirical_numerical_band'] or
+        con['support_shuffle']['delta'] < -con['support_shuffle']['empirical_numerical_band'])
+    assert dec['fixed_version_stop'] == expected_stop
+    assert dec['baseline_replacement'] == 'NOT_ESTABLISHED_EXPOSED_FOUR_CLASS_PILOT'
+    best = max(SIMPLE, key=lambda a: summary['macro'][a]['pixel_ap'])
+    assert dec['strongest_simple_pixel_ap_arm'] == best
+    assert dec['priority_flag'] == (con[best]['delta'] >= .01 and sum(v > 0 for v in con[best]['seed_deltas']) >= 2)
+    for a in SIMPLE:
+        trade = dec['tradeoffs'][a]
+        for k in ['aupro_005', 'recall', 'fpr', 'small_joint_rate']:
+            expected = None if summary['macro'][a][k] is None else summary['macro']['local_cov'][k] - summary['macro'][a][k]
+            assert expected is None and trade[k] is None or abs(expected - trade[k]) < 1e-12
+        protection = (trade['aupro_005'] >= -.005 and trade['recall'] >= -1 / 48
+                      and trade['fpr'] <= 1 / 48 and (trade['small_joint_rate'] is None or trade['small_joint_rate'] >= -.02))
+        assert trade['practical_protection'] == protection
+    assert dec['replacement_candidate_screen'] == all(con[a]['delta'] > 0 and dec['tradeoffs'][a]['practical_protection'] for a in SIMPLE)
+    result = {'status': 'INDEPENDENT_CPU_AUDIT_PASS', 'protocol_sha256': ph,
+              'audit_script_sha256': sha(__file__), 'scoring_seal_sha256': sha(args.scored / 'seal.json'),
+              'evaluation_receipt_sha256': sha(args.evaluation / 'receipt.json'),
+              'counts': counts, 'max_errors': max_errors, 'max_image_metric_error': max_metric_error,
+              'elapsed_seconds': time.monotonic() - started, 'new_encoder_forwards': 0,
+              'gt_decodes': 0,
+              'limitations': ['No encoder or raw GT replay; pixel histograms retain producer provenance.',
+                              'KMeans replay uses same sklearn implementation; assignments and centroid residuals independently inspected.',
+                              'Native pixel calibration uses OpenCV bilinear vs producer PyTorch bilinear; Gaussian library shared.',
+                              'Conditional bootstrap formula independently replayed; does not establish independent confirmation.']}
+    with args.output.open('x') as f:
+        json.dump(result, f, indent=2, sort_keys=True, allow_nan=False)
+    print(json.dumps(result, sort_keys=True))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--self-test', action='store_true')
+    for name in ['protocol', 'cache', 'scored', 'evaluation', 'output']:
+        parser.add_argument('--' + name, type=Path)
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    if not all(getattr(args, name) for name in ['protocol', 'cache', 'scored', 'evaluation', 'output']):
+        parser.error('All five path arguments are required for artifact audit')
+    try:
+        run(args)
+    except Exception as exc:
+        if not args.output.exists():
+            with args.output.open('x') as f:
+                json.dump({'status': 'AUDIT_FAILED', 'error': f'{type(exc).__name__}: {exc}',
+                           'new_encoder_forwards': 0, 'audit_script_sha256': sha(__file__)}, f, indent=2)
+        raise
+
+
+if __name__ == '__main__':
+    main()
