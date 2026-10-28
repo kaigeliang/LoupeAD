@@ -122,12 +122,86 @@ def float_count_inputs(multiplicities, histogram):
     return mf, hf, exact_integer_upper_bound
 
 
-def render_cv(grid, hw):
-    import cv2
+def render_independent(grid, hw):
+    """Float64 separable half-pixel bilinear, independent of torch/OpenCV."""
     from scipy.ndimage import gaussian_filter
-    h, w = map(int, hw)
-    return gaussian_filter(cv2.resize(np.asarray(grid, np.float32), (w, h),
-                                     interpolation=cv2.INTER_LINEAR), sigma=4)
+    source = np.asarray(grid, dtype=np.float64)
+    ih, iw = source.shape
+    oh, ow = map(int, hw)
+    assert min(ih, iw, oh, ow) > 0 and np.isfinite(source).all()
+    y = np.clip((np.arange(oh, dtype=np.float64) + .5) * (ih / oh) - .5, 0, ih - 1)
+    x = np.clip((np.arange(ow, dtype=np.float64) + .5) * (iw / ow) - .5, 0, iw - 1)
+    y0, x0 = np.floor(y).astype(int), np.floor(x).astype(int)
+    y1, x1 = np.minimum(y0 + 1, ih - 1), np.minimum(x0 + 1, iw - 1)
+    wy, wx = y - y0, x - x0
+    horizontal = source[:, x0] * (1 - wx) + source[:, x1] * wx
+    interpolated = horizontal[y0] * (1 - wy[:, None]) + horizontal[y1] * wy[:, None]
+    return gaussian_filter(interpolated, sigma=4)
+
+
+def interpolation_roundoff_bound(grid):
+    """Input-derived float32-versus-float64 rendering sensitivity bound.
+
+    Assume IEEE round-to-nearest, finite input/no overflow, CPU half-pixel
+    bilinear and the shared positive, normalized scipy Gaussian kernel.  Five
+    float32 rounding operations cover scale/source-coordinate construction;
+    the global neighbor differences give the bilinear coordinate Lipschitz
+    constants.  Sixteen operations conservatively cover bilinear value work,
+    float32 output and the two Gaussian axis-output roundings.  Gaussian
+    smoothing is an L-infinity contraction.  A quantile is also 1-Lipschitz in
+    L-infinity, so this pixel bound applies to the saved .999 quantile.  The
+    subnormal allowance covers underflow.  This is a numerical implementation
+    check, not a tolerance on scientific effect sizes or on calibrated labels.
+    """
+    source = np.asarray(grid, np.float64)
+    assert source.ndim == 2 and np.isfinite(source).all()
+    ih, iw = source.shape
+    unit = np.finfo(np.float32).eps / 2
+    gamma = lambda n: n * unit / (1 - n * unit)
+    gy = float(np.max(np.abs(np.diff(source, axis=0)))) if ih > 1 else 0.
+    gx = float(np.max(np.abs(np.diff(source, axis=1)))) if iw > 1 else 0.
+    magnitude = float(np.max(np.abs(source)))
+    coordinate = gamma(5) * ((ih + 1) * gy + (iw + 1) * gx)
+    arithmetic = gamma(16) * magnitude
+    underflow = 16 * float(np.nextafter(np.float32(0), np.float32(1)))
+    return {'bound': coordinate + arithmetic + underflow,
+            'coordinate_roundoff': coordinate, 'arithmetic_roundoff': arithmetic,
+            'underflow_allowance': underflow, 'gradient_y': gy,
+            'gradient_x': gx, 'scale': magnitude}
+
+
+def render_producer_float32(grid, hw):
+    """Exact producer-path replay only; separate from independent interpolation."""
+    import torch
+    from scipy.ndimage import gaussian_filter
+    value = torch.from_numpy(np.asarray(grid, np.float32).copy())[None, None]
+    return gaussian_filter(torch.nn.functional.interpolate(
+        value, size=tuple(map(int, hw)), mode='bilinear', align_corners=False)[0, 0].numpy(), sigma=4)
+
+
+def interpolation_self_test():
+    """Synthetic-only cross-library boundary check; torch is an optional dep."""
+    import torch
+    from scipy.ndimage import gaussian_filter
+    torch.set_num_threads(2)
+    random = np.random.default_rng(326)
+    results = []
+    for source_shape, output_shape in [((2, 3), (31, 47)), ((32, 47), (1500, 1000)),
+                                       ((1, 5), (7, 41)), ((53, 32), (640, 1000)),
+                                       ((4, 4), (4, 4)), ((7, 9), (3, 5))]:
+        for scale in [.001, 1., 100.]:
+            grid = (random.random(source_shape) * scale).astype(np.float32)
+            reference = render_independent(grid, output_shape)
+            rendered = render_producer_float32(grid, output_shape)
+            bound = interpolation_roundoff_bound(grid)
+            error = float(np.max(np.abs(reference - rendered.astype(float))))
+            quantile_error = abs(float(np.quantile(reference, .999)) - float(np.quantile(rendered, .999)))
+            assert error <= bound['bound'] and quantile_error <= error + 8 * np.finfo(np.float64).eps * max(1, float(np.max(np.abs(reference))))
+            results.append({'source_shape': source_shape, 'output_shape': output_shape,
+                            'scale': scale, 'pixel_linf': error, 'quantile_error': quantile_error,
+                            'bound': bound['bound'], 'error_bound_ratio': error / bound['bound']})
+    print(json.dumps({'status': 'INTERPOLATION_SYNTHETIC_PASS', 'cases': results,
+                      'new_encoder_forwards': 0, 'gt_decodes': 0}))
 
 
 def self_test():
@@ -151,6 +225,9 @@ def self_test():
     floating_ap = histogram_ap(mf @ pf, mf @ nf)
     assert np.array_equal(integer_ap, floating_ap)
     assert np.array_equal(np.quantile(integer_ap, [.025, .975]), np.quantile(floating_ap, [.025, .975]))
+    constant = np.full((3, 5), .25, dtype=np.float32)
+    assert np.allclose(render_independent(constant, (11, 17)), .25, atol=1e-15, rtol=0)
+    assert interpolation_roundoff_bound(constant)['coordinate_roundoff'] == 0
     print(json.dumps({'status': 'SELF_TEST_PASS', 'analytic_weights': w.tolist(),
                       'kkt': residual, 'tied_rank_auc': auc, 'tied_rank_ap': ap,
                       'blas_integer_parity_resamples': 2000,
@@ -161,6 +238,8 @@ def self_test():
 
 def run(args):
     from sklearn.cluster import KMeans
+    import torch
+    torch.set_num_threads(2)
     started = time.monotonic()
     p = read(args.protocol)
     assert p['status'] == 'FROZEN'
@@ -209,6 +288,11 @@ def run(args):
               'image_metric_groups': 0, 'bootstrap_groups': 0, 'kmeans_replays': 0,
               'upstream_view_scores': 0, 'blas_int64_parity_resample_rows': 0}
     max_float_count_bound = 0
+    max_quantile_bound_ratio = 0.
+    max_quantile_bound = 0.
+    max_pixel_interpolation_linf = 0.
+    max_producer_quantile_error = 0.
+    quantile_diagnostics = []
     fit_id_set = set()
     for c in p['classes']:
         crows = [r for r in manifest if r['class_name'] == c]
@@ -311,10 +395,30 @@ def run(args):
                         max_errors['score'] = max(max_errors['score'], error)
                         assert error < 1e-12
                         if r['role'] == 'cal':
-                            q = float(np.quantile(render_cv(masked, z['original_hw']), .999))
+                            audit_grid = dest['maps'][si, ai]
+                            independent = render_independent(audit_grid, z['original_hw'])
+                            producer_replay = render_producer_float32(audit_grid, z['original_hw'])
+                            q = float(np.quantile(independent, .999))
+                            producer_q = float(np.quantile(producer_replay, .999))
+                            producer_error = abs(producer_q - actual['pixel_cal_q999'])
+                            assert producer_error == 0, ('PRODUCER_CAL_QUANTILE_REPLAY', r['image'], seed, arm, producer_error)
+                            max_producer_quantile_error = max(max_producer_quantile_error, producer_error)
                             error = abs(q - actual['pixel_cal_q999'])
                             max_errors['pixel_cal_q'] = max(max_errors['pixel_cal_q'], error)
-                            assert error < 3e-6, ('PIXEL_QUANTILE', error)
+                            bound = interpolation_roundoff_bound(audit_grid)
+                            pixel_linf = float(np.max(np.abs(independent - producer_replay.astype(float))))
+                            assert pixel_linf <= bound['bound'], ('PIXEL_INTERPOLATION_ROUNDOFF_BOUND', r['image'], seed, arm, pixel_linf, bound)
+                            quantile_float64_allowance = 8 * np.finfo(np.float64).eps * max(1, bound['scale'])
+                            assert error <= pixel_linf + quantile_float64_allowance, ('QUANTILE_LIPSCHITZ', error, pixel_linf)
+                            max_pixel_interpolation_linf = max(max_pixel_interpolation_linf, pixel_linf)
+                            assert error <= bound['bound'], ('PIXEL_QUANTILE_ROUNDOFF_BOUND', r['image'], seed, arm, error, bound)
+                            ratio = error / bound['bound']
+                            max_quantile_bound_ratio = max(max_quantile_bound_ratio, ratio)
+                            max_quantile_bound = max(max_quantile_bound, bound['bound'])
+                            quantile_diagnostics.append({'image': r['image'], 'seed': seed, 'arm': arm,
+                                                         'difference': error, 'pixel_linf': pixel_linf,
+                                                         'producer_quantile_replay_error': producer_error,
+                                                         'error_bound_ratio': ratio, **bound})
                             counts['pixel_cal_quantiles'] += 1
                         counts['maps'] += 1
                         counts['scores'] += 1
@@ -430,6 +534,18 @@ def run(args):
               'counts': counts, 'max_errors': max_errors, 'max_image_metric_error': max_metric_error,
               'elapsed_seconds': time.monotonic() - started, 'new_encoder_forwards': 0,
               'gt_decodes': 0,
+              'pixel_calibration_audit': {
+                  'implementation': 'independent float64 separable half-pixel bilinear + shared scipy Gaussian',
+                  'criterion': 'quantile difference <= gamma5*((H+1)*max_neighbor_y+(W+1)*max_neighbor_x)+gamma16*maxabs+16*float32_min_subnormal; gamma_n=n*u/(1-n*u),u=eps32/2',
+                  'maximum_input_derived_bound': max_quantile_bound,
+                  'maximum_error_bound_ratio': max_quantile_bound_ratio,
+                  'maximum_pixel_interpolation_linf': max_pixel_interpolation_linf,
+                  'maximum_producer_quantile_replay_error': max_producer_quantile_error,
+                  'additional_checks': 'Every saved calibration q replays exactly via producer float32 path; independent pixel L-infinity error <= analytic bound; quantile error <= actual pixel L-infinity error plus8eps64*max(1,inputscale).',
+                  'largest_ratio_cases': sorted(quantile_diagnostics, key=lambda x: x['error_bound_ratio'], reverse=True)[:12],
+                  'previous_failed_audit_sha256': '3d8a79c0be03b57d2e3cf43de85efc8a4532ecc7473be0e6edd92166c8a61514',
+                  'previous_failure': 'audit01: capsules Normal/184.JPG seed43 zmean, OpenCV-vs-torch .999 quantile difference 3.4527778627335692e-6 exceeded fixed3e-6. Failed output preserved.',
+                  'change_reason': 'Fixed absolute cross-library tolerance ignored score scale and coordinate-gradient roundoff. Replace with independently derived per-input sensitivity bound, validated on18 synthetic shape/scale cases. No production map, fit, threshold, scientific gate or result changed.'},
               'bootstrap_matmul': {'implementation': 'float64 BLAS, nonnegative integer exact-range proof',
                                    'max_total_pixel_count_bound': max_float_count_bound,
                                    'required_strict_bound': 2 ** 53,
@@ -438,7 +554,7 @@ def run(args):
                                    'change_reason': 'Explicit exact-range guard and fixed int64 parity for fast BLAS count products; no formula, draws, AP or CI changes.'},
               'limitations': ['No encoder or raw GT replay; pixel histograms retain producer provenance.',
                               'KMeans replay uses same sklearn implementation; assignments and centroid residuals independently inspected.',
-                              'Native pixel calibration uses OpenCV bilinear vs producer PyTorch bilinear; Gaussian library shared.',
+                              'Native pixel calibration uses independent float64 half-pixel bilinear vs producer PyTorch float32; Gaussian library shared and finite-rounding assumptions explicitly bounded.',
                               'Conditional bootstrap formula independently replayed; does not establish independent confirmation.']}
     with args.output.open('x') as f:
         json.dump(result, f, indent=2, sort_keys=True, allow_nan=False)
@@ -448,11 +564,15 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--self-test', action='store_true')
+    parser.add_argument('--interpolation-self-test', action='store_true')
     for name in ['protocol', 'cache', 'scored', 'evaluation', 'output']:
         parser.add_argument('--' + name, type=Path)
     args = parser.parse_args()
     if args.self_test:
         self_test()
+        return
+    if args.interpolation_self_test:
+        interpolation_self_test()
         return
     if not all(getattr(args, name) for name in ['protocol', 'cache', 'scored', 'evaluation', 'output']):
         parser.error('All five path arguments are required for artifact audit')
