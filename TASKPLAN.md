@@ -8,6 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 强基线残余错误探索 / 本线程，独立复核 | PREPARING：固定map_mean/global_cov，检查局部命中与报警脱节、reference稳定性、复核错误富集及cal留一敏感性；CPU only / 零新前向 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md)；25%主复核预算，margin/random强对照；诊断不是方法收益，不自动扩GPU |
 | 局部多视图融合 / 本线程，独立复核 | COMPLETE / UNCERTAIN：PixelAP较均值+0.0633pp、较全局−0.0421pp；局部机制未确认、不替换baseline；1272新前向，独立复算PASS | [唯一入口](research/outputs/local_view_fusion_v1/README.md)；原fixed_version_stop=false保留；当前不扩参/不扩GPU；四类历史development，完整强对照与失败审核记录保留 |
 | 响应标定与稳健读出 / 本线程，独立复核 | COMPLETE / EXPLORATORY_REPLAY：主读出修正约10%，探针replay增量−1.10%；3744+48估计、独立复算通过、零新前向 | [唯一入口](research/outputs/probe_calibration_v1/README.md)；raw_huber简单读出改善约14%但相对中位数仅约2%；保留为强对照，当前探针/能量方案不扩GPU，不改旧判定 |
 | 探针方向性CPU诊断 / 本线程，独立复核 | COMPLETE：零新前向/零拟合；独立复算通过，跨算子probe劣于zero参考，未发现大幅结构分层收益 | [既有唯一入口](research/outputs/probe_confirmation_v1/README.md)；事后探索；原INCONCLUSIVE保持，当前方案不扩GPU/不启动阶段B |
