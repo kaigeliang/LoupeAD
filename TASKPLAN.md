@@ -8,7 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 局部多视图融合 / 本线程，独立复核 | CACHE_INSUFFICIENT / PROTOCOL_REVIEW：需1272次前向重建，尚未启动 | [唯一入口](research/outputs/local_view_fusion_v1/README.md)；研究增量、机制与替换baseline分开；四类历史development，固定强对照 |
+| 局部多视图融合 / 本线程，独立复核 | COMPLETE / UNCERTAIN：PixelAP较均值+0.0633pp、较全局−0.0421pp；局部机制未确认、不替换baseline；1272新前向，独立复算PASS | [唯一入口](research/outputs/local_view_fusion_v1/README.md)；原fixed_version_stop=false保留；当前不扩参/不扩GPU；四类历史development，完整强对照与失败审核记录保留 |
 | 响应标定与稳健读出 / 本线程，独立复核 | COMPLETE / EXPLORATORY_REPLAY：主读出修正约10%，探针replay增量−1.10%；3744+48估计、独立复算通过、零新前向 | [唯一入口](research/outputs/probe_calibration_v1/README.md)；raw_huber简单读出改善约14%但相对中位数仅约2%；保留为强对照，当前探针/能量方案不扩GPU，不改旧判定 |
 | 探针方向性CPU诊断 / 本线程，独立复核 | COMPLETE：零新前向/零拟合；独立复算通过，跨算子probe劣于zero参考，未发现大幅结构分层收益 | [既有唯一入口](research/outputs/probe_confirmation_v1/README.md)；事后探索；原INCONCLUSIVE保持，当前方案不扩GPU/不启动阶段B |
 | Capsules 新来源固定模型确认 / 本线程，独立复核 | COMPLETE / INCONCLUSIVE：16新来源、72固定状态，578新增/3978累计；跨算子−0.0105%，CI跨0；零重拟合 | [唯一入口](research/outputs/probe_confirmation_v1/README.md)；研究增量未确认，baseline替换未评估；不启动阶段B；18432预测及原始编辑独立复算通过，GPU已释放 |

@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 局部四视图融合 | 1272次新前向/12臂；PixelAP较热图均值+0.0633pp但CI跨0，略低于全局加权；位置对照未支持局部增量，独立CPU复算通过，研究UNCERTAIN、不替换baseline | [结果、冻结协议与审核](local_view_fusion_v1/README.md) |
 | 响应标定与稳健读出 | CPU 2×2×3臂完整回放；主simple读出修正约10%，probe额外收益未建立；raw_huber简单读出约14%修复但强参考增量小；独立全量复算通过 | [结果与冻结协议](probe_calibration_v1/README.md) |
 | Capsules新来源确认 | 16新来源/72固定模型，578新增/3978累计前向；跨算子−0.0105%且CI跨0，同算子+0.9251%亦未确认；CPU方向诊断发现跨算子劣于zero参考，原INCONCLUSIVE保持，baseline替换未评估 | [结果与冻结合同](probe_confirmation_v1/README.md) |
 | 探针分组交叉拟合 | 0新encoder；96已暴露来源的nested分组CV及独立复算通过；同算子宏平均+0.0808%、跨算子−0.5555%；类别异质，探索标记非有效性确认，baseline替换未评估 | [结果与冻结合同](probe_refit_v1/README.md) |
