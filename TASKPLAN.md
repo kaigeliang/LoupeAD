@@ -8,6 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 探针方向性CPU诊断 / 本线程，独立复核 | PREPARING：零新前向/零拟合；固定目标尺度、控制量分布偏移及四结构分层分析 | [既有唯一入口](research/outputs/probe_confirmation_v1/README.md)；事后探索，不改原判定、不自动阶段B |
 | Capsules 新来源固定模型确认 / 本线程，独立复核 | COMPLETE / INCONCLUSIVE：16新来源、72固定状态，578新增/3978累计；跨算子−0.0105%，CI跨0；零重拟合 | [唯一入口](research/outputs/probe_confirmation_v1/README.md)；研究增量未确认，baseline替换未评估；不启动阶段B；18432预测及原始编辑独立复算通过，GPU已释放 |
 | 探针分组交叉拟合 / 本线程，独立复核 | COMPLETE：0新encoder；独立复算82944预测通过；主同算子+0.0808%、跨算子−0.5555%，仅探索线索 | [唯一入口](research/outputs/probe_refit_v1/README.md)；开发重分析，旧INCONCLUSIVE保留，baseline替换未评估 |
 | 局部探针跨算子预测 / 本线程，独立agent复核 | COMPLETE / INCONCLUSIVE：3400前向、96来源完成、GPU已释放；独立协议/数值/措辞复核通过，MAE改善点估计0.618%但CI跨0 | [唯一入口](research/outputs/probe_transfer_v1/README.md)；[PR #31](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/31)待合入dev；原INCONCLUSIVE保留；设置CPU审核发现fit来源敏感、同算子增益仍小，优先重设计拟合稳定性；baseline替换未评估，不自动GPU扩展 |

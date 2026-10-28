@@ -35,3 +35,7 @@
 独立审核：`scripts/research/audit_probe_confirmation.py --repo FROZEN_SOURCE --run NEW_RUN --prior OLD_TRANSFER_RUN --refit OLD_REFIT_RUN --data RAW_DATA --output FRESH_AUDIT_JSON`，CPU-only，不导入生产分析模块或调用encoder。
 
 完整运行根：`kliang-server:/data/disk1/home/kgliang033/runs/probe_confirmation_v1_20261028/`。`source/`保存冻结运行源码，`run/`保存全部原始数组、编辑描述、模型、预测、预算和回执。仓库保存compact JSON/ledger及小型固定读出预测NPZ；原始query/parity maps NPZ在服务器，完整身份见[artifacts](run/inference/artifacts.json)，没有删除。旧transfer/refit根分别为同服务器`runs/probe_transfer_v1_20261028/run`和`runs/probe_refit_v1_20261028/run`。
+
+## 已授权的方向性CPU诊断
+
+用户于本轮结果讨论后授权检查收益为何小且方向不对称；当前准备执行[固定分析计划](direction_diagnostic/plan.json)。复用旧24来源OOF和新16来源的保存预测，新增encoder=0、拟合=0。检查目标尺度及无新增拟合参考、23控制量训练经验范围、四个结构量按旧96锚点中位数分层。原新来源结果现已被观察，后续诊断均属post-hoc探索，不再作为独立确认；不训练分流器、不挑阈值、不删除困难样本、不自动阶段B。
