@@ -1,0 +1,115 @@
+{
+  "version": "budget-ranking-screen-v1",
+  "status_at_freeze": "NOT_RUN",
+  "date": "2026-10-28",
+  "question": "Does charging target-normal calibration samples change the operating TPR ordering of frozen AD K4 and AC K0, at comparable empirically acceptable false-positive rates?",
+  "authorization": "User requested one bounded small screening experiment and frozen stop rules; no expansion or automatic CVPR follow-up.",
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "methods": {
+    "AD": {
+      "config": "ad_common448_k4_s{seed}",
+      "K": 4
+    },
+    "AC": {
+      "config": "ac_common448",
+      "K": 0
+    }
+  },
+  "budgets": [
+    20,
+    40,
+    60
+  ],
+  "free_calibration": 100,
+  "primary_alpha": 0.1,
+  "diagnostic_alpha": 0.05,
+  "inputs": {
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "research/outputs/course_p1p2/metrics_by_class.json": "53c2d4869b0f02a927b880a3006284d78281accb6813b2848a623efe513a3f22",
+    "research/course/protocol.json": "440a147db2604f0bd9a88a956db01bdebf27f9b2316ddb48da865c959fff4e26",
+    "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+    "research/outputs/course_p1p2/duplicate_audit.json": "5e088331d56e049b8a2d3d20a8438f64acffe783d00a2f948d979824794fd794",
+    "research/outputs/course_p1p2/execution/ad_common448_complete.json": "0953d7cfddea8a3da4aaaf5a72ce1d4055c7ca3cd3ae4eef05a46189396cfa6a",
+    "research/outputs/course_p1p2/execution/ac_common448_complete.json": "ff00ffa725cbd155b2398ffc0efc4f5ce7cd759957dd51c179103c8a7d20f66b"
+  },
+  "budget_semantics": "Target-category normal image identities only: B=K+n, disjoint reference/calibration/test IDs. Free-cal comparator is AD4+100=104 vs AC0+100=100, not budget matched. Different methods have different legal image sets of equal count; paired shared calibration pool and prefixes, not identical B-image set. Normal collection/screening pool100 is available to the research evaluator, but each simulated pipeline uses only its selected n rows; repeated simulations do not create extra independent datasets.",
+  "prior_supervision": "AD DINOv2 pretrained backbone; AC CLIP backbone plus official MVTec-supervised anomaly prompt checkpoint. Neither total pretraining cost nor auxiliary supervision is matched. Existing six classes/960 test images are development, not new confirmation.",
+  "scoring": "Reuse sealed common448 official-adapter image scores and exact original K4 reference identities; no new scoring, weights, prompts, maps or GPU. AC global image score is preserved, not local-map top score. AUROC invariant to threshold/subsampling is a checksum/diagnostic, never a budget-induced ranking result.",
+  "data_access": "Read archived prediction metadata and manifest image labels; no pixel GT or source test image reads. Export raw metadata hashes and compare reconstructed historical AUROC/FPR/recall/threshold against pinned baseline metrics before analysis.",
+  "calibration": {
+    "deterministic": "p=(1+count(cal_score>=query_score))/(n+1); alarm iff p<=alpha. Equivalent rank ceil((n+1)(1-alpha)), threshold +infinity when rank>n, strict score>threshold. Decimal rank computed with integer arithmetic for alpha1/10 or1/20.",
+    "smoothed": "Sensitivity only: p=(count(cal>query)+U*(count(cal==query)+1))/(n+1), U uniform[0,1]. Report exact expected alarm probability clip((alpha*(n+1)-g)/(e+1),0,1); not proposed deployment method. Integrate over calibration subsets via joint hypergeometric counts, including ties.",
+    "estimand": "For each test source image, integrate exactly over all size-n subsets of the same frozen100-normal pool. Deterministic integration uses hypergeom CDF for #>=; smoothed integrates #> and #= plus U. No Monte Carlo error in primary mean metrics.",
+    "repeats": 500,
+    "random_seed": 20261028,
+    "sampling": "One permutation of sorted100 calibration IDs per class/repeat, shared across all AD seeds/methods/budgets; nested n prefixes. Sampled actual deployment summaries measure variability and reversal stability only; no pseudo-independent repeats."
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261029,
+    "unit": "Within each of six fixed classes, independently resample normal and anomaly test IMAGE IDs with replacement; same indices across all reference seeds, methods, budgets, alpha and readouts. Average AD seeds first, then equal class macro. AC duplicated seed slots never add independent observations.",
+    "conditional": "CI conditions on original100 calibration pool and three AD reference sets; excludes new calibration-population, reference-population, acquisition-group and new-category uncertainty. Repeated calibration subsets are integrated, not bootstrap sample units.",
+    "simultaneous": "Eight primary TPR differences AD-AC: four regimes x two readouts. Bonferroni percentile intervals at 1-.05/8=.99375 each (quantiles .003125,.996875). Shared draws across all eight. Per-cell/descriptive CIs not promotion evidence."
+  },
+  "gates": {
+    "engineering": "All source hashes/identities, role/count separation, score finiteness and historical metric parity tolerance1e-10; exact integration vs exhaustive toy tests and independent observed-output audit.",
+    "min_normal_test_per_class": 50,
+    "min_anomaly_test_per_class": 100,
+    "min_calibration_pool": 100,
+    "min_tpr_gap": 0.03,
+    "max_macro_fpr": 0.12,
+    "max_class_fpr": 0.2,
+    "max_macro_fpr_gap": 0.02,
+    "risk_scope": "These are empirical SCREEN tolerances, not distribution-free certification. For each qualifying regime/readout both methods must satisfy caps and macro FPR difference<=2pp. Report Wilson intervals/test count and calibration deployment FPR quantiles; do not call all-zero bootstrap a certified zero risk. Wilson applies only to integer FP counts from the first actual deterministic calibration draw; integrated/smoothed rates use descriptive conditional source-image bootstrap intervals.",
+    "min_reversal_budgets": 2,
+    "min_supporting_classes": 4,
+    "min_supporting_reference_seeds": 2,
+    "min_deployment_reversal_fraction": 0.8,
+    "promotion": "Free-cal and at least2 fixed budgets have acceptable empirical risk, absolute macro TPR gap>=3pp, simultaneous CI excludes0, and opposite AD-AC signs. Each of those regimes has >=4/6 class and>=2/3 reference seed gaps agreeing with its macro sign. >=80% of500 paired deployment draws reverse old sign at each qualifying budget. Same at least2 budgets also meet all point/risk/CI/class/seed/draw rules in smoothed expectation sensitivity. Output ELIGIBLE_FOR_INDEPENDENT_CONFIRMATION_ONLY, not CVPR_GO. Deterministic/smoothed free-cal signs must agree, and the new signs must agree at every common qualifying budget.",
+    "stop_priority": [
+      "Engineering failure -> INVALID_STOP",
+      "Insufficient input support -> INCONCLUSIVE_STOP",
+      "If deterministic and smoothed free-cal signs disagree -> INCONCLUSIVE_STOP",
+      "Full deterministic and smoothed reversal gates -> ELIGIBLE_FOR_INDEPENDENT_CONFIRMATION_ONLY",
+      "Full deterministic reversal gates but smoothed not preserved -> DISCRETIZATION_SENSITIVE_STOP (not proof of a sole causal mechanism)",
+      "If free-cal risk/ranking/directional support established in both readouts and at least2 budgets have risk support and simultaneous CI excludes an opposite >=3pp gap in both readouts -> NO_STABLE_REVERSAL_STOP Strict exclusion: old positive requires new CI lower > -.03; old negative requires new CI upper < .03; equality does not exclude.",
+      "Otherwise INCONCLUSIVE_STOP"
+    ],
+    "no_adaptation": "No test-label tuning; no method/seed/class selection, alpha substitution, K search, sign selection, post-result gate edits or automatic expansion. alpha.05 diagnostics cannot rescue primary. Empirical points are not equal-population-FPR guarantees."
+  },
+  "controls": {
+    "equal_calibration_n": "At each B additionally give AC n=B-4 to match AD calibration count: cost AC B-4 vs AD B. Diagnostic isolates accounting of four reference images from general small-n sensitivity; cannot rescue primary.",
+    "negative_control": "AUROC unchanged across budgets; n100 subset integration equals all100 deterministic predictions; average AC result invariant to duplicating seed slots."
+  },
+  "compute": {
+    "new_gpu_forwards": 0,
+    "training_updates": 0,
+    "max_cpu_wall_seconds": 1800,
+    "analysis_runs": 1,
+    "metadata_files_expected": 6240,
+    "inputs_max_bytes": 20000000
+  },
+  "limitations": [
+    "Only two frozen operating pipelines, one K, six previously exposed classes and clean conditions; no universal method ranking or K* law.",
+    "Budget equality is target-normal COUNT, not identical IDs or total pretraining information.",
+    "Conditional test-image bootstrap does not establish new-domain or new-calibration-population generalization.",
+    "No full conformal/resampling detector implemented in this screening; would be mandatory for a later method claim.",
+    "No raw-map/encoder rerun; historical numerical agreement is not new independent model reproduction."
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2606.31600",
+    "https://arxiv.org/html/2402.16388v4"
+  ]
+}
