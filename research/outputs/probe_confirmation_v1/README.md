@@ -36,6 +36,27 @@
 
 完整运行根：`kliang-server:/data/disk1/home/kgliang033/runs/probe_confirmation_v1_20261028/`。`source/`保存冻结运行源码，`run/`保存全部原始数组、编辑描述、模型、预测、预算和回执。仓库保存compact JSON/ledger及小型固定读出预测NPZ；原始query/parity maps NPZ在服务器，完整身份见[artifacts](run/inference/artifacts.json)，没有删除。旧transfer/refit根分别为同服务器`runs/probe_transfer_v1_20261028/run`和`runs/probe_refit_v1_20261028/run`。
 
-## 已授权的方向性CPU诊断
+## 方向性CPU诊断：增益为何小
 
-用户于本轮结果讨论后授权检查收益为何小且方向不对称；当前准备执行[固定分析计划](direction_diagnostic/plan.json)。复用旧24来源OOF和新16来源的保存预测，新增encoder=0、拟合=0。检查目标尺度及无新增拟合参考、23控制量训练经验范围、四个结构量按旧96锚点中位数分层。原新来源结果现已被观察，后续诊断均属post-hoc探索，不再作为独立确认；不训练分流器、不挑阈值、不删除困难样本、不自动阶段B。
+**完成；零新增encoder、零拟合，累计仍3978次。** [分析计划](direction_diagnostic/plan.json)在这轮诊断计算前固定，但两批结果均已被观察，所有发现属于post-hoc探索，不能重新包装为独立确认。旧24来源仅用原OOF预测，新16来源用全部固定状态，先计算绝对误差再按来源等权汇总。[实现复核](direction_diagnostic/review.json)、[结果](direction_diagnostic/run/results.json)、[160条来源明细](direction_diagnostic/run/source_losses.jsonl)、[执行回执](direction_diagnostic/run/receipt.json)与[独立复算](direction_diagnostic/run/independent_audit.json)齐备。
+
+| 训练→评价算子 | 旧24来源OOF改善 | 新16来源改善 |
+|---|---:|---:|
+| shift→shift | +3.399% | +2.592% |
+| shift→flip | +1.925% | +1.540% |
+| flip→flip | +1.506% | +0.0004% |
+| flip→shift | +0.331% | −1.735% |
+
+这里的百分比都是相对simple读出的MAE下降，不是检测AUROC/AP的百分点。新数据同算子总体增量对应raw MAE从0.012219降至0.012106（仅0.000113）；尚无实际缺陷检测收益证据。
+
+**更重要的参考检查：** 始终预测“编辑响应变化=0”的zero-reference，在新来源跨算子汇总MAE为0.014005，当前probe为0.015503，反而高10.694%；旧OOF亦高12.364%。问题主要在flip→shift：新probe误差0.014935，zero为0.008984，高66.24%。zero是本轮新增的事后诊断参考，不是已确认新方法，也不是输出所有图正常的异常检测器；原确认协议及INCONCLUSIVE不改写。原训练目标均值参考同样已完整报告，它不是MAE最优常数。
+
+**目标尺度线索：** 新来源shift/flip的平均绝对目标响应分别为0.008984/0.019026，相差2.12倍；旧来源为0.008435/0.018796，相差2.23倍。方向差异与这种跨算子尺度差相容，但未通过干预证明尺度或截距失配就是原因。当前固定readout的跨算子适配问题，比单纯要求更低的显著性门槛更值得诊断。
+
+**分布与结构检查：** 23个控制量的训练1%–99%经验区间越界率，旧各方向约4.05%–4.34%，新约4.16%–4.55%，没有明显整体跃升；这只是边际描述，不能排除联合分布变化或模型不适配。四个结构量固定为clean ROI均值、灰度纹理std、平均梯度、整图keep占比，全部按旧96个唯一锚点中位数分层，未搜索阈值。新来源全部32个分层单元中，效应范围−3.71%到+3.40%；没有出现明显的大幅收益区间。flip→shift的8个分层全部为负。分层可能共享来源，不是互斥独立人群；少数分层正值不改变主判定。
+
+**本轮建议：** 当前收益偏小且未可靠确认，不值得继续扩大现有raw-delta固定ridge方案以追求CVPR性能主张。保留shift训练方向的小幅一致增量与目标尺度不对称，作为有边界的研究线索；若以后保留探针概念，需另立“跨算子响应标定是否改善迁移”的可证伪假说，并保留zero/强简单参考。该建议不授权新增拟合或GPU，本次按计划到此结束。可将现有对照和失败边界纳入P3分析，但不替代实际检测与定位要求。
+
+独立审核覆盖160个来源条目、96次原训练状态检查、64个旧/新分层及3517个数值，最大误差4.86e−16，输入未变；2项来源权重回归测试通过。生产分析约0.161秒（CPU，不含加载环境），审核同样零encoder/零拟合。
+
+复现：`python scripts/research/analyze_probe_direction.py --repo SOURCE --output FRESH_RUN`；独立审核：`python scripts/research/audit_probe_direction.py --repo SOURCE --run RUN --output FRESH_RECEIPT`。远端根`kliang-server:/data/disk1/home/kgliang033/runs/probe_direction_diagnostic_v1_20261028/`，固定源码版本`40be6fe`。这轮结束，不追加分层、选择器或再训练。
