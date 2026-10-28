@@ -8,7 +8,8 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| Terra 固定锚点局部结构 / 当前聊天 | FROZEN / READY_TO_RUN：查重和合成自测通过，复用271图特征、0新前向；尚无检测结果 | 分支 `research/terra-phase-response`；[唯一入口](research/outputs/anchor_neighborhood_screen_v1/README.md)，仅kliang-server；相位方案失败后的独立候选 |
+| Terra 正常协方差旋转汇总 / 当前聊天 | FROZEN / READY_TO_RUN：查重、672组四视角精确旧分数复放和合成QP自测通过；0新前向，尚无检测结果 | 分支 `research/terra-phase-response`；[唯一入口](research/outputs/rotation_covariance_pool_v1/README.md)，仅kliang-server，固定normal-only权重，失败不扫参 |
+| Terra 固定锚点局部结构 / 当前聊天 | COMPLETE / SCREEN_CRITERIA_NOT_MET：0新前向，独立复算通过；AUC90.97% vs TTA92.36%，FP5/FN12.33 vs6.67/9.33，停止固定局部结构方案 | 分支 `research/terra-phase-response`；[唯一入口](research/outputs/anchor_neighborhood_screen_v1/README.md)，仅kliang-server；相位方案失败后的独立候选 |
 | Terra 配对相位响应 / 当前聊天 | COMPLETE / SCREEN_CRITERIA_NOT_MET：1084前向完成，独立保存结果复算通过；AUC87.56% vs TTA92.36%，总错误18.33 vs16，停止固定配对相位方案 | 分支 `research/terra-phase-response`；[唯一入口](research/outputs/phase_response_screen_v1/README.md)，仅kliang-server；失败停当前固定方案、保留记录后换独立机制 |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |

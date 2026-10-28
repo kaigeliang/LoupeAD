@@ -1,0 +1,81 @@
+{
+  "schema": "normal-only-rotation-covariance-pool-v1",
+  "status": "FROZEN",
+  "script_sha256": "38406b0bdab85db93a23dbd1d13ee0f7e21574315ccc7125266c6fc13f0433bc",
+  "wall_seconds_cap": 180,
+  "resource": {
+    "host": "kliang-server",
+    "user": "kgliang033",
+    "cpu_threads_at_most": 2,
+    "model_forwards": 0,
+    "training_updates": 0,
+    "external_wall_cap_seconds": 180
+  },
+  "sources": {
+    "normal_protocol": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_cpu_20261027_v1/normal_protocol.json",
+      "sha256": "5967c1ce6058564e358574a57155484777ebe0bd734e27a80f31c0dcbab0d671"
+    },
+    "tta_scores": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/runs/attempt01/scores.json",
+      "sha256": "05e9fadac087dce85594b9116355df0f5533ec0373e925c2f7a2e52a1b219317"
+    },
+    "view_scores": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/runs/attempt01/view_scores.json",
+      "sha256": "b730f82822d94ac117678bbe07d2fae0d511b7b1a1cb03dfc8506ec252cfe270"
+    }
+  },
+  "primary_candidate": "covariance",
+  "baseline": "uniformmean",
+  "controls": [
+    "diagvariance",
+    "cyclicweights",
+    "uniformz"
+  ],
+  "screen_decision": {
+    "supported_if": "ranking_path OR utility_path, all clauses within selected path; engineering checks must pass",
+    "ranking_path": {
+      "auroc_gain_vs_tta_min": 0.002,
+      "ap_loss_vs_tta_max": 0.002,
+      "auroc_gain_vs_best_control_min": 0.001,
+      "fp_increase_per48_max": 1,
+      "fn_increase_per48_max": 1,
+      "reference_seeds_with_positive_auroc_gain_min": 2
+    },
+    "utility_path": {
+      "total_fp_fn_reduction_vs_tta_min": 1,
+      "fp_increase_per48_max": 0.5,
+      "fn_increase_per48_max": 0.5,
+      "total_error_reduction_vs_best_control_min": 0.5,
+      "auroc_loss_vs_tta_max": 0.002,
+      "reference_seeds_with_lower_total_error_min": 2
+    },
+    "interpretation": "Fixed development screen, not publication threshold or independent confirmation. No all-class/all-metric requirement. Failure stops this paired-phase-response/max-fusion version without tuning."
+  },
+  "eligibility": "historically exposed VisA four classes, 48 normal +48 anomaly query images; 3 reference seeds reuse them. Extra 128 calibration normals split16fit/16cal per class. No GT mask files read. Metadata labels qualify roles only; no anomaly labels in fitting or parameter selection; performance after score seal.",
+  "formula": {
+    "covariance": "sample covariance of 16normal fit four-score vectors, ddof1",
+    "ridge": "max(trace(covariance)/4*1e-8,1e-12)",
+    "regularized": ".5*covariance+.5*diag(covariance)+ridge*I",
+    "optimization": "u minimizes uT Sigma u with u>=0,sum(u)=1, enumerate all15 nonempty subsets sortedlex, solve stationarypoints and choose minimumobjective, first exacttie wins",
+    "weights": "w=.125*ones(4)+.5*u; sum1,each>=.125; fixed raw score weightedmean",
+    "diagvariance": "same procedure with diag(covariance)+ridgeI",
+    "cyclicweights": "np.roll(w,1) then raw weightedmean",
+    "uniformz": "mean_v((score_v-fit_median_v)/fit_IQR_v)",
+    "uniformmean": "sum view0,1,2,3 /4; exactbitwise replay previousTTA",
+    "threshold": "eacharm ownnormal-cal16 max, strict greater"
+  },
+  "scientific_scope": "Normal variance minimization is established, not a novelty claim. Reduced normal variance alone does not prove detection. No labels in covariance/weight fitting; historical query remains development; no localized or independent confirmation claims.",
+  "engineering_checks": {
+    "raw_groups_exact": 672,
+    "scores_exact": 3360,
+    "metrics_exact": 60,
+    "transitions_exact": 384,
+    "exact_mean_replays": 672,
+    "KKT_absolute_tolerance": 1e-10,
+    "model_forwards": 0,
+    "images_read": 0,
+    "gt_masks_read": 0
+  },
+  "failure_policy": "If both frozen paths fail, stop this fixed covariance pooling without weight/shrinkage sweeps. Preserve allcontrols; do not retrospectively promote a control as innovation."
+}
