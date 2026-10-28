@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "traceback": "Traceback (most recent call last):\n  File \"/data/disk1/home/kgliang033/runs/probe_calibration_v1_20261028/audit_probe_calibration.py\", line 241, in <module>\n    try:r=audit(a.repo,a.run,progress)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/disk1/home/kgliang033/runs/probe_calibration_v1_20261028/audit_probe_calibration.py\", line 140, in audit\n    splits=read(base/'probe_refit_v1/run/splits.json')['capsules'];oldcfg=read(base/'probe_refit_v1/protocol.json')\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/disk1/home/kgliang033/runs/probe_calibration_v1_20261028/audit_probe_calibration.py\", line 16, in read\n    def read(p):return json.loads(Path(p).read_text())\n                                  ^^^^^^^^^^^^^^^^^^^\n  File \"/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/data/disk1/home/kgliang033/runs/probe_calibration_v1_20261028/source/research/outputs/probe_refit_v1/protocol.json'\n",
+  "auditor_sha256": "16a49620f00e028f7ac5e09504b8c30bddf501257ece116e7548c72652e2953f",
+  "audit_encoder_forwards": 0,
+  "audit_seconds": 0.038082665065303445,
+  "audit_cost": {
+    "readout_fit_attempts": 0,
+    "reference_estimates": 0
+  }
+}
