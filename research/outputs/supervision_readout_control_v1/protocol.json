@@ -1,0 +1,108 @@
+{
+  "status": "FROZEN_BEFORE_CONTROLLED_FITS",
+  "source_sha256": "aad43ec48ce83c797927a606d6784a5ff021f9774900a8bc09defe4f1e2f711d",
+  "input_sha256": {
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/cached_information_probe_v1/rows.json": "0fccf3cc5123e0d1948b7d5399ee2f16bf8d96bdbe4e7aaf8c24a6daf20e4bc7",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/defect_evidence_location_v1/corrected/rows.json.gz": "4bca0946931a992f2073c7d46b8d1033ca1ce02f4033b4157f6ece380c6ece49",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/request.json.gz": "61cc46766547c33b35c6c74a51be0eae7fbb642c0c34274dc842cf85803fd9bb",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/run/scores.npz": "c04e8b6e7612bc9c8d9313e9198c25755e6a71fc94e5e15f0d0d4811c0b77d65",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/run/split_audit.json": "cae57a7c84531679241dcd22d13feab22935aa20ced06bbd16f9f5db4630de7d",
+    "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/latent_information_probe_repaired_v1/run/receipt.json": "aa33eca5f3eaa4e3d412d53f8df4ccb7d9c05e2b47245e4a1ddd180fa767d087",
+    "/Users/kaigeliang/course/y3/cv/outputs/latent_information_probe_repaired_v1_20261027/matched/vectors.npz": "72550b7642f816ccbed41d0cd0395162185944eb605b93ae60b5da4cfdc56d3b"
+  },
+  "split_plan_sha256": "96904c1389bb6b2765dae83b99242c5f2e0294a11aa22aa58ad9bbc5227bbb70",
+  "runtime": {
+    "numpy": "2.4.6",
+    "sklearn": "1.8.0"
+  },
+  "supervision": [
+    "IMAGE",
+    "POINT_GT",
+    "SHAM_0",
+    "SHAM_1",
+    "SHAM_2"
+  ],
+  "representation_names": [
+    "SCALAR",
+    "STANDARD",
+    "BLOCK",
+    "PCA16"
+  ],
+  "arms": [
+    "IMAGE__SCALAR",
+    "IMAGE__STANDARD",
+    "IMAGE__BLOCK",
+    "IMAGE__PCA16",
+    "POINT_GT__SCALAR",
+    "POINT_GT__STANDARD",
+    "POINT_GT__BLOCK",
+    "POINT_GT__PCA16",
+    "SHAM_0__SCALAR",
+    "SHAM_0__STANDARD",
+    "SHAM_0__BLOCK",
+    "SHAM_0__PCA16",
+    "SHAM_1__SCALAR",
+    "SHAM_1__STANDARD",
+    "SHAM_1__BLOCK",
+    "SHAM_1__PCA16",
+    "SHAM_2__SCALAR",
+    "SHAM_2__STANDARD",
+    "SHAM_2__BLOCK",
+    "SHAM_2__PCA16"
+  ],
+  "fits": 220,
+  "primary_contrasts": {
+    "point_vs_image_standard": {
+      "POINT_GT__STANDARD": 1,
+      "IMAGE__STANDARD": -1
+    },
+    "point_vs_sham_standard": {
+      "POINT_GT__STANDARD": 1,
+      "SHAM_0__STANDARD": -0.3333333333333333,
+      "SHAM_1__STANDARD": -0.3333333333333333,
+      "SHAM_2__STANDARD": -0.3333333333333333
+    },
+    "block_vs_standard_image": {
+      "IMAGE__BLOCK": 1,
+      "IMAGE__STANDARD": -1
+    },
+    "pca_vs_block_image": {
+      "IMAGE__PCA16": 1,
+      "IMAGE__BLOCK": -1
+    },
+    "point_vs_image_block": {
+      "POINT_GT__BLOCK": 1,
+      "IMAGE__BLOCK": -1
+    },
+    "point_vs_image_pca": {
+      "POINT_GT__PCA16": 1,
+      "IMAGE__PCA16": -1
+    }
+  },
+  "sample_budget": "Exactly same source/test original IDs WITHIN each fixed split across all arms,11520 total rows and12 seed/condition observations per original. Historical GROUP5 has768 training originals; LOCO760-810. Cross-regime source composition/budget is not identical; primary treatment comparisons are within-regime. All original class/image-label weights held fixed; no GT filtering or class-prior rebalancing after relabeling.",
+  "label_proxy": "IMAGE original image label. POINT_GT: selected peak in any GT component ->1, otherwise0, SOURCE training only. It is a point proxy, not proof patch/receptive field is normal when outside GT.",
+  "sham": "Three prespecified SHA-order cyclic derangements of whole12-label patterns among source anomalous originals within class. All normal-image labels0. Preserves POINT_GT positives per class/seed/condition and total positive weight; no new random seeds selected by performance.",
+  "representations": {
+    "SCALAR": "2 train-standardized scalar columns HF,d.",
+    "STANDARD": "SCALAR plus384 train-channel-standardized unit residuals; historical anchor.",
+    "BLOCK": "Same386 dimensions/information as STANDARD, divide directional columns by sqrt384. Equivalent stronger L2 penalty for direction, holds scalar scaling unchanged.",
+    "PCA16": "Source-only PCA16 on standardized directions, full SVD, each source component standardized then /sqrt16. SCALAR unchanged. Equal aggregate direction variance to BLOCK; spectral truncation and information loss confound pure dimension interpretation."
+  },
+  "learner": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "tol": 1e-06,
+    "max_iter": 3000
+  },
+  "evaluation": "Image labels remain original for all tests. Primary small-v-normal AUC on identical within-GROUP5-fold pairs in BOTH regimes,72-cell macro. Also all-image AUC,pAUC05,small-GT and outside-small subgroups,old test-normal rank95 oracle FP/FN diagnostic. No target GT in transformation or inference.",
+  "bootstrap": "1000 paired source-original resamples stratified class/image-label; reused across seeds/conditions and both regimes. Conditional on fitted models, no retraining uncertainty; primary all-small within-fold contrasts only. Gap reduction cannot qualify without LOCO gain.",
+  "interpretation": "Factorial diagnostic, not normal-only method or confirmation. Specific point assignment needs comparison to SAME-count sham; positive count/prior shifts otherwise confounded. Do not declare fraction of causal degradation explained. Do not select hyperparameters, classifier or threshold from these outcomes.",
+  "resources": {
+    "CPU_threads": 2,
+    "GPU_calls": 0,
+    "encoder_calls": 0,
+    "wall_limit_seconds": 1800
+  },
+  "safeguards": "Stop on nonconvergence or original IMAGE SCALAR/STANDARD prediction mismatch>1e-10. Save scaler/PCA/coef/intercept and verify logits independently. No automatic parameter retry.",
+  "authorization": "User authorized fixed-budget CPU fitting on cached features; no GPU."
+}

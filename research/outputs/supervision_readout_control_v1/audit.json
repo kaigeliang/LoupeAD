@@ -1,0 +1,57 @@
+{
+  "status": "PASS_SAME_AUTHOR_SAVED_MODEL_AND_SECOND_FORMULA_AUDIT",
+  "source_sha256": "b682992f40fe75ecb9dd23b6ca65fa04a1f12dcc48eeb7156cf090fe5e475b1e",
+  "protocol_sha256": "48af500ee8a16e066443e180e4a0ef1400a3684313f0596ebf4b9e57ee803f62",
+  "run_receipt_sha256": "bac834faea3ce66d50cd6457a9835c90ac0328da6541e494c25a34121e921dda",
+  "model_prediction_checks": 460800,
+  "max_saved_model_error": 1.887379141862766e-15,
+  "source_moment_max_error": 0.0,
+  "fixed_weight_checks": 44,
+  "metric_rows": 8640,
+  "metric_checks": 86400,
+  "max_metric_error": 2.220446049250313e-16,
+  "aggregation_checks": 8400,
+  "contrasts": [
+    {
+      "name": "point_vs_image_standard",
+      "GROUP5_delta_pp": -4.364758508349354,
+      "LOCO_delta_pp": -4.610699000143626,
+      "gap_reduction_pp": -0.24594049179427202
+    },
+    {
+      "name": "point_vs_sham_standard",
+      "GROUP5_delta_pp": -0.3249490556013812,
+      "LOCO_delta_pp": 1.7162785625167043,
+      "gap_reduction_pp": 2.0412276181180857
+    },
+    {
+      "name": "block_vs_standard_image",
+      "GROUP5_delta_pp": 1.2820029295791513,
+      "LOCO_delta_pp": 4.986091826197936,
+      "gap_reduction_pp": 3.7040888966187846
+    },
+    {
+      "name": "pca_vs_block_image",
+      "GROUP5_delta_pp": -0.2943331481352396,
+      "LOCO_delta_pp": 0.4171827138060191,
+      "gap_reduction_pp": 0.7115158619412587
+    },
+    {
+      "name": "point_vs_image_block",
+      "GROUP5_delta_pp": -2.95281549454226,
+      "LOCO_delta_pp": -3.9263547855199254,
+      "gap_reduction_pp": -0.9735392909776652
+    },
+    {
+      "name": "point_vs_image_pca",
+      "GROUP5_delta_pp": -2.3056628761776055,
+      "LOCO_delta_pp": -2.83069125063814,
+      "gap_reduction_pp": -0.5250283744605344
+    }
+  ],
+  "metric_scope": "within_AUC/pooled_AUC follow the named positive cohort. AUROC,pAUROC05 and all FP/FN/hit fields always refer to full-cell image evaluation and are repeated across subgroup records.",
+  "model_fits": 0,
+  "GPU_calls": 0,
+  "wall_seconds": 3.34213775023818,
+  "limitation": "Same-author independent formulas; no independent model refit, bootstrap reimplementation, source near-duplicate certification, or confirmation data."
+}

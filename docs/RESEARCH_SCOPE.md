@@ -844,9 +844,9 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 |---|---|---|
 | 1. 同类/跨类差距有多少来自评价和局部监督？ | COMPLETE_CPU：保存scores的fold内/GT选点分解已完成，见下文。GT只作诊断，不选择部署候选；真实GT内部anchor与场景近重复审计未运行 | 排除fold概率混合为主解释；GT外承载60.41%的方向差距，小GT内仍退化。选点与跨类读出均需关注，监督错配的因果比例未识别 |
 | 2. 残差不稳定来自query选点还是正常参照？ | COMPLETE_CPU：11520固定query×3原K4库，34560匹配、108完整库审核完成。严格距离+HF匹配91对；见下文参考敏感性结果 | 距离波动几乎无区分力，方向稳定性仅弱且类别相反；与跨类退化相关较弱，未建立主要成因或报警规则，不因该结果直接扩训练 |
-| 3. 目标正常变化建模是否有净收益？ | 在前两项支持后，另冻一个正常条件化假设；对照原SCALAR、同容量/同尺度的简单读出、单纯距离/密度或既有PCA，并用错误/打乱正常条件作机制控制。若重训用于归因，固定一次并保存scaler、系数和分项logit，不扫参 | 必须改善未见类的排序及低FPR表现，同时披露新增/挽救small FN；仅缩小域距离、提升normal一致性或降低FP均不够 |
+| 3. 局部监督与高维读出设置，哪个解释力更强？ | COMPLETE_CPU：5标签×4读出×11划分，220次固定拟合；每个划分同样本/权重，含3个等正例数量sham；完整模型保存并复核，见下文 | 保持维度和信息不变的方向块缩放使跨类差距4.9208→1.2167pp；POINT_GT重标反而退化。优先关注尺度/有效正则化，尚未建立超出强标量基线的小缺陷保护收益 |
 
-当前保存了scores、split与迭代数，没有训练后scaler/分类器系数；无法从这些文件直接恢复每个通道的判别贡献。第1项保存预测诊断现已完成；第2项固定位置跨库匹配及参考敏感性分析也已完成，详见下文；与第1项保存预测切片分开记录。若必须用GT内部anchor，明确标作位置oracle诊断且新增编码另定，不混入部署候选。修复后的结果全部仍来自旧VisA六类development；未来选择好机制后才固定跨数据集/未暴露类别验证，MVTec课程基线本身不能代替新方法迁移验证。
+此前运行仅保存scores、split与迭代数，没有训练后scaler/分类器系数；下述新受控拟合现已保存全部变换、系数与分项logit统计，旧文件本身仍不能恢复这些量。第1项保存预测诊断现已完成；第2项固定位置跨库匹配及参考敏感性分析也已完成，详见下文；与第1项保存预测切片分开记录。若必须用GT内部anchor，明确标作位置oracle诊断且新增编码另定，不混入部署候选。修复后的结果全部仍来自旧VisA六类development；未来选择好机制后才固定跨数据集/未暴露类别验证，MVTec课程基线本身不能代替新方法迁移验证。
 
 **保存预测的fold与选点分解（2026-10-27，OUR_EXPERIMENT / VERIFIED arithmetic）。** 按用户要求仅分析已有预测，没有模型拟合、推理、特征匹配或GPU。新[分析器](../scripts/research/analyze_saved_probe_ranking.py)读取正确坐标重测的scores与split，以`class/seed/condition/image`连接修正GT位置记录，并逐条核对request中的`peak_xy`，不按数组顺序直接拼接，不读取失效旧DIRECTION标签。输入哈希在分析前后不变；[回执](../research/outputs/latent_ranking_diagnosis_v1/receipt.json)记录11520观察、960原图、31104指标行、23328项二公式检查（最大误差0）、12096项旧AUC及分区重构检查；[汇总复核](../research/outputs/latent_ranking_diagnosis_v1/aggregation_audit.json)追加5652项CSV/旧oracle决策重构。均为同作者数值交叉检查，不冒充独立审稿或未暴露数据确认。
 
@@ -881,7 +881,7 @@ python -B scripts/research/export_context_normal_features.py --stage plan \
 
 **监督问题量化到这里为止。** 全部7200个异常观察中2184次（30.33%）最高点在GT外，涉及315/600张异常原图。按原split核对训练输入：GROUP5每折异常训练输入的29.74%–31.30%、LOCO的26.70%–32.55%属于GT外点，仍被赋予整图异常标签；[训练构成](../research/outputs/latent_ranking_diagnosis_v1/training_peak_composition.csv)保留逐折/类数字。它们是局部监督可能错配的候选，不能称为已认证的错误标签。此分析没有重训或构造匹配监督对照，故**无法识别监督错配贡献多少，更不能推断把这30%删掉就会修好迁移**；训练样本难度、类别/缺陷类型、正常参考、特征尺度和模型容量仍混杂。
 
-**后续取舍。** 暂不做fold概率校准修补，也不把大规模训练或再调阈值作为下一步。保留两个待区分问题：一是局部训练监督与真实缺陷证据是否一致，二是点已落在小缺陷内时，正常参考/类别变化为何使方向读出失效。在不训练、不编码的范围内，下一个有辨别力的检查仍是固定query位置/向量、K4和容量，仅更换既有正常参考库，比较小GT内、GT外异常及正常误报热点的参考敏感性；此检查随后按用户授权完成，结果见下文，不假定不稳定就是误报。局部监督的因果验证仍需要另冻一次受控拟合对照，不能由数据切片替代。全部仍为旧六类development；冻结NO_GO与既有失败版本不改判。
+**后续取舍。** 暂不做fold概率校准修补，也不把大规模训练或再调阈值作为下一步。保留两个待区分问题：一是局部训练监督与真实缺陷证据是否一致，二是点已落在小缺陷内时，正常参考/类别变化为何使方向读出失效。在不训练、不编码的范围内，下一个有辨别力的检查仍是固定query位置/向量、K4和容量，仅更换既有正常参考库，比较小GT内、GT外异常及正常误报热点的参考敏感性；此检查随后按用户授权完成，结果见下文，不假定不稳定就是误报。局部监督与读出设置的受控拟合已随后按用户授权单独冻结并完成，见下文；不由数据切片替代。全部仍为旧六类development；冻结NO_GO与既有失败版本不改判。
 
 复现本次主分析（输出须为不存在的新路径）：
 
@@ -916,6 +916,46 @@ uv run --with numpy==2.4.6 python scripts/research/analyze_saved_probe_ranking.p
 
 ```sh
 uv run --with numpy==2.4.6 python scripts/research/analyze_reference_sensitivity.py --repo . --protocol research/outputs/fixed_query_reference_sensitivity_v1/protocol.json --matched research/outputs/fixed_query_reference_sensitivity_v1/verified_match --old-matched /absolute/repaired/matched --output /absolute/fresh-reference-analysis
+```
+
+**局部监督与高维读出受控拟合（2026-10-28，OUR_EXPERIMENT / VERIFIED arithmetic）。** [协议](../research/outputs/supervision_readout_control_v1/protocol.json)与[划分](../research/outputs/supervision_readout_control_v1/split_plan.json)先冻结，随后仅复用修复坐标后的11520行特征（960原图，每图12个seed×condition观察）。在每个既定划分内，所有臂使用完全相同的训练ID、行数与原类别/图像标签平衡权重，不删除GT外样本、不随重标再平衡。GROUP5每折768训练原图，LOCO为760–810；这是逐划分等预算的干预比较，不能声称两种迁移协议的训练预算完全相等。11项目标GT变异检查确认测试GT不影响训练标签或权重。
+
+五种监督为原图标签IMAGE、源训练最高点是否落在任一GT内的POINT_GT，以及三个事前固定SHAM。SHAM在源类异常原图之间整体错排12个点标签，保持每类/seed/condition的正例数量和总正例权重，正常图仍为0。POINT_GT只是**点标签代理**：点在GT外不等于整个局部特征及其感受野没有缺陷，不能把它当作认证patch标签。测试仍统一评价图像异常，不以目标GT拟合或调参。
+
+四种读出均使用源训练统计、固定C=1的L2 logistic regression：SCALAR为标准化HF与距离；STANDARD再加入逐通道标准化的384维残差方向；BLOCK保持同386维、同信息，将方向块除以√384，使总训练方差384→1；PCA16在源方向上做固定16维PCA，按源成分标准差归一化再除以4，连同标量共18维、方向总方差1。BLOCK等价于在原标准化坐标中把方向系数的L2惩罚提高384倍，因此识别的是**块尺度/有效正则化的作用**，不是纯维数效应。PCA16保留约32.40%–34.34%方向方差，同时改变容量、谱选择和信息，不能单独归因为降维。
+
+[执行回执](../research/outputs/supervision_readout_control_v1/run/receipt.json)：220次拟合全部收敛，最大188迭代，约19.91秒、2 CPU线程、0 encoder/GPU调用。IMAGE的SCALAR/STANDARD在GROUP5及LOCO均精确重现历史预测（最大误差0）。主指标为同fold内small-v-normal配对AUC，按72个class×seed×condition单元等权宏平均；不混用先前pooled AUC。
+
+| 原图标签下的读出 | GROUP5 small AUC | LOCO small AUC | 同类−跨类（pp） |
+|---|---:|---:|---:|
+| SCALAR（2维） | 95.8428% | 95.8067% | 0.0361 |
+| STANDARD（386维） | 95.6941% | 90.7733% | 4.9208 |
+| BLOCK（同386维、方向块缩放） | 96.9761% | 95.7594% | 1.2167 |
+| PCA16（18维） | 96.6817% | 96.1766% | 0.5051 |
+
+**主要定位结果。** 不改变标签、维数或信息，BLOCK使LOCO提高4.9861pp、GROUP5提高1.2820pp，差距缩小3.7041pp，即该固定干预消除了观察差距的75.27%。这不是所有跨类退化的因果占比，也不能归纳为纯容量问题。预定1000次配对原图bootstrap的LOCO增益95%区间为[3.9188,6.1237]pp，差距缩小区间[2.8012,4.6158]pp；这些区间仅条件于当前训练模型和旧开发数据，未包含重训不确定性、也不是独立确认。小GT内部LOCO也从92.8236%升至97.7122%，说明改善不只发生在GT外错选点。LOCO方向分项logit标准差均值4.3295→1.4136，但标量项也随重新拟合改变，不能说所有样本都由方向支配。
+
+POINT_GT在STANDARD下使LOCO从90.7733%降至86.1626%（−4.6107pp，条件区间[−6.2184,−2.9723]pp），GROUP5也下降4.3648pp；在BLOCK/PCA16下分别再降3.9264/2.8307pp。POINT_GT仍比三个SHAM的AUC均值高1.7163pp（LOCO条件区间[0.1238,3.4527]pp），说明正确点归属包含一些信息，**但这种源标签替换没有修复图像报警迁移**。它改变了训练目标，且点代理存在感受野错配；不能推出“局部监督无用”，也不能量化监督错配的真实因果比例。
+
+PCA16相对BLOCK的LOCO增量仅0.4172pp（条件区间[0.0037,0.8684]pp），GROUP5下降0.2943pp。BLOCK其实仍比SCALAR低0.0473pp；PCA16只高0.3699pp，未预定PCA16对SCALAR的bootstrap对比，不追加结果驱动的显著性检验。缩小同类/跨类差距可以主要来自恢复强简单基线，不能自动解释为新增缺陷信息。
+
+**保护关口仍未通过。** 下表统一使用测试正常95%经验rank的严格大于阈值，属于oracle诊断，不是部署阈值；四臂均192次FP。新增/挽救均相对RAW_HF（617次small FN），次数是原图×seed×condition重复观察，并非独立原图数。
+
+| LOCO，IMAGE标签 | small FN | 新增small FN | 挽救small FN | 丢失原small组件命中 |
+|---|---:|---:|---:|---:|
+| SCALAR | 618 | 15 | 14 | 12 |
+| STANDARD | 1266 | 776 | 127 | 966 |
+| BLOCK | 610 | 167 | 174 | 94 |
+| PCA16 | 563 | 116 | 170 | 38 |
+
+PCA16仍损伤个别类：cashew的small FN为207，SCALAR为187；fryum尚有35次新增漏报及15次旧组件命中损失。平均AUC改善与总漏报减少均不足以证明保住已有小缺陷召回，也没有证明降低部署误报。原STANDARD四门NO_GO保留；新矩阵是诊断完成，**不晋级新的检测方法**。下一步值得研究的是尺度与容量受控的可迁移读出及小缺陷保护，而不是把现有负结果归咎于backbone或直接扩大训练。任何方法选择后还需未暴露类别/跨数据集确认；本轮不增加拟合、编码或GPU任务。
+
+[保存模型与第二公式审核](../research/outputs/supervision_readout_control_v1/audit.json)通过460800项模型预测复算（最大误差1.89e-15）、44项固定权重检查、8640指标行/86400第二公式检查（最大误差2.22e-16）和8400汇总检查；冻结输入哈希保持不变。审核为同作者不同公式，不冒充独立人工复核或bootstrap独立重实现。CSV中within_AUC/pooled_AUC按cohort筛选，AUROC/pAUROC05及所有FP/FN/hit列始终是完整cell图像评价、在各cohort行重复；报警统计只读取all_small行。完整scaler、PCA、系数、截距及划分保存在run/models，可不重训重放。
+
+长期复现入口为[受控拟合工具](../scripts/research/probe_supervision_readout.py)及[保存模型审核器](../scripts/research/audit_supervision_readout.py)。保留原stage不覆盖；若以后获准复现，使用新输出目录：
+
+```sh
+uv run --with numpy==2.4.6 --with scikit-learn==1.8.0 python scripts/research/probe_supervision_readout.py run --repo . --matched /absolute/repaired/matched --stage research/outputs/supervision_readout_control_v1 --output /absolute/fresh-controlled-run
 ```
 
 **本轮定向文献复核及新颖性边界。** ResAD已用正常最近邻残差、normal约束及分布估计处理跨类问题；其Appendix A.2明确讨论少量参考样本代表性不足。[ResAD arXiv:2410.20047v1，§3.1–3.4、A.2–A.3](https://arxiv.org/html/2410.20047v1)。ResAD++进一步包含特征分布匹配，因此简单“残差对齐/normal对齐”不是空白：[arXiv:2509.23741v1，Introduction与§2](https://arxiv.org/html/2509.23741v1)。HNQ-GAD的官方摘要已描述微小缺陷低残差、正常变化高残差，并用残差引导实例正常性学习：[CVPR2026官方摘要](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)。后者本次取得官方索引摘要，直接正文访问仍403；未核验全文/实现。Res²CLIP亦研究残差空间对齐：[arXiv:2605.16171v1摘要](https://arxiv.org/abs/2605.16171v1)。以上为定向重叠检查，未复现作者代码、未审读全部图表，不声称穷尽搜索。值得争取的区别只能是可验证的少样本参考失配机制及其小缺陷保护效果；尚不能称为CVPR创新点已经成立。

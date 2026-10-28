@@ -1,0 +1,24 @@
+{
+  "status": "COMPLETE_CPU_DIAGNOSTIC_NOT_METHOD_PROMOTION",
+  "fits": 220,
+  "GPU_calls": 0,
+  "encoder_calls": 0,
+  "input_hashes_verified": 7,
+  "run_artifact_hashes_verified": 19,
+  "evidence": {
+    "protocol.json": "48af500ee8a16e066443e180e4a0ef1400a3684313f0596ebf4b9e57ee803f62",
+    "split_plan.json": "96904c1389bb6b2765dae83b99242c5f2e0294a11aa22aa58ad9bbc5227bbb70",
+    "run/receipt.json": "bac834faea3ce66d50cd6457a9835c90ac0328da6541e494c25a34121e921dda",
+    "audit.json": "470ed8f023f591d1e8e4b36bf9525fd80b1e29a9c6f46c4932731f977a2b258b",
+    "run.log": "70b9fcec0617d6685be872148dc4f335257fca10a971ed711443d15d8908f6b3"
+  },
+  "interpretation": "Fixed-dimension block scaling/effective regularization explains much of the observed gap in this setup; point-GT relabeling does not repair image detection. No causal percentage for all transfer failure; PCA changes both capacity and retained information.",
+  "scope": "Same training IDs and fixed weights across arms within each split; GROUP5 and LOCO preserve their different historical training counts. Old six-class development; oracle normal-rank operating point; repeated observations, no independent confirmation.",
+  "limitations": [
+    "POINT_GT is a point proxy, not certified patch truth",
+    "Source anomaly labels used; not normal-only",
+    "PCA16 still newly misses 116 small observations and loses 38 prior component hits",
+    "Same-author formula audit, no independent review or bootstrap reimplementation",
+    "No new fits or GPU work authorized by this receipt"
+  ]
+}
