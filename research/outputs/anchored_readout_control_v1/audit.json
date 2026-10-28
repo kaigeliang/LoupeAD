@@ -1,0 +1,84 @@
+{
+  "status": "PASS_SAME_AUTHOR_MODEL_AND_SECOND_FORMULA_AUDIT",
+  "source_sha256": "e3cd4acfe150a2bd1bfe57ea30c70d170b3ca20db1e2d9d33dce9b387c21948c",
+  "protocol_sha256": "f9316c9ba0f54eca476a2d6a707ee748f2671f0b1ba84326eab7f2f9127128aa",
+  "run_receipt_sha256": "ba89d0d2d49b2681d9fc4b8fab0359c0ec54a7f1ad64080c9685308436fd3975",
+  "model_prediction_checks": 115200,
+  "max_saved_model_error": 6.106226635438361e-16,
+  "anchor_gradient_max": 2.3430941707389554e-09,
+  "weight_budget_checks": 11,
+  "metric_rows": 2160,
+  "metric_checks": 21600,
+  "max_metric_error": 2.220446049250313e-16,
+  "summary_checks": 2100,
+  "unique_original_transitions": [
+    {
+      "regime": "GROUP5",
+      "arm": "SCALAR",
+      "new_small_originals_vs_scalar": 0,
+      "rescued_small_originals_vs_scalar": 0
+    },
+    {
+      "regime": "GROUP5",
+      "arm": "JOINT_PCA16",
+      "new_small_originals_vs_scalar": 34,
+      "rescued_small_originals_vs_scalar": 92
+    },
+    {
+      "regime": "GROUP5",
+      "arm": "ANCHOR_PCA16",
+      "new_small_originals_vs_scalar": 37,
+      "rescued_small_originals_vs_scalar": 88
+    },
+    {
+      "regime": "GROUP5",
+      "arm": "JOINT_RANDOM16",
+      "new_small_originals_vs_scalar": 48,
+      "rescued_small_originals_vs_scalar": 48
+    },
+    {
+      "regime": "GROUP5",
+      "arm": "ANCHOR_RANDOM16",
+      "new_small_originals_vs_scalar": 50,
+      "rescued_small_originals_vs_scalar": 47
+    },
+    {
+      "regime": "LOCO",
+      "arm": "SCALAR",
+      "new_small_originals_vs_scalar": 0,
+      "rescued_small_originals_vs_scalar": 0
+    },
+    {
+      "regime": "LOCO",
+      "arm": "JOINT_PCA16",
+      "new_small_originals_vs_scalar": 47,
+      "rescued_small_originals_vs_scalar": 77
+    },
+    {
+      "regime": "LOCO",
+      "arm": "ANCHOR_PCA16",
+      "new_small_originals_vs_scalar": 48,
+      "rescued_small_originals_vs_scalar": 79
+    },
+    {
+      "regime": "LOCO",
+      "arm": "JOINT_RANDOM16",
+      "new_small_originals_vs_scalar": 54,
+      "rescued_small_originals_vs_scalar": 48
+    },
+    {
+      "regime": "LOCO",
+      "arm": "ANCHOR_RANDOM16",
+      "new_small_originals_vs_scalar": 53,
+      "rescued_small_originals_vs_scalar": 50
+    }
+  ],
+  "GPU_calls": 0,
+  "model_fits": 0,
+  "wall_seconds": 1.0247589168138802,
+  "dependencies": {
+    "audit_supervision_readout.py": "b682992f40fe75ecb9dd23b6ca65fa04a1f12dcc48eeb7156cf090fe5e475b1e",
+    "audit_cached_information.py": "3c42e9fb67b9c5d38089b838146ca7e33bf5812a8f1e4df35e4688317e506b88"
+  },
+  "limitation": "Same-author arithmetic verification; bootstrap not independently reimplemented, no new data or near-duplicate/source-group certification. Metric alarm columns refer to full cell, not named subcohort."
+}
