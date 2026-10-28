@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| Capsules新来源确认 | 16新来源/72固定模型，578新增/3978累计前向；跨算子−0.0105%且CI跨0，同算子+0.9251%亦未确认；INCONCLUSIVE，baseline替换未评估 | [结果与冻结合同](probe_confirmation_v1/README.md) |
 | 探针分组交叉拟合 | 0新encoder；96已暴露来源的nested分组CV及独立复算通过；同算子宏平均+0.0808%、跨算子−0.5555%；类别异质，探索标记非有效性确认，baseline替换未评估 | [结果与冻结合同](probe_refit_v1/README.md) |
 | 局部探针跨算子预测 | 3400前向、96来源、独立CPU重建通过；主MAE改善0.618%但95%CI跨0，INCONCLUSIVE；位置特异性未建立、baseline替换未评估 | [结果与冻结入口](probe_transfer_v1/README.md) |
 | 经典 MVTec AD P1/P2 | 15类435组、58,725预测完成数值审核及30例模型视觉检查；共享效率195组/4,680计时通过，修订标准下基线收尾完成；原独占NOT_RUN保留，人工验收/提交另计 | [结果与收尾入口](course_p1p2_mvtec_ad_v1/README.md) |
