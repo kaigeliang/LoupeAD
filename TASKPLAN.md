@@ -8,6 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 响应标定与稳健读出 / 本线程，独立复核 | PREPARING：固定2×2×3臂CPU矩阵，3744读出拟合+48参考估计；零新增前向 | [唯一入口](research/outputs/probe_calibration_v1/README.md)；已有数据探索回放，读出修正与探针增量分开，不改旧判定 |
 | 探针方向性CPU诊断 / 本线程，独立复核 | COMPLETE：零新前向/零拟合；独立复算通过，跨算子probe劣于zero参考，未发现大幅结构分层收益 | [既有唯一入口](research/outputs/probe_confirmation_v1/README.md)；事后探索；原INCONCLUSIVE保持，当前方案不扩GPU/不启动阶段B |
 | Capsules 新来源固定模型确认 / 本线程，独立复核 | COMPLETE / INCONCLUSIVE：16新来源、72固定状态，578新增/3978累计；跨算子−0.0105%，CI跨0；零重拟合 | [唯一入口](research/outputs/probe_confirmation_v1/README.md)；研究增量未确认，baseline替换未评估；不启动阶段B；18432预测及原始编辑独立复算通过，GPU已释放 |
 | 探针分组交叉拟合 / 本线程，独立复核 | COMPLETE：0新encoder；独立复算82944预测通过；主同算子+0.0808%、跨算子−0.5555%，仅探索线索 | [唯一入口](research/outputs/probe_refit_v1/README.md)；开发重分析，旧INCONCLUSIVE保留，baseline替换未评估 |
