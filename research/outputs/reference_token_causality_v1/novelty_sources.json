@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "inspected_on": "2026-10-30",
+  "task": "Primary-source novelty audit for N282 reference token 458; no scientific experiment",
+  "scope": {
+    "new_model_forwards": 0,
+    "training_runs": 0,
+    "docs_modified": false,
+    "dataset_status": "All current analyzed images are exposed development data; no holdout claim.",
+    "source_reverification": "Primary pages and pinned author repositories were inspected in this task; prior local bibliography entries were not treated as verification.",
+    "hash_policy": "Immutable code commit and git-blob identifiers are recorded when available. No downloaded-paper SHA256 claimed."
+  },
+  "verdict": {
+    "status": "NOVELTY_NOT_ESTABLISHED",
+    "supported": "Reference-token causal deletion would establish a local mechanism diagnosis, not a novel algorithm.",
+    "potential_narrow_claim": "Query-conditional validity of clean normal-reference matches, supported by independent context while retaining legitimate normal coverage.",
+    "necessary_comparators": [
+      "CSLS/local scaling and reciprocal-neighbor rank",
+      "SoftPatch/LOF/typicality weights",
+      "budget-matched random token removal and global hub removal",
+      "RAID/CostFilter with explicit matched synthetic/auxiliary supervision"
+    ],
+    "identifiability_limit": "If defect and legitimate normal are identical in every available feature/context, normal-only signals cannot guarantee their separation."
+  },
+  "sources": [
+    {
+      "id": "raid",
+      "title": "RAID: Retrieval-Augmented Anomaly Detection",
+      "first_public_date": "2026-02-23",
+      "publication": "CVPR 2026 (arXiv journal reference and author README)",
+      "paper_url": "https://arxiv.org/abs/2602.19611",
+      "read_version": "v1",
+      "immutable_paper_url": "https://arxiv.org/html/2602.19611v1",
+      "read_scope": [
+        "Sections 2.1, 3.1–3.5",
+        "Sections 4.1–4.2, few-shot supervision and evaluation"
+      ],
+      "evidence_type": "AUTHOR_METHOD",
+      "status": "VERIFIED",
+      "finding": "Explicitly addresses unreliable templates and matching noise obscuring subtle defects using hierarchical retrieval and guided mixture-of-experts cost-volume filtering. The few-shot protocol trains on auxiliary MPDD synthetic anomalies and masks.",
+      "novelty_boundary": "Neither unreliable normal-reference matching nor learned filtering of retrieval noise is an unaddressed problem. A new claim must identify conditional validity of legal normal matches beyond the existing cost-volume filter, under matched supervision.",
+      "code": {
+        "official_repository": "https://github.com/Mingxiu-Cai/RAID",
+        "commit_sha": "e9d766eba0c994291b313b9d3678bcf44367b1e5",
+        "commit_committed_at": "2026-10-20T04:39:05Z",
+        "file_path": "RAID/src/detection_visa.py",
+        "immutable_url": "https://github.com/Mingxiu-Cai/RAID/blob/e9d766eba0c994291b313b9d3678bcf44367b1e5/RAID/src/detection_visa.py",
+        "git_blob_sha": "406c9792eb28ade2f5a37393f5915b094709c25a",
+        "inspected_scope": [
+          "README and repository tree",
+          "lines 35–56, 122–160; normalized embeddings, FAISS hierarchy/index construction"
+        ],
+        "execution": "NOT_RUN",
+        "evidence_type": "CODE_OBSERVATION",
+        "status": "VERIFIED"
+      },
+      "code_limit": "Pinned HEAD commit message is Delete few-shot directory; the inspected tree no longer includes that directory. This does not establish absence from repository history. No end-to-end few-shot reproduction or complete MoE source audit."
+    },
+    {
+      "id": "costfilter",
+      "title": "CostFilter-AD: Enhancing Anomaly Detection through Matching Cost Filtering",
+      "first_public_date": "2025-05-02",
+      "publication": "ICML 2025; PMLR 267:74540–74564",
+      "publisher_url": "https://proceedings.mlr.press/v267/zhang25e.html",
+      "paper_url": "https://arxiv.org/abs/2505.01476",
+      "read_version": "v4 (2025-10-03); v1 also inspected",
+      "immutable_paper_url": "https://arxiv.org/html/2505.01476v4",
+      "read_scope": [
+        "Section 2.2",
+        "Sections 3.1–3.3"
+      ],
+      "evidence_type": "AUTHOR_METHOD",
+      "status": "VERIFIED",
+      "finding": "Builds query-template global matching cost volumes and learns contextual filtering rather than relying on independent nearest-neighbor minima. Uses synthetic anomaly supervision.",
+      "novelty_boundary": "A neighborhood check, attention module, or learned cost-volume correction is not by itself a distinctive contribution.",
+      "code": {
+        "official_repository": "https://github.com/ZHE-SAPI/CostFilter-AD",
+        "commit_sha": "1900a2fc136f46334494a77b9436520da2d5ab49",
+        "commit_committed_at": "2026-07-03T03:15:24Z",
+        "file_path": "Costfilter_HVQtrans/Costfilter_HVQ_visa/experiments/VISA/unet3d_att_dino_channel_test_48_min.py",
+        "immutable_url": "https://github.com/ZHE-SAPI/CostFilter-AD/blob/1900a2fc136f46334494a77b9436520da2d5ab49/Costfilter_HVQtrans/Costfilter_HVQ_visa/experiments/VISA/unet3d_att_dino_channel_test_48_min.py",
+        "git_blob_sha": "bed89d1d325f1cb47d21a1cba3db3efa71dc5511",
+        "inspected_scope": [
+          "README and recursive tree",
+          "representative 3D channel/spatial attention and encoder forward; lines 6–61, 211–251"
+        ],
+        "execution": "NOT_RUN",
+        "evidence_type": "CODE_OBSERVATION",
+        "status": "VERIFIED"
+      },
+      "code_limit": "Representative architecture source inspected; did not reproduce training or audit every template-generation branch.",
+      "extension": {
+        "title": "Unified Unsupervised Anomaly Detection via Matching Cost Filtering (UCF)",
+        "paper_url": "https://arxiv.org/abs/2510.03363",
+        "first_public_date": "2025-10-03",
+        "latest_version_at_read": "v2 (2025-10-08)",
+        "read_version": "v1",
+        "immutable_paper_url": "https://arxiv.org/html/2510.03363v1",
+        "read_scope": [
+          "Abstract and Table II",
+          "Section IV-E7 failure cases"
+        ],
+        "finding": "Explicitly notes that subtle or unseen anomalies may remain insufficiently represented in features/cost volumes despite filtering.",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "id": "inreach",
+      "title": "Inter-Realization Channels: Unsupervised Anomaly Detection Beyond One-Class Classification",
+      "publication": "ICCV 2023",
+      "paper_url": "https://openaccess.thecvf.com/content/ICCV2023/papers/McIntosh_Inter-Realization_Channels_Unsupervised_Anomaly_Detection_Beyond_One-Class_Classification_ICCV_2023_paper.pdf",
+      "first_public_date": null,
+      "date_limit": "Exact first preprint day was not verified.",
+      "read_scope": [
+        "Primary indexed abstract and excerpts",
+        "Author implementation of associations and channels; direct CVF PDF was inaccessible"
+      ],
+      "evidence_type": "AUTHOR_METHOD_AND_CODE",
+      "status": "VERIFIED_WITH_LIMITED_PAPER_SCOPE",
+      "finding": "Associates features across images into channels; span and spread identify normal recurring structures. Official code explicitly requires bidirectional nearest-neighbor association.",
+      "novelty_boundary": "Mutual nearest-neighbor support, cross-image chains, or frequent low-spread channels cannot be claimed as new mechanisms.",
+      "code": {
+        "official_repository": "https://github.com/DeclanMcIntosh/InReaCh",
+        "commit_sha": "07b408a5c1b186fa16baada6f32e5dabc742f70b",
+        "commit_committed_at": "2026-01-12T19:07:01Z",
+        "file_path": "InReaCh.py",
+        "immutable_url": "https://github.com/DeclanMcIntosh/InReaCh/blob/07b408a5c1b186fa16baada6f32e5dabc742f70b/InReaCh.py",
+        "git_blob_sha": "40d44f0eab5a9f8025bb6d0b7bafda9fa5d0aafa",
+        "inspected_scope": [
+          "README",
+          "lines 65–118 reciprocal nearest-neighbor construction",
+          "gen_channels and minimum-length/maximum-spread filtering"
+        ],
+        "execution": "NOT_RUN",
+        "evidence_type": "CODE_OBSERVATION",
+        "status": "VERIFIED"
+      },
+      "extension": {
+        "title": "Unsupervised, Online and On-The-Fly Anomaly Detection For Non-Stationary Image Distributions",
+        "publication": "ECCV 2024",
+        "paper_url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07868.pdf",
+        "read_scope": [
+          "Primary indexed abstract only; direct PDF timed out"
+        ],
+        "official_repository": "https://github.com/DeclanMcIntosh/Online_InReaCh",
+        "code_status": "NOT_INSPECTED",
+        "finding": "Online update of commonly recurring cross-realization associations; different protocol from fixed few-normal reference banks."
+      }
+    },
+    {
+      "id": "funad",
+      "title": "FUN-AD: Fully Unsupervised Learning for Anomaly Detection with Noisy Training Data",
+      "first_public_date": "2024-11-25",
+      "publication": "WACV 2025 (not CVPR)",
+      "paper_url": "https://arxiv.org/abs/2411.16110",
+      "read_version": "v1",
+      "immutable_paper_url": "https://arxiv.org/html/2411.16110v1",
+      "read_scope": [
+        "Sections 3.1–3.2",
+        "Sections 4.1–4.2 and mutual-smoothness equation"
+      ],
+      "evidence_type": "AUTHOR_METHOD",
+      "status": "VERIFIED",
+      "finding": "Uses iterative reconstructed memory and mutual-nearest-neighbor prediction consistency in unlabeled contaminated training.",
+      "novelty_boundary": "Reciprocity as a trust signal or consistency objective for anomaly detection has direct prior art, despite the different training protocol.",
+      "code": {
+        "official_repository": "https://github.com/SpatialAILab/FUNAD",
+        "commit_sha": "66e02308208e71e1777a789afb7833ea0ec0542d",
+        "commit_committed_at": "2025-03-11T13:45:53Z",
+        "file_path": "self_train_ad.py",
+        "immutable_url": "https://github.com/SpatialAILab/FUNAD/blob/66e02308208e71e1777a789afb7833ea0ec0542d/self_train_ad.py",
+        "git_blob_sha": "9428d93a59ac8bcde1fc9b4cdefb6c5c98e6eb03",
+        "inspected_scope": [
+          "README",
+          "find_matching, FAISS neighbor routine, matched_id usage, and mutual prediction loss"
+        ],
+        "execution": "NOT_RUN",
+        "evidence_type": "CODE_OBSERVATION",
+        "status": "VERIFIED"
+      },
+      "code_limit": "The original HY-Vision-Lab/FUNAD URL redirects to SpatialAILab/FUNAD. No training executed."
+    },
+    {
+      "id": "softpatch",
+      "title": "SoftPatch+: Fully Unsupervised Anomaly Classification and Segmentation; original SoftPatch implementation",
+      "first_public_date": "2024-12-30 (SoftPatch+)",
+      "original_softpatch": {"paper_url":"https://arxiv.org/abs/2403.14233","arxiv_first_date":"2024-03-21","earlier_publication":"NeurIPS 2022 per arXiv journal reference; therefore 2024 is not the origin date of SoftPatch"},
+      "publication": "Original SoftPatch: NeurIPS 2022; SoftPatch+: accepted Pattern Recognition per arXiv comments",
+      "paper_url": "https://arxiv.org/abs/2412.20870",
+      "read_version": "v2 (2025-01-13)",
+      "immutable_paper_url": "https://arxiv.org/html/2412.20870v2",
+      "read_scope": [
+        "Sections 3.1–3.3"
+      ],
+      "evidence_type": "AUTHOR_METHOD",
+      "status": "VERIFIED",
+      "finding": "Uses nearest-neighbor, Gaussian and local-outlier-factor patch typicality for denoising before coreset construction, plus stored patch weights during scoring.",
+      "novelty_boundary": "LOF, rarity filtering, or patch-specific memory weights are established. A clean normal token that is legitimate for some queries but aliases others is not solved merely by renaming contamination.",
+      "code": {
+        "official_repository": "https://github.com/TencentYoutuResearch/AnomalyDetection-SoftPatch",
+        "commit_sha": "f8dc3e0b2e70bc3b5a606cc414c7703c6c5e7810",
+        "commit_committed_at": "2024-07-13T09:38:07Z",
+        "file_path": "src/softpatch.py",
+        "immutable_url": "https://github.com/TencentYoutuResearch/AnomalyDetection-SoftPatch/blob/f8dc3e0b2e70bc3b5a606cc414c7703c6c5e7810/src/softpatch.py",
+        "git_blob_sha": "2b99994d0624cfa2f11d454f8ff79b9967d19340",
+        "inspected_scope": [
+          "README",
+          "lines 190–205 outlier quantile filtering and coreset weights",
+          "lines 209–249 location-wise feature reshaping",
+          "lines 280–286 LOF"
+        ],
+        "execution": "NOT_RUN",
+        "evidence_type": "CODE_OBSERVATION",
+        "status": "VERIFIED"
+      },
+      "code_limit": "This pinned source predates the SoftPatch+ preprint; it verifies the original implementation's relevant mechanisms, not complete SoftPatch+ reproduction."
+    }
+  ],
+  "additional_primary_sources": [
+    {
+      "id": "tailedcore",
+      "title": "TailedCore",
+      "publication": "CVPR 2025",
+      "paper_url": "https://arxiv.org/abs/2504.02775",
+      "first_public_date": "2025-04-03",
+      "latest_version_at_read": "v2 (2026-05-26)",
+      "read_version": "v1",
+      "immutable_paper_url": "https://arxiv.org/html/2504.02775v1",
+      "read_scope": [
+        "Sections 2.3, 3, 4, 6.3",
+        "Author poster"
+      ],
+      "finding": "Explicitly studies preserving rare normal/tail coverage while rejecting noise, criticizing removal of valid tail features. Its category-tail setting differs from conditional validity of one clean normal token.",
+      "official_repository": "https://github.com/jungyg/TailedCore",
+      "code_status": "NOT_INSPECTED",
+      "status": "VERIFIED_PAPER_ONLY"
+    },
+    {
+      "id": "patchcore",
+      "title": "Towards Total Recall in Industrial Anomaly Detection",
+      "publication": "CVPR 2022",
+      "paper_url": "https://arxiv.org/abs/2106.08265",
+      "first_public_date": "2021-06-15",
+      "read_scope": [
+        "Abstract and primary indexed local aggregation/coreset excerpts",
+        "Representative official source"
+      ],
+      "finding": "Normal memory coverage and greedy coreset construction are established; coreset quality alone is not a new research target.",
+      "code": {
+        "official_repository": "https://github.com/amazon-science/patchcore-inspection",
+        "commit_sha": "fcaa92f124fb1ad74a7acf56726decd4b27cbcad",
+        "file_path": "src/patchcore/patchcore.py",
+        "immutable_url": "https://github.com/amazon-science/patchcore-inspection/blob/fcaa92f124fb1ad74a7acf56726decd4b27cbcad/src/patchcore/patchcore.py",
+        "inspected_scope": [
+          "lines 164–176 sampler/bank",
+          "lines 203–218 scoring"
+        ],
+        "execution": "NOT_RUN"
+      },
+      "status": "VERIFIED_WITH_LIMITED_PAPER_SCOPE"
+    },
+    {
+      "id": "hubness",
+      "title": "Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data",
+      "publication": "JMLR 11(86):2487–2531, 2010",
+      "paper_url": "https://www.jmlr.org/papers/v11/radovanovic10a.html",
+      "read_scope": [
+        "Abstract"
+      ],
+      "finding": "Frequent nearest-neighbor hubs in high dimensional spaces are a classical phenomenon.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "csls",
+      "title": "Word Translation Without Parallel Data",
+      "publication": "ICLR 2018",
+      "paper_url": "https://arxiv.org/abs/1710.04087",
+      "first_public_date": "2017-10-11",
+      "read_version": "v3 (2018-01-30)",
+      "immutable_paper_url": "https://arxiv.org/html/1710.04087v3",
+      "read_scope": [
+        "Sections 2.2–2.3 and 3.4",
+        "Equations 5–6"
+      ],
+      "finding": "CSLS adjusts similarity with both-side neighborhood density to reduce hubness; reciprocal nearest neighbors select reliable pairs. These are strong simple baselines, not potential novelty claims.",
+      "official_repository": "https://github.com/facebookresearch/MUSE",
+      "code_status": "NOT_INSPECTED",
+      "status": "VERIFIED"
+    }
+  ],
+  "proposed_gt_free_diagnostics": [
+    {
+      "id": "normal_conditioned_hubness",
+      "status": "PROPOSED_NOT_RUN",
+      "evidence_type": "OUR_HYPOTHESIS",
+      "statistic": "For every reference token or rotation-family, record query-token occupancy and distinct-image occupancy; compare with leave-one-original-image-out normal episodes and report the normal-distance cost of removing that token.",
+      "constraints": "Exclude every augmentation of the query's original image from the reference bank. Treat images, not correlated patches, as calibration units. Extra normal_fit images change the supervision budget and must be disclosed.",
+      "falsifier": "The suspect token has normal-level occupancy, or high occupancy explains legitimate common texture and removal loses normal coverage."
+    },
+    {
+      "id": "reciprocal_return_rank",
+      "status": "PROPOSED_NOT_RUN",
+      "evidence_type": "OUR_HYPOTHESIS",
+      "statistic": "For q to nearest reference r, record q's reverse rank among that image's query tokens, optionally a predeclared spatial return tolerance. Compare continuous values to normal-normal episodes.",
+      "constraints": "Do not impose arbitrary one-to-one capacity on repeated normal textures. Fix k/radius before defect-outcome inspection; use all query tokens and no GT-selected decision threshold.",
+      "falsifier": "Defect-alias edges are as reciprocal as legitimate normal edges, or normal repeats fail equally often."
+    },
+    {
+      "id": "center_excluded_context_contradiction",
+      "status": "PROPOSED_NOT_RUN",
+      "evidence_type": "OUR_HYPOTHESIS",
+      "statistic": "Use a fixed surrounding ring excluding the center to assess the context agreement of the center-selected reference match versus the best context-supported alternative; apply to every query token with known reference rotation geometry.",
+      "constraints": "No runtime GT-defined region. Calibrate only on the declared normal budget; context choice and neighborhood width must be frozen before comparing defect recoveries.",
+      "falsifier": "Known alias matches have ordinary normal context, normal controls incur comparable penalties, or any benefit is reproduced by simple positional masking/CSLS/CostFilter."
+    }
+  ]
+}

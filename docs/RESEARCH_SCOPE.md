@@ -180,6 +180,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 复现完整cohort需服务器缓存：[launch](../research/outputs/reference_full_cohort_v1/launch.json)所指run根保存source、453新feature、710case及日志，316旧feature继续在旧run内。Git中的bundle是索引，单独不能替代NPZ。使用[新重建器](../scripts/research/reconstruct_reference_cohort.py)、原冻结身份生产器、[汇总器](../scripts/research/summarize_reference_cohort.py)、[全量数组审核器](../scripts/research/audit_reference_cohort.py)及[汇总审核器](../scripts/research/audit_reference_cohort_summary.py)；旧125例冻结源与结果保持。重建参数见launch，分析参数见[analysis completion](../research/outputs/reference_full_cohort_v1/analysis_completion.json)，审核命令各在回执中。所有新输出必须为不存在的路径；零forward复算不包含重建阶段。 [收尾回执](../research/outputs/reference_full_cohort_v1/closeout.json)记录已删除6份本轮临时副本/派生文件约4.61MB及服务器绘图font缓存30.5KB；新旧科学数组、冻结source和日志全部保留。
 
+**单token因果核查（用户授权，执行前准备）：** [新协议](../research/outputs/reference_token_causality_v1/protocol.json)限定capsules/s17全部100异常+60正常。目标为N282的0° token458(row14,col10)，四个预先固定正交邻居为426、457、459、490；每个分别从K8单删、向K7单加，K4/K8/整参考删除K7作基线，共13臂/2080记录。只操作保存的embedding，其他旋转同物理位置不删除，因此结论是memory-token的检索反事实，不是RGB区域或ViT感受野因果。[资产核对](../research/outputs/reference_token_causality_v1/asset_preflight.json)检查224份特征，实际计算加载168（160query+N282八旋转），其余参考距离复用封存数组，零encoder/训练；5分钟、2GiB显存、1GiB新输出上限。原图缩放后的[位置核查](../research/outputs/reference_token_causality_v1/N282_token458_preview.png)确认14×14名义footprint，不能据它断定embedding只含该区域信息。
+
+同一固定η下，必要性定义为K8 miss、K7 hit且单删目标恢复；充分性定义为K7 hit而只加回目标变miss。分别报告必要/充分/两者/均无，以及原9例和完整100异常的计数、60正常的报警与地图面积代价；四邻居完全同容量，不按query或GT挑控制。单token加回充分但移除不必要可以由其他token冗余解释，不能改称必要。两组原τ/η都保留，GT仅在评价端读取；特征计算端只读取keep和原距离/索引，不读取GT数组。原9例中若至少1例在η8具有超过预声明±2e-5边界的目标必要或充分端点作用、且独立审核PASS，才进入另行冻结的GT-free信号诊断；否则该后续阶段NOT_RUN，不扩大patch/旋转区域扫参。此门槛只用于决定是否存在可研究的目标作用，不能当作方法GO。
+
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
 ```sh
