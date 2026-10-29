@@ -149,11 +149,36 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 数值与几何限制：本机250端点地图相对原服务器缓存最大差1.19e-7，所有历史score、两组阈值的像素阳性数及GT命中一致；这遵循执行前的2e-5 map准入，未改旧地图。990个有GT的异常配置中，GT峰值在两组η比较下均不落入η±2e-5内；260个正常配置不定义GT峰值。图像margin有1个边界例（cashew/A/001,s29,K5_add_6，τ8 margin +1.2445e-5），并有14臂top-10近平局，均有显式字段。重点5例的成对作用不涉及这些GT/image边界。5例K8所有保留GT相交token及top-10 token的获胜reference输入footprint均未涉及反射采样，但DINO全图上下文的影响尚未排除。[几何模块](../scripts/research/reference_rotation_geometry.py)用同一warp对全1有效域的补值记录外部采样权重；13项合成测试覆盖直角旋转的边界和“中心在图内但部分像素越界”的反例。这只描述14×14输入footprint，不是RGB强度因果分摊或DINO感受野证明。
 
-**下一科学关口：同一合法正常参考的必要正常覆盖与缺陷混同，能否由GT之外的信息区分？** 优先补足这4张参考在完整相关正常cohort中的作用，并检查恢复是否局限于已选5例；该扩展已获用户授权并通过执行前核对，运行前协议见下段；当前尚无新增结果。现有结果不授权用GT挑参考作方法、不重启ContextNormal等已停止版本、不进入selector/adapter训练。正常代价与缺失分母保留；只有合法可迁移信号和强简单对照支持后，才继续新方法及CVPR新颖性审核。
+**下一科学关口：同一合法正常参考的正常覆盖与缺陷混同，能否由GT之外的信息区分？** 完整相关cohort扩展已完成，正常分母和作用范围见下文；旧选例成本UNKNOWN作为历史结果保留。现有结果不授权用GT挑参考作方法、不重启ContextNormal等已停止版本、不进入selector/adapter训练。只有合法可迁移信号和强简单对照支持后，才继续新方法及CVPR新颖性审核。
 
-**完整相关cohort验证（执行前冻结）：** [协议](../research/outputs/reference_full_cohort_v1/protocol.json)预先纳入candle/s17与s43各100异常+100正常、capsules/s17为100+60、cashew/s29为100+50，共710个image×seed记录/510张不同原图；candle跨seed复用，不能视为独立样本。4个目标参考身份来自上述GT诊断，固定为0365、0430、282、109；同时报告其余3个新增参考的全部同容量K5/K7对照，不择优。逐组主结果保持原τ4/η4与τ8/η8，交叉阈值仅辅助；分开原5例、prior125原图暴露、exact pair和其余development，后者也不是holdout。主要填补完整normal报警/阳性面积成本以及异常GT命中、覆盖和组件作用；native fraction均值与448组件口径分开。
+**完整相关cohort验证（已完成；执行前冻结）：** [协议](../research/outputs/reference_full_cohort_v1/protocol.json)预先纳入candle/s17与s43各100异常+100正常、capsules/s17为100+60、cashew/s29为100+50，共710个image×seed记录/510张不同原图；candle跨seed复用，不能视为独立样本。4个目标参考身份来自上述GT诊断，固定为0365、0430、282、109；同时报告其余3个新增参考的全部同容量K5/K7对照，不择优。逐组主结果保持原τ4/η4与τ8/η8，交叉阈值仅辅助；分开原5例、prior125原图暴露、exact pair和其余development，后者也不是holdout。主要填补完整normal报警/阳性面积成本以及异常GT命中、覆盖和组件作用；native fraction均值与448组件口径分开。
 
-[缓存/数据清单](../research/outputs/reference_full_cohort_v1/preflight.json)核对316份可复用feature与450份缺失query；[执行前核查](../research/outputs/reference_full_cohort_v1/execution_preflight.json)确认300/300原异常GT缩放后非空、1420份原预测sidecar齐全且身份/参考一致、28个旧pair的56份sidecar哈希与旧bundle一致。旧运行未封存逐feature哈希，本轮当前哈希只建立复用快照，不追认历史字节连续性。新重建预算450query+3原normal parity=453forward、20分钟、6GiB显存/输出上限，旧缓存与原报告不写；分析7100臂/5680配对，零forward。源码/协议须先commit封存，bundle哈希在重建PASS后按既定绑定规则加入analysis protocol，不更改其他字段。所有阈值、参考、样本和预算均先固定，无训练或方法晋级。
+[缓存/数据清单](../research/outputs/reference_full_cohort_v1/preflight.json)核对316份可复用feature与450份缺失query；[执行前核查](../research/outputs/reference_full_cohort_v1/execution_preflight.json)确认300/300原异常GT缩放后非空、1420份原预测sidecar齐全且身份/参考一致、28个旧pair的56份sidecar哈希与旧bundle一致。旧运行未封存逐feature哈希，本轮当前哈希只建立复用快照，不追认历史字节连续性。新重建预算450query+3原normal parity=453forward、20分钟、6GiB显存/输出上限，旧缓存与原报告不写；分析7100臂/5680配对，零forward。生产源码/协议已在`985288d`封存并推送后执行，bundle哈希在重建PASS后按[绑定回执](../research/outputs/reference_full_cohort_v1/binding_receipt.json)加入analysis protocol，其他字段完全相同。所有阈值、参考、样本和预算均先固定，无训练或方法晋级。
+
+**完整结果：存在范围扩展，也存在正常成本与同容量反例；尚不是有效新方法。** [重建bundle](../research/outputs/reference_full_cohort_v1/case_bundle.json)通过：453次forward/288.84秒、GPU峰值320,119,808 bytes、数组1,760,929,648 bytes；这是共享服务器时间。3份原normal特征、1420个历史score及28个旧pair的逐参考距离均零误差；历史报警/像素阳性数、旧pair索引/keep/GT一致，GPU退出后恢复到原常驻进程。此为原流水线重建，仍没有旧map与逐像素旧keep可核对。CPU干预135.15秒完成7100臂/12660组件/5680作用/32正常成本cell，后者全部有分母。
+
+[独立数组审核](../research/outputs/reference_full_cohort_v1/independent_array_audit.json)首轮PASS：710份NPZ哈希、全部逐臂/组件/作用/成本与saved-array/GT几何核验；最大连续差1.14e-13仅几何，其余组件/作用/端点差0。[独立汇总审核](../research/outputs/reference_full_cohort_v1/independent_summary_audit.json)另从score/peak与固定阈值重算四表2784行/120324单元，最大差1.11e-16；两层均未导入生产器、未改容差，属于AI agent独立实现复算而非人工验收。全部[逐臂原表](../research/outputs/reference_full_cohort_v1/identity/arm_metrics.csv)、[逐组件表](../research/outputs/reference_full_cohort_v1/identity/component_metrics.csv)、[完整配对汇总](../research/outputs/reference_full_cohort_v1/cohort/paired_summary.csv)与[分母/暴露汇总](../research/outputs/reference_full_cohort_v1/cohort/summary.json)保留。
+
+下表每格为**恢复图像FN / 新增正常FP / 新增raw GT any-hit**，比较固定目标参考从K8删除得到K7；每组100异常，正常分母单列。τ4/η4与τ8/η8都保持原值，无重新校准；局部命中不要求图像先报警。
+
+| 组 / 删除正常参考 | 正常图 | 固定τ4/η4 | 固定τ8/η8 |
+|---|---:|---:|---:|
+| candle/s17 / N0365 | 100 | 1 / 0 / 1 | 1 / 2 / 1 |
+| candle/s43 / N0430 | 100 | 2 / 0 / 1 | 6 / 1 / 1 |
+| capsules/s17 / N282 | 60 | 6 / 0 / 9 | 5 / 1 / 9 |
+| cashew/s29 / N109 | 50 | 3 / 1 / 3 | 6 / 0 / 4 |
+
+原125例之外按**原图身份跨seed排除**后的其余development，在固定τ8/η8下：candle两组均0新增raw GT命中，capsules为6/85异常，cashew为1/85异常；capsules对应图像FN仅恢复1个（A035），另有A030恢复局部但image仍FN，其余4个image原本已TP；同时在58正常里新增1个FP，不能把6个局部恢复写成6个图像漏检恢复。cashew该分层中恢复image报警的A045仍未命中GT，新增局部命中来自另一张图，两种收益不可合并为同一成功案例。capsules固定τ4/η4仍有6个局部恢复、4个图像恢复和0新增FP；cashew在τ4新增1个FP，τ8为0。所有这些focal raw/gated命中变化均不在预声明±2e-5边界内；全7100臂有1个image边界（τ8）、0个异常GT峰值边界、89臂top10近平局，字段全部保留。未使用数值边界筛除结果。
+
+全部3个同容量控制限制了身份结论。在τ8/η8，capsules删N282的9个局部恢复，对照删除的3张参考依次为0/1/0；但其图像恢复5与新增FP1也要和对照的2/1、1/0、3/0一起看。candle/s17的目标只有1个图像恢复/2个新增FP，另一参考删除有3个恢复/2个FP和4个局部恢复，目标身份并不普遍占优。candle/s43的目标偏向恢复image报警（6个）而局部恢复仅1个，另一删除有3个局部恢复但只1个image恢复。cashew的全组作用较强，但排除旧原图后只剩1个局部恢复；不能称为普遍参考质量规律。K5添加和每个K7删除的四种τ/η组合全部报告，其中两组matched为主结果、两组交叉为辅助；完整配对表不择优汇总。
+
+正常地图面积也与image FP不同：在η8，candle/s17与capsules/s17各3张正常图阳性面积增加，组均增加比例分别8.42e-6、1.74e-6；另两组面积不变，即使candle/s43新增image FP1。因此图像报警成本、局部假阳性面积和缺陷覆盖必须分开。完整cohort的own-threshold K4(η4)→K8(η8) GT命中丢失共17/400异常记录，其中原5例为TP→FN；另12例为10个TP→TP和2个FN→FN。它们是局部退化被图像级变化遮蔽的直接问题证据，**不是新增12个image FN，也不能代替同一固定η的干预归因**。确切ID见数组审核回执。
+
+进一步只读逐臂表得到一个**事后描述性观察**（[确切9例与正常反例](../research/outputs/reference_full_cohort_v1/descriptive_token_observation.json)）：capsules/s17在η8恢复局部命中的9例，其预先定义的K4最强GT相交token在K8均以N282、0°、reference patch(row14,col10，0-based)为最近邻，输入footprint均无反射。该query token的GT面积比例仅0.065–0.228，不能称为纯缺陷token；尚未做单token删除，不能由整张参考干预推断该token的独立因果作用。正常N427在K4、K5_add_5与K7_remove_5均报警，这四臂中K8为TN，删N282后τ8 margin为+0.001571且map阳性面积仍0；这是该参考的正常覆盖反例，但尚未证明正常图依赖同一个reference token。此观察帮助收窄后续匹配检查，不提供无GT选择规则。
+
+本轮判断：**完整分母与作用范围已验证；不晋级“删除坏参考”的检测方法。** 全图删参考只能增加min-distance及固定阈值报警，单调性本身没有新意；目标参考又由原GT诊断选出。值得保留的是capsules等例中“同一正常参考提供正常覆盖，也消除一些缺陷证据”的局部冲突，并进一步问能否用合法normal-only、query局部的证据识别这种冲突。尚无可迁移的无GT判别量，不能命名为CVPR新贡献；必须继续与既有检索/匹配过滤近邻区分。下一步可在已保存数组与原图上做匹配语义/几何反例核查，先明确何种GT外信息能够区分必要覆盖和混同，再决定是否值得另冻方法协议；当前不训练、不新增基准结果。
+
+复现完整cohort需服务器缓存：[launch](../research/outputs/reference_full_cohort_v1/launch.json)所指run根保存source、453新feature、710case及日志，316旧feature继续在旧run内。Git中的bundle是索引，单独不能替代NPZ。使用[新重建器](../scripts/research/reconstruct_reference_cohort.py)、原冻结身份生产器、[汇总器](../scripts/research/summarize_reference_cohort.py)、[全量数组审核器](../scripts/research/audit_reference_cohort.py)及[汇总审核器](../scripts/research/audit_reference_cohort_summary.py)；旧125例冻结源与结果保持。重建参数见launch，分析参数见[analysis completion](../research/outputs/reference_full_cohort_v1/analysis_completion.json)，审核命令各在回执中。所有新输出必须为不存在的路径；零forward复算不包含重建阶段。 [收尾回执](../research/outputs/reference_full_cohort_v1/closeout.json)记录已删除6份本轮临时副本/派生文件约4.61MB及服务器绘图font缓存30.5KB；新旧科学数组、冻结source和日志全部保留。
 
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
