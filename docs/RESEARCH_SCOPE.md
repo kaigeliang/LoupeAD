@@ -1,8 +1,8 @@
-# 从课程报告到 CVPR：研究路线与首轮可行性检查
+# 从课程报告到 CVPR：真实错误、研究问题与证据
 
 范围依据：2026-10-24 用户要求在满足课程报告的基础上向 CVPR 发展，并确认开始。本文维护目标、研究问题、证据要求与推进条件；实际进度、负责人、分支和下一步只维护在 [TASKPLAN](../TASKPLAN.md)。课程原要求见 [COURSE_REQUIREMENTS](COURSE_REQUIREMENTS.md)，所有既有实验从[结果索引](../research/outputs/README.md)进入。
 
-本文交付路线、文献重叠核查、既有分数与正常几何的 CPU 复算，以及校准预算检查。CVPR 是研究目标，不是已形成的贡献或录用承诺；尚未选定投稿年份。新方法实验仍须单独冻结协议与资源安排。
+2026-10-29按用户“先理清楚，再从真实误报漏检找方向”的要求，新增§3.1–3.5问题表、零forward核查、近邻审计和下一步区分实验；历史实验原结论保留。CVPR 是研究目标，不是已形成的贡献或录用承诺；尚未选定投稿年份。新方法实验仍须单独冻结协议与资源安排。
 
 ## 1. 一个项目，分阶段验收
 
@@ -31,6 +31,89 @@
 ReMP-AD 与最新论文对照属于研究比较范围，不能擅自升级为课程原件的额外必做条款。课程写作继续遵循已约定的基线核验条件；若基线尚缺交付，先列明缺项，不用研究诊断填补正式主表。
 
 ## 3. 首个研究问题与现有证据
+
+### 3.1 当前边界与计数口径
+
+目标仍是少量正常参考下的工业图像异常判断和像素定位，保留课程P1/P2及P3失败分析。现报告把连续图像分数`s`、连续地图`A`、图像判断`G`、像素mask`B`及最终`G×B`分开；研究必须沿这条链归因。小型adapter、合理训练不是禁止项，正常参考、拟合、校准、辅助监督与选择预算须分别披露。不可用测试异常标签挑参考或校准阈值。
+
+本轮是 `OUR_EXPERIMENT / VERIFIED（保存表重放）`，不是新模型结果。全部数据已暴露于development；GT仅用于错误诊断。**观测次数≠独立原图数，阈值化地图为空≠表征没有缺陷信息，any-hit≠完整定位或因果归因。** 两套流水线分别计数：
+
+- P1/P2 common448：960原图＝600异常＋360正常；每个配置单独评价，AD的3个参考seed不增加独立图像数。额外正常校准预算为原协议100张/类。
+- P3 HiFusion（HF）：同960原图×3 seeds×4 conditions＝11,520判断，其中7,200异常、4,320正常；50 fit＋50 threshold。HF与P1/P2不能互换FN总数、阈值或方法名。
+
+本轮[机器回执](../research/outputs/real_error_audit_v1/receipt.json)保留输入SHA、共同漏检ID、全部K4→8翻转和分解。P1/P2源表SHA256为`04f46f10d471555ac347105bffe25d4af694a1a93adffb00bc92635eb00084de`；根端与独立agent分别复算一致。只重放分数/组件侧车，未重新编码RGB、地图或GT。本轮额外目视核对P1/P2 failure页4/5及HF atlas页11/22，共16条图册记录，属于模型复核，非人工Gold。
+
+### 3.2 真实误报与漏检问题表
+
+下表“缺失证据”是需要解决的问题，不是已认定的原因。ID省略共同的`Data/Images/`，A/N分别表示Anomaly/Normal。
+
+| ID / 问题 | 已核实现象与代表ID | 已排除的误读 / 仍缺什么 | 证据 |
+|---|---|---|---|
+| E1 多类模型共同真实FN | P1/P2：模板、AE、AC及AD-K4全部3seed共同FN **28/600原图**；六类分布11/5/2/4/4/2。AD自身全部3seed FN为66。candle/A/031、037等在共同集合内 | 不是只挑一个弱模型；但共同失败不等于共同机制。低对比、GT尺度、表示、匹配和阈值仍可能不同 | [逐图预测](../research/outputs/course_p1p2/tables/per_image_predictions.csv.gz)、本轮回执`p1p2` |
+| E2 持续FN的地图层分解 | HF **908/7,200次FN、156原图**：819像素图空；89非空，其中27命中small、39仅large、23无GT交集。23/600原图全部12次均FN。candle/A/033全部12次空图；capsules/A/027,s17,bright有small-hit却是FN | 27次已有局部命中应检查image gate；819次只能称无超阈值区域，不能称encoder抹掉信息。需连续GT区域响应、正常尾部和匹配来源 | [HF逐次表](../research/outputs/local_response_diagnosis_v1/gate_results/paired_observations.csv.gz)、回执`hf` |
+| E3 图像TP掩盖小缺陷漏定位 | HF含small的TP共3,386次，其中**644无small-hit**：396仅large、148阳性图无任何GT交集、100空图。capsules/A/030,s17,clean为TP，但GT bbox[110,88,114,95]与预测blob[101,87,110,97]零交集 | 644次不是图像FN；大缺陷代偿、GT外报警和阈值不足不能合并成“弱缺陷压制”。先看响应位置及token→地图坐标链 | HF逐次表；[matches](../research/outputs/local_response_diagnosis_v1/map_extract/matches.json.gz)、[blobs](../research/outputs/local_response_diagnosis_v1/map_extract/blobs.json.gz) |
+| E4 正常FP有空图与真实热点两类 | HF **407/4,320次FP**：163空图、244非空图，后者311个blob。pipe_fryum/N/006,dim,s43与N/228,bright,s43有超阈值纹理热点；弱真缺陷A/021、030、033、034也仅略高于阈值 | 不能仅按峰值、面积或是否有blob分开真缺陷与正常纹理；旧形态/外环描述尚无稳定跨类区分。需匹配正常外观、尺度、亮度的对照 | HF逐次表；[blob标签](../research/outputs/local_response_diagnosis_v1/blob_comparison/blob_gt_labels.csv.gz)、[atlas11](../research/outputs/local_response_diagnosis_v1/figures/atlas_sheet_11.png)、[atlas22](../research/outputs/local_response_diagnosis_v1/figures/atlas_sheet_22.png) |
+| E5 image gate可凭空删除已存在定位 | HF→top-only：274次TP→FN；含small242次/64原图。**244条丢失组件raw命中像素完全不变**。candle/A/054,s17,clean,component1仍是4像素命中 | 这里可明确归因gate；不能据此做“恢复丢失特征”论文。pixel-supported AND门又减少163FP、增加188FN，简单AND/去max已失败 | [组件变化](../research/outputs/rank_error_bridge_v1/results/small_component_changes.csv.gz)、[撤销报警](../research/outputs/local_response_diagnosis_v1/gate_results/revoked_alarm_ids.csv) |
+| E6 地图层也存在真正损失 | LoCrop→HiCrop的1,179条small组件报告命中损失中，**1,170条candidate raw-hit=0**，9条仍有raw-hit。candle/A/016,s17,bright,component1：67→0命中像素 | 与E5不同，但特征细节、上下文、匹配及各自像素阈值同时变了；不能直接叫高分辨率破坏表示。需逐层连续响应及阈值归因 | 同上组件变化表；本轮回执`small_component_losses` |
+| E7 仅改校准预算也有相反条件效应 | EA50→EA203固定E_mean分数及Amulti地图：clean FP45→40，bright FP70→90，shift FP50→53；每条件1,080正常判断。bright新增例candle/N/0011,s17 | 这是normal阈值集/顺位变化，不能归因encoder；更多校准图不保证每个shift的FPR下降。需正常尾部来源而非再调阈值 | [EA逐图配对](../research/outputs/course_p3_ea_calibration_v1/evaluation03/paired_images.csv)、[固定对照契约](../research/outputs/course_p3_ea_closeout_v1/controls.json) |
+| E8 问题不只“小目标” | P1/P2 C19 candle/A/067（AE）、C02 candle/A/094（模板）是较大低对比表面FN；C14 cashew/A/075（AD）为细小斑点FN。原始2,078个GT组件另有364个在448 nearest栅格化后消失 | 大低对比与微小缺陷可能原因不同；364是标签组件损失，不是364图像FN或RGB信息损失。必须保留native GT可见性及共同448评价 | [案例与说明](../research/outputs/course_p1p2/failure_cases.json)、[GT栅格化表](../research/outputs/course_p1p2/tables/mask_resolution_summary.csv) |
+| E9 增加正常参考造成部分样本退化 | 同seed K4→8：**21次TP→FN/20原图**，同时78次FN→TP/69原图；12次FP→TN、14次TN→FP。21次均score与threshold同时下降，score降得更多。capsules/A/041,s17的margin +0.019528→−0.005449 | 总体FN338→281，不能说更多参考总体更差。至少7次原TP本已像素图空；必须先排除“消除GT外正常热点使碰巧TP消失”，再谈真实缺陷被正常支持吸收 | P1/P2逐图预测；本轮回执`k4_to_k8` |
+
+E5/E6是两种已分开的输出损失；E2/E3/E4是目前最需要解释的真实错误。E1、E9给出了可冻结的诊断样本身份，但**选择出的失败组不能用来单独报告方法提升**。成功样本、正常对照及完整cohort仍须保留。
+
+### 3.3 由问题表筛出的研究方向
+
+**优先验证一个问题：正常参考增加时，为什么部分真实缺陷变得更难检出？能否让正常模型扩展覆盖范围，同时保留对真实缺陷的区分能力？** 暂称“缺陷可检出性约束的正常参考建模”，状态为 `OUR_HYPOTHESIS / UNVERIFIED`，不是已经成立的新算法或CVPR立项。
+
+E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无法用阈值上升解释；但也还不能说缺陷被正常patch吞掉。要区分两种可以并存的解释，并保留混合或无法归因的记录：
+
+1. **真正的缺陷证据下降：** 新增合法正常patch与GT处异常patch混同，使局部异常间隔下降。
+2. **原先是碰巧报对：** K4的图像报警来自GT外的正常热点；K8正确降低热点，暴露出原本就没有检测到缺陷。
+
+后者若占主要部分，会削弱“保护K4缺陷证据”的总体动机，仍须单列剩余GT内损失的数量、大小与重复性。不能用21次图像翻转代替局部因果证据。对参考不足推高正常尾部的路径，另在其他seed/样本中检查；本次K4→8的18个class×seed阈值全部下降，不能继续拿“阈值升高”解释这21例。
+
+可能形成贡献的地方是**找到可从合法信息估计的支持质量或表示学习目标**，超越单纯覆盖正常空间，同时改善真实异常间隔和罕见正常的误报。仅把`m=s−τ`写成`Δm=Δs−Δτ`、报告K增大有退化、增加参考加权/投票，都不足以构成新贡献。正常数据本身不能无条件指明未来任意缺陷；需要明确结构假设或辅助监督。若采用合成缺陷或adapter训练，必须验证真实缺陷迁移、披露预算，并与普通增强/adapter对比，不能宣称无条件normal-only保证。
+
+| 其他问题家族 | 本轮决定 | 理由 |
+|---|---|---|
+| 图像与区域一致的可靠决策（E2/E3/E5/E7） | 作为所有候选的评价契约；暂不单独立项 | 简单AND/OR、max/top与校准已有大量近邻；旧对照已证明减少FP可能取消真实图像检出。需要新的局部证据才有方法动机 |
+| 正常纹理与弱缺陷的表征区分（E1/E4/E8） | 保留为次优先问题，先做真实失败归因 | 28共同FN是具体入口，但既有DCP-SFR、normal-subspace和adapter方法已覆盖宽泛目标；当前没有证据指定哪一种新表示应当有效 |
+| 裁块/高分辨率/注意力局部化（E6） | 不作为新主线 | 既有裁块、ContextNormal、局部信息路径等负结果保留；单改模块名不构成新依据 |
+
+### 3.4 最近工作排重：哪些不能再称新
+
+2026-10-29定向审计；以下时间与“已覆盖内容”来自作者/正式来源，属`AUTHOR_RESULT / VERIFIED（来源支持）`；第三列为我们的研究判断。未独立复现作者模型。范围为指定章节或摘要，非所有论文全文精读；没有检索到同名方法不等于新颖性证明。
+
+| 最近工作 / 来源与阅读范围 | 已覆盖内容 | 本方向还必须证明的区别 |
+|---|---|---|
+| [Human-in-the-Loop Memory Correction](https://arxiv.org/html/2608.17775v1)，2026-08-18预印本；§III-B3、IV-I1 | 已讨论真实缺陷接近合法正常bank条目，以及删除正常邻居导致FP的两难 | 不可声称首次发现“正常参考吸收缺陷”；须超越人工反馈/删除条目，且目标可在声明的监督下获得 |
+| [Hyper-FSAD v2](https://arxiv.org/html/2605.10628v2)，首投05-11、v2 08-12；理论部分/Theorem1 | sparse matching及正常覆盖与异常间隔的分离条件已有分析 | 不能把假定的异常margin写成仅由正常数据可认证；需要实际可估计目标和真实缺陷证据 |
+| [CleanCon](https://arxiv.org/html/2608.23295v1)，08-24预印本；§6.3/7/8、App.D.6及[官方README](https://github.com/jw-chae/cleancon) | 污染训练池下，memory纯度/来源数/覆盖与实际检出效用并非同一排序 | 本项目使用官方标注正常的支持集；这一区别本身仍不够，必须在干净支持设定中定位机制并解决效用目标 |
+| [ConceptADapt](https://arxiv.org/html/2608.05743v1)，08-06预印本；方法部分 | support normal concepts、动态attention、LoRA以及异常重建shortcut已被处理 | 泛称“适配normal concepts并保护缺陷”不新；机制、监督和同预算收益须具体区分 |
+| [SPARC](https://arxiv.org/html/2608.18585v1)，08-19预印本；方法及局限讨论 | 少量verified-normal部署图的按位置nuisance子空间投影；正常变化与缺陷方向可能重叠 | 不再把“去光照子空间保护微缺陷”当空白；本项目也不能从此前toy photometric结果推出通用校正路线 |
+| [Certification Limits](https://arxiv.org/html/2610.00236v1)，arXiv标首投09-23；§3.2–3.5及实验协议 | 支持样本/类别数、正常校准可认证性和跨分布风险边界 | 控制正常错误率不是缺陷检出能力保证；统一阈值理论本身不足以解决E1/E9 |
+
+原§4及§4.1的DCP-SFR、RAID、CostFilter-AD、UniVAD和校准先例继续有效。**当前只有一个值得做区分实验的问题，没有通过新颖性与方法有效性双重审核的CVPR方案。** 这是阶段结论，不是“整个领域已经做完”。
+
+### 3.5 下一项验证及退出条件
+
+已完成：原始表计数、逐图交集、K4→8判断翻转与分数/阈值分解；零新forward。以下尚未运行，不以本次数表代替机制验证。
+
+1. **先查21次翻转发生在哪里。** 保留全部21次TP→FN、78次反向变化及正常变化对照，按原class/seed/K4/K8配对。追踪GT区域、图像score贡献区域和新增参考的匹配来源，分开原生token、投影/平滑后连续地图、像素阈值和image gate。检查几何、query foreground mask、reference选择和后处理是否随K变化；固定它们的控制与原方法默认分开。
+2. **先判断是否值得做支持方法。** 分别量化GT内证据下降和GT外热点消退，可同时发生；仅剩后者时撤销“缺陷证据被新增正常参考吸收”的当前动机，转而诊断E1/E2真实缺陷为何始终无足够局部响应。若GT处证据确有可重复下降，再检验普通最近邻覆盖、校准尾部变化能否充分解释，不能直接声称需要新模块。
+3. **用28共同FN作另一组真实失败诊断。** 检查native GT可见性、对比度、缺陷尺度及各模型的连续响应；配对成功异常和正常样本。它们是定位原因的开发组，方法评价必须回到全部cohort，不能只报这28张救回率。
+4. **有机制后才决定方法与监督。** 优先比较同预算随机参考、正常覆盖/密度、简单匹配约束；数据访问、编码量和memory大小都计入。GT oracle只报告预声明候选集合中的最佳表现，不参与方法选参考；未穷尽并求得最优时不称恢复上界。若需辅助异常/合成监督学习支持目标，明确哪些信息能迁移、哪些假设无法满足；不因目标CVPR就省略强简单对照。
+5. **探索与确认分开。** 本轮及下一轮归因允许在已暴露development修正假设并留痕，不机械套事后5%收益门槛。方法候选形成后，按§7冻结主张、δ/ε理由、预算与独立确认用途；探索中的同图多seed不冒充扩样。新编码前核验旧缓存可用性；缺失就先固定等价复算和资源预算，不能用先前24个已命中样本的toy缓存顶替这些真实FN。
+
+复算本轮问题表（输出须为不存在的新文件）：
+
+```sh
+python3 scripts/research/audit_real_errors.py --root . --output /tmp/real_error_replay.json
+```
+
+该脚本重放全部27,840条P1/P2决策、2,880对K4→8判断及HF11,520条记录，保存来源哈希和精确ID。它不拟合新阈值、不训练、不访问新测试集。历史NO_GO、不完整probe、已撤回部件代理及最近的photometric/composition停止结论均不因新问题表重启或改判；见本线程[PR33](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/33)、[PR34](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/34)的独立封存结果。
+
+### 3.6 历史首轮问题：裁块机制
 
 **RQ1：few-shot 工业异常检测中，局部裁块的检出收益来自更多空间细节、改变的匹配上下文/坐标，还是分数读出与校准？为什么这些收益在位移后可能伴随误报和边缘定位损失？**
 
