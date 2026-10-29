@@ -1012,6 +1012,43 @@ EA203相对同预算AD203四条件总量FP−6/FN−374；相对旧AD50也双降
 
 **修正后的取舍。** 在当前证据下，课程工程主线优先保留EA50/EA203的真实净收益与限制；若继续小缺陷读出研究，优先重新考察简单BOX14，复杂REGION和线性头不作为默认主线。未来允许有限新增漏检时，应在新确认结果前固定总体FP/FN目标、small损失占比与原图数、逐类/逐扰动容忍范围及错误成本，不从这次结果倒推一个恰好让某臂通过的百分比。放宽保护规则只改变继续研究的判断，不补足新颖性、独立验证或部署证据。本轮未指定通用“可接受损失”阈值、未挑类别拼装方法、未启动新实验。
 
+**BOX14 的 65 次新增 small FN：读出机制与扰动分解（2026-10-29，CPU、既有结果）。**
+
+[逐例 CSV](../research/outputs/box14_failure_analysis_v1/new_small_FN.csv)、[全部汇总](../research/outputs/box14_failure_analysis_v1/summary.json)、[回执](../research/outputs/box14_failure_analysis_v1/receipt.json)与[第二公式核查](../research/outputs/box14_failure_analysis_v1/audit.json)保存本轮证据。11520 条保存预测与校正后的 xy 点逐条核对；重读原 GT masks，以 yx 半开框计算 BOX14 与 GT 交叠，未重算热图。29 个历史文件哈希不变、18 组正常校准次序统计核对、210 个混淆计数复算通过。同作者第二实现核查不是独立审稿或独立数据确认；0 新拟合、预测、encoder、GPU、阈值搜索及 bootstrap。
+
+首先修正问题定义：65 次涉及 44 张原图，不是 65 个独立缺陷；20 次最高点在小 GT 内、45 次在 GT 外，36 次 BOX14 窗口与小 GT 相交。只有 **7 次图像记录原先有 small 局部命中，共丢失 8 次组件命中**；其余图像虽然含小缺陷并曾报警，不能当作已经正确定位了该小缺陷。原局部像素证据未改动，组件损失来自图像级撤警后的 gating。
+
+最关键的是 **52/65 次原 HF 报警仅由 TOP2007 分支触发，峰值分支在 HF 联合阈值下并不通过**。HF 是标准化峰值与全图最强 2007 像素均值的 max；BOX14 是最强连续 14×14 区域均值，两者不只是对同一个尖峰做不同强度的平均。另 13 次峰值本身过 HF 阈值、BOX14 未过自身阈值，才直接对应“尖峰到区域证据”的损失；上述 7 次真实局部命中损失全部在这 13 次中（capsules 5 次、fryum 1 次、pipe_fryum 1 次）。这要求同时保留“局部尖峰”和“大范围聚合响应”两种失败解释，不能只围绕小缺陷尺寸做修补。TOP2007 不要求这些高响应像素连续，也不能仅凭分支通过就认定它们来自 GT 内；本轮未读取完整热图计算这 2007 个像素的 GT 贡献。
+
+| 条件 | 新 small FN／挽救 | 新漏检中 TOP2007-only | BOX14 在 clean 时仍报警 | 整体 ΔFP／ΔFN |
+|---|---:|---:|---:|---:|
+| clean | 13／23 | 10／13 | — | +1／−12 |
+| dim | 11／23 | 8／11 | 2／11 | −5／−18 |
+| bright | 19／17 | 17／19 | 11／19 | −48／+4 |
+| shift | 22／19 | 17／22 | 9／22 | −40／+15 |
+
+**Candle 的退化主要不是已定位的小尖峰被压掉。** 16 次新增 small FN 中，15 次是 TOP2007-only，0 次原有 small 局部命中；按 clean/dim/bright/shift 分别 4/1/8/3 次。bright 的 8 次全是 TOP2007-only，BOX14 原始分数全低于同图 clean，7 次从 clean 报警变为不报警，标准化 BOX14 分数下降中位数 1.775；shift 的 3 次也全是 TOP2007-only、全由 clean 报警转为不报警。仍不能把全类 FN 净增 33 全归于小缺陷：含 small 净增 7，不含 small 净增 26。问题是 candle 的异常证据与连续小窗读出不匹配，亮光会进一步削弱该局部读出；物理上的饱和、反光或具体部件原因尚未读取 RGB 验证。
+
+**Bright：有实际局部分数下降与热点切换，但不是统一机制。** 19 次中 14 次 BOX14 原始分数低于 clean；BOX14 z 变化中位数 −0.789，TOP2007 z 变化中位数 +0.035。11 次 clean 时 BOX14 报警，其中 9 次 clean 时 HF 也报警；另 6 次 clean 时两者都不报警，2 次已是 HF-only。最高区域位置相对 clean 位移中位数约 109 个 448 画布像素，支持“最强响应位置会切换”的描述，不能将它称作配准误差，更不能仅凭此断言反光因果。
+
+**Shift：不能把 22 次都叫作扰动压掉了 clean 检出。** 12 次 clean 时两者均不报警、平移后只有 HF 报警，9 次才是 clean 时两者报警而 BOX14 在 shift 丢失，1 次原本就为 HF-only。BOX14 z 变化中位数约 +0.005，TOP2007 为 +0.725，故总体更符合“HF 从大范围聚合响应获得报警而局部窗口未跟上”，不是整体 BOX14 分数统一下跌。按 index 保存的实际 native dx/dy 映射回 448 后，BOX14 位置偏离纯平移的位置残差中位数约 44.9px；这是 argmax 改变，不是已证明的坐标 bug。22 次原生 GT 像素数均未减少、无完整 GT 组件消失；9 次小组件在 448 栅格上的总面积减少，不能据此说缺陷被移出画面。完整 crop/特征非平移等变及固定位置响应变化仍未做因果隔离。
+
+**误报收益与漏检损失共享证据类型。** BOX14 消除 135 次原 FP、同时新增 43 次，净少 92；消除的 135 次中 115 次也是 TOP2007-only（bright 52/57、shift 47/52）。新漏检的区域均值/峰值比中位数 0.900，消除误报为 0.921，且四分位区间明显重叠；不能从这些未匹配的选择后子组宣布一个可靠形状阈值。直接恢复所有大范围聚合响应会同时恢复相当一部分误报，尚未得到额外可分证据。
+
+**校准细节也不能错归因。** 43/65 次 BOX14 p=3/51，离原 p≤0.05 只差一个正常样本的秩，但这不是放宽阈值就无代价的证据。BOX14 是单尺度读出，没有 REGION 的联合多尺度惩罚。其正 IQR 标准化与正常分位数阈值可以代数抵消，等价于 raw BOX14 超过 50 张正常校准图中第 49 小的 raw BOX14；四条件使用同一阈值。因此既不能说 bright/shift 自动提高了阈值，也不能仅凭 IQR 不同宣称校准错误。保存原始峰值 P、区域均值 B 及各自 raw 截止 T_P/T_B，核验 `B−T_B=(P−T_P)−(P−B)+(T_P−T_B)`；这只是账面分解，不是因果贡献比例。
+
+**允许少量新增漏检的验证设计：已固定判断规则，cohort 身份待定，NOT_RUN。** [机器协议](../research/outputs/box14_failure_analysis_v1/validation_design.json)规定唯一主比较为原样 BOX14 对 HF；MAX、TOP2007 只作机制对照，不从四臂事后挑赢家。固定 K4、三 seed、四条件、相同 50-fit/50-threshold 正常 IDs 和原阈值规则；不改窗口宽度、不增加 OR 撤警/救回分支、不挑类回退。下面是研究筛查的风险预算提议，不是工业安全标准，也不是从 1.92% 倒推出“通过线”：
+
+1. **总体净收益：** macro FPR 相对下降至少 10%，配对 ΔFPR 的 95%CI 上界 <0；整体与 small FNR 点估计均不增加，95%CI 上界不超过 +1pp。
+2. **有限个体损失：** 新增 small 漏检／HF 原已检出 small 的 95%CI 上界 ≤3%，同时 gated small 组件命中率不能净降。允许个别损失，用总收益和明确上限约束，而不是要求零损失；挽救数不能抵消 gross loss 的计算。
+3. **不掩盖局部伤害：** 各类整体及 small FNR 增幅 ≤2pp，各条件 FNR/FPR 增幅 ≤1pp，各类×条件整体及 small FNR 增幅 ≤3pp。完整报告分母与区间，小分母/无法判定不得算通过；这些点估计护栏本身不构成普遍鲁棒性证明。
+
+固定 2000 次按原图/近重复组聚类、类别与原始标签分层的 paired bootstrap，同一原图的所有条件与 seed 一起抽样；区间仅对固定参考/校准选择条件成立。旧 960 原图不能重新随机划分后冒充独立确认；新增 VisA 类与 MVTec 也须先核对历史 pilot/基线/方法选择暴露，再封存精确 IDs、近重复组和缓存。若没有合格新身份，只能标为迁移回放，不能写独立验证。当前未冻结新 cohort、未做功效保证、未运行新评分/拟合/区间或排队 GPU。
+
+**当前判断：BOX14 值得保留为简单强对照，尚不是可靠替代方案。** 在这组旧 development 上，candle 全类 FNR +2.75pp、bright +4.67pp 已超过上述宽松逐类/单元护栏，所以仅取消“零新增”仍不能称全面鲁棒。下一步真正值得验证的问题是：局部连续响应与大范围聚合证据能否在正常扰动下得到可区分的可靠性证据，且保留这 7 次真实局部命中；本轮没有提出或证明一个新融合器，更不将普通 BOX14 包装为 CVPR 创新。
+
+复现：`python3 -B scripts/research/diagnose_box14_failures.py --repo /absolute/repo --masks /absolute/pinned/masks.npz --output /absolute/fresh-output`。脚本只读取冻结预测、正常读出、校正 GT 元数据及原 masks；临时解压通过 TemporaryDirectory 自动清理。解释并入本节、没有另建并列报告，旧协议/结果/NO_GO 原字节保留。
+
 **本轮定向文献复核及新颖性边界。** ResAD已用正常最近邻残差、normal约束及分布估计处理跨类问题；其Appendix A.2明确讨论少量参考样本代表性不足。[ResAD arXiv:2410.20047v1，§3.1–3.4、A.2–A.3](https://arxiv.org/html/2410.20047v1)。ResAD++进一步包含特征分布匹配，因此简单“残差对齐/normal对齐”不是空白：[arXiv:2509.23741v1，Introduction与§2](https://arxiv.org/html/2509.23741v1)。HNQ-GAD的官方摘要已描述微小缺陷低残差、正常变化高残差，并用残差引导实例正常性学习：[CVPR2026官方摘要](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)。后者本次取得官方索引摘要，直接正文访问仍403；未核验全文/实现。Res²CLIP亦研究残差空间对齐：[arXiv:2605.16171v1摘要](https://arxiv.org/abs/2605.16171v1)。以上为定向重叠检查，未复现作者代码、未审读全部图表，不声称穷尽搜索。值得争取的区别只能是可验证的少样本参考失配机制及其小缺陷保护效果；尚不能称为CVPR创新点已经成立。
 
 **相关工作重叠检查。** [来源与实际阅读范围](../research/outputs/cached_information_probe_v1/literature.json)记录六项primary sources。SimpleNet（CVPR2023）已有feature adapter和合成异常判别器；DeSTSeg（CVPR2023）已有合成异常约束与学习式融合；ReConPatch（WACV2024）已有正常特征的对比度量适配；ResAD/ResAD++已有跨类残差学习，因此“增加分类头/adapter”不能单独构成创新。[HNQ-GAD（CVPR2026）](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)官方索引摘要更直接指出细微缺陷可产生低残差、正常变化可产生高残差，提出残差引导的实例正常性学习。当前只核对摘要和元数据，直读返回403，全文/代码/具体监督预算尚未核验，不能声称与作者方法已完成实证区别。我们的负结果与这个问题相符，但不是首次发现。探针首先判断已有标量信息是否值得继续建模；任何后续新方法需另有可检验机制和未用于选择的数据验证。

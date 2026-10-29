@@ -1,0 +1,71 @@
+{
+  "version": "BOX14_LIMITED_LOSS_VALIDATION_DESIGN_V1",
+  "status": "DESIGN_FIXED_COHORT_IDENTITY_PENDING_NOT_RUN",
+  "created": "2026-10-29",
+  "purpose": "Test whether an unchanged simple spatial readout gives useful net error reduction with bounded gross small-defect losses, without hiding class or perturbation harm.",
+  "evidence_boundary": "Prospective research screening criteria proposed after development inspection, not a deployment safety standard, not a retrospective pass, and not a CVPR acceptance criterion. Historical NO_GO remains unchanged.",
+  "primary_comparison": "Unchanged BOX14 versus unchanged HF",
+  "mechanism_controls": ["MAX", "TOP2007"],
+  "method_lock": {
+    "input": "Same frozen HF maps for all four readouts; K4 reference library; seeds 17,29,43; no new backbone or classifier fitting.",
+    "BOX14": "Maximum of all valid stride-one 14x14 spatial means on the existing 448x448 HF map, with no padding or GT selection.",
+    "HF": "Original maximum of standardized peak and global top2007 mean, with its own joint normal calibration.",
+    "normal_budget_per_class_seed": {"fit": 50, "threshold": 50},
+    "threshold": "Original normal-only p<=0.05 rule, score strictly above the 49th ascending calibration score of 50; clean calibration held fixed across all conditions. Each readout calibrates its own score with identical normal IDs.",
+    "conditions": ["clean", "dim_070", "bright_130", "shift_12_m8"],
+    "forbidden_adaptation": ["No box-width, p-value or threshold sweep", "No class-specific fallback", "No GT-based peak selection", "No OR fusion or rescue rule tuned to the 65 cases", "No replacement of primary candidate by the best control after results"]
+  },
+  "cohort_requirements_before_execution": [
+    "Seal exact dataset version, class list, image IDs, near-duplicate groups, hashes, normal roles and history of exposure before viewing any new candidate outcome.",
+    "Current 960 originals and all their seeds, crops and perturbations remain development; random splitting them now is not independent confirmation.",
+    "VisA additional classes and MVTec baseline test sets are not automatically unseen: audit prior pilot, baseline and method-selection exposure separately. If only previously exposed data are available, label the result external transfer/development replication, not blind confirmation.",
+    "Retain all eligible images in each declared class and equal class/condition weights. Do not exclude candle or choose classes after evaluating BOX14.",
+    "Exact new image identities and available mask/map caches are not yet frozen. No inference job is authorized or queued by this design. Missing maps require separate resource review; no automatic GPU export."
+  ],
+  "decision_unit": {
+    "observation": "One original image, reference seed and condition",
+    "independent_unit": "Original image or declared near-duplicate source group, retaining all seeds and perturbations together",
+    "small_definition": "Existing 8-connected transformed 448x448 GT component with area<=196; disclose condition-dependent component changes and retain original-GT small stratum as a secondary sensitivity table.",
+    "gross_new_small_loss": "HF alarm true and BOX14 false among small-containing observations, divided by HF-detected small-containing observations; rescues do not cancel this quantity.",
+    "local_small_hit": "Unchanged pixel evidence gated by each image alarm; report gross lost/rescued components and net hit rate separately from image decisions."
+  },
+  "screening_gates_all_required": {
+    "net_benefit": {
+      "relative_macro_FPR_reduction_point_min": 0.10,
+      "delta_macro_FPR_upper_95CI_max_exclusive": 0.0,
+      "delta_macro_FNR_point_max": 0.0,
+      "delta_macro_FNR_upper_95CI_max": 0.01,
+      "delta_macro_small_FNR_point_max": 0.0,
+      "delta_macro_small_FNR_upper_95CI_max": 0.01
+    },
+    "bounded_replacement_loss": {
+      "gross_new_small_loss_upper_95CI_max": 0.03,
+      "delta_gated_small_component_hit_rate_point_min": 0.0,
+      "note": "Allow up to 3 losses per 100 previously detected small-containing observations, assessed with an upper confidence bound, while requiring no net small-recall or local-hit degradation. This is a proposed research risk budget, not an empirically optimized threshold."
+    },
+    "heterogeneity_guardrails_point_estimates": {
+      "each_class_delta_FNR_max": 0.02,
+      "each_class_delta_small_FNR_max": 0.02,
+      "each_condition_delta_FNR_max": 0.01,
+      "each_condition_delta_FPR_max": 0.01,
+      "each_class_condition_delta_FNR_max": 0.03,
+      "each_class_condition_delta_small_FNR_max": 0.03,
+      "note": "Rates are absolute differences, e.g. 0.03=3 percentage points. Report all class/condition intervals and denominators; passing point guardrails alone is not proof of universal robustness."
+    }
+  },
+  "statistics": {
+    "bootstrap_replicates": 2000,
+    "rng": "PCG64 seed 20261029",
+    "resampling": "Paired source-group bootstrap, stratified by class and original normal/anomaly/small stratum. Retain all seed/condition observations for sampled groups. Use equal class/condition weights for macro rates, and pooled gross-loss ratio with explicit denominators. Show paired 95% percentile CIs.",
+    "uncertainty_scope": "Conditional on frozen reference and normal-calibration selections. Three reference seeds do not make independent test images. Undefined or insufficiently precise denominators yield INCONCLUSIVE rather than a pass; no optional sample expansion after unblinding.",
+    "secondary_tables": ["Raw FP/FN and gross corrected/new errors", "Gross new and rescued small FN plus distinct original IDs", "Small and non-small anomaly strata", "Lost/rescued gated small components", "All class, condition and seed cells", "HF peak-driven and top2007-only strata without selecting a new rule"],
+    "cost_sensitivity": "Descriptively report normalized cost (FPR + lambda*FNR)/(1+lambda) for predeclared lambda=1,5,10; do not pick a favorable lambda as the primary gate. Real deployment cost/prevalence remains unspecified."
+  },
+  "outcome_policy": {
+    "GO_SCREENING": "All gates pass on a sealed cohort: proceed to separate novelty and cross-benchmark confirmation work, not automatic deployment or publication claim.",
+    "PARTIAL_NET_BENEFIT": "Aggregate benefits but a heterogeneity guardrail fails: retain course evidence and precise failure scope, not a robust replacement claim.",
+    "INCONCLUSIVE": "Confidence or sample identity is insufficient; do not tune thresholds or relabel development as confirmation.",
+    "STOP_VERSION": "Clear harm or primary benefit failure: stop this fixed version, preserve outputs; any later method needs a new mechanism and protocol."
+  },
+  "current_development_does_not_qualify": "Candle overall FN+33/1200=+2.75pp and candle bright FN+14/300=+4.67pp already violate proposed class/cell guardrails. The 1.92% pooled gross loss point estimate alone cannot qualify BOX14; no new CI or confirmation run performed."
+}
