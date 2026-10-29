@@ -188,6 +188,22 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **后续信号诊断（独立冻结后执行）：** 因上述门槛通过，[信号协议](../research/outputs/reference_token_causality_v1/signal_protocol.json)声明三项不读取label/GT的公式：S1为query的K7留参考使用次数相对八张正常参考整图leave-one-out次数的平滑log比；S2为同一query图内对获胜参考token的反向midrank；S3为两网格完整8邻域的平均距离减中心d1，另保留ring_mean组件控制。所有公式都在完整160图/1024位置计算，不扫阈值、不翻方向、不拟合、不组合择优。normal池只含原八参考图，自身原图及全部旋转排除；S1两侧每个候选均有7×1024次机会，但query侧干预相关，不能解释为校准概率。评价端才读GT：主范围为原K8赢得N282/token458且keep的tokens，辅助为全部keep；异常GT相交token对正常原图token，原图等权且每图有效token等权，逐信号与d1严格同支持，零匹配与无完整邻域均披露coverage。S1同图同winner内常数，S2同图同winner内只是d1的单调排名，S3与d1代数耦合、邻域特征仍带ViT上下文；各自AUROC不能证明新增条件信息。GT-free计算不改变target与入口来自GT诊断的事实，所有数据仍是development。
 
+**信号结果（评价完成，独立最终复算待回执）：** [八项指标](../research/outputs/reference_token_causality_v1/signal_evaluation_repaired/metrics.csv)采用固定方向、原图等权和同支持d1。下表保留三项声明信号与组件控制；数值是GT相交token对正常原图token的诊断AUROC，不是标准pixel AUROC或图像检出率。
+
+| 信号 | TARGET458 | 同支持d1 | 全库获胜匹配 | 同支持d1 |
+|---|---:|---:|---:|---:|
+| S1 相对正常的LOO使用频率 | 0.5769 | 1.0000 | 0.6567 | 0.8899 |
+| S2 反向midrank | 0.5962 | 1.0000 | 0.7668 | 0.8899 |
+| S3 邻域距离减中心距离 | 0.5385 | 1.0000 | 0.4554 | 0.8896 |
+| ring_mean组件对照 | 1.0000 | 1.0000 | 0.7510 | 0.8896 |
+
+主范围实际仅13张异常图的14个GT相交token、2张正常图的2个token；58/60正常图完全没有此匹配，100异常中86张无匹配、另1张仅匹配GT外位置。[完整coverage](../research/outputs/reference_token_causality_v1/signal_evaluation_repaired/coverage.csv)没有把这些图伪造为零分负例。d1=1只描述该极窄条件子集，不能导出可部署阈值或总体FPR。主范围GT面积比例min/median/max为0.0183/0.1277/0.4659，均为混合token。全库S1/S2含100异常/60正常、1161正token/35097负token；环形信号排除32正/321负无完整邻域位置，仍由全部160原图贡献，d1已同步排除相同位置。
+
+**结论：NO_ADDED_VALUE_ESTABLISHED。** 三个预声明信号均未优于同支持d1；ring_mean在主范围仅追平、全库仍更差。本轮停止这三个统计的候选开发，不翻转S3方向、不组合择优、不扫窗口，也不据稀疏正常支持降低token专属阈值。这不证明所有可能的组合都无信息，更不证明缺陷信息被表征抹除。值得保留的未决问题是：N282/token458匹配了缺陷相关内容，还是GT相交token中大量正常外观及上下文？bank单token干预证明它影响最终局部命中，却不能区分这两个来源；需要另立成对、内容可分离的证据，不能用继续筛这九例的统计量替代。本轮未运行该后续实验。
+
+**数值与复现记录：** StageB封存源码来自`9021461`，加载224特征、18.08秒、峰值191377408 bytes、零encoder；全部160原K8距离和winner精确一致。首次启动被输入/输出路径隔离拒绝，未计算；把相同SHA的StageA审核回执置于独立输入目录后成功，旧日志保留。原评价被历史OpenCV `INTER_AREA`面积比例上溢拦住；全160图中28图/180token最大为1.0000000377185645，float64全1输入可独立复现相同上溢。[明确amendment](../research/outputs/reference_token_causality_v1/signal_evaluation_amendment.json)只允许一个float32 ε内的上界clip到1，负数/非finite/更大值拒绝；所有GT>0支持精确不变、原数组未写回。修复源码来自`c1c3022`，生产协议与信号数组不变，评价1.91秒；[首次失败](../research/outputs/reference_token_causality_v1/signal_evaluation_failure.json)仍保留。
+
+
 **CVPR定位核查：** [本轮来源回执](../research/outputs/reference_token_causality_v1/novelty_sources.json)固定论文版本、实际阅读范围和五个官方代码commit；这是来源核验，不是独立复现。[RAID](https://arxiv.org/html/2602.19611v1)已处理不可靠模板/匹配噪声遮蔽细小缺陷，few-shot实现使用辅助数据上的合成异常监督；[CostFilter-AD](https://proceedings.mlr.press/v267/zhang25e.html)已有匹配cost过滤；[InReaCh官方实现](https://github.com/DeclanMcIntosh/InReaCh/blob/07b408a5c1b186fa16baada6f32e5dabc742f70b/InReaCh.py)、[FUN-AD](https://arxiv.org/html/2411.16110v1)和[SoftPatch+](https://arxiv.org/html/2412.20870v2)分别覆盖双向匹配/互惠可信度、正常典型性与memory重权。因此“正常参考吸收缺陷”“hub删除”“互惠NN”“加context模块”均不能直接作创新主张。RAID本轮固定HEAD已删除旧few-shot目录，直接复现应先恢复匹配版本，不能宣称当前官方树开箱可用。
 
 可保留的窄问题是 **OUR_HYPOTHESIS / UNVERIFIED：合法正常参考的一次匹配，何时可以作为当前query正常性的证据？** 本轮最多检验其可区分性。token458在60正常上尚无阈值级删除代价，故还没有证明query条件策略优于静态删token；η8其余5例的替代作用也排除了“唯一必要元凶”的说法。后续只有在去掉N282/固定token身份后的迁移、完整正常成本，以及d1、密度/CSLS、互惠排名和简单静态/随机删除对照中仍显示新增信息，才有依据推进方法。仍须保持few-normal参考预算、图像与像素两级输出及normal-only校准；当前诊断符合报告的受控消融范围，但不是1/2/4/8shot×3seed正式新方法结果，也未达到CVPR GO。

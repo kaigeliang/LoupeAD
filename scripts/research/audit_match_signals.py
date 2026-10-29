@@ -373,6 +373,20 @@ def audit(args):
     p, parent, fm, phase_a, bundle = [read(path) for path in
                                     (args.protocol, args.parent_bundle, args.feature_manifest, args.phase_a_audit, args.signal_bundle)]
     compare = Compare()
+    audit_amendment = read(args.audit_amendment) if args.audit_amendment else None
+    if audit_amendment:
+        need(audit_amendment['kind'] == 'evaluate_verified_saved_signal_scalars', 'Unsupported audit amendment')
+        compare.eq(audit_amendment['amended_auditor_sha256'], sha(__file__), 'audit_amendment/source')
+        compare.eq(audit_amendment['comparison_atol'], 1e-12, 'audit_amendment/tolerance')
+        compare.eq(audit_amendment['modified_scientific_inputs'], False, 'audit_amendment/inputs')
+        for key in ('previous_audit_source', 'previous_failure_receipt', 'diagnosis'):
+            record = audit_amendment[key]
+            compare.eq(sha(record['path']), record['sha256'], 'audit_amendment/'+key)
+        previous = read(audit_amendment['previous_failure_receipt']['path'])
+        diagnosis = read(audit_amendment['diagnosis']['path'])
+        compare.eq(previous['status'], 'FAILED', 'audit_amendment/previous_status')
+        compare.eq(diagnosis['first_audit_failure_sha256'], audit_amendment['previous_failure_receipt']['sha256'], 'audit_amendment/diagnostic_failure')
+        compare.eq(diagnosis['first_audit_source_sha256'], audit_amendment['previous_audit_source']['sha256'], 'audit_amendment/diagnostic_source')
     producer = args.source_root/'scripts/research/extract_match_signals.py'
     original_evaluator = args.source_root/'scripts/research/evaluate_match_signals.py'
     evaluator = args.evaluator_source or original_evaluator
@@ -483,6 +497,7 @@ def audit(args):
                 need(set(saved.files) == set(arrays), 'Signal archive fields')
                 for name, array in arrays.items():
                     compare.array(saved[name], array, 'signals/'+case['key']+'/'+name)
+                verified_saved = {name: saved[name] for name in arrays}
             need(arrays['query_loo_counts'].sum() == 8192 and np.all(arrays['query_loo_counts'].sum(1) <= 7168), 'Query opportunities')
             # Signal recomputation above reads no GT. Only this consumer stage
             # opens GT to independently reconstruct descriptive evaluation.
@@ -497,7 +512,11 @@ def audit(args):
                                   corrected_minimum=float(fraction.min()), corrected_maximum=float(fraction.max()),
                                   positive_support_unchanged=range_record['positive_support_unchanged'],
                                   upper_tolerance=float(np.finfo(np.float32).eps) if amendment else 0.))
-            rows, items = coverage_for(case, arrays, fraction, p['target_reference_index'], p['focal_token_id'])
+            # Evaluation's exact ties are defined by the sealed expression's
+            # stored scalars. An equivalent log expression agrees to 1e-15 but
+            # may break/reorder those ties; independently verified arrays are
+            # therefore evaluated using their original SHA-bound scalar values.
+            rows, items = coverage_for(case, verified_saved, fraction, p['target_reference_index'], p['focal_token_id'])
             coverage.extend(rows); observations.extend(items)
             evaluation_inputs.append(dict(key=case['key'], signal_npz_sha256=entry['npz_sha256'], parent_npz_sha256=case['npz_sha256']))
             budget()
@@ -539,6 +558,9 @@ def audit(args):
                 phase_a_audit_sha256=sha(args.phase_a_audit), signal_bundle_sha256=sha(args.signal_bundle),
                 evaluation_summary_sha256=sha(args.evaluation_dir/'summary.json'),
                 evaluation_amendment_sha256=sha(args.evaluation_amendment) if amendment else None,
+                audit_amendment_sha256=sha(args.audit_amendment) if audit_amendment else None,
+                audit_amendment=audit_amendment,
+                metrics_input='sha_bound_saved_signal_values_after_independent_formula_check',
                 original_evaluator_sha256=sha(original_evaluator), feature_files_hashed=len(required),
                 feature_files_loaded=len(loaded), source_images=len(cases), csv_rows=rows, model_forwards=0, training_updates=0,
                 numerical_atol=1e-12, endpoint_atol=p['numerical']['distance_atol'], maximum_absolute_error=dict(compare.errors),
@@ -640,6 +662,7 @@ def main():
     parser.add_argument('--device', default='cuda:0')
     parser.add_argument('--evaluation-amendment', type=Path)
     parser.add_argument('--evaluator-source', type=Path)
+    parser.add_argument('--audit-amendment', type=Path)
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
     if args.self_test:
