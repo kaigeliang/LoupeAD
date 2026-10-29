@@ -188,6 +188,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **后续信号诊断（独立冻结后执行）：** 因上述门槛通过，[信号协议](../research/outputs/reference_token_causality_v1/signal_protocol.json)声明三项不读取label/GT的公式：S1为query的K7留参考使用次数相对八张正常参考整图leave-one-out次数的平滑log比；S2为同一query图内对获胜参考token的反向midrank；S3为两网格完整8邻域的平均距离减中心d1，另保留ring_mean组件控制。所有公式都在完整160图/1024位置计算，不扫阈值、不翻方向、不拟合、不组合择优。normal池只含原八参考图，自身原图及全部旋转排除；S1两侧每个候选均有7×1024次机会，但query侧干预相关，不能解释为校准概率。评价端才读GT：主范围为原K8赢得N282/token458且keep的tokens，辅助为全部keep；异常GT相交token对正常原图token，原图等权且每图有效token等权，逐信号与d1严格同支持，零匹配与无完整邻域均披露coverage。S1同图同winner内常数，S2同图同winner内只是d1的单调排名，S3与d1代数耦合、邻域特征仍带ViT上下文；各自AUROC不能证明新增条件信息。GT-free计算不改变target与入口来自GT诊断的事实，所有数据仍是development。
 
+**CVPR定位核查：** [本轮来源回执](../research/outputs/reference_token_causality_v1/novelty_sources.json)固定论文版本、实际阅读范围和五个官方代码commit；这是来源核验，不是独立复现。[RAID](https://arxiv.org/html/2602.19611v1)已处理不可靠模板/匹配噪声遮蔽细小缺陷，few-shot实现使用辅助数据上的合成异常监督；[CostFilter-AD](https://proceedings.mlr.press/v267/zhang25e.html)已有匹配cost过滤；[InReaCh官方实现](https://github.com/DeclanMcIntosh/InReaCh/blob/07b408a5c1b186fa16baada6f32e5dabc742f70b/InReaCh.py)、[FUN-AD](https://arxiv.org/html/2411.16110v1)和[SoftPatch+](https://arxiv.org/html/2412.20870v2)分别覆盖双向匹配/互惠可信度、正常典型性与memory重权。因此“正常参考吸收缺陷”“hub删除”“互惠NN”“加context模块”均不能直接作创新主张。RAID本轮固定HEAD已删除旧few-shot目录，直接复现应先恢复匹配版本，不能宣称当前官方树开箱可用。
+
+可保留的窄问题是 **OUR_HYPOTHESIS / UNVERIFIED：合法正常参考的一次匹配，何时可以作为当前query正常性的证据？** 本轮最多检验其可区分性。token458在60正常上尚无阈值级删除代价，故还没有证明query条件策略优于静态删token；η8其余5例的替代作用也排除了“唯一必要元凶”的说法。后续只有在去掉N282/固定token身份后的迁移、完整正常成本，以及d1、密度/CSLS、互惠排名和简单静态/随机删除对照中仍显示新增信息，才有依据推进方法。仍须保持few-normal参考预算、图像与像素两级输出及normal-only校准；当前诊断符合报告的受控消融范围，但不是1/2/4/8shot×3seed正式新方法结果，也未达到CVPR GO。
+
+
 
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 

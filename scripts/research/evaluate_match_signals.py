@@ -20,6 +20,9 @@ import numpy as np
 SCOPES = ("TARGET458", "ALL_WINNERS")
 SIGNALS = ("excess_loo_occupancy", "reverse_midrank", "ring_contradiction", "ring_mean")
 RING_SIGNALS = frozenset(("ring_contradiction", "ring_mean"))
+ORIGINAL_EVALUATOR_SHA256 = "1c2eb29692c4c4639f7d242aae5c2a70810476e72f90326c9d38eebb5d8dc14a"
+ORIGINAL_PROTOCOL_SHA256 = "86ad4dcdf277a9688bf478f531dff68d56711f7aa074d7d148d99d7d3787f5e6"
+AREA_UPPER_TOLERANCE = float(np.finfo(np.float32).eps)
 LIMITATIONS = [
     "All images are exposed development data; no independent holdout or confirmation claim.",
     "Target458 and the stage gate originated in GT-based diagnosis. Signal computation is GT-free; target discovery is not.",
@@ -78,6 +81,52 @@ def bound_file(bundle_path, record):
     need(base in path.parents, "NPZ escapes its bundle directory")
     need(sha(path) == record["npz_sha256"], "NPZ SHA256 differs: " + str(path))
     return path
+
+
+def evaluation_policy(args, protocol):
+    """Permit only the separately bound, known INTER_AREA representation repair."""
+    amendment_path = getattr(args, "evaluation_amendment", None)
+    if amendment_path is None:
+        need(sha(__file__) == protocol["evaluation"]["source_sha256"], "Evaluator source is not sealed")
+        return None, 0.0
+    amendment = read(amendment_path)
+    expected = dict(schema_version=1, kind="gt_fraction_upper_rounding",
+                    original_protocol_sha256=ORIGINAL_PROTOCOL_SHA256,
+                    original_evaluator_sha256=ORIGINAL_EVALUATOR_SHA256,
+                    amended_evaluator_sha256=sha(__file__), producer_sha256=protocol["source_sha256"],
+                    signal_bundle_sha256=sha(args.signal_bundle), parent_bundle_sha256=sha(args.parent_bundle),
+                    gt_fraction_upper_tolerance=AREA_UPPER_TOLERANCE, operation="clip_upper_to_one",
+                    reject_negative=True, require_positive_support_unchanged=True)
+    for name, value in expected.items():
+        need(type(amendment.get(name)) is type(value) and amendment[name] == value,
+             "Unsupported or unbound evaluation amendment: " + name)
+    need(sha(args.protocol) == ORIGINAL_PROTOCOL_SHA256, "Amendment must retain the exact original protocol")
+    need(protocol["evaluation"]["source_sha256"] == ORIGINAL_EVALUATOR_SHA256,
+         "Original protocol evaluator binding was modified")
+    need(protocol["bundle_sha256"] == amendment["parent_bundle_sha256"], "Amended parent binding mismatch")
+    return amendment, AREA_UPPER_TOLERANCE
+
+
+def prepare_gt_fraction(fraction, upper_tolerance):
+    """Correct only bounded positive upper overshoot, without changing support.
+
+    OpenCV 4.10 INTER_AREA applied to a float64 all-one (1000,1500) mask
+    returns up to 1.0000000377185645. The native area mask remains immutable;
+    only this consumer's fraction magnitudes may be clipped in memory.
+    """
+    need(upper_tolerance in (0.0, AREA_UPPER_TOLERANCE), "Unsupported area tolerance")
+    raw = np.asarray(fraction, dtype=np.float64)
+    need(raw.size > 0 and np.isfinite(raw).all(), "GT fraction is empty or nonfinite")
+    need(np.all(raw >= 0), "Negative GT fraction is not a supported rounding correction")
+    need(np.all(raw <= 1+upper_tolerance), "GT fraction exceeds the declared upper rounding tolerance")
+    corrected = np.minimum(raw, 1.0)
+    support_unchanged = bool(np.array_equal(raw > 0, corrected > 0))
+    need(support_unchanged, "GT-positive support changed during representation correction")
+    record = dict(raw_minimum=float(raw.min()), raw_maximum=float(raw.max()),
+                  raw_above_one=int((raw > 1).sum()), raw_below_zero=0, raw_nonfinite=0,
+                  corrected_minimum=float(corrected.min()), corrected_maximum=float(corrected.max()),
+                  positive_support_unchanged=support_unchanged, upper_tolerance=upper_tolerance)
+    return corrected, record
 
 
 def image_equal_auc(positive_images, negative_images):
@@ -248,7 +297,7 @@ def run(args):
     start = time.monotonic()
     protocol, bundle, parent = read(args.protocol), read(args.signal_bundle), read(args.parent_bundle)
     cfg = protocol["evaluation"]
-    need(sha(__file__) == cfg["source_sha256"], "Evaluator source is not sealed")
+    amendment, fraction_tolerance = evaluation_policy(args, protocol)
     need(sha(args.parent_bundle) == protocol["bundle_sha256"] == cfg["parent_bundle_sha256"], "Parent bundle SHA mismatch")
     need(parent["status"] == "PASS" and bundle["status"] == "PASS", "Source bundle not PASS")
     need(bundle["protocol_sha256"] == sha(args.protocol), "Signal protocol binding mismatch")
@@ -279,7 +328,7 @@ def run(args):
 
     try:
         bound_file(args.signal_bundle, bundle["normal_counts"])
-        coverage, observations, input_hashes = [], [], []
+        coverage, observations, input_hashes, fraction_records = [], [], [], []
         for entry, case in zip(bundle["cases"], cases):
             need(entry["image"] == case["image"], "Case image binding differs")
             signal_path = bound_file(args.signal_bundle, entry)
@@ -293,7 +342,9 @@ def run(args):
             need(original["gt448"].shape == (448, 448) and original["gt_frac32"].shape == (32, 32), "GT geometry differs")
             need(bool(original["gt448"].any()) == bool(case["label"]), "Label and native-projected GT support differ")
             validate_arrays(arrays, original)
-            rows, items = case_rows(case, arrays, original["gt_frac32"], protocol["target_reference_index"], protocol["focal_token_id"])
+            fraction, fraction_record = prepare_gt_fraction(original["gt_frac32"], fraction_tolerance)
+            fraction_records.append(dict(key=case["key"], image=case["image"], **fraction_record))
+            rows, items = case_rows(case, arrays, fraction, protocol["target_reference_index"], protocol["focal_token_id"])
             coverage.extend(rows)
             observations.extend(items)
             input_hashes.append(dict(key=case["key"], signal_npz_sha256=entry["npz_sha256"], parent_npz_sha256=case["npz_sha256"]))
@@ -313,6 +364,17 @@ def run(args):
                        threshold_searches=0, sign_selection=False, dataset_role="exposed_development",
                        metrics=metrics, input_case_hashes=input_hashes,
                        normal_counts_npz_sha256=bundle["normal_counts"]["npz_sha256"],
+                       evaluation_amendment_sha256=sha(args.evaluation_amendment) if amendment else None,
+                       evaluation_amendment=amendment,
+                       gt_fraction_representation=dict(
+                           operation="clip_upper_to_one_in_memory_only" if amendment else "strict_unit_interval",
+                           upper_tolerance=fraction_tolerance, cases_checked=len(fraction_records),
+                           raw_minimum=min(record["raw_minimum"] for record in fraction_records),
+                           raw_maximum=max(record["raw_maximum"] for record in fraction_records),
+                           images_with_upper_overshoot=sum(record["raw_above_one"] > 0 for record in fraction_records),
+                           tokens_with_upper_overshoot=sum(record["raw_above_one"] for record in fraction_records),
+                           positive_support_unchanged=all(record["positive_support_unchanged"] for record in fraction_records),
+                           source_arrays_overwritten=False, records=fraction_records),
                        formula_audit_status="NOT_PERFORMED_BY_THIS_EVALUATOR",
                        weighting="Within each class, uniformly sample a nonempty original image, then uniformly sample its valid selected tokens.",
                        gt_fraction_summary="Min/median/max pool valid positive tokens; these distribution summaries are not image-weighted.",
@@ -331,6 +393,21 @@ def run(args):
 
 
 def self_test():
+    raw = np.array([0., .2, 1., 1.+3.77185645e-8], dtype=np.float64)
+    copied = raw.copy()
+    fixed, rounding = prepare_gt_fraction(raw, AREA_UPPER_TOLERANCE)
+    need(np.array_equal(raw, copied) and np.array_equal(raw > 0, fixed > 0), "Area repair mutated raw data or support")
+    need(fixed[-1] == 1 and rounding["raw_above_one"] == 1, "Known bounded overshoot was not clipped")
+    for invalid, tolerance in ((np.array([-1e-16]), AREA_UPPER_TOLERANCE),
+                               (np.array([1+2*AREA_UPPER_TOLERANCE]), AREA_UPPER_TOLERANCE),
+                               (np.array([np.nan]), AREA_UPPER_TOLERANCE),
+                               (raw, 0.0)):
+        try:
+            prepare_gt_fraction(invalid, tolerance)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid or unamended area fraction was accepted")
     need(image_equal_auc([np.array([1.])], [np.array([0.])]) == 1, "Perfect direction")
     need(image_equal_auc([np.array([0.])], [np.array([1.])]) == 0, "Direction must not flip")
     need(image_equal_auc([np.array([1., 1.])], [np.array([1.])]) == 0.5, "Tie credit")
@@ -378,7 +455,7 @@ def self_test():
         pass
     else:
         raise AssertionError("Fractional integer declaration accepted")
-    print("PASS: image-equal tied AUROC, explicit pair enumeration, fixed direction, missing support, ring-specific paired d1, GT exclusions; zero scientific cases")
+    print("PASS: bounded upper-only area repair/rejections/support invariance, image-equal tied AUROC, explicit pair enumeration, fixed direction, missing support, ring-specific paired d1, GT exclusions; zero scientific cases")
 
 
 if __name__ == "__main__":
@@ -386,6 +463,7 @@ if __name__ == "__main__":
     for name in ("protocol", "signal-bundle", "parent-bundle", "out"):
         parser.add_argument("--"+name, type=Path)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--evaluation-amendment", type=Path)
     args = parser.parse_args()
     if args.self_test:
         self_test()
