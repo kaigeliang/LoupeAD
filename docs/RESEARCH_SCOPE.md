@@ -127,11 +127,37 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **决定：保留这5例作为具体局部损失的机制诊断，不把21例整体包装成CVPR贡献。** 最近工作已经讨论合法正常邻居与真实缺陷接近；本轮支持问题存在，没有证明可用合法信息识别有害支持，更没有方法收益。后续优先做单个、低成本且可证伪的身份控制，再决定是否继续正常参考主线：
 
-1. **预先枚举新增参考的作用。** 使用已保存的8张逐参考距离，对全部125例枚举4个单独加入的K5与4个逐张删除的K7，原K4/K8作端点；GT只读评价，不选择参考、阈值或方法。分开单一参考造成的局部损失与多参考冗余，并在78恢复及26正常翻转中查代价；同时检查新增匹配是否落入旋转的反射边界。2026-10-30用户已授权，按[身份控制协议](../research/outputs/reference_identity_intervention_v1/protocol.json)冻结1250臂、1000条成对作用、144个含阈值的正常成本cell，执行前合成/代码检查通过；真实新臂待运行。固定端点阈值仅作机制比较，K5/K7没有新normal校准，不能报告为可部署检测器或新性能。5/18组没有正常对照，3/5重点病例落在这些组；非空组也只是选中的正常翻转样本。反射边界使用相同warp对全1有效域的补值，不能用token中心在图内替代像素footprint检查，也不能认证DINO上下文无边界影响。
+1. **预先枚举新增参考的作用。** 使用已保存的8张逐参考距离，对全部125例枚举4个单独加入的K5与4个逐张删除的K7，原K4/K8作端点；GT只读评价，不选择参考、阈值或方法。该[身份控制协议](../research/outputs/reference_identity_intervention_v1/protocol.json)于2026-10-30获得用户授权并冻结，已完成1250臂、1000条成对作用和144个含阈值的正常成本cell，结果见下文。固定端点阈值仅作机制比较，K5/K7没有新normal校准，不能报告为可部署检测器或新性能。
 2. **决定是否仍有必要做支持方法。** 若没有合法信息可利用的区分信号，或强简单对照已解决问题，则停止新方法主线；收益仅来自增加正常误报时不推进。正常覆盖与缺陷检出有取舍本身不是停止理由，普通最近邻能解释现象也不等于简单方法已解决它。没有额外可迁移信号前不训练selector/adapter；即便诊断有希望，也须回完整cohort和正常预算，不能从这些选出的翻转样本证明有效。
 3. **用28共同FN作另一组真实失败诊断。** 检查native GT可见性、对比度、缺陷尺度及各模型的连续响应；配对成功异常和正常样本。它们是定位原因的开发组，方法评价必须回到全部cohort，不能只报这28张救回率。
 4. **有机制后才决定方法与监督。** 优先比较同预算随机参考、正常覆盖/密度、简单匹配约束；数据访问、编码量和memory大小都计入。GT oracle只报告预声明候选集合中的最佳表现，不参与方法选参考；未穷尽并求得最优时不称恢复上界。若需辅助异常/合成监督学习支持目标，明确哪些信息能迁移、哪些假设无法满足；不因目标CVPR就省略强简单对照。
 5. **探索与确认分开。** 本轮及下一轮归因允许在已暴露development修正假设并留痕，不机械套事后5%收益门槛。方法候选形成后，按§7冻结主张、δ/ε理由、预算与独立确认用途；探索中的同图多seed不冒充扩样。新编码前核验旧缓存可用性；缺失就先固定等价复算和资源预算，不能用先前24个已命中样本的toy缓存顶替这些真实FN。
+
+**单参考身份控制：存在可重复的参考身份效应，正常代价仍不能忽略。** [源码](../scripts/research/intervene_reference_identity.py)与协议在`8c4be7d`封存后执行，耗时14.91秒，零模型forward、训练及GPU；[汇总](../research/outputs/reference_identity_intervention_v1/results/summary.json)保存全部端点核对与输出哈希，[逐臂表](../research/outputs/reference_identity_intervention_v1/results/arm_metrics.csv)、[成对作用](../research/outputs/reference_identity_intervention_v1/results/identity_effects.csv)、[正常成本](../research/outputs/reference_identity_intervention_v1/results/normal_costs.csv)及[1960条组件结果](../research/outputs/reference_identity_intervention_v1/results/component_metrics.csv)完整保留。125例仍仅对应102张不同原图，1250个配置并非新增样本。[独立审核](../research/outputs/reference_identity_intervention_v1/independent_audit.json)首轮PASS：另一agent未导入生产器/几何helper，复算全部5张CSV、125份NPZ哈希及源码/协议/结果哈希，最大连续误差1.14e-13（几何）；作用、组件及端点字段误差为0，无事后容差修订。共享OpenCV/SciPy底层插值原语，不是人工验收。
+
+5个既有局部损失中，在4张新增参考里各有且只有1张满足：**单独加入足以取消GT any-hit；从K8删除则恢复GT any-hit**。这在固定η4、η8内分别成立；其余3张单独干预均未改变这5例的局部命中状态，不等于它们没有连续影响。5例共涉及4张不同正常参考，cashew两例共享N/109，两组历史阈值也不是独立复现。恢复图像报警在τ8下为5/5，在τ4下为3/5；局部与图像输出不可混用。[固定阈值图](../research/outputs/reference_identity_intervention_v1/results/focus_margins.png)同时画出所有臂，文字标注保留三位小数；判定使用CSV中的未舍入数值。
+
+| 既有损失 / seed | 在4张新增参考中定位到的身份 | 删除后的GT覆盖（η8） | 删除后image恢复（τ4 / τ8） | 相同参考组正常对照代价（τ8） |
+|---|---|---:|---|---|
+| candle/A/021 / 43 | candle/N/0430 | 14.59% | 是 / 是 | 1张对照中新增1次报警：candle/N/0046 |
+| candle/A/055 / 17 | candle/N/0365 | 100% | 否 / 是 | 2张选中对照中0新增；不证明整体安全 |
+| capsules/A/041 / 17 | capsules/N/282 | 100% | 是 / 是 | 无同组正常缓存，未知 |
+| cashew/A/052 / 29 | cashew/N/109 | 64.84% | 是 / 是 | 无同组正常缓存，未知 |
+| cashew/A/090 / 29 | cashew/N/109 | 21.48% | 否 / 是 | 无同组正常缓存，未知；与上一行共用组 |
+
+这是一组按GT诊断出的身份作用，**不是一个无GT选择器，也不是方法“救回5/5”的性能结果**。candle/N/0430同时参与正常覆盖与缺陷混同：固定τ8删掉它，candle/A/021恢复报警，candle/N/0046也重新误报。全部18个class×seed中5组无正常缓存，144个含阈值的成本cell里40个明确为UNKNOWN；即使分母非零也只来自26条选中正常翻转（22原图），稳定TN未进入缓存，不能计算完整cohort FPR。
+
+数值与几何限制：本机250端点地图相对原服务器缓存最大差1.19e-7，所有历史score、两组阈值的像素阳性数及GT命中一致；这遵循执行前的2e-5 map准入，未改旧地图。990个有GT的异常配置中，GT峰值在两组η比较下均不落入η±2e-5内；260个正常配置不定义GT峰值。图像margin有1个边界例（cashew/A/001,s29,K5_add_6，τ8 margin +1.2445e-5），并有14臂top-10近平局，均有显式字段。重点5例的成对作用不涉及这些GT/image边界。5例K8所有保留GT相交token及top-10 token的获胜reference输入footprint均未涉及反射采样，但DINO全图上下文的影响尚未排除。[几何模块](../scripts/research/reference_rotation_geometry.py)用同一warp对全1有效域的补值记录外部采样权重；13项合成测试覆盖直角旋转的边界和“中心在图内但部分像素越界”的反例。这只描述14×14输入footprint，不是RGB强度因果分摊或DINO感受野证明。
+
+**下一科学关口：同一合法正常参考的必要正常覆盖与缺陷混同，能否由GT之外的信息区分？** 优先补足这4张参考在完整相关正常cohort中的作用，并检查恢复是否局限于已选5例；该扩展尚未运行。现有结果不授权用GT挑参考作方法、不重启ContextNormal等已停止版本、不进入selector/adapter训练。正常代价与缺失分母保留；只有合法可迁移信号和强简单对照支持后，才继续新方法及CVPR新颖性审核。
+
+复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
+
+```sh
+python scripts/research/intervene_reference_identity.py --bundle runs/reference_expansion_attribution_v1/case_bundle.json --protocol research/outputs/reference_identity_intervention_v1/protocol.json --out /tmp/reference-identity-replay
+python scripts/research/audit_reference_identity.py --root . --bundle runs/reference_expansion_attribution_v1/case_bundle.json --protocol research/outputs/reference_identity_intervention_v1/protocol.json --results research/outputs/reference_identity_intervention_v1/results --output /tmp/reference-identity-audit.json
+python -m pytest -q -p no:cacheprovider tests/test_reference_rotation_geometry.py
+```
 
 复算本轮问题表（输出须为不存在的新文件）：
 
