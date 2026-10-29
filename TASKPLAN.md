@@ -8,7 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 深层对应与中层细节核验 / 本线程，独立复核 | EVALUATED_AWAITING_AUDIT：cf73f3d冻结9臂完成852前向，GPU已释放；AP较mean−0.0047pp/concat−0.1305pp，两CI跨零，同FP下仍少small命中；完整独立原生复算进行中 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#深层对应与中层细节核验)；预计852次、累计硬上限1000；先冻结再运行，两项主对比为多层平均及特征拼接；研究价值与baseline替换分开 |
+| 深层对应与中层细节核验 / 本线程，独立复核 | COMPLETE / NO_ADDITIONAL_VALUE_ESTABLISHED：cf73f3d冻结9臂/852前向，523,089项独立复算PASS；AP较mean−0.0047pp/concat−0.1305pp，两CI跨零；同FP候选仍少small命中，GPU已释放 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#深层对应与中层细节核验)；停止本非对称配方，不追加层/权重搜索；保留简单平均低误报定位增益作为次要研究线索；两类development，不替换baseline |
 | 区域条件正常尺度 / 本线程，独立复核 | COMPLETE / NO_ADAPTIVE_INCREMENT：b07993b新80来源/8臂完成，416前向/约546秒；AP较固定0.8−2.4130pp、较旧prior−1.9538pp，条件区间均负；183,636项原生独立复算PASS，GPU已释放 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#固定08与新来源验证)；new-to-series且历史development；停止该q99重估配方、不替换baseline；保留区域抑制作用和跨来源失效分析，不追加参数搜索 |
 | capsules排序与校准 / 本线程，独立复核 | COMPLETE：3b7e57c冻结2×2，原生独立复算PASS；raw新校准0→14命中但mask-new44；等均值误报oracle仍少3/13次small命中，高anchor GT像素召回+2.7878pp且单图FP尾部更高；0encoder/GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#capsules排序与校准验证)；保留原baseline；校准敏感性/非small覆盖机会与部署收益分开，单类开发探索，不追加参数选择 |
 | mask×平滑机制检查 / 本线程，独立复核 | COMPLETE：b20c181冻结四臂；独立全复算PASS，0encoder/GPU；正常重校准后无新增小组件命中，保留mask+σ4；开发集机制诊断，不替换baseline、不扩展GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#mask平滑四组验证)；raw AUROC提高但AP/AUPRO下降，全部正负组件迁移与正常FP代价保留；材料复核见入口；[PR #31](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/31)，保留原冻结版本 |

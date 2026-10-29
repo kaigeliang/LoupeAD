@@ -339,14 +339,14 @@ soft16/soft32地图相同，故两个oracle处相同；这些阈值用同批quer
 计划24参考×8＋160来源×4＋4哨兵×4＋4原接口parity＝852前向；run根唯一encoder启动锁、每次前向前持久化记账，硬上限1000，余量不用于扩矩阵。GPU阶段含检索最多1800秒/12GiB，CPU prepare/evaluate/audit分别1200/3600/3600秒、2线程。独立审核采用确定性每图/视图/seed八个token的全bank FP64重算，加全量缓存身份、地图/阈值/GT指标复算，不冒称重新编码或所有token全bank独立匹配。当前状态以TASKPLAN为准。九臂共享计算中的matching耗时属于本轮整套验证，不能作为单个candidate的实测推理时间或加速证据；候选单独实现的成本需另行测量。
 
 
-**本轮结果（独立原生复算进行中，尚未最终验收）。** 冻结提交`cf73f3d`，实际852次新前向；[完整评价](crosslayer/evaluation/receipt.json)已结束。两类与三个参考seed等权平均，Pixel AP单位为百分比；区间为固定fit/cal/reference条件下的来源分层95%区间。
+**本轮结果（独立原生复算PASS）。** 冻结提交`cf73f3d`，实际852次新前向；[完整评价](crosslayer/evaluation/receipt.json)已结束。两类与三个参考seed等权平均，Pixel AP单位为百分比；区间为固定fit/cal/reference条件下的来源分层95%区间。
 
 | 主比较 | AP差值（pp） | 95%条件区间（pp） | 数值敏感性（pp） |
 |---|---:|---:|---:|
 | deep_to_mid − independent_mean | −0.0047 | [−5.2033, +1.4093] | 0.00195 |
 | deep_to_mid − concat | −0.1305 | [−3.8088, +0.3189] | 0.00147 |
 
-两条主比较均未建立正增量；不是因统一1pp或baseline替换门槛淘汰。候选在cashew较deep_hard的AP也仅+0.0381pp，不能把较mean/concat的点估计优势写成全面超越深层baseline。cashew的AP点估计较mean/concat为+0.6933/+0.9718pp，两区间均跨零；pcb1为−0.7027/−1.2327pp，其中对concat的条件区间为[−5.3868,−0.5144]pp。三个seed对mean的macro AP差值为−0.3115/+0.0791/+0.2183pp，对concat为−0.4625/−0.2609/+0.3320pp。来源LOO对mean有53正/43负，对concat为96负。删除cashew Anomaly/099这一来源时，macro差值对mean/concat变为−3.0233/−2.3889pp，提示来源影响，不构成删除该图或重选cohort的理由；不得把CI跨零写成已证明AP劣化或证明所有跨层方案无效。[主差值与逐来源LOO](crosslayer/evaluation/ap_bootstrap.json)、[逐类seed指标](crosslayer/evaluation/metrics.json)与[数值检查](crosslayer/evaluation/numeric.json)保留，54组无数值不确定flag。
+两条主比较均未建立正增量；不是因统一1pp或baseline替换门槛淘汰。候选在cashew较deep_hard的AP也仅+0.0381pp，不能把较mean/concat的点估计优势写成全面超越深层baseline。cashew的AP点估计较mean/concat为+0.6933/+0.9718pp，两区间均跨零；pcb1为−0.7027/−1.2327pp，其中对concat的条件区间为[−5.3868,−0.5144]pp。三个seed对mean的macro AP差值为−0.3115/+0.0791/+0.2183pp，对concat为−0.4625/−0.2609/+0.3320pp。来源LOO对mean有53正/43负，对concat为96负。删除cashew Anomaly/099这一来源时，macro差值对mean/concat变为−3.0233/−2.3889pp，提示来源影响。事后组成核查显示该图单个非small大组件占本批cashew总GT像素87.6506%，解释了类内pooled AP与来源等权召回/小组件读数可能不同；这不是机制因果证明，也不构成删除该图或重选cohort的理由；不得把CI跨零写成已证明AP劣化或证明所有跨层方案无效。[主差值与逐来源LOO](crosslayer/evaluation/ap_bootstrap.json)、[逐类seed指标](crosslayer/evaluation/metrics.json)与[数值检查](crosslayer/evaluation/numeric.json)保留，54组无数值不确定flag。
 
 | 系统 | Pixel AP (%) | AUPRO@.05 (%) | 正常FP均值 (%) | GT像素召回 (%) | small命中 / 177 | 联合命中 / 177 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -369,3 +369,6 @@ soft16/soft32地图相同，故两个oracle处相同；这些阈值用同批quer
 **研究与采用分开。** 当前固定非对称配方记为`NO_ADDITIONAL_VALUE_ESTABLISHED`：不继续层数/权重/阈值搜索。保留跨层互补和简单平均的操作点收益作为报告P3消融材料，后续若另立研究，mean必须成为强对照。两类都属于已暴露development，近重复/采集组独立性未知；不宣称CVPR方法贡献或替换baseline。本轮soft0.8只有16cal，不等同此前32cal部署版本，不能把胜过本轮soft0.8写成胜过此前32cal部署对照。
 
 实际GPU阶段1594.566秒，其中encoder 12.233秒、共享九臂matching 422.475秒，其余包括预处理、写盘与压缩；峰值1.060GiB。CPU正常prepare152.157秒、评价659.008秒，合计production2405.731秒；[启动](crosslayer/launch.json)、[852条前向账](crosslayer/rebuild/forward_ledger.jsonl)、[重建](crosslayer/rebuild/receipt.json)、[normal seal](crosslayer/prepared/seal.json)、[GPU释放](crosslayer/gpu_closeout.json)均保留。原数组和直方图留在协议run_root，不进入Git。
+
+
+[独立原生审核](crosslayer/independent_audit01.json)完成523,089项比较，最大数值误差3.531×10⁻¹⁴，耗时1244.465秒、0新前向/GPU；绑定860份输入。覆盖344 RGB身份、160缓存、6对层bank/尺度、15,360个预定token全bank NN、864张cal/2592张query地图、8262个组件事件、54组指标、81汇总/72配对及2000/64 coarse/fine bootstrap。全缓存2,304,000个匹配记录（含view/seed重复）的最近/次近gap均为正，最小deep gap 2.252×10⁻⁹；旧FP32比较另记录2处index差异。本轮采用冻结FP64匹配，预定15,360个token的独立复算未见index差异；不宣称那2个FP32分歧点均在抽查子集中。审核共享torch/scipy渲染核，不重跑encoder或所有token全库匹配，也未重复producer的exact subset排序，证据边界保持。[机器判定](crosslayer/assessment.json)与[独立材料复核](crosslayer/final_review.json)分别记录科学结论和交付核验。实际删除本任务一次性恢复脚本临时目录；远端恢复源、冻结产物和原负结果保持。
