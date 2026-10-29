@@ -1,0 +1,101 @@
+{
+  "version": "TOP2007_SUPPORT_CPU_DIAGNOSTIC_V1",
+  "status": "FROZEN_BEFORE_NEW_MAP_AGGREGATION",
+  "source_sha256": "e92a39db9f68785cb460aec4f0603180e0b5077831a2fa79b50821ccd4e4c4e6",
+  "bundle_sha256": {
+    "predictions.jsonl.gz": "eb0938d1abd3b6bf4a93dfe4effe34af719212887c70029cd6c6a82d9ed0e6fd",
+    "normal_calibration.json": "ea06052071ce5aa7cb2425cb5adfddf187b5b8d6de0b7d8e19cd943fb0aacd1f",
+    "corrected_rows.json.gz": "4bca0946931a992f2073c7d46b8d1033ca1ce02f4033b4157f6ece380c6ece49",
+    "index.json": "234a54e3796511011999ff47a01347b0878acf23c7c3aca34efd90140294a75a",
+    "masks.npz": "854ad7ccdd0c52431b9352c6203cd679e71582ddf326d5a0bf4baf9c86cc1e47"
+  },
+  "source_paths": {
+    "predictions.jsonl.gz": "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/multiscale_region_v1/prediction/predictions.jsonl.gz",
+    "normal_calibration.json": "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/multiscale_region_v1/cpu_preflight/normal_calibration.json",
+    "corrected_rows.json.gz": "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/defect_evidence_location_v1/corrected/rows.json.gz",
+    "index.json": "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/evaluation/index.json",
+    "masks.npz": "/Users/kaigeliang/course/y3/cv/outputs/defect_evidence_location_v1_20261027/masks.npz"
+  },
+  "scope": "All 11520 existing test maps; no encoding, model fitting, changed thresholds or detector predictions.",
+  "primary_cohorts": "52 BOX14-revoked TOPonly small-containing alarms versus 115 revoked TOPonly normal FPs. Also all TOPonly small vs normal, and GT-supported small subset, to expose selection effects.",
+  "top_support": "Exactly 2007 largest map values; ties first row-major index. Report GT hit min/max over tied boundary choices.",
+  "gt": "Exact transformed GT, small components area<=196 with 8 connectivity; fixed Euclidean halo14 around all GT. GT-outside is not guaranteed physically normal because maps are smoothed.",
+  "oracle": "Recompute top2007 mean among all remaining pixels after excluding GT, and separately GT+halo14; compare only to the original HF top-branch cutoff. Diagnostic algebra, not a deployable rule or causal image intervention.",
+  "features": {
+    "largest_component_fraction": "higher",
+    "effective_components": "lower",
+    "spatial_radius": "lower",
+    "border14_fraction": "lower",
+    "excess_top196_fraction": "higher",
+    "WH_top_jaccard": "higher"
+  },
+  "geometry": "yx raw maps, explicit xy check against corrected global peak. Paired support IoU uses native dx/dy projected to448 with nearest-neighbor mask shift and common-visible support; same clean image is unavailable at ordinary deployment.",
+  "comparison": "Predeclared directional AUC, every class and condition; no sign selection. Same class/seed/condition nearest control in joint TOP/MAX margin, both calipers<=0.5, reuse permitted. Report unique source IDs, no independence or significance claim.",
+  "interpretation": "A useful evidence lead must persist after severity matching and show consistent directions across adequately supported classes/conditions. Pooled separation or GT-only oracle separation alone does not qualify a method. Sparse cells are inconclusive; no feature combination or thresholds fitted.",
+  "exemplar_policy": "First lexicographic matched positive in each represented class, nearest margin control, selected before support/GT analysis; no visual winner picking.",
+  "exemplar_pairs": [
+    {
+      "positive": [
+        "candle",
+        17,
+        "bright_130",
+        "candle/Data/Images/Anomaly/056.JPG"
+      ],
+      "negative": [
+        "candle",
+        17,
+        "bright_130",
+        "candle/Data/Images/Normal/0619.JPG"
+      ]
+    },
+    {
+      "positive": [
+        "capsules",
+        29,
+        "shift_12_m8",
+        "capsules/Data/Images/Anomaly/027.JPG"
+      ],
+      "negative": [
+        "capsules",
+        29,
+        "shift_12_m8",
+        "capsules/Data/Images/Normal/484.JPG"
+      ]
+    },
+    {
+      "positive": [
+        "chewinggum",
+        17,
+        "shift_12_m8",
+        "chewinggum/Data/Images/Anomaly/032.JPG"
+      ],
+      "negative": [
+        "chewinggum",
+        17,
+        "shift_12_m8",
+        "chewinggum/Data/Images/Normal/435.JPG"
+      ]
+    },
+    {
+      "positive": [
+        "fryum",
+        17,
+        "bright_130",
+        "fryum/Data/Images/Anomaly/028.JPG"
+      ],
+      "negative": [
+        "fryum",
+        17,
+        "bright_130",
+        "fryum/Data/Images/Normal/245.JPG"
+      ]
+    }
+  ],
+  "resources": {
+    "CPU_threads": 1,
+    "GPU_calls": 0,
+    "wall_seconds": 900,
+    "RSS_limit_bytes": 3221225472
+  },
+  "old_NO_GO_unchanged": true
+}

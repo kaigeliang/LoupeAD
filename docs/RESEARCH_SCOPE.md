@@ -1049,6 +1049,45 @@ EA203相对同预算AD203四条件总量FP−6/FN−374；相对旧AD50也双降
 
 复现：`python3 -B scripts/research/diagnose_box14_failures.py --repo /absolute/repo --masks /absolute/pinned/masks.npz --output /absolute/fresh-output`。脚本只读取冻结预测、正常读出、校正 GT 元数据及原 masks；临时解压通过 TemporaryDirectory 自动清理。解释并入本节、没有另建并列报告，旧协议/结果/NO_GO 原字节保留。
 
+**TOP2007 的像素支撑：缺陷覆盖、大范围背景响应与跨分支一致性（2026-10-29）。**
+
+本轮是 `OUR_EXPERIMENT / VERIFIED` 的已有缓存描述性分析，尚无新报警器或独立确认。先固定[协议](../research/outputs/top2007_support_v1/protocol.json)，再在 TAI 只读完整原缓存，重建 11520 张既有 HF 热图、逐图核对 payload SHA256、校正 xy 点与原 TOP2007 分数；18 组原始 maps/index/parameters 共 54 个文件哈希匹配。提取耗时 424.16 秒、单 CPU 线程、峰值 RSS 约 0.91GiB；0 GPU/encoder/模型拟合/新 detector prediction。阈值和所有历史报警决定未改动。[提取回执](../research/outputs/top2007_support_v1/extraction/receipt.json)、[比较汇总](../research/outputs/top2007_support_v1/comparison/summary.json)、[审核](../research/outputs/top2007_support_v1/audit.json)和[提前固定的配对图](../research/outputs/top2007_support_v1/fixed_examples.png)可复核。审核含 11520 行恒等关系、630 项 brute-force AUC、133 项配对以及 8 个例子的完整排序/独立图遍历连通域；同作者第二实现，不冒充独立审稿。示例图的 margin 经过显示舍入，严格报警依据未舍入原值。
+
+**高响应确实覆盖小缺陷，但很大一部分报警不需要精确 GT 内像素。** 主分析是前述 52 次 BOX14 撤掉的 TOP-only small 报警（34 原图），对照为 115 次同类型正常 FP（76 原图）。TOP2007 只选最大的 2007 个像素，边界相同值按行优先打破平局；全部 11520 条只有 6 条有边界选择歧义，主分析 GT 命中计数无平局歧义。52 次中 51 次与任意 GT 相交，48 次与 small GT 相交；44 次图像只含 small 组件。精确 GT 内像素占 TOP 集合的中位数仅 **2.74%**，但 small GT 覆盖率中位数为 **89.82%**。这两个分母不同：小缺陷本就占图很少，不能因 97% 的入选像素在 GT 外就宣布报警完全错误。
+
+分别从整幅热图排除全部 GT、再排除 GT 与固定欧氏 14px 邻域，重新取剩余像素中的 top2007，只和原 HF 的 TOP 分支 raw 截止比较。这是借助标签的读出代数诊断，不是抹除输入缺陷后的模型重推理，也不是可部署方法。结果为：
+
+| 主分析条件 | TOP-only small 新漏检数 | 排除精确 GT 后仍过门 | 排除 GT+14px 邻域后仍过门 |
+|---|---:|---:|---:|
+| clean | 10 | 7 | 0 |
+| dim | 8 | 6 | 0 |
+| bright | 17 | 16 | 7 |
+| shift | 17 | 16 | 12 |
+| 合计 | 52 | 45 | 19 |
+
+因此 7 次对精确 GT 内像素有必要性，另 26 次只有连同固定邻域排除后才失去 TOP 报警，19 次在更远区域仍有足够聚合响应；后者全部来自 bright/shift。热图平滑会把缺陷证据扩散到 GT 外，14px 也不是完整感受野边界，故“远处仍足以报警”不等于已经证明那些像素物理上正常、或报警由扰动因果产生。主组 GT+邻域覆盖 TOP 像素的中位数 34.80%，承载超出第 2007 大值的响应质量中位数 41.47%。Candle 的 15 次 TOP-only 新漏检，精确 GT 占比中位数 0.95%、GT 覆盖中位数 89.47%；排除精确 GT 后 15 次全保留报警，连同邻域排除后仍有 5 次。它不是“完全没看到缺陷”，也不支持把原图像报警全当作可靠缺陷证据。
+
+**简单形状不能可靠地区分真缺陷与误报。** 预先固定六个不读取 GT 的描述量：最大连通块占比、有效连通块数、空间半径、画布边缘 14px 占比、超额响应的 top196 集中度、W/H 各自 top2007 集合的 Jaccard。按事先方向计算，不在看结果后翻转符号。为避免只研究 BOX14 撤警子集，另比较全部 TOP-only small（140 次/64 原图）与正常 FP（171 次/92 原图），并分析确实选到 small GT 的子组。下表为全部 TOP-only 比较：
+
+| 预设“更像真实 small”的方向 | 未配对 pooled AUC | 同类/seed/条件且报警强度匹配的胜率 |
+|---|---:|---:|
+| 最大连通块更大 | 0.372 | 49.2% |
+| 有效连通块更少 | 0.381 | 40.7% |
+| 空间分布更紧凑 | 0.406 | 45.8% |
+| 更少落在画布边缘 | 0.472 | 51.7% |
+| 超额响应更集中 | 0.591 | 52.5% |
+| **W/H 高响应位置更一致** | **0.718** | **68.6%** |
+
+匹配时 TOP 与 MAX 相对 HF 阈值的 margin 差分别 ≤0.5，在合格正常误报中取联合 margin 距离最近者，允许对照复用。得到 59 对、36 个异常原图与 27 个正常原图，不能把 59 对当独立样本；胜率平局计半，不是检测准确率。最大连通性/紧凑性在 candle 和 capsules 等类别的方向不同，不能简单倒转符号再称发现了通用规律。超额响应集中度在匹配后接近随机。
+
+**W/H 支撑一致性是有限线索，未达到可靠规则。** 59 对为 40 胜、18 负、1 平；仅看 small GT 确实被选到的子组为 49 对、67.35% 胜率，单看原 52 次与 115 次的撤警难例则只剩 25 个合格配对，15 胜/9 负/1 平，胜率 62%。全部 TOP-only 的配对条件胜率为 clean 60%（5 对）、dim 80%（5 对）、bright 63.64%（33 对）、shift 78.13%（16 对）。但没有匹配时，clean/dim AUC 为 0.447/0.443，方向与 bright/shift 的 0.731/0.798 相反，提示类别/强度组成影响；不能只引用 pooled 0.718。Candle 占 59 对中的 29 对，fryum 只有 54.5%（11 对），pipe_fryum 仅 1 对且反向；未证明跨类一致有效，也未做聚类置信区间或独立确认。
+
+**平移误报有更明确的描述性特征。** 全部 TOP-only 在 shift 下，W/H 支撑 Jaccard 中位数 small 为 0.201、正常误报为 0.0266；按真实 native 位移映射回 448 并限制共同可见区域后，与同图 clean 的支撑 IoU 中位数分别 0.461、0.0261。误报热点在平移后常换位置且两分支分歧较大，这比“正常响应更分散”更符合当前证据。但 paired-clean IoU 在普通部署没有同一图像的 clean 对照，只能做机制诊断；W/H 的空间一致性才是当前可直接取到的候选证据。没有据此证明 whole 或 Hi 哪一支导致错误，更未证明跨数据集效果。
+
+**研究取舍。** 下一步值得限定为“检验 TOP-only 报警的跨分支空间可信度”，先保持原峰值报警路径，不整体替换为 BOX14；这样研究目标与本轮证据对应，也避免再把原 7 次峰值驱动的真实局部命中当作普通撤警对象。当前只得到一个有条件的候选线索，正常校准下的 FP/FN 净收益、3% 有限损失门及未暴露数据验证均 **NOT_RUN**。本轮不设计/拟合新融合器、不搜索阈值、不自动启动下一实验；W/H 一致性本身也未建立新颖性。
+
+复现入口为 [analyze_top2007_support.py](../scripts/research/analyze_top2007_support.py) 的 `extract` / `summarize`，以及 [audit_top2007_support.py](../scripts/research/audit_top2007_support.py)。bundle 文件身份和原位置见协议；完整原 maps 留在 TAI，只保留 8 张固定示例的数值支持审核与绘图。临时 GT 解压及本机传输目录已清理，解释并入本节，没有新增并列研究报告；旧 BOX14/REGION 协议和 NO_GO 不变。
+
 **本轮定向文献复核及新颖性边界。** ResAD已用正常最近邻残差、normal约束及分布估计处理跨类问题；其Appendix A.2明确讨论少量参考样本代表性不足。[ResAD arXiv:2410.20047v1，§3.1–3.4、A.2–A.3](https://arxiv.org/html/2410.20047v1)。ResAD++进一步包含特征分布匹配，因此简单“残差对齐/normal对齐”不是空白：[arXiv:2509.23741v1，Introduction与§2](https://arxiv.org/html/2509.23741v1)。HNQ-GAD的官方摘要已描述微小缺陷低残差、正常变化高残差，并用残差引导实例正常性学习：[CVPR2026官方摘要](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)。后者本次取得官方索引摘要，直接正文访问仍403；未核验全文/实现。Res²CLIP亦研究残差空间对齐：[arXiv:2605.16171v1摘要](https://arxiv.org/abs/2605.16171v1)。以上为定向重叠检查，未复现作者代码、未审读全部图表，不声称穷尽搜索。值得争取的区别只能是可验证的少样本参考失配机制及其小缺陷保护效果；尚不能称为CVPR创新点已经成立。
 
 **相关工作重叠检查。** [来源与实际阅读范围](../research/outputs/cached_information_probe_v1/literature.json)记录六项primary sources。SimpleNet（CVPR2023）已有feature adapter和合成异常判别器；DeSTSeg（CVPR2023）已有合成异常约束与学习式融合；ReConPatch（WACV2024）已有正常特征的对比度量适配；ResAD/ResAD++已有跨类残差学习，因此“增加分类头/adapter”不能单独构成创新。[HNQ-GAD（CVPR2026）](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html)官方索引摘要更直接指出细微缺陷可产生低残差、正常变化可产生高残差，提出残差引导的实例正常性学习。当前只核对摘要和元数据，直读返回403，全文/代码/具体监督预算尚未核验，不能声称与作者方法已完成实证区别。我们的负结果与这个问题相符，但不是首次发现。探针首先判断已有标量信息是否值得继续建模；任何后续新方法需另有可检验机制和未用于选择的数据验证。
