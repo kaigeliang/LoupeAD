@@ -61,6 +61,8 @@ ReMP-AD 与最新论文对照属于研究比较范围，不能擅自升级为课
 
 E5/E6是两种已分开的输出损失；E2/E3/E4是目前最需要解释的真实错误。E1、E9给出了可冻结的诊断样本身份，但**选择出的失败组不能用来单独报告方法提升**。成功样本、正常对照及完整cohort仍须保留。
 
+E9补充资格核对：P1/P2 [manifest](../research/outputs/course_p1p2/manifest.json)中的18组class×seed均满足K4参考ID是K8前缀。[准备代码](../scripts/course/prepare.py)使用同一排序前缀；[推理代码](../scripts/course/run_baselines.py)在同query特征/foreground keep上计算各参考距离，再对所选参考取min。这支持用嵌套bank解释本轮配对结构；属于manifest/代码核对，未重新编码验证原始地图parity。根端及独立agent另核回执四份输入SHA与Git原始blob一致，未修改冻结证据。
+
 ### 3.3 由问题表筛出的研究方向
 
 **优先验证一个问题：正常参考增加时，为什么部分真实缺陷变得更难检出？能否让正常模型扩展覆盖范围，同时保留对真实缺陷的区分能力？** 暂称“缺陷可检出性约束的正常参考建模”，状态为 `OUR_HYPOTHESIS / UNVERIFIED`，不是已经成立的新算法或CVPR立项。
