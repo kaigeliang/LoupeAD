@@ -149,7 +149,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 数值与几何限制：本机250端点地图相对原服务器缓存最大差1.19e-7，所有历史score、两组阈值的像素阳性数及GT命中一致；这遵循执行前的2e-5 map准入，未改旧地图。990个有GT的异常配置中，GT峰值在两组η比较下均不落入η±2e-5内；260个正常配置不定义GT峰值。图像margin有1个边界例（cashew/A/001,s29,K5_add_6，τ8 margin +1.2445e-5），并有14臂top-10近平局，均有显式字段。重点5例的成对作用不涉及这些GT/image边界。5例K8所有保留GT相交token及top-10 token的获胜reference输入footprint均未涉及反射采样，但DINO全图上下文的影响尚未排除。[几何模块](../scripts/research/reference_rotation_geometry.py)用同一warp对全1有效域的补值记录外部采样权重；13项合成测试覆盖直角旋转的边界和“中心在图内但部分像素越界”的反例。这只描述14×14输入footprint，不是RGB强度因果分摊或DINO感受野证明。
 
-**下一科学关口：同一合法正常参考的必要正常覆盖与缺陷混同，能否由GT之外的信息区分？** 优先补足这4张参考在完整相关正常cohort中的作用，并检查恢复是否局限于已选5例；该扩展尚未运行。现有结果不授权用GT挑参考作方法、不重启ContextNormal等已停止版本、不进入selector/adapter训练。正常代价与缺失分母保留；只有合法可迁移信号和强简单对照支持后，才继续新方法及CVPR新颖性审核。
+**下一科学关口：同一合法正常参考的必要正常覆盖与缺陷混同，能否由GT之外的信息区分？** 优先补足这4张参考在完整相关正常cohort中的作用，并检查恢复是否局限于已选5例；该扩展已获用户授权并通过执行前核对，运行前协议见下段；当前尚无新增结果。现有结果不授权用GT挑参考作方法、不重启ContextNormal等已停止版本、不进入selector/adapter训练。正常代价与缺失分母保留；只有合法可迁移信号和强简单对照支持后，才继续新方法及CVPR新颖性审核。
+
+**完整相关cohort验证（执行前冻结）：** [协议](../research/outputs/reference_full_cohort_v1/protocol.json)预先纳入candle/s17与s43各100异常+100正常、capsules/s17为100+60、cashew/s29为100+50，共710个image×seed记录/510张不同原图；candle跨seed复用，不能视为独立样本。4个目标参考身份来自上述GT诊断，固定为0365、0430、282、109；同时报告其余3个新增参考的全部同容量K5/K7对照，不择优。逐组主结果保持原τ4/η4与τ8/η8，交叉阈值仅辅助；分开原5例、prior125原图暴露、exact pair和其余development，后者也不是holdout。主要填补完整normal报警/阳性面积成本以及异常GT命中、覆盖和组件作用；native fraction均值与448组件口径分开。
+
+[缓存/数据清单](../research/outputs/reference_full_cohort_v1/preflight.json)核对316份可复用feature与450份缺失query；[执行前核查](../research/outputs/reference_full_cohort_v1/execution_preflight.json)确认300/300原异常GT缩放后非空、1420份原预测sidecar齐全且身份/参考一致、28个旧pair的56份sidecar哈希与旧bundle一致。旧运行未封存逐feature哈希，本轮当前哈希只建立复用快照，不追认历史字节连续性。新重建预算450query+3原normal parity=453forward、20分钟、6GiB显存/输出上限，旧缓存与原报告不写；分析7100臂/5680配对，零forward。源码/协议须先commit封存，bundle哈希在重建PASS后按既定绑定规则加入analysis protocol，不更改其他字段。所有阈值、参考、样本和预算均先固定，无训练或方法晋级。
 
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
