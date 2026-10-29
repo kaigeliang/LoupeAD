@@ -9,3 +9,5 @@ research/outputs/locality_intervention_v1/*.csv -text whitespace=cr-at-eol
 
 # Preserve the hash-bound photometric qualification's csv.writer CRLF records.
 research/outputs/photometric_contamination_v1/run/metrics.csv -text whitespace=cr-at-eol
+# Retain pytest's original failure formatting as evidence, including line tails.
+research/outputs/photometric_contamination_v1/validation/initial_environment_ci.log -text whitespace=-blank-at-eol
