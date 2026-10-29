@@ -1,6 +1,26 @@
 # 局部缺陷是否污染光照校正：Stage A
 
-状态：**PROTOCOL_READY / NOT_RUN**。这是用户于 2026-10-29 要求开始尝试的报告内 CVPR 候选资格实验。只检验低维光照校正中，固定区域排除是否有强鲁棒回归仍未解决的机制缺口；不证明论文新颖性、真实 few-shot 有效性或检测收益。运行后在本页更新结果与停止/继续决定。
+状态：**COMPLETE / VERIFIED / STOP_CURRENT_PHOTOMETRIC_LEARNING_MOTIVATION**。这是用户于 2026-10-29 要求开始尝试的报告内 CVPR 候选资格实验。2,304 个配对干预、13,824 行方法结果全部完成，208.80秒、0 GPU、0训练。独立实现复算通过；固定区域排除未胜过强简单鲁棒拟合，因此当前版本停止，不启动学习模块或扩大实验。
+
+## 实际结果
+
+科学源码先冻结于 `8b393e5e26c8779e3528a201c5d27b3957ff854e`，再运行。来源与结果哈希见 [运行回执](run/receipt.json)，全部标量见 [metrics.csv](run/metrics.csv)，完整类别/背景汇总与门槛见 [summary.json](run/summary.json)。以下为局部色差 primary 的配对方向响应，不是准确率、召回率或真实缺陷检测性能。
+
+| 方法 | 缺陷方向响应（理想100%） | 重拟合导致的平均响应损失 | 相对缺陷重建误差 |
+|---|---:|---:|---:|
+| 已知光照 oracle | 100.0000% | ≈0% | ≈0 |
+| OLS | 97.5895% | 2.4093% | 0.025397 |
+| Huber | 99.3210% | 0.6778% | 0.007230 |
+| trimmed10 | **99.9887%** | **0.0107%** | **0.000478** |
+| 固定区域排除 block OLS | 98.5172% | 1.4820% | 0.015487 |
+
+`OUR_EXPERIMENT`：自污染在该受控模型中存在：152/1,152个 primary 情形（13.19%）中，OLS相对固定clean参数损失≥5%。但普通trimmed10已经接近oracle；block在24/24背景中的平均方向响应都低于Huber和trimmed10，没有背景达到预定额外+.03门槛，缺陷重建误差为两者的2.14×和32.39×。失败的是额外收益门槛，不能据此引入更复杂模型。
+
+机制分解：block在完全落于块内的色差干预中保留99.9995%方向响应；跨四块边界时降至97.0349%。块外拟合仍会纳入其余块的缺陷，所以固定块的数学独立性不保证整个缺陷被保护。即使缺陷在一个块内，其余15个块的校正也会受它影响，造成区域外泄漏。边界结果与泄漏均完整保留。
+
+全部正常质量与负对照门槛通过：block的edited-normal绝对p99仅比trimmed10高约0.58%，clean RMSE接近oracle，棋盘格每背景平均gain最大偏离1为0.000114。输入越界比例0、最小参考强度方差0.001975，未出现饱和或低方差退化。工程正常不等于方法晋级；最终仍按两个收益门槛失败停止。
+
+**结论边界**：只对全局RGB affine、局部合成edit、同图privileged reference成立。没有读取真实异常/GT，没有独立产品参考、DINO特征、真实AUROC/Pixel AP或学习模型结果。不能推广为否定全部区域排除方法，也没有建立CVPR级贡献。
 
 ## 问题、范围与来源
 
@@ -32,7 +52,9 @@
 
 本机 CPU，4进程，每进程数值库线程为1；worker计算总墙钟限900秒，父进程超时终止本轮全部子进程。0 GPU、0训练。只保留输入哈希、协议、源码、逐项标量结果、汇总与运行/独立审核回执，不提交原始 RGB、模型或缓存。
 
-运行前：核心29项测试通过；独立agent审查后补了棋盘格负对照、绝对 p99 和父进程预算终止。全部科学指标尚未运行。运行后需独立重算全部门槛，并在预先指定的24组（每类首图×4光照、side32、amplitude.06、color_offset、boundary）检查50/200轮鲁棒拟合稳定性和保存指标。若数值不稳定，不能把弱基线当作方法收益。
+运行前：核心与指标分离29项测试通过；独立agent审查后补了棋盘格负对照、绝对 p99、固定clean参数诊断和父进程预算终止。运行后独立重算全部门槛，并在预先指定的24组（每类首图×4光照、side32、amplitude.06、color_offset、boundary）检查50/200轮鲁棒拟合稳定性和保存指标。若数值不稳定，不能把弱基线当作方法收益。[工程验证](validation/README.md)保留原环境失败日志；项目规定的干净CI环境合计170 passed、7 skipped，来源/链接/保存分数检查通过。
+
+[独立审计回执](audit.json)与[审计程序](../../../scripts/research/audit_photometric_contamination.py)：不导入producer模块，完整检查13,824行身份、所有结果/源码/24源图字节哈希；288个数值汇总字段差0，判定一致。预定24组×6方法共1,728个标量独立复算，最大绝对差1.142e-11；48个鲁棒对照对的clean/edit在50与200轮下参数和gain差均0。审计用时18.38秒。此为同一AI的独立实现审核，非人工验收；没有独立重跑其余2,280组，收敛稳定性也只对指定子集成立。
 
 从仓库根目录，使用安装了 `scripts/ci/requirements.txt` 的 Python（本实验只依赖 NumPy/Pillow）：
 
@@ -41,6 +63,9 @@ python -m pytest -q tests/test_photometric_contamination.py
 python scripts/research/run_photometric_contamination.py \
   --archive /path/to/VisA_20220922.tar \
   --run-dir /path/to/new-run-directory
+python scripts/research/audit_photometric_contamination.py \
+  --archive /path/to/VisA_20220922.tar \
+  --out /path/to/new-audit.json
 ```
 
 runner 拒绝覆盖现有运行目录，并核验所有输入哈希。重建输入身份时另传一个新 `--input-manifest` 路径并加 `--prepare`；该步骤只读取已指定正常图，不计算科学结果。既有协议、输入、源码与结果冻结后保持原字节。正式 few-shot、真实缺陷、DINO特征和所有模型训练均 **NOT_RUN**。

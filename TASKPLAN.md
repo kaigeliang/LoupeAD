@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-27。本轮按用户修订的共享效率标准完成MVTec补测与基线收尾；原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-29。本轮完成缺陷独立光照校正CPU资格实验并按冻结门槛停止。此前2026-10-27已按用户修订的共享效率标准完成MVTec补测与基线收尾；原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
@@ -8,7 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 缺陷独立光照校正 / 本线程，独立agent复核 | PROTOCOL_READY / NOT_RUN：六类24张已暴露正常背景，固定2304配对干预；核心29项CPU测试通过 | [唯一入口](research/outputs/photometric_contamination_v1/README.md)；任务分支 `research/defect-independent-calibration`。只做CPU机制资格实验，强Huber/trimmed对照；真实few-shot、DINO、训练未运行 |
+| 缺陷独立光照校正 / 本线程，独立agent复核 | COMPLETE / VERIFIED / STOP：六类24正常背景、2304配对干预；trimmed10方向响应99.9887%，block98.5172%，0/24背景达额外优势门槛；独立复算通过 | [唯一入口](research/outputs/photometric_contamination_v1/README.md)；任务分支 `research/defect-independent-calibration`。按冻结门槛停止，不训练/扩矩阵；真实few-shot、DINO、真实缺陷未运行。干净CPU CI 170 passed、7 skipped；人工验收另计 |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
 | 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)负结果归档；本轮保存向量复算通过，非人工科学验收 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |
