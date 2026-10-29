@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-30。capsules/s17 N282的0° token458因果核查及独立审核已完成：固定η8的9例局部损失中，单加充分9例、单删必要4例；仅1例单删恢复图像报警。四邻居均无对应局部翻转，完整60正常无新增FP/阳性面积。现在单独冻结并验证GT-free使用频率、反向排名和邻域差异信号；此前全部负结果保持，尚未建立可部署方法或CVPR新颖性。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-30。本轮token因果与GT-free信号验证完成，两阶段独立复算PASS：capsules/s17 token458在固定η8的9例局部损失中单加充分9、单删必要4，仅1例恢复图像报警；四邻居无对应翻转、60正常无新增FP。三项GT-free信号及ring_mean控制均未建立超越同支持d1的价值，主范围只有2张正常图。当前候选停止，不翻方向/组合/扫参，不晋级CVPR方法；全部失败与表示修复记录保留。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
@@ -8,7 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 真实FP/FN问题表与参考身份控制 / 本线程，独立agent复核 | IN_PROGRESS / SIGNAL_EVALUATION_REPAIR：160×13 token干预完成，独立审核PASS；η8目标必要4/9、充分9/9，邻居0，normal60新增FP0；GT-free入口满足 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；[信号协议](research/outputs/reference_token_causality_v1/signal_protocol.json)已冻结，160图信号计算PASS且原K8 parity0；评价发现历史INTER_AREA比例微小上溢，原失败保留，限定表示修复后复算d1配对指标与coverage；[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)。不训练、不改报告、不称holdout。分支`research/failure-led-agenda` |
+| 真实FP/FN问题表与参考身份控制 / 本线程，独立agent复核 | COMPLETE / MECHANISM_VERIFIED / NO_ADDED_VALUE_ESTABLISHED：160×13因果臂与224feature/160图三信号、8指标、1280coverage独立审核PASS；目标η8必要4/9、充分9/9，正常60新增FP0；无GT信号均未超过d1 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；[封存回执](research/outputs/reference_token_causality_v1/closeout.json)；[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)。下一未决问题是缺陷内容匹配与混合token正常内容/上下文的区分，尚未运行新实验。未训练、未改报告、非holdout，分支`research/failure-led-agenda` |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
 | 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)负结果归档；本轮保存向量复算通过，非人工科学验收 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |
