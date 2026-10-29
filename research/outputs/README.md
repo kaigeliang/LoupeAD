@@ -4,7 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
-| 强基线残余错误、后处理、校准及区域尺度 | 零前向；八系统区域AP较固定0.5软mask+5.7869pp、较raw+1.0272pp；normal-only仍有覆盖/误报交换，高oracle较soft覆盖+4.0840pp集中于单源；研究正信号、保留baseline。独立审计通过输出已捕获，完整回执因SSH密码过期待取回 | [诊断、协议与独立审核](residual_failure_audit_v1/README.md) |
+| 强基线残余错误、后处理、校准及区域尺度 | 旧八系统零前向，区域AP较固定0.5软mask+5.7869pp、较raw+1.0272pp；normal-only仍有覆盖/误报交换，高oracle较soft覆盖+4.0840pp集中于单源；研究正信号、保留baseline。独立审计完整回执/日志已取回并核验；后续固定0.8新来源验证进度见TASKPLAN | [诊断、协议与独立审核](residual_failure_audit_v1/README.md) |
 | 局部四视图融合 | 1272次新前向/12臂；PixelAP较热图均值+0.0633pp但CI跨0，略低于全局加权；位置对照未支持局部增量，独立CPU复算通过，研究UNCERTAIN、不替换baseline | [结果、冻结协议与审核](local_view_fusion_v1/README.md) |
 | 响应标定与稳健读出 | CPU 2×2×3臂完整回放；主simple读出修正约10%，probe额外收益未建立；raw_huber简单读出约14%修复但强参考增量小；独立全量复算通过 | [结果与冻结协议](probe_calibration_v1/README.md) |
 | Capsules新来源确认 | 16新来源/72固定模型，578新增/3978累计前向；跨算子−0.0105%且CI跨0，同算子+0.9251%亦未确认；CPU方向诊断发现跨算子劣于zero参考，原INCONCLUSIVE保持，baseline替换未评估 | [结果与冻结合同](probe_confirmation_v1/README.md) |

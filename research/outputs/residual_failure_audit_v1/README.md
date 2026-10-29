@@ -201,7 +201,7 @@ soft/region/sham都在同一张已σ4平滑的原尺寸R上乘系数，不再平
 
 ### 八系统执行结果
 
-协议/producer冻结于`da98f9f`；生产完成，独立原生审计进程exit 0并返回`AUDIT_PASS`，完整远端审计回执待取回。56张非参考来源、三个K4参考seed；query为历史开发12正常＋12异常。下面像素指标按seed均值，GT召回先对12张异常图等权再取seed均值，FP逐正常图等权；45次small判断是15组件×3seed，来自5张源图。
+协议/producer冻结于`da98f9f`；生产完成，独立原生审计进程exit 0并返回`AUDIT_PASS`，完整审计回执已取回核验。56张非参考来源、三个K4参考seed；query为历史开发12正常＋12异常。下面像素指标按seed均值，GT召回先对12张异常图等权再取seed均值，FP逐正常图等权；45次small判断是15组件×3seed，来自5张源图。
 
 | 正常图定阈值的系统 | Pixel AP (%) | AUPRO@.05 (%) | GT像素召回 (%) | 正常FP面积均值 (%) | small命中 /45 |
 |---|---:|---:|---:|---:|---:|
@@ -233,6 +233,31 @@ soft16/soft32地图相同，故两个oracle处相同；这些阈值用同批quer
 
 [结果解释复核](regional/interpretation.json)绑定完整保存结果，列出每seed、每对照、每源的正负变化以及正常fit/cal稳定性；不生成新模型参数或删图选择。
 
-[独立审计运行及传输记录](regional/audit_transfer.json)保存进程exit 0与最后`AUDIT_PASS`输出：92,769项字段比较、162份q99证书、216份最小可行阈值证书、56缓存、24组原生直方图、逐图与组件记录各1,728条及144项旧baseline parity通过，最大数值差4.44e−16。[审计合成自检](regional/audit_selftest.json)通过32个不等尺寸/重复分数用例和组件/直方图用例。[auditor](../../../scripts/research/audit_regional_normal_scale.py)不导入producer运算，但共享torch/scipy渲染原语；独立重建全query直方图，producer的四图exact-subset排序仅绑定与一致性检查，未独立重复。最后日志时间约202秒，精确耗时待完整回执；0新forward/0GPU。
+[独立审计运行及传输记录](regional/audit_transfer.json)保存进程exit 0与最后`AUDIT_PASS`输出：92,769项字段比较、162份q99证书、216份最小可行阈值证书、56缓存、24组原生直方图、逐图与组件记录各1,728条及144项旧baseline parity通过，最大数值差4.44e−16。[审计合成自检](regional/audit_selftest.json)通过32个不等尺寸/重复分数用例和组件/直方图用例。[auditor](../../../scripts/research/audit_regional_normal_scale.py)不导入producer运算，但共享torch/scipy渲染原语；独立重建全query直方图，producer的四图exact-subset排序仅绑定与一致性检查，未独立重复。当时捕获日志时间约202秒，下方补齐记录给出精确耗时；0新forward/0GPU。
 
-**交付边界：** 生产JSON与其哈希已取回验证。独立审计结束后，服务器强制更新过期密码，新的SCP/SSH连接被拒绝；`audit01.json`、完整日志及其远端哈希尚未取回，不能将捕获的通过输出称为完整回执验收。[最终材料复核](regional/final_review.json)单独核对本地结果、解释算术和上述范围。此次不改账号或绕过认证，不因传输问题重跑实验；恢复访问后仅需取回与核验现有审计文件。
+**交付补齐：** 用户恢复服务器登录后，[完整审计回执](regional/audit01.json)与[日志](regional/audit01.log)已取回，远端/本地哈希一致；[取回核验](regional/audit_retrieval.json)确认92,769项结果与此前捕获输出一致，精确耗时205.514秒，并核验20份审计绑定材料。[旧最终材料复核](regional/final_review.json)及传输失败记录保留`b38d64c`时的原字节，历史PENDING不覆盖此次补齐；没有重跑实验。
+
+### 固定0.8与新来源验证
+
+用户授权检验自适应估权是否超过固定0.8软mask；[新来源身份](regional_fresh/cohort.json)已按固定salt排序封存，[执行协议](regional_fresh/protocol.json)绑定[新producer](../../../scripts/research/run_adaptive_softmask_validation.py)与[合成自检](regional_fresh/selftest.json)，[运行前独立复核](regional_fresh/pre_review.json)绑定最终字节后才运行。旧源码、协议、结果不回写。本轮是对新来源的固定规则验证，不从新结果中再挑权重。
+
+从官方train来源的course calibration池选16fit＋16cal，从官方test选24正常＋24异常；按ID、文件哈希与已记录decoded RGB哈希排除旧探针、confirmation、融合及区域系列的146来源，三seed共享80张图。沿用旧K4参考库（11个不同参考来源），另列预算。完整capsules测试集曾用于P1/P2，故这里只称**new-to-series**，不称全项目未见或独立采集确认；采集组/近重复组未知。远端需复验文件字节、尺寸，并统一重算canonical RGB哈希排除新旧/角色重复；任何不一致停止，不能根据结果换图。
+
+[初始资产检查](regional_fresh/asset_inventory.json)发现旧展开目录已缺失；随后从已有且整包哈希一致的VisA归档仅[恢复固定250文件](regional_fresh/asset_recovery.json)（226份新旧RGB＋24份新GT字节，约55MB），全部文件哈希匹配，未读取GT像素。实际运行使用新run目录，完整preflight仍需核验canonical身份、几何和旧哨兵缓存。
+
+| 冻结系统 | 新正常图用途与问题 |
+|---|---|
+| region2_16 | 16fit估区域q99尺度＋16cal；唯一新拟合候选 |
+| soft08_16 | 固定0.8＋同16cal；唯一主排序对比 |
+| soft08_32 | 固定0.8＋全部32cal；同总正常预算强对照 |
+| soft05_32、raw32、mask32 | 既有简单地图＋全部32cal；完整收益与代价参照 |
+| shifted_region2_16 | 相同16fit＋16cal、错位分区；位置机制对照 |
+| frozen_region_16 | 直接使用旧每seed两区因子＋新16cal；检验重新估权是否优于旧权重迁移 |
+
+固定0.8来自旧开发观察，明确计入开发选择；frozen prior计入其旧fit成本。保留原原尺寸几何、σ4、q99、支持不足回退、float精度与normal-only α=.001最小阈值规则。八系统共享新缓存和固定旧image gate，不将像素改进写成图像分类改进。
+
+唯一主指标为`region2_16 − soft08_16`的三seed均值Pixel AP；AUPRO@.05为预定支持指标。AP配对bootstrap在24正常/24异常来源内分层抽样2000次，所有seed/臂共用同一抽样；8192-bin近似配合131072-bin全样本及前64次同抽样数值核查。区间条件于固定fit/cal/reference，三seed不当成独立来源。点增益但区间跨0仍保留为研究线索，数值敏感性接近增益时记不确定；不设统一1pp门槛。只有同时区别于旧权重迁移，才将收益进一步归因于重新估权。
+
+实际工作点报告正常FP均值/最大值、GT召回、逐源增减及小组件得失；另固定两个query-normal平均FP上限0.00025/0.001作机制oracle，公开离散slack与额外24张正常query的信息成本，不用于部署或主判定。正常fit/cal留一只查尺度和阈值稳定性，不评估query变体、不删正常尾部样本。
+
+研究增量与baseline替换分别判断；本单类历史development验证不能直接支持全局替换。新80图四视图需320前向，11参考×8旋转需88，另两张旧正常哨兵×4核对旧缓存，总上限416；GPU最多600秒/8GiB，CPU prepare/evaluate/audit分别900/1800/1800秒、各2线程。协议/源码/身份封存并独立复核后仅跑一次矩阵；不追加q/α/权重搜索或新类别。
