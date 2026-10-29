@@ -336,4 +336,36 @@ soft16/soft32地图相同，故两个oracle处相同；这些阈值用同批quer
 
 [ProCon](https://arxiv.org/html/2607.04894v1)已覆盖多层残差及单层/拼接对照，[CostFilter-AD](https://proceedings.mlr.press/v267/zhang25e.html)已研究跨层匹配噪声。因此多层本身不是新颖性；非对称对应能否超过这些简单控制仍是待证问题，不预先声称CVPR贡献。
 
-计划24参考×8＋160来源×4＋4哨兵×4＋4原接口parity＝852前向；run根唯一encoder启动锁、每次前向前持久化记账，硬上限1000，余量不用于扩矩阵。GPU阶段含检索最多1800秒/12GiB，CPU prepare/evaluate/audit分别1200/3600/3600秒、2线程。独立审核采用确定性每图/视图/seed八个token的全bank FP64重算，加全量缓存身份、地图/阈值/GT指标复算，不冒称重新编码或所有token全bank独立匹配。当前状态以TASKPLAN为准。
+计划24参考×8＋160来源×4＋4哨兵×4＋4原接口parity＝852前向；run根唯一encoder启动锁、每次前向前持久化记账，硬上限1000，余量不用于扩矩阵。GPU阶段含检索最多1800秒/12GiB，CPU prepare/evaluate/audit分别1200/3600/3600秒、2线程。独立审核采用确定性每图/视图/seed八个token的全bank FP64重算，加全量缓存身份、地图/阈值/GT指标复算，不冒称重新编码或所有token全bank独立匹配。当前状态以TASKPLAN为准。九臂共享计算中的matching耗时属于本轮整套验证，不能作为单个candidate的实测推理时间或加速证据；候选单独实现的成本需另行测量。
+
+
+**本轮结果（独立原生复算进行中，尚未最终验收）。** 冻结提交`cf73f3d`，实际852次新前向；[完整评价](crosslayer/evaluation/receipt.json)已结束。两类与三个参考seed等权平均，Pixel AP单位为百分比；区间为固定fit/cal/reference条件下的来源分层95%区间。
+
+| 主比较 | AP差值（pp） | 95%条件区间（pp） | 数值敏感性（pp） |
+|---|---:|---:|---:|
+| deep_to_mid − independent_mean | −0.0047 | [−5.2033, +1.4093] | 0.00195 |
+| deep_to_mid − concat | −0.1305 | [−3.8088, +0.3189] | 0.00147 |
+
+两条主比较均未建立正增量；不是因统一1pp或baseline替换门槛淘汰。候选在cashew较deep_hard的AP也仅+0.0381pp，不能把较mean/concat的点估计优势写成全面超越深层baseline。cashew的AP点估计较mean/concat为+0.6933/+0.9718pp，两区间均跨零；pcb1为−0.7027/−1.2327pp，其中对concat的条件区间为[−5.3868,−0.5144]pp。三个seed对mean的macro AP差值为−0.3115/+0.0791/+0.2183pp，对concat为−0.4625/−0.2609/+0.3320pp。来源LOO对mean有53正/43负，对concat为96负。删除cashew Anomaly/099这一来源时，macro差值对mean/concat变为−3.0233/−2.3889pp，提示来源影响，不构成删除该图或重选cohort的理由；不得把CI跨零写成已证明AP劣化或证明所有跨层方案无效。[主差值与逐来源LOO](crosslayer/evaluation/ap_bootstrap.json)、[逐类seed指标](crosslayer/evaluation/metrics.json)与[数值检查](crosslayer/evaluation/numeric.json)保留，54组无数值不确定flag。
+
+| 系统 | Pixel AP (%) | AUPRO@.05 (%) | 正常FP均值 (%) | GT像素召回 (%) | small命中 / 177 | 联合命中 / 177 |
+|---|---:|---:|---:|---:|---:|---:|
+| deep_hard | 69.2608 | 83.8166 | 0.10892 | 65.4821 | 85 | 65 |
+| deep_soft05 | 68.9880 | 82.9101 | 0.11267 | 65.0212 | 84 | 64 |
+| deep_soft08 | 67.9309 | 80.8198 | 0.09784 | 57.6595 | 67 | 57 |
+| mid_hard | 56.0287 | 79.5519 | 0.26573 | 63.6800 | 116 | 72 |
+| independent_mean | 69.1482 | 86.9333 | 0.12018 | 73.8712 | 120 | 79 |
+| concat | 69.2739 | 85.3069 | 0.11957 | 69.9000 | 102 | 64 |
+| deep_to_mid | 69.1435 | 81.1701 | 0.10835 | 59.6384 | 84 | 52 |
+| mid_to_deep | 64.1915 | 78.5991 | 0.12624 | 57.3132 | 80 | 55 |
+| shuffled | 54.0834 | 66.0935 | 0.11716 | 52.6373 | 59 | 48 |
+
+本批48异常来源有102个组件，其中59个small来自21张异常图（cashew20区域/12来源、pcb1 39区域/9来源）；乘3seed形成177个small事件，**不是177个独立缺陷**。native阈值下，候选较mean新增3、丢失39，较concat新增4、丢失22；GT像素召回差值为−14.2327pp（条件区间[−18.7545,−9.3275]）及−10.2616pp（[−13.1861,−7.4373]）。候选正常FP略低，不能据此把召回损失归因于更严格阈值而忽略代价。正常cal LOO的heldout FP均值，候选在cashew/pcb1为0.11178/0.10283%，mean为0.11105/0.10482%，concat为0.11251/0.10408%；未见候选独有的校准失稳，详见[cal LOO](crosslayer/prepared/cal_loo.json)。
+
+同等平均误报诊断也未救回候选：在0.025%正常FP面积时，候选/mean/concat的small命中为53/73/61，GT召回39.2964/53.3077/47.6261%；在0.1%时为81/113/98，GT召回59.0118/71.6407/67.7630%。这些阈值使用额外24正常query/类，属于oracle诊断，不能部署。候选对mean在两档仍分别净少20/32个small事件。完整正常FP最大值、每来源变化、区域覆盖及新增/丢失ID见[summary](crosslayer/evaluation/summary.json)与[paired](crosslayer/evaluation/paired.json)。
+
+**保留的研究线索。** 本批结果显示中层信息的补充价值：简单平均较deep_hard的AP仅−0.1126pp，但AUPRO@.05 +3.1168pp，native small命中85→120；平均正常FP从0.10892%升至0.12018%，须同时披露。0.1%同误报oracle下87→113，GT召回64.5652→71.6407%，两类均有small增量（cashew23→39、pcb1 64→74）。因此有用信号不是仅由误报增加解释，但此对比为本批描述性线索，并未预注册为主统计假设，也不是新的独立确认。mid_hard虽有116次small命中，AP明显更低且FP更高，显示中层不能直接替代末层。打乱对应明显变差仅说明保持原层间配对比打乱配对好，不能替代对mean/concat的机制增量检验。
+
+**研究与采用分开。** 当前固定非对称配方记为`NO_ADDITIONAL_VALUE_ESTABLISHED`：不继续层数/权重/阈值搜索。保留跨层互补和简单平均的操作点收益作为报告P3消融材料，后续若另立研究，mean必须成为强对照。两类都属于已暴露development，近重复/采集组独立性未知；不宣称CVPR方法贡献或替换baseline。本轮soft0.8只有16cal，不等同此前32cal部署版本，不能把胜过本轮soft0.8写成胜过此前32cal部署对照。
+
+实际GPU阶段1594.566秒，其中encoder 12.233秒、共享九臂matching 422.475秒，其余包括预处理、写盘与压缩；峰值1.060GiB。CPU正常prepare152.157秒、评价659.008秒，合计production2405.731秒；[启动](crosslayer/launch.json)、[852条前向账](crosslayer/rebuild/forward_ledger.jsonl)、[重建](crosslayer/rebuild/receipt.json)、[normal seal](crosslayer/prepared/seal.json)、[GPU释放](crosslayer/gpu_closeout.json)均保留。原数组和直方图留在协议run_root，不进入Git。
