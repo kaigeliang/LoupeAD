@@ -129,4 +129,38 @@ python3 scripts/research/diagnose_residual_errors.py \
 
 研究结论允许“正常校准可兑现的增量”“仅oracle显示空间”“成本交换”或“当前固定规则未兑现”，不用统一1pp门槛。baseline替换始终另判：这个事后选择的单类别开发探索不足以支持替换，无论点估计多好。一次矩阵及独立审核后停止，不扫α/σ、不删正常异常值、不扩GPU/encoder。完整状态只维护TASKPLAN；[阈值数值自检](calibration/threshold_selftest.json)使用不等尺寸、重复分数的合成数组，不接触实验标签。
 
-[运行前独立复核](calibration/pre_review.json)已通过并绑定协议、producer、旧校准审核与合成自检；原生数组评价后仍需独立复算，不能把预审通过当作方法有效。
+[运行前独立复核](calibration/pre_review.json)已通过并绑定协议、producer、旧校准审核与合成自检；该回执仅代表运行前审查，完成后的独立复算见下方；不能把预审通过当作方法有效。
+
+**OUR_EXPERIMENT / VERIFIED：校准规则解释了部分命中归零，但这轮没有兑现raw的小组件同代价优势。** 协议与producer冻结于`3b7e57c`，完成后独立原生复算PASS。以下为三个seed汇总；像素召回先对12张异常图等权平均，正常FP先逐图等权平均；45次组件判断仅对应15个组件/5张源图。
+
+| 封存候选（仅16张正常cal定阈值） | 正常query FP面积均值 (%) | 小组件命中 /45 | 固定image gate联合命中 /45 | GT像素召回 (%) |
+|---|---:|---:|---:|---:|
+| mask，原max-q999 | 0.024017 | 41 | 30 | 78.6102 |
+| mask，新mean-FP | 0.128470 | 44 | 32 | 83.4709 |
+| raw，原max-q999 | 0 | 0 | 0 | 9.2916 |
+| raw，新mean-FP | 0.003185 | 14 | 14 | 40.2837 |
+
+新校准把raw命中从0恢复到14，但其实际FP远低于同规则mask，因此上述表不能证明同等误报优劣。mask自身简单放宽校准即可新增3次命中，同时正常FP面积上升约5.35倍；不能把这3次算作raw排序贡献。raw-new相对mask-new为0新增/30丢失，相对mask-old为0新增/27丢失。[源图条件bootstrap](calibration/evaluate01/paired.json)保留这些差值及不确定性，不将之解释为独立确认或全新样本性能保证。
+
+只匹配**同批正常query的平均FP面积**后，两个预定机制诊断点如下；query-normal oracle是通过本批正常图构造的比较，不能直接部署，也不保证单张图最大FP相等：
+
+| 预定误报anchor | 双方平均FP面积 (%) | mask → raw小组件命中 /45 | mask → raw GT像素召回 (%) | mask → raw单图FP面积最大值 (%) |
+|---|---:|---:|---:|---:|
+| masked-old工作点 | 0.024017 | 41 → 28 | 78.6102 → 68.6155 | 0.102800 → 0.194133 |
+| masked-new工作点 | 0.128470 | 44 → 41 | 83.4709 → 86.2587 | 0.305267 → 0.637667 |
+
+低anchor小组件0新增/13丢失；高anchor0新增/3丢失。高anchor的GT像素召回**增加2.7878pp**必须保留：三个seed均正，但12张异常源图中2张改善、8张下降、2张不变；`078.JPG`平均增加73.0767pp、`049.JPG`增加17.9621pp，均为非small区域，收益集中。与此同时all-region等组件平均覆盖从89.8497%降至86.0160%，固定image gate小组件联合命中32→30，正常单图FP最大值约翻倍。因此“平均误报相等的GT像素覆盖机会”成立于该机制oracle的这个工作点，**更稳健的组件定位收益与正常图可部署校准收益尚未成立**；不能把正信号归零，也不能包装成整体替换优势。
+
+原生正常图重算进一步定位校准问题：在raw-new的每个seed中，`292.JPG`和`565.JPG`两张图共同消耗全部平均FP预算，其余14张图贡献为0；删除任何来源只作为LOO诊断，未改候选。raw的LOO阈值最低约0.151–0.157，而全样本为0.192/0.247/0.219；留出正常图的最大FP面积达4.3583%。它揭示少量正常尾部对校准的强影响；不能据此断言这两张图是错误数据，也不能把同cal α视作样本外误报控制。原规则不是算错，新规则确实改变了风险目标，但均值目标仍未解决尾部代表性和不同定位指标偏好的问题。
+
+mask-new的小组件指标已达44/45，剩余上限仅1次重复事件；不能把超过这个接近饱和的对照当成所有研究价值的门槛。非small的覆盖正信号属于另一目标，但当前还伴随small回退与更高单图误报尾部，未形成Pareto改进。
+
+本轮判断：保留原baseline；研究收益是验证了“校准敏感性＋较高误报工作点的非small覆盖机会”，未建立raw的可部署净增益，不支持继续只靠全局阈值放宽救小组件，不再追加α搜索或删图重试。研究价值不以替换baseline为前提；仅oracle有正信号也不等于CVPR新方法成立。此单类别事后开发诊断可纳入P3的受控消融与失败分析，不能代表全类效果或整个报告已完成。
+
+复现与审计：
+
+- [启动记录](calibration/launch.json)与[prepare seal](calibration/prepare01/seal.json)绑定原始40个缓存/RGB、96个q999精确回放及12个封存阈值；prepare中GT解码和query地图均为0。[生产回执](calibration/evaluate01/receipt.json)核对144条旧观测完全一致，保留[汇总结果](calibration/evaluate01/summary.json)、[逐图结果](calibration/evaluate01/observations.json)与[逐组件结果](calibration/evaluate01/components.json)、[正常LOO](calibration/prepare01/loo.json)、[oracle阈值及离散可行证书](calibration/evaluate01/oracle_thresholds.json)。
+- [独立原生审计](calibration/audit01.json)、[日志](calibration/audit01.log)和[合成自检](calibration/audit_selftest.json)PASS：独立重建原尺寸maps、8-connected组件、正常FP和全部汇总/配对，108份最小阈值可行性及前驱不可行证书通过；16,635项字段比较最大差2.22e−16。审计不导入producer，但共享torch/scipy渲染库；不能称独立插值库复现。
+- [来源/seed分解](calibration/interpretation.json)仅从封存输出推导，保存全部正负源图差值和校准预算集中度，不另做实验。图像级分数/决策始终固定；改变阈值没有改变AP/AUPRO。
+- [producer](../../../scripts/research/run_capsules_calibration.py)及[auditor](../../../scripts/research/audit_capsules_calibration.py)均提供CLI。远端根`/data/disk1/home/kgliang033/runs/capsules_calibration_v1_20261029`，旧缓存只读；prepare/evaluate/audit约20/22/48秒，CPU各2线程、0新forward/0GPU，未含传输/资料核验，不是效率benchmark。一次矩阵已结束，无追加参数选择。
+- [最终材料复核](calibration/final_review.json)另行核对来源分解、全部正负结果及文档结论，区分“本批平均误报匹配”“单图误报尾部”和“样本外可部署收益”。

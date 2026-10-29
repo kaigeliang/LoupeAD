@@ -4,7 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
-| 强基线残余错误诊断及mask×平滑消融 | 零前向；margin捕获26/45错误；四臂正常重校准后无新增小组件命中，mask+σ4保留；raw AUROC上升但AP/AUPRO及组件命中下降，独立复算PASS；研究诊断与方法增益分开 | [诊断、协议与独立审核](residual_failure_audit_v1/README.md) |
+| 强基线残余错误、后处理及capsules校准 | 零前向；mask+σ4保留；capsules平均FP校准使raw恢复14/45命中，同规则mask44/45；等平均误报oracle无small优势，高工作点GT召回+2.7878pp伴随源图回退/更高FP尾部；独立复算PASS，研究机会与部署收益分开 | [诊断、协议与独立审核](residual_failure_audit_v1/README.md) |
 | 局部四视图融合 | 1272次新前向/12臂；PixelAP较热图均值+0.0633pp但CI跨0，略低于全局加权；位置对照未支持局部增量，独立CPU复算通过，研究UNCERTAIN、不替换baseline | [结果、冻结协议与审核](local_view_fusion_v1/README.md) |
 | 响应标定与稳健读出 | CPU 2×2×3臂完整回放；主simple读出修正约10%，probe额外收益未建立；raw_huber简单读出约14%修复但强参考增量小；独立全量复算通过 | [结果与冻结协议](probe_calibration_v1/README.md) |
 | Capsules新来源确认 | 16新来源/72固定模型，578新增/3978累计前向；跨算子−0.0105%且CI跨0，同算子+0.9251%亦未确认；CPU方向诊断发现跨算子劣于zero参考，原INCONCLUSIVE保持，baseline替换未评估 | [结果与冻结合同](probe_confirmation_v1/README.md) |
