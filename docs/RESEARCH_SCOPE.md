@@ -101,6 +101,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 已完成：原始表计数、逐图交集、K4→8判断翻转与分数/阈值分解；零新forward。以下尚未运行，不以本次数表代替机制验证。
 
+2026-10-29用户已授权下一步，冻结[125条翻转空间归因协议](../research/outputs/reference_expansion_attribution_v1/protocol.json)：102query、142reference×8旋转及3个保留normal parity，共1241forward上限；327份输入按原materialization验证。原250份prediction JSON仍在，地图及本轮所需特征已在此前清理中删除，因此是原流水线重建，不是旧map字节恢复。先核3份旧feature，再核250个历史score/decision、keep保留比例和像素数量；旧keep逐元素不可得。使用原100-normal阈值，不重新拟合。GPU allocator上限6GiB、外层1200秒timeout、输出最多6GiB，独立目录，不修改原project。执行前代码/集合复核及手算分解、坐标、native小GT、自检通过；真实数值parity与归因仍待执行。
+
 1. **先查21次翻转发生在哪里。** 保留全部21次TP→FN、78次反向变化及正常变化对照，按原class/seed/K4/K8配对。追踪GT区域、图像score贡献区域和新增参考的匹配来源，分开原生token、投影/平滑后连续地图、像素阈值和image gate。检查几何、query foreground mask、reference选择和后处理是否随K变化；固定它们的控制与原方法默认分开。
 2. **先判断是否值得做支持方法。** 分别量化GT内证据下降和GT外热点消退，可同时发生；仅剩后者时撤销“缺陷证据被新增正常参考吸收”的当前动机，转而诊断E1/E2真实缺陷为何始终无足够局部响应。若GT处证据确有可重复下降，再检验普通最近邻覆盖、校准尾部变化能否充分解释，不能直接声称需要新模块。
 3. **用28共同FN作另一组真实失败诊断。** 检查native GT可见性、对比度、缺陷尺度及各模型的连续响应；配对成功异常和正常样本。它们是定位原因的开发组，方法评价必须回到全部cohort，不能只报这28张救回率。
