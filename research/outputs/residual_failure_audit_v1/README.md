@@ -307,3 +307,33 @@ soft16/soft32地图相同，故两个oracle处相同；这些阈值用同批quer
 执行证据：[启动记录](regional_fresh/launch.json)、[正式预检](regional_fresh/preflight01/receipt.json)、[缓存重建](regional_fresh/rebuild01/receipt.json)、[逐次前向账本](regional_fresh/rebuild01/forward_ledger.jsonl)、[正常参数封存](regional_fresh/prepare01/seal.json)、[生产回执](regional_fresh/evaluate01/receipt.json)、[完整汇总](regional_fresh/evaluate01/summary.json)、[AP配对及数值核查](regional_fresh/evaluate01/ap_bootstrap.json)、[逐源/逐组件配对](regional_fresh/evaluate01/paired.json)。226RGB canonical核验通过；实际416前向、约101.216秒、GPU峰值约1.429GiB（shared），两张旧正常哨兵地图/keep/几何完全一致；prepare/evaluate约167.436/277.472秒，生产总计546.124秒，GPU阶段已结束。CPU步骤没有新增前向。
 
 [独立原生审计](regional_fresh/audit01.json)与[日志](regional_fresh/audit01.log)已取回并核验：183,636项字段比较通过，最大差7.11e−15；复验226RGB身份、核验80缓存，并独立重建162份q99/264份阈值证书、48fitLOO/192calLOO、24组全query直方图及18组逐源直方图、3,456条观测/3,096条组件记录、21配对、两组2000次粗分辨率/64次细分辨率AP抽样和全部48源LOO。审计约380.625秒、CPU2线程、0forward/GPU。[独立auditor](../../../scripts/research/audit_adaptive_softmask_validation.py)共享torch/scipy渲染原语，但拟合证书、SAUF组件、指标积分与bootstrap另行实现；producer的四图exact排序未独立重复，只绑定结果并核查字段/有限值/标记。[启动及版本记录](regional_fresh/audit_launch.json)保留三次合成审核版本，最终使用audit03_source；未重跑生产矩阵。[最终材料复核](regional_fresh/final_review.json)核对结果解释、来源差异、停止决定及三入口。
+
+### 深层对应与中层细节核验
+
+用户授权在cashew/pcb1开展一次小规模验证，累计新增前向不超过1000。**OUR_HYPOTHESIS / UNVERIFIED：** 末层选出的正常参考patch可能掩盖局部细节差异，中层在同一对应处的残差可能提供独立层最近邻未利用的定位信息。已有残余诊断中，两类分别有21/32次small地图未命中（同源三seed重复）；这是开发类别选择依据，不证明末层丢失了信息。
+
+来源及身份见[cohort](crosslayer/cohort.json)、[元数据审核](crosslayer/source_audit.json)、[旧缓存检查](crosslayer/asset_inventory.json)。每类16正常fit、16正常cal、24正常query、24异常query；排除本系列184旧来源，复用24个不同的旧K4参考，三个seed共享160个新来源。完整类别已用于P1/P2，故new-to-series仍为历史development，采集/近重复组未知。新GT只在正常参数封存后用于评价，不按GT挑层、选参考或调权重。
+
+[执行协议](crosslayer/protocol.json)、[producer](../../../scripts/research/run_crosslayer_matching.py)、[原生evaluator](../../../scripts/research/evaluate_crosslayer_matching.py)已冻结并通过[独立预审](crosslayer/pre_review.json)，[运行依赖与CPU自测](crosslayer/runtime_pre_review.json)通过；[344张实际RGB身份](crosslayer/raw_identity_audit.json)与[归档恢复](crosslayer/asset_recovery.json)回执保留。正式preflight通过后才执行。保持原冻结DINOv2 ViT-S/14、448短边、4查询旋转和8参考旋转；一次前向用官方接口提取block6/12并应用相同模型LayerNorm，再各层L2单位化。层对应保持同一来源、旋转、token顺序。末层原接口及旧地图哨兵用于parity，不改变encoder权重。
+
+正常尺度只定义距离单位：每个fit来源先对四视图、全部grid的独立最近邻距离取均值，再对16来源取中位数，得到共享的sD/sM；所有双层方法使用同尺度。底层匹配dot、范数与argmin用FP64计算，避免最小距离近似相同却选择不同参考、导致跨层残差大跳；最终融合grid一次cast为FP32。单层同样除其正尺度，只改变单位而非理论排序。
+
+| 系统 | 冻结定义 |
+|---|---|
+| deep_hard / deep_soft05 / deep_soft08 | 原末层1NN、四视图平均；原grid硬mask或native平滑后固定0.5/0.8软mask |
+| mid_hard | 中层独立1NN，使用相同末层keep |
+| independent_mean | 两层分别找各自1NN，再对归一距离等权平均 |
+| concat | 对同一个参考j最小化0.5×(dD/sD+dM/sM)，即加权拼接空间联合1NN |
+| deep_to_mid | 唯一候选：末层选jD，用dD(jD)与dM(jD)等权评分 |
+| mid_to_deep | 中层选jM，反向核验末层残差 |
+| shuffled | 固定无自映射的循环置换破坏middle与deep参考对应；不改变bank大小 |
+
+除两软mask外都沿用末层grid keep、相同原尺寸bilinear和Gaussian σ4。像素阈值均用同16正常cal，选择平均FP面积≤0.001的最小非负float32阈值、strict >。共同image gate是同16cal的deep_hard top1%分数最大值，只用于联合命中诊断，不宣称完整图像检测增益或5%样本外保证。两个query-normal oracle仅检验匹配平均误报后的覆盖，额外正常query信息成本明示。
+
+两个并列主对比为deep_to_mid减independent_mean、减concat的Pixel AP；分别算各类/seed后等权macro。2000次类内24N/24A来源分层bootstrap绑定全部seed/臂，区间条件于固定fit/cal/reference；主张同时胜两强对照须两项都支持，其他单项正信号如实保留。131072-bin主指标、65536-bin及固定每类2N2A exact核查、8192-bin bootstrap前64次细分辨率差分共同报告数值敏感性。来源LOO、逐类/seed、正常FP尾部、全部组件新增/丢失均保留。
+
+**研究判定与替换判定分开。** 主比较正向但区间跨零记为不确定；仅多层平均有效则保留中层信息的实用价值，不认定对应机制有增量。没有统一1pp、所有指标同时提高或零small回退的研究门槛。若相对强简单对照无增量、只有更高误报才多命中、或数值/来源资格不足，结束本固定配方，不追加层数、权重或来源搜索。两类开发小试不直接替换baseline；替换需要另行冻结的迁移与误报/定位/成本验证。
+
+[ProCon](https://arxiv.org/html/2607.04894v1)已覆盖多层残差及单层/拼接对照，[CostFilter-AD](https://proceedings.mlr.press/v267/zhang25e.html)已研究跨层匹配噪声。因此多层本身不是新颖性；非对称对应能否超过这些简单控制仍是待证问题，不预先声称CVPR贡献。
+
+计划24参考×8＋160来源×4＋4哨兵×4＋4原接口parity＝852前向；run根唯一encoder启动锁、每次前向前持久化记账，硬上限1000，余量不用于扩矩阵。GPU阶段含检索最多1800秒/12GiB，CPU prepare/evaluate/audit分别1200/3600/3600秒、2线程。独立审核采用确定性每图/视图/seed八个token的全bank FP64重算，加全量缓存身份、地图/阈值/GT指标复算，不冒称重新编码或所有token全bank独立匹配。当前状态以TASKPLAN为准。
