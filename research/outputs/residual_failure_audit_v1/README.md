@@ -57,7 +57,7 @@ global_cov下顺序一致：单seed margin捕获27/46，三seed margin28/46，st
 
 建议固定mask on/off × sigma0/4的2×2诊断、继续使用四视图简单平均，所有臂同原尺寸插值。分开报告：①原阈值不动的干预响应，用于追踪信息损失；②各臂只用同16正常cal重估像素阈值，并报告正常FP面积、组件命中、PixelAP/AUPRO，用于检查正常热点代价。raw无mask与无平滑是强简单对照；非负地图去mask后，同阈值响应、命中与正常FP面积天然不减，不能只靠救回证明净收益。sigma可能降低峰值但扩大覆盖，需同时报peak与组件覆盖，而非将10%hit改变直接称信息恢复。定位机制检查先固定baseline image gate；若另比较完整系统，则mask变化后的图像读出与正常图像阈值也须同步重新计算，而sigma不改变原grid image score。GT只用于封存后评价，不能据GT选保留区域/宽度/平滑量。先定位损失发生在哪里，只有出现可用差异才考虑正常图可计算的缺陷保留规则。
 
-如果解除mask/平滑只增加正常热点，或机会完全被raw强对照解释，就停止设计复杂保留模块；如果得到稳定、具有正常FP代价说明的局部增量，再冻结一个候选及跨来源验证。没有统一1pp研究门槛，是否替换baseline另判。**本轮到上述CPU诊断和独立复核结束，下一2×2尚未运行，不自动开GPU。**
+如果解除mask/平滑只增加正常热点，或机会完全被raw强对照解释，就停止设计复杂保留模块；如果得到稳定、具有正常FP代价说明的局部增量，再冻结一个候选及跨来源验证。没有统一1pp研究门槛，是否替换baseline另判。**原诊断到上述CPU诊断和独立复核结束；后续另行授权的2×2结果见下方四组验证节，不自动开GPU。**
 
 旧六类crop已经有原生Hi/低细节Lo对照，不能重新把“更清晰”当未经测试的解释；旧[按需复检PR29](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/29)也已包含margin及阈值归因。因此本轮不重启crop、scan读出、跨层/参考一致性或旧复检router。新探索仍服务P3的具体失败分析；论文潜力取决于后续机制和迁移证据，当前未建立。
 
@@ -76,3 +76,43 @@ python3 scripts/research/diagnose_residual_errors.py \
 ## mask×平滑四组验证
 
 用户授权后单独冻结[协议](postprocess/protocol.json)，对照仅mask on/off × sigma0/4。原残余错误诊断及其停止范围保持；本节承接新一轮机制验证。四臂都采用简单均值，共用正常校准身份、原尺寸几何与旧参考集。主joint固定原图像门控，完整系统重校准另列；状态只看TASKPLAN。原mask覆盖反证保留，不预设某个环节导致大部分漏检。
+
+冻结源码/协议提交`b20c181`。远端独立目录：`/data/disk1/home/kgliang033/runs/postprocess_factorial_v1_20261029`；旧缓存根只读。preflight01初步核对缓存，预审补强seal来源绑定后，preflight02核验最终版本；两次均不解码GT、不调用encoder。四组地图的正常校准在prepare封存后才进入GT评价。
+
+**OUR_EXPERIMENT / VERIFIED：这四组开发集诊断支持保留mask+σ4。** 取消mask或平滑未带来重新校准后的小组件新增命中，Pixel AP/AUPRO也下降。结果不支持“mask/平滑压掉了大部分剩余小缺陷”这一解释；它不证明backbone缺乏信号，也不排除其他尚未测试的机制。无新候选进入扩展，不追加平滑参数搜索或GPU运行。
+
+四类、三个reference seeds、96张历史开发query（48正常、48异常）；78个不同small组件产生234次重复判断，不能当作234个独立组件。每臂使用同16张/类正常cal重新校准像素阈值后：
+
+| 后处理 | Pixel AP (%) | AUPRO@0.05 (%) | Pixel AUROC (%) | 小组件命中/234 | 正常图FP像素面积均值 (%) |
+|---|---:|---:|---:|---:|---:|
+| mask+σ4，原baseline | 33.5915 | 88.8269 | 94.5903 | 156 | 0.032406 |
+| mask+σ0 | 33.0679 | 88.6102 | 94.1829 | 154 | 0.034279 |
+| raw+σ4 | 31.9644 | 84.4697 | 97.5633 | 84 | 0.052014 |
+| raw+σ0 | 31.5299 | 84.2857 | 97.4315 | 85 | 0.052851 |
+
+像素指标按class/seed macro，FP面积先逐正常图求比例再macro，不是image FPR。组件列为pooled计数，与summary中的class/seed macro命中率不同。去mask的Pixel AUROC确有提高（raw+σ4为+2.9730pp），必须保留这个指标分歧；AP、低FPR区域覆盖和组件判断未同向改善，不能称所有指标都变差，也不能仅凭AUROC宣布定位改善。
+
+分层结果也保留一个尚未解释的线索：capsules的raw+σ4 Pixel AP从30.7001%升至37.9226%（+7.2225pp），同时正常重校准后小组件命中41→0、正常FP面积降至0。总体下降不能抹掉此类别的排序改善；这提示排序与正常阈值的适配可能脱节，但本轮没有识别其因果来源，也没有证明能在相同误报代价下兑现收益。该项是开发集事后观察，不据此挑选类别、调阈值或追加实验；若以后重新立项，必须独立冻结正常数据可估计的规则与强对照。
+
+配对检查覆盖全部组件，保留新增和丢失两端：
+
+| 相对baseline | 旧像素阈值：新增/丢失命中 | 本臂正常重校准：新增/丢失命中 | 重校准后固定image gate联合命中/234 |
+|---|---:|---:|---:|
+| mask+σ0 | 2 / 0 | 0 / 2 | 144 |
+| raw+σ4 | 0 / 0 | 0 / 72 | 83 |
+| raw+σ0 | 2 / 0 | 0 / 71 | 84 |
+
+原baseline固定门控联合命中144/234。去平滑的旧阈值+2次收益在正常重校准后消失；这两个操作点不能混为稳定增益。raw+σ4沿用旧阈值时正常FP面积为0.220929%，约baseline的6.82倍，且无新增小组件命中。非负地图去mask后同阈值响应天然不减，正常热点增加本身只是代价；本轮停止建议还依据实际组件损失及AP/AUPRO下降，不设统一1pp研究门槛。
+
+完整系统是单独的次级结果：同步重校准raw图像分数后，image recall从81.9444%降至35.4167%，image FPR从13.1944%降至7.6389%；288次图像判断中FN从26增至93，FP从19降至11。raw两臂的完整系统联合命中均为79/234，不能拿它替代上表固定image gate的定位结论。σ不改变图像分数。
+
+**研究收益与替换判断分开：** 这是一项有解释价值的受控消融，收窄了剩余缺陷的可能机制，并展示AUROC与AP/低FPR定位质量的分歧；没有建立可替换简单均值baseline的新方法收益，也不足以支持CVPR方法贡献。数据已用于开发，四臂仅是有限诊断，不称独立confirmation。课程P3仍需结合已实现改进、受控消融和失败分析叙述；不能把本轮完成等同于整份课程交付完成。
+
+证据及复现：
+
+- [最终preflight](postprocess/preflight02.json)核验224个缓存数组、271张RGB和48份GT字节；prepare封存前不解码GT。[prepare seal](postprocess/prepare01/seal.json)绑定协议/源码、1920个分数及48个阈值。
+- [生产回执](postprocess/evaluate01/receipt.json)、[summary](postprocess/evaluate01/summary.json)、[逐组件配对差值](postprocess/paired_contrasts.json)保存全部正负迁移；[组件身份](postprocess/evaluate01/component_identity.json)保留原8-connected ID、bbox和面积。原baseline的12组指标精确回放；两档histogram与exact子集检查均未触发冻结的数值不确定标记。AP降幅0.524/1.627/2.062pp分别大于对应经验数值敏感性0.000996/0.000772/0.000813pp；这些是经验数值检查，不是统计置信区间或严格误差上界。
+- [独立复算](postprocess/audit01.json)及[日志](postprocess/audit01.log)PASS：重新构建48组histogram、2304条观测、1872条组件记录、96组指标和8组汇总，82944项字段比较最大差异5.56e−16。复算使用独立控制流/指标积分，但共享torch/scipy渲染库；exact子集排序仅绑定哈希和检查一致性，未独立重排，不声称完全独立库复现。
+- [producer](../../../scripts/research/run_postprocess_factorial.py)和[auditor](../../../scripts/research/audit_postprocess_factorial.py)提供CLI；完整缓存、histogram NPZ与原图留在上述远端目录，Git保存紧凑JSON与来源绑定。[启动记录](postprocess/launch.json)记录环境和运行根。prepare/evaluate/audit用时约37/255/176秒，CPU各2线程，合计约7.8分钟阶段运行时间；不是效率benchmark，未包含传输和preflight。新encoder forwards=0，GPU=0。
+
+- [最终材料复核](postprocess/final_review.json)另行核对全部逐组件配对差值、class/arm汇总、103个本地产物哈希与文档边界；不把材料复核重复计为新的原图实验。

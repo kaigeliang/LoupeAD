@@ -8,8 +8,8 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| mask×平滑机制检查 / 本线程，独立复核 | PREPARING：4臂固定原尺寸对照，同阈值与normal-only重校准分报；0encoder/GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#mask平滑四组验证)；缓存核验、原基线精确回放、组件收益/损失与正常FP面积，冻结后运行 |
-| 强基线残余错误探索 / 本线程，独立复核 | COMPLETE / EXPLORATORY：25%复核margin捕获26/45错误，ref-std仅9/45且0FN；小组件缺口78地图未命中/12命中未报警；独立复算PASS，零新前向 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md)；保留强baseline；reference不确定性不优先，局部后处理仅下一机制排查，尚未运行；诊断不是方法收益，不自动扩GPU |
+| mask×平滑机制检查 / 本线程，独立复核 | COMPLETE：b20c181冻结四臂；独立全复算PASS，0encoder/GPU；正常重校准后无新增小组件命中，保留mask+σ4；开发集机制诊断，不替换baseline、不扩展GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#mask平滑四组验证)；raw AUROC提高但AP/AUPRO下降，全部正负组件迁移与正常FP代价保留；材料复核见入口；[PR #31](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/31)，保留原冻结版本 |
+| 强基线残余错误探索 / 本线程，独立复核 | COMPLETE / EXPLORATORY：25%复核margin捕获26/45错误，ref-std仅9/45且0FN；小组件缺口78地图未命中/12命中未报警；独立复算PASS，零新前向 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md)；保留强baseline；reference不确定性不优先，后续mask×平滑检查见上行；原诊断不等于方法收益，不自动扩GPU |
 | 局部多视图融合 / 本线程，独立复核 | COMPLETE / UNCERTAIN：PixelAP较均值+0.0633pp、较全局−0.0421pp；局部机制未确认、不替换baseline；1272新前向，独立复算PASS | [唯一入口](research/outputs/local_view_fusion_v1/README.md)；原fixed_version_stop=false保留；当前不扩参/不扩GPU；四类历史development，完整强对照与失败审核记录保留 |
 | 响应标定与稳健读出 / 本线程，独立复核 | COMPLETE / EXPLORATORY_REPLAY：主读出修正约10%，探针replay增量−1.10%；3744+48估计、独立复算通过、零新前向 | [唯一入口](research/outputs/probe_calibration_v1/README.md)；raw_huber简单读出改善约14%但相对中位数仅约2%；保留为强对照，当前探针/能量方案不扩GPU，不改旧判定 |
 | 探针方向性CPU诊断 / 本线程，独立复核 | COMPLETE：零新前向/零拟合；独立复算通过，跨算子probe劣于zero参考，未发现大幅结构分层收益 | [既有唯一入口](research/outputs/probe_confirmation_v1/README.md)；事后探索；原INCONCLUSIVE保持，当前方案不扩GPU/不启动阶段B |
