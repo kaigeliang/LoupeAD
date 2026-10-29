@@ -1,0 +1,49 @@
+{
+  "status": "COMPLETE",
+  "utc": "2026-10-29T16:08:21.698610+00:00",
+  "source_sha256": "3bc0a7e351cc18706ae0041730fdc9e039c33887f51bb4f34dc6c282e3453056",
+  "summary_sha256": "b1219c4b55c96f39f4515dae1d9002d87d97a7aff3ce6593a4ef830235f520df",
+  "case_csv_sha256": "704319124231eb401e07a038153cddc0116052c738d0383b8bcba431c038cace",
+  "engineering_attempts": [
+    {
+      "attempt": 1,
+      "status": "REJECTED_BEFORE_OUTPUT",
+      "source_sha256": "521b1089413e6abded7b6e70fb838a048cc4e5fe5f5044ee895f0160045885b9",
+      "exception": "ValueError: Invalid GT fractions",
+      "reason": "Supplement added an overly strict gt_frac32 <= 1 guard; native INTER_AREA float accumulation can slightly exceed one.",
+      "data_modified": false
+    },
+    {
+      "attempt": 2,
+      "status": "COMPLETE",
+      "source_sha256": "3bc0a7e351cc18706ae0041730fdc9e039c33887f51bb4f34dc6c282e3453056",
+      "change": "Removed the redundant strict [0,1] range assertion; finite/shape and exact native INTER_AREA equality checks remain. No clipping or scientific criterion change.",
+      "data_modified": false
+    }
+  ],
+  "inter_area_range_roundoff": [
+    {
+      "key": "b7b5e0fb306c11059c6e",
+      "image": "capsules/Data/Images/Anomaly/065.JPG",
+      "seed": 17,
+      "max": 1.000000037252903,
+      "overshoot": 3.725290298461914e-08,
+      "cells_above_one": 8,
+      "native_recompute_maxabs": 0.0
+    },
+    {
+      "key": "8d8bfc70d8445b37caef",
+      "image": "capsules/Data/Images/Anomaly/065.JPG",
+      "seed": 29,
+      "max": 1.000000037252903,
+      "overshoot": 3.725290298461914e-08,
+      "cells_above_one": 8,
+      "native_recompute_maxabs": 0.0
+    }
+  ],
+  "all_npz_sha256_reverified": true,
+  "original_bundle_sha256": "ad74cc906c81e279c0c40891a8185c95aaaf002fd7d297358240def2c09aef2a",
+  "original_csv_sha256": "b9dbfb589ed4a380c3ea4b6c0842470d46c5ee99f8bf8385a9705d87923fe74b",
+  "original_summary_sha256": "7f7b71e83c52c653b7875831b73aa5b08367e1ad925c7005cea0881ea95c3b75",
+  "new_model_forwards": 0
+}

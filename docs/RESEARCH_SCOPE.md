@@ -36,7 +36,7 @@ ReMP-AD 与最新论文对照属于研究比较范围，不能擅自升级为课
 
 目标仍是少量正常参考下的工业图像异常判断和像素定位，保留课程P1/P2及P3失败分析。现报告把连续图像分数`s`、连续地图`A`、图像判断`G`、像素mask`B`及最终`G×B`分开；研究必须沿这条链归因。小型adapter、合理训练不是禁止项，正常参考、拟合、校准、辅助监督与选择预算须分别披露。不可用测试异常标签挑参考或校准阈值。
 
-本轮是 `OUR_EXPERIMENT / VERIFIED（保存表重放）`，不是新模型结果。全部数据已暴露于development；GT仅用于错误诊断。**观测次数≠独立原图数，阈值化地图为空≠表征没有缺陷信息，any-hit≠完整定位或因果归因。** 两套流水线分别计数：
+首轮问题表是 `OUR_EXPERIMENT / VERIFIED（保存表重放）`；随后原流水线空间重建见§3.5，不是新方法结果。全部数据已暴露于development；GT仅用于错误诊断。**观测次数≠独立原图数，阈值化地图为空≠表征没有缺陷信息，any-hit≠完整定位或因果归因。** 两套流水线分别计数：
 
 - P1/P2 common448：960原图＝600异常＋360正常；每个配置单独评价，AD的3个参考seed不增加独立图像数。额外正常校准预算为原协议100张/类。
 - P3 HiFusion（HF）：同960原图×3 seeds×4 conditions＝11,520判断，其中7,200异常、4,320正常；50 fit＋50 threshold。HF与P1/P2不能互换FN总数、阈值或方法名。
@@ -61,13 +61,13 @@ ReMP-AD 与最新论文对照属于研究比较范围，不能擅自升级为课
 
 E5/E6是两种已分开的输出损失；E2/E3/E4是目前最需要解释的真实错误。E1、E9给出了可冻结的诊断样本身份，但**选择出的失败组不能用来单独报告方法提升**。成功样本、正常对照及完整cohort仍须保留。
 
-E9补充资格核对：P1/P2 [manifest](../research/outputs/course_p1p2/manifest.json)中的18组class×seed均满足K4参考ID是K8前缀。[准备代码](../scripts/course/prepare.py)使用同一排序前缀；[推理代码](../scripts/course/run_baselines.py)在同query特征/foreground keep上计算各参考距离，再对所选参考取min。这支持用嵌套bank解释本轮配对结构；属于manifest/代码核对，未重新编码验证原始地图parity。根端及独立agent另核回执四份输入SHA与Git原始blob一致，未修改冻结证据。
+E9执行前资格核对：P1/P2 [manifest](../research/outputs/course_p1p2/manifest.json)中的18组class×seed均满足K4参考ID是K8前缀。[准备代码](../scripts/course/prepare.py)使用同一排序前缀；[推理代码](../scripts/course/run_baselines.py)在同query特征/foreground keep上计算各参考距离，再对所选参考取min。根端及独立agent另核回执四份输入SHA与Git原始blob一致；后续重建的数值核验及空间边界见§3.5，冻结证据不变。
 
 ### 3.3 由问题表筛出的研究方向
 
 **优先验证一个问题：正常参考增加时，为什么部分真实缺陷变得更难检出？能否让正常模型扩展覆盖范围，同时保留对真实缺陷的区分能力？** 暂称“缺陷可检出性约束的正常参考建模”，状态为 `OUR_HYPOTHESIS / UNVERIFIED`，不是已经成立的新算法或CVPR立项。
 
-E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无法用阈值上升解释；但也还不能说缺陷被正常patch吞掉。要区分两种可以并存的解释，并保留混合或无法归因的记录：
+E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无法用阈值上升解释。§3.5重建进一步找到5次真实GT区域any-hit损失，但不能将21次都称为缺陷被正常patch吞掉。以下两种解释可以并存，仍须保留混合或无法归因的记录：
 
 1. **真正的缺陷证据下降：** 新增合法正常patch与GT处异常patch混同，使局部异常间隔下降。
 2. **原先是碰巧报对：** K4的图像报警来自GT外的正常热点；K8正确降低热点，暴露出原本就没有检测到缺陷。
@@ -99,12 +99,36 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
-已完成：原始表计数、逐图交集、K4→8判断翻转与分数/阈值分解；零新forward。以下尚未运行，不以本次数表代替机制验证。
+**2026-10-30：空间重建完成；存在局部证据损失，但尚不足以立项新方法。** 用户授权后按[冻结协议](../research/outputs/reference_expansion_attribution_v1/protocol.json)重建全部125条翻转（102原图）：21 TP→FN、78 FN→TP、12 FP→TN、14 TN→FP。102query＋142reference×8旋转＋3个保留normal对照，共1241forward、共享RTX A6000耗时115.45秒；峰值torch allocated约0.404GiB，数组约1.968GiB。无训练、无新阈值拟合；保留原100-normal阈值。327份输入及原实现/权重哈希通过，3份保留旧feature的最大误差为0，250个历史image score误差为0，判断、keep比例与像素阳性数全部一致。[运行bundle](../research/outputs/reference_expansion_attribution_v1/case_bundle.json)保存身份、比较及每份数组SHA；[分析汇总](../research/outputs/reference_expansion_attribution_v1/analysis/summary.json)与[逐例表](../research/outputs/reference_expansion_attribution_v1/analysis/case_metrics.csv)可复核。
 
-2026-10-29用户已授权下一步，冻结[125条翻转空间归因协议](../research/outputs/reference_expansion_attribution_v1/protocol.json)：102query、142reference×8旋转及3个保留normal parity，共1241forward上限；327份输入按原materialization验证。原250份prediction JSON仍在，地图及本轮所需特征已在此前清理中删除，因此是原流水线重建，不是旧map字节恢复。先核3份旧feature，再核250个历史score/decision、keep保留比例和像素数量；旧keep逐元素不可得。使用原100-normal阈值，不重新拟合。GPU allocator上限6GiB、外层1200秒timeout、输出最多6GiB，独立目录，不修改原project。执行前代码/集合复核及手算分解、坐标、native小GT、自检通过；真实数值parity与归因仍待执行。
+原250份地图及逐元素keep已经在此前清理中删除，因此这些核对**不证明旧map的逐像素身份**。本轮GT区域结果来自忠实重建；native GT按面积投到32×32用于连续响应记账，448 nearest GT用于原像素评价。面积加权不是token纯度或缺陷的因果贡献；`any-hit`只要求至少一个GT像素过阈值。根端看过固定规则选取的12例图册；这属于模型视觉检查，不是独立人工验收。
 
-1. **先查21次翻转发生在哪里。** 保留全部21次TP→FN、78次反向变化及正常变化对照，按原class/seed/K4/K8配对。追踪GT区域、图像score贡献区域和新增参考的匹配来源，分开原生token、投影/平滑后连续地图、像素阈值和image gate。检查几何、query foreground mask、reference选择和后处理是否随K变化；固定它们的控制与原方法默认分开。
-2. **先判断是否值得做支持方法。** 分别量化GT内证据下降和GT外热点消退，可同时发生；仅剩后者时撤销“缺陷证据被新增正常参考吸收”的当前动机，转而诊断E1/E2真实缺陷为何始终无足够局部响应。若GT处证据确有可重复下降，再检验普通最近邻覆盖、校准尾部变化能否充分解释，不能直接声称需要新模块。
+[原环境独立数组审核](../research/outputs/reference_expansion_attribution_v1/independent_audit_server.json)为PASS：另一agent以独立实现、未导入生产器，复算125份NPZ、14,084个逐例数值、393条组件记录及250个历史预测；逐例数值最大误差2.22e-16。另从保存的masked32距离重新插值、Gaussian sigma4平滑及float32导出，250份重建地图最大差为0。相同审核代码在[本机的结果](../research/outputs/reference_expansion_attribution_v1/independent_audit_local_same_source.json)保留限定状态：native尺寸线性插值的3个组件peak超过工程检查尺度1e-7，最大差1.64e-7；所有组件hit/coverage、主计数与服务器完全一致，服务器native peak差为0。未提高该门槛消除差异，首两次审核失败、一次源码读取根修复和原[本机回执](../research/outputs/reference_expansion_attribution_v1/independent_audit.json)均保留。这里的独立指同一AI系统的另一实现，不是人工科学验收。
+
+| 图像翻转组 | K4/K8各自原像素阈值下的GT命中变化 | 含义 |
+|---|---|---|
+| 21次TP→FN | 5次有→无；7次有→有；8次无→无；1次无→有 | 不能把21次都归为定位消失；9次在K4已无GT命中，8次在K8仍有GT命中却image FN |
+| 78次FN→TP | 0次有→无；33次有→有；27次无→无；18次无→有 | 恢复image检出不等于每次恢复定位；阈值下降可以抵消连续响应下降 |
+| 26次正常翻转 | 12 FP→TN、14 TN→FP；不定义GT命中 | 必须保留正常代价，不能把正常样本混入缺陷机制占比 |
+
+21次新增FN的固定GT面积加权均值和GT外均值均下降超过2e-5；但78次恢复检出中也有65次两者均下降，13次仅GT外下降超过该数值尺度。因而“缺陷响应下降”既不是失败的充分条件，也不能直接成为保持旧分数的学习目标。所有原生距离符合嵌套bank的非增性质。固定旧像素阈值时，新增FN有6次GT hit-loss，恢复检出组也有7次；各自阈值下分别变成5次和0次，必须与normal tail/阈值一起解释。
+
+5次局部hit-loss涉及5原图、3类；下表给的是GT峰值减各自像素阈值，不是image margin。其最强K4 GT相交token在K8均改由新增正常参考匹配；参考身份、旋转及旋转后坐标均保存在逐例表，不能据坐标自动宣称语义对应正确或错误。
+
+| 样本 / seed | K4 GT峰值margin | K8 GT峰值margin | 新增正常参考（最强K4 GT相交token） |
+|---|---:|---:|---|
+| candle/A/021 / 43 | +0.019629 | −0.050580 | candle/N/0430，0° |
+| candle/A/055 / 17 | +0.055453 | −0.013983 | candle/N/0365，315° |
+| capsules/A/041 / 17 | +0.074212 | −0.008655 | capsules/N/282，0° |
+| cashew/A/052 / 29 | +0.005217 | −0.058824 | cashew/N/109，225° |
+| cashew/A/090 / 29 | +0.037757 | −0.001871 | cashew/N/109，315° |
+
+[数值边界补充](../research/outputs/reference_expansion_attribution_v1/numerical_boundaries/summary.json)检查99条异常的4种map/阈值组合：448及native两个空间均没有GT峰值落入阈值±2e-5内，5次hit-loss在两种空间一致。全部125例没有top-10边界精确并列，但5例第10/11名间隔≤4e-5，其中新增FN为capsules/A/092,s43及pipe_fryum/A/035,s29；因此不能把top集合归属变化直接当作缺陷强度变化。这些数值尺度只作敏感性筛查，不是已证明的逐像素误差上界或科学显著性门槛。补充检查初次因2例INTER_AREA结果略大于1（最大超出3.73e-8）而拒绝；[回执](../research/outputs/reference_expansion_attribution_v1/numerical_boundaries/receipt.json)保留该工程失败，修正冗余断言后与native重算完全一致，未裁剪或更改原数组。
+
+**决定：保留这5例作为具体局部损失的机制诊断，不把21例整体包装成CVPR贡献。** 最近工作已经讨论合法正常邻居与真实缺陷接近；本轮支持问题存在，没有证明可用合法信息识别有害支持，更没有方法收益。后续优先做单个、低成本且可证伪的身份控制，再决定是否继续正常参考主线：
+
+1. **预先枚举新增参考的作用。** 使用已保存的8张逐参考距离，对全部125例枚举4个单独加入的K5与4个逐张删除的K7，原K4/K8作端点；GT只读评价，不选择参考、阈值或方法。分开单一参考造成的局部损失与多参考冗余，并在78恢复及26正常翻转中查代价；同时检查新增匹配是否落入旋转的反射边界。此控制尚未运行；固定端点阈值仅作机制比较，K5/K7没有新normal校准，不能报告为可部署检测器或新性能。
+2. **决定是否仍有必要做支持方法。** 若没有合法信息可利用的区分信号，或强简单对照已解决问题，则停止新方法主线；收益仅来自增加正常误报时不推进。正常覆盖与缺陷检出有取舍本身不是停止理由，普通最近邻能解释现象也不等于简单方法已解决它。没有额外可迁移信号前不训练selector/adapter；即便诊断有希望，也须回完整cohort和正常预算，不能从这些选出的翻转样本证明有效。
 3. **用28共同FN作另一组真实失败诊断。** 检查native GT可见性、对比度、缺陷尺度及各模型的连续响应；配对成功异常和正常样本。它们是定位原因的开发组，方法评价必须回到全部cohort，不能只报这28张救回率。
 4. **有机制后才决定方法与监督。** 优先比较同预算随机参考、正常覆盖/密度、简单匹配约束；数据访问、编码量和memory大小都计入。GT oracle只报告预声明候选集合中的最佳表现，不参与方法选参考；未穷尽并求得最优时不称恢复上界。若需辅助异常/合成监督学习支持目标，明确哪些信息能迁移、哪些假设无法满足；不因目标CVPR就省略强简单对照。
 5. **探索与确认分开。** 本轮及下一轮归因允许在已暴露development修正假设并留痕，不机械套事后5%收益门槛。方法候选形成后，按§7冻结主张、δ/ε理由、预算与独立确认用途；探索中的同图多seed不冒充扩样。新编码前核验旧缓存可用性；缺失就先固定等价复算和资源预算，不能用先前24个已命中样本的toy缓存顶替这些真实FN。
@@ -116,6 +140,14 @@ python3 scripts/research/audit_real_errors.py --root . --output /tmp/real_error_
 ```
 
 该脚本重放全部27,840条P1/P2决策、2,880对K4→8判断及HF11,520条记录，保存来源哈希和精确ID。它不拟合新阈值、不训练、不访问新测试集。历史NO_GO、不完整probe、已撤回部件代理及最近的photometric/composition停止结论均不因新问题表重启或改判；见本线程[PR33](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/33)、[PR34](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/34)的独立封存结果。
+
+空间归因的可复用入口为[重建器](../scripts/research/reconstruct_reference_expansion.py)、[分析器](../scripts/research/analyze_reference_expansion.py)、[独立数组审核器](../scripts/research/audit_reference_expansion.py)及[数值边界检查器](../scripts/research/audit_reference_expansion_boundaries.py)。重建源码/协议冻结在`9c865476`；补充检查独立保存，不回写原分析。服务器run根、运行环境及预算见[launch](../research/outputs/reference_expansion_attribution_v1/launch.json)，原source、features、cases及日志继续保留；Git仅保存紧凑结果、图册与哈希，不含161MB的case缓存及特征数组。本地复算须有`runs/reference_expansion_attribution_v1/cases/`与同目录bundle，不能只拿Git中的bundle独立运行；分析和审核均拒绝覆盖已有输出。
+
+```sh
+python scripts/research/analyze_reference_expansion.py --bundle runs/reference_expansion_attribution_v1/case_bundle.json --out /tmp/reference-expansion-replay
+python scripts/research/audit_reference_expansion.py --root . --bundle runs/reference_expansion_attribution_v1/case_bundle.json --analysis-dir research/outputs/reference_expansion_attribution_v1/analysis --protocol research/outputs/reference_expansion_attribution_v1/protocol.json --output /tmp/reference-expansion-audit.json
+python scripts/research/audit_reference_expansion_boundaries.py --bundle runs/reference_expansion_attribution_v1/case_bundle.json --analysis-csv research/outputs/reference_expansion_attribution_v1/analysis/case_metrics.csv --out /tmp/reference-expansion-boundaries
+```
 
 ### 3.6 历史首轮问题：裁块机制
 
