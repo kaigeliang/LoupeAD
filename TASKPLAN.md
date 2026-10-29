@@ -8,6 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 区域条件正常尺度 / 本线程，独立复核 | DESIGN_ONLY / NOT_RUN：选区域差异优先；两区q99尺度、固定8系统和正常稳定性诊断，0forward/GPU设计；独立设计复核见入口，未实现/未启动 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#下一候选区域条件的正常尺度)；研究机制与替换baseline分开，未来执行前需缓存/源码核验 |
 | capsules排序与校准 / 本线程，独立复核 | COMPLETE：3b7e57c冻结2×2，原生独立复算PASS；raw新校准0→14命中但mask-new44；等均值误报oracle仍少3/13次small命中，高anchor GT像素召回+2.7878pp且单图FP尾部更高；0encoder/GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#capsules排序与校准验证)；保留原baseline；校准敏感性/非small覆盖机会与部署收益分开，单类开发探索，不追加参数选择 |
 | mask×平滑机制检查 / 本线程，独立复核 | COMPLETE：b20c181冻结四臂；独立全复算PASS，0encoder/GPU；正常重校准后无新增小组件命中，保留mask+σ4；开发集机制诊断，不替换baseline、不扩展GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#mask平滑四组验证)；raw AUROC提高但AP/AUPRO下降，全部正负组件迁移与正常FP代价保留；材料复核见入口；[PR #31](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/31)，保留原冻结版本 |
 | 强基线残余错误探索 / 本线程，独立复核 | COMPLETE / EXPLORATORY：25%复核margin捕获26/45错误，ref-std仅9/45且0FN；小组件缺口78地图未命中/12命中未报警；独立复算PASS，零新前向 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md)；保留强baseline；reference不确定性不优先，后续mask×平滑检查见上行；原诊断不等于方法收益，不自动扩GPU |
