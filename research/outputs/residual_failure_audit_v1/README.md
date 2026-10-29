@@ -116,3 +116,17 @@ python3 scripts/research/diagnose_residual_errors.py \
 - [producer](../../../scripts/research/run_postprocess_factorial.py)和[auditor](../../../scripts/research/audit_postprocess_factorial.py)提供CLI；完整缓存、histogram NPZ与原图留在上述远端目录，Git保存紧凑JSON与来源绑定。[启动记录](postprocess/launch.json)记录环境和运行根。prepare/evaluate/audit用时约37/255/176秒，CPU各2线程，合计约7.8分钟阶段运行时间；不是效率benchmark，未包含传输和preflight。新encoder forwards=0，GPU=0。
 
 - [最终材料复核](postprocess/final_review.json)另行核对全部逐组件配对差值、class/arm汇总、103个本地产物哈希与文档边界；不把材料复核重复计为新的原图实验。
+
+## capsules排序与校准验证
+
+本轮由用户另行授权，先核验旧设置，再固定小规模验证；不修改上述四臂的冻结结论。[旧校准审核](calibration/diagnosis.json)确认六组阈值均正确等于16个per-image q999的最大值。raw三个seed最大值都来自`Normal/292.JPG`（0.300556/0.409580/0.285752），第二大均来自`565.JPG`；raw中位q999仅约0.125–0.131。**这是极端正常尾部敏感与风险目标差别，尚非实现bug或误标证明；保留全部正常图，不删除极值来源。**
+
+[新协议](calibration/protocol.json)固定capsules、原16张正常cal及24张query、三个reference seeds、原尺寸σ4与原图像门控。2×2为mask/raw × 原max-q999/新等图平均FP面积校准；新目标α=0.001，即校准图平均0.1%像素误报。新规则同样用于mask强对照，选择满足目标的最小非负float32阈值，strict `>`，并核验前一float32阈值不可行；每图等权，避免不同图尺寸加权。96次正常校准LOO只诊断稳定性，不选图/调参。先封存全部阈值再评价query。
+
+主对比raw-new vs mask-new，并报告mask-new vs mask-old，区分raw排序收益与普通校准放宽。**同校准预算不等于同实际误报。** 保存每张正常query的FP面积、均值、最大值，以及组件新增/丢失、全部GT像素召回与区域覆盖。另固定两个机制诊断点：每seed masked-old和masked-new的实测正常query误报面积，求raw达到不高于该代价的阈值，披露离散阶跃与slack。这两个阈值使用query正常图，属于transductive机制oracle，不是可部署候选，不能反过来用于候选选择。
+
+小组件仅15个、来自5张异常源图，三个seed产生45次重复判断。条件bootstrap按12张正常源图或5张含small的源图整体重采样，保留同源全部seed/组件；它不覆盖校准样本不确定性，不能把像素或重复seed当独立样本。AP/AUPRO不会因只改阈值而改变，继续引用上一轮绑定的排序结果。
+
+研究结论允许“正常校准可兑现的增量”“仅oracle显示空间”“成本交换”或“当前固定规则未兑现”，不用统一1pp门槛。baseline替换始终另判：这个事后选择的单类别开发探索不足以支持替换，无论点估计多好。一次矩阵及独立审核后停止，不扫α/σ、不删正常异常值、不扩GPU/encoder。完整状态只维护TASKPLAN；[阈值数值自检](calibration/threshold_selftest.json)使用不等尺寸、重复分数的合成数组，不接触实验标签。
+
+[运行前独立复核](calibration/pre_review.json)已通过并绑定协议、producer、旧校准审核与合成自检；原生数组评价后仍需独立复算，不能把预审通过当作方法有效。

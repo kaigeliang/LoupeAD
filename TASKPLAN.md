@@ -8,6 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| capsules排序与校准 / 本线程，独立复核 | FROZEN_READY：旧规则算术通过；新2×2平均FP校准协议/源码独立预审PASS，24合成数值检查通过；待CPU执行，0encoder/GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#capsules排序与校准验证)；mask/raw同校准目标强对照；实测等误报oracle单列，研究价值与baseline替换分开 |
 | mask×平滑机制检查 / 本线程，独立复核 | COMPLETE：b20c181冻结四臂；独立全复算PASS，0encoder/GPU；正常重校准后无新增小组件命中，保留mask+σ4；开发集机制诊断，不替换baseline、不扩展GPU | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#mask平滑四组验证)；raw AUROC提高但AP/AUPRO下降，全部正负组件迁移与正常FP代价保留；材料复核见入口；[PR #31](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/31)，保留原冻结版本 |
 | 强基线残余错误探索 / 本线程，独立复核 | COMPLETE / EXPLORATORY：25%复核margin捕获26/45错误，ref-std仅9/45且0FN；小组件缺口78地图未命中/12命中未报警；独立复算PASS，零新前向 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md)；保留强baseline；reference不确定性不优先，后续mask×平滑检查见上行；原诊断不等于方法收益，不自动扩GPU |
 | 局部多视图融合 / 本线程，独立复核 | COMPLETE / UNCERTAIN：PixelAP较均值+0.0633pp、较全局−0.0421pp；局部机制未确认、不替换baseline；1272新前向，独立复算PASS | [唯一入口](research/outputs/local_view_fusion_v1/README.md)；原fixed_version_stop=false保留；当前不扩参/不扩GPU；四类历史development，完整强对照与失败审核记录保留 |
