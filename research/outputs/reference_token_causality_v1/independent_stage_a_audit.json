@@ -1,0 +1,6934 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-29T18:05:27.672947+00:00",
+  "elapsed_seconds": 33.77878705994226,
+  "independent_implementation": "Same AI system, separate implementation; not human review. No extractor/evaluator imports.",
+  "method": "Same declared FP32 CUDA matmul and normalize; independently mask each full similarity column and argmax for DROP, direct single column for ADD; other7 reference distances are sealed inputs. Stable Python top-score sort/math.fsum; SAUF components; independent effects and full CSV/summary reduction.",
+  "audit_source_sha256": "7f0be887c551cc838aabed1c45371d831c1f1e25d7234714dbd7d0d827d1a904",
+  "protocol_sha256": "4f8a6fd7eaba84d29d7e666f20ece6d61bc70c0ab0c5794f49db64c0ddeec3cc",
+  "feature_manifest_sha256": "c1dd86978324b26e397a19273cee1e2fa49b91b4672f33f653e50f6bb97a1c72",
+  "parent_bundle_sha256": "a0b93bea49353de31a0cfb9dab6d67eeaedb8086ccc12453953025b2f3894d5b",
+  "extraction_bundle_sha256": "c25394950ecdbb0c99b0ccbda866d9f0baf4f71ba8a58afb3fdbe897e7be3117",
+  "extractor_source_sha256": "77d60e5757adb89e228abc237cb3aae86bd7867157a184654651379f80ff5142",
+  "evaluator_source_sha256": "71542b1a6a81916169bc24713980fcab887f5c6c7b763a35a22458f46783e729",
+  "evaluation_summary_sha256": "3e7b491b55e34adb6cb56963698f27f11e359851a70f9e9788f1a9d23cd5d151",
+  "command": [
+    "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/audit_reference_token.py",
+    "--source-root",
+    "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/source",
+    "--protocol",
+    "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/source/research/outputs/reference_token_causality_v1/protocol.json",
+    "--feature-manifest",
+    "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/source/research/outputs/reference_token_causality_v1/feature_manifest.json",
+    "--parent-bundle",
+    "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/reconstructed/case_bundle.json",
+    "--extraction-bundle",
+    "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/extracted/case_bundle.json",
+    "--evaluation-dir",
+    "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/evaluation",
+    "--output",
+    "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/independent_stage_a_audit.json",
+    "--device",
+    "cuda:0"
+  ],
+  "input_cases": [
+    {
+      "key": "397028da657f35d07886",
+      "parent_sha256": "78f2e127becc3e9964336ac17ae66bcec8f44e0b992b670d1dd410e90bad9467",
+      "extraction_sha256": "fbf55bf6c0c3b05a89caf161751e6e88e433e3b46f3b9e931847207b1694d1c3"
+    },
+    {
+      "key": "f0cdb7c1c8fe74b10be5",
+      "parent_sha256": "b2a2d8b8f6e97b13a424d1790ee8ad1770a43875f83c92276f3e383e78d6e625",
+      "extraction_sha256": "28277f71d325adc9a3587a730bf7157b6cfeb918a87812ff4544790b81342678"
+    },
+    {
+      "key": "7d393be3320de8dcb95c",
+      "parent_sha256": "0097da13df1f9ded8bc90a68b5a3a8fba32d25c18b83b2524f34ef39f2a02d2b",
+      "extraction_sha256": "1c7a4ce419fa7b9543d43a1bc07322d31f6329e0567a3098366294350be25f15"
+    },
+    {
+      "key": "4c7c36f720dacf0279a3",
+      "parent_sha256": "2d4ed4ca1ee3ff937efabc49233d477398e7a93d735bb6ab594053ca3b47f3ca",
+      "extraction_sha256": "531c32dba82b1dad7b0d9c1b24aba96a75258b16819db2d0f83184b833b2f906"
+    },
+    {
+      "key": "061b46e12b3b48748de4",
+      "parent_sha256": "3aa093ad4fc2900cfdaefe35aad4a5dd1fcd30b76b9ba8d64a514f0f6b4d2cbc",
+      "extraction_sha256": "6b59f1aa9fdfc2ae71ed99a5369904bc96432b3b30125647ed188d956d0cb377"
+    },
+    {
+      "key": "3cb0d7c81ebc1786dd21",
+      "parent_sha256": "30a14ce50021d5abd3b21ec1b13d4347f7d89c8ecb93efa679807bc09fa66320",
+      "extraction_sha256": "26ffe05244ab4e0de65c764ebfc3d845272d0753563f2983c7aa3a6acb8b2939"
+    },
+    {
+      "key": "1067b78cfda1894b7f28",
+      "parent_sha256": "65fcf58dd78ba47910734666568bfcb1c0b3c8084932a45bc1b55774db64b671",
+      "extraction_sha256": "6f6365cd4db837a95a6416f8a43881993386d703c07975e308a1fbc2c90e7a6b"
+    },
+    {
+      "key": "04e35ac2c0f9d7b89753",
+      "parent_sha256": "fbf1ef9bd0556e8858f1871067e95b5213185b19a1b8212bf4cb8e5902c678d7",
+      "extraction_sha256": "5b6419ee1ba9fcfe7b937aea3e1843862785c833585694ef6ec1e52a5bb64e04"
+    },
+    {
+      "key": "9af151c5672d4db114e6",
+      "parent_sha256": "dc71d640f562f60fd416579ab6f87d52ef73203b67336157a8a19d1cfeaa748e",
+      "extraction_sha256": "e561b2eecc924c857fa88535e0f6e265ff0abd0c027c2ade81b7e39d2a390aff"
+    },
+    {
+      "key": "826ac3d2c06082bc8cf0",
+      "parent_sha256": "851687fdb3349824d3ec4111e5aa7979aa1f7a5461a39f384b0a49b6a7b4308b",
+      "extraction_sha256": "e33b5e007e5c1c3c39b12d76a004b9b5ab2047543c8d2383ca1192701e5ca18d"
+    },
+    {
+      "key": "b929e6c29701997f6f27",
+      "parent_sha256": "9a8435dc8fd1956c4f1e1ad1648ef3610cec18a2882a90b9ddc21dc0db6ab09f",
+      "extraction_sha256": "a19c647e2779610d6f6257ebf653fe9fe6ae76f5e5d0dc7596bc897e9f9dc784"
+    },
+    {
+      "key": "83e0077fdddff97af933",
+      "parent_sha256": "c0a051c8e3f5a3bf40d4a8062429c55e3e0f9f812654f49dcf83cc68dc331585",
+      "extraction_sha256": "9c6f0af4f0c4832dc31bd7e933abad597f8b65107cb2267427e56adc2168ec2d"
+    },
+    {
+      "key": "7204f15f9c8f3de6bfc0",
+      "parent_sha256": "e56804dd07dfe7a8ff7834703e718716261e842bffa1386208f9cd6412198eec",
+      "extraction_sha256": "b65bdfc1edb4c9300396fbb74eae95bcff845b353c7f5e596834d629bb5ff139"
+    },
+    {
+      "key": "276dbc676930c1d90dab",
+      "parent_sha256": "809205374e72b31b742ca3be2f67efb68d0988b008584c9581744c0f1f72fc0e",
+      "extraction_sha256": "2aa1da95718f65486a95217279334dfa50e8c0de8c227f96463c17f5320fee9d"
+    },
+    {
+      "key": "778833f40aa82d35706e",
+      "parent_sha256": "b6d6b8c2f295dfdfedfbc241c17e71b29a57464d87ec529e014218077c632f09",
+      "extraction_sha256": "fc51c0af57afc4314ca04280784b363080f8394d3a7737ec46672a7e183b39f7"
+    },
+    {
+      "key": "f0bee192f8cb80e13b83",
+      "parent_sha256": "e5e987d5201990c1c1f84cf1a4170b5ceed0bf2e6ac6ca1125fc7557056eab0d",
+      "extraction_sha256": "7fbc6c5deb2a8e415aa129a59856811285af6c6b4e4a047bbef9058dd46908e5"
+    },
+    {
+      "key": "1fd6e12693cc727ffa23",
+      "parent_sha256": "c902ed2f30b8436e41f895303f66c9e9c810619b2133619a490d378f0ae36748",
+      "extraction_sha256": "5450c3ab661cb72cc163ff9ca67eea5d9149ebd90e5899c597e6e75b9db37368"
+    },
+    {
+      "key": "ffbb6ed69a8c3732eb09",
+      "parent_sha256": "46fe6652e779e33b63e25e5115cd4bee5730753791710ace1d5f3282b9d433cd",
+      "extraction_sha256": "be79cf182249a82fe3f4cec4497d1fec25a6d5d98278f83b92b68aa3d8c5f1e6"
+    },
+    {
+      "key": "7bf4bce55a40c6569e7b",
+      "parent_sha256": "bc3146e74f38983c99b7305a242e45ef34127a22ba905c38bf9721600a04d9cf",
+      "extraction_sha256": "fe6c53ec296aad56c69ecc579a7c7da52f4b2961e7a93fe080f7588e6119ab3c"
+    },
+    {
+      "key": "eb39c105267c96d37a00",
+      "parent_sha256": "cbdcb760ff06b53d4d3033cf8c02eab57343b982839f29ab852764ffb38ca154",
+      "extraction_sha256": "cb0ede2dfdb89891880f531793b270f94ecbb041b6d10c994992ef38e39d3f60"
+    },
+    {
+      "key": "7eb6298172b54ae9bdbd",
+      "parent_sha256": "8487f7f0790b8e9e202451166627526237bb0b45a381f35c9a26f4db584d0197",
+      "extraction_sha256": "e4516f94a35290010c954693b2c121a2e027c90b6f7f06d08c5eb0313f1e65e5"
+    },
+    {
+      "key": "431766489127e274d95f",
+      "parent_sha256": "4635fb594529da38a40529ade3c0e9dbb333b4b84de9103d71445060bcc50314",
+      "extraction_sha256": "71ec58598cecacb0e3337ca19d5429b3f5a34232e4bd458fd0d27365d2bc5f52"
+    },
+    {
+      "key": "91cf000ccc73af080885",
+      "parent_sha256": "b679c0016f9fa004539619d4faab172c7429daff109928d31a5a4f2cdfb2f1f0",
+      "extraction_sha256": "6c6701a0965b679b13bff0f1da78b33c663daa6186c80ac53f19ca3fbd3080fe"
+    },
+    {
+      "key": "80e5b47998773e98a2c9",
+      "parent_sha256": "083893215ac96de680f8d4add0d1aaac430a8baa72cb9fabf747e58e3df02133",
+      "extraction_sha256": "b9790f496a2a415bb361985cff19c2a6bde8a25acc6ed4c02fbed9cf5702a324"
+    },
+    {
+      "key": "7a17bf5dfa2295ca5912",
+      "parent_sha256": "0c30f5807ad8d8ea91bfe7cde32a6e507c99be4f2531b36264c710abfb92f74c",
+      "extraction_sha256": "bf29cc12b7f421d2a27a4bb7d707e92fb2a957e8001aba3114d7108a89fa895b"
+    },
+    {
+      "key": "dce47fb8725989430680",
+      "parent_sha256": "04d0db4a57d1da3fbd34b581706968ee48f5933018f5aedf0abdfce35834f4be",
+      "extraction_sha256": "f788321b9051fbb9d82fb480e62d83942eb8fdc139564de77000273cd0da5d55"
+    },
+    {
+      "key": "398cd398855880943006",
+      "parent_sha256": "1399cad4d87631c9b63907cd795cb7758ae38c9cff3141ab37393f005c6be86e",
+      "extraction_sha256": "75062ce88397ecec13fd1d2edfe60609e36ffea986a36fa67ea9260db8b657fb"
+    },
+    {
+      "key": "5fe03288d5cb120aa11c",
+      "parent_sha256": "5554650c17d443b890a182b309174f2fc7d58ab8d6831fac073deef9839b87cd",
+      "extraction_sha256": "afe0930329d959a60a024a9b58693299347247ee8bd4794728439daef7ced47c"
+    },
+    {
+      "key": "13331f57e6d79c22a3e9",
+      "parent_sha256": "d86106650ce2086a8fbf72ebd058c04e5a1c35f8811077da10dd15f5bb9644cd",
+      "extraction_sha256": "1484a71581e064d19274324849d00cf572bbc478c1464a6c069dd30025af6ce6"
+    },
+    {
+      "key": "cefcc4cb4e132fabeaef",
+      "parent_sha256": "ce85fe4ee6848c1c6f87542608357fbfae3ad1058019d9a5cc047a9cba18a339",
+      "extraction_sha256": "6e041eda301ad64c1d0ed75f065ab479ece159e0578692408a5e70cd50d92122"
+    },
+    {
+      "key": "9fbce8cd6b206c381b70",
+      "parent_sha256": "e3a008c5c51f038dc09a5cc3c497e1a1160b21272c9e7f75b763f3d8f7ddcd6a",
+      "extraction_sha256": "32823d8cc1cab1f66ef48e25eeef4d19303ddb3891347a6bf8db793f7d7f7682"
+    },
+    {
+      "key": "f04af6633ba66ed265e7",
+      "parent_sha256": "caccc301ba9d069cec2df5ea8fda4a9f9a3650388fc4758b4ab74f069e343504",
+      "extraction_sha256": "2e9cffd6b764e6a63618577892c9da5d7d95c5fd2f52f130a8fb76cbc193de90"
+    },
+    {
+      "key": "2f14ae5a9a888cfed7a4",
+      "parent_sha256": "49886d693d76d9f69aba3b554198bd6c867b69da944bac9622250f26015e55a7",
+      "extraction_sha256": "8fd93ddbcd3e08250ab888fd6167e62da1a8984351623376eee95d519ac8d68a"
+    },
+    {
+      "key": "bbdc345c232c6323a445",
+      "parent_sha256": "3e855a1613c629e4df898025d26bcb40b19a739c375e132e01eb713c2130fd48",
+      "extraction_sha256": "d38dcde421c1a2c3c82ac25635192043d46751ba117811b030bd8a2c6a0165c5"
+    },
+    {
+      "key": "d2ce8ac8cf3f9eef1c68",
+      "parent_sha256": "a7ef0069731de17fa551439f9e3169badcabc739c562e854ff4c512865b3ff7f",
+      "extraction_sha256": "5f0dc2fc6bf558fcad1ee7b071136c7c23ba73d8205c45d0886833d9857af688"
+    },
+    {
+      "key": "f55c3467d05c2f3c37f4",
+      "parent_sha256": "9671cad4919987f1281a584a6d027d0d42099a5477b876991d206fcfe6fc0e9a",
+      "extraction_sha256": "630e751d33226d1a104b9ce75e0a7be57468f72c868a4f0ad65d6786e3fa77df"
+    },
+    {
+      "key": "66c47c647ccea9e5fdc5",
+      "parent_sha256": "007dad07070fe418024ecb1fee1eaf1f11d504a3d2cf507aae164152af46eacc",
+      "extraction_sha256": "f27123e4668344d0a5939c0a80f7ab26eba25cbb05e87893cd9018dc325f53cf"
+    },
+    {
+      "key": "ad40fceb9b594a8730d6",
+      "parent_sha256": "d02c241b5817670c52af17a3760d22e7dc6b1b3917b23f2064a262539fd31a53",
+      "extraction_sha256": "325d152eb542cd9607656f311a0bd4c4b62496f24bfe7b42d33dca600fa3c7b6"
+    },
+    {
+      "key": "aa30aeb3a3c103dc5a4b",
+      "parent_sha256": "69ad09b0c17aa03a1951329d8c4e0cd013553ae43d48dc7b9c0754f506bfe44f",
+      "extraction_sha256": "1d485c1652a54810f4f31fdf8a16a4965ba06092af394a1288c7f255cf7cbc14"
+    },
+    {
+      "key": "7f4de29b127b16c1938c",
+      "parent_sha256": "d07547395998eb0fcf57b334408d1ebf1a46805054c83a1c4bee07fdf72cb8e9",
+      "extraction_sha256": "149a4d26050dde046ebaeb5b926b1b8a2f4dd049575306c755d2b53b74b77ae1"
+    },
+    {
+      "key": "3d066f217cab72f41a36",
+      "parent_sha256": "9466a0b51da6e49ed8c4fa60a65fd4df5546a5fc21071d405454d0499a0c465c",
+      "extraction_sha256": "5e761dad1520c8852006841a9988cf2d890f7e8d21d32eafca37b8bfd818812d"
+    },
+    {
+      "key": "79c4f3a36735d2148c12",
+      "parent_sha256": "a216ce770be9e7b862cc9ad4243c09d55fb99547d1527ffbc5487fae2d339166",
+      "extraction_sha256": "996f8a31109ed49669bbfc531209c922d8163de7405c5da5d2fd26a722a18028"
+    },
+    {
+      "key": "0fe816ac41c83a0d4e9d",
+      "parent_sha256": "08dd4625a638d573a8a9962997fd158bb8b7fddd324f31a8d87f2c7c02b89128",
+      "extraction_sha256": "880d1f7a0ee7fb4b36c9a658180d0e6905a6a3580aefacef54ba3f7b7ba4b217"
+    },
+    {
+      "key": "389e04d860f01de8d352",
+      "parent_sha256": "ab8b51ed974183ade8ae90398eaf4d942ae65b9c1fc203f160c262489b49ebeb",
+      "extraction_sha256": "125153519969811e2da486856261fc38924a763cfe25a886f6681f125a5245f7"
+    },
+    {
+      "key": "6b80f2e596f5bdcb4add",
+      "parent_sha256": "2a6037347d8b18e4b8f09b9e74717b7bf5490ec33b81e556f9a3eb4b0eba2d2c",
+      "extraction_sha256": "a40e3ebccff3c667bd3dffec0948b5abd35a888d1cefb9ad4598989580f4551c"
+    },
+    {
+      "key": "faa2b9bd263b2d71541c",
+      "parent_sha256": "6ed42c5bee17f505b6994a0ed8c918547f0d3e0e78205bcd1b50d146d12c6fef",
+      "extraction_sha256": "4d3a44760032d41f7a211fa5039c07e0b525bc3dd67ffbdbcecb75d446681654"
+    },
+    {
+      "key": "7de34cacb02bf11de4ec",
+      "parent_sha256": "aa3ba3d4c3e34982f0216cd0e786a80780aac7b537731ceab1ca8d2701fe1c23",
+      "extraction_sha256": "ab3156618c2916f0124063df2741897726e7e10a2aec37adb8332456bcc7b81d"
+    },
+    {
+      "key": "632366089d8c47f057fd",
+      "parent_sha256": "3b3e962b9f0c0ea7c04aaad614a5549d74a5c0d154334a076330171d922b0aa8",
+      "extraction_sha256": "d9c4066460efc55282cec4cd50bae241a0d60c29100bcdc88a849901681b17f5"
+    },
+    {
+      "key": "ac75c184341cd08ddd6b",
+      "parent_sha256": "1e05db14b0d78a467f74089c7b53c1d02496a5149f3d3034edda86514bf6585a",
+      "extraction_sha256": "9fba2511640b9435bef3dd10e383fdfdb929a237181929c76baebacf2d5469b0"
+    },
+    {
+      "key": "22750fef56c5f1c6671d",
+      "parent_sha256": "66c1388b559a3ee915b133916403039d6b307d4100108d5fbcfb9377eaa79826",
+      "extraction_sha256": "37160e9d7fef378aab111d6ee11393bdd4c7ae61eb7fe461b52f523100cb01d0"
+    },
+    {
+      "key": "dde40ab8d89e46dddd77",
+      "parent_sha256": "9394090f2ce502f1e59789d708525e43ce7a40b00aa408a95a1f69aeee10c468",
+      "extraction_sha256": "fb6e6f7babf9cc44d3d71f0932252a4d9d4dce90ff3e3fbb33245a5ae6e83d69"
+    },
+    {
+      "key": "6706407e04c3d509625c",
+      "parent_sha256": "9bcb379f5ca14e7b328f85ba9807cfa2a73982134b6aa49013bc7c5fd921d1ac",
+      "extraction_sha256": "340f76453e4c936adb3094e124e95668bb9daebdff848e74b151716781c567dd"
+    },
+    {
+      "key": "50468d4ca6bcb9b5ee79",
+      "parent_sha256": "5e8e81288c1e380adb80035891a2a16da25e19adecee0ec736858e87d586b6bf",
+      "extraction_sha256": "26c5ea8595ea09fe54eed0f98fb7db22f959fe9b44ee5c42d34d8bb42b95208f"
+    },
+    {
+      "key": "e7c5ac03e5e17514ed63",
+      "parent_sha256": "a31a47828549114174b750f6dba3b58dd7bf38477239d3499d73f1d77f085749",
+      "extraction_sha256": "7aba1518d943384a433ae7b786a1166e253b4fd22ebb316c212d45da6a48e8c6"
+    },
+    {
+      "key": "31028768f53a0f1d4394",
+      "parent_sha256": "390b6f8d0d427a36d56a1ae627893d3b65750955a78f02af36251811c6b298a1",
+      "extraction_sha256": "c0f10353f140c1556d9c79a5fee64ea0423680b1bc40879e0dfd8b9fbf91e330"
+    },
+    {
+      "key": "0718c96421923479aec2",
+      "parent_sha256": "38d9f2047dd943ecade402e5dc970eff4f5c14b1bac1d1d8434986798aad9c0b",
+      "extraction_sha256": "88cd4ac78406bcf42657849934e1ea9400155f2ada9760632d39e6577cac994d"
+    },
+    {
+      "key": "427fecffc6d109d1ef31",
+      "parent_sha256": "4267f4e96afc6c2b7bdda173f50848eac72a1c0a03205ce1d99f3f2c9d48e9a6",
+      "extraction_sha256": "eb10a43c694fbcfe4bd94b9811b3d59ebdb8ed2d421c3c09729b813974f10e67"
+    },
+    {
+      "key": "a99247d896a7ee9c1ebf",
+      "parent_sha256": "4d518d03647a18c181a298faf51b6b92c72e1bd65c6bb10ce6de6238fe255aec",
+      "extraction_sha256": "af47bf0249b82b0d70c9cf859fd9d3b7239edbecf8b63141fd604d1d796858de"
+    },
+    {
+      "key": "42feb7c6f5818191400a",
+      "parent_sha256": "b7f03a943ca7596414216c661244b6f037fcd1dcd739abf94ee8b314c00da321",
+      "extraction_sha256": "2c14e1274323b3c32b08652185045fdf3103a1e39428123e266e26eded45b035"
+    },
+    {
+      "key": "d5bba3c1224729d0ae72",
+      "parent_sha256": "38ea1ebb76d81727d8954df3734bf58ec3a2d2974ebea914da405fc828be17fc",
+      "extraction_sha256": "a608d873ab8a0bf9d0e197ffdecb3b209b8faa48551cb00e93f8571222d30a80"
+    },
+    {
+      "key": "d8e2e72677f21b10ca5a",
+      "parent_sha256": "19aeb2f0e31cb8a77de6dcffd4b617068daa7e01cbff9231b30e1111a982e020",
+      "extraction_sha256": "9cfabf7ec14ba201cc85c402a2b2a78c6f0d3cc325d86c815eefc0da67d0e2e6"
+    },
+    {
+      "key": "63dbfb4e1a34eece7e9c",
+      "parent_sha256": "22880867e6ed961d8ae1cb14c2bd6cfed2b90b3e9723939b4ceb862e6accc548",
+      "extraction_sha256": "11cae5295bc0daa8cbfd8d2c36c560350b809c9d85e4b7a054a52569d8bb80a6"
+    },
+    {
+      "key": "881baf4a7753e16466d5",
+      "parent_sha256": "514fe90785909881a686319423e9da07c972940a1c92a4f8e91b52a28f309880",
+      "extraction_sha256": "203d0175c9d82aaa39c29fe2cfe56e8ef5bddfa22662de487879ed9e547643dc"
+    },
+    {
+      "key": "49abafbff7cca57a85d4",
+      "parent_sha256": "acd3fd9038a7a270e138b57b149044225873668d8411c9bb24d06091c9bcae57",
+      "extraction_sha256": "d07aace4bef4f87e5e7225b5c1bb037b790bfcfb6c60e0cf886c10f315cae39f"
+    },
+    {
+      "key": "56d61e501d8efafd68a2",
+      "parent_sha256": "3177a13792ded138a2ccbe5461edeb7263262c99fe74e0c250692fb436422e8a",
+      "extraction_sha256": "9514afd4c7435e72b48e750585793e69190557796a52eaa19caddb5ad795c6c7"
+    },
+    {
+      "key": "b7b5e0fb306c11059c6e",
+      "parent_sha256": "3b757a1a02a534fb768ee362447cd17679650c7de70f1ebfaf34ea08428ae6b3",
+      "extraction_sha256": "05404f390f8192e3c54e20dad6b625cb815810285eecd1877d3b513ef4598fe8"
+    },
+    {
+      "key": "1871c9e275a9a351dd41",
+      "parent_sha256": "492af57da0aa596ec2a2c93cae00ff5ebe2d070c7646aa611e927a0aca5e5cd9",
+      "extraction_sha256": "c0093846d67eb76709c5b52b66d68d3a2098796ce3abe20cc6844f53b00c594e"
+    },
+    {
+      "key": "789e88aba086db41a0bb",
+      "parent_sha256": "badfa174a8e5d27b57d6377627a2b3ac75d1aad3eaee42fd09c35ccd7f581acb",
+      "extraction_sha256": "7e78c05bbe3e639ca4d3d2086db7fdd59d0c523a3ae8237ee884a28241eecbd0"
+    },
+    {
+      "key": "82817234d625ab1e4c1e",
+      "parent_sha256": "57f12c74dc4204803de23a2d579b9058a41a782875e6e32723933d1361fd28d0",
+      "extraction_sha256": "c50a8a740df920f2e5011fc5a3d2eded73a25f3b50bd1d14b51d0a7fd33bf7c6"
+    },
+    {
+      "key": "fe253f5ebe3ce5731025",
+      "parent_sha256": "3557659e026eb37461665738aff6ea98194667345464ce07a31239b88f8ca1e5",
+      "extraction_sha256": "5641d31b0dc01a8c0ea3d4162b7cdfe996760d9d3ad8e9276d20ff0b5bd480bd"
+    },
+    {
+      "key": "f588cc992047355edd1f",
+      "parent_sha256": "3d7c3ff78ce6725f7ebab023648e43760f26f239dcf4d5185dfcbc456652099f",
+      "extraction_sha256": "003e7b06ac3214fdea22d8acc9d7e4092ce5b722b9ed7cd92996e65a2cf9e665"
+    },
+    {
+      "key": "2d7c1df41a6a5ecebfdb",
+      "parent_sha256": "11dabfbc22b6f3f092e17ab4b2fc9686e9273ec6ebdaea9102d2641efa289796",
+      "extraction_sha256": "cdb6c1bc66bfd20ee72f5277430f09276046dacd0a4af37ef66437ea53b81204"
+    },
+    {
+      "key": "a4d8fd279437bd5e9510",
+      "parent_sha256": "715280e00f29528d313bbf72c4b50bfcd10331e5cdfd682fd3291452f02b03ab",
+      "extraction_sha256": "33c1e88a073f993f2bff75afd51bd2448ceee88c5e4c10da3af3e27ef228c2b1"
+    },
+    {
+      "key": "6a3ed83c8b9ad3cf6a64",
+      "parent_sha256": "2274bf66ab1ff23452ca9bdbfa40eed857950ef27efcd275b51f0c08495d7cd9",
+      "extraction_sha256": "5acc978a59e009ecc0e3e248350bfbec37d3bbf4ca98a2554e5eb0ec7f7ea4f5"
+    },
+    {
+      "key": "c86199c226ad1a062953",
+      "parent_sha256": "d0698b5eaafe0632108381bdb531ad9dd98f99d706b85efc95b9c1c52e29cc9b",
+      "extraction_sha256": "fb25385b0ad5d2f6c00118bf25bc7828a159aedd0fc505a6e612b0d219bc8cd2"
+    },
+    {
+      "key": "601323302710d7a18397",
+      "parent_sha256": "03ceb792ed2c5e89e398c9bc9bf00a56d89fdb03ace18a2f5ebbc4c0417e1e85",
+      "extraction_sha256": "448b4bf3f8078c759369ae49ca9708661069ec93d541a55b987b38adc62bde7b"
+    },
+    {
+      "key": "4e8978a355ba83cc15d7",
+      "parent_sha256": "a64e3e1b0ad4936f88c4fb24c1787de68dea65bbc7f0596ce9f2c6f1a7d343a5",
+      "extraction_sha256": "4af71c2da2dcf8ac39a4b7884928ca70465e782568e9a4ed9a11aeabab16ffad"
+    },
+    {
+      "key": "3d6c92ff83573d440a11",
+      "parent_sha256": "eba615f3dfa0f95a472ba6ca47efc843a0f36bd9242b7920ba4eb409a76a9289",
+      "extraction_sha256": "dd75e1f5c326bc0936d430c36433c7425d48c36ca752d785cbe25bc7ffa2026c"
+    },
+    {
+      "key": "3d42964de68b1a38f8a4",
+      "parent_sha256": "c09a93d2caa899c8d2bb0c549ef40fc1fdad4671c6f373add4f906585ad8d112",
+      "extraction_sha256": "b0060de4f4bf42f4186bf55498a78d650e77893b02fe412a37278b628251d3b9"
+    },
+    {
+      "key": "5f49e4b667e8861dd71a",
+      "parent_sha256": "55d081ebf4fdee896fd3265d1925f186fec7b2d480a28d8f96056c33e07cdfc4",
+      "extraction_sha256": "054a9df423a91a1a0f26bd875ebc23d324456251bfe35f178f1948262ffa96c4"
+    },
+    {
+      "key": "535a9cbb25135d27845d",
+      "parent_sha256": "a92a90a6b770a6585a116e1483903ae138c1eb4e778088fe1f025a9bf522a6f3",
+      "extraction_sha256": "26bf53e12209e458d376a4c9fb256c782a15e267393051b1f6792c978fd98112"
+    },
+    {
+      "key": "a65d0aa47f3c015afb19",
+      "parent_sha256": "579df4b7074ea5c3f6c8fc7bc8eb580ca512f918940ee60d5f2ca073fa06cd8d",
+      "extraction_sha256": "d07e8668abcafeb46103ef21081f529c817c9134f9d49510c8765864303fe407"
+    },
+    {
+      "key": "f91cdc705edd291150d8",
+      "parent_sha256": "9881946107f02ebf0c05d04c9a2dce690d87e676adebe174c7db31de4f14cfe0",
+      "extraction_sha256": "1df604c7b592cfa35fd8d83965f43be23fcbd0f13d2d9248bf0a9cb1a73bd804"
+    },
+    {
+      "key": "4e01ab6f2dd603ff3ea6",
+      "parent_sha256": "6d1911eb5d11d8328b1ff96ac24faf8d448e12a18320a9ee0ba39f25e57fc71b",
+      "extraction_sha256": "accc7ba5fcad689e03885c9901dfa05e13d84df07ac415be4f58fd2bf49c7160"
+    },
+    {
+      "key": "7bbbf75370b8f66ec43f",
+      "parent_sha256": "3f3ef2445b13951c2d855a6435ac1d6484d49b056bc970c7d2c3aebb5ff9bc3c",
+      "extraction_sha256": "1562cec78d75866426466d845560ad2a88098b27f41abdd05117979037471398"
+    },
+    {
+      "key": "4c172dd71500e56f495f",
+      "parent_sha256": "0b117b92ad56efb726f282a8809732dd52b77a6d2f51a9ff5851a8cec0cad19b",
+      "extraction_sha256": "56f5638e3c3483e6b4811920aa5eb64f07a8fe151af26d29c5ddb17b4be32326"
+    },
+    {
+      "key": "f86284e2a9cba257d6e9",
+      "parent_sha256": "1fbc2de16e877fbc3c7d427f9b00e17e6384dbdd8fe00a9ed43210b7734fb56c",
+      "extraction_sha256": "676adce77ee2f14dde2c915700b7d4cdaec22fac9840dd1f2983913d80bbfc86"
+    },
+    {
+      "key": "769a884db778a4f4689e",
+      "parent_sha256": "3da5ac5e1b1ea3f109668abc584a2642fb9a9078b77233d4f8853b58671292d1",
+      "extraction_sha256": "ee2aacbcfcf65cea2dc5b81ba96bba6e0538b492a7c67f0d2406c6c258436584"
+    },
+    {
+      "key": "cdecde0fe6eacfaee18c",
+      "parent_sha256": "d47ec6e14ef837f01de644a914583beb9bf3387a087f65162a8ad4464c117249",
+      "extraction_sha256": "a5cac3badce8c8000b87d23e5cdf8f678b096f7ac2289a1bd283568457c83c34"
+    },
+    {
+      "key": "8ae07bc3e3a8ac89d5ed",
+      "parent_sha256": "46f0759f2d730301a06c06a74c995f799cd9c8d89350175bb95ebe379831a1e8",
+      "extraction_sha256": "c154824bca37a57ee60ea183cd5b81e1f6d5f15890da29c53a51fbf6345873e3"
+    },
+    {
+      "key": "3dc4422d8ef9ebb52e58",
+      "parent_sha256": "706bea53b306baf8ead861beaa293677ba67b510ea90c349b549d7f85dc6591d",
+      "extraction_sha256": "986f2dd39ea0022d85f0260e704a934f54f99d0b479ab435888f43eac8f76c09"
+    },
+    {
+      "key": "d3152ae93997f3feb077",
+      "parent_sha256": "b581ca714cc09eaa805c68c5236fd7d8b141f6ad1cb439429eb28d97d4279409",
+      "extraction_sha256": "5918ac2a54be9a5d7fc2767aefbda73bbd20f57a35de61215949784f8a2d22ee"
+    },
+    {
+      "key": "6bc1459b534ee600b599",
+      "parent_sha256": "9b1123f22948d4111aa2f1afde6917432f66603ab9aa319955d1e6fbd1ef9439",
+      "extraction_sha256": "31c4e8b7fdb7097e6358bedd80e34b9eaf8684826576fb0b6d2f6d731fafbac4"
+    },
+    {
+      "key": "2527a71f369ae26e6944",
+      "parent_sha256": "440ad63b4154d7b9035a642b21300a2c0b8b576835f80666b9187de98fcbfb84",
+      "extraction_sha256": "0a74e110893eb8c67f9509c07bb7edb60e02955038c9b61869380869fa36dbb1"
+    },
+    {
+      "key": "186f4c18fb4b128667a4",
+      "parent_sha256": "809eb42388ff3c63fcd4a66d169535d69ef4af0bfeccd1d04cc5b16030b5f4dd",
+      "extraction_sha256": "1a5e1bcc5a3e2380206da45592ebc2ff415ea24c88be8b98ba894f642a44b498"
+    },
+    {
+      "key": "c86aaf1b19395b6593d4",
+      "parent_sha256": "15f94d9e54ac84b5cb8885d98e1bd3ae260fc4df353804c0a220a8dcbfa356a3",
+      "extraction_sha256": "829f3809dfc06bcb4136423462eb1cd610b34bd98366dd8133f1df62ea8063d4"
+    },
+    {
+      "key": "f40cb3377e8d4f656ffb",
+      "parent_sha256": "2db2cdd90fd641a3374a59be18d8b4be8403c7936689b419ad37ba035d1e30da",
+      "extraction_sha256": "7b1ebb92ce752b087d52413c2fc36fd938a4f300da9321e34713acc1865c5c31"
+    },
+    {
+      "key": "0bea542ca9b3a6334099",
+      "parent_sha256": "292b588b37a8da6f04a83db48511d726c16b684e39cb8cc25835f185e1d7b0fc",
+      "extraction_sha256": "c583d32bfd645484aebd9ca425a7e74f6ff70f25e3524894da2eab01936433ce"
+    },
+    {
+      "key": "a81a5e2f57cc052f058f",
+      "parent_sha256": "5e445865817b7411aab4114cb1a5a6d42bd3cb1918bad6df8bd35137ba823927",
+      "extraction_sha256": "69fc5f2ecbdb0c8e36cec2101e9120798e62bf496fd64684b10324cda0c4e03f"
+    },
+    {
+      "key": "770a409f4259d82d655c",
+      "parent_sha256": "1d6f127ddc1a2b0cdc99236be3c02a0b93e1db4cc04de272e3eb021c1c47e210",
+      "extraction_sha256": "e2f6e89737468263ef4fa58155c29baa358a430d566227fda65ddcebb9d81b16"
+    },
+    {
+      "key": "ea136bebeb6a0a70d6ce",
+      "parent_sha256": "a1591b1f990fa6c90f6f2eae5f8d175f08f9890547c4b76da1078b233aeeef40",
+      "extraction_sha256": "d50278042355bd9f53820001044e810d3412f97ec9b6cf48ca37e1516958cd55"
+    },
+    {
+      "key": "a563e39336c036734db0",
+      "parent_sha256": "41973b6b46238aced0c546b96dc161a751711d49f44a630a2bb9e4c722f81fb6",
+      "extraction_sha256": "d59a658be8837c20302642cd3bb3eb94ae073543963e03846e2461e52426d395"
+    },
+    {
+      "key": "a46dd6ae08aa3b35d770",
+      "parent_sha256": "7f035daebed99e30658a19e138615c0d4199631434086ff342f1a67a1d5f162a",
+      "extraction_sha256": "7dbe3f08a71fa70bc1f4be942fd128c20a92fd24ccab08f05e5561e16e7e3edc"
+    },
+    {
+      "key": "6bb5dc6124558e83717d",
+      "parent_sha256": "102f261c36565d8c3aa2c4bff006196bd4504390d19038771a479bb33cb6c9d5",
+      "extraction_sha256": "7ed46187cc540cc3e2dd00457f41db3f265b47faf0ff91b1c1a3efcb7e328459"
+    },
+    {
+      "key": "7b9c3861f85d98f94f10",
+      "parent_sha256": "cbefcb4033736a57cd05964f5145ddad74297e04911239ccc12fadd67caf969b",
+      "extraction_sha256": "62762342bd103283decc272c8f1cc18f7422c46853f87a41a325569d418456e2"
+    },
+    {
+      "key": "14dad2c9ae637f983e9d",
+      "parent_sha256": "9d84ffc922ea5cb917628abf775ddc38e16ab462ebfc7bc00f85afec1f0c6c4e",
+      "extraction_sha256": "3b0351422040fd7d4310791c113997fc626e2d8e2f090df1eb4dab87a64950e7"
+    },
+    {
+      "key": "3002c5bcadf8309e2dfd",
+      "parent_sha256": "92d01b904f03ea05fcf2ddd8c71094bdf304eaa23eaffe26447d7527f4ba84c4",
+      "extraction_sha256": "816e77f011e13b98cbc2320fa304b427826caf69646da6dd49ef70910038cccd"
+    },
+    {
+      "key": "d148fb2e8513f64d580d",
+      "parent_sha256": "f872d392e615ff7a0fbb91d3000a3b850dae5776596965992052a22e39924e15",
+      "extraction_sha256": "8b9298f4c789cc552b2815e531d1161bcd9ce34fb04316d2a77b16ddf6a7c4d2"
+    },
+    {
+      "key": "1eb089bdc44a13daae10",
+      "parent_sha256": "fbc7fe268733bec2659290fa69891dadba6770a85765b96092465e622739d151",
+      "extraction_sha256": "1e14f9fa14310041a9c79c58541699e72978cd0a013744b56d44b1eb482c70ae"
+    },
+    {
+      "key": "e9e9f96d5ca0fdc00c5e",
+      "parent_sha256": "3f5b53ff62d5ec1b12f89336d575aa648cbf806e18d41b4727cfad024618f9b0",
+      "extraction_sha256": "bb69691f26d3d4aa2b775d869944335a995083ffd1b7c740479e9d70553db5a7"
+    },
+    {
+      "key": "a944509a0c21c6a12312",
+      "parent_sha256": "914acc04c2af981b7c03eadfa7484c8f5cf51b2414b168f3c92acddbb2898619",
+      "extraction_sha256": "4de5657358f7211dca8462f1f1a5ff80ac2542b5d530534cd18f7242fec95ab7"
+    },
+    {
+      "key": "1861e34fd87c98e692d1",
+      "parent_sha256": "59a2a7faa791fce2156b7ebf52ef4d787b69befcf2026daf515b5421aad12dcd",
+      "extraction_sha256": "81eca9a67555a0e9b8d8ea6fbbea9455d3c0ff430a2878544842a45e9455b56b"
+    },
+    {
+      "key": "bfb3ffb469665a65859a",
+      "parent_sha256": "2656af5df5b43d53234b1347964d5f2801ce19b0a2169654794fe4a072ee3281",
+      "extraction_sha256": "beedb97bbba8126a466c50986d920f7e7cd88c8f1845e5209ce988f382b42527"
+    },
+    {
+      "key": "caf3427f6a789ad2bcd3",
+      "parent_sha256": "392e2f90d45750379e55d8022999fae522df0ec6aa807057453c42e1f82147c3",
+      "extraction_sha256": "76080b21de09ef4fded9f9f25da30668ab2d1ef6e5113af1ed3386e195df0db5"
+    },
+    {
+      "key": "8b0d41be588e4c5f544b",
+      "parent_sha256": "271a08866ec34c2b087396d15cc9830600dec0dbd32d78d73dbe258bc834cb39",
+      "extraction_sha256": "fb53c210bef0a8c162b8d267a5cdfe0e8ca8639385c3f02de6b0bbfff7583de3"
+    },
+    {
+      "key": "f9609e5c083be668c36e",
+      "parent_sha256": "b5c3005affa22a0407a3eb4d90339e633c005f7fb517da6f4577253eeb1f4235",
+      "extraction_sha256": "4b88b3126a71e99ca4127dc5d53787ac8454753901b5c2a36b693f62b435e63c"
+    },
+    {
+      "key": "66164ac45e3369e28503",
+      "parent_sha256": "5c5f1683026506f347ebf2afd5be07d052710ef0ad667439b821a19e6f2be6a5",
+      "extraction_sha256": "b978fd388f5d9dd1e421c1d67c8946e2a86b8d4ce96860adcccc2c207cdcadbb"
+    },
+    {
+      "key": "7982aeabc18f80f47d68",
+      "parent_sha256": "407e5ca3327996c4c589862209022c24f40ed1a06864c6f1e1138d9a04190137",
+      "extraction_sha256": "323f66b793354475e95bf421229707243d8ead1d66fb750a9c83ff87f91b2430"
+    },
+    {
+      "key": "0f3c07050c304ce13570",
+      "parent_sha256": "d06319eabe56c7f7d4b0694ed774480dcc296bfe5db6f728e28f8b71fe280d99",
+      "extraction_sha256": "9dc328e8566534a396ce7ad3784e4fd08013d9c8c6e3f1c074200f777268e683"
+    },
+    {
+      "key": "7c854066cc8862afead7",
+      "parent_sha256": "43ebd20d1696587e94a1196d6bb81069cfb1a0c7c05cd1c898e7814dbaf04ad9",
+      "extraction_sha256": "9309fee4b6e8c9e86ac76bb3e86d55e5df3d9fc49e3945655794472370cd3739"
+    },
+    {
+      "key": "8d5e280b11eb49eba551",
+      "parent_sha256": "31158705cd1549e2b2c9b4ee49892084fc601ead2b185ba1ce4c4f1f1d231f63",
+      "extraction_sha256": "25ef968b3e09f4ac6887c295f170a425dd3a74478e0bf3d779506047c43955fc"
+    },
+    {
+      "key": "971cc8a479c7b6d73338",
+      "parent_sha256": "d34c33519c13253bc94ee376b13053aa7dc845bc4516d511da340b4ee1aa94fc",
+      "extraction_sha256": "2f5d56077f09cb351249d138049700032a8d05300a183971c72ec4981d8ddae9"
+    },
+    {
+      "key": "1cd090a4fe9d3d0c8640",
+      "parent_sha256": "70b61af8e733ac3308ed70f31490d03b0b05b18f95bc75a574611dd844033d67",
+      "extraction_sha256": "9c34e23f06057f7c40391325a95a608569671e5586e24170c02c08b0f2dc4334"
+    },
+    {
+      "key": "fb3a611f084953723d0b",
+      "parent_sha256": "588d5a6c29795871d130837b4bd405c639186c7eabf5d5a66baf66f363163037",
+      "extraction_sha256": "2423e3912f927faa98d15efa8b2873d1da881cd5a7b59b72abd3d1e7c8003076"
+    },
+    {
+      "key": "253e63f48d6a477b1c2c",
+      "parent_sha256": "10f58f1582a881a0e8fd3bd2c8713da192e6879b235375becf399ed33090c247",
+      "extraction_sha256": "b4baf98db7a9b7f9e9e939dfd2bdaae018d64570a5d9e50b19391053c05e1cd0"
+    },
+    {
+      "key": "5ae6c4338390768ca1c8",
+      "parent_sha256": "e554615c6b776286d9d8aba07cc93c4d69a60796d70903c92b14f6550171e9b5",
+      "extraction_sha256": "e2d98d6c5afbfd87570f4c2a25358064d9aa9a58fe65527b8801267a85eed5bd"
+    },
+    {
+      "key": "c4420e6f188577d31142",
+      "parent_sha256": "0606b6c440a6d495c206eb6ca7088afd0de93ca7397beb89ea89e11f87e03af7",
+      "extraction_sha256": "84320ec75d80513d3416c0b7d048d50cd11bcdb45ff7b4b3fb5b352e8c65d65a"
+    },
+    {
+      "key": "763bf8ce01fdde0d478c",
+      "parent_sha256": "cf0e94fa1e44d892090e6122fa79e44a2f7e5b0974dcf551509128ecbcd0626a",
+      "extraction_sha256": "3d7bd030f3afebafad6630a5d6291ded38f21b31997af1a90828d498a9b74347"
+    },
+    {
+      "key": "1a6a51b642bd382f2425",
+      "parent_sha256": "6975d523a2f2a7331d7ba678b313b0deb37d70bd4805e2670469a3caa76be0e4",
+      "extraction_sha256": "c13e8865a84190fbdfd4932453b62e67d07b824ed81575f0c2a34658c91bca98"
+    },
+    {
+      "key": "319aaad032efa83c7bbf",
+      "parent_sha256": "688a023be03d9137dbb8ad16eaa5e22485426547b90eee6d909c1f518d349456",
+      "extraction_sha256": "cf5c9cc56a2f0efc20d003bdcd212e41de44531b083c3786a069ab5a4a77354b"
+    },
+    {
+      "key": "7fb2d64f512c06cc9d77",
+      "parent_sha256": "f0534bb8aade7b6ba5df82290a7bee85dcb011be5fc22b73a71de9a0e3985e71",
+      "extraction_sha256": "71e7d9d198291151b95cc153686a88e74908cd8f9a292290d858a626dd7a51c3"
+    },
+    {
+      "key": "ecbb10ab45600b24a2ec",
+      "parent_sha256": "07e4b5d5e430184281d1422af7de58cf2ce94195b348631198b024229f9ad6f2",
+      "extraction_sha256": "7247a93fb2b5a9e3ad978776dd8e41da4ea6a365340ecc837652d40908ef67ad"
+    },
+    {
+      "key": "96fef0915024cd843780",
+      "parent_sha256": "dc006cf1566b7de9dc6df67551db0a70e0af7f8b5cabdc71f06e2ea3ef49d82f",
+      "extraction_sha256": "67c3e5d28824af5bfaa9811f541664ca6993f68a07aaa3298f7211959e5daef5"
+    },
+    {
+      "key": "b32e5125f0d004185ab3",
+      "parent_sha256": "a5bfccc415152cce05124c7c0bb50a166bca31fb029bf042591a45a1804b022f",
+      "extraction_sha256": "4b7ba2c600f7c63a8df2b344922c746fdcd953435999cf5c2adbe245a45b7126"
+    },
+    {
+      "key": "5fab0d7cd8b18184e39c",
+      "parent_sha256": "81de84cd7b78706efe14b433321f89b8fdb3e0b943416f00885311ebad7a0a32",
+      "extraction_sha256": "332b9c3ebedd46bf322bb57f8a97e737ca9906b21354d3d0f414bb5a86fa8c3b"
+    },
+    {
+      "key": "8f5443ae0ce08fc141ab",
+      "parent_sha256": "3bb6dfaa4e98fe9e97f11b436c40bbd27efe740eacd5ebcde7b7762656a18ed4",
+      "extraction_sha256": "3e3f61233cae463144f9988126de36f2b81c7512f1918e1d7f8eb202dd8c8a1f"
+    },
+    {
+      "key": "1b129755f421e0dfdbd1",
+      "parent_sha256": "c26e1243a3d6bd243c42b23c620524d37306e049e5b645ca77068150beb8097e",
+      "extraction_sha256": "6d041e69bba4f5b0c443b7a9c7b27b79b38269730ad2a046484e69f37388356d"
+    },
+    {
+      "key": "c05043e91eb6a4de3fbc",
+      "parent_sha256": "716d523a3624f6660dc77396be52dd155f3b7fb7de3e7c831a613430e5b9737e",
+      "extraction_sha256": "a0c98bdb9c9f25a81ccf813e1a04898206bc51d275f1e0b39f540451c522f3df"
+    },
+    {
+      "key": "61e9bebbe4f9bdba9252",
+      "parent_sha256": "6a1838450afc1054a0f7c847533944b6332bbd8f6a6107044bdd707dd9ac9e7b",
+      "extraction_sha256": "2f2548426fd3b6348c3c2d2746e25fcfd24ef482078dedf5f3a9a4bcb8c06c54"
+    },
+    {
+      "key": "605536904767eaade1ce",
+      "parent_sha256": "1709b77d2c79e87f66c4481e1fde40ddeb3465598e48bb034fa23a03a4ab40f4",
+      "extraction_sha256": "a0047014d3790ceda0037c7a070d065ac7a68cb4d4f8cb512ed1393954bbe456"
+    },
+    {
+      "key": "d61e50d75fc1c1404908",
+      "parent_sha256": "65a6e124d0e0900c4ef2679520246cd70b8d49e2c4dfde0a92781e2aa869daa0",
+      "extraction_sha256": "aba3b1f82ad0275c24fa368c66ccc6c0be437f5efdaa76e0ec2568a6fcdf3b83"
+    },
+    {
+      "key": "706d2bde3f86177d8931",
+      "parent_sha256": "29e97393a1711432c3d73ade5303cf87e35a6f8ada3172fd3480b709164caabf",
+      "extraction_sha256": "98f348884fff66a6de8a565df1f48299d26f3b02049d44f0165fe834cd2ec076"
+    },
+    {
+      "key": "4f021861c0ea60208d5f",
+      "parent_sha256": "95493b58564500cfe5b6508402a1a1bef661557c8279931b91080d876e3adf7f",
+      "extraction_sha256": "2bfb223294f3a35f2e1b302bd79af1bbd927e12a50dc398cfabe605585013ee6"
+    },
+    {
+      "key": "596a6f9458a65366f877",
+      "parent_sha256": "a1cac55f784920bee6cc257251871d0b29957ad6ec4ac9d88be3887b91689702",
+      "extraction_sha256": "2ed8208d09f6d3e1a676f621ea8c01171911549f6b1edc11a92fb01705a567fc"
+    },
+    {
+      "key": "7cfec915560c351b1038",
+      "parent_sha256": "f19e0966d00fccca9fb750ba2d248772d30573a8c22b6ba946d63dfc5c47c266",
+      "extraction_sha256": "293d613cb7588ba14d74ef23f05ee30ea84aa63795ad478ad63c688c82cd9fbf"
+    },
+    {
+      "key": "7eb6e093a690e331e0d0",
+      "parent_sha256": "61ff7be5566558cc7ba3989210596b84667c0ada4c242785da21bf758cae0b9d",
+      "extraction_sha256": "dc803933840423da38955dba35df34f9e44230e76d921fd19a5645c56c5bbcfd"
+    },
+    {
+      "key": "4f7354b187cafb0a54ed",
+      "parent_sha256": "9f18cbe934277f41d1bbea3d5f7dd8fee6f51cd62bf2f5405f82d5aad47594c6",
+      "extraction_sha256": "88f23346435a498b914d17c0d6a24706c8d0ea398cb24491e246e8171f926438"
+    },
+    {
+      "key": "9f753642e050263bf7ea",
+      "parent_sha256": "8550ae60847f5c3367906be84eba9192e48e278f4e0fb980143988a18fde6429",
+      "extraction_sha256": "ae37cd369dbbc4b77cea082966a0008736be104f5adb625db4b2f276fade05f2"
+    },
+    {
+      "key": "2854f790c3cf8a76dc25",
+      "parent_sha256": "26ccce93c7c944e9da3c509c4bec7547a03982896990a2088167cf3640970189",
+      "extraction_sha256": "96b5beabfe5224efcafdfdd916e197e38d381ab4fecae4f21198195fc6a9aa53"
+    },
+    {
+      "key": "cb5ac444c1ea56f55cf1",
+      "parent_sha256": "ffb14073d7c0815b3940ec229513ba0cd4ecc5b9f19058e446c0ef6d8a9bda5d",
+      "extraction_sha256": "0119f4b19ba50408602cbc1353884094642e1ec05d9c708ff4e023f189f40c6b"
+    },
+    {
+      "key": "77a0660dc059680373e8",
+      "parent_sha256": "fe53df493f8d56a6cd78827f37a1b270f2d4049c1fafc7f7cdb8ea3e09119bb4",
+      "extraction_sha256": "baa75ca32ccbb82449e86ab2ccc1a197135e69e75604a5a9572214a2b5db964e"
+    },
+    {
+      "key": "eac0260b85d06bf100bb",
+      "parent_sha256": "4f8d4ee552613dbe48aefa2444c361b78dd9db844c2892b40e8abf80f5cfbad8",
+      "extraction_sha256": "5099d107f4883ea0442d566346dbf63b5e92c2fd6bfacc4ad8c22bef39ad3960"
+    },
+    {
+      "key": "20955653c97c4d4388f6",
+      "parent_sha256": "65b48b7b10d95e39d0d8695acf1b6dfcda2838ec6a8826f17e57903a9c7a0d06",
+      "extraction_sha256": "38401357c494cb38deac8bc9dadd1e43788193811e25acd9adcd8a641836cf79"
+    },
+    {
+      "key": "3eee0bcf7880b67cec11",
+      "parent_sha256": "68712e831d65852d7fa52bd3a140283c5ac52d23a76a44e7f4fadba170bd32d6",
+      "extraction_sha256": "b882babab7268c75979f6298f812a08335e1f57acd7c9e5b591285eda4a80d85"
+    },
+    {
+      "key": "8c47329a25a1bd1bfa96",
+      "parent_sha256": "e073f39a69452c059faa6e61b1707fe0df0f8e805bb09bd090b886e374a6220d",
+      "extraction_sha256": "43d178736deec8d07aed355fe953a05fdaa1768699a20a5ffb3416796a94caef"
+    },
+    {
+      "key": "ca647cbd30d16ca00804",
+      "parent_sha256": "c93a0e2ea836a64e2576006d394b45417325c2a186f7811f81d5b1f835183762",
+      "extraction_sha256": "d27bfb4bde2304fc78916ba316d60efd7bf5cb9e8cf7e26c10b69c5153d0e568"
+    },
+    {
+      "key": "d8e21fcb08b2ea51b093",
+      "parent_sha256": "da675ac1f68868dc1f5b79a55c2dbc1a98fb9d60017b082428e70025dfff21a5",
+      "extraction_sha256": "f8d7a62617b1e589d85c92e522c49754a8569cfaf2a27fe009d5825dd98660b7"
+    },
+    {
+      "key": "f799241f1bf56ce02907",
+      "parent_sha256": "1d07804bca83cd11d6c4244bb3b08694f22040ed5a462cfca36942ba20c47cca",
+      "extraction_sha256": "1e5b34c05b8018133596c40dafa37dbb27b996c2dd861f23a5ccd54f3c5c2e37"
+    },
+    {
+      "key": "9b7d474e6d5b0dd03aa5",
+      "parent_sha256": "a295c04cf0e40538f2750b1318269e02613380659edf7068f0e517e3a8a9dc27",
+      "extraction_sha256": "810ef80951075df344cd6982dada425c464745fefd2e47028868b126e49284fd"
+    },
+    {
+      "key": "4dff4cea5deef134bd22",
+      "parent_sha256": "eca966b58fc646235bcfc6f20573a4d87183190ccedd54016a4fa5eb2f594a52",
+      "extraction_sha256": "330d6849f638cbf53687571b0b08515d1ceb002f409f31d95a71abfb672f4455"
+    }
+  ],
+  "feature_files_hashed": 224,
+  "feature_files_loaded": 168,
+  "extraction_parity": [
+    {
+      "key": "397028da657f35d07886",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f0cdb7c1c8fe74b10be5",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7d393be3320de8dcb95c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "4c7c36f720dacf0279a3",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "061b46e12b3b48748de4",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "3cb0d7c81ebc1786dd21",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1067b78cfda1894b7f28",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "04e35ac2c0f9d7b89753",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "9af151c5672d4db114e6",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "826ac3d2c06082bc8cf0",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "b929e6c29701997f6f27",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "83e0077fdddff97af933",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7204f15f9c8f3de6bfc0",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "276dbc676930c1d90dab",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "778833f40aa82d35706e",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f0bee192f8cb80e13b83",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1fd6e12693cc727ffa23",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "ffbb6ed69a8c3732eb09",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7bf4bce55a40c6569e7b",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "eb39c105267c96d37a00",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7eb6298172b54ae9bdbd",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "431766489127e274d95f",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "91cf000ccc73af080885",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "80e5b47998773e98a2c9",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7a17bf5dfa2295ca5912",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "dce47fb8725989430680",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "398cd398855880943006",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "5fe03288d5cb120aa11c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "13331f57e6d79c22a3e9",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "cefcc4cb4e132fabeaef",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "9fbce8cd6b206c381b70",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f04af6633ba66ed265e7",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "2f14ae5a9a888cfed7a4",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "bbdc345c232c6323a445",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "d2ce8ac8cf3f9eef1c68",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f55c3467d05c2f3c37f4",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "66c47c647ccea9e5fdc5",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "ad40fceb9b594a8730d6",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "aa30aeb3a3c103dc5a4b",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7f4de29b127b16c1938c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "3d066f217cab72f41a36",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "79c4f3a36735d2148c12",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "0fe816ac41c83a0d4e9d",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "389e04d860f01de8d352",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "6b80f2e596f5bdcb4add",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "faa2b9bd263b2d71541c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7de34cacb02bf11de4ec",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "632366089d8c47f057fd",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "ac75c184341cd08ddd6b",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "22750fef56c5f1c6671d",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "dde40ab8d89e46dddd77",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "6706407e04c3d509625c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "50468d4ca6bcb9b5ee79",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "e7c5ac03e5e17514ed63",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "31028768f53a0f1d4394",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "0718c96421923479aec2",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "427fecffc6d109d1ef31",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "a99247d896a7ee9c1ebf",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "42feb7c6f5818191400a",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "d5bba3c1224729d0ae72",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "d8e2e72677f21b10ca5a",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "63dbfb4e1a34eece7e9c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "881baf4a7753e16466d5",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "49abafbff7cca57a85d4",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "56d61e501d8efafd68a2",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "b7b5e0fb306c11059c6e",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1871c9e275a9a351dd41",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "789e88aba086db41a0bb",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "82817234d625ab1e4c1e",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "fe253f5ebe3ce5731025",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f588cc992047355edd1f",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "2d7c1df41a6a5ecebfdb",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "a4d8fd279437bd5e9510",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "6a3ed83c8b9ad3cf6a64",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "c86199c226ad1a062953",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "601323302710d7a18397",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "4e8978a355ba83cc15d7",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "3d6c92ff83573d440a11",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "3d42964de68b1a38f8a4",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "5f49e4b667e8861dd71a",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "535a9cbb25135d27845d",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "a65d0aa47f3c015afb19",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f91cdc705edd291150d8",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "4e01ab6f2dd603ff3ea6",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7bbbf75370b8f66ec43f",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "4c172dd71500e56f495f",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f86284e2a9cba257d6e9",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "769a884db778a4f4689e",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "cdecde0fe6eacfaee18c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "8ae07bc3e3a8ac89d5ed",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "3dc4422d8ef9ebb52e58",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "d3152ae93997f3feb077",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "6bc1459b534ee600b599",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "2527a71f369ae26e6944",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "186f4c18fb4b128667a4",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "c86aaf1b19395b6593d4",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f40cb3377e8d4f656ffb",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "0bea542ca9b3a6334099",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "a81a5e2f57cc052f058f",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "770a409f4259d82d655c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "ea136bebeb6a0a70d6ce",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "a563e39336c036734db0",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "a46dd6ae08aa3b35d770",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "6bb5dc6124558e83717d",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7b9c3861f85d98f94f10",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "14dad2c9ae637f983e9d",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "3002c5bcadf8309e2dfd",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "d148fb2e8513f64d580d",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1eb089bdc44a13daae10",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "e9e9f96d5ca0fdc00c5e",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "a944509a0c21c6a12312",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1861e34fd87c98e692d1",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "bfb3ffb469665a65859a",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "caf3427f6a789ad2bcd3",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "8b0d41be588e4c5f544b",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f9609e5c083be668c36e",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "66164ac45e3369e28503",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7982aeabc18f80f47d68",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "0f3c07050c304ce13570",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7c854066cc8862afead7",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "8d5e280b11eb49eba551",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "971cc8a479c7b6d73338",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1cd090a4fe9d3d0c8640",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "fb3a611f084953723d0b",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "253e63f48d6a477b1c2c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "5ae6c4338390768ca1c8",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "c4420e6f188577d31142",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "763bf8ce01fdde0d478c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1a6a51b642bd382f2425",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "319aaad032efa83c7bbf",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7fb2d64f512c06cc9d77",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "ecbb10ab45600b24a2ec",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "96fef0915024cd843780",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "b32e5125f0d004185ab3",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "5fab0d7cd8b18184e39c",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "8f5443ae0ce08fc141ab",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "1b129755f421e0dfdbd1",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "c05043e91eb6a4de3fbc",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "61e9bebbe4f9bdba9252",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "605536904767eaade1ce",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "d61e50d75fc1c1404908",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "706d2bde3f86177d8931",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "4f021861c0ea60208d5f",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "596a6f9458a65366f877",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7cfec915560c351b1038",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "7eb6e093a690e331e0d0",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "4f7354b187cafb0a54ed",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "9f753642e050263bf7ea",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "2854f790c3cf8a76dc25",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "cb5ac444c1ea56f55cf1",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "77a0660dc059680373e8",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "eac0260b85d06bf100bb",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "20955653c97c4d4388f6",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "3eee0bcf7880b67cec11",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "8c47329a25a1bd1bfa96",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "ca647cbd30d16ca00804",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "d8e21fcb08b2ea51b093",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "f799241f1bf56ce02907",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "9b7d474e6d5b0dd03aa5",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    },
+    {
+      "key": "4dff4cea5deef134bd22",
+      "target_distance_maxabs": 0.0,
+      "target_indices_exact": true,
+      "K8_vs_old_perref_min_maxabs": 0.0,
+      "K4_exact": true,
+      "K7_exact": true
+    }
+  ],
+  "csv_rows": {
+    "arm_metrics.csv": 2080,
+    "component_metrics.csv": 2041,
+    "token_effects.csv": 1600,
+    "summary_by_token.csv": 30
+  },
+  "checked_values": {
+    "arrays": 8355840,
+    "extraction_parity": 960,
+    "extraction_metadata": 13,
+    "arm_metrics.csv": 54080,
+    "component_metrics.csv": 20410,
+    "token_effects.csv": 38400,
+    "summary_by_token.csv": 690,
+    "summary": 1641
+  },
+  "maximum_absolute_error": {
+    "arrays": 0,
+    "extraction_parity": 0,
+    "arm_metrics.csv": 1.1102230246251565e-16,
+    "component_metrics.csv": 0,
+    "token_effects.csv": 0,
+    "summary_by_token.csv": 0,
+    "summary": 0
+  },
+  "endpoint_checks": [
+    {
+      "key": "397028da657f35d07886",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "397028da657f35d07886",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f0cdb7c1c8fe74b10be5",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f0cdb7c1c8fe74b10be5",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7d393be3320de8dcb95c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7d393be3320de8dcb95c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4c7c36f720dacf0279a3",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4c7c36f720dacf0279a3",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "061b46e12b3b48748de4",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "061b46e12b3b48748de4",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3cb0d7c81ebc1786dd21",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3cb0d7c81ebc1786dd21",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1067b78cfda1894b7f28",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1067b78cfda1894b7f28",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "04e35ac2c0f9d7b89753",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "04e35ac2c0f9d7b89753",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9af151c5672d4db114e6",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9af151c5672d4db114e6",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "826ac3d2c06082bc8cf0",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "826ac3d2c06082bc8cf0",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "b929e6c29701997f6f27",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "b929e6c29701997f6f27",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "83e0077fdddff97af933",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "83e0077fdddff97af933",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7204f15f9c8f3de6bfc0",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7204f15f9c8f3de6bfc0",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "276dbc676930c1d90dab",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "276dbc676930c1d90dab",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "778833f40aa82d35706e",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "778833f40aa82d35706e",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f0bee192f8cb80e13b83",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f0bee192f8cb80e13b83",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1fd6e12693cc727ffa23",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1fd6e12693cc727ffa23",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ffbb6ed69a8c3732eb09",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ffbb6ed69a8c3732eb09",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7bf4bce55a40c6569e7b",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7bf4bce55a40c6569e7b",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "eb39c105267c96d37a00",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "eb39c105267c96d37a00",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7eb6298172b54ae9bdbd",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7eb6298172b54ae9bdbd",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "431766489127e274d95f",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "431766489127e274d95f",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "91cf000ccc73af080885",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "91cf000ccc73af080885",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "80e5b47998773e98a2c9",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "80e5b47998773e98a2c9",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7a17bf5dfa2295ca5912",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7a17bf5dfa2295ca5912",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "dce47fb8725989430680",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "dce47fb8725989430680",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "398cd398855880943006",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "398cd398855880943006",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5fe03288d5cb120aa11c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5fe03288d5cb120aa11c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "13331f57e6d79c22a3e9",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "13331f57e6d79c22a3e9",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "cefcc4cb4e132fabeaef",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "cefcc4cb4e132fabeaef",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9fbce8cd6b206c381b70",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9fbce8cd6b206c381b70",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f04af6633ba66ed265e7",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f04af6633ba66ed265e7",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2f14ae5a9a888cfed7a4",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2f14ae5a9a888cfed7a4",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "bbdc345c232c6323a445",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "bbdc345c232c6323a445",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d2ce8ac8cf3f9eef1c68",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d2ce8ac8cf3f9eef1c68",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f55c3467d05c2f3c37f4",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f55c3467d05c2f3c37f4",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "66c47c647ccea9e5fdc5",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "66c47c647ccea9e5fdc5",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ad40fceb9b594a8730d6",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ad40fceb9b594a8730d6",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "aa30aeb3a3c103dc5a4b",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "aa30aeb3a3c103dc5a4b",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7f4de29b127b16c1938c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7f4de29b127b16c1938c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3d066f217cab72f41a36",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3d066f217cab72f41a36",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "79c4f3a36735d2148c12",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "79c4f3a36735d2148c12",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0fe816ac41c83a0d4e9d",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0fe816ac41c83a0d4e9d",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "389e04d860f01de8d352",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "389e04d860f01de8d352",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6b80f2e596f5bdcb4add",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6b80f2e596f5bdcb4add",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "faa2b9bd263b2d71541c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "faa2b9bd263b2d71541c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7de34cacb02bf11de4ec",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7de34cacb02bf11de4ec",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "632366089d8c47f057fd",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "632366089d8c47f057fd",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ac75c184341cd08ddd6b",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ac75c184341cd08ddd6b",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "22750fef56c5f1c6671d",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "22750fef56c5f1c6671d",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "dde40ab8d89e46dddd77",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "dde40ab8d89e46dddd77",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6706407e04c3d509625c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6706407e04c3d509625c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "50468d4ca6bcb9b5ee79",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "50468d4ca6bcb9b5ee79",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "e7c5ac03e5e17514ed63",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "e7c5ac03e5e17514ed63",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "31028768f53a0f1d4394",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "31028768f53a0f1d4394",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0718c96421923479aec2",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0718c96421923479aec2",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "427fecffc6d109d1ef31",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "427fecffc6d109d1ef31",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a99247d896a7ee9c1ebf",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a99247d896a7ee9c1ebf",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "42feb7c6f5818191400a",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "42feb7c6f5818191400a",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d5bba3c1224729d0ae72",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d5bba3c1224729d0ae72",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d8e2e72677f21b10ca5a",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d8e2e72677f21b10ca5a",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "63dbfb4e1a34eece7e9c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "63dbfb4e1a34eece7e9c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "881baf4a7753e16466d5",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "881baf4a7753e16466d5",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "49abafbff7cca57a85d4",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "49abafbff7cca57a85d4",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "56d61e501d8efafd68a2",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "56d61e501d8efafd68a2",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "b7b5e0fb306c11059c6e",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "b7b5e0fb306c11059c6e",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1871c9e275a9a351dd41",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1871c9e275a9a351dd41",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "789e88aba086db41a0bb",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "789e88aba086db41a0bb",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "82817234d625ab1e4c1e",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "82817234d625ab1e4c1e",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "fe253f5ebe3ce5731025",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "fe253f5ebe3ce5731025",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f588cc992047355edd1f",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f588cc992047355edd1f",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2d7c1df41a6a5ecebfdb",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2d7c1df41a6a5ecebfdb",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a4d8fd279437bd5e9510",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a4d8fd279437bd5e9510",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6a3ed83c8b9ad3cf6a64",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6a3ed83c8b9ad3cf6a64",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c86199c226ad1a062953",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c86199c226ad1a062953",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "601323302710d7a18397",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "601323302710d7a18397",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4e8978a355ba83cc15d7",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4e8978a355ba83cc15d7",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3d6c92ff83573d440a11",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3d6c92ff83573d440a11",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3d42964de68b1a38f8a4",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3d42964de68b1a38f8a4",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5f49e4b667e8861dd71a",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5f49e4b667e8861dd71a",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "535a9cbb25135d27845d",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "535a9cbb25135d27845d",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a65d0aa47f3c015afb19",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a65d0aa47f3c015afb19",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f91cdc705edd291150d8",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f91cdc705edd291150d8",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4e01ab6f2dd603ff3ea6",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4e01ab6f2dd603ff3ea6",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7bbbf75370b8f66ec43f",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7bbbf75370b8f66ec43f",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4c172dd71500e56f495f",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4c172dd71500e56f495f",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f86284e2a9cba257d6e9",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f86284e2a9cba257d6e9",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "769a884db778a4f4689e",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "769a884db778a4f4689e",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "cdecde0fe6eacfaee18c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "cdecde0fe6eacfaee18c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8ae07bc3e3a8ac89d5ed",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8ae07bc3e3a8ac89d5ed",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3dc4422d8ef9ebb52e58",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3dc4422d8ef9ebb52e58",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d3152ae93997f3feb077",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d3152ae93997f3feb077",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6bc1459b534ee600b599",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6bc1459b534ee600b599",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2527a71f369ae26e6944",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2527a71f369ae26e6944",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "186f4c18fb4b128667a4",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "186f4c18fb4b128667a4",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c86aaf1b19395b6593d4",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c86aaf1b19395b6593d4",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f40cb3377e8d4f656ffb",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f40cb3377e8d4f656ffb",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0bea542ca9b3a6334099",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0bea542ca9b3a6334099",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a81a5e2f57cc052f058f",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a81a5e2f57cc052f058f",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "770a409f4259d82d655c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "770a409f4259d82d655c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ea136bebeb6a0a70d6ce",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ea136bebeb6a0a70d6ce",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a563e39336c036734db0",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a563e39336c036734db0",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a46dd6ae08aa3b35d770",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a46dd6ae08aa3b35d770",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6bb5dc6124558e83717d",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "6bb5dc6124558e83717d",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7b9c3861f85d98f94f10",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7b9c3861f85d98f94f10",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "14dad2c9ae637f983e9d",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "14dad2c9ae637f983e9d",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3002c5bcadf8309e2dfd",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3002c5bcadf8309e2dfd",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d148fb2e8513f64d580d",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d148fb2e8513f64d580d",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1eb089bdc44a13daae10",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1eb089bdc44a13daae10",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "e9e9f96d5ca0fdc00c5e",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "e9e9f96d5ca0fdc00c5e",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a944509a0c21c6a12312",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "a944509a0c21c6a12312",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1861e34fd87c98e692d1",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1861e34fd87c98e692d1",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "bfb3ffb469665a65859a",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "bfb3ffb469665a65859a",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "caf3427f6a789ad2bcd3",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "caf3427f6a789ad2bcd3",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8b0d41be588e4c5f544b",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8b0d41be588e4c5f544b",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f9609e5c083be668c36e",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f9609e5c083be668c36e",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "66164ac45e3369e28503",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "66164ac45e3369e28503",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7982aeabc18f80f47d68",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7982aeabc18f80f47d68",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0f3c07050c304ce13570",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "0f3c07050c304ce13570",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7c854066cc8862afead7",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7c854066cc8862afead7",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8d5e280b11eb49eba551",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8d5e280b11eb49eba551",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "971cc8a479c7b6d73338",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "971cc8a479c7b6d73338",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1cd090a4fe9d3d0c8640",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1cd090a4fe9d3d0c8640",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "fb3a611f084953723d0b",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "fb3a611f084953723d0b",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "253e63f48d6a477b1c2c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "253e63f48d6a477b1c2c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5ae6c4338390768ca1c8",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5ae6c4338390768ca1c8",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c4420e6f188577d31142",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c4420e6f188577d31142",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "763bf8ce01fdde0d478c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "763bf8ce01fdde0d478c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1a6a51b642bd382f2425",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1a6a51b642bd382f2425",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "319aaad032efa83c7bbf",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "319aaad032efa83c7bbf",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7fb2d64f512c06cc9d77",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7fb2d64f512c06cc9d77",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ecbb10ab45600b24a2ec",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ecbb10ab45600b24a2ec",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "96fef0915024cd843780",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "96fef0915024cd843780",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "b32e5125f0d004185ab3",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "b32e5125f0d004185ab3",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5fab0d7cd8b18184e39c",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "5fab0d7cd8b18184e39c",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8f5443ae0ce08fc141ab",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8f5443ae0ce08fc141ab",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1b129755f421e0dfdbd1",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "1b129755f421e0dfdbd1",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c05043e91eb6a4de3fbc",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "c05043e91eb6a4de3fbc",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "61e9bebbe4f9bdba9252",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "61e9bebbe4f9bdba9252",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "605536904767eaade1ce",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "605536904767eaade1ce",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d61e50d75fc1c1404908",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d61e50d75fc1c1404908",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "706d2bde3f86177d8931",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "706d2bde3f86177d8931",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4f021861c0ea60208d5f",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4f021861c0ea60208d5f",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "596a6f9458a65366f877",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "596a6f9458a65366f877",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7cfec915560c351b1038",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7cfec915560c351b1038",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7eb6e093a690e331e0d0",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "7eb6e093a690e331e0d0",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4f7354b187cafb0a54ed",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4f7354b187cafb0a54ed",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9f753642e050263bf7ea",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9f753642e050263bf7ea",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2854f790c3cf8a76dc25",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "2854f790c3cf8a76dc25",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "cb5ac444c1ea56f55cf1",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "cb5ac444c1ea56f55cf1",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "77a0660dc059680373e8",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "77a0660dc059680373e8",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "eac0260b85d06bf100bb",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "eac0260b85d06bf100bb",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "20955653c97c4d4388f6",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "20955653c97c4d4388f6",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3eee0bcf7880b67cec11",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "3eee0bcf7880b67cec11",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8c47329a25a1bd1bfa96",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "8c47329a25a1bd1bfa96",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ca647cbd30d16ca00804",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "ca647cbd30d16ca00804",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d8e21fcb08b2ea51b093",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "d8e21fcb08b2ea51b093",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f799241f1bf56ce02907",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "f799241f1bf56ce02907",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9b7d474e6d5b0dd03aa5",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "9b7d474e6d5b0dd03aa5",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4dff4cea5deef134bd22",
+      "arm": "K4",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    },
+    {
+      "key": "4dff4cea5deef134bd22",
+      "arm": "K8",
+      "raw": 0.0,
+      "map": 0.0,
+      "score": 0.0
+    }
+  ],
+  "recomputed_summary": {
+    "cases": 160,
+    "anomalous": 100,
+    "normal": 60,
+    "arm_records": 2080,
+    "effect_records": 1600,
+    "component_records": 2041,
+    "endpoint_checks": [
+      {
+        "key": "397028da657f35d07886",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "397028da657f35d07886",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f0cdb7c1c8fe74b10be5",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f0cdb7c1c8fe74b10be5",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7d393be3320de8dcb95c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7d393be3320de8dcb95c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4c7c36f720dacf0279a3",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4c7c36f720dacf0279a3",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "061b46e12b3b48748de4",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "061b46e12b3b48748de4",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3cb0d7c81ebc1786dd21",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3cb0d7c81ebc1786dd21",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1067b78cfda1894b7f28",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1067b78cfda1894b7f28",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "04e35ac2c0f9d7b89753",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "04e35ac2c0f9d7b89753",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9af151c5672d4db114e6",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9af151c5672d4db114e6",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "826ac3d2c06082bc8cf0",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "826ac3d2c06082bc8cf0",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "b929e6c29701997f6f27",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "b929e6c29701997f6f27",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "83e0077fdddff97af933",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "83e0077fdddff97af933",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7204f15f9c8f3de6bfc0",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7204f15f9c8f3de6bfc0",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "276dbc676930c1d90dab",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "276dbc676930c1d90dab",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "778833f40aa82d35706e",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "778833f40aa82d35706e",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f0bee192f8cb80e13b83",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f0bee192f8cb80e13b83",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1fd6e12693cc727ffa23",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1fd6e12693cc727ffa23",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ffbb6ed69a8c3732eb09",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ffbb6ed69a8c3732eb09",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7bf4bce55a40c6569e7b",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7bf4bce55a40c6569e7b",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "eb39c105267c96d37a00",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "eb39c105267c96d37a00",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7eb6298172b54ae9bdbd",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7eb6298172b54ae9bdbd",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "431766489127e274d95f",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "431766489127e274d95f",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "91cf000ccc73af080885",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "91cf000ccc73af080885",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "80e5b47998773e98a2c9",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "80e5b47998773e98a2c9",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7a17bf5dfa2295ca5912",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7a17bf5dfa2295ca5912",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "dce47fb8725989430680",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "dce47fb8725989430680",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "398cd398855880943006",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "398cd398855880943006",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5fe03288d5cb120aa11c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5fe03288d5cb120aa11c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "13331f57e6d79c22a3e9",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "13331f57e6d79c22a3e9",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "cefcc4cb4e132fabeaef",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "cefcc4cb4e132fabeaef",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9fbce8cd6b206c381b70",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9fbce8cd6b206c381b70",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f04af6633ba66ed265e7",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f04af6633ba66ed265e7",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2f14ae5a9a888cfed7a4",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2f14ae5a9a888cfed7a4",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "bbdc345c232c6323a445",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "bbdc345c232c6323a445",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d2ce8ac8cf3f9eef1c68",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d2ce8ac8cf3f9eef1c68",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f55c3467d05c2f3c37f4",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f55c3467d05c2f3c37f4",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "66c47c647ccea9e5fdc5",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "66c47c647ccea9e5fdc5",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ad40fceb9b594a8730d6",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ad40fceb9b594a8730d6",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "aa30aeb3a3c103dc5a4b",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "aa30aeb3a3c103dc5a4b",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7f4de29b127b16c1938c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7f4de29b127b16c1938c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3d066f217cab72f41a36",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3d066f217cab72f41a36",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "79c4f3a36735d2148c12",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "79c4f3a36735d2148c12",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0fe816ac41c83a0d4e9d",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0fe816ac41c83a0d4e9d",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "389e04d860f01de8d352",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "389e04d860f01de8d352",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6b80f2e596f5bdcb4add",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6b80f2e596f5bdcb4add",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "faa2b9bd263b2d71541c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "faa2b9bd263b2d71541c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7de34cacb02bf11de4ec",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7de34cacb02bf11de4ec",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "632366089d8c47f057fd",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "632366089d8c47f057fd",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ac75c184341cd08ddd6b",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ac75c184341cd08ddd6b",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "22750fef56c5f1c6671d",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "22750fef56c5f1c6671d",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "dde40ab8d89e46dddd77",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "dde40ab8d89e46dddd77",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6706407e04c3d509625c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6706407e04c3d509625c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "50468d4ca6bcb9b5ee79",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "50468d4ca6bcb9b5ee79",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "e7c5ac03e5e17514ed63",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "e7c5ac03e5e17514ed63",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "31028768f53a0f1d4394",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "31028768f53a0f1d4394",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0718c96421923479aec2",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0718c96421923479aec2",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "427fecffc6d109d1ef31",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "427fecffc6d109d1ef31",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a99247d896a7ee9c1ebf",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a99247d896a7ee9c1ebf",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "42feb7c6f5818191400a",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "42feb7c6f5818191400a",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d5bba3c1224729d0ae72",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d5bba3c1224729d0ae72",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d8e2e72677f21b10ca5a",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d8e2e72677f21b10ca5a",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "63dbfb4e1a34eece7e9c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "63dbfb4e1a34eece7e9c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "881baf4a7753e16466d5",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "881baf4a7753e16466d5",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "49abafbff7cca57a85d4",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "49abafbff7cca57a85d4",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "56d61e501d8efafd68a2",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "56d61e501d8efafd68a2",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "b7b5e0fb306c11059c6e",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "b7b5e0fb306c11059c6e",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1871c9e275a9a351dd41",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1871c9e275a9a351dd41",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "789e88aba086db41a0bb",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "789e88aba086db41a0bb",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "82817234d625ab1e4c1e",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "82817234d625ab1e4c1e",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "fe253f5ebe3ce5731025",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "fe253f5ebe3ce5731025",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f588cc992047355edd1f",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f588cc992047355edd1f",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2d7c1df41a6a5ecebfdb",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2d7c1df41a6a5ecebfdb",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a4d8fd279437bd5e9510",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a4d8fd279437bd5e9510",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6a3ed83c8b9ad3cf6a64",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6a3ed83c8b9ad3cf6a64",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c86199c226ad1a062953",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c86199c226ad1a062953",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "601323302710d7a18397",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "601323302710d7a18397",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4e8978a355ba83cc15d7",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4e8978a355ba83cc15d7",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3d6c92ff83573d440a11",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3d6c92ff83573d440a11",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3d42964de68b1a38f8a4",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3d42964de68b1a38f8a4",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5f49e4b667e8861dd71a",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5f49e4b667e8861dd71a",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "535a9cbb25135d27845d",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "535a9cbb25135d27845d",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a65d0aa47f3c015afb19",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a65d0aa47f3c015afb19",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f91cdc705edd291150d8",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f91cdc705edd291150d8",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4e01ab6f2dd603ff3ea6",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4e01ab6f2dd603ff3ea6",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7bbbf75370b8f66ec43f",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7bbbf75370b8f66ec43f",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4c172dd71500e56f495f",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4c172dd71500e56f495f",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f86284e2a9cba257d6e9",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f86284e2a9cba257d6e9",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "769a884db778a4f4689e",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "769a884db778a4f4689e",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "cdecde0fe6eacfaee18c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "cdecde0fe6eacfaee18c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8ae07bc3e3a8ac89d5ed",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8ae07bc3e3a8ac89d5ed",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3dc4422d8ef9ebb52e58",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3dc4422d8ef9ebb52e58",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d3152ae93997f3feb077",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d3152ae93997f3feb077",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6bc1459b534ee600b599",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6bc1459b534ee600b599",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2527a71f369ae26e6944",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2527a71f369ae26e6944",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "186f4c18fb4b128667a4",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "186f4c18fb4b128667a4",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c86aaf1b19395b6593d4",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c86aaf1b19395b6593d4",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f40cb3377e8d4f656ffb",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f40cb3377e8d4f656ffb",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0bea542ca9b3a6334099",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0bea542ca9b3a6334099",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a81a5e2f57cc052f058f",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a81a5e2f57cc052f058f",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "770a409f4259d82d655c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "770a409f4259d82d655c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ea136bebeb6a0a70d6ce",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ea136bebeb6a0a70d6ce",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a563e39336c036734db0",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a563e39336c036734db0",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a46dd6ae08aa3b35d770",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a46dd6ae08aa3b35d770",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6bb5dc6124558e83717d",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "6bb5dc6124558e83717d",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7b9c3861f85d98f94f10",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7b9c3861f85d98f94f10",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "14dad2c9ae637f983e9d",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "14dad2c9ae637f983e9d",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3002c5bcadf8309e2dfd",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3002c5bcadf8309e2dfd",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d148fb2e8513f64d580d",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d148fb2e8513f64d580d",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1eb089bdc44a13daae10",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1eb089bdc44a13daae10",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "e9e9f96d5ca0fdc00c5e",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "e9e9f96d5ca0fdc00c5e",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a944509a0c21c6a12312",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "a944509a0c21c6a12312",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1861e34fd87c98e692d1",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1861e34fd87c98e692d1",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "bfb3ffb469665a65859a",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "bfb3ffb469665a65859a",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "caf3427f6a789ad2bcd3",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "caf3427f6a789ad2bcd3",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8b0d41be588e4c5f544b",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8b0d41be588e4c5f544b",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f9609e5c083be668c36e",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f9609e5c083be668c36e",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "66164ac45e3369e28503",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "66164ac45e3369e28503",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7982aeabc18f80f47d68",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7982aeabc18f80f47d68",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0f3c07050c304ce13570",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "0f3c07050c304ce13570",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7c854066cc8862afead7",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7c854066cc8862afead7",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8d5e280b11eb49eba551",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8d5e280b11eb49eba551",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "971cc8a479c7b6d73338",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "971cc8a479c7b6d73338",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1cd090a4fe9d3d0c8640",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1cd090a4fe9d3d0c8640",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "fb3a611f084953723d0b",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "fb3a611f084953723d0b",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "253e63f48d6a477b1c2c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "253e63f48d6a477b1c2c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5ae6c4338390768ca1c8",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5ae6c4338390768ca1c8",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c4420e6f188577d31142",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c4420e6f188577d31142",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "763bf8ce01fdde0d478c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "763bf8ce01fdde0d478c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1a6a51b642bd382f2425",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1a6a51b642bd382f2425",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "319aaad032efa83c7bbf",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "319aaad032efa83c7bbf",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7fb2d64f512c06cc9d77",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7fb2d64f512c06cc9d77",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ecbb10ab45600b24a2ec",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ecbb10ab45600b24a2ec",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "96fef0915024cd843780",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "96fef0915024cd843780",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "b32e5125f0d004185ab3",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "b32e5125f0d004185ab3",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5fab0d7cd8b18184e39c",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "5fab0d7cd8b18184e39c",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8f5443ae0ce08fc141ab",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8f5443ae0ce08fc141ab",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1b129755f421e0dfdbd1",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "1b129755f421e0dfdbd1",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c05043e91eb6a4de3fbc",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "c05043e91eb6a4de3fbc",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "61e9bebbe4f9bdba9252",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "61e9bebbe4f9bdba9252",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "605536904767eaade1ce",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "605536904767eaade1ce",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d61e50d75fc1c1404908",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d61e50d75fc1c1404908",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "706d2bde3f86177d8931",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "706d2bde3f86177d8931",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4f021861c0ea60208d5f",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4f021861c0ea60208d5f",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "596a6f9458a65366f877",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "596a6f9458a65366f877",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7cfec915560c351b1038",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7cfec915560c351b1038",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7eb6e093a690e331e0d0",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "7eb6e093a690e331e0d0",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4f7354b187cafb0a54ed",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4f7354b187cafb0a54ed",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9f753642e050263bf7ea",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9f753642e050263bf7ea",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2854f790c3cf8a76dc25",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "2854f790c3cf8a76dc25",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "cb5ac444c1ea56f55cf1",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "cb5ac444c1ea56f55cf1",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "77a0660dc059680373e8",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "77a0660dc059680373e8",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "eac0260b85d06bf100bb",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "eac0260b85d06bf100bb",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "20955653c97c4d4388f6",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "20955653c97c4d4388f6",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3eee0bcf7880b67cec11",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "3eee0bcf7880b67cec11",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8c47329a25a1bd1bfa96",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "8c47329a25a1bd1bfa96",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ca647cbd30d16ca00804",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "ca647cbd30d16ca00804",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d8e21fcb08b2ea51b093",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "d8e21fcb08b2ea51b093",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f799241f1bf56ce02907",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "f799241f1bf56ce02907",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9b7d474e6d5b0dd03aa5",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "9b7d474e6d5b0dd03aa5",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4dff4cea5deef134bd22",
+        "arm": "K4",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      },
+      {
+        "key": "4dff4cea5deef134bd22",
+        "arm": "K8",
+        "raw": 0.0,
+        "map": 0.0,
+        "score": 0.0
+      }
+    ],
+    "focus_keys": [
+      "9fbce8cd6b206c381b70",
+      "2f14ae5a9a888cfed7a4",
+      "f55c3467d05c2f3c37f4",
+      "66c47c647ccea9e5fdc5",
+      "ad40fceb9b594a8730d6",
+      "aa30aeb3a3c103dc5a4b",
+      "79c4f3a36735d2148c12",
+      "389e04d860f01de8d352",
+      "6b80f2e596f5bdcb4add"
+    ],
+    "model_forwards": 0,
+    "training_updates": 0,
+    "stage_B_gate": "QUALIFIED_PENDING_INDEPENDENT_AUDIT",
+    "focus_target_eta8": [
+      {
+        "stratum": "FOCUS9",
+        "token_id": 458,
+        "role": "target",
+        "threshold_origin": 8,
+        "anomalous_records": 9,
+        "normal_records": 0,
+        "eligible": 9,
+        "necessary": 4,
+        "sufficient": 9,
+        "joint": 4,
+        "necessary_clear": 4,
+        "sufficient_clear": 9,
+        "joint_clear": 4,
+        "drop_image_FN_recovered": 1,
+        "drop_image_TP_lost": 0,
+        "drop_normal_FP_added": null,
+        "drop_normal_FP_removed": null,
+        "drop_normal_map_pixels_delta_mean": null,
+        "add_image_FN_recovered": 0,
+        "add_image_TP_lost": 3,
+        "add_normal_FP_added": null,
+        "add_normal_FP_removed": null,
+        "add_normal_map_pixels_delta_mean": null
+      }
+    ]
+  },
+  "focus_target_effects": [
+    {
+      "key": "9fbce8cd6b206c381b70",
+      "image": "capsules/Data/Images/Anomaly/030.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": false,
+      "sufficient": true,
+      "joint": false,
+      "necessary_clear": false,
+      "sufficient_clear": true,
+      "joint_clear": false,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 19,
+      "drop_score_delta": 0.004590052366256717,
+      "drop_gt_hit_delta": 0,
+      "drop_gt_coverage_delta": 0.0,
+      "drop_gt_peak_delta": 0.020723432302474976,
+      "add_image_alarm_delta": 0,
+      "add_positive_pixels_delta": -138,
+      "add_score_delta": -0.012552499771118164,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -0.08333333333333333,
+      "add_gt_peak_delta": -0.056672751903533936
+    },
+    {
+      "key": "2f14ae5a9a888cfed7a4",
+      "image": "capsules/Data/Images/Anomaly/032.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": true,
+      "sufficient": true,
+      "joint": true,
+      "necessary_clear": true,
+      "sufficient_clear": true,
+      "joint_clear": true,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 31,
+      "drop_score_delta": 0.0033401966094970537,
+      "drop_gt_hit_delta": 1,
+      "drop_gt_coverage_delta": 0.3125,
+      "drop_gt_peak_delta": 0.019430294632911682,
+      "add_image_alarm_delta": 0,
+      "add_positive_pixels_delta": -119,
+      "add_score_delta": -0.00956032276153565,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -0.9375,
+      "add_gt_peak_delta": -0.0556134432554245
+    },
+    {
+      "key": "f55c3467d05c2f3c37f4",
+      "image": "capsules/Data/Images/Anomaly/035.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": false,
+      "sufficient": true,
+      "joint": false,
+      "necessary_clear": false,
+      "sufficient_clear": true,
+      "joint_clear": false,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 0,
+      "drop_score_delta": 0.003084564208984397,
+      "drop_gt_hit_delta": 0,
+      "drop_gt_coverage_delta": 0.0,
+      "drop_gt_peak_delta": 0.01729927957057953,
+      "add_image_alarm_delta": -1,
+      "add_positive_pixels_delta": -129,
+      "add_score_delta": -0.012518179416656505,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -1.0,
+      "add_gt_peak_delta": -0.07020619511604309
+    },
+    {
+      "key": "66c47c647ccea9e5fdc5",
+      "image": "capsules/Data/Images/Anomaly/036.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": true,
+      "sufficient": true,
+      "joint": true,
+      "necessary_clear": true,
+      "sufficient_clear": true,
+      "joint_clear": true,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 32,
+      "drop_score_delta": 0.002355521917343145,
+      "drop_gt_hit_delta": 1,
+      "drop_gt_coverage_delta": 0.14285714285714285,
+      "drop_gt_peak_delta": 0.01370231807231903,
+      "add_image_alarm_delta": -1,
+      "add_positive_pixels_delta": -143,
+      "add_score_delta": -0.010799109935760498,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -0.8163265306122449,
+      "add_gt_peak_delta": -0.06281958520412445
+    },
+    {
+      "key": "ad40fceb9b594a8730d6",
+      "image": "capsules/Data/Images/Anomaly/037.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": true,
+      "sufficient": true,
+      "joint": true,
+      "necessary_clear": true,
+      "sufficient_clear": true,
+      "joint_clear": true,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 52,
+      "drop_score_delta": 0.004212486743927019,
+      "drop_gt_hit_delta": 1,
+      "drop_gt_coverage_delta": 0.56,
+      "drop_gt_peak_delta": 0.02495819330215454,
+      "add_image_alarm_delta": 0,
+      "add_positive_pixels_delta": -124,
+      "add_score_delta": -0.0088699221611023,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -0.96,
+      "add_gt_peak_delta": -0.052552610635757446
+    },
+    {
+      "key": "aa30aeb3a3c103dc5a4b",
+      "image": "capsules/Data/Images/Anomaly/038.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": false,
+      "sufficient": true,
+      "joint": false,
+      "necessary_clear": false,
+      "sufficient_clear": true,
+      "joint_clear": false,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 0,
+      "drop_score_delta": 0.0013521552085876687,
+      "drop_gt_hit_delta": 0,
+      "drop_gt_coverage_delta": 0.0,
+      "drop_gt_peak_delta": 0.006797343492507935,
+      "add_image_alarm_delta": 0,
+      "add_positive_pixels_delta": -148,
+      "add_score_delta": -0.012683653831481928,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -1.0,
+      "add_gt_peak_delta": -0.06376135349273682
+    },
+    {
+      "key": "79c4f3a36735d2148c12",
+      "image": "capsules/Data/Images/Anomaly/041.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": true,
+      "sufficient": true,
+      "joint": true,
+      "necessary_clear": true,
+      "sufficient_clear": true,
+      "joint_clear": true,
+      "drop_image_alarm_delta": 1,
+      "drop_positive_pixels_delta": 102,
+      "drop_score_delta": 0.006852388381958008,
+      "drop_gt_hit_delta": 1,
+      "drop_gt_coverage_delta": 0.6296296296296297,
+      "drop_gt_peak_delta": 0.025711312890052795,
+      "add_image_alarm_delta": -1,
+      "add_positive_pixels_delta": -358,
+      "add_score_delta": -0.025840896368026722,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -1.0,
+      "add_gt_peak_delta": -0.09773005545139313
+    },
+    {
+      "key": "389e04d860f01de8d352",
+      "image": "capsules/Data/Images/Anomaly/043.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": false,
+      "sufficient": true,
+      "joint": false,
+      "necessary_clear": false,
+      "sufficient_clear": true,
+      "joint_clear": false,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 0,
+      "drop_score_delta": 0.0003666996955871693,
+      "drop_gt_hit_delta": 0,
+      "drop_gt_coverage_delta": 0.0,
+      "drop_gt_peak_delta": 0.0021331310272216797,
+      "add_image_alarm_delta": 0,
+      "add_positive_pixels_delta": -54,
+      "add_score_delta": -0.00771229267120363,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -0.42857142857142855,
+      "add_gt_peak_delta": -0.04486323893070221
+    },
+    {
+      "key": "6b80f2e596f5bdcb4add",
+      "image": "capsules/Data/Images/Anomaly/044.JPG",
+      "label": 1,
+      "token_id": 458,
+      "threshold_origin": 8,
+      "eligible": true,
+      "necessary": false,
+      "sufficient": true,
+      "joint": false,
+      "necessary_clear": false,
+      "sufficient_clear": true,
+      "joint_clear": false,
+      "drop_image_alarm_delta": 0,
+      "drop_positive_pixels_delta": 0,
+      "drop_score_delta": 0.002199143171310425,
+      "drop_gt_hit_delta": 0,
+      "drop_gt_coverage_delta": 0.0,
+      "drop_gt_peak_delta": 0.013029500842094421,
+      "add_image_alarm_delta": 0,
+      "add_positive_pixels_delta": -9,
+      "add_score_delta": -0.004058736562728871,
+      "add_gt_hit_delta": -1,
+      "add_gt_coverage_delta": -0.22727272727272727,
+      "add_gt_peak_delta": -0.024047240614891052
+    }
+  ],
+  "model_forwards": 0,
+  "training_updates": 0,
+  "gpu_peak_allocated_bytes": 57262080,
+  "versions": {
+    "torch": "2.5.1+cu121",
+    "numpy": "1.26.4",
+    "cv2": "4.10.0"
+  },
+  "limitations": [
+    "Other7 references are not recomputed from their features; their per-query distances/indices are hash-bound prior inputs.",
+    "Shared FP32 matmul backend is intentional to preserve numerical/index semantics; the single-token exclusion algorithm and all evaluation formulas are independent.",
+    "GT-guided development diagnostic of memory embeddings only; no physical RGB-patch or generalization claim.",
+    "StageB gate does not establish a usable GT-free signal or authorize an unsealed method."
+  ],
+  "self_test": {
+    "status": "PASS",
+    "checks": 12,
+    "scientific_cases_opened": 0,
+    "model_forwards": 0
+  }
+}
