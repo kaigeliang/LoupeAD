@@ -266,7 +266,21 @@ S与完整多视图/单边项的重构误差最大1.33e-15，逐项排序完全�
 
 [RobustAD](https://huggingface.co/datasets/AmazonScience/RobustAD)、[ReinAD](https://huggingface.co/datasets/Tocmac/ReinAD)及[Eyecandies固定版本说明](https://github.com/eyecan-ai/eyecandies/blob/adacefe264cb538c08ccb714dacf33f293e0ad93/docs/download.md)已覆盖邻近配对/鲁棒性问题，不能据此宣称新数据或机制必然新颖。替代方向当前停在所需数据尚未核实；没有启动新的因果实验，也没有CVPR GO。未来若取得资格充分的数据，其用途只能补充报告Part3机制验证，VisA、few-normal参考和图像/像素正式比较仍保留。[收尾回执](../research/outputs/paired_response_normal_v1/closeout.json)统一记录本轮运行、停止、数据审计及临时副本清理；报告与Overleaf未改。
 
-**公开数据限定后的重新筛选（2026-10-30）：** 用户明确先只用现有公开数据，依赖新实物采集的前后配对路线搁置。新的待核问题是多个合法正常参考是否分别覆盖不同空间位置，使整图缺陷证据被分散解释；这与单个query token的内容主导问题不同。必须先区分代数层级：固定位置的最近邻距离为`min_r d(p,r)`，任意联合下降都能归于某个成员，不能把它称为该位置的协同效应；但整图`max_p min_r d(p,r)`与`min_r max_p d(p,r)`可不同，因此跨位置覆盖才可能有集合效应。这只是代数可行性，未证明真实漏检、未提出可部署新分数。下一项资格检查应固定参考、正常阈值和现有聚合规则，复用已保存逐参考距离；GT仅后置解释，不用来挑参考或阈值。需先排除正常物体本来就需要多参考覆盖这一简单解释，并与已有结构匹配/检索约束排重。当前为UNVERIFIED / NOT_RUN，不宣称CVPR新颖性。
+**公开数据跨位置覆盖检查（2026-10-30完成）：** 用户限定现有公开数据，实物采集配对路线继续搁置。[冻结协议](../research/outputs/reference_spatial_cover_v1/protocol.json)使用原710个image×seed记录（510张不同原图；每个K有400异常、310正常），全部逐参考距离SHA核验。实际原聚合为top10 mean，而非先前代数示例的max：比较逐位置取最小参考后聚合，与各参考分别聚合再取最小。后者的参考选择完全不看GT；两者沿用原τK/ηK，零新forward、训练、阈值拟合。单参考不可能更低是代数性质，不能自身充当异常证据。
+
+| 固定阈值诊断（image×seed记录） | K4 | K8 |
+|---|---:|---:|
+| 单参考约束恢复的异常报警 / 400 | 57 | 69 |
+| 同时新增正常报警 / 310 | 57 | 141 |
+| 恢复报警且选定参考地图命中GT | 17 | 22 |
+| 每个单参考均命中GT、联合地图却不命中 | 9 | 15 |
+| 正常图各单参考均有地图报警、联合地图却无 | 6 | 12 |
+
+[逐图表](../research/outputs/reference_spatial_cover_v1/image_metrics.csv)与[分组结果](../research/outputs/reference_spatial_cover_v1/summary.json)保留全部条件。GT-free差值`min_r top10mean(d_r) - top10mean(min_r d_r)`在八组的异常AUROC仅0.1856–0.3165，正常图差值均值全部更高；单参考分数的AUROC在八组全部低于原分数。保留预设正方向，不事后翻转符号、调组合或挑类别。固定原阈值的恢复数不能冒充重新正常校准后的性能；GT any-hit不等于完整定位或缺陷内容因果。candle跨seed复用，汇总记录不是独立样本。
+
+**OUR_EXPERIMENT / VERIFIED：覆盖确实可掩盖部分缺陷地图，但当前限制覆盖/差值读数没有建立新增检测价值，停止该候选。** [另实现复算](../research/outputs/reference_spatial_cover_v1/independent_audit.json)重读710份数组，核验1420行和24项AUROC；它是同一agent的独立代码路径，共享数值库，不是独立人工验收。[决策回执](../research/outputs/reference_spatial_cover_v1/decision.json)含正常分母、表级复算和限制。源码冻结于`8b23e8f`，服务器保留`/data/disk1/home/kgliang033/runs/reference_spatial_cover_v1_20261030`；原缓存不变。复现入口为`probe_spatial_reference_cover.py --protocol ... --bundle ... --out NEW_DIR`及`audit_spatial_reference_cover.py --bundle ... --results ... --output NEW_FILE`，均位于`scripts/research/`，使用原完整cohort bundle与其相对NPZ目录。
+
+**换方向边界：** 不再将“限制参考混用/空间一致性”作为候选方法扩参。[CPR v1摘要](https://arxiv.org/abs/2308.06748)已明确先选全局相似参考、再在相似几何位置检索patch；本轮仅核读该摘要，不冒称全文审读或完全等价。后续回到真实错误表，优先筛选在所有单参考下也缺乏缺陷证据的漏检，区分输入/表征证据不足与阈值问题；这是更换问题入口，尚不是新方法、已验证的新颖方向或CVPR GO。不能借此重启已停止的crop/locality实验。课程仍保持少量正常参考、image+pixel输出及正常校准；本轮仅提供受控失败分析，未改报告、未完成新方法指标矩阵。
 
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
