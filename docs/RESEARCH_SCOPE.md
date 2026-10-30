@@ -266,6 +266,8 @@ S与完整多视图/单边项的重构误差最大1.33e-15，逐项排序完全�
 
 [RobustAD](https://huggingface.co/datasets/AmazonScience/RobustAD)、[ReinAD](https://huggingface.co/datasets/Tocmac/ReinAD)及[Eyecandies固定版本说明](https://github.com/eyecan-ai/eyecandies/blob/adacefe264cb538c08ccb714dacf33f293e0ad93/docs/download.md)已覆盖邻近配对/鲁棒性问题，不能据此宣称新数据或机制必然新颖。替代方向当前停在所需数据尚未核实；没有启动新的因果实验，也没有CVPR GO。未来若取得资格充分的数据，其用途只能补充报告Part3机制验证，VisA、few-normal参考和图像/像素正式比较仍保留。[收尾回执](../research/outputs/paired_response_normal_v1/closeout.json)统一记录本轮运行、停止、数据审计及临时副本清理；报告与Overleaf未改。
 
+**公开数据限定后的重新筛选（2026-10-30）：** 用户明确先只用现有公开数据，依赖新实物采集的前后配对路线搁置。新的待核问题是多个合法正常参考是否分别覆盖不同空间位置，使整图缺陷证据被分散解释；这与单个query token的内容主导问题不同。必须先区分代数层级：固定位置的最近邻距离为`min_r d(p,r)`，任意联合下降都能归于某个成员，不能把它称为该位置的协同效应；但整图`max_p min_r d(p,r)`与`min_r max_p d(p,r)`可不同，因此跨位置覆盖才可能有集合效应。这只是代数可行性，未证明真实漏检、未提出可部署新分数。下一项资格检查应固定参考、正常阈值和现有聚合规则，复用已保存逐参考距离；GT仅后置解释，不用来挑参考或阈值。需先排除正常物体本来就需要多参考覆盖这一简单解释，并与已有结构匹配/检索约束排重。当前为UNVERIFIED / NOT_RUN，不宣称CVPR新颖性。
+
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
 ```sh
