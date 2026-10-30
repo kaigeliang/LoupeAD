@@ -1,0 +1,131 @@
+{
+  "schema": "mixed_patch_content_v1",
+  "status": "PREPARING_NOT_RUN",
+  "producer_source_sha256": null,
+  "auditor_source_sha256": null,
+  "parent_bundle_sha256": "a0b93bea49353de31a0cfb9dab6d67eeaedb8086ccc12453953025b2f3894d5b",
+  "token_bundle_sha256": "c25394950ecdbb0c99b0ccbda866d9f0baf4f71ba8a58afb3fdbe897e7be3117",
+  "feature_manifest_sha256": "c1dd86978324b26e397a19273cee1e2fa49b91b4672f33f653e50f6bb97a1c72",
+  "preflight_sha256": "e96341fad5310da6ba4f15eb0044514cb967cbd8c24c608bef483649e26b7ccb",
+  "geometry_sha256": "4ad6e18ab7f02477f208f8f4d90c04e016d9cd63818021d6721207de821c16eb",
+  "observations_sha256": "9d90dbaecc6199510197bde2ee33494216d34d54c849315e78694c41669966df",
+  "course_manifest_sha256": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+  "source_snapshots_sha256": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "materialization_sha256": "38a43468836c0eaf074bc586d47b418975f81525f88a4e69d29c624e74a9b7f0",
+  "original_source_sha256": {
+    "scripts/p1/run_diagnostic.py": "cdc61604ff29ca8a41c5256546106aa6fdba8378572a8bb9266447dc0e45f028",
+    "scripts/p1/common.py": "dcc526a38ab97f612eaeff8fa181e75ba21368982bc7ad4fd183ec5b86899104",
+    "research/course/common.py": "35cc0e066730bcfc62bdda32e10cf82a04a8fdf521ccf616b929b783ec335ef4",
+    "research/course/models.py": "89134608454efd6c51128196853146141a9ab9b7c0abd05f2864eeb4b1a60bc2",
+    "scripts/course/run_baselines.py": "922bd1aa2da5fc57d4f5055cf5f83d1e43ec275edb5d2447b1f89bf9f5467c11",
+    "scripts/course/prepare.py": "182160cd67f490fe723571eac46cf3cd82b15a1bb21fc0c5c7c28761149e7193",
+    "scripts/course/evaluate.py": "6a0759d55741687d0e9099b3e96fee8edbb9ddf1ecab65995526dcf2ae777e52",
+    "scripts/course/benchmark.py": "a95401ab0559424884b3390abc5d5e5e40a74afcd0905f1e513358655a9e13b6",
+    "research/course/operating.py": "a62391d8b8aa32b12a419792dc6e48d3fe2e136fadfef21e718475363cc9db0a"
+  },
+  "case_keys": [
+    "9fbce8cd6b206c381b70",
+    "2f14ae5a9a888cfed7a4",
+    "f55c3467d05c2f3c37f4",
+    "66c47c647ccea9e5fdc5",
+    "ad40fceb9b594a8730d6",
+    "aa30aeb3a3c103dc5a4b",
+    "79c4f3a36735d2148c12",
+    "389e04d860f01de8d352",
+    "6b80f2e596f5bdcb4add"
+  ],
+  "target_reference_index": 5,
+  "target_token_index": 458,
+  "angles": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "counts": {
+    "source_images": 9,
+    "available_images": 5,
+    "sites": 8,
+    "two_site_images": 3,
+    "one_site_images": 2,
+    "no_site_images": 4,
+    "expected_views": 33
+  },
+  "budget": {
+    "producer_max_forward_images": 63,
+    "auditor_max_forward_images": 63,
+    "expected_forward_images_per_stage": 33,
+    "max_wall_seconds_per_stage": 600,
+    "max_gpu_bytes": 4294967296,
+    "max_output_bytes_per_stage": 536870912,
+    "training_updates": 0
+  },
+  "numerical": {
+    "feature_atol": 2e-05,
+    "scalar_atol": 2e-05,
+    "independent_scalar_atol": 1e-12,
+    "direction_deadband": 2e-05,
+    "tf32": false,
+    "matmul_query_chunk": 512
+  },
+  "geometry": {
+    "mask": "PIL F-mode nativeGT float32 BILINEAR to448 >0 intersect original fixed14x14 query footprint",
+    "normal_site": "Identical D shape translated wholly withinP, disjoint from global projectedGTsupport; sorted squaredshiftlength/dy/dx; first N1 then first N2 disjoint from N1. No fallback.",
+    "edits": "Always original uint8 RGB448 sources: DN original, NN D<-N, DD N<-D, ND simultaneousswap. No postedit resize. Exact single-arm area/energy equivalence and outsideP byte equality."
+  },
+  "metrics": {
+    "primary": "fixed_r0_margin",
+    "secondary": [
+      "target_similarity",
+      "dynamic_nontarget_margin"
+    ],
+    "r0": "Original K8 DROP_458 winner at fixed query token from audited StageA; includes other tokens of N282. Fixed across all edits.",
+    "bank": "Original 8normalreferences,8angles,65536tokens; no bank changes or fittedparameters.",
+    "matching": "Normalize FP32 features, original512x8192 GEMM perreference, stablelowestindex exactties; reuse verified saved scalars/features for downstream exactranking."
+  },
+  "classification": {
+    "contrasts": {
+      "A": "sDN-sNN",
+      "B": "sDD-sND",
+      "C": "sDD-sDN",
+      "D": "sND-sNN"
+    },
+    "D_SOURCE_PREFERENCE": "all4 > direction_deadband",
+    "N_SOURCE_PREFERENCE": "all4 < -direction_deadband",
+    "MIXED": "both a contrast>deadband and one<-deadband",
+    "INCONCLUSIVE": "otherwise includingdeadband",
+    "image": "two available sites with same directional classification required for stable preference; no/one site = insufficientsites, nonconcordant = mixed/inconclusive. Source denominator9 fixed; sites notiid.",
+    "interpretation": "Primary fixed-r0 margin only; secondaryreadouts separate, no vote or outcome-based selection. Deadband is predeclared practicaldirectionband, notstatisticalsignificance or a provenerrorbound."
+  },
+  "visual_flags_before_execution": [
+    {
+      "image": "capsules/Data/Images/Anomaly/038.JPG",
+      "site": 2,
+      "flag": "foreground_background_seam",
+      "effect": "Retain numericresults, but naturaldefect-content attribution remains artifactconfounded."
+    },
+    {
+      "images": [
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG"
+      ],
+      "flag": "D_truncated_at_patch_boundary",
+      "effect": "Edits affect onlythefixedpatch partofdefect; no wholedefect repairclaim."
+    }
+  ],
+  "limitations": [
+    "GT defines mechanism interventions; never deployableinference, reference selection or threshold tuning.",
+    "N excludes projectedGT support but is not certified semantically normal.",
+    "D includes bilinear footprint, not puredefect pixels.",
+    "OutsideRGB fixed does not remove transformer context; only conditional local intervention preference, never globalcontent dominance.",
+    "Reciprocal equal pixelenergy does not equate perceptual realism; no natural clean counterpart.",
+    "All9 are GT-selected exposeddevelopment; no cleanholdout, significance, newdetector performance, or CVPRGO.",
+    "Priornegative methods and the three failedGT-free signals stay stopped."
+  ]
+}

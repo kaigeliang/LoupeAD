@@ -212,6 +212,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 
 
+**混合patch内容干预（用户新授权，执行前准备）：** [协议](../research/outputs/mixed_patch_content_v1/protocol.json)固定上述9例及原query位置，用与RGB同族的PIL float BILINEAR投影native GT，取正support与14×14 footprint交集为D。N为同图、同patch内、与全部投影GT不交的同形平移区域；只按位移平方/dy/dx排序，取首个N1和首个不与N1交叠的N2，不用模型分数选位置。四状态为原DN、D←N的NN、N←D的DD、同时交换ND；全部读取不可变原RGB448、编辑后不再resize。NN/DD的修改像素数与RGB能量相等，patch外逐byte不变。两位置都存在且四个条件效应均超过固定方向deadband、跨位置同向时，才报告稳定局部偏好；不能用平均贡献掩盖interaction反转。
+
+[CPU预检](../research/outputs/mixed_patch_content_v1/preflight/preflight.json)保留全部9例：030/038/041各2sites、035/044各1site、032/036/037/043无可用site，共8sites，计划33次producer前向和33次独立复算。原图全特征及匹配必须先通过parity。主量固定为cos(query,target458)减cos(query,原DROP458竞争者)；目标cosine与动态最强非target margin独立列出，不按结果换主量。deadband2e-5是预声明方向区间，不是统计显著性；单图/site均为重复诊断，原图分母始终9。
+
+已在模型执行前看完[页1](../research/outputs/mixed_patch_content_v1/preflight/contact_sheet_01.png)、[页2](../research/outputs/mixed_patch_content_v1/preflight/contact_sheet_02.png)、[页3](../research/outputs/mixed_patch_content_v1/preflight/contact_sheet_03.png)：038/N2涉及前景与灰色背景交换，接缝明显；030/038/041的D被patch边界截断，因此NN不是完整缺陷修复。保留所有位置和数值，同时冻结这些解释限制，不据视觉更换有利控制。等面积/等RGB能量不保证同等感知真实性；D只是GT支持来源，N只是投影GT外来源，不能称纯缺陷/纯正常。外部RGB固定仍保留ViT上下文；本轮仅检验原上下文与指定交换下的局部匹配偏好，不能证明全图内容主导或自然clean counterfactual。GT干预不作推理方法、阈值选择或CVPR GO，既有三个GT-free信号与历史负结果保持停止。
+
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
 ```sh
