@@ -232,19 +232,39 @@ margin与绝对相似度不是同一个现象。例如044/N1从DN改为DD时，t
 
 执行冻结commit为`432cfb963027c3a115a037950bc5a04089116e58`，协议SHA为`a9b34aadfee9437016120b1afadfa8d07a474efa5318a136902666a7b0f4f656`。[启动命令](../research/outputs/mixed_patch_content_v1/launch.json)和[完成回执](../research/outputs/mixed_patch_content_v1/completion.json)记录逐阶段预算与GPU快照；完整33份特征/RGB/matching数组在服务器`/data/disk1/home/kgliang033/runs/mixed_patch_content_v1_20261030/production/`，原有缓存及失败日志不变。审计为同AI独立实现与重新编码，非人工验收。[原图与目标参考图册](../research/outputs/mixed_patch_content_v1/preflight/original_contact_sheet.png)补充上述编辑图册的原始上下文。
 
-**下一候选的排重与决定（OUR_HYPOTHESIS / UNVERIFIED，未执行）：** 当前只保留“**正常匹配的成对响应一致性**”作为一次便宜必要性检查的候选，尚未选为CVPR主方向。固定静态匹配query/reference两端，不用GT选位置；分别施加相同的事前局部编辑，比较`u=f(Tq)-f(q)`与`v=f(Tr)-f(r)`。窄问题是：静态外观同样相近时，正确正常对应的变化关系能否区别于错配，并对真实错误提供新增信息？本轮MIXED结果没有验证这个假设，只使“单一来源支配→统一修复”的路线失去当前支持。
+**成对响应候选的提出与排重（历史准备；当前已由下方检验停止）：** 上一轮保留“**正常匹配的成对响应一致性**”作为一次便宜必要性检查的候选，尚未选为CVPR主方向。固定静态匹配query/reference两端，不用GT选位置；分别施加相同的事前局部编辑，比较`u=f(Tq)-f(q)`与`v=f(Tr)-f(r)`。窄问题是：静态外观同样相近时，正确正常对应的变化关系能否区别于错配，并对真实错误提供新增信息？本轮MIXED结果没有验证这个假设，只使“单一来源支配→统一修复”的路线失去当前支持。
 
 [进一步来源与筛选回执](../research/outputs/mixed_patch_content_v1/candidate_screening.json)记录实际版本与阅读范围。[NFAD v1 §4.2](https://arxiv.org/html/2608.29112v1)已用正常干预的特征差估计nuisance子空间；[CSI v2 §2.3](https://arxiv.org/html/2007.08176v2)已对query/参考施加同类变换再聚合匹配；[iDECODe v1](https://arxiv.org/html/2201.02331v1)已有等变性OOD检验。因此“扰动响应”“变换一致性”不是新意，图内正常原型、同部位多参考共识以及泛化activation patching也不能简单重命名。更直接地，`u-v=[f(Tq)-f(Tr)]-[f(q)-f(r)]`只是两视图残差的线性组合；单独提出它的范数没有建立独立方法差异。
 
 若推进，先在按原图分开的normal-only fit/screen内冻结参考、位置、编辑和方向，以保持两端响应边际且匹配静态距离/RGB的shuffle pairing检验**配对身份是否有作用**，同时比较静态距离、同计算量两视图匹配/拼接和两侧单边响应。原正常近邻也不自动等于人工或几何验证的正确同部位对应；shuffle门只能检验定义范围内的配对身份作用。正常错配不能直接当真实异常。若配对被打乱不改变结果，或普通多视图/单边量已解释差异，立即停止该主张；缺少重叠支持则记不可判，不补选有利样本。通过也仅够进入固定、排除本轮9图且明确暴露历史的真实development筛查；GT只进consumer、完整正常分母与normal-only校准保持，不能以合成区分代替检出/定位收益。正式报告比较仍须1/2/4/8shot×3seed和图像/像素输出；上一轮没有运行新资格门或扩大矩阵。
 
-与旧probe的区别是验证固定两端对应关系，不再用单边响应预测synthetic阈值命中。旧probe Stage A在128challenge中仅1个命中，风险AUC无法估计，连续响应额外价值亦未建立；其INCONCLUSIVE_STOP不改判、不调强度重启。当前判断是 **诊断完成；CVPR级新方法差异仍未建立**。保留这项可证伪候选，不把数学重写包装成已经找到的新方法。[收尾回执](../research/outputs/mixed_patch_content_v1/closeout.json)绑定结果、文献、源码与临时副本清理。
+与旧probe的区别是验证固定两端对应关系，不再用单边响应预测synthetic阈值命中。旧probe Stage A在128challenge中仅1个命中，风险AUC无法估计，连续响应额外价值亦未建立；其INCONCLUSIVE_STOP不改判、不调强度重启。当时判断为 **诊断完成；CVPR级新方法差异仍未建立**，并保留该候选待检；其最新执行状态见下方正常数据结果。[收尾回执](../research/outputs/mixed_patch_content_v1/closeout.json)绑定结果、文献、源码与临时副本清理。
 
-**成对响应正常数据资格检查（2026-10-30用户新授权，已冻结）：** [独立协议](../research/outputs/paired_response_normal_v1/protocol.json)固定六类各8张正常train源图（类内按路径SHA排序），每类4fit/4screen，共24+24原图，作为额外正常诊断数据单独计数，不冒充正式K=8检测器。每图固定4个token位置；原图与90°旋转并固定光度变换的对应视图，在两端分别做局部对比度收缩和局部90°旋转。共48×18=864个视图，计划逐一独立重编码复核。只读取正常RGB，GT/异常图像不进入本轮。
+**成对响应正常数据资格检查（2026-10-30完成，NO_ADDED_VALUE_ON_NORMAL_PROXY）：** [独立协议](../research/outputs/paired_response_normal_v1/protocol.json)固定六类各8张正常train源图（类内按路径SHA排序），每类4fit/4screen，共24+24原图，作为额外正常诊断数据单独计数，不冒充正式K=8检测器。每图固定4个token位置；原图与90°旋转并固定光度变换的对应视图，在两端分别做局部对比度收缩和局部90°旋转。共48×18=864个视图，已全部独立重编码复核（另864forward）。只读取正常RGB，GT/异常图像不进入本轮。
 
-任务标签仅为**同一源图的已知几何对应**与**同类不同源图的同坐标配对**；后者不是异常，也不保证是不合法的语义正常匹配。拟合只使用fit组的正常衍生对应标签，三项固定L2 logistic读数分别用常规同视图距离+两端响应强度+RGB差（Bthin）、再加响应差S（P）、或完整四种跨视图距离（Bfull）。拟合/scaler/单一scalar对照选择都不看screen，禁止选编辑强度或方向。固定读数的区别不能改称新增表征信息：`S=nq+nr+d11+d00-d10-d01`将作为必须精确复核的等价对照。
+任务标签仅为**同一源图的已知几何对应**与**同类不同源图的同坐标配对**；后者不是异常，也不保证是不合法的语义正常匹配。实际拟合只使用fit组的正常衍生对应标签，三项固定L2 logistic读数分别用常规同视图距离+两端响应强度+RGB差（Bthin）、再加响应差S（P）、或完整四种跨视图距离（Bfull）。拟合/scaler/单一scalar对照选择都不看screen，禁止选编辑强度或方向。固定读数的区别不能改称新增表征信息：`S=nq+nr+d11+d00-d10-d01`将作为必须精确复核的等价对照。
 
 按原图再按类别汇总正确源配对的相对排序，检验P是否同时超过Bthin、Bfull和fit选定的固定scalar对照；需完整screen提升>2pp、类别block重采样下界>0、两种probe均正向，并通过同静态距离/RGB/单边范数的可比支持检查。保留全部24张screen原图；少于12张具匹配支持或任一类无支持则INCONCLUSIVE_STOP，基线完全饱和则无纠错空间。失败停止当前候选，不调强度补难度；通过也只够进入另一个真实development筛查，不是检测收益或CVPR GO。正常源身份识别可能使用全局上下文，也可能把内容等价的不同正常源当错配，因此它最多是一项必要性代理检查。
+
+[正常数据结果](../research/outputs/paired_response_normal_v1/independent_evaluation/summary.json)、[重新编码审计](../research/outputs/paired_response_normal_v1/independent_evaluation/audit.json)和[独立表级复算](../research/outputs/paired_response_normal_v1/claim_review.json)均通过。48图/864views生产与独立864views最大特征误差0；1536个pair（fit/screen各768）产生1152个正负排序比较（screen576）。三项正常衍生对应head的保存参数分数复算最大误差3.55e-15；没有异常图/掩码读取、backbone更新或异常阈值拟合。
+
+| 正常源身份对应读数 | 24张screen原图的macro排序正确率 |
+|---|---:|
+| 静态距离 | 95.14% |
+| 普通两视图距离 | 95.31% |
+| 两端响应范数差 | 75.00% |
+| 原始成对响应差S | 87.67% |
+| 常规多视图+单边敏感度+RGB差的Bthin | 96.70% |
+| 完整跨视图控制Bfull | 96.35% |
+| 加入成对响应的P | 96.88% |
+
+**OUR_EXPERIMENT / VERIFIED：当前固定成对候选停止。** P对Bthin只增加0.1736pp，即576个screen比较仅多排对1次（cashew/Normal/186），类别重采样95%区间[0,0.5208]pp；对Bfull增加0.5208pp，区间[0,1.2153]pp，均未通过冻结>2pp且区间下界>0的门。对普通两视图虽增加1.5625pp、区间[0.6944,2.4306]pp，仍不能替代强对照。contrast对Bthin、rotate对Bfull的增益各为0。匹配支持覆盖20/24图、6/6类、82个比较，达到预声明支持门；该子集P对Bthin增益也是0。因此本次有纠错空间且支持足够，失败原因是没有达到额外价值门，**不是样本完全饱和或无覆盖而无法评价**。
+
+S与完整多视图/单边项的重构误差最大1.33e-15，逐项排序完全一致；不同logistic参数化产生的小差异不说明新增表征信息。上述百分比是正常源身份代理任务的排序率，绝不是异常检测准确率、AUROC或漏检修复率；不同正常源可能在语义上同样合法。本结论仅停止这套固定方案，不宣称所有成对方法无用，不翻转分数/扩强度/换站点重试。冻结执行commit`96950e0ccd0d5845e61a9355dc56c016d0af3898`，协议SHA`becf895a6a854ae9707a0b92f200af51356c8571f4dde1b61696651dcb8c1bc6`；原始48份特征NPZ与全部命令/日志在服务器`/data/disk1/home/kgliang033/runs/paired_response_normal_v1_20261030/`。生产/审计核心耗时40.90/30.24秒，共1728forward，峰值allocated显存各约0.109GiB，均为shared执行。首个CPU预检路径保护失败保留，修正只涉及输入/输出目录，未改科学配置。
+
+**换方向后的实际工作：同一实物真实缺陷效应与正常拍摄变化的可辨识性。** 当前从相似度读数改动转向验证证据是否足以区分真实缺陷与采集干扰；这是需要数据资格的新问题，仍为OUR_HYPOTHESIS / UNVERIFIED。若要解释缺陷效应，必须有同一实体的缺陷前后身份、采集条件与未施加缺陷的重复拍摄对照，不能拿另一张正常参考冒充真实前态。[零GPU公开数据资格审计](../research/outputs/paired_response_normal_v1/fallback_screening.json)已检查四个候选来源：VisA全部10821条样本的sample_id只是路径哈希；RobustAD公开22份JSONL共4372行及补充JSON未提供可核验的实体前后映射；ReinAD官方HDF5说明/loader尚未确认该关联；Eyecandies有六光照和部分参数/pose，但缺陷开关映射及sham repeat未知，且为合成数据。当前结果为 **AUDIT_COMPLETE_NO_ELIGIBLE_DATA_VERIFIED**，不等于证明原始采集或未公开元数据不存在。
+
+[RobustAD](https://huggingface.co/datasets/AmazonScience/RobustAD)、[ReinAD](https://huggingface.co/datasets/Tocmac/ReinAD)及[Eyecandies固定版本说明](https://github.com/eyecan-ai/eyecandies/blob/adacefe264cb538c08ccb714dacf33f293e0ad93/docs/download.md)已覆盖邻近配对/鲁棒性问题，不能据此宣称新数据或机制必然新颖。替代方向当前停在所需数据尚未核实；没有启动新的因果实验，也没有CVPR GO。未来若取得资格充分的数据，其用途只能补充报告Part3机制验证，VisA、few-normal参考和图像/像素正式比较仍保留。[收尾回执](../research/outputs/paired_response_normal_v1/closeout.json)统一记录本轮运行、停止、数据审计及临时副本清理；报告与Overleaf未改。
 
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
