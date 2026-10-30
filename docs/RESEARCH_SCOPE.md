@@ -212,11 +212,33 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 
 
-**混合patch内容干预（用户新授权，执行前准备）：** [协议](../research/outputs/mixed_patch_content_v1/protocol.json)固定上述9例及原query位置，用与RGB同族的PIL float BILINEAR投影native GT，取正support与14×14 footprint交集为D。N为同图、同patch内、与全部投影GT不交的同形平移区域；只按位移平方/dy/dx排序，取首个N1和首个不与N1交叠的N2，不用模型分数选位置。四状态为原DN、D←N的NN、N←D的DD、同时交换ND；全部读取不可变原RGB448、编辑后不再resize。NN/DD的修改像素数与RGB能量相等，patch外逐byte不变。两位置都存在且四个条件效应均超过固定方向deadband、跨位置同向时，才报告稳定局部偏好；不能用平均贡献掩盖interaction反转。
+**混合patch内容干预（2026-10-30完成，局部来源主导未识别）：** [协议](../research/outputs/mixed_patch_content_v1/protocol.json)固定上述9例及原query位置，用与RGB同族的PIL float BILINEAR投影native GT，取正support与14×14 footprint交集为D。N为同图、同patch内、与全部投影GT不交的同形平移区域；只按位移平方/dy/dx排序，取首个N1和首个不与N1交叠的N2，不用模型分数选位置。四状态为原DN、D←N的NN、N←D的DD、同时交换ND；全部读取不可变原RGB448、编辑后不再resize。NN/DD的修改像素数与RGB能量相等，patch外逐byte不变。两位置都存在且各位置四个条件效应均同号、绝对值均超过固定方向deadband，并且跨位置同向时，才报告稳定局部偏好；不能用平均贡献掩盖interaction反转。
 
-[CPU预检](../research/outputs/mixed_patch_content_v1/preflight/preflight.json)保留全部9例：030/038/041各2sites、035/044各1site、032/036/037/043无可用site，共8sites，计划33次producer前向和33次独立复算。原图全特征及匹配必须先通过parity。主量固定为cos(query,target458)减cos(query,原DROP458竞争者)；目标cosine与动态最强非target margin独立列出，不按结果换主量。deadband2e-5是预声明方向区间，不是统计显著性；单图/site均为重复诊断，原图分母始终9。
+[CPU预检](../research/outputs/mixed_patch_content_v1/preflight/preflight.json)保留全部9例：030/038/041各2sites、035/044各1site、032/036/037/043无可用site，共8sites，已完成33次producer前向和33次独立复算。9例原图全特征、距离及winner/drop身份全部通过parity。主量固定为cos(query,target458)减cos(query,原DROP458竞争者)；目标cosine与动态最强非target margin独立列出，不按结果换主量。deadband2e-5是预声明方向区间，不是统计显著性；site和干预状态为图内重复，原图分母始终9。
 
 已在模型执行前看完[页1](../research/outputs/mixed_patch_content_v1/preflight/contact_sheet_01.png)、[页2](../research/outputs/mixed_patch_content_v1/preflight/contact_sheet_02.png)、[页3](../research/outputs/mixed_patch_content_v1/preflight/contact_sheet_03.png)：038/N2涉及前景与灰色背景交换，接缝明显；030/038/041的D被patch边界截断，因此NN不是完整缺陷修复。保留所有位置和数值，同时冻结这些解释限制，不据视觉更换有利控制。等面积/等RGB能量不保证同等感知真实性；D只是GT支持来源，N只是投影GT外来源，不能称纯缺陷/纯正常。外部RGB固定仍保留ViT上下文；本轮仅检验原上下文与指定交换下的局部匹配偏好，不能证明全图内容主导或自然clean counterfactual。GT干预不作推理方法、阈值选择或CVPR GO，既有三个GT-free信号与历史负结果保持停止。
+
+[完整结果](../research/outputs/mixed_patch_content_v1/independent_evaluation/summary.json)与[独立审计](../research/outputs/mixed_patch_content_v1/independent_evaluation/audit.json)均通过：几何、编辑、重新编码特征、匹配数值及原图parity的最大误差均为0，33张视图全部复算。实际生产/审计脚本耗时11.75/9.91秒，峰值allocated显存约0.204/0.248GiB；这是共享GPU执行成本，未训练、未拟合阈值。9张原图只来自已暴露capsules/s17，工程正确不能代替独立科学确认。
+
+| 预声明读数 | 8个site的结果 | 全9图结果（其中3图具两个site） |
+|---|---|---|
+| 主量：target相对原竞争者r0的margin | D来源偏好3，N来源偏好0，MIXED5 | MIXED3，INCONCLUSIVE6；无稳定单向偏好 |
+| 次量：target绝对cosine | MIXED8 | MIXED3，INCONCLUSIVE6 |
+| 次量：target相对动态最强非target的margin | D来源偏好2，N来源偏好0，MIXED6 | MIXED3，INCONCLUSIVE6 |
+
+[逐site四个条件效应](../research/outputs/mixed_patch_content_v1/independent_evaluation/site_contrasts.csv)保留全部正负符号；三项主量D偏好分别是038/N1、041/N2、044/N1，前两例的另一site均为MIXED，044只有一个site。因此**OUR_EXPERIMENT / VERIFIED：本设计未识别出跨位置稳定的来源偏好**；“主要是混合patch正常内容吸收了缺陷”未获支持，但也不能改称“缺陷内容主导”。缺失控制与混合效应分开记录，不能将6个INCONCLUSIVE视为6个否定样本，更不能把8sites当8张独立图。
+
+margin与绝对相似度不是同一个现象。例如044/N1从DN改为DD时，target cosine从0.799240降至0.756995；固定竞争者下降更多（0.777248→0.729745），所以target margin反而从0.021991升至0.027250。这说明相对优势增大并不意味着目标匹配更相似。8个NN编辑中target失去最近邻5次，涉及4/5张可编辑图；五次的新最近邻距离均比原图更低。它们仍是合成干预下的身份变化，不是恢复5次检测：本轮未计算新图像/像素阈值结果，030/038/041仍有patch外未修复缺陷。MIXED也不能定位为attention非线性：位置效应、源内容/伪影、特征归一化及cosine均未被分离。
+
+执行冻结commit为`432cfb963027c3a115a037950bc5a04089116e58`，协议SHA为`a9b34aadfee9437016120b1afadfa8d07a474efa5318a136902666a7b0f4f656`。[启动命令](../research/outputs/mixed_patch_content_v1/launch.json)和[完成回执](../research/outputs/mixed_patch_content_v1/completion.json)记录逐阶段预算与GPU快照；完整33份特征/RGB/matching数组在服务器`/data/disk1/home/kgliang033/runs/mixed_patch_content_v1_20261030/production/`，原有缓存及失败日志不变。审计为同AI独立实现与重新编码，非人工验收。[原图与目标参考图册](../research/outputs/mixed_patch_content_v1/preflight/original_contact_sheet.png)补充上述编辑图册的原始上下文。
+
+**下一候选的排重与决定（OUR_HYPOTHESIS / UNVERIFIED，未执行）：** 当前只保留“**正常匹配的成对响应一致性**”作为一次便宜必要性检查的候选，尚未选为CVPR主方向。固定静态匹配query/reference两端，不用GT选位置；分别施加相同的事前局部编辑，比较`u=f(Tq)-f(q)`与`v=f(Tr)-f(r)`。窄问题是：静态外观同样相近时，正确正常对应的变化关系能否区别于错配，并对真实错误提供新增信息？本轮MIXED结果没有验证这个假设，只使“单一来源支配→统一修复”的路线失去当前支持。
+
+[进一步来源与筛选回执](../research/outputs/mixed_patch_content_v1/candidate_screening.json)记录实际版本与阅读范围。[NFAD v1 §4.2](https://arxiv.org/html/2608.29112v1)已用正常干预的特征差估计nuisance子空间；[CSI v2 §2.3](https://arxiv.org/html/2007.08176v2)已对query/参考施加同类变换再聚合匹配；[iDECODe v1](https://arxiv.org/html/2201.02331v1)已有等变性OOD检验。因此“扰动响应”“变换一致性”不是新意，图内正常原型、同部位多参考共识以及泛化activation patching也不能简单重命名。更直接地，`u-v=[f(Tq)-f(Tr)]-[f(q)-f(r)]`只是两视图残差的线性组合；单独提出它的范数没有建立独立方法差异。
+
+若推进，先在按原图分开的normal-only fit/screen内冻结参考、位置、编辑和方向，以保持两端响应边际且匹配静态距离/RGB的shuffle pairing检验**配对身份是否有作用**，同时比较静态距离、同计算量两视图匹配/拼接和两侧单边响应。原正常近邻也不自动等于人工或几何验证的正确同部位对应；shuffle门只能检验定义范围内的配对身份作用。正常错配不能直接当真实异常。若配对被打乱不改变结果，或普通多视图/单边量已解释差异，立即停止该主张；缺少重叠支持则记不可判，不补选有利样本。通过也仅够进入固定、排除本轮9图且明确暴露历史的真实development筛查；GT只进consumer、完整正常分母与normal-only校准保持，不能以合成区分代替检出/定位收益。正式报告比较仍须1/2/4/8shot×3seed和图像/像素输出；本轮没有运行新资格门或扩大矩阵。
+
+与旧probe的区别是验证固定两端对应关系，不再用单边响应预测synthetic阈值命中。旧probe Stage A在128challenge中仅1个命中，风险AUC无法估计，连续响应额外价值亦未建立；其INCONCLUSIVE_STOP不改判、不调强度重启。当前判断是 **诊断完成；CVPR级新方法差异仍未建立**。保留这项可证伪候选，不把数学重写包装成已经找到的新方法。[收尾回执](../research/outputs/mixed_patch_content_v1/closeout.json)绑定结果、文献、源码与临时副本清理。
 
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
