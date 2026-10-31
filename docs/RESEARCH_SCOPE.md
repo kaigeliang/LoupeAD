@@ -300,6 +300,20 @@ S与完整多视图/单边项的重构误差最大1.33e-15，逐项排序完全�
 
 [另实现审核](../research/outputs/reference_persistent_miss_v1/independent_audit.json)核对原数组分数、地图、GT统计与全部正常成本；同agent独立代码路径，共享数值库，非人工验收。native GT支持计数未另实现复核，不能作为主因定论。[决策回执](../research/outputs/reference_persistent_miss_v1/decision.json)绑定解释边界。复现：`scripts/research/probe_persistent_reference_misses.py --bundle FULL_BUNDLE --protocol PROTOCOL --out NEW_DIR`；审核：`scripts/research/audit_persistent_reference_misses.py --bundle FULL_BUNDLE --results RESULTS --output NEW_FILE`。完整bundle需原NPZ相对目录；服务器运行证据保留于`/data/disk1/home/kgliang033/runs/reference_persistent_miss_v1_20261030`。课程报告保持不变，本轮是受控失败诊断，不能替代正式方法与指标矩阵。
 
+**跨模型互补重新核查（2026-10-31，非新融合实验）：** 经重新查阅D039与D040，上一轮建议的“先看AC–AD互补、再试均值/最大值控制”已有直接历史实验，不能作为新方向重启。[本轮回执](../research/outputs/crossmodel_error_recheck_v1/results/receipt.json)从原P1/P2冻结预测重放common448、六类960原图（600异常/360正常），匹配类别、标签、路径，核验score>threshold决策；保留全部逐图pair与逐类交叉表。两模型输入同448 RGB、归一化各自不同；AC是外部MVTec prompt监督的target-zero-shot，AD为K4、三个reference seed；阈值分别来自既有目标正常校准。不是同监督预算或同计算成本，三个seed也不增加独立测试图像数。
+
+| AD seed | 仅AC检出异常 | 仅AD检出异常 | 两者均漏 | 仅AC误报正常 | 仅AD误报正常 | 两者均误报 |
+|---|---:|---:|---:|---:|---:|---:|
+| 17 | 25 | 161 | 57 | 16 | 20 | 4 |
+| 29 | 53 | 122 | 96 | 17 | 20 | 3 |
+| 43 | 34 | 145 | 73 | 18 | 23 | 2 |
+
+[交叉表](../research/outputs/crossmodel_error_recheck_v1/results/cross_table.csv)中的OR仅为原二元决策并集的算术：相对AD救回25/53/34个异常，同时新增16/17/18个正常误报；对应FP从24/23/25变为40/40/43。它不是重新正常校准后的融合方法或可部署性能主张。脚本`recheck_crossmodel_errors.py --root ROOT --out NEW_DIR`核对2880条pair，并以独立集合运算复核Counter交叉统计；同agent核验，不是新模型推理或原pixel地图重算。
+
+旧[D040结论](../research/outputs/course_p3_crossmodel_v1/RUN_CONCLUSION.md)与[完成回执](../research/outputs/course_p3_crossmodel_v1/completion_receipt.json)本轮重新读取：17个正常划分、13臂、三seed均已评价；E-mean相对AD-P净减少56次FN/12次FP，但类别FPR保护失败、稳健性仅6/16；E-soft净减少5次FN，稳健性1/16，额外价值未建立。其P读出不同于本轮原始P1/P2头，不能混用数值。旧原始地图本轮未重读，不能把历史地图审计改称本轮复现。
+
+**决策：互补存在，但它不是新发现，通用融合路线不重启。** 目前缺的是具有正常数据依据、可推理且超越强简单对照的可靠选择信号；尚未识别这样的信号，不建立新候选或CVPR GO。应纠正先前将这条路线作为下一新入口的建议。报告对比与失败分析可引用该结果；不修改报告、不启动训练、GPU或参数搜索。
+
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
 ```sh
