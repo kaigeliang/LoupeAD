@@ -384,6 +384,10 @@ python scripts/research/audit_reference_expansion.py --root . --bundle runs/refe
 python scripts/research/audit_reference_expansion_boundaries.py --bundle runs/reference_expansion_attribution_v1/case_bundle.json --analysis-csv research/outputs/reference_expansion_attribution_v1/analysis/case_metrics.csv --out /tmp/reference-expansion-boundaries
 ```
 
+**源图预算准入核查（2026-10-31，CPU，未训练）：** [逐源图排除与72组预算清单](../research/outputs/synthetic_utility_screen_v1/source_budget_audit.json)依据同SHA生成日志，整组排除validation/calibration/test来源的1123条记录，1877条仅属于额外normal训练池，不能自动计入K-shot。六类×3seed分别在K1/2/4/8有9/5/1/0组无合成样本；每组可用记录范围为0–4、0–7、0–7、1–12。逐行反向join独立复算72/72一致；按现有reference严格交集，该池不能直接支撑完整筛选比较，不以改seed、补训练源图或借校准图消除空组。此为数据可行性失败，不是选择方法效果NO_GO。暂停该固定池上的完整K-shot训练比较；如另设extra-normal辅助监督实验，须显式另立范围并披露全部源图，不能冒称原预算。
+
+[掩码文件元数据审计](../research/outputs/synthetic_utility_screen_v1/mask_metadata_audit.json)保存固定revision的目录路径、响应哈希与网络失败/恢复记录；只检查文件名对应，不代表内容、尺寸或掩码正确。作者旧仓库已迁至[AMCO-UniPD/MIRAGE](https://github.com/AMCO-UniPD/MIRAGE)。当前`binarize_heatmaps.py`的`collect_samples`从生成数据目录`masks_modify_total`读取GT；`calibrate_thresholds`按object/prompt计算GT最佳F1阈值均值，无GT时回退Otsu。**代码路径不是已发布掩码的生产回执，也不是使用真实测试异常标签的证据。** 具体发布流程、辅助标注预算、dataset许可仍UNVERIFIED。未下载图像payload或启动模型，不将文件名配对写成数据资格全部通过。
+
 ### 3.6 历史首轮问题：裁块机制
 
 **RQ1：few-shot 工业异常检测中，局部裁块的检出收益来自更多空间细节、改变的匹配上下文/坐标，还是分数读出与校准？为什么这些收益在位移后可能伴随误报和边缘定位损失？**
