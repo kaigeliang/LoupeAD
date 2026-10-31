@@ -394,6 +394,10 @@ python scripts/research/audit_reference_expansion_boundaries.py --bundle runs/re
 
 资产检查：`run_locality_intervention.py`的encode保存3/6/9/12层中心向量，但全图四层张量仅用于临时parity，未写入npz；该批128输入是8个正常源图及人工stripe/checker/context编辑，不能当真实缺陷验证。旧late2/isolated实验保持停止，不重启。下一步需核查真实FP/FN的现有多层资产及DCP-SFR/UniADet完整协议；若资产不足，先冻结有上限的提取矩阵与正常对照，不能将重新推理说成缓存复算。当前未新增forward/训练，候选未获得实验支持。
 
+**跨工作区补查纠正（2026-11-01）：** 上段跨深度候选的资格判断现由[跨工作区核查回执](../research/outputs/crossworktree_direction_audit_v1/receipt.json)更新：`probe-transfer`提交`4db8917317f012dfd59d65e791c76e034bf80c20`中的`research/outputs/residual_failure_audit_v1/crosslayer/`已完整运行非对称deep→mid、独立mean、concat及反向/shuffle对照，原冻结`cf73f3d`、852forward。当前重新核验assessment绑定12文件、远端3份结果哈希一致，并从54组指标重算：候选对mean/concat的macro PixelAP差−0.0047178/−0.1304676pp，旧结论NO_ADDITIONAL_VALUE_ESTABLISHED保持。simple mean较deep的AUPRO@.05 +3.1168pp是已知互补线索，不是新方法；不能以加入层或权重搜索重启已停止配方。当前未重跑模型或原生评价。已存在真实双层资产，先前仅凭locality toy缓存推断真实资产未知的状态至此更新。
+
+定向原文排重补充：[ProCon v1](https://arxiv.org/html/2607.04894v1)方法明确软投影、bank中位数和depth均值，并报告浅层负结果；[UniADet v1 §3.2–3.4](https://arxiv.org/html/2601.05552v1)含分任务/层权重及逐层1NN均值；[CostFilter-AD官方摘要](https://proceedings.mlr.press/v267/zhang25e.html)明确跨层cost volume filtering。宽泛跨层互补不能立项。下一项选题前需覆盖其他活动worktree的已结束残差/区域检验/光照校正路线，避免只查当前分支重复实验；原事实以固定提交与回执为准，不合并或修改他人工作树。持续目标ACTIVE，尚未找到通过实验及近邻排重的候选。
+
 ### 3.6 历史首轮问题：裁块机制
 
 **RQ1：few-shot 工业异常检测中，局部裁块的检出收益来自更多空间细节、改变的匹配上下文/坐标，还是分数读出与校准？为什么这些收益在位移后可能伴随误报和边缘定位损失？**
