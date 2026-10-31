@@ -398,6 +398,12 @@ python scripts/research/audit_reference_expansion_boundaries.py --bundle runs/re
 
 定向原文排重补充：[ProCon v1](https://arxiv.org/html/2607.04894v1)方法明确软投影、bank中位数和depth均值，并报告浅层负结果；[UniADet v1 §3.2–3.4](https://arxiv.org/html/2601.05552v1)含分任务/层权重及逐层1NN均值；[CostFilter-AD官方摘要](https://proceedings.mlr.press/v267/zhang25e.html)明确跨层cost volume filtering。宽泛跨层互补不能立项。下一项选题前需覆盖其他活动worktree的已结束残差/区域检验/光照校正路线，避免只查当前分支重复实验；原事实以固定提交与回执为准，不合并或修改他人工作树。持续目标ACTIVE，尚未找到通过实验及近邻排重的候选。
 
+**旋转响应联合分布CPU筛查（2026-11-01）：** 补查一级输出目录得到108份不同历史协议（含版本/数据准备，不等于108方法；加入本轮后109），[跨工作区索引](../research/outputs/crossworktree_direction_audit_v1/protocol_index.json)按SHA去重且保留位置。`probe-transfer/local_view_fusion_v1`已有四视图均值/max/median、全局/局部协方差加权及置换对照，局部权重无稳定新增价值；不重跑。另发现`defect-composition`已完成原生缺陷共存CPU实验并停止，亦不再作为新机会。
+
+本轮单独检验“响应向量的正常联合离群性”，不同于协方差加权平均；[协议](../research/outputs/rotation_response_screen_v1/protocol.json)于`6e8ab38`、评分前冻结。复用cashew/pcb1各16fit/16cal/24正常query/24异常query，K4×3seed，160份缓存逐一校验；零forward/训练/RGB或mask解码。每视图固定全grid top1%均值，四维normal-fit Mahalanobis采用固定50%对角收缩；均值、最大值、std、对角及去均值contrast作为控制。所有图为已曝光development；额外fit/cal预算独立披露。并非原baseline完整复现或像素定位实验。
+
+[结果及复核](../research/outputs/rotation_response_screen_v1/assessment.json)：joint的macro image AUROC86.343%、FP7/FN61；score_mean92.535%、FP6/FN54；map_mean92.650%、FP5/FN53；joint_diag87.124%、FP9/FN55。去均值contrast仅65.278%，std59.433%。同源三seed绑定，共96独立路径、288重复判断，不能把288当独立样本。joint在两类均低于score_mean，且FP/FN同时较差，未过事前强对照门；固定配方STOP，不调收缩/分数/层/阈值。48组结果共144项AUROC/FP/FN用独立秩和公式复算，源/协议SHA通过；未独立重算原始缓存提取或协方差fit。此为新的负结果，不证明所有旋转响应研究无效。持续目标仍ACTIVE，未获得CVPR候选支持。
+
 ### 3.6 历史首轮问题：裁块机制
 
 **RQ1：few-shot 工业异常检测中，局部裁块的检出收益来自更多空间细节、改变的匹配上下文/坐标，还是分数读出与校准？为什么这些收益在位移后可能伴随误报和边缘定位损失？**
