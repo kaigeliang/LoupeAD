@@ -388,6 +388,12 @@ python scripts/research/audit_reference_expansion_boundaries.py --bundle runs/re
 
 [掩码文件元数据审计](../research/outputs/synthetic_utility_screen_v1/mask_metadata_audit.json)保存固定revision的目录路径、响应哈希与网络失败/恢复记录；只检查文件名对应，不代表内容、尺寸或掩码正确。作者旧仓库已迁至[AMCO-UniPD/MIRAGE](https://github.com/AMCO-UniPD/MIRAGE)。当前`binarize_heatmaps.py`的`collect_samples`从生成数据目录`masks_modify_total`读取GT；`calibrate_thresholds`按object/prompt计算GT最佳F1阈值均值，无GT时回退Otsu。**代码路径不是已发布掩码的生产回执，也不是使用真实测试异常标签的证据。** 具体发布流程、辅助标注预算、dataset许可仍UNVERIFIED。未下载图像payload或启动模型，不将文件名配对写成数据资格全部通过。
 
+**持续选题筛查（2026-11-01）：** 用户授权持续查找并先验证，直到有证据支撑的候选；目标尚未达成，不将检索无同名论文视为创新成立。下一候选暂收窄为“正常扰动与真实缺陷的跨深度匹配变化是否具有可迁移的区别”，仅为OUR_HYPOTHESIS。E1/E4提供真实漏检及正常热点入口，但不证明跨深度机制。先做原始来源排重与资产资格，再冻结无GT选择信号；比较各单层、等权/最大融合、拼接特征近邻和正常拟合联合统计，避免将普通多层融合改名。若只得到浅层更好、调阈值效果或toy区分，不晋级。
+
+本轮已排除宽泛“全局运输分配补足patch近邻”作为新方向：[UniVAD v2](https://arxiv.org/abs/2606.29714v1)，2026-06-29，摘要已直接描述OTRM及自适应检索/关系融合，尚未全文复现。跨层方向同样不得宣称首次保留早期缺陷线索：DCP-SFR（CVPR2026正式摘要，当前正文访问403）已直接覆盖cue fading及早期增强；[UniADet官方README](https://github.com/gaobb/UniADet)已描述分层cls/seg权重，当前README注明源码/权重待接收后公开；[HKT](https://pmc.ncbi.nlm.nih.gov/articles/PMC12027715/)已覆盖跨层知识迁移。以上证据支持排除宽泛命题，不自动否定尚未定义的所有跨层机制。
+
+资产检查：`run_locality_intervention.py`的encode保存3/6/9/12层中心向量，但全图四层张量仅用于临时parity，未写入npz；该批128输入是8个正常源图及人工stripe/checker/context编辑，不能当真实缺陷验证。旧late2/isolated实验保持停止，不重启。下一步需核查真实FP/FN的现有多层资产及DCP-SFR/UniADet完整协议；若资产不足，先冻结有上限的提取矩阵与正常对照，不能将重新推理说成缓存复算。当前未新增forward/训练，候选未获得实验支持。
+
 ### 3.6 历史首轮问题：裁块机制
 
 **RQ1：few-shot 工业异常检测中，局部裁块的检出收益来自更多空间细节、改变的匹配上下文/坐标，还是分数读出与校准？为什么这些收益在位移后可能伴随误报和边缘定位损失？**
