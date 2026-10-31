@@ -282,6 +282,24 @@ S与完整多视图/单边项的重构误差最大1.33e-15，逐项排序完全�
 
 **换方向边界：** 不再将“限制参考混用/空间一致性”作为候选方法扩参。[CPR v1摘要](https://arxiv.org/abs/2308.06748)已明确先选全局相似参考、再在相似几何位置检索patch；本轮仅核读该摘要，不冒称全文审读或完全等价。后续回到真实错误表，优先筛选在所有单参考下也缺乏缺陷证据的漏检，区分输入/表征证据不足与阈值问题；这是更换问题入口，尚不是新方法、已验证的新颖方向或CVPR GO。不能借此重启已停止的crop/locality实验。课程仍保持少量正常参考、image+pixel输出及正常校准；本轮仅提供受控失败分析，未改报告、未完成新方法指标矩阵。
 
+**所有单参考仍漏检的检查（2026-10-30）：** [协议](../research/outputs/reference_persistent_miss_v1/protocol.json)在`1e493b5`冻结，复用710条记录/510原图，所有正常图一起检查。图像持续漏检定义为**max**单参考top10 mean≤原τK；局部持续漏检定义为max单参考GT峰值≤原ηK。这与上一轮min单参考（最佳正常解释）的不报警不同。[结果](../research/outputs/reference_persistent_miss_v1/summary.json)及[9940条逐参考表](../research/outputs/reference_persistent_miss_v1/per_reference.csv)公开全部条件，无新forward、训练或阈值拟合。
+
+| 诊断 | K4 | K8 |
+|---|---:|---:|
+| 所有单参考都不报警的异常 / 400记录 | 1 | 0 |
+| 至少一个单参考报警的正常 / 310记录 | 254 | 303 |
+| 所有单参考均不命中GT的异常记录 / 不同原图 | 51 / 41 | 28 / 20 |
+| 上述局部漏检中，最有利参考的GT峰值可超过95%正常全图峰值 | 0 | 0 |
+| 降至GT峰值刚下方时，最有利参考的正常地图报警比例：最小 / 中位 | 10% / 54% | 22% / 94.17% |
+
+唯一图像持续漏检为cashew/Anomaly/063、s29、K4：即便事后选最有利参考，图像降阈值仍需30%正常报警（原union需50%）；GT峰值降阈值需44%正常地图报警。其GT峰值超过同图99.9985%的非GT像素，1个GT支持token仍被foreground保留。因此不应把它写成“表征完全没有响应”。图内峰值也可能来自平滑或正常变化，不能反向证明缺陷语义已被编码。[全部局部漏检明细](../research/outputs/reference_persistent_miss_v1/local_miss_diagnosis.json)无GT支持被全部foreground去除的案例；两K均各1条部分去除，未排除局部过滤和平滑效应。
+
+正常成本以同class/seed/reference的正常图为对照，正常query排除自身；对等值使用≥，对应阈值刚低于目标值。5%只是事前描述性旗标，未据此拟合或部署阈值。GT区域峰值对正常全图峰值是保守、面积不匹配的检查；事后选最有利参考有选择乐观性；这些限制禁止将本轮解释为“所有合法局部阈值均不可能有效”。连续分数与位置证据可查，但仅凭距离不能识别backbone是否丢失了缺陷信息。
+
+**结论：当前距离读出存在正常/异常重叠；未建立纯阈值修复，也未证明表征失效。** 广泛的“所有参考都看不见”的图像级前提不成立；max参考报警会同时放大正常误报，不作为方法。停止沿这个前提扩展筛参或降低阈值，转入新问题筛选；尚未选定下一条有依据的新方法，不把换名称视为换方向。[阈值认证近邻v1摘要](https://arxiv.org/abs/2610.00236)已有few-shot正常证据量与可靠性边界研究，泛泛重新校准不足以构成新颖性。
+
+[另实现审核](../research/outputs/reference_persistent_miss_v1/independent_audit.json)核对原数组分数、地图、GT统计与全部正常成本；同agent独立代码路径，共享数值库，非人工验收。native GT支持计数未另实现复核，不能作为主因定论。[决策回执](../research/outputs/reference_persistent_miss_v1/decision.json)绑定解释边界。复现：`scripts/research/probe_persistent_reference_misses.py --bundle FULL_BUNDLE --protocol PROTOCOL --out NEW_DIR`；审核：`scripts/research/audit_persistent_reference_misses.py --bundle FULL_BUNDLE --results RESULTS --output NEW_FILE`。完整bundle需原NPZ相对目录；服务器运行证据保留于`/data/disk1/home/kgliang033/runs/reference_persistent_miss_v1_20261030`。课程报告保持不变，本轮是受控失败诊断，不能替代正式方法与指标矩阵。
+
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
 ```sh
