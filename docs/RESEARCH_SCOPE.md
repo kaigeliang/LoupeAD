@@ -348,6 +348,12 @@ S与完整多视图/单边项的重构误差最大1.33e-15，逐项排序完全�
 
 这填补了“旧表是否出现排序变化”的缺口：答案是有少量、主要同模型配置之间的变化。尚未建立跨数据稳定结论或新颖性；不晋级候选A。严格标签单因素实验需要固定同一地图采样网格、原生组件身份及面积权重，将组件丢失与地图插值分别干预，并对正常图记录对应采样效应；当前保存聚合表不能完成该识别，未假称已完成。复现入口：`scripts/research/audit_component_ranking.py --root REPO --out NEW_FILE`，零模型forward。
 
+**合成异常效用选择资格筛查（2026-10-31）：** [回执](../research/outputs/synthetic_utility_screen_v1/qualification.json)记录公开数据及直接近邻。找到[visualanom/mirage_mvtec_visa](https://huggingface.co/datasets/visualanom/mirage_mvtec_visa)，API返回公开、非gated及revision `36ae5cd6f868c81c960b29ffc2e753b30d03901a`；页面没有dataset card，README请求404。作者关联、许可、源正常图ID与生成器身份仍未核实；不将网页27k行当27k配对样本。完整数据未下载，第二次元数据读取SSL失败，未声称保存原始API快照。
+
+[EAP v1 §5.2/局限](https://arxiv.org/html/2405.13699)已有辅助异常质量排序、训练选样和prompt选择；[QARAD](https://ojs.aaai.org/index.php/AAAI/article/view/38592)已有图文质量加权；[SWSA v3](https://arxiv.org/abs/2310.10461)已有合成验证选模型。因此上一轮泛称“选有用合成缺陷”并非新空白。EAP报告Tile真实异常落入低密度区而被低估，支持进一步考察“质量筛选会否误删稀有但有用缺陷”，但作者已指出该局限；问题存在不等于解决方案新颖。跨生成器迁移仍只是待证假设，不能以未读到实验断言其无人研究。
+
+**当前不进入训练。** 若继续，先绑定许可、source-normal、mask和generator，源图按组分离并核查与正常校准/测试的重叠；无法追溯时不得简称纯K-shot或声称无泄漏。最小对照需random、全部样本、QARAD式质量、EAP及简单多样性；同训练步数、正常源图数和合成数分别控制。真实目标异常只在封存后评价，不能选比例/阈值；跨生成器与缺陷类型分层尚未有合格数据，预算和执行协议未冻结。课程允许有依据的合成监督改进，但须披露辅助监督并保留正式image/pixel矩阵。状态为QUALIFICATION_INCOMPLETE，不是方法失败或CVPR GO。
+
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
 ```sh
