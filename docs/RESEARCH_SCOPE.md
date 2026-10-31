@@ -99,6 +99,15 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**缺陷类型事后诊断（2026-11-01，OUR_EXPERIMENT / PATH_JOIN_VERIFIED）：** [回执与全部分组](../research/outputs/defect_type_diagnosis_v1/receipt.json)把原六类600异常、360正常的六个既有配置（template、AE、AC、AD-K4三seed）按路径对齐到MultiADS作者[VisA_Extended](https://huggingface.co/datasets/zhKingg/VisA_Extended)的逐类型mask文件名。HF revision为`28b429e670d569c1e13690681fe7b3de6a88d9c7`；只读取ZIP末尾与1,700,439字节中央目录，未下载1.91GB全包。此前GitHub `meta.json`实际全部`specie_name`为空，不能作为类型来源；此修正记入回执。目录有1,200异常图身份及1,389类型mask，六类600图均能连接，其中90图含多类型。
+
+原28张共同FN和66张AD三seed持续FN复现；28张共同FN分散于18个类别×类型组合，尚不支持统一类型盲点。全部类型及组合、零漏检组和分母保留在`type_groups.csv`，多类型组重叠，不做独立样本推断。具体对照：cashew单一holes共20图，AD三seed持续FN14；AE/AC各FN2/4。但原生39组件的any-hit，AE仅9组件/7图，AC28组件/17图，AD三seed分别5/3/5组件及5/3/5图。故AE的18张图像报警不能称为18张缺陷被定位。该类50正常图FP分别AE3、AC1、AD1/1/2；六类360正常合计template10、AE17、AC20、AD24/23/25。原阈值不变，不据类型调参。
+
+[审核](../research/outputs/defect_type_diagnosis_v1/audit.json)808项分组复算通过；36张可用cashew源图CRC32+字节数与ZIP目录一致。边界：未完成600图内容身份、逐类型mask语义/像素QA；组件表是原始二值GT组件，混合类型图不能逐类型归因；所有图均为development。本文只做图像级类型关联诊断，不把文件名当作新的独立人工标注验收。**没有CVPR候选GO；不据本轮重启通用融合或训练type-aware adapter。** 下一步应优先检查差异是否能由现有像素证据与简单正常控制解释，并与MultiADS/DAPO等已有类型监督工作排重，再决定是否有新机制可检验。
+
+复现：按回执固定revision与HTTP Range取得ZIP中央目录，再运行`python3 scripts/research/audit_defect_types.py --root REPO --directory DIRECTORY_BYTES --out NEW_OUTPUT`（NEW_OUTPUT预置本轮`protocol.json`）。产出全部类型组合图像与组件统计，零新增forward、GPU或阈值拟合。原始预测、地图及冻结负结果不改写。
+
+
 **2026-10-30：空间重建完成；存在局部证据损失，但尚不足以立项新方法。** 用户授权后按[冻结协议](../research/outputs/reference_expansion_attribution_v1/protocol.json)重建全部125条翻转（102原图）：21 TP→FN、78 FN→TP、12 FP→TN、14 TN→FP。102query＋142reference×8旋转＋3个保留normal对照，共1241forward、共享RTX A6000耗时115.45秒；峰值torch allocated约0.404GiB，数组约1.968GiB。无训练、无新阈值拟合；保留原100-normal阈值。327份输入及原实现/权重哈希通过，3份保留旧feature的最大误差为0，250个历史image score误差为0，判断、keep比例与像素阳性数全部一致。[运行bundle](../research/outputs/reference_expansion_attribution_v1/case_bundle.json)保存身份、比较及每份数组SHA；[分析汇总](../research/outputs/reference_expansion_attribution_v1/analysis/summary.json)与[逐例表](../research/outputs/reference_expansion_attribution_v1/analysis/case_metrics.csv)可复核。
 
 原250份地图及逐元素keep已经在此前清理中删除，因此这些核对**不证明旧map的逐像素身份**。本轮GT区域结果来自忠实重建；native GT按面积投到32×32用于连续响应记账，448 nearest GT用于原像素评价。面积加权不是token纯度或缺陷的因果贡献；`any-hit`只要求至少一个GT像素过阈值。根端看过固定规则选取的12例图册；这属于模型视觉检查，不是独立人工验收。
