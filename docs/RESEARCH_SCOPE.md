@@ -354,6 +354,12 @@ S与完整多视图/单边项的重构误差最大1.33e-15，逐项排序完全�
 
 **当前不进入训练。** 若继续，先绑定许可、source-normal、mask和generator，源图按组分离并核查与正常校准/测试的重叠；无法追溯时不得简称纯K-shot或声称无泄漏。最小对照需random、全部样本、QARAD式质量、EAP及简单多样性；同训练步数、正常源图数和合成数分别控制。真实目标异常只在封存后评价，不能选比例/阈值；跨生成器与缺陷类型分层尚未有合格数据，预算和执行协议未冻结。课程允许有依据的合成监督改进，但须披露辅助监督并保留正式image/pixel矩阵。状态为QUALIFICATION_INCOMPLETE，不是方法失败或CVPR GO。
 
+**合成数据溯源与近邻协议补查（2026-10-31）：** [源图交叉核对](../research/outputs/synthetic_utility_screen_v1/source_overlap.json)成功读取固定revision的6000条VisA生成日志（12类各500，3416不同源路径），保存CSV SHA。六类3000记录中1877来自课程train、340来自validation、521来自calibration、262来自test；后两项分别285/157不同正常源图。此为路径身份核对，未验证图像payload或mask；references为嵌套字典，未在本轮简单list角色统计中审计。**不得将全量合成池直接加入既有训练并继续称测试/校准独立。** 后续须源图整组排除，K-shot预算按源图而非合成图计；1877也不是自动合格K-shot训练池。
+
+[MIRAGE v1](https://arxiv.org/html/2603.13507)脚注2已确认作者链接至该HF仓库，作者关联由UNVERIFIED推进为VERIFIED。论文指定Gemini2.5FlashImage，但CSV无逐条generator列；无法据此构造跨生成器测试。dataset-specific许可仍未确认，论文CC-BY不自动等于数据许可。CLIP选择CSV读取SSL失败保留在[探测记录](../research/outputs/synthetic_utility_screen_v1/tracking_probe.json)。未下载完整图像数据、未付费生成。
+
+[协议对照](../research/outputs/synthetic_utility_screen_v1/protocol_comparison.json)：EAP v1 §5.1主质量评价将真实异常按10%训练、40%辅助、50%测试分配，不能当无目标异常标签方法的同条件基线；正式TMLR PDF遇访问验证，本轮明确仅读v1。QARAD v1 §3.3/4.1/4.4用每张正常图6个MaPhC2F mask、Qwen2.5VL32B提示、Infinity8B编辑、RealNet训练；软权重保留多样性已是其设计，不是我们的新差异。MIRAGE §5.3已有全量与CLIP过滤训练比较。因此当前合理收窄为**源图预算受控、目标异常零标签的合成选样验证**；稀有有用缺陷保护仍需实证，既未被否定，也未获CVPR准入。先补合法数据清单与排除清单，再冻结预算；不跑受污染矩阵。
+
 复算身份控制时使用下列命令，输出必须为新目录；[旋转几何回归测试](../tests/test_reference_rotation_geometry.py)不读取真实图像或运行模型：
 
 ```sh
