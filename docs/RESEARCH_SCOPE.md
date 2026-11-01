@@ -123,6 +123,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **内部边缘经典对照：固定配方STOP。** [协议](../research/outputs/crossworktree_direction_audit_v1/chip_internal_edge_protocol.json)在运行前冻结；同42chip+200正常，448灰度Sobel与sigma2结构张量小特征值，固定前景腐蚀7×7支持，图像分数取支持内最大值，GT不参与评分。[CPU结果](../research/outputs/crossworktree_direction_audit_v1/chip_internal_edge_result.json)8.52秒：正常重叠≤10%的缺陷，梯度11/42（9+2）、结构张量15/42（12+3），均未达超过21/42的门槛。[84排名及源码协议哈希核验](../research/outputs/crossworktree_direction_audit_v1/chip_internal_edge_audit.json)误差0；非独立像素重跑。停止固定配方，不扫尺度；不能据此否定所有内部边缘表征。该筛查仅development经验排名，非校准部署FPR或新方法。下一候选未选定，持续筛选保留ACTIVE。
 
+**下一候选资格：melt可见连接，尚未准入。** [证据与先例核查](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_qualification.json)：17个single-melt全配置no-alert/no-GT-hit病例；原panel中pcb1/025疑似焊点相连，不能把melt一概解释为颜色变化或证明电连接，pcb2/010混合bent/melt不作单类型证据。原始RGB/GT哈希核查及3页诊断图在服务器完成，回传SSH banner超时，全部17图视觉复核未完成。2026连通域+局部分水岭原论文方法已读，2021 normal-only beta-VAE摘要已读；普通焊桥检测/正常学习不新。下一步先读取现有图，再核查正常对照和无GT定位可行性；尚无检测协议、性能结果或CVPR创新GO。
+
+
 
 
 **无GT区域生成资格（2026-11-01，固定规则停止）：** [协议](../research/outputs/crossworktree_direction_audit_v1/region_support_protocol.json)/源码先冻结`6855b98`，只在K4正常参考上做固定SLIC（请求64区域、compactness10、sigma1），与8×8网格经同一历史warp比较；不拟合检测分数。[结果](../research/outputs/crossworktree_direction_audit_v1/region_support_result.json)覆盖全部20缺失与101正常支持控制；SLIC平均oracle最佳IoU0.18663对网格0.15427，但仅5/20病例胜出，未达预设多数门槛，**停止此规则，不扫分割参数**。实际SLIC51–54区域而网格64，不能称严格等数量或纯语义因果对照。050区域IoU0.709，但此前GT精确局部仍17/43正常重叠，不能把困难全归因于区域不准；未在SLIC区域计算检测分数。[审核](../research/outputs/crossworktree_direction_audit_v1/region_support_audit.json)复算40IoU/precision/recall；正常控制仅报告支持可用性（最大未覆盖5.20%），不是FPR。另核查[ComAD §3.1–3.2/5.5](https://arxiv.org/html/2305.08509)已采用分量概率图处理聚类不确定性、按正常面积稳定性选择二值区域，不能把“软区域＋稳定性”称新；作者亦明确缺失部件预期位置定位困难。本轮零encoder/GPU，无方法GO。下一筛查须针对对应局部内正常/缺失重叠的具体原因，或转向不同失败家族，不能继续泛化分割改进包装。
