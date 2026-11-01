@@ -1,0 +1,18 @@
+{
+  "status": "FROZEN_BEFORE_RUN_DIAGNOSTIC_CONTROL",
+  "base_protocol_sha256": "cfbe9989b70f833477dcc8c50d58cee8476a449f5ea495e057b5db36a48cd119",
+  "base_script_sha256": "2b9918a95e0bdfee546297c810f2403ccc9b9f000bc27647731fa9f33ac3a1e3",
+  "cases": "same20 missing and101normal; same-reference comparators unchanged",
+  "controls": [
+    "global maximum residual on all448x448 pixels, compared with same matched normal images",
+    "roll each GT or already transported normal ROI by224 pixels on both axes, then maximum residual; same area but intentionally wrong location"
+  ],
+  "primary_question": "Does GT-local maximum improve matched normal rank beyond changing top1percent aggregation to max?",
+  "interpretation": "Posthoc GT-only diagnostic. Fixed roll is a negative spatial control, not exchangeable randomization or deployable method. No significance test or parameter selection. Preserve prior result.",
+  "budget": {
+    "wall_seconds": 600,
+    "cpu_threads": 4,
+    "map_reconstructions": 121,
+    "new_forward": 0
+  }
+}
