@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**holes完整类型组的经典信号检查（2026-11-01）：** [固定协议](../research/outputs/crossworktree_direction_audit_v1/holes_signal_protocol.json)及[逐图结果](../research/outputs/crossworktree_direction_audit_v1/holes_signal_result.json)覆盖20张单一holes异常和50正常，从公开VisA本地原包读取并记录70图SHA。全20异常与首20正常缩图已MODEL_VISUALLY_REVIEWED，共同外观更接近细小暗斑，非穿孔真值。固定前景内15×15黑帽/top1%读出imageAUROC0.895，同区域纯暗度0.273；1000异常正常配对复算一致。同图旧29配置分数另表保留：AE0.986、AC0.994，均高于黑帽；AD common K4三seed为0.792/0.847/0.745。此为类型选择后的development经典信号诊断，未评价定位或正常校准操作点，不能称新增方法收益、表征缺失或拓扑机制成立。下一步应先检查暗斑证据是否落在真实GT及其正常误报代价，再决定有无值得研究的剩余问题；不扫形态学参数。
+
 **输入拓扑资格筛查（2026-11-01）：** [近邻与视觉范围](../research/outputs/crossworktree_direction_audit_v1/topology_qualification.json)区分原图物体拓扑与异常热图拓扑。TopoTTA v1已有热图cubical persistence及测试时分类器；工业点云孔洞定位亦有2024先例。VisA `holes`是语义类型，不能直接解释为轮廓孔洞。缓存仅命中所请求异常中的cashew066，连同6正常制成小图审看：不能确认穿孔或拓扑改变。此为7图MODEL_VISUALLY_REVIEWED，非全组或3D真值。未运行新前向或检出评价，输入拓扑仍为未证实假设，不以名称差异晋级；若继续须先证明超出普通灰度/形态学的互补证据。
 
 **正常代理选型资格（2026-11-01）：** [缓存资格及尺度反例](../research/outputs/crossworktree_direction_audit_v1/selection_qualification.json)核验8064条分数、4类×3seed×12臂：逐组共享16 fit、16 cal、24 query且路径不交叉。fit已用于拟合；cal已用于定阈值；query历史暴露，不能直接宣称独立选型验证。144个臂均可经正比例改单位成为正常分数方差最小者，而排序和相应阈值判断不变，故原始正常紧致度不具选型资格。SWSA v3已直接覆盖正常支持生成合成异常来选择检测器/CLIP提示；此轮只读摘要、引言与相关工作。未计算代理相关性、未提出选择器或运行新前向；通用正常紧致度/合成选型不作为新方向晋级。继续寻找有独立机制和正常选择/校准分离方案的候选。
