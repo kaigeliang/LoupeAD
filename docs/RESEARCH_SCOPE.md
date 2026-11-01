@@ -99,6 +99,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**预期位置局部证据诊断（2026-11-01，机制线索而非方法GO）：** [协议](../research/outputs/crossworktree_direction_audit_v1/expected_location_protocol.json)和`scripts/research/probe_expected_location.py`先冻结于`1bde9d5`；固定pcb3全部20张missing及101正常，复用历史参考身份/warp，不重拟合ECC、不调阈值。每例GT通过同参考坐标变换传至13–43正常图，仅诊断局部残差最大值；对照使用同一正常子集的原整图分数。[结果](../research/outputs/crossworktree_direction_audit_v1/expected_location_result.json)7.08秒CPU、121地图、零encoder，原分数最大误差0，20/20满足区域面积保留与样本数资格。[保存记录审核](../research/outputs/crossworktree_direction_audit_v1/expected_location_audit.json)复核40排序和全部657对应关系（仅101独立正常原图），最小面积比0.99275。局部/整图平均正常重叠成本0.09355/0.29356，10改善/4恶化/6相同；050仍有17/43正常局部峰不低于缺陷峰，不能称已解决该难例。GT定位暴露部分证据，**不代表GT-free方法、校准FPR或新颖性**；局部搜索多重比较代价尚未计入。下一关为正常参考自动形成的部件区域能否保留收益，先排除与既有固定区域scan、UniVAD的重复，不重启旧固定方案。
+
+
 **PCB配准强简单对照重放（2026-11-01）：** [8份历史detail/802图配对核查](../research/outputs/crossworktree_direction_audit_v1/pcb_registration_replay.json)全部匹配compact SHA，1604报警重放、802参考身份一致。既有RGB模板ECC相对noalign，在92张带missing标签图上报警21→48、any-GT-hit4→31，同时正常FP16→22/402；混合标签的any-hit不能归于缺失部件。pcb3缺失组平均正常排序成本反而0.1772→0.3104（20图中8变差/9改善/3相同），故收益非一致；所有802次ECC无异常退出也不能证明语义对齐。050成本0.4752→0.6832。仅两图原始SHA核验与历史warp可视化显示板体大致对齐，未见明显整体错位，不能宣称配准错误导致漏检。本地重算0363差5.19e-6未过1e-6原容差，保留失败；原服务器cv2 4.10/numpy1.26.4/scipy1.14.1下两图分数误差均0，050 GT峰0.27755仍低于原像素阈值0.47164。零encoder/GPU，没有新方法GO。下一项须区分局部正常外观变化与缺失区域证据；不靠“ECC成功”或均值收益直接扩跑新配准模型。
 
 
