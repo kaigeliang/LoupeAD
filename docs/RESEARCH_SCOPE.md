@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**I-BADAS推理前内容资格（2026-11-01）：发现一组冲突重复及训练元数据宽高错误。** [资产审核](../research/outputs/crossworktree_direction_audit_v1/ibadas_asset_audit.json)固定原revision，读取24个RGB目录完整清单：2799文件、2798个encoded-content身份，没有训练/test相同内容哈希；不等于排除重编码/近重复或同实物泄漏。`test/000001/anomaly/rgb/00023.png`与`00237.png`的HF LFS SHA均为`a9bc2236f63132a8b08aff83db2b5a9e605e4a69a3b9869301d568e97a82cf89`，实际下载逐字节与decoded RGB也相同，却分别标为empty_dirty与non_empty，且区域标注不同。六模型unmasked两级分数均逐项相同；六模型masked均不同，其中AnomalyDINO masked由nuisance变residual。**这不能单独证明标签泄漏，但说明masked输入/预处理来源必须核实，不能仅按RGB路径把它当同条件证据。** 本轮不裁定哪个标签正确，不重算/改判已冻结旧统计；未来选样先隔离两个冲突路径，保留原因及原始分母。
+
+12个训练scene/task首路径PNG实际下载解码、核LFS SHA并MODEL_VISUALLY_REVIEWED：三个RealSense task2样本均实际640×480，而各自COCO记为1224×1024。元数据疑似跨相机分辨率差异在这三个样本上被否定，不能据错误元数据解释模型表现；也不外推全部文件都错误。图像抽查仍显示姿态、物体尺度与背景同时变化，因此clean→dirty参考替换只能先作参考组成效用检查，需要clean→另一clean参考控制，不能声称是纯污渍因果干预。两个`meta_task*.json`与全部1439测试COCO标签连接一致，596图按任务改变正常/异常标签；这是真实任务定义，不等于上面的同任务内容矛盾。
+
+[一致性检查](../research/outputs/crossworktree_direction_audit_v1/ibadas_asset_verification.json)固定脚本/结果SHA。复现`python3 scripts/research/audit_ibadas_assets.py --root cache/ibadas_qualification/REV --out NEW_OUTPUT.json`；新增inventory/spotcheck/任务meta单独存ignored cache，不改旧manifest。根目录、README及checkpoint目录未给出AnomalyDINO原始地图或运行实现，未证明全仓库绝对不存在。远端旧DINOv2权重与加载器文件仍在，只核了存在/大小和读取源码，不称模型已资格通过或已运行。下一小基线应独立冻结实际PNG几何、同K参考/正常校准、clean-clean控制和GT仅评价边界；未启动新forward/GPU。该局部数据问题不阻塞总选题目标，也不把元数据修正当研究贡献。
+
+
 **I-BADAS共存假设首次反证检查（2026-11-01）：没有建立“污渍共存降低检出”的统一关联。** [预先固定分层](../research/outputs/crossworktree_direction_audit_v1/ibadas_cooccurrence_protocol.json)以AnomalyDINO masked为主，保留全部12个RGB配置；按六scene（容器/相机组合）×最大残留物COCO实例面积占图比例四档（≤1%、1–5%、5–20%、>20%）分层。这是最大标注实例面积、不是总异常面积/像素union。原输入SHA核验，全部426 residual图均有相应标注。[完整结果](../research/outputs/crossworktree_direction_audit_v1/ibadas_cooccurrence_result.json)：主配置residual-only为32/61（52.46%），co-occurring为293/365（80.27%）；仅7/24格两组皆有样本，覆盖52/61和204/365，按格总人数加权的共存减单独recall为+5.18pp。格差异−20.45至+68.75pp，不得挑格或把没有对应支持的图消失在结论中。其余配置共存差异方向不统一，全部保留。nuisance-only误报仍125/472、clean误报2/258。此关联不证明污渍帮助检测，也不证明抑制污渍安全：姿态/实例/材质/缺陷类型未控制，重复实物未知，不做独立样本显著性结论。
 
 [输出审核](../research/outputs/crossworktree_direction_audit_v1/ibadas_cooccurrence_audit.json)重聚合5112条case记录、288格及12个TP总数，全部对齐前轮公开预测；不是独立源码/模型复现。主假设未获得预期的关联支持；暂不训练“抗共存干扰”网络，也不把+5.18pp翻转包装成新方法收益。另一个可能解释是模型利用了不该报警的污渍，但目前仍为假设，需要原始同run地图或干预证明。
