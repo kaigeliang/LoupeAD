@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**新辅助数据入口（2026-11-02，资格审核中）：** [PCB-IND记录](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_qualification.json)已核实[Zenodo正式API](https://zenodo.org/api/records/19723114)与CC-BY-4.0声明，101,336,845字节包正在下载，尚未完成MD5及内容核验。[论文Methods/Data Records](https://www.nature.com/articles/s41597-026-07684-4)描述人工确认的AOI困难正常及批次文件名；[官方GitHub README](https://github.com/gnmtdt/PCB-IND)类别表与论文/Zenodo不一致，不能混用。候选问题是正常结构边界与缺陷的混淆，只有数据入口而非新方法。先核对空标注、批次隔离、固定审图；裸板框标注不能替代VisA装配板像素评估。通用hard-negative训练已有先例，不重启旧损失/中心化STOP；不声称物理前后配对。零GPU。
+
 **配对地图分解与路线边界（2026-11-02）：** `1827088`冻结CPU分析，重读原始/旋转缓存和固定模型并校验SHA，200图无新增前向。[结果](../research/outputs/crossworktree_direction_audit_v1/pcb1_pose_map_decomposition_result.json)：将旋转地图逆转对齐后，差图常数分量能量占比中位数正常.2270、异常.1062；仅6/100正常、2/100异常超过.5。对齐地图Spearman中位数.3330/.4296，Pearson .5173/.7103。200图正交能量恒等式复核误差<1e-12。故拒绝“主要为统一分数偏移”的解释；定位AP相近不代表逐像素地图不变。不能由此复活旧image-centering STOP，也不能将监督探针的方向敏感性直接归到原normal-only AD。
 
 本轮新查[Rotation-Robust Anomaly Detection Based on Inverse Projection Error](https://www.jstage.jst.go.jp/article/jjspe/91/5/91_597/_article/-char/en)（2025，官方摘要）：normal-only PCA子空间重建残差已用于旋转鲁棒异常检测；未核查完整实验或实现，不等同我们的配对诊断，但阻止把泛化的正常姿态子空间方案称为新颖。[Unsupervised pose-agnostic visual anomaly detection in realistic industrial scenes](https://journals.sagepub.com/doi/full/10.1177/10692509261425164)（2026，摘要/§1–3.1）：已有SplatPose+整合、合成LEGO复杂背景与姿态设置，假设均匀照明；其3D多视图预算不等于课程K-shot单图设置，资源下载资格未核查。本条线目前只支持诊断问题，不支持方法GO；关闭统一偏移解释与泛化姿态去除提案，不追加旋转/骨干/阈值搜索。后续候选需来自其他真实失败机制，并先核查公共数据与最近直接先例。
