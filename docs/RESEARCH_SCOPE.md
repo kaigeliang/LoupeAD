@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**未归属像素与命名处理资格（2026-11-02）：** [原生几何/固定五图审阅](../research/outputs/crossworktree_direction_audit_v1/conditional_type_missing_geometry.json)逐图重新核原mask SHA及旧缺失像素数。3187缺失像素中，距原GT外边界≤1/2/5像素为745/1264/1969；距类型并集≤5像素2788。故不能全部归因于一像素边缘。上一结果缺失比例>1%的五图全审阅：capsules056/057有原缺陷区域内部界面窄条，pipe_fryum045有裂口附近分叉；仅看每图最大遗漏连通区，不冒称全区域人工标注。
+
+后续条件评价可将`原GT减类型并集`显式置为类型归属未知，不作为目标类型负样本、不按邻近像素补标签；原全缺陷GT与90图队列保持。需在新协议披露忽略面积/覆盖率，尚未运行指标。MultiADS v1 Table13列Leak/Holes，可为新协议采用`capsules leak_mask→leak`、`cashew hole→holes`提供名称依据；这是显式规范化，不改作者文件或历史结果。目前数据可支持带未知区域的类型选择诊断，尚无模型增益/新颖性证据。下一门槛核查MultiADS源监督、权重与多通道输出，先建立普通通道筛选强对照，不直接训练新方法。
+
 **逐类型mask内容核查（2026-11-02）：可用但非完整划分。** [内容回执](../research/outputs/crossworktree_direction_audit_v1/conditional_type_mask_content.json)从固定HF版本读取1,514,169字节连续ZIP区段，依据既有中央目录解压并CRC核验全部1389份类型mask；不是全包SHA验证。90混合图的184份mask均非空、同图尺寸一致，无完全相同的类型对，每个类型都有独有像素。21图有类型间交叠，最大两两IoU约1.004%；不能假定标签互斥。capsules046的原文件确为`leak_mask.png`，语义别名尚未合并。
 
 [原始VisA tar逐图并集核查](../research/outputs/crossworktree_direction_audit_v1/conditional_type_union_audit.json)：49/90逐像素一致，41图有合计3187个原GT阳性像素未被类型mask覆盖，无新增GT外像素；5图缺失超过原GT面积1%，最严重pipe_fryum045为879/16148=5.44%。本轮记录每张原mask SHA，未重哈希整tar或核RGB身份，不将未归属像素擅自分配给某类型，也不把它们直接改成正常负样本。此差异尚未定位为边缘标注误差或漏类型，需要叠图核查。原90图全部保留，不挑49张替代冻结队列；训练/指令评价尚未启动，数据资格不等于方法GO。
