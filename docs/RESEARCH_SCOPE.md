@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**跨数据集学习对照已具可运行接口（2026-11-02，尚非效果验证）。** [资格记录](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)：AdaptCLIP现有凭据HEAD返回403/GatedRepo，未接受新条款；改用APRIL-GAN官方`f13b8a6`的MVTec权重，12,597,583字节与Git blob一致，CLIP主干SHA已核对。先冻结`c976ab6`的[两正常图协议](../research/outputs/crossworktree_direction_audit_v1/april_gan_smoke_protocol.json)，[smoke](../research/outputs/crossworktree_direction_audit_v1/april_gan_smoke_result.json)4次forward、23.74秒、峰值2.68GB，重复误差0，保存地图SHA/形状/极值另行读回一致；结束仅原uvicorn占卡。此处逐层概率转FP32求和，官方直接原精度累加，因此只证明接口，不宣称逐值官方复现。其few-shot图像融合另含测试cohort minmax，后续须显式区分部署评分；不暗用测试分布归一化。APRIL是监督线性投影+文本锚，不冒称复杂非线性残差模型；下一步冻结完整正常/真实缺陷验证，尚无新方向GO。
+
 **学习型强对照资格及批次身份检查（2026-11-02）。** [资格回执](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)：InCTRL固定`2a08559`，官方Drive只返回trained_on_visa.zip，不准作未见VisA迁移；v2固定`a15449a`仅README/LICENSE。先冻结`e02f1b5`后执行[CPU轴身份检查](../research/outputs/crossworktree_direction_audit_v1/inctrl_batch_axes_result.json)：9组合、18索引计数另法复算，batch>1的层/shot轴reshape混合样本；batch1全通过。默认train16/test1，故不能据此声称默认测试失效；未运行作者模型/权重，未测真实性能。下一强对照AdaptCLIP官方代码有MVTec→VisA及图像/像素输出，HF固定`e9f5c06`但gated=auto，权重未取得；只作候选对照而非创新，仍需预算、样本身份及模型资格冻结。旧重复占用/部件匹配不重启，无新方法GO。
 
 **几何迁移宽泛候选停止（2026-11-02）。** [续查回执](../research/outputs/crossworktree_direction_audit_v1/geometry_transfer_source_screen.json)补读CMDIAD v3方法、RGB结果、跨模态不对称分析与限制：其问题已包括可迁移信息及幻觉几何失效，不能把上一轮的收窄措辞当作独立贡献。作者归因不是信息不可恢复的证明；我们也未复现。最终出版PDF仅取得引言文字，下载403，未视觉核图，不混用版本。尚未建立不同的干预或GT-free可靠性信号，故停止该宽泛候选，不为此启动训练/申请数据。注意力局部化已有本地停止版本，亦不改名重启；下一方向尚未选定，持续筛选目标保持。

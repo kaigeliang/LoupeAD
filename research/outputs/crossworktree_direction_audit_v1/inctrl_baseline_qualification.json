@@ -58,7 +58,41 @@
       "pq_context enabled in official shell",
       "518px and fourCLIP layers differ from original DINO448 baseline",
       "Second shell block comment says reverse direction but variables repeat mvtec->visa; use explicit manifest/config rather than invoking whole shell"
-    ]
+    ],
+    "access_check": {
+      "method": "Authenticated HTTP HEAD using existing local credential; credential not emitted",
+      "status": 403,
+      "provider_error": "GatedRepo",
+      "action": "No access terms accepted; use another public comparator."
+    }
   },
-  "next": "Qualify an actually accessible cross-dataset image+pixel comparator before interpreting small linear-probe failures as evidence against all learned residuals. No new CVPR candidate accepted."
+  "next": "Freeze real normal/abnormal diagnostic with source-isolated MVTec checkpoint, explicit scoring precision and normal-only operating point. Report source-model result separately from controlled modifications. Strong comparator execution is not new-direction GO.",
+  "april_gan": {
+    "status": "NORMAL_INTERFACE_SMOKE_PASS_NOT_DETECTION_RESULT",
+    "source": "https://github.com/xuhai-chen/VAND-APRIL-GAN",
+    "commit": "f13b8a634e04f9fde8fa03db125b25af5695d8e1",
+    "training_source": "README and official test shell label checkpoint MVTec-trained; full training provenance beyond author declaration unavailable",
+    "weight_path": "exps/pretrained/mvtec_pretrained.pth",
+    "bytes": 12597583,
+    "sha256": "534a2b9a8893d147d862f30777ff74e957d05a666f73e40250da05d768fe8f48",
+    "git_blob_sha1": "a057cec6c2ba5996baa0160a51e155908156813f",
+    "download_verified_against_git_blob": true,
+    "backbone_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "protocol": "april_gan_smoke_protocol.json",
+    "freeze_commit": "c976ab6",
+    "result": "april_gan_smoke_result.json",
+    "independent_checks": "Saved NPZ SHA, both shapes/finiteness/extrema read back and matched; no independent encoder replay. Post-run GPU contains original uvicorn only.",
+    "important_limits": [
+      "APRIL uses supervised linear projections with CLIP text anchors, not evidence for nonlinear residual learning",
+      "518-square bicubic versus original DINO448 differs; not a same-backbone ablation",
+      "Smoke casts per-layer probabilities to float32 before summing, unlike official original-dtype numpy sum; no bitwise official-parity claim",
+      "Few-shot official image fusion uses cohort min/max normalization; must not silently adopt this as per-image normal-only calibration",
+      "Smoke includes no anomaly or GT; does not show missed-defect recovery or new research contribution"
+    ],
+    "operational_log": [
+      "First rsync failed because parent did not exist; created dedicated directory and retried before inference.",
+      "No author training launched; no gate bypass or external contact."
+    ],
+    "remote_root": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102"
+  }
 }
