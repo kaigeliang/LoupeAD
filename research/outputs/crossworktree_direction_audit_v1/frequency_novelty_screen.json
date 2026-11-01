@@ -1,0 +1,34 @@
+{
+  "status": "GENERIC_DIRECTION_HAS_DIRECT_PRECEDENTS_NO_GO_AS_STATED",
+  "candidate": "Frequency or phase evidence gated by local semantics to separate normal microtexture from defects",
+  "local_motivation": "holes black-hat diagnostic establishes local dark-spot evidence plus normal interior texture false positives; does not establish frequency/phase separability",
+  "primary_sources": [
+    {
+      "url": "https://link.springer.com/article/10.1007/s44443-026-01084-9",
+      "title": "FreqPrompt-AD: Frequency-guided local semantic prompting for zero-shot industrial anomaly detection and segmentation",
+      "date": "2026-08-19",
+      "read_scope": "publisher abstract and introduction; search-visible section4.6 excerpt; no full method/code reproduction",
+      "author_claim": "Frozen VLM frequency residuals gate patch-text evidence, with local normal prototypes. Authors explicitly identify normal edge/texture false responses and excessive frequency weighting.",
+      "implication": "Generic semantic gating of high-frequency cues already directly covered. Reported performance not independently verified."
+    },
+    {
+      "url": "https://dr.ntu.edu.sg/server/api/core/bitstreams/adbd2520-01f3-4841-9c94-4ae57fc729d6/content",
+      "title": "Phase Fourier Reconstruction for Anomaly Detection on Metal Surface Using Salient Irregularity",
+      "read_scope": "institutional repository search excerpt of abstract only; direct PDF open failed due inaccessible redirected URL",
+      "author_claim": "Phase reconstruction suppresses regular structure after dark-image selection from varied illumination.",
+      "implication": "Phase irregularity is not new in inspection; its acquisition requirements differ from single RGB VisA."
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/abstract/document/10944206",
+      "title": "Single-Layer Distillation with Fourier Convolutions for Texture Anomaly Detection",
+      "read_scope": "publisher search abstract only",
+      "author_claim": "Fourier convolutions and frequency-aware artifact filtering for texture anomaly detection.",
+      "implication": "Generic frequency-enhanced texture anomaly detection is established; precise controlled overlap not yet assessed."
+    }
+  ],
+  "decision": "Do not implement generic frequency branch plus semantic gating as a fresh candidate. No claim all frequency-based research is exhausted. Any continuation needs a specific unsupported mechanism plus simple spatial-filter and direct-prior controls.",
+  "resources": {
+    "model_forwards": 0,
+    "gpu": false
+  }
+}
