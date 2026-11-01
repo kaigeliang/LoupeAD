@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**普通仿射强对照（2026-11-02）：正常控制通过，非方法GO。** [协议](../research/outputs/synthetic_utility_screen_v1/affine_control_protocol.json)/源码`82d95d6`先冻结：原15正常源图512bilinear、已知旋转2°/scale.98/平移(8,−6)，对照原15生成配对；统一ECC affine identity init/100次/eps1e−6/gauss5，不重试、无GT拟合。[CPU结果](../research/outputs/synthetic_utility_screen_v1/affine_control_result.json)30fits/4.84秒，13/15正常变换同时满足误差≤1px且中央448RGB MSE下降≥80%，超过12/15资格门槛；carpet ECC失败、leather误差3.60px及下降46.46%保留。合成grid/zipper误差下降85.98%/84.13%，不能当缺陷保护或检测收益。
+
+[保存warp复算](../research/outputs/synthetic_utility_screen_v1/affine_control_audit.json)58个MSE以float64另算通过，未独立重优化ECC；[两例视觉检查](../research/outputs/synthetic_utility_screen_v1/affine_control_visual_review.json)grid弯曲线仍可见、zipper轮廓更接近但中央变化仍可见，非像素/分数保护验证。该结果要求未来方法必须胜过普通仿射对照，不能把去除大范围变化本身当创新。下一步需核实实际缺陷残留的独立支持与新机制；不自动扩参/训练，持续目标ACTIVE。
+
 **对齐先例及真实边缘缺陷保护边界（2026-11-02）。** [核查记录](../research/outputs/synthetic_utility_screen_v1/alignment_prior_and_protection.json)补读IJCAI2025官方自动提取正文§3.1–3.3/4.2：双分支图像/掩码去噪与对齐正则、生成反馈辅助分割已存在；其训练用真实图像mask，区别于当前black-box合成后处理，但设定差异不自动构成创新。公式未解码、PDF仍未取得、未审图表或复现。另按字典序取真实zipper/fabric_border/000，图像与GT SHA均匹配课程manifest；已视觉确认两侧轮廓的布料破损被GT标注。因此不能仅按边界位置统一删除监督。此为保护反例，不是实际配准抹除率，也不是之前配对白边异或规则的误删实测。下一步需区分全局共同位移与局部破损并设正常变换控制；零训练，无研究GO。
 
 **生成附带边界变化的定量证据（2026-11-02，单例development）。** 先冻结`17bfe19`固定RGB各通道>240、逐行左右边界连通白区，source仅bilinear到生成尺寸。[zipper结果](../research/outputs/synthetic_utility_screen_v1/zipper_border_result.json)：发布mask45809像素，其中27411（59.84%）位于源/生成白边异或区域；中央半高同类重叠14143/29179。[另法行跨度复算](../research/outputs/synthetic_utility_screen_v1/zipper_border_audit.json)相同。此为边界代理，不是缺陷GT，不证明变化无害、不估计全库比例或下游监督损伤。
