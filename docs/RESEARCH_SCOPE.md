@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**局部重叠视觉归因与照明控制入口（2026-11-01）：** [固定视觉方案](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_protocol.json)源码`67534c3`，选050及同参考43正常中局部峰最低/最高各3；[7峰原环境重放](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_receipt.json)误差均0。[视觉记录](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_review.json)显示0569反光条带、0654反光与连接边缘差异、0804局部连接边缘主导高响应；050的峰也在焊盘附近。只支持可见贡献线索，不证明反光导致全部17正常重叠，不在这6张极端正常上拟合新公式。
+
+新检索的[M²AD原论文](https://arxiv.org/html/2505.10996v1)及[公开HF](https://huggingface.co/datasets/ChengYuQi99/M2AD)提供同试件视角/照明条件。[实际元数据资格](../research/outputs/crossworktree_direction_audit_v1/m2ad_metadata_qualification.json)：固定revision `05abc5d`、无门禁、Apache-2.0声明，下载1.10MB jsons.zip核查998试件×120配置=119,760图；按(class,Good/NG,object_name)无train/test交叉、无重复配置。与论文999/119,880相差一试件，原因未明，不能静默补齐。9,080张来自缺陷试件但image_anomaly=0，需区分物体缺陷与该视图可见性。RGB/mask字节与同视角配准尚未核查；同试件多照明不是缺陷前后配对，资格不等于创新。下一步只做有界目录及实图资格核查，VisA主任务不变。
+
+
 **无GT区域生成资格（2026-11-01，固定规则停止）：** [协议](../research/outputs/crossworktree_direction_audit_v1/region_support_protocol.json)/源码先冻结`6855b98`，只在K4正常参考上做固定SLIC（请求64区域、compactness10、sigma1），与8×8网格经同一历史warp比较；不拟合检测分数。[结果](../research/outputs/crossworktree_direction_audit_v1/region_support_result.json)覆盖全部20缺失与101正常支持控制；SLIC平均oracle最佳IoU0.18663对网格0.15427，但仅5/20病例胜出，未达预设多数门槛，**停止此规则，不扫分割参数**。实际SLIC51–54区域而网格64，不能称严格等数量或纯语义因果对照。050区域IoU0.709，但此前GT精确局部仍17/43正常重叠，不能把困难全归因于区域不准；未在SLIC区域计算检测分数。[审核](../research/outputs/crossworktree_direction_audit_v1/region_support_audit.json)复算40IoU/precision/recall；正常控制仅报告支持可用性（最大未覆盖5.20%），不是FPR。另核查[ComAD §3.1–3.2/5.5](https://arxiv.org/html/2305.08509)已采用分量概率图处理聚类不确定性、按正常面积稳定性选择二值区域，不能把“软区域＋稳定性”称新；作者亦明确缺失部件预期位置定位困难。本轮零encoder/GPU，无方法GO。下一筛查须针对对应局部内正常/缺失重叠的具体原因，或转向不同失败家族，不能继续泛化分割改进包装。
 
 
