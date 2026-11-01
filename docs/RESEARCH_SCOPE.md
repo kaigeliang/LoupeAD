@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**参考替换得失拆分与六病例核查（2026-11-02）。** [四格事后核算](../research/outputs/crossworktree_direction_audit_v1/pcb4_swap_tradeoff_accounting.json)：旧地图/旧阈值为FP10、图像TP98、GT65；旧地图/新阈值为10/100/85；新地图/旧阈值为5/81/67；新地图/新阈值为9/93/82。18新增GT命中全部可在旧地图/新阈值下命中，只有6在新地图/旧阈值下命中；不能将+17解释成新获得的缺陷证据。交叉格不是按其自身地图正常分布校准的合法新方法，也不是据GT选择阈值的授权；只用于解释，原门与结果不改。
+
+[六例原图复核](../research/outputs/crossworktree_direction_audit_v1/pcb4_swap_loss_visual_review.json)全纳入5图像报警丢失和1定位丢失，6RGB/GT SHA与两面板SHA通过。5图像丢失原先GT均低于旧阈值，故旧报警由GT外区域支撑；其中4例AP上升、094下降，不能据此取消图像漏检代价。045可见接口整体缺失，GT峰1.71610→1.32354，新阈值1.42413，仍有GT外报警；这是缺陷证据受损实例。六例均有FC-75外观，但包含部件缺失、元件变化、接口表面与板角缺损等，不能把丝印当缺陷标签。
+
+覆盖诊断的预设PASS保留，整体方法GO仍未成立。下一问题具体收窄为覆盖正常外观时如何保留缺失结构证据，必须超出既有ObjectCore/SAM-LAD/参考覆盖控制，不能据此重启旧匹配配方。未新跑encoder或改阈值；源码、原图渲染与结果均保留原路径。
+
+
 **同K4正常外观覆盖诊断通过预定定位门槛，但存在图像检出代价（2026-11-02）。** `b6dff2c`冻结协议、`9531eca`冻结producer；[执行回执](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_receipt.json)207forward、42.49秒/shared、峰值2.980GB，201张baseline地图最大差0、原决策变化0。完整地图先封存后读GT。原K4/FC-75替换/普通替换的[结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_result.json)分别为：正常FP10/9/10（101）；异常图像TP98/93/97（100）；GT定位65/82/70（100）；mean pixel AP .4032/.5294/.4090。marked相对两对照分别+17/+12定位、FP−1/−1，通过原门槛；仅为固定参考覆盖干预阳性，不是新算法或CVPR GO。
 
 阈值影响必须披露：保持原阈值时三臂GT命中65/67/73、正常FP10/5/10；因此主评价82包含按原规则重新校准带来的变化，不能说地图本身新增17定位。pixel AP改善与阈值独立，但不能证明丝印是原因。[另法审核](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_audit.json)重读201地图、重算603臂的峰值/GT峰/校准决策，并按分数ties分组积分重算AP，最大差2.22e−16；非独立encoder复现。相对baseline新增18/丢失1定位，丢失者045；5张图像报警消失为014/047/072/088/094，没有新增图像TP。不能隐去这一代价，也不能由主门通过声称整体改善。
