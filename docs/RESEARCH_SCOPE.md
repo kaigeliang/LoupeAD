@@ -296,6 +296,25 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 官方仓库`liyufei25/FastRef`本轮网页显示empty；GitHub连接器未知工具错误，改用公开网页核查；PDF工具403后用公开下载取得正式PDF并提取文本。只说明当前可访问状态，不断言永久无代码。当前未运行作者算法或任何适配实验，没有正常/异常保留结果。泛化的“待测图适配加异常抑制”已有直接先例，不直接立项；后续必须找到有真实失败证据的具体区别。旧子空间/参考覆盖/多视图/复检负结果不变，持续目标ACTIVE。缓存论文保留在ignored cache，不提交第三方PDF。
 
+**监督读出的跨类/跨产品族验证（2026-11-02）：通用线性读出不晋级。** [运行前协议](../research/outputs/crossworktree_direction_audit_v1/feature_readout_transfer_protocol.json)及源码`c9ba11f`冻结六个leave-one-class-out和两个整族留出（macaroni1/2、pcb1–4）。所有拟合统计仅源类别，类别/图像等权，固定ridge=.01；两臂是单位局部特征与其减去单图均值，不使用目标GT拟合，不新增encoder/GPU。这里仍是已暴露development迁移诊断，没有目标正常校准或K-shot方法收益。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/feature_readout_transfer_result_20261102.json)148秒CPU、16个模型、4808行；183持续FN的token AP均值如下。整族留出同时改变来源类别和数据量，不能单独归因为同族泄漏或某个因果因素。
+
+| 目标类 | 单类留出 原特征 / 去均值 | 整族留出 原特征 / 去均值 |
+|---|---:|---:|
+| macaroni1 | .5165 / .3882 | .0688 / .0615 |
+| macaroni2 | .3367 / .3518 | .0936 / .1243 |
+| pcb1 | .2347 / .1384 | .0676 / .0889 |
+| pcb2 | .2375 / .2476 | .0197 / .0305 |
+| pcb3 | .2449 / .2612 | .0253 / .0702 |
+| pcb4 | .3639 / .3501 | .0707 / .0962 |
+
+整族留出时，以本类全部正常整图max作为比较，GTmax正常排名成本≤10%的持续FN两臂均仅2/183；全部102个PCB持续FN均0，说明当前线性读出尚无跨族可用定位间隔。去均值不是统一修复，且只去除加性均值，不能声称全部全局/采集混杂已消除。不翻分数、不加深头、不扫λ救当前结果；原同类监督阳性保留，不把迁移失败夸成所有特征/所有迁移学习无效。
+
+[保存模型全预测审核](../research/outputs/crossworktree_direction_audit_v1/feature_readout_transfer_audit_20261102.json)将训练标准化折叠为另一仿射表达，重读1202缓存并核SHA，复算4808图的top10/max/GTmax及token AUROC/AP，最大误差1.78e-15；不是独立ridge重拟合或encoder复现。[汇总审核](../research/outputs/crossworktree_direction_audit_v1/feature_readout_transfer_summary_audit.json)另以标准库重算2400异常正常排名、48汇总。保存全部模型参数，便于进一步审核。
+
+原始来源排重：[AA-CLIP v1](https://arxiv.org/html/2503.06661v1)，2025-03-09，实际读取摘要/引言/§3.1.1，已明确辅助正常/异常训练并迁移未见类别；CVPR2025身份核查。[AnomalyVFM v1](https://arxiv.org/html/2601.20524v1)，2026-01-28，仅摘要/引言，作者已提出辅助数据多样性与浅输出头的局限，并使用合成数据和低秩特征适配。两者均未复现，不用作者诊断解释本地因果，也不称全文/代码审阅。通用“DINO异常适配/跨类读出”不作为新贡献。下一步返回具体失败机制，重点区分外观模式与相对正常的偏差是否能迁移，并先排重；不是自动重启已有残差、子空间或融合路线。持续目标ACTIVE，无方法GO。
+
 **跨图监督读出诊断完成（2026-11-02）：有可读出定位信息，尚非normal-only方向GO。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/feature_readout_probe_protocol.json)与编码`cf17c6a`先于运行，CPU拟合源码`d784b3a`先于拟合。完整新增六类600异常+602正常，按类/标签hash排序五折整图隔离；全部development，未核查近重复源组，不能称独立确认。三臂为单位局部特征、单位整图均值重复到各位置、xy二次坐标；按图等权、异常图正负token各半的ridge，训练折中心化/标准化，固定λ=.01，不调参。GT原生二值AREA到32²后>0作为token诊断目标；没有空异常/阳性正常mask。
 
 [编码回执](../research/outputs/crossworktree_direction_audit_v1/feature_readout_encoding_receipt.json)：1202forward、77.57秒shared A6000、峰值117189120字节，输出1.896GB；原图/GT/源代码/权重SHA通过，GPU结束后仅其他用户原常驻服务。未恢复旧NN地图/分数，不声称历史地图逐像素一致。[CPU结果](../research/outputs/crossworktree_direction_audit_v1/feature_readout_probe_result.json)60.61秒、90次拟合、3606条图像记录。183持续FN中结果如下（AP为32² token层面每图AP均值，不是448像素AP）：
