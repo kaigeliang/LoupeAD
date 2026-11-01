@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**首层信息丢失的支持资格（2026-11-01，CPU验证，无方法GO）：** 泛化的“缺件/多件匹配”已有[ObjectCore WACV2026](https://openaccess.thecvf.com/content/WACV2026/html/Fucka_ObjectCore_-_Efficient_Few-shot_Logical_Anomaly_Detection_using_Object_Representations_WACV_2026_paper.html)（本轮仅CVF摘要），也不重启本地reverse-coverage。泛化的patch移位等变已有CVPR2024 *Making Vision Transformers Truly Shift-Equivariant*（仅检索返回摘要及patch-merging片段），不因换名称再测。转而核查首层线性投影的精确盲区；[NS-ViT v2 §3.1/Table1](https://arxiv.org/html/2403.10476v2)已证明patch embedding零空间及输出不变性，本轮读该节与作者页面，未全篇/代码复现，**零空间存在本身不是创新**。
+
+[预先冻结资格](../research/outputs/crossworktree_direction_audit_v1/stem_nullspace_protocol.json)复用原mixed-patch九个D支持和八个同形nonGT N支持，不选新增样本。固定已认证DINOv2 ViT-S/14权重，CPU float64 SVD检查384×588 patch投影及限制到各支持的列子矩阵；秩容差为全矩阵最大奇异值×1e-6，并以Gram特征值交叉核对。[结果](../research/outputs/crossworktree_direction_audit_v1/stem_nullspace_result.json)：全矩阵rank384/nullity204，但9个D（23–74像素）及8个N（23–42像素）全部满列秩。D最小奇异值0.001210–0.002688、条件数121.2–364.2，N最小奇异值0.002079–0.002997、条件数127.1–215.8；Gram谱平方核对最大误差6.94e-16。不能由全patch零空间推断这些局部改动被首层精确消去；也不能由满秩推出实际缺陷响应足够大、后续层保持信息或检测成功。数据只包含同一异常图中的nonGT控制区域，不是独立正常图/真实缺陷前后对。
+
+运行0.65秒、0GPU/forward/training；源码commit `06c5797`，可复现脚本 `scripts/research/audit_stem_nullspace.py PROTOCOL GEOMETRY WEIGHTS OUTPUT`。原始文件/协议/数据SHA与17条谱秩重聚合已复核；远端 `/data/disk1/home/kgliang033/runs/stem_nullspace_v1_20261101`。此轮仅排除精确零空间的直接归因；近零响应仍需真实等能量D/N改动在投影前后的比较及正常代价，不能凭最小奇异值或GT辅助构造宣布方法。没有重新运行旧mixed-patch、改变旧预算或检测阈值。
+
+
 **独立参考组成筛查（2026-11-01，完成 / NO_GO）：** [协议](../research/outputs/ibadas_reference_probe_v1/protocol.json)与[选样身份](../research/outputs/ibadas_reference_probe_v1/manifest.json)固定六场景、seed17/29/43、K4三臂：clean A、与A互斥的clean B、dirty D。每场景共享15clean+15dirty正常校准图；查询每组固定哈希选4图，缺失组留空，隔离前述冲突重复。476唯一RGB、92查询，单视图448 DINOv2 ViT-S/14 NN；不是官方AnomalyDINO复现或新方法。图像阈值为正常校准最大值，像素阈值为各正常图q0.999最大值，严格大于；GT仅评分封存后用于评价。
 
 主门槛按query→seed→scene等权平均D/control响应比：相对A、B均需污渍均值下降至少10%、残留物均值保留至少95%，且至少4/6场景污渍响应对两控制均下降。次门槛要求独立正常校准后的总FP不增、TP不减；不按结果选择seed/参考或改门槛。最多476forward/1200秒/4GiB显存，零训练。所有样本为development，干净/污渍池有姿态背景混杂；即便通过也只支持已知简单控制，不代表因果或CVPR创新。可复现入口为 `scripts/research/{prepare_ibadas_reference_probe,fetch_ibadas_probe,run_ibadas_reference_probe,evaluate_ibadas_reference_probe}.py`，下载按固定revision逐文件哈希、实际PNG尺寸及decoded重复核验；资格未通过不启动模型。
