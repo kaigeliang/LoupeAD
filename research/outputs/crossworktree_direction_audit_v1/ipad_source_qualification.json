@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_CONTROL_FLOW_VERIFIED_NOT_MODEL_EVALUATION",
+  "commit": "3b79e30687db7c2d6fedca69b1ff376799678ae6",
+  "source_sha256": {
+    "src/pipeline/stage2_core.py": "28367a4c38f64d8a6dc08f9b0af86e6afabe0f38022d0dadf6d57c36589c4e30",
+    "src/candidate/topk_selector.py": "0ce3914645b2bf403bb9944a062f81afa3b961dcebfa1cb15d23a17eec7c8279"
+  },
+  "runtime_probe": "Original function AST with deferred annotations; empty candidates returns [] without image/classifier access. Dependencies/model not loaded.",
+  "findings": [
+    "Stage2 retains original bbox and geo_score, classifies padded crops, optionally removes low-confidence candidates.",
+    "Top-k selector defaults to ratio .05 and selects at least one patch; threshold selector may return empty.",
+    "Therefore no-alert does not imply no candidates under top-k; cannot claim pipeline fails every no-alert case.",
+    "No new original candidate boxes created in Stage2. Padding may include extra defect evidence but does not change returned original bbox.",
+    "Source comment says MVTec-trained checkpoint; source identities/split isolation not verified."
+  ],
+  "decision": "Do not treat typed attribution alone as recovery of absent proposals or a novel direction. No checkpoint/GPU run. Further use would require training provenance and bounded proposal coverage controls."
+}

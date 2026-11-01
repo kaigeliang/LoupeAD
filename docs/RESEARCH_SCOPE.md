@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**连续性候选排重及属性分支代码资格（2026-11-02）。** [GaugeDefect v1](https://arxiv.org/html/2609.13282v1)本次补读§3.4–3.8公式：局部框架、正交传输、闭环差及按网格位置正常均值/标准差校准均明确，泛称“正常参考约束特征连续性”不立项；[旧排重记录](../research/outputs/crossworktree_direction_audit_v1/failure_family_rescreen.json)已补读范围，不冒充图/代码或独立性能复现。M−1方差式在K1需明确替代，但简单修补不是新颖性。
+
+[IPAD公开项目](https://github.com/lookie14/IPAD-Interpretable-Physical-attribute-based-Anomaly-Detection)提供候选后的属性分类；[固定源码资格](../research/outputs/crossworktree_direction_audit_v1/ipad_source_qualification.json)锁定`3b79e30687db7c2d6fedca69b1ff376799678ae6`，核查stage2与selector并执行原函数AST空候选分支。Stage2不新增原始bbox；但top-k默认至少选一个，因此不能从无报警推断无候选，也不能据空分支说整体方法无效。训练注释称MVTec来源，具体身份隔离仍未知；不下载权重/不运行GPU。下一步若继续属性证据，必须先确认训练来源并检查固定预算候选覆盖，不能只给已有报警换标签就声称补回漏检。当前没有方法GO。
+
 **六裂纹/两破损内容与正常对照完成（2026-11-02）。** [选择](../research/outputs/crossworktree_direction_audit_v1/crack_broken_visual_selection.json)覆盖六相关评分共同无GT命中的全部8例及两类既有raw-CLIP最高/最低正常共4例；[渲染](../research/outputs/crossworktree_direction_audit_v1/crack_broken_visual_receipt.json)核对原RGB/GT/地图SHA，3页已模型视觉检查。[复核](../research/outputs/crossworktree_direction_audit_v1/crack_broken_visual_review.json)指出：裂纹含弱细缝、亮接缝及沿正常同心沟槽的粗糙亮片；两broken是局部小孔/破损，非整体断裂。正常同样有明亮沟槽和开口边缘，最高响应可在背景。不能据类型名预设暗线、横切或轮廓拓扑改变。
 
 macaroni1/075两评分均有图像报警但GT未命中；macaroni2/005 APRIL GTmax/tau=0.99542、粗32格AP=0.52036，不能声称无表征证据。同类100正常max≥缺陷GTmax的16项直接计数与排序二分一致：raw-CLIP范围18%–100%，APRIL10%–100%，属于事后经验重叠而非部署FPR。无新forward/GPU；下一关口仅审查正常参考条件下沟槽连续性是否存在区别于既有matching/filtering的可检验假设，不直接将纹理增强/拓扑包装成新方向。没有方法GO，旧负结果不重启。
