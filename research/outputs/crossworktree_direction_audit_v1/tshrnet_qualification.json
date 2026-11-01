@@ -1,0 +1,46 @@
+{
+  "status": "PUBLIC_COMPARATOR_SOURCE_QUALIFIED_WEIGHTS_NOT_ACQUIRED",
+  "role": "Existing highlight-removal comparator,not novel method",
+  "paper": {
+    "url": "https://arxiv.org/html/2309.06302v1",
+    "version": "v1 2023-09-12",
+    "read_scope": "Abstract,introduction,method3.1-3.4 text/equations; no figures/code-output reproduction.",
+    "author_data": "SSHR uses1500ShapeNet objects split1300/200 and90HDR lights; reconstruction supervision,not industrial defect labels.",
+    "boundary": "Authors discuss over-removal/color artifacts and LDR product approximation. Real bright-defect preservation not established by this reading."
+  },
+  "repo": "https://github.com/fu123456/TSHRNet",
+  "commit": "3aeb48ae2e95f9fa546be5fde7e62db63ba8e255",
+  "source_sha256": {
+    "source.json": "03bd5041b07cad1445f3f38d172bb0e1034dcef5c2c0058762c51e158bdc73f2",
+    "data_loader_seven_tuples.py": "b3e909b2d94b35e06f584a051888fc26c313e22f2446d38de6afc98288d1846d",
+    "UNet.py": "45459455602c0dd49611ccfe70492d0f0b2bc1824dbf3d1ecb3c190dd7e75e17",
+    "README.md": "ee812c2d3ad372aee35c252cbf56c10de7fce60355f59bf94b183849f9ee16a4",
+    "test_4_networks.py": "7da7aabe5787c56f64da9c075f7442832c55c4ed38b6dd5c477de1e1a79330e6",
+    "README.org": "7ea0814bd103c3c6063147dfd076e87c055054c5b76c27bf0f46fa63938203a1",
+    "test.sh": "5dbd9eb6805a168db43288981942fef8a62eb60b54efb30a21aa9a0f20c34b6b",
+    "tree.json": "f2c526748807a2b29f204a19c4ab7f4b11741fdcf3128c63e5d96c99720c75e6"
+  },
+  "code_observations": [
+    "Official test.sh chooses SSHR checkpoint60.",
+    "FourUNets have3/3/6/9 input channels; forward uses RGB and previous predictions,not GT.",
+    "Dataset loader requires seven-tuples including GT and mask for evaluation; output saves multiply by object_mask. RGB-only full-frame evaluation needs explicit adapter without GT mask.",
+    "Default image_size256. Must include identical resize-only control to separate resampling from removal."
+  ],
+  "weight_availability": {
+    "url": "https://drive.google.com/file/d/1Nl4y--ZP6iqyIAbd7erQpR76lAfa8OG_/view",
+    "name": "checkpoints_SSHR.zip",
+    "range_probe_status": 206,
+    "content_range": "bytes 0-1023/433911387",
+    "read_bytes": 1024,
+    "zip_magic": "504b0304",
+    "scope": "Header/range probe only. No full archive,member list,CRC,weight SHA or state load yet."
+  },
+  "next_gate": [
+    "Acquire fixed official archive within450MB; verify ZIP/member hashes and checkpoint60 architecture onCPU.",
+    "Freeze bounded real bright/dark defect protection and normal controls before inference; evaluate original,resize-only and removal identically.",
+    "No GT crop/mask at model input; GT only evaluation.",
+    "Stop if ordinary resize explains effect or real defect support worsens without normal benefit.",
+    "Even a successful comparator does not establish novelty. No training or restoration-model selection on these examples."
+  ],
+  "compute": "Source reads and1KB archive probe only; zero encoder/GPU."
+}

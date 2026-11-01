@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**高光分解强对照来源资格（2026-11-02）。** [TSHRNet ICCV2023](https://arxiv.org/html/2309.06302v1)已读摘要/引言及§3.1–3.4文本公式，未看图或复现；其重建监督及过度去除局限说明不能直接把残差当缺陷。[资格记录](../research/outputs/crossworktree_direction_audit_v1/tshrnet_qualification.json)固定官方源码`3aeb48ae2e95f9fa546be5fde7e62db63ba8e255`及文件SHA：四网络前向只依赖RGB/预测，但官方评测loader需要GT七元组，保存图乘object_mask，直接照搬会引入不合适的掩膜条件。默认256输入需要同分辨率resize-only对照。
+
+官方SSHR checkpoint60归档链接已做1KB HTTP206探针，ZIP总长433,911,387字节；完整权重/CRC/加载仍未验证。下一步仅作为已有方法强对照资格检查，先核验归档，再冻结亮暗缺陷保护与正常代价试验；不能把去高光或物理分解本身宣称创新。无模型前向/GPU，旧多照明、亮度配方STOP不变，当前无方法GO。
+
 **spot正常局部对照资格完成（2026-11-02）。** `1641377`冻结[200正常图协议](../research/outputs/crossworktree_direction_audit_v1/spot_normal_control_protocol.json)，固定颜色前景/腐蚀8、sigma3灰度残差，各取亮暗极值；[回执](../research/outputs/crossworktree_direction_audit_v1/spot_normal_control_receipt.json)核对200原图SHA、产出400裁块。[4页视觉复核](../research/outputs/crossworktree_direction_audit_v1/spot_normal_control_review.json)可见正常深色小点、白亮点及大量管口/沟槽反光；不是人工标注或发生频率估计。
 
 [事后同统计重叠核查](../research/outputs/crossworktree_direction_audit_v1/spot_contrast_overlap.json)：三个暗缺陷负响应被同类正常极值超过的数量1/0/8（各100正常）；三个亮缺陷正响应为36/56/82。说明简单对比度已保留部分暗斑证据，亮斑仍有混淆。异常GT允许落在正常前景规则外，比较不对称，不能当部署FPR/召回。白斑041连未腐蚀颜色掩膜都仅覆盖8.49%GT；不能把正常颜色支持直接用作缺陷保留掩膜。此项仅诊断，无新方法GO、不调sigma/颜色、不重启旧配方。唯一源码保留服务器，已清理本轮临时副本；零GPU。下一假设必须解释亮缺陷与正常高光的区别且保留缺陷支持，不能泛称颜色过滤或增强。
