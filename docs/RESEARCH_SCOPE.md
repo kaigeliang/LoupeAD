@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**缺失区域前景归因的输入门禁（2026-11-01）：** [零forward协议](../research/outputs/crossworktree_direction_audit_v1/missing_support_protocol.json)固定上一轮全部17图×3seed，不挑缺失图有利配置；源码 `b321fe8`、`scripts/research/probe_missing_support.py` 拟重建PCA keep与归一化NN，并比较原阈值下屏蔽前后GT支持/分数。计划正常图只6个已选FP，不能作为总体FPR；关闭keep未重新正常校准也不能当新方法成绩。原预测native字段在keep之后，未保存独立原始距离。
+
+[实际尝试](../research/outputs/crossworktree_direction_audit_v1/missing_support_attempt.json)和[原失败日志](../research/outputs/crossworktree_direction_audit_v1/missing_support_failure.log)：首张macaroni1/017的特征NPZ不存在，计算前停止，0forward/0GPU/0结果行，**没有新的前景归因结论**。先前“特征目录可用”的判断仅基于目录/源码，未证明数组存在，此处更正。账户projects/runs定名查找未找到该数组；原预测NPZ亦不存在。[2026-10-26清理回执](../research/archive/20261026-server-cleanup/receipt.json)明确获用户授权退役这些旧二进制，保留源/标量/哈希，非本次删除或未知损坏。
+
+[恢复输入核对](../research/outputs/crossworktree_direction_audit_v1/missing_support_recovery_preflight.json)穷举固定17图×3seed×K4及8旋转去重：593个特征视图、51个旧地图全部只有元数据；89张不同RGB仍在并逐份匹配原manifest SHA，共享权重SHA匹配。593不是原图数，0为此次已执行encoder数。后续需要另冻结有界推理恢复（不能把零forward协议悄悄扩大），固定原模型/预处理/参考身份，并先做旧特征或分数的parity；新产物独立目录，旧来源和失败日志保留。当前只是恢复可行性通过，未运行GPU，未恢复任何数组，不构成科学假设反证，也不阻塞总选题目标。远端尝试根 `/data/disk1/home/kgliang033/runs/missing_support_v1_20261101`。
+
+
 **扩展六类逐图失败与视觉核查（2026-11-01）：** [完整逐图表](../research/outputs/crossworktree_direction_audit_v1/extended_failure_details.json)下载原36份detail并逐份匹配冻结compact `detail_sha256`，重放7212个严格大于阈值的决策，全部FP/FN与原汇总一致；正常rank计数另用排序二分核对。600异常、602正常：macaroni1/macaroni2/pcb1/pcb2/pcb3/pcb4的六配置共同FN分别15/20/17/14/20/1（合87）；AD三seed共同FN为40/41/27/34/27/14。87共同FN中62张即使事后选六配置最小正常成本仍>10%；该最小值仅是oracle诊断，不是部署选择器或阈值调整。pcb3/4各101正常，其余各100；不把重复配置观察当独立图。所有类已development。
 
 [17图视觉核查及源SHA](../research/outputs/crossworktree_direction_audit_v1/extended_failure_visual_review.json)按每类成本最高2个共同FN（pcb4仅1）加每类最多模型报警1正常固定取样；共11异常6正常，六张预览在ignored cache，原RGB/GT逐份核对已审manifest。macaroni四图是管口局部缺口，非整物数量变化；pcb1/057两外露引脚相对正常四根缺失、pcb3/050黑色元件缺失、pcb4/067右侧棕色元件缺失；pcb3/002引脚朝内跨板，pcb2/010有长金属条，另两焊盘/芯片局部变化不强判具体物理类别。这是模型视觉描述，不是新语义GT。pcb1/057、pcb3/050等GT包含本应有物体而现为背景的区域，提供了比旧边角病例更明确的缺失内容问题；**仍未证明PCA前景过滤造成漏检，也未证明反向匹配有效。**
