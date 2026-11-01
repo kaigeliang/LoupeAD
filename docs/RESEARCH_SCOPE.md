@@ -100,6 +100,17 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 ### 3.5 下一项验证及退出条件
 
 
+**四角信号的来源资格（2026-11-02）。** [1202图编码/采集元数据](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_metadata.json)由冻结脚本`fedb199e`提取并核验原图SHA：同一类别正常/异常的尺寸、JPEG量化表、采样、progressive及ICC签名完全相同；无EXIF/拍摄时间标签，无文件SHA完全重复。[另法汇总审核](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_metadata_audit.json)1202身份/12组通过。该结果排除这批图片的简单尺寸/编码参数标签差异，不能排除更早的处理历史、相机/光照、近重复、同实物或批次混淆。作者README的data description/preparation没有给出采集组ID；未把编号当时间，未声称完整原论文不提供信息。
+
+[双供图四角干预协议](../research/outputs/crossworktree_direction_audit_v1/corner_intervention_protocol.json)及源码`e5ab98e`先冻结：完整1202图，每图选同类别、不同fold的一张正常/一张异常供图，以固定哈希选择，不依赖分数/GT；448 resize后只换四个16×16角落，其余像素逐图assert完全不变。同标签供图保留为编辑对照。目标是原有监督全局DINO探针，不是AnomalyDINO，也不训练新干预头。原图分数先做1202项parity，固定12图检查encoder parity；预算2416forward/600秒/2GiB峰值。供图标签用于诊断，非normal-only部署。硬粘贴接缝仍是解释限制，不能由此直接推出自然采集条件的因果效应。[完整结果](../research/outputs/crossworktree_direction_audit_v1/corner_intervention_result.json)：2416forward、163.89秒shared A6000、峰值117,189,120字节，12encoder parity最大差0，1202原图头分数差2.96e−11。正常/异常两组的“异常供图分数−正常供图分数”中位数，以原始该类OOF分数std归一：macaroni1 .0417/−.1962，macaroni2 .0029/.0230，pcb1 .0444/.0271，pcb2 .2123/.0321，pcb3 −.1526/.1200，pcb4 .0076/−.0174。预设两组均≥.05且≥3类，实际0类，判定`TINY_CORNER_RECIPE_STOP`。不降低门槛、不扩大换图范围挽救此配方。
+
+必须区分“无效应”和“未通过方向性门槛”：分数确有变化，例如pcb3异常换正常四角的绝对变化中位数为原std的.517，pcb2正常换异常四角为.277；但两类查询的供图标签方向不一致。完整图像AUROC原始/正常供图/异常供图：pcb2 .934/.897/.838，pcb3 .930/.834/.896，其余类别变化较小。它们不能直接归因于自然采集标签偏差，硬粘贴与背景一致性破坏仍未分离。四角关联诊断保持，不宣称所有背景因果效应不存在，也不推广为AnomalyDINO结果。
+
+[独立审核](../research/outputs/crossworktree_direction_audit_v1/corner_intervention_audit.json)用sklearn SVD重拟合30头，3606原图/干预预测最大差1.13e−13，2404供图身份、12组方向性统计、18项AUROC与晋级判定核验通过；非独立encoder/像素编辑重跑。远端`runs/corner_intervention_20261102`保留head、供图身份及原始/干预global vectors，SHA在结果中，GPU退出后仅原其他用户常驻uvicorn保留。当前“背景标签捷径”不升级为方法研究，持续搜索保持ACTIVE。
+
+下一候选初筛回到跨位置匹配的空间结构，但不把泛化的拓扑保持当新颖性：[NeurIPS2021原论文](https://papers.nips.cc/paper/2021/file/7867d6557b82ed3b5d61e6591a2a2fd3-Paper.pdf)本轮实际读取摘要、§1–2及§2.2开头，已提出借助配准检测拓扑变化，采用条件VAE与变换先验、在细胞/脑影像验证；后续方法/实验尚未审完。下一步先核查这种先例与我们的多参考离散匹配场是否存在可验证区别，不直接实施或声称新方法。
+
+
 **四角原始RGB诊断（2026-11-02）：通过后续核查门槛，尚非方法GO。** 动机是检查此前全局特征图像分类阳性是否伴随缺陷外的标签相关信息，不能用整图ViT背景token证明这一点。[冻结协议](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_protocol.json)与producer `1044fb5`：完整600异常/602正常、原五折、448 bilinear RGB，固定四个16×16角落池化的54维RGB直方图/均值/标准差，对照同维整图颜色；每类训练折标准化，ridge λ=.01、60次拟合。标签用于监督诊断，不是normal-only few-shot方法；全体仍为已暴露development。
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_result.json)CPU85.96秒、零GPU：
@@ -119,7 +130,7 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **可支持的问题：缺陷外背景外观与正常/异常标签有关联。** 尚不能断言拍摄批次、压缩、重复来源或缺陷本身的间接效应是哪一种原因；image-disjoint不是source-group-disjoint。四角分类没有定位能力，不能据此否定旧局部token AP阳性，也不能断言原AnomalyDINO或全局特征读出依赖该线索。[原始文献初筛](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_prior_screen.json)仅核查摘要/引言可访问片段：WACV2024 CFA已有背景去混淆，OpenReview匿名稿已有representation/reliance区分，后者完整工业实验尚未读、发表资格未核。通用背景抑制不是新颖性结论。
 
-**下一步**先核查公开图像编码/采集元数据与重复来源资格，再冻结保持缺陷内容的干预及正常对照，验证现有检测器是否依赖相关背景；必须区分可预测相关性、模型依赖和真实收益。若不能建立独特可复验机制则换方向，不直接训练背景分类器当异常检测改进，不重启已停止普通mask/光照投影路线。持续搜索ACTIVE，CVPR方法GO未建立。
+**后续核查已完成，见本节顶部元数据与双供图干预。** 四角相关性阳性保留，但固定干预未过方向性门槛，不晋级背景标签捷径方法。未验证原AnomalyDINO依赖，不训练背景分类器作为改进，不重启已停止普通mask/光照投影路线。持续搜索ACTIVE，CVPR方法GO未建立。
 
 **局部重叠视觉归因与照明控制入口（2026-11-01）：** [固定视觉方案](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_protocol.json)源码`67534c3`，选050及同参考43正常中局部峰最低/最高各3；[7峰原环境重放](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_receipt.json)误差均0。[视觉记录](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_review.json)显示0569反光条带、0654反光与连接边缘差异、0804局部连接边缘主导高响应；050的峰也在焊盘附近。只支持可见贡献线索，不证明反光导致全部17正常重叠，不在这6张极端正常上拟合新公式。
 
