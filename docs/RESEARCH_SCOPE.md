@@ -99,7 +99,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
-**通道顺序与迁移失败诊断（2026-11-02，运行中）：** `c342f4d`保存[拟合前已写入并上传的协议](../research/outputs/crossworktree_direction_audit_v1/residual_order_protocol.json)。[VOD v1 §3.1–3.2](https://arxiv.org/html/2606.14475v1)已提出绝对残差通道降序排序，故此变换不是本项目创新。该原文范围已读，未审完整图表/代码；作者还用adapter与合成异常参考，本实验不含这些部分，不能称VOD复现。原签名残差迁移失败尚不能区分通道身份与幅度分布的影响；本次仅追加固定abs/sorted-abs/distance三臂诊断，复用原K4seed17单位DINO缓存与1202图、两产品族holdout、源端标准化/等权ridge .01。GT只用于源监督及目标评价，不拟合目标标签；全部development。晋级须排序臂比两个对照各多≥10个持续漏检达到≤10%正常峰代价、覆盖≥3类，且≥4类AP至少高.05、无abs-AP损失>.02；通过也仅继续诊断，不是方法GO。CPU6线程/900秒预算，无新encoder、GPU、参数搜索，尚无结果。
+**通道顺序与迁移失败诊断（2026-11-02）：固定配方STOP。** `c342f4d`保存[拟合前已写入并上传的协议](../research/outputs/crossworktree_direction_audit_v1/residual_order_protocol.json)。[VOD v1 §3.1–3.2](https://arxiv.org/html/2606.14475v1)已提出绝对残差通道降序排序，因此不是本项目创新；实际只读摘要和上述方法范围，未复现完整adapter/合成异常参考。此次复用K4seed17单位DINO残差与全部1202图，abs/sorted-abs/distance三臂共享两产品族holdout、源端标准化与等权ridge .01；目标GT仅评价，全部development，无目标拟合、编码器或GPU。
+
+[完整结果](../research/outputs/crossworktree_direction_audit_v1/residual_order_result.json)在900秒CPU预算内完成；[3606行重聚合审核](../research/outputs/crossworktree_direction_audit_v1/residual_order_audit.json)重算正常峰排序和冻结门槛，距离标量1202行四项可用指标与旧实验误差0。183持续漏检中，abs/sorted/distance达到≤10%正常峰代价的数目为11/19/18；排序相对distance仅多1，未达到多10门槛。六类排序token AP均低于distance，因此要求同时胜两对照.05的类别数为0，未达4。排序胜弱abs对照不足以支持新信息价值；当前固定诊断停止、不扫排序/拟合参数、不扩源类别救结果。不据此否定VOD整套算法或所有分布对齐方法；未独立重拟合，审核限已保存预测与旧标量一致性。科学目标仍ACTIVE，下一候选必须提供超出距离幅度的独立信号。
 
 **RAD重复正常与因果资格收尾（2026-11-02）：** [全1224正常记录核验](../research/outputs/crossworktree_direction_audit_v1/rad_pair_control_audit.json)得到1224个唯一(instance,view)键、无同键重复、无完全相同文件；18实例均覆盖0–67，train59/test9视角不重叠。这是不同视角，不能充当同视角正常重复。官方`validate_instance(require_poses=True)`仅检查位姿文件存在，不验证所有图覆盖；论文v3 §IV-B明确3D基准用COLMAP估计位姿，不能将当前JSON当机器人真值。停止用此masked包识别纯缺陷因果响应；不推断作者所有资源都没有重复拍摄，不下载5.85GB包救当前假说。
 

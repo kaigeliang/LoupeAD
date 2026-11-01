@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-11-02。通道顺序迁移诊断RUNNING：协议c342f4d，复用1202图残差缓存，比较abs/sorted-abs/distance，保持两产品族隔离、ridge .01和正常对照；CPU6线程、900秒预算，无GPU。服务器PID1507329，exec session16941，源码/runs/residual_order_probe.py，输出/runs/residual_order_probe_result.json；仅完成macaroni1统计，暂无结果。VOD排序是已有先例，本轮非完整复现或新方法。目标ACTIVE。入口RESEARCH_SCOPE§3.5。
+文档更新：2026-11-02。通道顺序诊断完成并STOP：3606预测/1202图，原距离标量逐项误差0；183持续漏检在≤10%正常峰代价下abs/sorted/distance为11/19/18，排序六类AP均低于distance，未达冻结门槛。无GPU/编码器，不扩参。下一候选须超出距离幅度，不将VOD既有排序或弱对照收益当创新。目标ACTIVE。入口RESEARCH_SCOPE§3.5。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
