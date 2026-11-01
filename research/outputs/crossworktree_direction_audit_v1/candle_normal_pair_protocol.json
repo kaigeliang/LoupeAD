@@ -1,0 +1,8 @@
+{
+  "status": "FROZEN_BEFORE_RUN",
+  "scope": "All100 exposed baseline candle normal images, no anomalies or GT decoded",
+  "segmentation": "448 shortedge bicubic; L>100 connected components area>=1percent image; requireexact4 otherwise record failure; ranktop/bottom thenleft/right",
+  "descriptor": "componentboundingbox32x32RGB/255, no alignment or perpatch normalization",
+  "comparison": "Mean all6 sameimage instancepair MSE versus mean crossimage sameposition MSE; per-source report, not treating allpairs independent",
+  "interpretation": "Does same-image availability reduce raw appearance variability? No detection/novelty conclusion. Fixed descriptor may confound geometry, position and lighting. No parameter sweep."
+}

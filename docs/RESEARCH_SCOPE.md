@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**同图实例正常侧资格（2026-11-01）：** [固定CPU协议](../research/outputs/crossworktree_direction_audit_v1/candle_normal_pair_protocol.json)与[100正常结果](../research/outputs/crossworktree_direction_audit_v1/candle_normal_pair_result.json)：448灰度>100、面积>=1%规则在100图均找到4候选组件，bbox32×32RGB均方差的同图实例对平均0.00168566，跨图同位置0.00193107，相对低12.71%，70/100图同图较低。只解码正常RGB，无GT/异常/模型前向；100源汇总复算一致。组件数不等于语义/烛芯配准正确，几何/光照/位置混杂未分离，不能称因果去干扰或检测收益。同图比较可作为下一最小验证的正常侧线索，但intra/inter correlation已有ICCV2023近邻，本轮仅检索摘要，创新资格未建立。
+
 **9张高成本共同漏检视觉核查（2026-11-01）：** [逐图记录与源哈希](../research/outputs/crossworktree_direction_audit_v1/common_miss_visual_review.json)覆盖全部9图及3类各1正常。5张candle的GT在烛芯附近，4支蜡烛仍在；3张chewinggum为边角/窄边区域；capsules029为单个微小气泡标注。故missing/extra语义不能推成整物数量异常。原mask低整数值先经>0→255显示，修正初次近黑缩图后才解释，源mask未改。MODEL_VISUALLY_REVIEWED/GT辅助诊断，正常变化仅3样本不足，尚未证明统一机制。下一步需正常侧结构变异及无GT对应资格，不恢复已撤回语义标注或已停止reverse coverage；简单计数不是此组的有据方向。
 
 **共同漏检问题重排序（2026-11-01）：** [28图×6配置的正常排名诊断](../research/outputs/crossworktree_direction_audit_v1/common_miss_rank_priority.json)计算：strict score>threshold要检出某异常，所有normal score>=该异常者必同时报警；事后取六配置最小成本仅为oracle诊断，绝非选择器或阈值拟合。9/28图在最有利配置下仍需>10%本类正常报警，14/28需>=10%；candle000/031分别22%/20%，capsules029为16.7%，chewinggum032/033为16%、037为14%。cashew071最小为2%，不宜继续将其当成所有基线共同缺乏信号的代表。168个计数逐一与二分排序公式核对。数据历史暴露、图像分数非表征证明，不能据此声称人口FPR或独立确认；后续优先核查高成本失败的具体内容，不恢复已撤回语义标注或停止版本。
