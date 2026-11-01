@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**暗斑定位与报警分离检查（2026-11-01）：** [冻结后续诊断](../research/outputs/crossworktree_direction_audit_v1/holes_localization_protocol.json)保持15×15及原读出，50历史正常按路径SHA分25cal/25诊断test，仅本诊断重校准，原基线阈值不变。[结果](../research/outputs/crossworktree_direction_audit_v1/holes_localization_result.json)：黑帽峰值在GT内20/20；448-nearest GT的39组件均达到>=10%像素命中；image阈值max(cal)下TP11/20、FP2/25，joint hit21/39。纯暗度TP0、FP0、组件hit20/39。90图像决策从上一轮已保存分数复算一致；GT几何未独立重建，非原分辨率指标。支持此posthoc类型组存在可定位经典暗斑信号，而图像聚合/校准仍漏报；不支持拓扑创新、强基线优势或新方法GO。形态学表面缺陷检测有直接公开先例。下一步仅考虑能超出已测top-k/scan及既有AE/AC的机制，不能以替换聚合继续扫参。
+
 **holes完整类型组的经典信号检查（2026-11-01）：** [固定协议](../research/outputs/crossworktree_direction_audit_v1/holes_signal_protocol.json)及[逐图结果](../research/outputs/crossworktree_direction_audit_v1/holes_signal_result.json)覆盖20张单一holes异常和50正常，从公开VisA本地原包读取并记录70图SHA。全20异常与首20正常缩图已MODEL_VISUALLY_REVIEWED，共同外观更接近细小暗斑，非穿孔真值。固定前景内15×15黑帽/top1%读出imageAUROC0.895，同区域纯暗度0.273；1000异常正常配对复算一致。同图旧29配置分数另表保留：AE0.986、AC0.994，均高于黑帽；AD common K4三seed为0.792/0.847/0.745。此为类型选择后的development经典信号诊断，未评价定位或正常校准操作点，不能称新增方法收益、表征缺失或拓扑机制成立。下一步应先检查暗斑证据是否落在真实GT及其正常误报代价，再决定有无值得研究的剩余问题；不扫形态学参数。
 
 **输入拓扑资格筛查（2026-11-01）：** [近邻与视觉范围](../research/outputs/crossworktree_direction_audit_v1/topology_qualification.json)区分原图物体拓扑与异常热图拓扑。TopoTTA v1已有热图cubical persistence及测试时分类器；工业点云孔洞定位亦有2024先例。VisA `holes`是语义类型，不能直接解释为轮廓孔洞。缓存仅命中所请求异常中的cashew066，连同6正常制成小图审看：不能确认穿孔或拓扑改变。此为7图MODEL_VISUALLY_REVIEWED，非全组或3D真值。未运行新前向或检出评价，输入拓扑仍为未证实假设，不以名称差异晋级；若继续须先证明超出普通灰度/形态学的互补证据。
