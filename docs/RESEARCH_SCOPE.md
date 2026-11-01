@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**PCAD部件监督来源核查（2026-11-02）：** [源码与目录回执](../research/outputs/crossworktree_direction_audit_v1/pcad_source_qualification.json)固定[作者仓库commit](https://github.com/tmdt-buw/pcad-dataset/tree/64dbff78a79fd4d44f93b14d90d0f6e0ed028ddb)。`defect_masks.py`从meta components与给定location/exchange标签生成部件区域，不能视为无GT部件发现；`render_synthetic.py:198–199`跳过非no-defect，未证明已发布正常—异常渲染配对。作者Drive目录列出原始120.72GB、final3.91GB、synthetic169MB和lighting887MB文件；仅目录读取成功，合成包canonical fetch以Transport closed失败，无下载完成或后台句柄。实际CAD资产、配对身份、装配关系和数据许可尚未核验。该入口只作辅助监督资格核查，不重启泛化几何蒸馏STOP，也不将CAD可用性当创新；VisA仍无目标CAD，迁移价值必须单独验证。零GPU、无方法GO。
+
 **正常跨批次检索停止（2026-11-02）：** `7a981bb`冻结109正常、排除同批次候选，比较RGB32 MSE与灰度梯度单位向量距离，均允许四个直角旋转，不配准/平移/裁块。[218条结果](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_normal_retrieval_result.json)CPU约1.3秒；全部跨批次约束复核通过。[固定8图审阅](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_normal_retrieval_review.json)两臂各4/8粗布局匹配，低于预先7/8门槛，边缘没有新增成功。多槽环孔、方形孔垫、细折线被匹配为其他结构；常见铜边角易匹配。这不是总体准确率估计，也不证明库中绝无合适参考，但当前配方不满足后续配对资格。保留STOP，不调参数或扩encoder搜索救它；不以数据存在替代可迁移机制证据，不启动通用hard-negative训练。下一候选回到其他真实失败机制。
 
 **同批次板面配对资格（2026-11-02）：** `d58f2be`在看图前固定训练集八类各一异常与同batch-side正常，排除所有val/test批次，以路径哈希选图，未按分数/GT位置优化配对。[八对审图回执](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_pair_review.json)：多数正常/异常布局不同，铜毛刺示例均为多槽环孔结构但姿态/裁切仍不同；不能解释为同位置或同实物前后对照。八类可选异常数88/55/16/14/210/129/1/3，最后short/open极少，类别重叠不可相加。该结果否定“batch-side即可隔离缺陷”的资格假设，不否定所有公共数据可用性。下一步若继续，先检验normal-only结构匹配及普通检索对照，不用GT挑模板；通用困难负例/模板检索既有先例不包装成创新。无训练、无新推理、无方法GO。
