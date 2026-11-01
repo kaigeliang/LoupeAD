@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**PCAD合成包内容收尾（2026-11-02）：** [完整回执](../research/outputs/crossworktree_direction_audit_v1/pcad_synthetic_content_audit.json)通过作者公开下载页取得169,094,002字节ZIP，全部成员CRC通过并保存本地SHA256（非作者公布SHA）。五产品各288张、共1440PNG，全部no-defect路径；无其他文件，故本包无CAD、部件标注、姿态侧车或缺陷配对图。每产品哈希固定一图审阅，仅支持正常完整装配体多视角渲染观察。源码`format_dataset_regular.py:264–271/360–369`还会跳过投影后空缺陷mask，不能把格式化数据当作独立物理可见性标签。关闭“直接由该合成包训练部件缺失配对”的提案；结论限本包，120.72GB原始CAD和真实final未检查，不断言所有资源都无此信息。尚无区别于既有几何/部件方法的可迁移目标，不为泛化设想启动大包生成或训练。零GPU、无方法GO。
+
 **PCAD部件监督来源核查（2026-11-02）：** [源码与目录回执](../research/outputs/crossworktree_direction_audit_v1/pcad_source_qualification.json)固定[作者仓库commit](https://github.com/tmdt-buw/pcad-dataset/tree/64dbff78a79fd4d44f93b14d90d0f6e0ed028ddb)。`defect_masks.py`从meta components与给定location/exchange标签生成部件区域，不能视为无GT部件发现；`render_synthetic.py:198–199`跳过非no-defect，未证明已发布正常—异常渲染配对。作者Drive目录列出原始120.72GB、final3.91GB、synthetic169MB和lighting887MB文件；仅目录读取成功，合成包canonical fetch以Transport closed失败，无下载完成或后台句柄。实际CAD资产、配对身份、装配关系和数据许可尚未核验。该入口只作辅助监督资格核查，不重启泛化几何蒸馏STOP，也不将CAD可用性当创新；VisA仍无目标CAD，迁移价值必须单独验证。零GPU、无方法GO。
 
 **正常跨批次检索停止（2026-11-02）：** `7a981bb`冻结109正常、排除同批次候选，比较RGB32 MSE与灰度梯度单位向量距离，均允许四个直角旋转，不配准/平移/裁块。[218条结果](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_normal_retrieval_result.json)CPU约1.3秒；全部跨批次约束复核通过。[固定8图审阅](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_normal_retrieval_review.json)两臂各4/8粗布局匹配，低于预先7/8门槛，边缘没有新增成功。多槽环孔、方形孔垫、细折线被匹配为其他结构；常见铜边角易匹配。这不是总体准确率估计，也不证明库中绝无合适参考，但当前配方不满足后续配对资格。保留STOP，不调参数或扩encoder搜索救它；不以数据存在替代可迁移机制证据，不启动通用hard-negative训练。下一候选回到其他真实失败机制。

@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-11-02。PCAD源码/作者Drive目录核查完成：部件mask依赖给定location；synthetic renderer仅no-defect，未建立前后配对。169MB合成包连接器下载Transport closed，无物化文件/活跃句柄；下一步有限内容核查。旧几何蒸馏STOP不变，无方法GO。目标ACTIVE。入口RESEARCH_SCOPE§3.5。
+文档更新：2026-11-02。PCAD synthetic169MB下载/全部CRC完成，5产品各288张正常PNG，无部件标签/CAD/姿态侧车/缺陷图。五图审阅完成；关闭“该包直接提供缺失配对监督”入口，原始大包未检查，不推断全资源不可用。未形成区别于旧几何蒸馏的目标，不启动训练；目标ACTIVE。入口RESEARCH_SCOPE§3.5。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
