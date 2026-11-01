@@ -292,6 +292,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **同部件缺陷空间资格：唯一正重叠是语义错配，停止该证据路径。** [先冻结协议](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_protocol.json)`ce12ccd`/源码`885ffc2`使用正常0363seed17的226报警像素，固定无膨胀；遍历pcb3全部100异常，只有相同历史模板参考0877且ECC成功、面积保留≥95%才合格。[结果](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_result.json)：6同参考、6面积合格，唯一与GT相交053（26像素、面积比1.0），矩阵往返误差7.11e-15。[原图与审核](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_audit.json)显示053板朝向约180°相反，正常右侧深色圆头元件被传到了异常右侧缺失引脚位置，实际圆头元件在左侧；不是同部件反光/缺陷对照。故当前0个已验证同部件配对，不放宽ROI或参考条件救结果，不等于公开数据普遍没有合适样本。这个具体反例说明同参考/面积/矩阵往返不能替代语义对应核验；既有GT-ROI数值原样保留，物理部件对应的解释仍受此限制。此为模板ECC几何，不能冒称观察到AD特征匹配出错。零encoder/GPU；当前反光区分路线未准入，返回选题筛查，不把普通配准修复直接作为CVPR创新。
 
+**匹配可信度候选排重（2026-11-02）：通用配准/可信匹配不准入新方法。** 本轮直接读取 [CAReg arXiv v1](https://arxiv.org/html/2406.08810v1)（2024-06-13）摘要、§III、§IV-A/B及§VI-A相关正文：训练为其他类别正常图，目标类别不重合；三层STN学习仿射特征配准，以SimSiam式余弦损失训练，目标类只有少量正常支持。AUTHOR_RESULT/VERIFIED限于论文描述，未复现代码或结果。故“正常图学习跨类别配准、不需要缺陷监督”已有直接先例；不能因RAID等另需辅助合成监督而推断normal-only配准是空白。结合本节既有InReaCh/CostFilter-AD/ObjectCore核查，当前笼统的可信度、互惠匹配、部件匹配提法不足以立项；不是证明全部对应关系研究无空间。
+
+[CFR官方PMLR页面](https://proceedings.mlr.press/v306/guo26ai.html)（ICML 2026）本轮只读摘要：针对3D→RGB一对多重建歧义，使用双向循环映射及推理时可信正常特征替换，在MVTec 3D-AD/Eyecandies评估。AUTHOR_RESULT/VERIFIED仅为摘要范围，全文/代码未审核；不是我们的单RGB匹配歧义对照，不能借其成绩支持VisA方法有效。两篇来源都没有证明本地ECC错配导致AnomalyDINO漏检。当前停止“通用匹配可信度”作为候选贡献，不新增模型实验、不重启已停配方；持续选题ACTIVE，下一具体机制尚未选定。下一轮先回到真实失败家族中尚缺直接证据的成因，只有明确输入、可证伪预测和强简单对照后才冻结实验。
+
+
 **9张高成本共同漏检视觉核查（2026-11-01）：** [逐图记录与源哈希](../research/outputs/crossworktree_direction_audit_v1/common_miss_visual_review.json)覆盖全部9图及3类各1正常。5张candle的GT在烛芯附近，4支蜡烛仍在；3张chewinggum为边角/窄边区域；capsules029为单个微小气泡标注。故missing/extra语义不能推成整物数量异常。原mask低整数值先经>0→255显示，修正初次近黑缩图后才解释，源mask未改。MODEL_VISUALLY_REVIEWED/GT辅助诊断，正常变化仅3样本不足，尚未证明统一机制。下一步需正常侧结构变异及无GT对应资格，不恢复已撤回语义标注或已停止reverse coverage；简单计数不是此组的有据方向。
 
 **共同漏检问题重排序（2026-11-01）：** [28图×6配置的正常排名诊断](../research/outputs/crossworktree_direction_audit_v1/common_miss_rank_priority.json)计算：strict score>threshold要检出某异常，所有normal score>=该异常者必同时报警；事后取六配置最小成本仅为oracle诊断，绝非选择器或阈值拟合。9/28图在最有利配置下仍需>10%本类正常报警，14/28需>=10%；candle000/031分别22%/20%，capsules029为16.7%，chewinggum032/033为16%、037为14%。cashew071最小为2%，不宜继续将其当成所有基线共同缺乏信号的代表。168个计数逐一与二分排序公式核对。数据历史暴露、图像分数非表征证明，不能据此声称人口FPR或独立确认；后续优先核查高成本失败的具体内容，不恢复已撤回语义标注或停止版本。
