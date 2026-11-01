@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**缺失材料方向资格（2026-11-01）：** [旧结果与原始近邻](../research/outputs/crossworktree_direction_audit_v1/missing_material_qualification.json)核对reverse-reference coverage固定版已失败停止，不重启；crop归档明确shift PCA keep未保存，不能从旧热图反推当前漏检由前景过滤导致。Marchi等2026原始出版页检索正文已描述正常渲染/test掩码并集保留缺失/新增区域；其3D重建与pose前提不同于VisA few-shot，不能直接移植，却足以否定“保留缺失区域”原则本身的新颖性。当前只有边角GT视觉描述，无筛选造成漏检的因果证据；不以名称变化恢复旧方向。
+
 **同图实例最小检测检验（2026-11-01）：** [固定协议](../research/outputs/crossworktree_direction_audit_v1/candle_instance_pilot_protocol.json)在200历史candle图保持32×32RGB与组件提取，100正常按SHA分3参考/25cal/72eval、100异常eval，200图均4组件。[结果](../research/outputs/crossworktree_direction_audit_v1/candle_instance_pilot_result.json)：同图其他3实例minMSE→4实例max的AUROC0.572917、TP14/100、FP6/72；跨图同位置3实例0.587778、TP14、FP4；跨图全部12实例0.612083、TP19、FP8。每臂7200异常正常对AUROC及阈值计数复算一致。正常方差下降没有带来该固定方案的检测增量，STOP_FIXED_RAW_RGB_INSTANCE_RECIPE，不扫crop/尺度/阈值。32×32整实例表征可能丢失微细结构，故非所有实例方法的否定；新方向仍需不同可证实机制，不能靠此前正常侧正向结果晋级。
 
 **同图实例正常侧资格（2026-11-01）：** [固定CPU协议](../research/outputs/crossworktree_direction_audit_v1/candle_normal_pair_protocol.json)与[100正常结果](../research/outputs/crossworktree_direction_audit_v1/candle_normal_pair_result.json)：448灰度>100、面积>=1%规则在100图均找到4候选组件，bbox32×32RGB均方差的同图实例对平均0.00168566，跨图同位置0.00193107，相对低12.71%，70/100图同图较低。只解码正常RGB，无GT/异常/模型前向；100源汇总复算一致。组件数不等于语义/烛芯配准正确，几何/光照/位置混杂未分离，不能称因果去干扰或检测收益。同图比较可作为下一最小验证的正常侧线索，但intra/inter correlation已有ICCV2023近邻，本轮仅检索摘要，创新资格未建立。
