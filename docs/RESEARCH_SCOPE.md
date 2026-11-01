@@ -99,10 +99,14 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
-**独立参考组成筛查（2026-11-01，冻结待运行）：** [协议](../research/outputs/ibadas_reference_probe_v1/protocol.json)与[选样身份](../research/outputs/ibadas_reference_probe_v1/manifest.json)固定六场景、seed17/29/43、K4三臂：clean A、与A互斥的clean B、dirty D。每场景共享15clean+15dirty正常校准图；查询每组固定哈希选4图，缺失组留空，隔离前述冲突重复。476唯一RGB、92查询，单视图448 DINOv2 ViT-S/14 NN；不是官方AnomalyDINO复现或新方法。图像阈值为正常校准最大值，像素阈值为各正常图q0.999最大值，严格大于；GT仅评分封存后用于评价。
+**独立参考组成筛查（2026-11-01，完成 / NO_GO）：** [协议](../research/outputs/ibadas_reference_probe_v1/protocol.json)与[选样身份](../research/outputs/ibadas_reference_probe_v1/manifest.json)固定六场景、seed17/29/43、K4三臂：clean A、与A互斥的clean B、dirty D。每场景共享15clean+15dirty正常校准图；查询每组固定哈希选4图，缺失组留空，隔离前述冲突重复。476唯一RGB、92查询，单视图448 DINOv2 ViT-S/14 NN；不是官方AnomalyDINO复现或新方法。图像阈值为正常校准最大值，像素阈值为各正常图q0.999最大值，严格大于；GT仅评分封存后用于评价。
 
 主门槛按query→seed→scene等权平均D/control响应比：相对A、B均需污渍均值下降至少10%、残留物均值保留至少95%，且至少4/6场景污渍响应对两控制均下降。次门槛要求独立正常校准后的总FP不增、TP不减；不按结果选择seed/参考或改门槛。最多476forward/1200秒/4GiB显存，零训练。所有样本为development，干净/污渍池有姿态背景混杂；即便通过也只支持已知简单控制，不代表因果或CVPR创新。可复现入口为 `scripts/research/{prepare_ibadas_reference_probe,fetch_ibadas_probe,run_ibadas_reference_probe,evaluate_ibadas_reference_probe}.py`，下载按固定revision逐文件哈希、实际PNG尺寸及decoded重复核验；资格未通过不启动模型。
 
+
+[完整结果](../research/outputs/ibadas_reference_probe_v1/result.json)在共存图上D/A与D/B的污渍响应比为0.88712/0.88000（六场景均下降），残留物响应比0.93699/0.93088，未达到0.95保护门槛。正常FP为A11、B15、D39/144；残留物TP为36、42、103/132；像素阈值any-hit为37、34、80/132。分母包含同一图三个seed重复观察，实际正常48图、残留物44图，不是独立276图。正常FP上升同时发生在clean（4/3/14）与nuisance-only（7/12/25）。图像AUROC场景/seed宏均值A/B/D=0.69358/0.72222/0.79861，pixel AP=0.40635/0.40679/0.39431。**排序改善存在，但既未保住局部残留物响应，也未满足冻结操作点的误报保护；不能把整体压低响应等同于安全抑制。** 阈值由各臂共同正常校准产生，不能把TP大增解释为原始残留物响应提高。
+
+[运行回执](../research/outputs/ibadas_reference_probe_v1/score_complete.json)：476唯一forward、36.55秒shared、PyTorch峰值allocated约115MiB（非整进程显存），零训练；GPU已释放。[输入资格](../research/outputs/ibadas_reference_probe_v1/input_qualification.json)核验476RGB+92mask，458,528,463字节，无新增decoded重复、实际几何一致。[CPU审核](../research/outputs/ibadas_reference_probe_v1/audit.json)覆盖全部54库×24token，float64重算最大误差9.22e-7，828条决策重聚合一致；不是独立模型或GT重建。源码冻结commit `42e74f11dc83987f2deb386e0393f2f2d0853d3c`，远端原始特征/距离/日志保存于 `/data/disk1/home/kgliang033/runs/ibadas_reference_probe_v1_20261101`。评价/审核命令见脚本docstring；producer使用 `--source source --data data --project PROJECT --out scores`。当前配方停止，不按测试结果调整参考、阈值或抑制强度。下一候选必须提供超出参考组成与普通校准的新区分信息，并继续以VisA课程主任务为最终适用门槛；尚未宣称选出新方法。
 
 **I-BADAS推理前内容资格（2026-11-01）：发现一组冲突重复及训练元数据宽高错误。** [资产审核](../research/outputs/crossworktree_direction_audit_v1/ibadas_asset_audit.json)固定原revision，读取24个RGB目录完整清单：2799文件、2798个encoded-content身份，没有训练/test相同内容哈希；不等于排除重编码/近重复或同实物泄漏。`test/000001/anomaly/rgb/00023.png`与`00237.png`的HF LFS SHA均为`a9bc2236f63132a8b08aff83db2b5a9e605e4a69a3b9869301d568e97a82cf89`，实际下载逐字节与decoded RGB也相同，却分别标为empty_dirty与non_empty，且区域标注不同。六模型unmasked两级分数均逐项相同；六模型masked均不同，其中AnomalyDINO masked由nuisance变residual。**这不能单独证明标签泄漏，但说明masked输入/预处理来源必须核实，不能仅按RGB路径把它当同条件证据。** 本轮不裁定哪个标签正确，不重算/改判已冻结旧统计；未来选样先隔离两个冲突路径，保留原因及原始分母。
 
