@@ -99,6 +99,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**受控采集公开数据资格（2026-11-01）：** [VID-AD实际ZIP核查](../research/outputs/crossworktree_direction_audit_v1/vid_ad_qualification.json)读取完整1,383,500字节目录（整包629,825,631字节），10,395 JPG＋451目录，没有mask、实例配对表或视频来源文件；固定GitHub commit `0cb6a4f`也未见对应清单。六张Tools同编号样本范围下载、CRC/大小及1080×1080解码通过，视觉上训练跨条件布局相近，测试螺栓朝向不同；这种相似性不能建立物理身份或序列独立。没有CRC/大小相同候选只排除整包逐字节重复，不排除视频近邻。图像级鲁棒性补充用途仍可能成立，**同实物因果配对资格未成立，故不启动按同名文件配对的实验**；无像素GT不能替代VisA定位要求。本轮零forward，不将数据资格核查称方法收益。持续选题保持ACTIVE，后续回到VisA真实失败寻找可由现有监督支持的机制，不再把获取物理配对作为所有新方向的前提。
+
+
 **结构关系方向筛查（2026-11-01，未晋级）：** [公开类型连接](../research/outputs/crossworktree_direction_audit_v1/extended_defect_type_join.json)从原固定VisA_Extended ZIP重新取1,700,439字节目录，SHA与旧回执一致；新增六类600异常路径全连接，602正常控制保留在原逐图表。PCB共有52共同FN；missing为17/92、bent为8/50、melt为26/147，类型重叠不可相加。pcb2/051标签missing、pcb1/025 melt、pcb3/002 bent，因此不得把此前视觉疑似连接解释当作已证实电路拓扑错误。仅路径/文件名连接，尚无类型mask像素与扩展集图像字节QA；不改旧图像和阈值。
 
 [排重回执](../research/outputs/crossworktree_direction_audit_v1/relation_direction_screen.json)：[UniVAD §3.4](https://arxiv.org/html/2412.03342v1)已有部件图聚合及几何匹配；[Hypergraph Normal World v1 §5–6](https://arxiv.org/html/2606.25368v1)已有正常DINO关系统计及置换控制，但作者实验仅breakfast-box。两者均未在本项目复现，不能把其局限反推为我们的创新成立。泛称“加关系图解决正常外观的缺失/错位”不晋级。下一资格检查为[VID-AD官方来源](https://github.com/nkthiroto/VID-AD)的实际实例/视频序列身份：公开链接及MIT声明已核对，目录称video frames；物理配对、序列隔离、像素GT及下载内容仍未验证。该数据只可能作补充，不能替换VisA或把固定规则误当同一实物配对。本轮零encoder/GPU，新方法实验NOT_RUN。
