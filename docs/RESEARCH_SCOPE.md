@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**spot正常局部对照资格完成（2026-11-02）。** `1641377`冻结[200正常图协议](../research/outputs/crossworktree_direction_audit_v1/spot_normal_control_protocol.json)，固定颜色前景/腐蚀8、sigma3灰度残差，各取亮暗极值；[回执](../research/outputs/crossworktree_direction_audit_v1/spot_normal_control_receipt.json)核对200原图SHA、产出400裁块。[4页视觉复核](../research/outputs/crossworktree_direction_audit_v1/spot_normal_control_review.json)可见正常深色小点、白亮点及大量管口/沟槽反光；不是人工标注或发生频率估计。
+
+[事后同统计重叠核查](../research/outputs/crossworktree_direction_audit_v1/spot_contrast_overlap.json)：三个暗缺陷负响应被同类正常极值超过的数量1/0/8（各100正常）；三个亮缺陷正响应为36/56/82。说明简单对比度已保留部分暗斑证据，亮斑仍有混淆。异常GT允许落在正常前景规则外，比较不对称，不能当部署FPR/召回。白斑041连未腐蚀颜色掩膜都仅覆盖8.49%GT；不能把正常颜色支持直接用作缺陷保留掩膜。此项仅诊断，无新方法GO、不调sigma/颜色、不重启旧配方。唯一源码保留服务器，已清理本轮临时副本；零GPU。下一假设必须解释亮缺陷与正常高光的区别且保留缺陷支持，不能泛称颜色过滤或增强。
+
 **六spot剩余漏检内容核查（2026-11-02）。** [固定选择](../research/outputs/crossworktree_direction_audit_v1/spot_visual_selection.json)、[渲染回执](../research/outputs/crossworktree_direction_audit_v1/spot_visual_receipt.json)及[逐例复核](../research/outputs/crossworktree_direction_audit_v1/spot_visual_review.json)覆盖全部6单spot残余及既有4正常对照。2页异常已视觉检查；正常页与上一轮已检查页SHA一致。033/034/039是暗斑；049/026/041为黄亮或白亮局部标记，不支持统一暗污点假设。049与033 raw-CLIP粗网格AP分别0.645833/0.7，已有排序证据而无报警；026有图像报警但GT未命中。12项同类正常max≥GTmax的经验计数经直接统计及排序二分核对，不是部署FPR。零新encoder/GPU。
 
 当前只补全失败类型内容，未形成方法GO。下一步先盘点固定正常集中的可比表面标记，避免只用正常整图或背景高响应替代局部正常对照；若提出新统计，须在完整single-spot家族验证两种亮暗方向，并包含普通局部对比度/颜色强对照。旧频率/亮度融合STOP保持，不因换标签重启。
