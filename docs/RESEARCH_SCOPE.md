@@ -99,13 +99,19 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**剩余10单scratch及正常对照已审（2026-11-02），未形成新方向。** [选择清单](../research/outputs/crossworktree_direction_audit_v1/scratch_visual_selection.json)包含全部10缺陷和四类raw-CLIP最高/最低响应正常各一，共18RGB/10GT；[渲染回执](../research/outputs/crossworktree_direction_audit_v1/scratch_visual_receipt.json)逐输入SHA核对，3页均已模型视觉检查，非人工标注。[逐例复核](../research/outputs/crossworktree_direction_audit_v1/scratch_visual_review.json)：八张意面划痕为弧形/碎片亮线，邻近合法沟槽；两PCB划痕邻近白色丝印。正常macaroni2/0484背景亮线、pcb1/0306背景深色标记附近有高NN响应，但这不构成因果证明或总体误报估计。GT裁图只展示，不进入推理。
+
+原始NN有4/10图像报警而无GT命中，不能统称完全漏报；085的粗32格PixelAP为0.789但未过阈值，不能称没有表征证据。全部同类正常max≥缺陷GTmax的经验比例，rawNN为13%–88%，APRIL为29%–100%；20项用排序二分另法核验，不是部署FPR。所有10的原始RGB/mask及冻结分数保持，零encoder/GPU。
+
+[FreqPrompt-AD原文](https://link.springer.com/article/10.1007/s44443-026-01084-9)这次已读§3.1–3.7、4.2，较原摘要级核查更完整：高斯残差分位归一、语义二次门控、全局方向移除、正常原型及融合均已明确；未看图/代码或复现。其FP讨论以正常patch语义低响应为条件，不是无分布误报保证。[排重记录](../research/outputs/crossworktree_direction_audit_v1/frequency_novelty_screen.json)已更新。**不把高频增强+语义/材质门控重新立项，也不重启旧背景/亮度配方。** 这批案例只提供更强对照下的失败证据；下一方向须有区别于这些先例的可检验条件，目前继续公开数据选题，无CVPR方法GO。
+
 **仿射度量与等维降维对照收尾（2026-11-02）：固定方案STOP。** `c3d5cca`冻结[五臂协议](../research/outputs/crossworktree_direction_audit_v1/april_metric_protocol.json)。[权重CPU检查](../research/outputs/crossworktree_direction_audit_v1/april_weight_spectrum.json)四层rank768、条件数128.57–155.61，不能把权重谱当数据协方差或缺陷证据。[真实结果](../research/outputs/crossworktree_direction_audit_v1/april_metric_result.json)：原始/仿射/去偏置/行空间/固定随机768维的persistent GT命中依次45/2/2/39/42（183），正常FP62/56/59/57/60（602），图像TP401/163/162/394/400（600）。主比较行空间−随机宏平均命中差−1.735个百分点，条件95%CI[-4.356,+0.239]，未过预定+3个百分点门槛；FPR差−0.5个百分点、CI[-1.662,+0.498]。状态NOT_SUPPORTED，不扫维数、种子、奇异值或训练。
 
 [审核](../research/outputs/crossworktree_direction_audit_v1/april_metric_audit.json)33230地图/决策、3000另法AP通过，1202原始/仿射重放误差0；未独立重跑encoder/bootstrap。162.286秒含CPU分解及模型加载、1226imageforward、峰值3.390GB/shared，GPU已释放。去掉方向缩放后恢复大部分近邻检出，**度量失配是实质性解释；没有学到的子空间优于普通等维降维的证据**，不据此断言完全无信息损失或所有监督无用。完整范围、审计源码远端路径及SHA在[资格记录](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)。
 
 新先例[Do Words Matter? v1](https://arxiv.org/html/2610.34610v1)，2026-10-25预印本：本轮读§3–5、6.5、7，未审附录证明/图。已研究固定二元锚、可旋转适配器下的尺度等价和多类别Gram几何，以及冻结迁移的适用边界；作者明确干扰机制未测、种子接近并非正式等价检验。因此泛称文本几何/保留几何不是新方向。
 
-**下一失败入口：** 事后合并上述五种相关评分与文本臂，183旧持续漏检中116仍全部无GT命中，其中77也全部无图像报警；单类型missing28、melt26、chip20、scratch10、bent8、crack6、spot6、broken2，混合类型10另记，不重复计数。它们不是六个独立模型。先查看全部10张单scratch及正常对照，再选择问题；此选择不是验证集/新颖性或方法GO，不重启missing/melt/chip旧配方。
+**下一失败入口：** 事后合并上述五种相关评分与文本臂，183旧持续漏检中116仍全部无GT命中，其中77也全部无图像报警；单类型missing28、melt26、chip20、scratch10、bent8、crack6、spot6、broken2，混合类型10另记，不重复计数。它们不是六个独立模型。全部10张单scratch及正常对照已审，见本节顶部；此选择不是验证集/新颖性或方法GO，不重启missing/melt/chip旧配方。
 
 **投影空间普通近邻诊断完成（2026-11-02）。** `ed784db`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/april_projection_protocol.json)，同1202查询/24参考、四层、正常五折阈值，将同一APRIL仿射投影同时用于query与reference，再以FP32余弦近邻评分。[结果](../research/outputs/crossworktree_direction_audit_v1/april_projection_result.json)：投影NN/原始NN/文本评分在183持续漏检中的GT命中2/45/44，正常FP56/62/57（602），图像TP163/401/241（600）；投影NN六类persistent median PixelAP均下降。主比较宏平均命中差−23.996个百分点，条件95%CI[-30.705,-17.392]；FPR差−1个百分点、CI[-3.667,+1.820]。原预设增量门槛NOT_SUPPORTED，不调参救回。
 
