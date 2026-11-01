@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**多组件与缺失证据排重（2026-11-01）：** [全量组件完整性重聚合](../research/outputs/defect_type_diagnosis_v1/component_completeness.json)固定原阈值，六配置均覆盖600异常图；245图有多个原生二值GT组件。AD-K4三seed分别有108/111/114图只命中部分组件，AC为110图；这里“全部命中”也仅要求每组件至少一个像素命中，不是完整分割。22图的所有组件等效448面积均≥196像素，AD仍分别4/5/4图只命中部分。该面积筛选只是描述性分层，不证明完整patch支持、不证明竞争因果；正常报警沿用既有360图记录，预测没有改变。
+
+[来源及旧结果核对](../research/outputs/defect_type_diagnosis_v1/followup_sources.json)确认：原缺陷共存干预已NO_GO；反向参考覆盖已SCREEN_CRITERIA_NOT_MET（旧README顶部NOT_RUN被后续完成结果取代）。[DAPO v2 §6.1–6.2](https://arxiv.org/html/2512.09446v2)明确讨论缺失部件与普通背景的歧义，并提出对象级先验/few-shot未来方向。因此局部不完整、类型提示、反向匹配均不直接晋级新候选，也不重启旧公式。
+
+下一资格项转向**公开同一实物多视角能否用于区分可见性与识别失败**，尚非方法立项。Real-IAD官方提供五视角与样本级分组，但本轮只读数据说明，未核验对应mask可见性或同一物理缺陷的跨视角身份，不能当作缺陷前后因果配对。官方HF需同意信息共享及数据条款，当前账号访问尚未核验，未代为接受。通用多视角融合已有[CVAD官方摘要](https://ieeexplore.ieee.org/abstract/document/11685361/)与[VSAD出版摘要](https://ojs.aaai.org/index.php/AAAI/article/view/37299)，不据发现公共数据宣称创新；若推进方法，仍须解释如何保留报告要求的VisA单图输入及image/pixel评价。
+
+
 **缺陷类型事后诊断（2026-11-01，OUR_EXPERIMENT / PATH_JOIN_VERIFIED）：** [回执与全部分组](../research/outputs/defect_type_diagnosis_v1/receipt.json)把原六类600异常、360正常的六个既有配置（template、AE、AC、AD-K4三seed）按路径对齐到MultiADS作者[VisA_Extended](https://huggingface.co/datasets/zhKingg/VisA_Extended)的逐类型mask文件名。HF revision为`28b429e670d569c1e13690681fe7b3de6a88d9c7`；只读取ZIP末尾与1,700,439字节中央目录，未下载1.91GB全包。此前GitHub `meta.json`实际全部`specie_name`为空，不能作为类型来源；此修正记入回执。目录有1,200异常图身份及1,389类型mask，六类600图均能连接，其中90图含多类型。
 
 原28张共同FN和66张AD三seed持续FN复现；28张共同FN分散于18个类别×类型组合，尚不支持统一类型盲点。全部类型及组合、零漏检组和分母保留在`type_groups.csv`，多类型组重叠，不做独立样本推断。具体对照：cashew单一holes共20图，AD三seed持续FN14；AE/AC各FN2/4。但原生39组件的any-hit，AE仅9组件/7图，AC28组件/17图，AD三seed分别5/3/5组件及5/3/5图。故AE的18张图像报警不能称为18张缺陷被定位。该类50正常图FP分别AE3、AC1、AD1/1/2；六类360正常合计template10、AE17、AC20、AD24/23/25。原阈值不变，不据类型调参。
