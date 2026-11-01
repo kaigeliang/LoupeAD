@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**MIRAGE内容资格检查（2026-11-02）：解码通过，像素监督暂不准入。** [预先固定子集](../research/outputs/synthetic_utility_screen_v1/content_subset_protocol.json)在下载前提交`265b2fe`，每类按源路径和生成路径的固定哈希取1例，共15类；非按图挑选。[下载回执](../research/outputs/synthetic_utility_screen_v1/content_subset_receipt.json)保留固定revision、30文件SHA/尺寸/掩码取值；[模型视觉审阅](../research/outputs/synthetic_utility_screen_v1/content_subset_review.json)看完三页15对，部分局部暗损伤与mask位置接近，但多例接近整物体掩码，tile/wood近全图，zipper有右边条带。尚未取得原始正常源图对照、核明mask极性/生产约定，不能直接判作错误或当可靠GT训练；不自动反色/筛图挽救，不估计全库错误率。下一步查源图对应与官方mask约定；零模型训练，持续搜索ACTIVE。
+
 **辅助合成来源范围澄清（2026-11-02）。** [MVTec来源元数据核查](../research/outputs/synthetic_utility_screen_v1/auxiliary_source_qualification.json)读取MIRAGE固定revision的7500行生成日志（15类各500），逐源路径分组；只支持另立MVTec辅助监督→VisA设定，不能将此前目标K-shot空组/不足扩大为所有辅助来源不可用。源图/掩码内容及数据许可未完成资格确认，未训练；MVTec也不能同时称未见评价集。DPA v1 §III-A/III-B1已有跨产品异常概念解耦、保留/去除/添加配对任务及类型兼容过滤，且正常对应图来自inpainting而非物理损伤前态。泛化的合成迁移不是新颖性，下一关是固定子集内容/源身份核查及具体机制，不因7500行元数据晋级。
 
 **参考token重复占用诊断：固定配方STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/collision_probe_protocol.json)/源码`16aba2c`先冻结：完整1202开发图、原5折，每类仅其他折正常图估计32768个参考token的平均占用；query分数为log((占用+1)/(正常均值+1))，对照原占用及已保存cosine距离，不合并旋转坐标、不读GT拟合。此为诊断，不重启反向覆盖或全局OT方法。[结果](../research/outputs/crossworktree_direction_audit_v1/collision_probe_result.json)CPU8.48秒、2404输入哈希通过、零encoder/GPU。183持续FN的六类median pixel AP：surprise为.00885/.00694/.01679/.01615/.01499/.04861，distance为.16934/.20597/.13899/.14902/.12687/.18829；0/6达到比两个对照高.05，距离保护失败。同折正常图max排名成本≤10%的数量surprise31、原占用24、distance46，差−15；不是GT命中或实际阈值修复数。冻结联合门槛失败，不调整平滑/方向/旋转合并挽救。
