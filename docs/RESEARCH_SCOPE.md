@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**逐图共同偏移的简单控制STOP（2026-11-02）。** `0adbf86`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/image_offset_protocol.json)：原1202图、rawNN/APRIL两地图，不改特征/参考/折；每张32×32地图减自身float64中位数，不clip或缩放，再按原同类其他折正常max/90%阶次/strict规则校准。原地图1202文件SHA及2404峰值全匹配，零encoder/GPU/训练，CPU1.82秒。此为普通统计控制，不是新颖方法；不会因结果再换percentile或加尺度项。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/image_offset_result.json)：rawNN持续漏检GT命中45→43/183，全异常315→308/600，正常FP62→59/602；持续组macro差−1.044pp，条件固定阈值95%bootstrap区间[−3.920,+1.631]pp，正常差−0.500pp、区间[−1.497,+0.497]pp，全异常差−1.167pp。未过冻结的持续组lower≥3pp及全异常非劣−1pp门槛。APRIL描述性对照持续44→44、全异常203→205、正常FP57→56；不能择取这一微小变化称方法有效。所有类别保留，目标GT仅用于评价原峰的代数变换。
+
+[审核](../research/outputs/crossworktree_direction_audit_v1/image_offset_audit.json)通过排序取中位数、严格名次重算2404行决策、独立整数索引重采样/手动分位插值，区间最大差1.73e−18；不是另一次特征/GT推理。减常数在精确算术下保持图内排序/峰位置，改变跨图排名，但本次未改善所需端点；不证明所有图像条件校准或全局干扰不存在。源码保存`cache/image_offset_probe/`，远端路径见回执，原缓存/阈值不覆写。下一机制需有不同的证据，不重启这套归一化配方。
+
+
 **episodic校准候选边界（2026-11-02）。** [原文与标量核验](../research/outputs/crossworktree_direction_audit_v1/episodic_calibration_prior_audit.json)：[Transfer Neyman–Pearson](https://proceedings.mlr.press/v258/kalan25a.html)正式AISTATS2025页面确认，本轮读arXiv v1 §3–4.1及Theorem1/Remark2，未审证明/代码。其§3.2共享正常分布μ0，Eq7–8显式使用目标异常样本风险；不能直接套到本项目目标异常GT仅评价、跨类别正常分布变化的设置，也不能仅凭设置差异宣称新颖。[Meta-XB v1](https://arxiv.org/html/2210.03067v1)读§III-A–D、Assumption1及引言：soft quantile/pinball、sigmoid、softmin构成的跨任务校准训练已有。其per-task有效性对校准/测试抽样取概率、依赖exchangeability，不是固定校准集的条件FPR或召回保证；未审图/附录证明/代码。
 
 **只学分数尺度不能修复当前排序。** 对组内统一严格递增f，正常第k阶次变为f(τ)，故f(s)>f(τ)与s>τ等价。原rawNN/APRIL的2404行以固定f(s)=3s+7重放，2404阈值重建、3604报警/GT命中决策和1200正常峰重叠排序均不变。未覆盖改变特征、非单调映射、制造ties或不同聚合，不能泛称全部校准无效；没有新预测/训练或覆盖旧阈值。这排除仅episode正比例/偏移校准作为修复机制。下一方案必须提出有证据且能改变相对排序的可迁移信号，普通NP/meta/softquantile损失本身不足立项。
