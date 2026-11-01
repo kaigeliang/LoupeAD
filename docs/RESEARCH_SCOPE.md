@@ -100,6 +100,15 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 ### 3.5 下一项验证及退出条件
 
 
+**几何拓扑直接先例与坐标资格（2026-11-02）：不进入原始池化Jacobian检测配方。** [原文核查](../research/outputs/crossworktree_direction_audit_v1/geometric_topology_prior_audit.json)进一步读取NeurIPS2021《Spot the Difference: Detection of Topological Changes via Geometric Alignment》§2.2–4.2相关方法/训练段落：已有配准分布、逐像素似然与变换先验、双向共同坐标评分及Eq7正常对照校正；其比较器也包括log²绝对Jacobian determinant。未复现作者代码，未审实验结果表/附录，医学训练预算不等于VisA K4。通用“拓扑异常+正常校正”不是新贡献。
+
+冻结producer `27fc9d2`仅读602正常图已保存的最近邻索引，不读异常GT、不运行encoder/GPU。[坐标资格结果](../research/outputs/crossworktree_direction_audit_v1/match_coordinate_support.json)：每图32×32网格中961个左上/右/下三点邻域，共578,522个；三点同reference-view的比例逐图中位数：macaroni1 .1561、macaroni2 .2149、pcb1 .1150、pcb2 .1061、pcb3 .1582、pcb4 .1322；混用不同reference-image分别 .8314/.7393/.8632/.8522/.8200/.8221。保持相同reference而只跨旋转者另列，不将其与不同实物参考混淆。参考视图顺序绑定原匹配源码/receipt，所有602缓存SHA通过。[保存计数另法审核](../research/outputs/crossworktree_direction_audit_v1/match_coordinate_support_audit.json)602身份、1806分区等式与6组总计通过，非另一次逐token索引计算。
+
+代数反例：恒等三角形(0,0),(1,0),(0,1)行列式1；后两点换成32网格的180°旋转坐标而不逆变换时，坐标为(0,0),(30,31),(31,30)，行列式−61。此为抽象坐标反例，不是OpenCV旋转数值复现。逆旋转只统一同一参考图的视图，不能自动建立不同参考实物之间的语义坐标。即使三点同view，正常图仍有负/零det，可能来自最近邻量化/重复纹理，不代表物理折叠。
+
+因此本轮没有缺陷识别或收益结果，也不声称所有空间一致性方法无效；排除的是将多参考离散索引直接当连续形变场的动机。若未来重访，须先建立共同对应坐标及普通配准强对照。当前不为挽救这一配方加配准/扩参，转向下一项不同机制；搜索ACTIVE，无CVPR方法GO。
+
+
 **四角信号的来源资格（2026-11-02）。** [1202图编码/采集元数据](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_metadata.json)由冻结脚本`fedb199e`提取并核验原图SHA：同一类别正常/异常的尺寸、JPEG量化表、采样、progressive及ICC签名完全相同；无EXIF/拍摄时间标签，无文件SHA完全重复。[另法汇总审核](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_metadata_audit.json)1202身份/12组通过。该结果排除这批图片的简单尺寸/编码参数标签差异，不能排除更早的处理历史、相机/光照、近重复、同实物或批次混淆。作者README的data description/preparation没有给出采集组ID；未把编号当时间，未声称完整原论文不提供信息。
 
 [双供图四角干预协议](../research/outputs/crossworktree_direction_audit_v1/corner_intervention_protocol.json)及源码`e5ab98e`先冻结：完整1202图，每图选同类别、不同fold的一张正常/一张异常供图，以固定哈希选择，不依赖分数/GT；448 resize后只换四个16×16角落，其余像素逐图assert完全不变。同标签供图保留为编辑对照。目标是原有监督全局DINO探针，不是AnomalyDINO，也不训练新干预头。原图分数先做1202项parity，固定12图检查encoder parity；预算2416forward/600秒/2GiB峰值。供图标签用于诊断，非normal-only部署。硬粘贴接缝仍是解释限制，不能由此直接推出自然采集条件的因果效应。[完整结果](../research/outputs/crossworktree_direction_audit_v1/corner_intervention_result.json)：2416forward、163.89秒shared A6000、峰值117,189,120字节，12encoder parity最大差0，1202原图头分数差2.96e−11。正常/异常两组的“异常供图分数−正常供图分数”中位数，以原始该类OOF分数std归一：macaroni1 .0417/−.1962，macaroni2 .0029/.0230，pcb1 .0444/.0271，pcb2 .2123/.0321，pcb3 −.1526/.1200，pcb4 .0076/−.0174。预设两组均≥.05且≥3类，实际0类，判定`TINY_CORNER_RECIPE_STOP`。不降低门槛、不扩大换图范围挽救此配方。
@@ -108,7 +117,7 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 [独立审核](../research/outputs/crossworktree_direction_audit_v1/corner_intervention_audit.json)用sklearn SVD重拟合30头，3606原图/干预预测最大差1.13e−13，2404供图身份、12组方向性统计、18项AUROC与晋级判定核验通过；非独立encoder/像素编辑重跑。远端`runs/corner_intervention_20261102`保留head、供图身份及原始/干预global vectors，SHA在结果中，GPU退出后仅原其他用户常驻uvicorn保留。当前“背景标签捷径”不升级为方法研究，持续搜索保持ACTIVE。
 
-下一候选初筛回到跨位置匹配的空间结构，但不把泛化的拓扑保持当新颖性：[NeurIPS2021原论文](https://papers.nips.cc/paper/2021/file/7867d6557b82ed3b5d61e6591a2a2fd3-Paper.pdf)本轮实际读取摘要、§1–2及§2.2开头，已提出借助配准检测拓扑变化，采用条件VAE与变换先验、在细胞/脑影像验证；后续方法/实验尚未审完。下一步先核查这种先例与我们的多参考离散匹配场是否存在可验证区别，不直接实施或声称新方法。
+下一候选初筛回到跨位置匹配的空间结构，但不把泛化的拓扑保持当新颖性：[NeurIPS2021原论文](https://papers.nips.cc/paper/2021/file/7867d6557b82ed3b5d61e6591a2a2fd3-Paper.pdf)本轮实际读取摘要、§1–2及§2.2开头，已提出借助配准检测拓扑变化，采用条件VAE与变换先验、在细胞/脑影像验证；后续§3–4.2方法及正常坐标资格已在本节顶部完成核查；原始池化Jacobian未进入检测实验。
 
 
 **四角原始RGB诊断（2026-11-02）：通过后续核查门槛，尚非方法GO。** 动机是检查此前全局特征图像分类阳性是否伴随缺陷外的标签相关信息，不能用整图ViT背景token证明这一点。[冻结协议](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_protocol.json)与producer `1044fb5`：完整600异常/602正常、原五折、448 bilinear RGB，固定四个16×16角落池化的54维RGB直方图/均值/标准差，对照同维整图颜色；每类训练折标准化，ridge λ=.01、60次拟合。标签用于监督诊断，不是normal-only few-shot方法；全体仍为已暴露development。
