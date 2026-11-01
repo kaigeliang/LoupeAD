@@ -34,7 +34,7 @@
     }
   ],
   "candidate": {
-    "status": "HYPOTHESIS_ONLY",
+    "status": "BROAD_CANDIDATE_STOP_PRIOR_OVERLAP",
     "question": "Can public multi-illumination supervision identify which surface cues transfer reliably to single-RGB inspection without hallucinated geometry?",
     "constraints": [
       "VisA remains main single-RGB few-normal-reference task",
@@ -58,5 +58,16 @@
     "model_runs": 0,
     "gpu_runs": 0
   },
-  "preserved": "All prior frozen failures, report and caches unchanged."
+  "preserved": "All prior frozen failures, report and caches unchanged.",
+  "followup": {
+    "status": "BROAD_CANDIDATE_STOP_PRIOR_OVERLAP",
+    "source": "https://arxiv.org/html/2405.13571v3",
+    "read_scope": "Method: feature extraction, F2F/F2I/I2F and optimization; RGB inference results; asymmetry analysis and limitations. Text only, no visual figure review or reproduction.",
+    "author_method": "Frozen RGB/point-cloud encoders; normal-pair mapping; generated missing-modality features scored against memory banks and fused.",
+    "author_analysis": "Already asks what information transfers, observes weak RGB-side benefit, and attributes failures to missing spatial evidence; explanation is an author interpretation, not an information-theoretic proof.",
+    "decision": "The proposed broad question about transferable versus hallucinated geometry is also covered. No distinct intervention or GT-free reliability signal established, so do not start training or pursue access requests just to instantiate it.",
+    "version_boundary": "Published PDF introduction obtained as web text (DOI10.1016/j.inffus.2025.103572); follow-up web find timed out, screenshot returned no viewable image, local download403. Method/limitations claims above explicitly use v3, not verified final-version equivalence.",
+    "rejected_restart": "Attention/context suppression is already a stopped local route (RESEARCH_SCOPE locality_intervention); exploratory search does not authorize restarting it.",
+    "next_action": "Select another failure mechanism with an explicit observable and strong simple comparator before choosing a new module. No replacement candidate accepted."
+  }
 }
