@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常热点来源视觉检查（2026-11-01）：** [固定阈值top4失败图审看](../research/outputs/crossworktree_direction_audit_v1/holes_hotspot_visual_review.json)按预测像素数选435/367/050/130，数量224/145/137/58与前轮一致。435/367主要含产品内部表面纹理响应，距启发式轮廓中位37.65/53.25px；050/130主要热点更靠边，中位9.85/8.03px。MODEL_VISUALLY_REVIEWED缩放叠图，非人工产品分割或物理表面判断；边界本身是gray>80启发式。故“全为背景泄漏”解释不成立，单纯边缘屏蔽不能解决该组误报；不据四张结果拟合过滤器。下一机制必须兼顾正常内部纹理与真实微小暗斑，且接受经典blob/形态学强对照。
+
 **组件命中的正常代价（2026-11-01）：** [不改参数的像素复核](../research/outputs/crossworktree_direction_audit_v1/holes_precision_result.json)补充20异常+25正常的448空间结果：黑帽exact256bin PixelAP0.755827；阈值26处TP1298/GT1614，预测2907像素，合并precision0.446508、recall0.804213。25/25正常图均有像素报警，共871像素（单图最大224），故将“any hotspot”改为image alarm会使本诊断正常FPR100%，不能把39/39组件hit解释为解决报警。纯暗度PixelAP0.279654、precision0.576、recall0.267658，17/25正常有像素报警。前轮90case字段逐项一致，直方图AP独立公式复算通过，像素图未独立重建；不与原分辨率基准混用。下一候选需提供区分正常微纹理和缺陷暗斑的额外证据，经典热点/聚合本身不晋级。
 
 **暗斑定位与报警分离检查（2026-11-01）：** [冻结后续诊断](../research/outputs/crossworktree_direction_audit_v1/holes_localization_protocol.json)保持15×15及原读出，50历史正常按路径SHA分25cal/25诊断test，仅本诊断重校准，原基线阈值不变。[结果](../research/outputs/crossworktree_direction_audit_v1/holes_localization_result.json)：黑帽峰值在GT内20/20；448-nearest GT的39组件均达到>=10%像素命中；image阈值max(cal)下TP11/20、FP2/25，joint hit21/39。纯暗度TP0、FP0、组件hit20/39。90图像决策从上一轮已保存分数复算一致；GT几何未独立重建，非原分辨率指标。支持此posthoc类型组存在可定位经典暗斑信号，而图像聚合/校准仍漏报；不支持拓扑创新、强基线优势或新方法GO。形态学表面缺陷检测有直接公开先例。下一步仅考虑能超出已测top-k/scan及既有AE/AC的机制，不能以替换聚合继续扫参。
