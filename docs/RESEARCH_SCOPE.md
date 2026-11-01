@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**多视角数据资格收尾（2026-11-01）：** [访问与元数据实检](../research/outputs/defect_type_diagnosis_v1/multiview_qualification.json)：Real-IAD服务器请求连接失败；本机现有凭据随后得到HTTP403/GatedRepo，明确账号不在授权列表。未代为申请、接受条款或修改权限；官方GitHub元数据目录仅`.gitkeep`。原论文§3.1–4.2支持同一实物五视角及逐图mask，却不能单凭此建立逐缺陷跨视角对应、可见性真值或缺陷前后配对。
+
+替代公开来源[MANTA作者页面](https://grainnet.github.io/MANTA)关联Figshare article27934938/version3，其API和`distribution.md`读取成功，MD5与平台元数据一致：38类各800条对象拼图，正常训练数500–731，测试异常23–100。只读取元数据，未下载约10GB图像档案。作者页数据许可CC-BY-NC-SA4.0与Figshare条目CC-BY4.0不一致，保留差异，不据较宽者宣称再分发权限。MANTA原论文§3.1–3.2描述五个裁切视角按固定顺序拼图及二值像素标注；目前未确认逐缺陷对应、标定或before/after身份。
+
+**不晋级方法、不运行模型。** 数据数量可行不等于所需因果结构可用；[GLAD v1摘要](https://arxiv.org/abs/2608.25168)还已覆盖跨视角重建信息泄漏及全局/局部门控。当前缺的是超出现有融合、且能在VisA单图任务上验证的明确机制与方法，未建立。仅因缺少Real-IAD访问不阻塞整条选题目标；暂不为尚未成立的方法索取权限或下载大型替代数据。
+
+
 **多组件与缺失证据排重（2026-11-01）：** [全量组件完整性重聚合](../research/outputs/defect_type_diagnosis_v1/component_completeness.json)固定原阈值，六配置均覆盖600异常图；245图有多个原生二值GT组件。AD-K4三seed分别有108/111/114图只命中部分组件，AC为110图；这里“全部命中”也仅要求每组件至少一个像素命中，不是完整分割。22图的所有组件等效448面积均≥196像素，AD仍分别4/5/4图只命中部分。该面积筛选只是描述性分层，不证明完整patch支持、不证明竞争因果；正常报警沿用既有360图记录，预测没有改变。
 
 [来源及旧结果核对](../research/outputs/defect_type_diagnosis_v1/followup_sources.json)确认：原缺陷共存干预已NO_GO；反向参考覆盖已SCREEN_CRITERIA_NOT_MET（旧README顶部NOT_RUN被后续完成结果取代）。[DAPO v2 §6.1–6.2](https://arxiv.org/html/2512.09446v2)明确讨论缺失部件与普通背景的歧义，并提出对象级先验/few-shot未来方向。因此局部不完整、类型提示、反向匹配均不直接晋级新候选，也不重启旧公式。
