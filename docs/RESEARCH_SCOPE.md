@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**跨图峰值可分性复盘与训练先例筛查（2026-11-02）。** [诊断及来源](../research/outputs/crossworktree_direction_audit_v1/cross_image_tail_screen.json)绑定原rawNN/APRIL两评分结果，覆盖完整600异常/602正常，不只选失败病例。至少一个全局峰在GT内的异常数为348/313，其中仍未报警87/121；两组的GT峰被同类其他折校准正常图最高分超过的比例中位数均22.5%。183持续漏检开发组对应41/31例。等峰可能同时出现在GT外，不称唯一定位或完整分割；AP≥0.5仅事后分层，87/121例中分别42/53例满足。原正常FP62/57（各602分母）不变。4808严格阈值决策检查、1200正常阈值重建和1200直接计数/bisect排序重叠复算通过；零新预测/训练，不将校准集重叠当独立未来FPR。这支持分数可分性问题，不能证明训练损失导致漏检。
+
+再次核对旧710记录的参考混用负结果，不重启单参考约束/占用统计。[UniVADv2 v1](https://arxiv.org/html/2606.29714v1)本轮读引言及§III–IV-A相关文本公式：明确处理局部合理但整体错误的组合，Eq14为作者明示的单边row-softmax松弛，不是严格双边Sinkhorn；还包含episode门控与异常/正常patch排序训练。泛化一致性/OT/可靠性门控不新，辅助异常监督与目标异常支持须分开。
+
+转查跨图分数训练：[DevNet](https://arxiv.org/abs/2108.00462)只核作者摘要，topK MIL偏离学习已有；尝试v3HTML404，不声称全文读过。[DevPrompt v1](https://arxiv.org/html/2601.15453v1)读§3.1–3.4/4.1–4.2，明确难正常patch、topK和偏离目标；公式有异常标签项而实验称normal-only，具体实现监督尚未核实。[tapAUC v2](https://arxiv.org/html/2502.11570v2)读§3.1–3.3至Eq3，困难负例子集及成对平方hinge已有，作者异常标签选阈值不符合本项目目标正常校准条件。三者均未复现；不能把一般hard-negative/MIL/partialAUC训练当新贡献。目前只有问题支持，没有区别于这些先例的可迁移机制，不启动换损失训练。
+
+
 **正常上下文选参考资格检验STOP（2026-11-02）。** `fd84162`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/context_predictability_protocol.json)：六类602正常查询/24个原K4参考、身份不交叠，所有RGB SHA通过；128方形RGB切8×8格，目标格不参与选择。各臂统一用其余63格估计参考对应RGB均值偏移；比较四参考均值、全局余格最近参考、相邻3×3环最近参考，另报仅评价可用的目标oracle。无encoder、注册、训练或异常输入，CPU131.87秒。
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/context_predictability_result.json)：邻域路由相对全局路由宏平均MSE降低8.24%，但相对四参考均值增加6.18%；pcb1/2/3分别比均值差10.47%/7.88%/5.79%。预设同时胜两个对照至少5%、四PCB均不恶化门槛失败，停止此固定RGB规则，不扫邻域/分辨率或追加异常检验。均值可能平滑细节，正常MSE不是缺陷保留或检测收益；无配准的失败不否定语义上下文模型。[审核](../research/outputs/crossworktree_direction_audit_v1/context_predictability_audit.json)核对154112保存误差项的聚合及八格独立RGB重放，最大差1.33e-16；八格改变目标后参考选择与预测不变。仅验证缩放格子排除，双线性边界的原图像素混合仍在，不能称严格原图因果隔离。
