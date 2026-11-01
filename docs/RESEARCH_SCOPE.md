@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**六spot剩余漏检内容核查（2026-11-02）。** [固定选择](../research/outputs/crossworktree_direction_audit_v1/spot_visual_selection.json)、[渲染回执](../research/outputs/crossworktree_direction_audit_v1/spot_visual_receipt.json)及[逐例复核](../research/outputs/crossworktree_direction_audit_v1/spot_visual_review.json)覆盖全部6单spot残余及既有4正常对照。2页异常已视觉检查；正常页与上一轮已检查页SHA一致。033/034/039是暗斑；049/026/041为黄亮或白亮局部标记，不支持统一暗污点假设。049与033 raw-CLIP粗网格AP分别0.645833/0.7，已有排序证据而无报警；026有图像报警但GT未命中。12项同类正常max≥GTmax的经验计数经直接统计及排序二分核对，不是部署FPR。零新encoder/GPU。
+
+当前只补全失败类型内容，未形成方法GO。下一步先盘点固定正常集中的可比表面标记，避免只用正常整图或背景高响应替代局部正常对照；若提出新统计，须在完整single-spot家族验证两种亮暗方向，并包含普通局部对比度/颜色强对照。旧频率/亮度融合STOP保持，不因换标签重启。
+
 **IPAD实际权重资格核查（2026-11-02）。** [资格记录](../research/outputs/crossworktree_direction_audit_v1/ipad_source_qualification.json)新增38,875字节权重SHA与Git blob校验，CPU `weights_only=True`读取元数据，未启动CLIP/DINO或GPU。实际19异常类、无normal，与README的20类含normal不符；加载器以实际class_names为准。元数据指向MVTec，base1258（类别/属性两路加和一致）、旋转后5032、mosaic1006、每epoch6038、epoch50；这些是checkpoint自述，不等于训练独立复现。固定源码树59项未截断，未找到逐图manifest/训练实现，不能证明逐样本隔离，也无证据断言VisA泄漏。
 
 分类器在19异常属性间softmax，Stage2取top1概率；它是条件属性置信度，不能直接当normal-vs-abnormal概率。**直接用属性置信度补漏检的配方停止资格推进**，不添加normal prompt或调阈值救回，不将项目宣称无效。训练来源/普通负例校准/候选覆盖及相对APRIL新增证据均未建立，完整方法实验NOT_RUN。后续选题应提出区别于现有二元异常监督与属性命名的机制；当前无方法GO。
