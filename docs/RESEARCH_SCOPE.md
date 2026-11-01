@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**合成源图对照完成（2026-11-02）。** [源图回执](../research/outputs/synthetic_utility_screen_v1/content_source_receipt.json)15份正常源图均与既有MVTec manifest SHA一致，非生成器摄入哈希证明；[三联图审阅](../research/outputs/synthetic_utility_screen_v1/content_source_review.json)看完15例。wood/toothbrush确实出现大范围纹理/刷毛变化，不能按mask面积直接判错；zipper源图与生成图边界位置不同且mask包含右侧条带，构图副变化是待验证解释。官方代码固定`b27ae7b`的binarize_heatmaps.py:359–371将高响应写为255，当前代码路径不是反色，但不证明发布mask生产流程。未反色、未修标或训练。下一步需区分预期缺陷与伴随非缺陷变化；普通变化检测/质量筛选已有先例，尚非新方向GO。
+
 **MIRAGE内容资格检查（2026-11-02）：解码通过，像素监督暂不准入。** [预先固定子集](../research/outputs/synthetic_utility_screen_v1/content_subset_protocol.json)在下载前提交`265b2fe`，每类按源路径和生成路径的固定哈希取1例，共15类；非按图挑选。[下载回执](../research/outputs/synthetic_utility_screen_v1/content_subset_receipt.json)保留固定revision、30文件SHA/尺寸/掩码取值；[模型视觉审阅](../research/outputs/synthetic_utility_screen_v1/content_subset_review.json)看完三页15对，部分局部暗损伤与mask位置接近，但多例接近整物体掩码，tile/wood近全图，zipper有右边条带。尚未取得原始正常源图对照、核明mask极性/生产约定，不能直接判作错误或当可靠GT训练；不自动反色/筛图挽救，不估计全库错误率。下一步查源图对应与官方mask约定；零模型训练，持续搜索ACTIVE。
 
 **辅助合成来源范围澄清（2026-11-02）。** [MVTec来源元数据核查](../research/outputs/synthetic_utility_screen_v1/auxiliary_source_qualification.json)读取MIRAGE固定revision的7500行生成日志（15类各500），逐源路径分组；只支持另立MVTec辅助监督→VisA设定，不能将此前目标K-shot空组/不足扩大为所有辅助来源不可用。源图/掩码内容及数据许可未完成资格确认，未训练；MVTec也不能同时称未见评价集。DPA v1 §III-A/III-B1已有跨产品异常概念解耦、保留/去除/添加配对任务及类型兼容过滤，且正常对应图来自inpainting而非物理损伤前态。泛化的合成迁移不是新颖性，下一关是固定子集内容/源身份核查及具体机制，不因7500行元数据晋级。
