@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**同批次板面配对资格（2026-11-02）：** `d58f2be`在看图前固定训练集八类各一异常与同batch-side正常，排除所有val/test批次，以路径哈希选图，未按分数/GT位置优化配对。[八对审图回执](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_pair_review.json)：多数正常/异常布局不同，铜毛刺示例均为多槽环孔结构但姿态/裁切仍不同；不能解释为同位置或同实物前后对照。八类可选异常数88/55/16/14/210/129/1/3，最后short/open极少，类别重叠不可相加。该结果否定“batch-side即可隔离缺陷”的资格假设，不否定所有公共数据可用性。下一步若继续，先检验normal-only结构匹配及普通检索对照，不用GT挑模板；通用困难负例/模板检索既有先例不包装成创新。无训练、无新推理、无方法GO。
+
 **PCB-IND包内核查（2026-11-02）：** [完整内容回执](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_content_audit.json)验证101,336,845字节官方MD5与全部ZIP CRC，classes.json为论文所述八类；4,789图COCO/YOLO字节完全一致。YOLO框5932、COCO5931，唯一数量差异为val/5799_t_038.jpg的5对4；未擅自修标。空标注train/val/test分别115/3/9；批次交集train–val54、train–test63、val–test8。初版分析误把目录前缀算入batch导致假零交集，已保留失败脚本并改basename复核。批次交集不等于同实物或图像重复，但官方test全部9正常来自train已出现批次，不能称批次独立FPR验证。[固定12图审阅](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_visual_review.json)显示铜边、孔缘、转角的正常粗糙/亮边；仅视觉线索，未建立与VisA可迁移机制。后续需源组隔离及真实缺陷同条件对照，框标注不当像素GT，无GPU与方法GO。
 
 **新辅助数据入口（2026-11-02，资格审核中）：** [PCB-IND记录](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_qualification.json)已核实[Zenodo正式API](https://zenodo.org/api/records/19723114)与CC-BY-4.0声明，101,336,845字节包正在下载，尚未完成MD5及内容核验。[论文Methods/Data Records](https://www.nature.com/articles/s41597-026-07684-4)描述人工确认的AOI困难正常及批次文件名；[官方GitHub README](https://github.com/gnmtdt/PCB-IND)类别表与论文/Zenodo不一致，不能混用。候选问题是正常结构边界与缺陷的混淆，只有数据入口而非新方法。先核对空标注、批次隔离、固定审图；裸板框标注不能替代VisA装配板像素评估。通用hard-negative训练已有先例，不重启旧损失/中心化STOP；不声称物理前后配对。零GPU。
