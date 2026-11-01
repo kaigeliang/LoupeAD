@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**普通仿射在真实zipper上的保护检查（2026-11-02）：联合门槛失败。** [冻结协议](../research/outputs/synthetic_utility_screen_v1/affine_real_protocol.json)/源码`73045d9`使用既有K4seed17正常参考、20正常校准、完整119异常+32正常test（development），512RGB、四参考逐像素RMS残差取min；同一ECC affine配置将正常参考变换到query，失败预设identity回退但本次684/684收敛。原图/仿射两臂的图像max正常校准阈值分别.835294/.824755；分数图全部保存后才读GT。
+
+[306.09秒CPU结果](../research/outputs/synthetic_utility_screen_v1/affine_real_result.json)：FP5/32→0/32，TP26/119→11/119；七类型median pixelAP全部提高，例如fabric_border .09099→.20980、squeezed_teeth .02765→.06293，故不能称配准普遍抹掉定位证据。预设各类型AP损失≤.02通过，但TP至少增加5未过，联合判定`JOINT_PROTECTION_CRITERIA_NOT_MET`。不通过调阈值/换读出来挽救；也不把此不同实物RGB比较当生成前后因果效应或VisA模型结果。
+
+[保存地图审核](../research/outputs/synthetic_utility_screen_v1/affine_real_audit.json)重读并核SHA，342个max及342报警决策一致，每类型首例共14个AP用另法tie ranking复算通过；未独立重跑ECC或全119 AP。远端`runs/affine_real_zipper_20261102`保留maps、GT前分数和回执；零GPU/encoder。结论是普通配准具有定位/误报与报警召回的取舍，尚无可靠合成监督修复或超越简单对照的创新，持续搜索ACTIVE。
+
 **普通仿射强对照（2026-11-02）：正常控制通过，非方法GO。** [协议](../research/outputs/synthetic_utility_screen_v1/affine_control_protocol.json)/源码`82d95d6`先冻结：原15正常源图512bilinear、已知旋转2°/scale.98/平移(8,−6)，对照原15生成配对；统一ECC affine identity init/100次/eps1e−6/gauss5，不重试、无GT拟合。[CPU结果](../research/outputs/synthetic_utility_screen_v1/affine_control_result.json)30fits/4.84秒，13/15正常变换同时满足误差≤1px且中央448RGB MSE下降≥80%，超过12/15资格门槛；carpet ECC失败、leather误差3.60px及下降46.46%保留。合成grid/zipper误差下降85.98%/84.13%，不能当缺陷保护或检测收益。
 
 [保存warp复算](../research/outputs/synthetic_utility_screen_v1/affine_control_audit.json)58个MSE以float64另算通过，未独立重优化ECC；[两例视觉检查](../research/outputs/synthetic_utility_screen_v1/affine_control_visual_review.json)grid弯曲线仍可见、zipper轮廓更接近但中央变化仍可见，非像素/分数保护验证。该结果要求未来方法必须胜过普通仿射对照，不能把去除大范围变化本身当创新。下一步需核实实际缺陷残留的独立支持与新机制；不自动扩参/训练，持续目标ACTIVE。
