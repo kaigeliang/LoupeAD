@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常上下文选参考资格检验STOP（2026-11-02）。** `fd84162`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/context_predictability_protocol.json)：六类602正常查询/24个原K4参考、身份不交叠，所有RGB SHA通过；128方形RGB切8×8格，目标格不参与选择。各臂统一用其余63格估计参考对应RGB均值偏移；比较四参考均值、全局余格最近参考、相邻3×3环最近参考，另报仅评价可用的目标oracle。无encoder、注册、训练或异常输入，CPU131.87秒。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/context_predictability_result.json)：邻域路由相对全局路由宏平均MSE降低8.24%，但相对四参考均值增加6.18%；pcb1/2/3分别比均值差10.47%/7.88%/5.79%。预设同时胜两个对照至少5%、四PCB均不恶化门槛失败，停止此固定RGB规则，不扫邻域/分辨率或追加异常检验。均值可能平滑细节，正常MSE不是缺陷保留或检测收益；无配准的失败不否定语义上下文模型。[审核](../research/outputs/crossworktree_direction_audit_v1/context_predictability_audit.json)核对154112保存误差项的聚合及八格独立RGB重放，最大差1.33e-16；八格改变目标后参考选择与预测不变。仅验证缩放格子排除，双线性边界的原图像素混合仍在，不能称严格原图因果隔离。
+
+[InTra v2](https://arxiv.org/html/2104.13897v2)本轮读摘要/引言/§3.1及§3.2开头，未审图或代码；嵌入前遮除目标、带位置上下文预测早已有先例。此次结果只淘汰廉价RGB路由，不产生新颖性或方法GO。脚本/数组保留`cache/context_predictability/`与回执所列服务器目录，下一筛选不能把同一配方改称结构预测后重启。
+
+
 **跨家族复盘与下一问题筛选（2026-11-02）。** [残余清单](../research/outputs/crossworktree_direction_audit_v1/residual_failure_inventory.json)绑定四输入SHA，复算116个六评分均无GT命中病例。54例事后最佳GT峰/原正常阈值≥0.9，26例事后最佳pixel AP≤0.1；其中14例带missing标签（116例中共有32例带该标签）。低AP集合用逐臂排除法交叉核验一致。六臂是相关评分变换，不是六个独立架构；0.9/0.1为事后描述切点，AP受缺陷面积影响，不能证明编码器无信息或推断全数据集失败比例。此次不新增FPR、前向或训练。
 
 下一待核假设是**正常上下文是否能确定局部应有结构，以及这种歧义能否在不看缺陷GT时识别**；目前仅问题优先级，不是方法GO。[Hypergraph Normal World Models v1](https://arxiv.org/html/2606.25368v1)本轮读摘要、§1–3.8及§4.1开头文本公式，未审图/代码或复现：固定空间超边、余弦关系、位置对角高斯统计及校准能量和已经覆盖一般正常结构建模。不能用“正常世界”“关系评分”“不确定性缩放”名称立项。之前GT位置、SLIC区域、ComAD/CSAD及ObjectCore排重仍适用；尚缺具体区别于这些方法的可识别性机制与正常控制，未冻结新实验。持续搜索ACTIVE，不为低AP组重启旧STOP配方。
