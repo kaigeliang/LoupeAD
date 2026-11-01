@@ -1,0 +1,24 @@
+{
+  "status": "BASELINE_INTERFACE_VERIFIED_NOT_RUN",
+  "official_repository": "https://github.com/boschresearch/MultiADS",
+  "commit": "90e4ebfb0104117ae21e1c51ca0c46c0b2a90dda",
+  "read_scope": [
+    "README.md full",
+    "test_multi_defect.py selected inference and checkpoint lines",
+    "train.py selected data and loss lines",
+    "GitHub recursive tree and releases API"
+  ],
+  "observations": {
+    "type_channels": "test_multi_defect.py:582-612 selects product defect text features, computes channel logits, bilinear interpolation, softmax over channels and sums layer probabilities",
+    "checkpoint": "lines 504-505 require trainable_linearlayer checkpoint",
+    "supervision": "train.py:168-169 and 212-213 use source type masks and binary masks; not normal-only training",
+    "weights": "No checkpoint files in recursive repository tree and no GitHub releases; README provides local checkpoint paths but no download link. Does not establish absence elsewhere."
+  },
+  "decision": {
+    "plain_requested_type_channel_selection": "PRIOR_COVERED_NOT_A_NEW_METHOD",
+    "mixed_defect_conditional_robustness": "HYPOTHESIS_ONLY",
+    "next_gate": "Check official DAPO successor and available pretrained checkpoint provenance before spending on baseline training. Any diagnostic must compare fixed all-type channel selection, target-vs-normal logits, and normal-image costs; softmax denominator effects alone are not a novel method."
+  },
+  "training_or_inference_run": false,
+  "original_course_evaluation": "unchanged"
+}
