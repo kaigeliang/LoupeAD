@@ -1,0 +1,18 @@
+{
+  "status": "RUNNING_VERIFIED",
+  "encoder_source_sha256": "88f5633d6c261237c91594e0ad4c988706774e3f506d592af19a87decf0cb219",
+  "encoder_source": "cache/dapo_qualification/encode.py",
+  "protocol": "dapo_conditional_diagnostic_protocol.json",
+  "geometry_audit": "dapo_crop_audit.json",
+  "invisible_target_policy": "Keep all960 images, classify5 erased type masks as input-invisible and report4 all-defect-invisible images separately. Exclude empty type masks only from undefined localization metrics, not from cohort or binary alert reporting.",
+  "text_cache": "Official prompt.forward ignores img_emb; cache one text set per category, no fit or additional image forward",
+  "budget": {
+    "new_image_forwards": 960,
+    "prior_smoke_forwards": 2,
+    "wall_seconds": 1800
+  },
+  "metrics_status": "NOT_RUN",
+  "remote_pid": 1510401,
+  "remote_log": "/data/disk1/home/kgliang033/runs/dapo_conditional_v1/encode.log",
+  "remote_receipt": "/data/disk1/home/kgliang033/runs/dapo_conditional_v1/encoding_receipt.json"
+}
