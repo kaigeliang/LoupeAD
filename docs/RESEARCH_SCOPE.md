@@ -99,6 +99,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**任务相关性泛化提法排重（2026-11-02）。** [原始文献核查](../research/outputs/crossworktree_direction_audit_v1/task_relevance_prior_audit.json)：[Echo v1](https://arxiv.org/html/2501.15795v1)已将正常参考检索、MMAD缺陷知识、GPT-4o相关信息筛选及人工审阅结合；本轮读摘要/引言、§3.1–3.4与§4.1文字，未看图/运行代码。其定位属于MMAD问答评价，不据此推断像素定位收益。[FOCT](https://openreview.net/pdf?id=Uu8wjUFvkZ)检索索引中的原稿§3.1/3.2/4.2–4.4片段已覆盖前景感知记忆与在线query更新；直接PDF访问遇浏览器检查，未冒称全文审阅。在线query预算与固定参考不同。故不将“语义判断是否值得报警”或前景匹配单独立项；当前需要可输出像素证据、能区分物内正常变化且无目标缺陷知识泄漏的具体机制，尚未建立。未启动新检测实验；旧STOP保留。
+
+
 **真实正常峰值视觉核查完成，未产生方法GO（2026-11-02）。** `33ae9ff`冻结[选择规则](../research/outputs/crossworktree_direction_audit_v1/normal_peak_visual_selection.json)：六类各取正常max减本折阈值最高两张，以及GT含全局峰但未报警者中pixel AP最高一张，共18张；不看图后换样本。[渲染回执](../research/outputs/crossworktree_direction_audit_v1/normal_peak_visual_receipt.json)记录原RGB/mask/map核验与裁块；[视觉复核](../research/outputs/crossworktree_direction_audit_v1/normal_peak_visual_review.json)逐例记录观察，六张面板及脚本/选择文件SHA本地复核一致。面板在`cache/normal_peak_review/panels/`，远端`runs/normal_peak_review_20261102/`保留复现证据。
 
 12张正常高峰邻域中，7张位于背景纹理、浅色线或板外黑色物体附近，5张位于产品元件、丝印或边缘；六张异常对照分别包含小深色点、板上浅色痕迹、缺失元件位置、焊点和接口边缘。这是模型峰值处的观察，不是物理成因、标注错误或总体发生率。GT仅用于选择诊断异常及显示；32×32峰单元不是精确感受野。普通背景抑制不能覆盖全部观察，之前背景donor干预STOP仍有效，不因此重启。下一步需要先找能同时区分任务外异常外观与物内正常变化的独立可测信号，并排除现有前景/部件方法；当前没有充分支持的新候选。

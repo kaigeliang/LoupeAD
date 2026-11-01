@@ -1,0 +1,41 @@
+{
+  "status": "GENERIC_TASK_RELEVANCE_NOT_NOVEL_NO_METHOD_GO",
+  "date": "2026-11-02",
+  "previous_turn": "PROGRESS: frozen 18-image peak review completed and pushed at fbfb9e2",
+  "sources": [
+    {
+      "title": "Can Multimodal Large Language Models be Guided to Improve Industrial Anomaly Detection?",
+      "method": "Echo",
+      "url": "https://arxiv.org/html/2501.15795v1",
+      "version": "v1 2025-01-27",
+      "read_scope": "abstract/introduction, sections 3.1-3.4 and 4.1 textual methodology; no figure inspection, code execution or reproduction",
+      "claim_type": "AUTHOR_METHOD",
+      "verification": "VERIFIED_AS_PAPER_DESCRIPTION",
+      "observations": [
+        "Normal reference retrieval and query-specific knowledge selection are existing components",
+        "Section 3.2 uses MMAD knowledge, GPT-4o extraction and manual review",
+        "Section 4.1 evaluates five MMAD question tasks; localization is not evidence of pixel-mask improvement"
+      ],
+      "implication": "Generic relevance/tolerance knowledge plus reference reasoning is a direct prior. Do not import its results as pixel detection gains."
+    },
+    {
+      "title": "FOCT: Few-shot Industrial Anomaly Detection with Foreground-aware Online Conditional Transport",
+      "url": "https://openreview.net/pdf?id=Uu8wjUFvkZ",
+      "read_scope": "Search-indexed author PDF sections 3.1,3.2,4.2.2,4.3/4.4 fragments; direct hashed PDF open encountered browser challenge; not full paper review",
+      "verification": "PARTIAL_PRIMARY_TEXT",
+      "observations": [
+        "Uses current and historical query images to update episodic memory",
+        "Foreground-aware semantic memory and conditional transport already address irrelevant-region matching"
+      ],
+      "implication": "Generic foreground-aware matching not new; online query memory changes information budget and must not be presented as fixed-reference inductive comparison."
+    }
+  ],
+  "not_promoted": [
+    "PB-IAD HTML v1 returned 404; no conclusions from that inaccessible text",
+    "ReinAD found again; existing local before/after identity qualification remains unresolved, not a newly qualified paired dataset"
+  ],
+  "local_evidence": "normal_peak_visual_review.json",
+  "decision": "Do not freeze a generic semantic veto or foreground-filter experiment from the 18-image review. Require explicit extra information, pixel-level output, and an auditable mechanism beyond these precedents.",
+  "next_question": "Can a candidate supply pixel-level defect evidence while distinguishing within-object normal variation, with normal-only target references and without query-specific defect knowledge? No candidate validated yet.",
+  "experiments_run": 0
+}
