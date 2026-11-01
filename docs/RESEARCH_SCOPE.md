@@ -296,6 +296,14 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 官方仓库`liyufei25/FastRef`本轮网页显示empty；GitHub连接器未知工具错误，改用公开网页核查；PDF工具403后用公开下载取得正式PDF并提取文本。只说明当前可访问状态，不断言永久无代码。当前未运行作者算法或任何适配实验，没有正常/异常保留结果。泛化的“待测图适配加异常抑制”已有直接先例，不直接立项；后续必须找到有真实失败证据的具体区别。旧子空间/参考覆盖/多视图/复检负结果不变，持续目标ACTIVE。缓存论文保留在ignored cache，不提交第三方PDF。
 
+**实际匹配视觉复核（2026-11-02）：缺失区域可呈正常外观，不能用GT覆盖率代替缺陷材质证据。** 渲染源码`5cfb825`先冻结选择规则：每类持续FN取GT token覆盖率最高者（clip[0,1]、round5后路径并列）；正常取全类raw距离最高token。183持续FN中85张至少有token覆盖≥.5，六类9/10/11/21/21/13；不是独立样本新确认，也非检测方法。[渲染回执](../research/outputs/crossworktree_direction_audit_v1/signed_match_visual_receipt.json)记录12个实际query/ref/旋转/token索引与RGB SHA。原448bilinear及cv2旋转重放，红框14×14，84px近邻显示并保留全图；crop外黑色是显示padding，不是模型输入。
+
+[六页模型视觉审核](../research/outputs/crossworktree_direction_audit_v1/signed_match_visual_review.json)全部已看，非独立人工标注。macaroni1/013与macaroni2/054的缺口/端口token匹配到正常端口相似局部；pcb1/036焊点亮区、pcb4/012接口金属片仍匹配到类似部位，不能统一判作跨部件错配。pcb2/040缺失中央IC后露出的蓝板区域，实际匹配到正常板另一组件/引脚旁的蓝板；pcb3/043缺失突出元件后露出绿背景，实际匹配到正常板另一侧引脚附近的普通背景。两例提供直接AD保存索引的局部正常外观支持，区别于先前ECC语义错配，但不是干预因果证据或新增算法收益。GT覆盖近1不意味着像素中充满异常材质，不能据此否定语义/位置的重要性，也不能把框当ViT排他感受野。
+
+六个normal高raw响应分别在物体间隙、图像背景边缘、板外暗痕、板外暗痕、元件间隙/边界、板缘。历史seed17图像误报仅pcb1/0694、pcb2/0011、pcb4/0957三例，其余三例图像未报警但阈值地图非空；六异常则均图像漏检且阈值图空。normal极端值大于选中GT值是选择条件相关的描述，不是FPR改善或分离证明；不能把全部normal样本称真实图像误报。原PCA关闭、背景过滤、模板配准等负结果保持，不据这几张图重启普通mask路线。
+
+[原始SAM-LAD v1](https://arxiv.org/html/2406.00625v1)，2024-06-02，本轮实际读摘要/引言及§III-E/F：已有query/ref对象mask、对象匹配以及matched/unmatched query对象计分，通用缺失部件/对象匹配不是新空白。当前待核查的是候选区域是否能覆盖已经消失的部件位置，以及其对普通背景误报的代价；仅凭本文公式与我们的AD图不能断言SAM-LAD有该缺陷。未运行SAM/作者算法，无方法GO。下一步先做实现与mask-support资格检查，发现有区别且可验证的机制才立方案。六张PNG在远端`runs/signed_matches_visual_20261102`与本地ignored `cache/signed_matching_visuals`保留，哈希在review中，原数据/报告不改。
+
 **有符号最近邻残差四臂完成（2026-11-02）：FIXED_RECIPE_STOP。** 原协议`4a5a696`、初始实现`20430d3`先于运行。首轮GPU GEMM在第12图macaroni1/Normal/0484的等价检查失败，11份数组与原日志保留；未拟合、不是科学负结果。[CPU诊断](../research/outputs/crossworktree_direction_audit_v1/signed_residual_numerical_audit.json)/[单图GPU诊断](../research/outputs/crossworktree_direction_audit_v1/signed_residual_gpu_numerical_audit.json)定位为选中点积GPU与float64差1.0143e-6，使范数等价误差2.0713e-6略超固定2e-6；TF32关闭，非数据缺失。先冻结[数值恢复补充](../research/outputs/crossworktree_direction_audit_v1/signed_residual_recovery_protocol.json)`97d74f2`：最近邻argmax不变，仅对选中q/v以float32逐元素乘加重算cosine；不放宽容差、训练或晋级门槛，单独新输出目录，原源码/产物不改。
 
 [匹配回执](../research/outputs/crossworktree_direction_audit_v1/signed_residual_matching_receipt.json)：1202图28.69秒shared A6000，峰值77,204,480字节，1.901GB，最大等价误差7.08e-7，零encoder；GPU已退出，仅原其他用户常驻服务。[36token CPU全库审核](../research/outputs/crossworktree_direction_audit_v1/signed_residual_matching_audit.json)固定每类路径最小A/N各一、位置0/511/1023，float64遍历完整32768参考token，保存选择/距离/残差通过原精度界；不是全1202图逐token独立NN复现。保留两份producer文件是为冻结失败版本和明确数值恢复差异，不是两个待选科学配方。
