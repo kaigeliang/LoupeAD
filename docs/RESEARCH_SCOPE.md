@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**几何辅助候选排重（2026-11-02，未运行模型）。** [来源筛查](../research/outputs/crossworktree_direction_audit_v1/geometry_transfer_source_screen.json)：RGB/预测深度后融合已有AutoVI先例；CMDIAD v4摘要已明确多模态训练、少模态推理，因此通用“几何蒸馏到RGB”不新。Real-IAD D³官方页的伪三维来自四方向照明，不能视为单目预测；HF下载有申请条件，当前未取得payload。PSAD官方README提供光源方向与Woodham法线和下载链接，实际内容资格未过。下一候选仅为“可迁移表面线索与虚假几何证据的区分”，先审最接近方法与数据身份；若无法提出区别于普通蒸馏/单目深度的可证伪对照则退出。VisA单RGB及公开数据约束保持，尚无研究GO。
+
 **普通仿射在真实zipper上的保护检查（2026-11-02）：联合门槛失败。** [冻结协议](../research/outputs/synthetic_utility_screen_v1/affine_real_protocol.json)/源码`73045d9`使用既有K4seed17正常参考、20正常校准、完整119异常+32正常test（development），512RGB、四参考逐像素RMS残差取min；同一ECC affine配置将正常参考变换到query，失败预设identity回退但本次684/684收敛。原图/仿射两臂的图像max正常校准阈值分别.835294/.824755；分数图全部保存后才读GT。
 
 [306.09秒CPU结果](../research/outputs/synthetic_utility_screen_v1/affine_real_result.json)：FP5/32→0/32，TP26/119→11/119；七类型median pixelAP全部提高，例如fabric_border .09099→.20980、squeezed_teeth .02765→.06293，故不能称配准普遍抹掉定位证据。预设各类型AP损失≤.02通过，但TP至少增加5未过，联合判定`JOINT_PROTECTION_CRITERIA_NOT_MET`。不通过调阈值/换读出来挽救；也不把此不同实物RGB比较当生成前后因果效应或VisA模型结果。
