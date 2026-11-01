@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**朝向线索审核（2026-11-02）：** `d2480d4`冻结全pcb1 100正常/100异常RGB64模板0/180比较，204源SHA核验、CPU6.48秒。[结果及审图](../research/outputs/crossworktree_direction_audit_v1/pcb1_orientation_audit.json)：代理180判定正常27/100、异常85/100，但按标签×代理角度取最小/最大距离差的8图中2图错判，均为小间隔；不能把代理计数当真实姿态分布，也不据此估计随机准确率。现场重读原DINO四份180参考NPZ，SHA/1024×384/有限值全通过；源码161/182–184明确旋转并拼接参考，原库8角度含180。因而拒绝“原AD没见过180朝向”的解释，停止当前RGB代理、不调配准救它。该事实不证明模型完全旋转不变，也不证明监督读出用了朝向；后续若研究采集捷径，必须有全队列真实姿态标注及干预证据。无新方法GO、零GPU。
+
 **12图划痕语义核查（2026-11-02）：** [审图与源文件回执](../research/outputs/crossworktree_direction_audit_v1/scratch_semantics_review.json)核验12图/12mask/24正常参考共48文件SHA，六面板全部审阅。面食为浅色不规则擦痕/条带，PCB为白、浅蓝或铜色细线；正常对照亦有浅色弧形纹理、丝印、走线与反光。当前只有外观异质性观察，没有经过匹配局部正常对照的独立区分信号，不重启通用亮度/纹理配方。pcb1两异常与四正常参考朝向相差约180度，是待查混杂而非总体或因果结论。新查[ScratchSim v1](https://arxiv.org/html/2607.27065v1)摘要/引言/§3.1已有材质与划痕交互渲染；toy-car资源承诺acceptance后发布、grip不公开，本轮未验证可下载资源，不能作为现成公开配对数据。无方法GO；下一步优先检查朝向观察能否在完整pcb1队列成立及旧旋转参考是否已覆盖，再决定是否值得研究，不能直接把旋转增强包装成创新。
 
 **跨产品族读出的类型覆盖复核（2026-11-02）：** [1200臂×图/12分层回执](../research/outputs/crossworktree_direction_audit_v1/transfer_type_overlap_audit.json)复用冻结预测，不拟合新模型。原2/183结果指macaroni与PCB整**产品族**留出，不是缺陷类型留出。两族共享名称仅scratch；纯scratch为macaroni34、PCB50图。原局部读出AP分别.0893/.0367，GTmax正常排名成本≤10%分别1/34、0/50；去均值AP.0686/.0765，计数仍1/34、0/50。因此不能仅以目标缺陷名称未见解释旧失败；也不能推断同名缺陷物理机制一致或全部监督迁移无效。[MultiADS v1](https://arxiv.org/html/2504.06740v1)§4.2.4已有缺陷superclass合并，§5.5.1/Table2已有seen/unseen类型讨论；通用类型监督不是新方向。下一步按[固定12图清单](../research/outputs/crossworktree_direction_audit_v1/scratch_semantics_selection.json)检查跨材料同名scratch的可见差异，先确认具体可迁移证据，尚未运行审图或新增方法；既有线性/残差STOP不变。
