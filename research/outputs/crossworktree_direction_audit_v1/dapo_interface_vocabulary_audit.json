@@ -864,5 +864,15 @@
       "unavailable_in_official_product_channels": []
     }
   ],
-  "decision": "Do not interpret absent vocabulary channels as model misses. Full raw-type evaluation requires explicit added prompts and is an adapted baseline, not direct paper reproduction. Retain all 90 images."
+  "decision": "Do not interpret absent vocabulary channels as model misses. Full raw-type evaluation requires explicit added prompts and is an adapted baseline, not direct paper reproduction. Retain all 90 images.",
+  "additional_code_observations": {
+    "image_encoder": "open_clip/model.py:278 requires feature_layers, while test_multi_defect.py:328 omits it; adapter will pass [6,12,18,24] explicitly.",
+    "ground_truth": "test_multi_defect.py:312-321 reads one specie_name per image and assigns entire binary mask that class. Cannot use unchanged for per-type mixed-mask evaluation.",
+    "required_adapter_scope": [
+      "explicit token_depth=12 and learnable_token_length=4",
+      "explicit image feature_layers [6,12,18,24]",
+      "use original RGB with separately verified type masks; do not derive labels from model predictions",
+      "retain original all-defect GT separately"
+    ]
+  }
 }
