@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**首层互换响应检查（2026-11-01，固定判据未通过）：** [协议](../research/outputs/crossworktree_direction_audit_v1/stem_response_protocol.json)在读取数值前固定原8个site、5图、其余4图不可用，复用原RGB448 NPZ并核SHA；零GPU/encoder/training。D处N−D与N处D−N有相同归一化RGB能量，比较W投影输出能量比；所有site须D/N≤0.9仅为预设必要模式筛查，不构成方法门。**线性代数限制：二者是同一差值图案的移位与取反，输出差只能支持位置/相位敏感，不能识别缺陷语义偏好。**
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/stem_response_result.json)：capsules030两site比0.473/0.409、035为0.795、038为0.561/0.779、041为0.506/0.508、044为1.058；7/8较弱但1/8反向，固定必要判据未通过。D零空间能量占1.29–3.66%、N占1.20–3.19%，不支持“这些改动主要落在精确零空间”。这一比例不是缺陷信息量比例；剩余能量也不意味着下游检测成功。标量内积对照与行空间/零空间能量分解通过，CPU2.51秒；源码commit `3bb37ea`，脚本 `scripts/research/probe_stem_edit_response.py PROTOCOL GEOMETRY WEIGHTS OUTPUT`；输入、protocol/script SHA与8个能量比重算一致，远端与上一资格同根。停止用此互换配方继续解释语义主导，不调整site或门槛救结论。
+
+**转回更广的真实失败：** [扩展六类已有计数重放](../research/outputs/crossworktree_direction_audit_v1/extended_failure_screen.json)保留template/AE/AC及AD-common448-K4三seed共36组，不只挑最差模型。macaroni1的AD FN为53/45/48，FP6/11/6；macaroni2 FN59/52/51，FP9/14/13；各类异常100图、正常数以原表为准。这些类别已暴露，非新holdout；总数不代表共同漏检身份，也不证明缺失部件或细节丢失。下一步必须连接原逐图预测及实际失败内容，再决定新机制；本轮未启动新基线，也未改报告/VisA主任务范围。
+
+
 **首层信息丢失的支持资格（2026-11-01，CPU验证，无方法GO）：** 泛化的“缺件/多件匹配”已有[ObjectCore WACV2026](https://openaccess.thecvf.com/content/WACV2026/html/Fucka_ObjectCore_-_Efficient_Few-shot_Logical_Anomaly_Detection_using_Object_Representations_WACV_2026_paper.html)（本轮仅CVF摘要），也不重启本地reverse-coverage。泛化的patch移位等变已有CVPR2024 *Making Vision Transformers Truly Shift-Equivariant*（仅检索返回摘要及patch-merging片段），不因换名称再测。转而核查首层线性投影的精确盲区；[NS-ViT v2 §3.1/Table1](https://arxiv.org/html/2403.10476v2)已证明patch embedding零空间及输出不变性，本轮读该节与作者页面，未全篇/代码复现，**零空间存在本身不是创新**。
 
 [预先冻结资格](../research/outputs/crossworktree_direction_audit_v1/stem_nullspace_protocol.json)复用原mixed-patch九个D支持和八个同形nonGT N支持，不选新增样本。固定已认证DINOv2 ViT-S/14权重，CPU float64 SVD检查384×588 patch投影及限制到各支持的列子矩阵；秩容差为全矩阵最大奇异值×1e-6，并以Gram特征值交叉核对。[结果](../research/outputs/crossworktree_direction_audit_v1/stem_nullspace_result.json)：全矩阵rank384/nullity204，但9个D（23–74像素）及8个N（23–42像素）全部满列秩。D最小奇异值0.001210–0.002688、条件数121.2–364.2，N最小奇异值0.002079–0.002997、条件数127.1–215.8；Gram谱平方核对最大误差6.94e-16。不能由全patch零空间推断这些局部改动被首层精确消去；也不能由满秩推出实际缺陷响应足够大、后续层保持信息或检测成功。数据只包含同一异常图中的nonGT控制区域，不是独立正常图/真实缺陷前后对。
