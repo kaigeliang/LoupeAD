@@ -123,7 +123,7 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **内部边缘经典对照：固定配方STOP。** [协议](../research/outputs/crossworktree_direction_audit_v1/chip_internal_edge_protocol.json)在运行前冻结；同42chip+200正常，448灰度Sobel与sigma2结构张量小特征值，固定前景腐蚀7×7支持，图像分数取支持内最大值，GT不参与评分。[CPU结果](../research/outputs/crossworktree_direction_audit_v1/chip_internal_edge_result.json)8.52秒：正常重叠≤10%的缺陷，梯度11/42（9+2）、结构张量15/42（12+3），均未达超过21/42的门槛。[84排名及源码协议哈希核验](../research/outputs/crossworktree_direction_audit_v1/chip_internal_edge_audit.json)误差0；非独立像素重跑。停止固定配方，不扫尺度；不能据此否定所有内部边缘表征。该筛查仅development经验排名，非校准部署FPR或新方法。下一候选未选定，持续筛选保留ACTIVE。
 
-**下一候选资格：melt可见连接，尚未准入。** [证据与先例核查](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_qualification.json)：17个single-melt全配置no-alert/no-GT-hit病例；原panel中pcb1/025疑似焊点相连，不能把melt一概解释为颜色变化或证明电连接，pcb2/010混合bent/melt不作单类型证据。原始RGB/GT哈希核查及3页诊断图在服务器完成，回传SSH banner超时，全部17图视觉复核未完成。2026连通域+局部分水岭原论文方法已读，2021 normal-only beta-VAE摘要已读；普通焊桥检测/正常学习不新。下一步先读取现有图，再核查正常对照和无GT定位可行性；尚无检测协议、性能结果或CVPR创新GO。
+**下一候选资格：melt可见连接，尚未准入。** [证据与先例核查](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_qualification.json)：17个single-melt全配置no-alert/no-GT-hit病例；原panel中pcb1/025疑似焊点相连，不能把melt一概解释为颜色变化或证明电连接，pcb2/010混合bent/melt不作单类型证据。原始RGB/GT哈希核查及3页诊断图已回传，17缺陷+每类按路径SHA选2张正常（共6张）全部视觉复核完成：[逐例观察/来源哈希](../research/outputs/crossworktree_direction_audit_v1/melt_visual_review.json)。025/034/039等疑似连接，但083为分离引脚增厚，067/073等孤立团块，不能将melt视为统一焊桥；正常图存在亮焊点、白丝印、金属框等混淆物，未测误报率。2026连通域+局部分水岭原论文方法已读，2021 normal-only beta-VAE摘要已读；普通焊桥检测/正常学习不新。下一门槛为冻结无GT的正常参考部位/端点提取和经典连接对照；若开展须包含全部134单melt及同类正常，不能只挑桥接子集作成功分母。当前仅假设收窄，尚无检测协议、性能结果或CVPR创新GO。
 
 
 
