@@ -99,6 +99,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**局部证据的聚合/错位控制（2026-11-01）：** 前一局部max对整图top1%同时改变支持与读出，本轮先冻结[补充协议](../research/outputs/crossworktree_direction_audit_v1/expected_location_controls_protocol.json)，源码`d7c90ff`，保留原结果不回写。[新控制](../research/outputs/crossworktree_direction_audit_v1/expected_location_controls_result.json)使用相同20病例/101正常与配准，把整图改为max，另将GT及其正常对应ROI固定roll224×224。局部/整图max/整图top1%/错位max平均正常重叠为0.09355/0.27554/0.29356/0.35997，局部对整图max为11改善/3恶化/6相同。[审核](../research/outputs/crossworktree_direction_audit_v1/expected_location_controls_audit.json)确认原20行及121分数误差完整一致、40新排序另法复算通过。正确oracle位置的信息并非只来自聚合替换，但固定错位不是可交换随机检验，GT优势仍不能当部署收益。排重新增[CSAD §3.1–3.3/F](https://arxiv.org/html/2408.15628v1)正常伪部件标签/局部直方图及其区域尺寸、分割遗漏局限；[PSAD摘要](https://arxiv.org/html/2312.13783v1)依赖少量人工部件标签，监督须分开。**自动部件分割本身不晋级为创新**；下一候选必须针对具体区域不确定性/正常变化，并证明超越这些直接先例。零encoder/GPU，当前仍无方法GO。
+
+
 **预期位置局部证据诊断（2026-11-01，机制线索而非方法GO）：** [协议](../research/outputs/crossworktree_direction_audit_v1/expected_location_protocol.json)和`scripts/research/probe_expected_location.py`先冻结于`1bde9d5`；固定pcb3全部20张missing及101正常，复用历史参考身份/warp，不重拟合ECC、不调阈值。每例GT通过同参考坐标变换传至13–43正常图，仅诊断局部残差最大值；对照使用同一正常子集的原整图分数。[结果](../research/outputs/crossworktree_direction_audit_v1/expected_location_result.json)7.08秒CPU、121地图、零encoder，原分数最大误差0，20/20满足区域面积保留与样本数资格。[保存记录审核](../research/outputs/crossworktree_direction_audit_v1/expected_location_audit.json)复核40排序和全部657对应关系（仅101独立正常原图），最小面积比0.99275。局部/整图平均正常重叠成本0.09355/0.29356，10改善/4恶化/6相同；050仍有17/43正常局部峰不低于缺陷峰，不能称已解决该难例。GT定位暴露部分证据，**不代表GT-free方法、校准FPR或新颖性**；局部搜索多重比较代价尚未计入。下一关为正常参考自动形成的部件区域能否保留收益，先排除与既有固定区域scan、UniVAD的重复，不重启旧固定方案。
 
 
