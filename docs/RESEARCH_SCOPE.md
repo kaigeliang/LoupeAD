@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**episodic校准候选边界（2026-11-02）。** [原文与标量核验](../research/outputs/crossworktree_direction_audit_v1/episodic_calibration_prior_audit.json)：[Transfer Neyman–Pearson](https://proceedings.mlr.press/v258/kalan25a.html)正式AISTATS2025页面确认，本轮读arXiv v1 §3–4.1及Theorem1/Remark2，未审证明/代码。其§3.2共享正常分布μ0，Eq7–8显式使用目标异常样本风险；不能直接套到本项目目标异常GT仅评价、跨类别正常分布变化的设置，也不能仅凭设置差异宣称新颖。[Meta-XB v1](https://arxiv.org/html/2210.03067v1)读§III-A–D、Assumption1及引言：soft quantile/pinball、sigmoid、softmin构成的跨任务校准训练已有。其per-task有效性对校准/测试抽样取概率、依赖exchangeability，不是固定校准集的条件FPR或召回保证；未审图/附录证明/代码。
+
+**只学分数尺度不能修复当前排序。** 对组内统一严格递增f，正常第k阶次变为f(τ)，故f(s)>f(τ)与s>τ等价。原rawNN/APRIL的2404行以固定f(s)=3s+7重放，2404阈值重建、3604报警/GT命中决策和1200正常峰重叠排序均不变。未覆盖改变特征、非单调映射、制造ties或不同聚合，不能泛称全部校准无效；没有新预测/训练或覆盖旧阈值。这排除仅episode正比例/偏移校准作为修复机制。下一方案必须提出有证据且能改变相对排序的可迁移信号，普通NP/meta/softquantile损失本身不足立项。
+
+
 **少数高分正常是否支配漏检（2026-11-02，事后下界诊断）。** [结果与逐例记录](../research/outputs/crossworktree_direction_audit_v1/normal_tail_concentration.json)保留原两评分及全部样本，针对87/121个GT内存在全局峰但未报警的记录，计算仅在假想中移除最高分校准正常图时，首次使GT峰严格超过原90%分位数规则所需的最少数量。两组min/median/max为1/13/67、1/13/72，63/87与93/121例需超过5张；校准集原规模80或81。直接截断排序数组并逐次重算阶次，与严格低于GT峰的正常计数公式在208例全部一致。
 
 这是使用GT和事后知识的最有利删除下界，**未实际删除图像、改变阈值或产生新的检测结果**。5张仅描述性标记，无预注册显著性检验。不能解释为这些正常图污染、误标或属于同一采集组，也不能否定少数正常变化因素造成广泛高分。此结果排除“剔除一两张困难正常图即可普遍解决”的简单修复入口；既有数据预算/正常控制和所有STOP保持。下一机制仍需解释并改善跨图分数重叠，不能靠删难正常来制造收益。

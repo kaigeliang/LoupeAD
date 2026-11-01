@@ -1,0 +1,45 @@
+{
+  "status": "GENERIC_EPISODIC_CALIBRATION_NOT_NOVEL_AND_SCALAR_RESCALE_INSUFFICIENT",
+  "sources": [
+    {
+      "title": "Transfer Neyman-Pearson Algorithm for Outlier Detection",
+      "publication": "AISTATS2025, verifiedPMLR258",
+      "official_url": "https://proceedings.mlr.press/v258/kalan25a.html",
+      "read_url": "https://arxiv.org/html/2501.01525v1",
+      "read_scope": "v1abstract,introduction,sections3.1-4.1 andTheorem1/Remark2; noappendixproof,figures,code or reproduction",
+      "finding": "Constrained source-target outlier transfer already exists. Setup3.2 shares normalmu0 and uses nT targetoutliers. Eq7-8 explicitly evaluate empirical targetoutlierrisk.",
+      "fit_limit": "Our target anomaly GT remains evaluation-only and normal distributions vary by category. This algorithm/theorem cannot be imported unchanged; lack of exactfit alone does not establish novelty."
+    },
+    {
+      "title": "Few-Shot Calibration of Set Predictors via Meta-Learned Cross-Validation-Based Conformal Prediction",
+      "read_url": "https://arxiv.org/html/2210.03067v1",
+      "read_scope": "v1abstract/introduction,Assumption1,sectionsIII-A throughIII-D; nofigures/code/appendixproof",
+      "finding": "Meta-XB learns across tasks with softempiricalquantile/pinball,sigmoid andsoftmin. Calibration-aware episodic training is prior.",
+      "fit_limit": "Prediction-set task differs from anomaly pixel localization. Per-task validity marginalizes calibration/test sampling under exchangeability; not fixed-calibration conditionalFPR nor automatic recall guarantee."
+    }
+  ],
+  "our_algebra": {
+    "claim": "For a shared strictly increasing f within a calibrated group, kthorder(f(normal))=f(kthorder(normal)), and f(score)>f(threshold) iff score>threshold. MaxGT/fullmax similarly commute.",
+    "scope": "Fixed scalar score ordering and per-group order-statistic calibration; does not cover feature adaptation, query-dependent relative scoring, nonmonotone maps, non-strict maps with ties, or alteredaggregation.",
+    "implication": "Learned episode-only positive scale/offset cannot repair current misses after same-group recalibration."
+  },
+  "real_score_check": {
+    "transform": "3*s+7, predetermined algebraic illustration, no tuning",
+    "source_sha256": {
+      "april_metric_result.json": "5c3fa9cd3788f301a16476560a7293f368627836a651ba42acf9901508c3e37c",
+      "april_transfer_result.json": "778961eaf4c6c7a2753fbcb108c1769e007a1d505fa90ee0802eaa24a89535d9"
+    },
+    "rows": 2404,
+    "reconstructed_thresholds": 2404,
+    "decision_checks": 3604,
+    "decision_changes": 0,
+    "GT_normal_overlap_rank_checks": 1200,
+    "scope": "Saved scalar replay, not model forward or training, no original thresholds or outputs overwritten."
+  },
+  "decision": "Do not train scalar episode calibration or claim softquantile/meta/NP loss as innovation. Require a concrete rank-changing transferable signal beyond existing methods before experiment.",
+  "resources": {
+    "gpu": false,
+    "encoder_forwards": 0,
+    "training": false
+  }
+}
