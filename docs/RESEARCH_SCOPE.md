@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**参考token重复占用诊断：固定配方STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/collision_probe_protocol.json)/源码`16aba2c`先冻结：完整1202开发图、原5折，每类仅其他折正常图估计32768个参考token的平均占用；query分数为log((占用+1)/(正常均值+1))，对照原占用及已保存cosine距离，不合并旋转坐标、不读GT拟合。此为诊断，不重启反向覆盖或全局OT方法。[结果](../research/outputs/crossworktree_direction_audit_v1/collision_probe_result.json)CPU8.48秒、2404输入哈希通过、零encoder/GPU。183持续FN的六类median pixel AP：surprise为.00885/.00694/.01679/.01615/.01499/.04861，distance为.16934/.20597/.13899/.14902/.12687/.18829；0/6达到比两个对照高.05，距离保护失败。同折正常图max排名成本≤10%的数量surprise31、原占用24、distance46，差−15；不是GT命中或实际阈值修复数。冻结联合门槛失败，不调整平滑/方向/旋转合并挽救。
+
+[另法汇总审核](../research/outputs/crossworktree_direction_audit_v1/collision_probe_audit.json)复算18中位数汇总与549个持续FN正常排名；非独立索引或occupancy重建。重复占用本身可能来自正常纹理、背景及量化，该负结果只排除此固定统计，不能否定所有容量约束方法；UniVAD v2/既有ObjectCore先例亦不能重新包装为新颖性。持续搜索ACTIVE，无方法GO。
+
 **真实变化迁移初筛（2026-11-02）。** [来源核查](../research/outputs/crossworktree_direction_audit_v1/change_transfer_prior_audit.json)：PCD官方真实场景配对排除光照/拍摄变化，但未下载、不等于工业损伤配对。CosimNet摘要已有语义变化与拍摄扰动对比学习；AD-Copilot v2 §V-A已有通用变化数据预训练比较编码器后迁移工业领域。因此宽泛迁移动机不启动训练。MLLM与本项目像素检测仍有差异，不推断所有具体方案已被覆盖。零新前向，持续搜索ACTIVE，无方法GO。
 
 
