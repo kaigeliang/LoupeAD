@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-11-02。跨图分数诊断完成：600异常中rawCLIP/APRIL分别87/121图至少一个全局峰在GT却未报警；正常校准峰重叠中位数均22.5%，1200阈值及重叠计数复算通过。问题有证据，但UniVADv2、DevNet/DevPrompt、tapAUC已覆盖通用一致性/难例/尾部训练，未识别新机制、不训练。仅公开数据，持续选题ACTIVE，无方法GO；旧STOP保留，唯一入口RESEARCH_SCOPE§3.5。
+文档更新：2026-11-02。正常尾部集中性诊断完成：原rawCLIP/APRIL正确峰未报警87/121例中，63/93例即使事后最有利删除仍需移除超过5张校准正常图；最小删除数中位数均13。208例计数公式与实际排序截断复算一致，未实际删图/改阈值。不推进少数难正常剔除；仅公开数据，持续选题ACTIVE，尚无方法GO，入口RESEARCH_SCOPE§3.5。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
@@ -8,7 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 真实FP/FN问题表与参考身份控制 / 本线程 | ACTIVE_DIRECTION_SCREEN：两评分全600异常的正确峰未报警诊断完成；一般参考一致性与尾部损失有直接先例，尚无新机制GO。旧STOP保持 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；继续寻找能解释并改善跨图分数重叠的可迁移机制；不把普通MIL/partialAUC换名立项。[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)，分支`research/failure-led-agenda` |
+| 真实FP/FN问题表与参考身份控制 / 本线程 | ACTIVE_DIRECTION_SCREEN：208个正确峰未报警记录的校准尾部下界核验完成；少数高分正常剔除不作为修复方向。无新机制GO，旧STOP保持 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；继续寻找能解释并改善跨图分数重叠的可迁移机制；不把普通MIL/partialAUC换名立项。[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)，分支`research/failure-led-agenda` |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
 | 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)负结果归档；本轮保存向量复算通过，非人工科学验收 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |
