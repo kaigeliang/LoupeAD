@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**结构关系方向筛查（2026-11-01，未晋级）：** [公开类型连接](../research/outputs/crossworktree_direction_audit_v1/extended_defect_type_join.json)从原固定VisA_Extended ZIP重新取1,700,439字节目录，SHA与旧回执一致；新增六类600异常路径全连接，602正常控制保留在原逐图表。PCB共有52共同FN；missing为17/92、bent为8/50、melt为26/147，类型重叠不可相加。pcb2/051标签missing、pcb1/025 melt、pcb3/002 bent，因此不得把此前视觉疑似连接解释当作已证实电路拓扑错误。仅路径/文件名连接，尚无类型mask像素与扩展集图像字节QA；不改旧图像和阈值。
+
+[排重回执](../research/outputs/crossworktree_direction_audit_v1/relation_direction_screen.json)：[UniVAD §3.4](https://arxiv.org/html/2412.03342v1)已有部件图聚合及几何匹配；[Hypergraph Normal World v1 §5–6](https://arxiv.org/html/2606.25368v1)已有正常DINO关系统计及置换控制，但作者实验仅breakfast-box。两者均未在本项目复现，不能把其局限反推为我们的创新成立。泛称“加关系图解决正常外观的缺失/错位”不晋级。下一资格检查为[VID-AD官方来源](https://github.com/nkthiroto/VID-AD)的实际实例/视频序列身份：公开链接及MIT声明已核对，目录称video frames；物理配对、序列隔离、像素GT及下载内容仍未验证。该数据只可能作补充，不能替换VisA或把固定规则误当同一实物配对。本轮零encoder/GPU，新方法实验NOT_RUN。
+
+
 **部件缺失过滤干预完成（2026-11-01，局部恢复未成立）：** 在保留前轮输入缺失尝试后，[独立恢复协议](../research/outputs/crossworktree_direction_audit_v1/missing_support_recovery_protocol.json)冻结最多593forward/900秒/4GiB/2GiB输出，源码 `7656635`；按AGENTS既有共享GPU授权运行。恢复使用原PIL BILINEAR448、官方rotate_image/特征提取及原NN/postprocess；每份NPZ必须精确匹配历史SHA，首个差异停止，不改容差。[恢复回执](../research/outputs/crossworktree_direction_audit_v1/missing_support_recovery_receipt.json)确认593特征与51地图全部逐字节一致，43.90秒shared、峰值allocated177,872,896字节、产物974,607,486字节，零训练。原退休路径/元数据未回写；产物单独保存 `/data/disk1/home/kgliang033/runs/missing_support_v1_20261101/recovered`，GPU释放后只余原其他用户服务。恢复不是新方法成绩。
 
 随后在恢复项目根执行原CPU `probe_missing_support.py`，没有扩大其0encoder预算。[51观察结果](../research/outputs/crossworktree_direction_audit_v1/missing_support_result.json)的PCA keep逐位置等于原native正距离支持，float32 CPU NN与历史距离最大误差1.073e-6（预设2e-5内），地图和图像分数亦复现。11异常×3seed：关闭keep沿用原图像/像素阈值，报警0→5/33，但GT any-hit始终0/33；新增报警为macaroni1/000一次、pcb1/057一次、pcb3/050三次，不能称为缺陷定位恢复。两张可见整部件缺失的GT支持确实部分被keep删除：pcb1/057保留7/10 tokens，pcb3/050保留16/24；其余9张GT支持均保留。pcb4/067元件缺失但8/8支持原已保留。故屏蔽不是这批局部漏检的充分解释，也不否定它对分数有影响。
