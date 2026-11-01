@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**同面积同坐标正常对照（2026-11-01）：** [冻结诊断](../research/outputs/crossworktree_direction_audit_v1/matched_area_protocol.json)用现有逐参考距离重绘同一448地图，对5张candle×2seed×8参考比较GT区域峰值与100正常图相同像素集合峰值。[结果](../research/outputs/crossworktree_direction_audit_v1/matched_area_result.json)：037两个seed前4参考的同区域normal cost均0%，而whole-map为95%–100%；031为4%–14%/8%–22%（前4），039仍16%–50%/17%–34%。既有whole cost逐项对齐通过，matched区域未另实现独立重建。此反事实诊断明确限制前轮解释：整图对局部的高代价不能证明局部距离不可分。GT区域选择有oracle优势，同坐标不等于语义配准，100normal重复seed不扩样，0/100不保证总体零风险。下一最小验证需无GT空间区域与整图多重比较校准，且先核既有regional-normal-scale/PaDiM类近邻；不能把此次GT辅助可分性称方法或新颖性GO。
+
 **高成本失败关联旧逐参考证据（2026-11-01）：** [16记录/6图关联](../research/outputs/crossworktree_direction_audit_v1/common_miss_reference_overlap.json)复用reference_persistent_miss已核诊断。candle031/037/039在所存s17/s43、K4/K8条件的GT-support token全部保留，best-reference GTpeak对正常whole-map maxima的报警成本95%–100%；candle000为48%–50%，062所存K4为22%，capsules029所存K4为13.33%。这是面积不匹配且事后最佳参考的乐观诊断，不是pixelFPR或部署阈值；未入旧persistent列表不等于检出。已有证据削弱这些烛芯病例的纯mask删除/廉价全局降阈值解释，不证明特征不存在。chewinggum三图未覆盖，不外推。下一候选需正常侧局部结构对应证据，而非继续全图校准。
 
 **高成本失败的标签/定位分层（2026-11-01）：** [既有表关联核验](../research/outputs/crossworktree_direction_audit_v1/common_miss_local_evidence.json)复用原生组件审计，不重做364/2078全局结果。9图16原生组件中仅chewinggum032的1组件在448×448 nearest标签中消失，全部图仍有标签；这不是实际encoder RGB几何或信息损失测量。8图在全部6配置原像素阈值下无任何组件any-pixel hit，只有chewinggum037在template及AD s17/s29有hit。54图×配置组件数与源表一致。故此组不能只靠“图像聚合丢报警”或标签消失解释；下一机制需先有局部分数/阈值证据，不把无hit等同表征不可分。
