@@ -296,6 +296,23 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 官方仓库`liyufei25/FastRef`本轮网页显示empty；GitHub连接器未知工具错误，改用公开网页核查；PDF工具403后用公开下载取得正式PDF并提取文本。只说明当前可访问状态，不断言永久无代码。当前未运行作者算法或任何适配实验，没有正常/异常保留结果。泛化的“待测图适配加异常抑制”已有直接先例，不直接立项；后续必须找到有真实失败证据的具体区别。旧子空间/参考覆盖/多视图/复检负结果不变，持续目标ACTIVE。缓存论文保留在ignored cache，不提交第三方PDF。
 
+**跨图监督读出诊断完成（2026-11-02）：有可读出定位信息，尚非normal-only方向GO。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/feature_readout_probe_protocol.json)与编码`cf17c6a`先于运行，CPU拟合源码`d784b3a`先于拟合。完整新增六类600异常+602正常，按类/标签hash排序五折整图隔离；全部development，未核查近重复源组，不能称独立确认。三臂为单位局部特征、单位整图均值重复到各位置、xy二次坐标；按图等权、异常图正负token各半的ridge，训练折中心化/标准化，固定λ=.01，不调参。GT原生二值AREA到32²后>0作为token诊断目标；没有空异常/阳性正常mask。
+
+[编码回执](../research/outputs/crossworktree_direction_audit_v1/feature_readout_encoding_receipt.json)：1202forward、77.57秒shared A6000、峰值117189120字节，输出1.896GB；原图/GT/源代码/权重SHA通过，GPU结束后仅其他用户原常驻服务。未恢复旧NN地图/分数，不声称历史地图逐像素一致。[CPU结果](../research/outputs/crossworktree_direction_audit_v1/feature_readout_probe_result.json)60.61秒、90次拟合、3606条图像记录。183持续FN中结果如下（AP为32² token层面每图AP均值，不是448像素AP）：
+
+| 类别 / 持续FN数 | 局部特征 token AP | 坐标 token AP | 局部特征 token AUROC中位数 |
+|---|---:|---:|---:|
+| macaroni1 / 40 | .7672 | .0136 | .9983 |
+| macaroni2 / 41 | .6993 | .0148 | .9967 |
+| pcb1 / 27 | .4704 | .1119 | .9857 |
+| pcb2 / 34 | .4765 | .1237 | .9766 |
+| pcb3 / 27 | .3948 | .0696 | .9612 |
+| pcb4 / 14 | .5447 | .1680 | .9577 |
+
+整图均值常数地图AUROC=.5，但图像区分强：按同类同fold正常排名成本≤10%，局部151/183、全局163/183，坐标0；局部GTmax相对正常整图max为143/183。这里正常对照每折约20张，排名成本并非独立校准FPR，也不是修复183漏检的正常无监督算法。高token AUROC受大量背景影响，必须同时看AP及位置对照；结果支持有监督跨图可读出证据，不证明每个漏检均有局部因果缺陷信号。整图特征阳性提示全局/采集/源身份等混杂仍需排除，不能直接把改善归因于学到缺陷机制。
+
+[保存行审核](../research/outputs/crossworktree_direction_audit_v1/feature_readout_probe_audit.json)独立标准库复核3606身份、1800正常排名、36汇总及协议/源码/编码回执SHA；不是独立encoder、ridge拟合或token-map指标重算。下一步固定排除整图均值及源相似性混杂的控制，并检查公开辅助类别能否提供可迁移读出；不得将target异常GT探针包装为normal-only新方法。当前有新的诊断阳性，**仍无CVPR候选GO**；不自动扩大超参数或恢复旧聚合/子空间路线。
+
 **持续漏检的特征诊断资格（2026-11-02）：未训练探针。** [队列回执](../research/outputs/crossworktree_direction_audit_v1/persistent_miss_probe_qualification.json)从完整600异常/602正常逐图表选出AD-K4三seed均不报警的183异常。0/1/2/3个seed地图命中GT的数量为138/21/11/13；三张阈值地图均空126例。故45例至少已有一次阈值GT响应，但其余138例不能据阈值未命中断言表征没有缺陷证据。全部ID和来源SHA保留，不构造新阈值或改写正常代价。
 
 下一诊断考虑固定特征的跨图线性可读出检查，GT仅用于诊断，绝不当normal-only可部署方法。现有reference-expansion缓存102个不同query来自旧六类，与本次183例交集为0；missing-support恢复虽有593份特征，包含大量旋转参考，query仅11异常+6正常，不能把文件数充当独立目标样本数。因此未拟合探针、未启动编码，也没有阳性表征结论。下一步需先冻结目标图恢复预算、按图隔离拟合/评价、正常与位置/图像上下文对照；诊断结果只能决定继续研究读出还是证据获取，不能单独支持CVPR新颖性。当前持续目标ACTIVE，无方法GO。
