@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**PCB-IND包内核查（2026-11-02）：** [完整内容回执](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_content_audit.json)验证101,336,845字节官方MD5与全部ZIP CRC，classes.json为论文所述八类；4,789图COCO/YOLO字节完全一致。YOLO框5932、COCO5931，唯一数量差异为val/5799_t_038.jpg的5对4；未擅自修标。空标注train/val/test分别115/3/9；批次交集train–val54、train–test63、val–test8。初版分析误把目录前缀算入batch导致假零交集，已保留失败脚本并改basename复核。批次交集不等于同实物或图像重复，但官方test全部9正常来自train已出现批次，不能称批次独立FPR验证。[固定12图审阅](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_visual_review.json)显示铜边、孔缘、转角的正常粗糙/亮边；仅视觉线索，未建立与VisA可迁移机制。后续需源组隔离及真实缺陷同条件对照，框标注不当像素GT，无GPU与方法GO。
+
 **新辅助数据入口（2026-11-02，资格审核中）：** [PCB-IND记录](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_qualification.json)已核实[Zenodo正式API](https://zenodo.org/api/records/19723114)与CC-BY-4.0声明，101,336,845字节包正在下载，尚未完成MD5及内容核验。[论文Methods/Data Records](https://www.nature.com/articles/s41597-026-07684-4)描述人工确认的AOI困难正常及批次文件名；[官方GitHub README](https://github.com/gnmtdt/PCB-IND)类别表与论文/Zenodo不一致，不能混用。候选问题是正常结构边界与缺陷的混淆，只有数据入口而非新方法。先核对空标注、批次隔离、固定审图；裸板框标注不能替代VisA装配板像素评估。通用hard-negative训练已有先例，不重启旧损失/中心化STOP；不声称物理前后配对。零GPU。
 
 **配对地图分解与路线边界（2026-11-02）：** `1827088`冻结CPU分析，重读原始/旋转缓存和固定模型并校验SHA，200图无新增前向。[结果](../research/outputs/crossworktree_direction_audit_v1/pcb1_pose_map_decomposition_result.json)：将旋转地图逆转对齐后，差图常数分量能量占比中位数正常.2270、异常.1062；仅6/100正常、2/100异常超过.5。对齐地图Spearman中位数.3330/.4296，Pearson .5173/.7103。200图正交能量恒等式复核误差<1e-12。故拒绝“主要为统一分数偏移”的解释；定位AP相近不代表逐像素地图不变。不能由此复活旧image-centering STOP，也不能将监督探针的方向敏感性直接归到原normal-only AD。
