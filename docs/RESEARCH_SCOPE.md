@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**真实变化迁移初筛（2026-11-02）。** [来源核查](../research/outputs/crossworktree_direction_audit_v1/change_transfer_prior_audit.json)：PCD官方真实场景配对排除光照/拍摄变化，但未下载、不等于工业损伤配对。CosimNet摘要已有语义变化与拍摄扰动对比学习；AD-Copilot v2 §V-A已有通用变化数据预训练比较编码器后迁移工业领域。因此宽泛迁移动机不启动训练。MLLM与本项目像素检测仍有差异，不推断所有具体方案已被覆盖。零新前向，持续搜索ACTIVE，无方法GO。
+
 
 **物理成像与真实前后配对的数据资格（2026-11-02）：未取得可晋级输入。** [原始来源回执](../research/outputs/crossworktree_direction_audit_v1/physical_pair_source_qualification.json)记录本轮两个不同来源，不把标题/摘要当数据资格。起初考虑反向参考匹配，经本地结果核对已属停止路线，未重启；随后转查材质/反射与真实配对。
 
