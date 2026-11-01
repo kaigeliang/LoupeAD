@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**高成本失败关联旧逐参考证据（2026-11-01）：** [16记录/6图关联](../research/outputs/crossworktree_direction_audit_v1/common_miss_reference_overlap.json)复用reference_persistent_miss已核诊断。candle031/037/039在所存s17/s43、K4/K8条件的GT-support token全部保留，best-reference GTpeak对正常whole-map maxima的报警成本95%–100%；candle000为48%–50%，062所存K4为22%，capsules029所存K4为13.33%。这是面积不匹配且事后最佳参考的乐观诊断，不是pixelFPR或部署阈值；未入旧persistent列表不等于检出。已有证据削弱这些烛芯病例的纯mask删除/廉价全局降阈值解释，不证明特征不存在。chewinggum三图未覆盖，不外推。下一候选需正常侧局部结构对应证据，而非继续全图校准。
+
 **高成本失败的标签/定位分层（2026-11-01）：** [既有表关联核验](../research/outputs/crossworktree_direction_audit_v1/common_miss_local_evidence.json)复用原生组件审计，不重做364/2078全局结果。9图16原生组件中仅chewinggum032的1组件在448×448 nearest标签中消失，全部图仍有标签；这不是实际encoder RGB几何或信息损失测量。8图在全部6配置原像素阈值下无任何组件any-pixel hit，只有chewinggum037在template及AD s17/s29有hit。54图×配置组件数与源表一致。故此组不能只靠“图像聚合丢报警”或标签消失解释；下一机制需先有局部分数/阈值证据，不把无hit等同表征不可分。
 
 **chewinggum掩码因果缓存资格（2026-11-01）：** [三seed实时文件核查](../research/outputs/crossworktree_direction_audit_v1/chewinggum_mask_asset_qualification.json)确认指定crop rebuild的chewinggum_s17/29/43目录当前均无rawmaps.npy/native_top.npy，仅保留JSON分数/索引/参数/回执；历史SHA不证明数组仍存在。更关键，生产源码pilot_core.py:59先乘keep、:60高斯平滑，:202写入rawmaps，故该命名并非pre-mask距离，即使恢复也不能单独隔离掩码作用。此结论只覆盖该归档，不称全项目资产穷尽。该路径不具当前因果验证资格，未重跑/重编码，前景导致边角FN仍UNVERIFIED；停止追索此归档，不以热图倒推掩码。
