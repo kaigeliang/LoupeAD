@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**多照明响应统计最小检验STOP（2026-11-02）。** `959660b`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/m2ad_response_protocol.json)，以原40图计算亮度标准差、sigma3最强局部对比度及去均值多灯响应方向差；不拟合、不用GT生成评分。[结果](../research/outputs/crossworktree_direction_audit_v1/m2ad_response_result.json)：两划痕方向差AP为0.000612/0.000171，均低于标准差0.002498/0.001304及局部对比度0.001597/0.001725。以各缺陷GT分数中位数作事后诊断，方向差的正常像素超越比例88.17%/85.27%，也比两对照高；此量不是部署FPR。固定联合门槛两例均失败，不扫sigma、不新增掩膜救回，不推广为所有光照表征无效。[审核](../research/outputs/crossworktree_direction_audit_v1/m2ad_response_audit.json)核对42输入SHA、6个另法AP和12个排序超越比例；未独立重算地图。唯一运行/审核源码与地图保存在`cache/extended_failure_screen/m2ad_scratch/`，零GPU。下一步转查六个单crack及两个单broken持续漏检的真实内容和正常对照，先查已有暴露/负结果，不预设新方法。
+
 **公开多照明划痕内容资格通过，方法未成立（2026-11-02）。** `b901b5b`冻结选择和下载代码；[内容回执](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_content_receipt.json)记录55,264,509字节、40RGB与2GT，CRC/SHA通过；[像素回执](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_pixel_receipt.json)保留渲染时状态，后续[视觉复核](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_visual_review.json)完成3页检查。Holder两划痕与两正常试件、view090、全部10灯，不按detectable选样；001细线在不同灯下明显程度改变，正常边缘/反光也强烈变化。4个独立试件不是40个独立样本，非缺陷前后配对；同视角不证明亚像素配准。GT裁图仅展示。
 
 [AFRD](https://arxiv.org/abs/2406.04573)已有多灯特征融合/反向蒸馏，[SAGR](https://experts.mcmaster.ca/scholarly-works/4007816)已有外观与光度立体几何一致性；本次网页核查为摘要级，不冒充全文复现。当前仅支持数据可用，不能宣称多灯teacher新颖或可迁移单RGB。下一门槛是先提出区别于亮度、方差、局部对比度及这些先例的可证伪统计，再冻结正常对照检验；没有独立假设就换方向，不以数据下载成功触发训练。原负结果保持，选题ACTIVE、无方法GO。本轮零GPU/模型前向；渲染唯一源码保存在资格cache，临时目录已清理。
