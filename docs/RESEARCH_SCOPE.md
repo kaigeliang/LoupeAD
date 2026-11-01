@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**混合缺陷下的指令选择性：问题资格，未立项（2026-11-02）。** [来源与90图清单](../research/outputs/crossworktree_direction_audit_v1/conditional_mixed_defect_qualification.json)回读原六类600异常的既有类型连接：90图多类型，86图双类型、4图三类型，六类计数11/19/8/36/4/12（candle/capsules/cashew/chewinggum/fryum/pipe_fryum）。这只是路径标注共存，不证明干扰因果或模型失败。raw `hole/holes`、`leak/leak_mask`语义未统一，不能直接生成相反指令标签；本轮未读取逐类型mask像素。
+
+[TGAD v1 §3 Eq1/排除规则](https://arxiv.org/html/2606.01992v1)已研究请求部件选择，但使用精确tag-set阳性、完全不相交阴性，排除部分重叠；§4.2也已比较前景筛选及其定位损害。因此普通prompt切换/前景门控并不新。当前尚可检验的问题是有其他真实缺陷共存时，请求A的定位是否被B干扰；这里类型选择不等于其部件选择。[MultiADS](https://arxiv.org/html/2504.06740v1)已有多类型分割，简单通道选择必须作为强对照，不能把任务更名当贡献。下一关先核逐类型像素与别名，再审直接先例和可执行基线；无新模型、无方法GO。旧物理共存干预STOP不重启，原VisA全缺陷评价保持，条件任务只作辅助研究。
+
 **旋转增强遮蔽候选排重（2026-11-02）：** [来源与本地范围核查](../research/outputs/crossworktree_direction_audit_v1/rotation_augmentation_prior_screen.json)读取[SubspaceAD v3 §4.3/附录G](https://arxiv.org/html/2602.23013v3)：作者直接比较transistor正常参考旋转增强，1-shot图像AUROC96.6→89.1、4-shot PixelPRO72.7→64.4；为AUTHOR_RESULT，未复现。故“增强将方向性缺陷纳入正常”不是未被研究的贡献。本地24参考记录各含8角度，但赢得匹配的角度身份不等于移除增强的反事实损失；此前query180°对照固定bank，也不回答该问题。统一角度约束又与已测参考一致聚合接近，目前没有独立新信号，不启动旋转移除/角度门控扫参。此为新颖性筛查，不证明本地无增强伤害；零新评分/encoder，继续选题。
 
 **通道顺序与迁移失败诊断（2026-11-02）：固定配方STOP。** `c342f4d`保存[拟合前已写入并上传的协议](../research/outputs/crossworktree_direction_audit_v1/residual_order_protocol.json)。[VOD v1 §3.1–3.2](https://arxiv.org/html/2606.14475v1)已提出绝对残差通道降序排序，因此不是本项目创新；实际只读摘要和上述方法范围，未复现完整adapter/合成异常参考。此次复用K4seed17单位DINO残差与全部1202图，abs/sorted-abs/distance三臂共享两产品族holdout、源端标准化与等权ridge .01；目标GT仅评价，全部development，无目标拟合、编码器或GPU。
