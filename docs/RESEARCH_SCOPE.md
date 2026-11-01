@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**独立参考组成筛查（2026-11-01，冻结待运行）：** [协议](../research/outputs/ibadas_reference_probe_v1/protocol.json)与[选样身份](../research/outputs/ibadas_reference_probe_v1/manifest.json)固定六场景、seed17/29/43、K4三臂：clean A、与A互斥的clean B、dirty D。每场景共享15clean+15dirty正常校准图；查询每组固定哈希选4图，缺失组留空，隔离前述冲突重复。476唯一RGB、92查询，单视图448 DINOv2 ViT-S/14 NN；不是官方AnomalyDINO复现或新方法。图像阈值为正常校准最大值，像素阈值为各正常图q0.999最大值，严格大于；GT仅评分封存后用于评价。
+
+主门槛按query→seed→scene等权平均D/control响应比：相对A、B均需污渍均值下降至少10%、残留物均值保留至少95%，且至少4/6场景污渍响应对两控制均下降。次门槛要求独立正常校准后的总FP不增、TP不减；不按结果选择seed/参考或改门槛。最多476forward/1200秒/4GiB显存，零训练。所有样本为development，干净/污渍池有姿态背景混杂；即便通过也只支持已知简单控制，不代表因果或CVPR创新。可复现入口为 `scripts/research/{prepare_ibadas_reference_probe,fetch_ibadas_probe,run_ibadas_reference_probe,evaluate_ibadas_reference_probe}.py`，下载按固定revision逐文件哈希、实际PNG尺寸及decoded重复核验；资格未通过不启动模型。
+
+
 **I-BADAS推理前内容资格（2026-11-01）：发现一组冲突重复及训练元数据宽高错误。** [资产审核](../research/outputs/crossworktree_direction_audit_v1/ibadas_asset_audit.json)固定原revision，读取24个RGB目录完整清单：2799文件、2798个encoded-content身份，没有训练/test相同内容哈希；不等于排除重编码/近重复或同实物泄漏。`test/000001/anomaly/rgb/00023.png`与`00237.png`的HF LFS SHA均为`a9bc2236f63132a8b08aff83db2b5a9e605e4a69a3b9869301d568e97a82cf89`，实际下载逐字节与decoded RGB也相同，却分别标为empty_dirty与non_empty，且区域标注不同。六模型unmasked两级分数均逐项相同；六模型masked均不同，其中AnomalyDINO masked由nuisance变residual。**这不能单独证明标签泄漏，但说明masked输入/预处理来源必须核实，不能仅按RGB路径把它当同条件证据。** 本轮不裁定哪个标签正确，不重算/改判已冻结旧统计；未来选样先隔离两个冲突路径，保留原因及原始分母。
 
 12个训练scene/task首路径PNG实际下载解码、核LFS SHA并MODEL_VISUALLY_REVIEWED：三个RealSense task2样本均实际640×480，而各自COCO记为1224×1024。元数据疑似跨相机分辨率差异在这三个样本上被否定，不能据错误元数据解释模型表现；也不外推全部文件都错误。图像抽查仍显示姿态、物体尺度与背景同时变化，因此clean→dirty参考替换只能先作参考组成效用检查，需要clean→另一clean参考控制，不能声称是纯污渍因果干预。两个`meta_task*.json`与全部1439测试COCO标签连接一致，596图按任务改变正常/异常标签；这是真实任务定义，不等于上面的同任务内容矛盾。
