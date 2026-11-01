@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**辅助合成来源范围澄清（2026-11-02）。** [MVTec来源元数据核查](../research/outputs/synthetic_utility_screen_v1/auxiliary_source_qualification.json)读取MIRAGE固定revision的7500行生成日志（15类各500），逐源路径分组；只支持另立MVTec辅助监督→VisA设定，不能将此前目标K-shot空组/不足扩大为所有辅助来源不可用。源图/掩码内容及数据许可未完成资格确认，未训练；MVTec也不能同时称未见评价集。DPA v1 §III-A/III-B1已有跨产品异常概念解耦、保留/去除/添加配对任务及类型兼容过滤，且正常对应图来自inpainting而非物理损伤前态。泛化的合成迁移不是新颖性，下一关是固定子集内容/源身份核查及具体机制，不因7500行元数据晋级。
+
 **参考token重复占用诊断：固定配方STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/collision_probe_protocol.json)/源码`16aba2c`先冻结：完整1202开发图、原5折，每类仅其他折正常图估计32768个参考token的平均占用；query分数为log((占用+1)/(正常均值+1))，对照原占用及已保存cosine距离，不合并旋转坐标、不读GT拟合。此为诊断，不重启反向覆盖或全局OT方法。[结果](../research/outputs/crossworktree_direction_audit_v1/collision_probe_result.json)CPU8.48秒、2404输入哈希通过、零encoder/GPU。183持续FN的六类median pixel AP：surprise为.00885/.00694/.01679/.01615/.01499/.04861，distance为.16934/.20597/.13899/.14902/.12687/.18829；0/6达到比两个对照高.05，距离保护失败。同折正常图max排名成本≤10%的数量surprise31、原占用24、distance46，差−15；不是GT命中或实际阈值修复数。冻结联合门槛失败，不调整平滑/方向/旋转合并挽救。
 
 [另法汇总审核](../research/outputs/crossworktree_direction_audit_v1/collision_probe_audit.json)复算18中位数汇总与549个持续FN正常排名；非独立索引或occupancy重建。重复占用本身可能来自正常纹理、背景及量化，该负结果只排除此固定统计，不能否定所有容量约束方法；UniVAD v2/既有ObjectCore先例亦不能重新包装为新颖性。持续搜索ACTIVE，无方法GO。
