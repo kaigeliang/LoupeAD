@@ -296,6 +296,25 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 官方仓库`liyufei25/FastRef`本轮网页显示empty；GitHub连接器未知工具错误，改用公开网页核查；PDF工具403后用公开下载取得正式PDF并提取文本。只说明当前可访问状态，不断言永久无代码。当前未运行作者算法或任何适配实验，没有正常/异常保留结果。泛化的“待测图适配加异常抑制”已有直接先例，不直接立项；后续必须找到有真实失败证据的具体区别。旧子空间/参考覆盖/多视图/复检负结果不变，持续目标ACTIVE。缓存论文保留在ignored cache，不提交第三方PDF。
 
+**有符号最近邻残差四臂完成（2026-11-02）：FIXED_RECIPE_STOP。** 原协议`4a5a696`、初始实现`20430d3`先于运行。首轮GPU GEMM在第12图macaroni1/Normal/0484的等价检查失败，11份数组与原日志保留；未拟合、不是科学负结果。[CPU诊断](../research/outputs/crossworktree_direction_audit_v1/signed_residual_numerical_audit.json)/[单图GPU诊断](../research/outputs/crossworktree_direction_audit_v1/signed_residual_gpu_numerical_audit.json)定位为选中点积GPU与float64差1.0143e-6，使范数等价误差2.0713e-6略超固定2e-6；TF32关闭，非数据缺失。先冻结[数值恢复补充](../research/outputs/crossworktree_direction_audit_v1/signed_residual_recovery_protocol.json)`97d74f2`：最近邻argmax不变，仅对选中q/v以float32逐元素乘加重算cosine；不放宽容差、训练或晋级门槛，单独新输出目录，原源码/产物不改。
+
+[匹配回执](../research/outputs/crossworktree_direction_audit_v1/signed_residual_matching_receipt.json)：1202图28.69秒shared A6000，峰值77,204,480字节，1.901GB，最大等价误差7.08e-7，零encoder；GPU已退出，仅原其他用户常驻服务。[36token CPU全库审核](../research/outputs/crossworktree_direction_audit_v1/signed_residual_matching_audit.json)固定每类路径最小A/N各一、位置0/511/1023，float64遍历完整32768参考token，保存选择/距离/残差通过原精度界；不是全1202图逐token独立NN复现。保留两份producer文件是为冻结失败版本和明确数值恢复差异，不是两个待选科学配方。
+
+[四臂结果](../research/outputs/crossworktree_direction_audit_v1/signed_residual_transfer_result.json)CPU124.48秒、8个模型、4808行，整macaroni/整PCB留出。183持续FN的每图token AP均值：
+
+| 类别 | query | matched reference | signed residual | cosine scalar |
+|---|---:|---:|---:|---:|
+| macaroni1 | .0688 | .0709 | .1217 | .2413 |
+| macaroni2 | .0936 | .0761 | .0451 | .2837 |
+| pcb1 | .0676 | .0556 | .0978 | .1964 |
+| pcb2 | .0197 | .0594 | .1223 | .1757 |
+| pcb3 | .0253 | .0423 | .1206 | .1664 |
+| pcb4 | .0707 | .2015 | .1130 | .1895 |
+
+signed在0/6类超过全部控制≥.05，且macaroni2不满足query保护；GTmax相对正常整图max的排名成本≤10%为query2/reference0/signed17/scalar18，signed覆盖5类但数量/相对优势门均失败。scalar两训练组最终斜率4.0683/4.0098均正，排序与原cosine距离相同，不能把其结果归功于监督重新排序。故signed相对query的部分收益不构成超越距离的新增价值。停止固定signed-linear配方，不加深head、改λ、翻符号或挑类救结果；不外推为所有残差或条件模型无效。
+
+[标准库审核](../research/outputs/crossworktree_direction_audit_v1/signed_residual_transfer_audit.json)复核2400异常正常排名、48汇总和失败门槛；query对上一轮同family原特征控制图像分数最大差2.53e-7、token AP差0。该审核不是独立ridge拟合或四臂完整token-map复算。所有结果仍development辅助监督诊断，GT峰值成本不是部署FPR或真实修复数；持续目标ACTIVE，无CVPR方法GO。下一轮应根据保存的匹配与误报证据识别不同机制，不能把本轮失败配方换名继续。
+
 **正常参考残差排重与下一诊断冻结（2026-11-02）：已具缓存，尚未运行。** [原始来源审核](../research/outputs/crossworktree_direction_audit_v1/incontext_residual_prior_audit.json)读取InCTRL v1（2024-03-11）§3.1–3.4与InCTRLv2 v1（2026-04-06）§4.1–4.2、§4.3引入及4.3.1；非全文/代码复现。两者局部残差均为最近正常token的余弦距离再跨层平均，image分支使用适配CLS与参考均值的向量差。v2作者已指出域外观与辅助异常类型的限制，并加入判别/正常分支；整体仍使用异常监督，不能将正常辅助分支称整模型normal-only。因此泛称“相对正常残差迁移”已有直接先例，本轮没有作者算法复现或优劣结论。
 
 有区别但未证明价值的诊断是：固定同一最近邻，保留有符号q−v是否比距离标量更能跨族定位。单位向量满足||q−v||²=2(1−q·v)，故残差范数不增加信息；线性wᵀ(q−v)=wᵀq−wᵀv，必须比较query-only及matched-reference-only，不能把减法本身宣称新信息。既有G²SF方向度量先例仍适用，方向线索不等于创新。
