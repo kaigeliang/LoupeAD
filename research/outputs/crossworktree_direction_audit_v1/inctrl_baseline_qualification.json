@@ -1,0 +1,64 @@
+{
+  "status": "NOT_ADMITTED_FOR_VISA_TRANSFER",
+  "date": "2026-11-02",
+  "purpose": "Strong learned cross-product comparator qualification, not a novel method",
+  "inctrl": {
+    "commit": "2a08559f12f10fa2a0b71882bd9b323c2acddd6c",
+    "read_files": [
+      "README.md",
+      "test.py",
+      "main.py",
+      "engine_test.py",
+      "engine_IC.py",
+      "open_clip/model.py",
+      "open_clip/config/defaults.py",
+      "open_clip/transformer.py (selected encoder output paths)"
+    ],
+    "weights": {
+      "official_folder": "https://drive.google.com/drive/folders/1mqDC-GSpJEueERPkqP7u8ORLQUU0KdYt",
+      "listed_file": "trained_on_visa.zip",
+      "id": "1Q7-rnGc_jkuDBqpzJDGjDO6rrAk3dWJU",
+      "size_bytes": 2324633039,
+      "downloaded": false,
+      "qualification": "Filename indicates target-data training; no verified MVTec-trained checkpoint in returned directory. Do not use as unseen-VisA transfer."
+    },
+    "output_scope": "Default evaluator uses image ROC/AP; model forward returns final image score and image-reference score, not a validated pixel output.",
+    "batch_audit": {
+      "freeze_commit": "e02f1b5",
+      "result": "inctrl_batch_axes_result.json",
+      "source_lines": "model.py:495-524 and 538-555; transformer.py:795; defaults.py:23/108",
+      "finding": "Layer-major/shot-major tensors reshaped without sample-axis permutation; synthetic provenance differs for batch>1. Default test batch1 passes.",
+      "independent_check": "18 provenance counts independently reproduced with integer flat-index division/modulo; corrected map equals per-image evaluation in all9 synthetic cases.",
+      "limits": "No torch model, checkpoint, training run or real image evaluated. Not evidence paper scores fail. A corrected implementation would be a separate variant requiring retraining/parity, not drop-in equivalence."
+    }
+  },
+  "inctrlv2": {
+    "commit": "a15449a3fd8162907dbf498ee683250e39ff90bc",
+    "tree": [
+      "LICENSE",
+      "README.md"
+    ],
+    "status": "No executable implementation in inspected tree"
+  },
+  "adaptclip_alternative": {
+    "status": "SOURCE_QUALIFIED_PAYLOAD_NOT_ACQUIRED",
+    "github_commit": "354d9e3332ec5348b3d8e4439111d34f8e94c0a9",
+    "read_scope": "README; test shell; selected scoring/loading paths in test.py/build_model.py",
+    "source": "https://github.com/gaobb/AdaptCLIP",
+    "hf_repo": "csgaobb/AdaptCLIP",
+    "hf_revision": "e9f5c06c9abd4015b73a8bb4e0477e48b7bd7b86",
+    "gated": "auto",
+    "private": false,
+    "mvtec_adapter_path": "adaptclip_checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+    "adapter_size": 7520074,
+    "advertised_lfs_sha256": "90b95703879af490b6ce841e141625516db63d23fdaef4cf86731b3d7bb3b1bb",
+    "downloaded": false,
+    "scope": "Official code explicitly runs MVTec-trained weights on VisA and yields image/pixel scores; requires CLIP backbone and adapter, all not yet qualified locally. No access acceptance requested or performed.",
+    "implementation_notes": [
+      "pq_context enabled in official shell",
+      "518px and fourCLIP layers differ from original DINO448 baseline",
+      "Second shell block comment says reverse direction but variables repeat mvtec->visa; use explicit manifest/config rather than invoking whole shell"
+    ]
+  },
+  "next": "Qualify an actually accessible cross-dataset image+pixel comparator before interpreting small linear-probe failures as evidence against all learned residuals. No new CVPR candidate accepted."
+}

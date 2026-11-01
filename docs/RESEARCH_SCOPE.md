@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**学习型强对照资格及批次身份检查（2026-11-02）。** [资格回执](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)：InCTRL固定`2a08559`，官方Drive只返回trained_on_visa.zip，不准作未见VisA迁移；v2固定`a15449a`仅README/LICENSE。先冻结`e02f1b5`后执行[CPU轴身份检查](../research/outputs/crossworktree_direction_audit_v1/inctrl_batch_axes_result.json)：9组合、18索引计数另法复算，batch>1的层/shot轴reshape混合样本；batch1全通过。默认train16/test1，故不能据此声称默认测试失效；未运行作者模型/权重，未测真实性能。下一强对照AdaptCLIP官方代码有MVTec→VisA及图像/像素输出，HF固定`e9f5c06`但gated=auto，权重未取得；只作候选对照而非创新，仍需预算、样本身份及模型资格冻结。旧重复占用/部件匹配不重启，无新方法GO。
+
 **几何迁移宽泛候选停止（2026-11-02）。** [续查回执](../research/outputs/crossworktree_direction_audit_v1/geometry_transfer_source_screen.json)补读CMDIAD v3方法、RGB结果、跨模态不对称分析与限制：其问题已包括可迁移信息及幻觉几何失效，不能把上一轮的收窄措辞当作独立贡献。作者归因不是信息不可恢复的证明；我们也未复现。最终出版PDF仅取得引言文字，下载403，未视觉核图，不混用版本。尚未建立不同的干预或GT-free可靠性信号，故停止该宽泛候选，不为此启动训练/申请数据。注意力局部化已有本地停止版本，亦不改名重启；下一方向尚未选定，持续筛选目标保持。
 
 **几何辅助候选排重（2026-11-02，未运行模型）。** [来源筛查](../research/outputs/crossworktree_direction_audit_v1/geometry_transfer_source_screen.json)：RGB/预测深度后融合已有AutoVI先例；CMDIAD v4摘要已明确多模态训练、少模态推理，因此通用“几何蒸馏到RGB”不新。Real-IAD D³官方页的伪三维来自四方向照明，不能视为单目预测；HF下载有申请条件，当前未取得payload。PSAD官方README提供光源方向与Woodham法线和下载链接，实际内容资格未过。下一候选仅为“可迁移表面线索与虚假几何证据的区分”，先审最接近方法与数据身份；若无法提出区别于普通蒸馏/单目深度的可证伪对照则退出。VisA单RGB及公开数据约束保持，尚无研究GO。
