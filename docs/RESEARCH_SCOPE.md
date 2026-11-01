@@ -100,6 +100,15 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 ### 3.5 下一项验证及退出条件
 
 
+**物理成像与真实前后配对的数据资格（2026-11-02）：未取得可晋级输入。** [原始来源回执](../research/outputs/crossworktree_direction_audit_v1/physical_pair_source_qualification.json)记录本轮两个不同来源，不把标题/摘要当数据资格。起初考虑反向参考匹配，经本地结果核对已属停止路线，未重启；随后转查材质/反射与真实配对。
+
+ICTPolarReal v1（2026-03-26）§3–4及相关§5描述受控光照/偏振实测和RGB到物理分量的模型；虚拟偏振本身已有作者方法。[作者项目页](https://jingyangcarl.github.io/ICTPolarReal/)当前写完整数据待发布、提供sample；官方README固定commit `ddc0abd206dbf83255d6956e5885fea7a84be458`（GitHub连接器核验）说明默认约400MB的一视角346光照配对仅为功能样例，不足以训练高质量模型。未下载样例、未启动其100000step脚本；没有将其当作已公开完整训练集或真实缺陷前后配对集。数据集可用于光学先验并不等于已经证明缺陷保护或本任务新颖性。
+
+2021《Scratch Detection Based on Image Reconstruction Using Ideal-Image-Pair Dataset of Just before/after Defect Occurrence》[期刊原页](https://www.jstage.jst.go.jp/article/jjspe/87/12/87_1020/_article/-char/en)，DOI10.2493/jjspe.87.1020；相关IWAIT版本DOI10.1117/12.2591009单列，不假定版本相同。下载期刊PDF SHA23e943d58c98a586036ea99f254caf94d3de5a66095ed1797232cfc76a664bd2，正文扫描图无法文本提取，实际视觉审阅pp1021/1022/1026/1027。§2.2说明为避免试件移动，以0.1mm细线模拟划痕，而非在训练配对中实际划伤材料；§4.3另用刀划伤10块铝板、每块20种拍摄，共200异常与200正常测试。故本轮先前基于标题的“真实划伤前后配对”判断已撤回：训练是实拍物理代理配对，真实测试并未确认为本任务所需的公开身份配对队列。原页supplementary为0，查阅页面未找到数据下载，不推断永久不公开，未联系作者。
+
+本轮是来源/可行性核查，零encoder/GPU、未构造新检测分数；不能据此宣称所有物理方法失败或不存在合格公开数据。保留旧PIAD/M2AD及成对响应负结果，不用不可得完整数据支撑立项。继续寻找有已发布输入且能验证真实缺陷保护的不同机制。PDF/四张审阅页和固定README保留ignored cache，仅移除本轮无有效正文的临时文本提取文件。
+
+
 **几何拓扑直接先例与坐标资格（2026-11-02）：不进入原始池化Jacobian检测配方。** [原文核查](../research/outputs/crossworktree_direction_audit_v1/geometric_topology_prior_audit.json)进一步读取NeurIPS2021《Spot the Difference: Detection of Topological Changes via Geometric Alignment》§2.2–4.2相关方法/训练段落：已有配准分布、逐像素似然与变换先验、双向共同坐标评分及Eq7正常对照校正；其比较器也包括log²绝对Jacobian determinant。未复现作者代码，未审实验结果表/附录，医学训练预算不等于VisA K4。通用“拓扑异常+正常校正”不是新贡献。
 
 冻结producer `27fc9d2`仅读602正常图已保存的最近邻索引，不读异常GT、不运行encoder/GPU。[坐标资格结果](../research/outputs/crossworktree_direction_audit_v1/match_coordinate_support.json)：每图32×32网格中961个左上/右/下三点邻域，共578,522个；三点同reference-view的比例逐图中位数：macaroni1 .1561、macaroni2 .2149、pcb1 .1150、pcb2 .1061、pcb3 .1582、pcb4 .1322；混用不同reference-image分别 .8314/.7393/.8632/.8522/.8200/.8221。保持相同reference而只跨旋转者另列，不将其与不同实物参考混淆。参考视图顺序绑定原匹配源码/receipt，所有602缓存SHA通过。[保存计数另法审核](../research/outputs/crossworktree_direction_audit_v1/match_coordinate_support_audit.json)602身份、1806分区等式与6组总计通过，非另一次逐token索引计算。
