@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**逐类型mask内容核查（2026-11-02）：可用但非完整划分。** [内容回执](../research/outputs/crossworktree_direction_audit_v1/conditional_type_mask_content.json)从固定HF版本读取1,514,169字节连续ZIP区段，依据既有中央目录解压并CRC核验全部1389份类型mask；不是全包SHA验证。90混合图的184份mask均非空、同图尺寸一致，无完全相同的类型对，每个类型都有独有像素。21图有类型间交叠，最大两两IoU约1.004%；不能假定标签互斥。capsules046的原文件确为`leak_mask.png`，语义别名尚未合并。
+
+[原始VisA tar逐图并集核查](../research/outputs/crossworktree_direction_audit_v1/conditional_type_union_audit.json)：49/90逐像素一致，41图有合计3187个原GT阳性像素未被类型mask覆盖，无新增GT外像素；5图缺失超过原GT面积1%，最严重pipe_fryum045为879/16148=5.44%。本轮记录每张原mask SHA，未重哈希整tar或核RGB身份，不将未归属像素擅自分配给某类型，也不把它们直接改成正常负样本。此差异尚未定位为边缘标注误差或漏类型，需要叠图核查。原90图全部保留，不挑49张替代冻结队列；训练/指令评价尚未启动，数据资格不等于方法GO。
+
 **混合缺陷下的指令选择性：问题资格，未立项（2026-11-02）。** [来源与90图清单](../research/outputs/crossworktree_direction_audit_v1/conditional_mixed_defect_qualification.json)回读原六类600异常的既有类型连接：90图多类型，86图双类型、4图三类型，六类计数11/19/8/36/4/12（candle/capsules/cashew/chewinggum/fryum/pipe_fryum）。这只是路径标注共存，不证明干扰因果或模型失败。raw `hole/holes`、`leak/leak_mask`语义未统一，不能直接生成相反指令标签；本轮未读取逐类型mask像素。
 
 [TGAD v1 §3 Eq1/排除规则](https://arxiv.org/html/2606.01992v1)已研究请求部件选择，但使用精确tag-set阳性、完全不相交阴性，排除部分重叠；§4.2也已比较前景筛选及其定位损害。因此普通prompt切换/前景门控并不新。当前尚可检验的问题是有其他真实缺陷共存时，请求A的定位是否被B干扰；这里类型选择不等于其部件选择。[MultiADS](https://arxiv.org/html/2504.06740v1)已有多类型分割，简单通道选择必须作为强对照，不能把任务更名当贡献。下一关先核逐类型像素与别名，再审直接先例和可执行基线；无新模型、无方法GO。旧物理共存干预STOP不重启，原VisA全缺陷评价保持，条件任务只作辅助研究。
