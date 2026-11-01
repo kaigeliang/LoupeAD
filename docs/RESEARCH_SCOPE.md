@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**无GT逐位置简单对照（2026-11-01）：** [固定协议](../research/outputs/crossworktree_direction_audit_v1/spatial_null_protocol.json)按100正常SHA分50fit/25cal/25eval，100异常eval，2seed共享原图；仅CPU复用K4距离。逐位置mean/sampleSD（floor1e-6）后全图max是已知简单控制，不冒称新方法。[结果与复算](../research/outputs/crossworktree_direction_audit_v1/spatial_null_result.json)：s17/s43 spatial-z AUROC0.9096/0.8944、TP10/18、FP0/1；raw-top1 AUROC0.9468/0.93、TP87/94、FP3/5；空间错配z AUROC0.712/0.7692。原正常最大值校准无改动；z校准阈值8982/5974，胜出坐标[439,316]/[328,7]的fitSD约1.23e-6/1e-6，说明近零方差区域主导本配方校准。补充只读诊断重放未调参数，8组AUROC/计数及阈值算术核对。固定配方停止；GT辅助分离尚未转成有效无GT检测，不能仅凭正向oracle结果晋级，也不能泛化为全部空间条件化无效。旧regional-normal-scale实为capsules两区域，与本次固定坐标简单控制范围不同。
+
 **同面积同坐标正常对照（2026-11-01）：** [冻结诊断](../research/outputs/crossworktree_direction_audit_v1/matched_area_protocol.json)用现有逐参考距离重绘同一448地图，对5张candle×2seed×8参考比较GT区域峰值与100正常图相同像素集合峰值。[结果](../research/outputs/crossworktree_direction_audit_v1/matched_area_result.json)：037两个seed前4参考的同区域normal cost均0%，而whole-map为95%–100%；031为4%–14%/8%–22%（前4），039仍16%–50%/17%–34%。既有whole cost逐项对齐通过，matched区域未另实现独立重建。此反事实诊断明确限制前轮解释：整图对局部的高代价不能证明局部距离不可分。GT区域选择有oracle优势，同坐标不等于语义配准，100normal重复seed不扩样，0/100不保证总体零风险。下一最小验证需无GT空间区域与整图多重比较校准，且先核既有regional-normal-scale/PaDiM类近邻；不能把此次GT辅助可分性称方法或新颖性GO。
 
 **高成本失败关联旧逐参考证据（2026-11-01）：** [16记录/6图关联](../research/outputs/crossworktree_direction_audit_v1/common_miss_reference_overlap.json)复用reference_persistent_miss已核诊断。candle031/037/039在所存s17/s43、K4/K8条件的GT-support token全部保留，best-reference GTpeak对正常whole-map maxima的报警成本95%–100%；candle000为48%–50%，062所存K4为22%，capsules029所存K4为13.33%。这是面积不匹配且事后最佳参考的乐观诊断，不是pixelFPR或部署阈值；未入旧persistent列表不等于检出。已有证据削弱这些烛芯病例的纯mask删除/廉价全局降阈值解释，不证明特征不存在。chewinggum三图未覆盖，不外推。下一候选需正常侧局部结构对应证据，而非继续全图校准。
