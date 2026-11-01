@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常跨批次检索停止（2026-11-02）：** `7a981bb`冻结109正常、排除同批次候选，比较RGB32 MSE与灰度梯度单位向量距离，均允许四个直角旋转，不配准/平移/裁块。[218条结果](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_normal_retrieval_result.json)CPU约1.3秒；全部跨批次约束复核通过。[固定8图审阅](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_normal_retrieval_review.json)两臂各4/8粗布局匹配，低于预先7/8门槛，边缘没有新增成功。多槽环孔、方形孔垫、细折线被匹配为其他结构；常见铜边角易匹配。这不是总体准确率估计，也不证明库中绝无合适参考，但当前配方不满足后续配对资格。保留STOP，不调参数或扩encoder搜索救它；不以数据存在替代可迁移机制证据，不启动通用hard-negative训练。下一候选回到其他真实失败机制。
+
 **同批次板面配对资格（2026-11-02）：** `d58f2be`在看图前固定训练集八类各一异常与同batch-side正常，排除所有val/test批次，以路径哈希选图，未按分数/GT位置优化配对。[八对审图回执](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_pair_review.json)：多数正常/异常布局不同，铜毛刺示例均为多槽环孔结构但姿态/裁切仍不同；不能解释为同位置或同实物前后对照。八类可选异常数88/55/16/14/210/129/1/3，最后short/open极少，类别重叠不可相加。该结果否定“batch-side即可隔离缺陷”的资格假设，不否定所有公共数据可用性。下一步若继续，先检验normal-only结构匹配及普通检索对照，不用GT挑模板；通用困难负例/模板检索既有先例不包装成创新。无训练、无新推理、无方法GO。
 
 **PCB-IND包内核查（2026-11-02）：** [完整内容回执](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_content_audit.json)验证101,336,845字节官方MD5与全部ZIP CRC，classes.json为论文所述八类；4,789图COCO/YOLO字节完全一致。YOLO框5932、COCO5931，唯一数量差异为val/5799_t_038.jpg的5对4；未擅自修标。空标注train/val/test分别115/3/9；批次交集train–val54、train–test63、val–test8。初版分析误把目录前缀算入batch导致假零交集，已保留失败脚本并改basename复核。批次交集不等于同实物或图像重复，但官方test全部9正常来自train已出现批次，不能称批次独立FPR验证。[固定12图审阅](../research/outputs/crossworktree_direction_audit_v1/pcb_ind_visual_review.json)显示铜边、孔缘、转角的正常粗糙/亮边；仅视觉线索，未建立与VisA可迁移机制。后续需源组隔离及真实缺陷同条件对照，框标注不当像素GT，无GPU与方法GO。
