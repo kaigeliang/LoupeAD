@@ -99,6 +99,15 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**I-BADAS共存假设首次反证检查（2026-11-01）：没有建立“污渍共存降低检出”的统一关联。** [预先固定分层](../research/outputs/crossworktree_direction_audit_v1/ibadas_cooccurrence_protocol.json)以AnomalyDINO masked为主，保留全部12个RGB配置；按六scene（容器/相机组合）×最大残留物COCO实例面积占图比例四档（≤1%、1–5%、5–20%、>20%）分层。这是最大标注实例面积、不是总异常面积/像素union。原输入SHA核验，全部426 residual图均有相应标注。[完整结果](../research/outputs/crossworktree_direction_audit_v1/ibadas_cooccurrence_result.json)：主配置residual-only为32/61（52.46%），co-occurring为293/365（80.27%）；仅7/24格两组皆有样本，覆盖52/61和204/365，按格总人数加权的共存减单独recall为+5.18pp。格差异−20.45至+68.75pp，不得挑格或把没有对应支持的图消失在结论中。其余配置共存差异方向不统一，全部保留。nuisance-only误报仍125/472、clean误报2/258。此关联不证明污渍帮助检测，也不证明抑制污渍安全：姿态/实例/材质/缺陷类型未控制，重复实物未知，不做独立样本显著性结论。
+
+[输出审核](../research/outputs/crossworktree_direction_audit_v1/ibadas_cooccurrence_audit.json)重聚合5112条case记录、288格及12个TP总数，全部对齐前轮公开预测；不是独立源码/模型复现。主假设未获得预期的关联支持；暂不训练“抗共存干扰”网络，也不把+5.18pp翻转包装成新方法收益。另一个可能解释是模型利用了不该报警的污渍，但目前仍为假设，需要原始同run地图或干预证明。
+
+**现有定位摘要不能补足该机制。** [定位资格回执](../research/outputs/crossworktree_direction_audit_v1/ibadas_localization_qualification.json)固定revision读取`per_class_image_aupro.csv`全部2492行，实际只有M3DM；对应作者脚本372–378行还会按GT将其他异常类别的地图响应置零后计算isolated AUPRO。这是作者有意的分类型评价，不能冒充保留污渍响应的联合任务评价，也不能接到AnomalyDINO的image结果证明其定位。只核了checkpoint目录清单，未证明全仓库无原图maps。下一具体资格为取得同模型同run的原始图，或另冻结少样本基线推理；禁止用跨模型摘要或GT清理后的图认证抑制安全。零新forward/GPU/阈值拟合，原预算不变。
+
+复现：`python3 scripts/research/audit_ibadas_cooccurrence.py --root cache/ibadas_qualification/REV --out NEW_OUTPUT.json`，旧cache manifest不变；新增定位来源另存`localization_manifest.json`，避免回写前轮来源身份。只新增机器可复核结果/协议与长期复用审计器，普通解释继续集中本节。
+
+
 **下一问题筛选：检验要求变化时的局部干扰抑制（2026-11-01，数据/问题资格有支持，方法未成立）。** [I-BADAS固定revision资格](../research/outputs/crossworktree_direction_audit_v1/ibadas_qualification.json)读取公开非gated仓库`4ad35331f61152df1c5676bf91d8fe583cc3db61`的18份COCO、作者预测/划分及六组mask抽查。实际test1439图：596 empty_dirty、524 non_empty、319 empty_clean；452图同时有residual_content和nuisance标注。六组对应残留物/污渍PNG均可解码、同尺寸且非空，其中一对有1像素重叠，未强行抹去。两种train分别1003 clean和357 dirty，每scene dirty至少57图；总标注2799与README总3156未协调，不冒称完整RGB数或实物独立数。此为可复核的任务条件，不是同实物缺陷前后因果配对。
 
 [作者公开预测最小复算与来源边界](../research/outputs/crossworktree_direction_audit_v1/ibadas_direction_screen.json)：全部12个RGB模型×variant、每组1156图，路径与COCO分类一致；13872条决策按作者inclusive >=精确重放。首次strict >产生9个边界差异，改为保存输出支持的作者约定，未改本项目阈值。AnomalyDINO masked在426 residual中TP325、FN101；472 nuisance中125误报residual；258 clean中2误报residual。取消task1路由、直接读已有task2结果仍TP325，FP127→134。因此“仅移除前级gate”不能解释其主要错误，不作为方法。其他11组完整保留，无挑选获益配置。作者run/threshold经validation选定、K及masked来源未核，不能当本项目normal-only few-shot成绩或独立复现。6个multimodal配置有缺失task2分数且processed身份未与原始COCO接通，不填零比较。
