@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**远端掩码旧实验补核（2026-11-01）：** [实时回读](../research/outputs/crossworktree_direction_audit_v1/mask_archive_live_recheck.json)发现postprocess_factorial四类96图已完成mask/raw×smoothing×calibration对照：recalibrated mask_s4→raw_s4的macro recall81.94%→35.42%、FPR13.19%→7.64%、PixelAP33.59%→31.96%。capsules softmask48图也已完成：mask32→soft05_32的PixelAP38.14%→38.62%，small hit64→62，需保留取舍。此轮仅回读旧summary、核哈希和query身份，未独立重建指标；两组均无chewinggum，不能解释其边角FN。旧crop rebuild目录仍存在，但目录存在不证明包含精确keep/pre-mask距离。通用去掩码/软掩码不重跑；若续查边角机制，先定位同条件正常/异常的完整中间量，不能将原则近邻或跨类负结果当作该机制已被否定。
+
 **缺失材料方向资格（2026-11-01）：** [旧结果与原始近邻](../research/outputs/crossworktree_direction_audit_v1/missing_material_qualification.json)核对reverse-reference coverage固定版已失败停止，不重启；crop归档明确shift PCA keep未保存，不能从旧热图反推当前漏检由前景过滤导致。Marchi等2026原始出版页检索正文已描述正常渲染/test掩码并集保留缺失/新增区域；其3D重建与pose前提不同于VisA few-shot，不能直接移植，却足以否定“保留缺失区域”原则本身的新颖性。当前只有边角GT视觉描述，无筛选造成漏检的因果证据；不以名称变化恢复旧方向。
 
 **同图实例最小检测检验（2026-11-01）：** [固定协议](../research/outputs/crossworktree_direction_audit_v1/candle_instance_pilot_protocol.json)在200历史candle图保持32×32RGB与组件提取，100正常按SHA分3参考/25cal/72eval、100异常eval，200图均4组件。[结果](../research/outputs/crossworktree_direction_audit_v1/candle_instance_pilot_result.json)：同图其他3实例minMSE→4实例max的AUROC0.572917、TP14/100、FP6/72；跨图同位置3实例0.587778、TP14、FP4；跨图全部12实例0.612083、TP19、FP8。每臂7200异常正常对AUROC及阈值计数复算一致。正常方差下降没有带来该固定方案的检测增量，STOP_FIXED_RAW_RGB_INSTANCE_RECIPE，不扫crop/尺度/阈值。32×32整实例表征可能丢失微细结构，故非所有实例方法的否定；新方向仍需不同可证实机制，不能靠此前正常侧正向结果晋级。
