@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**PCA掩膜网格实现审计（2026-11-02）：** [源码与toy核验](../research/outputs/crossworktree_direction_audit_v1/pca_mask_topology_audit.json)确认PCA输出1024×1，中心区域临时reshape未改变后续mask形状，cv2膨胀/闭运算实际作用于token序列；行尾会连接下一行开头，真正上下邻居未参与。`2393459`冻结[全1202图CPU核查](../research/outputs/crossworktree_direction_audit_v1/pca_mask_grid_result.json)，原PCA、seed0、阈值10及符号规则不变，只比较形态学前reshape。所有缓存SHA通过、原展平实现与官方函数1202逐位一致；所有图mask改变，但600异常在两臂都至少保留一个GT token，不能解释为全部缺陷证据被背景掩膜删光。正常保留比例增加4.9–8.5pp；PCB1/2/3/4的平均GT面积保留率分别增约.71/.61/1.04/.05pp，面食几乎不变。本轮未做距离评分或阈值评价，增加正常保留也可能提高FP；不改历史结果，不将实现修正包装成新颖方法。先核实际漏检是否涉及被改变位置，再决定是否需要有界评分核查。
+
 **原正常参考评分的旋转对照（2026-11-02）：** `99e6c4b`冻结[缓存验证](../research/outputs/crossworktree_direction_audit_v1/pcb1_nn_rotation_result.json)，重读200原图/180特征与K4seed17八角度32768-token库，逐份SHA通过；调用原PCA mask函数、阈值10、seed0及top10聚合，200原图评分与历史值误差0。零编码器、400次NN评分，共享A6000约6.55秒、峰值100.8MB。原mask图像AUROC .8996→.9222、AP .9012→.9115，固定历史阈值FP10→12、TP70→75；native32 token AP .4965→.4842。无mask AUROC .8487→.8643；它使用原mask阈值的报警仅为诊断交叉值，不是独立校准。原检测器没有呈现监督探针的整体崩塌，故不能以probe结果论证原AD主要受姿态捷径支配；这不证明所有姿态/类别不变性，也不把旋转增益改写为方法收益。pixel AP是native32诊断、非原平滑full-resolution指标。关闭该配置的probe失败迁移假设，不重校准、不新增角度/骨干搜索；没有方法GO。
 
 **PCAD合成包内容收尾（2026-11-02）：** [完整回执](../research/outputs/crossworktree_direction_audit_v1/pcad_synthetic_content_audit.json)通过作者公开下载页取得169,094,002字节ZIP，全部成员CRC通过并保存本地SHA256（非作者公布SHA）。五产品各288张、共1440PNG，全部no-defect路径；无其他文件，故本包无CAD、部件标注、姿态侧车或缺陷配对图。每产品哈希固定一图审阅，仅支持正常完整装配体多视角渲染观察。源码`format_dataset_regular.py:264–271/360–369`还会跳过投影后空缺陷mask，不能把格式化数据当作独立物理可见性标签。关闭“直接由该合成包训练部件缺失配对”的提案；结论限本包，120.72GB原始CAD和真实final未检查，不断言所有资源都无此信息。尚无区别于既有几何/部件方法的可迁移目标，不为泛化设想启动大包生成或训练。零GPU、无方法GO。
