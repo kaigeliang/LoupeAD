@@ -99,6 +99,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**无GT区域生成资格（2026-11-01，固定规则停止）：** [协议](../research/outputs/crossworktree_direction_audit_v1/region_support_protocol.json)/源码先冻结`6855b98`，只在K4正常参考上做固定SLIC（请求64区域、compactness10、sigma1），与8×8网格经同一历史warp比较；不拟合检测分数。[结果](../research/outputs/crossworktree_direction_audit_v1/region_support_result.json)覆盖全部20缺失与101正常支持控制；SLIC平均oracle最佳IoU0.18663对网格0.15427，但仅5/20病例胜出，未达预设多数门槛，**停止此规则，不扫分割参数**。实际SLIC51–54区域而网格64，不能称严格等数量或纯语义因果对照。050区域IoU0.709，但此前GT精确局部仍17/43正常重叠，不能把困难全归因于区域不准；未在SLIC区域计算检测分数。[审核](../research/outputs/crossworktree_direction_audit_v1/region_support_audit.json)复算40IoU/precision/recall；正常控制仅报告支持可用性（最大未覆盖5.20%），不是FPR。另核查[ComAD §3.1–3.2/5.5](https://arxiv.org/html/2305.08509)已采用分量概率图处理聚类不确定性、按正常面积稳定性选择二值区域，不能把“软区域＋稳定性”称新；作者亦明确缺失部件预期位置定位困难。本轮零encoder/GPU，无方法GO。下一筛查须针对对应局部内正常/缺失重叠的具体原因，或转向不同失败家族，不能继续泛化分割改进包装。
+
+
 **局部证据的聚合/错位控制（2026-11-01）：** 前一局部max对整图top1%同时改变支持与读出，本轮先冻结[补充协议](../research/outputs/crossworktree_direction_audit_v1/expected_location_controls_protocol.json)，源码`d7c90ff`，保留原结果不回写。[新控制](../research/outputs/crossworktree_direction_audit_v1/expected_location_controls_result.json)使用相同20病例/101正常与配准，把整图改为max，另将GT及其正常对应ROI固定roll224×224。局部/整图max/整图top1%/错位max平均正常重叠为0.09355/0.27554/0.29356/0.35997，局部对整图max为11改善/3恶化/6相同。[审核](../research/outputs/crossworktree_direction_audit_v1/expected_location_controls_audit.json)确认原20行及121分数误差完整一致、40新排序另法复算通过。正确oracle位置的信息并非只来自聚合替换，但固定错位不是可交换随机检验，GT优势仍不能当部署收益。排重新增[CSAD §3.1–3.3/F](https://arxiv.org/html/2408.15628v1)正常伪部件标签/局部直方图及其区域尺寸、分割遗漏局限；[PSAD摘要](https://arxiv.org/html/2312.13783v1)依赖少量人工部件标签，监督须分开。**自动部件分割本身不晋级为创新**；下一候选必须针对具体区域不确定性/正常变化，并证明超越这些直接先例。零encoder/GPU，当前仍无方法GO。
 
 
