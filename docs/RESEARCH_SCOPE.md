@@ -99,9 +99,17 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**仿射度量与等维降维对照收尾（2026-11-02）：固定方案STOP。** `c3d5cca`冻结[五臂协议](../research/outputs/crossworktree_direction_audit_v1/april_metric_protocol.json)。[权重CPU检查](../research/outputs/crossworktree_direction_audit_v1/april_weight_spectrum.json)四层rank768、条件数128.57–155.61，不能把权重谱当数据协方差或缺陷证据。[真实结果](../research/outputs/crossworktree_direction_audit_v1/april_metric_result.json)：原始/仿射/去偏置/行空间/固定随机768维的persistent GT命中依次45/2/2/39/42（183），正常FP62/56/59/57/60（602），图像TP401/163/162/394/400（600）。主比较行空间−随机宏平均命中差−1.735个百分点，条件95%CI[-4.356,+0.239]，未过预定+3个百分点门槛；FPR差−0.5个百分点、CI[-1.662,+0.498]。状态NOT_SUPPORTED，不扫维数、种子、奇异值或训练。
+
+[审核](../research/outputs/crossworktree_direction_audit_v1/april_metric_audit.json)33230地图/决策、3000另法AP通过，1202原始/仿射重放误差0；未独立重跑encoder/bootstrap。162.286秒含CPU分解及模型加载、1226imageforward、峰值3.390GB/shared，GPU已释放。去掉方向缩放后恢复大部分近邻检出，**度量失配是实质性解释；没有学到的子空间优于普通等维降维的证据**，不据此断言完全无信息损失或所有监督无用。完整范围、审计源码远端路径及SHA在[资格记录](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)。
+
+新先例[Do Words Matter? v1](https://arxiv.org/html/2610.34610v1)，2026-10-25预印本：本轮读§3–5、6.5、7，未审附录证明/图。已研究固定二元锚、可旋转适配器下的尺度等价和多类别Gram几何，以及冻结迁移的适用边界；作者明确干扰机制未测、种子接近并非正式等价检验。因此泛称文本几何/保留几何不是新方向。
+
+**下一失败入口：** 事后合并上述五种相关评分与文本臂，183旧持续漏检中116仍全部无GT命中，其中77也全部无图像报警；单类型missing28、melt26、chip20、scratch10、bent8、crack6、spot6、broken2，混合类型10另记，不重复计数。它们不是六个独立模型。先查看全部10张单scratch及正常对照，再选择问题；此选择不是验证集/新颖性或方法GO，不重启missing/melt/chip旧配方。
+
 **投影空间普通近邻诊断完成（2026-11-02）。** `ed784db`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/april_projection_protocol.json)，同1202查询/24参考、四层、正常五折阈值，将同一APRIL仿射投影同时用于query与reference，再以FP32余弦近邻评分。[结果](../research/outputs/crossworktree_direction_audit_v1/april_projection_result.json)：投影NN/原始NN/文本评分在183持续漏检中的GT命中2/45/44，正常FP56/62/57（602），图像TP163/401/241（600）；投影NN六类persistent median PixelAP均下降。主比较宏平均命中差−23.996个百分点，条件95%CI[-30.705,-17.392]；FPR差−1个百分点、CI[-3.667,+1.820]。原预设增量门槛NOT_SUPPORTED，不调参救回。
 
-[独立审核](../research/outputs/crossworktree_direction_audit_v1/april_projection_audit.json)19938决策/地图检查、1800另法AP通过，1202原两臂重放最大误差0。核心135.845秒、1226image forwards、峰值2.924GB/shared，结束仅原服务占卡；审计源码保存在服务器资格根`audit_projection.py`，SHA及来源见[资格记录](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)。没有重跑bootstrap/独立encoder。**可支持的是既有余弦近邻几何在学习投影后明显变差，不是信息不可逆消失**：同一投影的文本评分仍命中44张。无随机等维投影或去偏置控制，不能将全部损失归因监督训练。下一步先排除仿射偏置、度量不匹配，再决定新机制是否成立；普通保留原特征/几何蒸馏不作为新方法。
+[独立审核](../research/outputs/crossworktree_direction_audit_v1/april_projection_audit.json)19938决策/地图检查、1800另法AP通过，1202原两臂重放最大误差0。核心135.845秒、1226image forwards、峰值2.924GB/shared，结束仅原服务占卡；审计源码保存在服务器资格根`audit_projection.py`，SHA及来源见[资格记录](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)。没有重跑bootstrap/独立encoder。**可支持的是既有余弦近邻几何在学习投影后明显变差，不是信息不可逆消失**：同一投影的文本评分仍命中44张。无随机等维投影或去偏置控制，不能将全部损失归因监督训练。后续五臂控制已完成，见本节顶部；普通保留原特征/几何蒸馏不作为新方法。
 
 原文排重边界：DCP-SFR正文仍403，未采用第三方方法总结；[REF-CFA原文](https://openaccess.thecvf.com/content/CVPR2026/papers/Gao_Anomaly-Related_Residual_Fields_for_Cross-domain_Anomaly_Detection_CVPR_2026_paper.pdf)此次仅检索索引p35622§3.2B/C、3.3、4.1，目标异常污染混合数据训练另一个扩散score并对齐场统计，不等同K4正常参考推理。该设定差异不是我们方法的新颖性证据。当前ACTIVE，无新方法GO。
 
