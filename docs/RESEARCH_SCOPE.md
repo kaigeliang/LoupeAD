@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**六裂纹/两破损内容与正常对照完成（2026-11-02）。** [选择](../research/outputs/crossworktree_direction_audit_v1/crack_broken_visual_selection.json)覆盖六相关评分共同无GT命中的全部8例及两类既有raw-CLIP最高/最低正常共4例；[渲染](../research/outputs/crossworktree_direction_audit_v1/crack_broken_visual_receipt.json)核对原RGB/GT/地图SHA，3页已模型视觉检查。[复核](../research/outputs/crossworktree_direction_audit_v1/crack_broken_visual_review.json)指出：裂纹含弱细缝、亮接缝及沿正常同心沟槽的粗糙亮片；两broken是局部小孔/破损，非整体断裂。正常同样有明亮沟槽和开口边缘，最高响应可在背景。不能据类型名预设暗线、横切或轮廓拓扑改变。
+
+macaroni1/075两评分均有图像报警但GT未命中；macaroni2/005 APRIL GTmax/tau=0.99542、粗32格AP=0.52036，不能声称无表征证据。同类100正常max≥缺陷GTmax的16项直接计数与排序二分一致：raw-CLIP范围18%–100%，APRIL10%–100%，属于事后经验重叠而非部署FPR。无新forward/GPU；下一关口仅审查正常参考条件下沟槽连续性是否存在区别于既有matching/filtering的可检验假设，不直接将纹理增强/拓扑包装成新方向。没有方法GO，旧负结果不重启。
+
 **多照明响应统计最小检验STOP（2026-11-02）。** `959660b`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/m2ad_response_protocol.json)，以原40图计算亮度标准差、sigma3最强局部对比度及去均值多灯响应方向差；不拟合、不用GT生成评分。[结果](../research/outputs/crossworktree_direction_audit_v1/m2ad_response_result.json)：两划痕方向差AP为0.000612/0.000171，均低于标准差0.002498/0.001304及局部对比度0.001597/0.001725。以各缺陷GT分数中位数作事后诊断，方向差的正常像素超越比例88.17%/85.27%，也比两对照高；此量不是部署FPR。固定联合门槛两例均失败，不扫sigma、不新增掩膜救回，不推广为所有光照表征无效。[审核](../research/outputs/crossworktree_direction_audit_v1/m2ad_response_audit.json)核对42输入SHA、6个另法AP和12个排序超越比例；未独立重算地图。唯一运行/审核源码与地图保存在`cache/extended_failure_screen/m2ad_scratch/`，零GPU。下一步转查六个单crack及两个单broken持续漏检的真实内容和正常对照，先查已有暴露/负结果，不预设新方法。
 
 **公开多照明划痕内容资格通过，方法未成立（2026-11-02）。** `b901b5b`冻结选择和下载代码；[内容回执](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_content_receipt.json)记录55,264,509字节、40RGB与2GT，CRC/SHA通过；[像素回执](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_pixel_receipt.json)保留渲染时状态，后续[视觉复核](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_visual_review.json)完成3页检查。Holder两划痕与两正常试件、view090、全部10灯，不按detectable选样；001细线在不同灯下明显程度改变，正常边缘/反光也强烈变化。4个独立试件不是40个独立样本，非缺陷前后配对；同视角不证明亚像素配准。GT裁图仅展示。
