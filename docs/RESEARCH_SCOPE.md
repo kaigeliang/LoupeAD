@@ -292,6 +292,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **同部件缺陷空间资格：唯一正重叠是语义错配，停止该证据路径。** [先冻结协议](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_protocol.json)`ce12ccd`/源码`885ffc2`使用正常0363seed17的226报警像素，固定无膨胀；遍历pcb3全部100异常，只有相同历史模板参考0877且ECC成功、面积保留≥95%才合格。[结果](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_result.json)：6同参考、6面积合格，唯一与GT相交053（26像素、面积比1.0），矩阵往返误差7.11e-15。[原图与审核](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_audit.json)显示053板朝向约180°相反，正常右侧深色圆头元件被传到了异常右侧缺失引脚位置，实际圆头元件在左侧；不是同部件反光/缺陷对照。故当前0个已验证同部件配对，不放宽ROI或参考条件救结果，不等于公开数据普遍没有合适样本。这个具体反例说明同参考/面积/矩阵往返不能替代语义对应核验；既有GT-ROI数值原样保留，物理部件对应的解释仍受此限制。此为模板ECC几何，不能冒称观察到AD特征匹配出错。零encoder/GPU；当前反光区分路线未准入，返回选题筛查，不把普通配准修复直接作为CVPR创新。
 
+**类型条件证据选择上限（2026-11-02）：存在剩余互补，尚无可部署选择器。** [CPU诊断回执](../research/outputs/crossworktree_direction_audit_v1/type_selection_ceiling.json)及`scripts/research/audit_type_selection_ceiling.py`读取原600异常/602正常，保留511单类型、89混合不进入此分母；3066项正常排名原分数重算一致。以原10%正常重叠诊断口径，global/category/type/category×type/逐图事后择优分别覆盖329/354/357/384/451。类型在类别条件之上仍有30例上限增量，不能把它全部解释成产品类别差异；但逐图上限另多67，类型也不足以代表全部差异。原image-alert对应314/322/343/361/432，原GT-any-hit对应270/309/308/326/362；三个口径分别择优，不能合成同一模型的联合性能。另一套按组排序与正例集合计数复核1680组及输入/源码SHA通过。
+
+全部选择使用development异常及类型，是OUR_EXPERIMENT事后诊断，不能作为训练、校准或部署收益。602正常的原配置FP为template42/AE32/AC40/AD三seed49/58/49；没有正常图路由规则，不能声称选择后仍保持10%FPR，更不能把逐图正常成本上限当融合FPR。六配置是四架构含三个AD seed，辅助监督/计算预算不等价，文件名类型也非新人工真值核验。本轮没有改变阈值、训练或前向，没有重启D039/D040融合。
+
+直接先例[AnomalyMoE v1](https://arxiv.org/html/2508.06203v1)首次公开2025-08-08，本轮阅读摘要及§3.1–3.3相关正文；官方[AAAI 2026出版页](https://ojs.aaai.org/index.php/AAAI/article/view/42432)核对发表身份。冻结视觉encoder、CLS稀疏路由、结构/部件/全局专家、正常训练特征聚类部件及重建损失已经出现；未复现作者代码/成绩，不能称通用专家路由新颖。当前只保留“无缺陷类型标签时如何识别证据适用性”的待证问题，尚无具体新信号，**不晋级训练或CVPR候选GO**。下一候选需要可观测信号与强简单对照，不能把上述oracle余量直接包装成方法依据。
+
 **匹配可信度候选排重（2026-11-02）：通用配准/可信匹配不准入新方法。** 本轮直接读取 [CAReg arXiv v1](https://arxiv.org/html/2406.08810v1)（2024-06-13）摘要、§III、§IV-A/B及§VI-A相关正文：训练为其他类别正常图，目标类别不重合；三层STN学习仿射特征配准，以SimSiam式余弦损失训练，目标类只有少量正常支持。AUTHOR_RESULT/VERIFIED限于论文描述，未复现代码或结果。故“正常图学习跨类别配准、不需要缺陷监督”已有直接先例；不能因RAID等另需辅助合成监督而推断normal-only配准是空白。结合本节既有InReaCh/CostFilter-AD/ObjectCore核查，当前笼统的可信度、互惠匹配、部件匹配提法不足以立项；不是证明全部对应关系研究无空间。
 
 [CFR官方PMLR页面](https://proceedings.mlr.press/v306/guo26ai.html)（ICML 2026）本轮只读摘要：针对3D→RGB一对多重建歧义，使用双向循环映射及推理时可信正常特征替换，在MVTec 3D-AD/Eyecandies评估。AUTHOR_RESULT/VERIFIED仅为摘要范围，全文/代码未审核；不是我们的单RGB匹配歧义对照，不能借其成绩支持VisA方法有效。两篇来源都没有证明本地ECC错配导致AnomalyDINO漏检。当前停止“通用匹配可信度”作为候选贡献，不新增模型实验、不重启已停配方；持续选题ACTIVE，下一具体机制尚未选定。下一轮先回到真实失败家族中尚缺直接证据的成因，只有明确输入、可证伪预测和强简单对照后才冻结实验。
