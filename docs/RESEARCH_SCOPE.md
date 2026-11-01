@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**全正常子群审计（2026-11-02）：** `b7f70a5`先冻结[101图协议](../research/outputs/crossworktree_direction_audit_v1/pcb4_full_normal_variant_protocol.json)，核对全部源图SHA，审阅不显示分数的9面板，保存[外观标签](../research/outputs/crossworktree_direction_audit_v1/pcb4_full_normal_variant_annotations.json)再连接冻结三臂结果。[结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_full_normal_variant_result.json)：FC75可见9图/其余92图，baseline误报9/9与1/92，marked为5/9与4/92，unmarked为9/9与1/92。此前20极端图不能估计子群率，本次覆盖全101图，但同一assistant及此前暴露不构成独立确认；外观共变不等于丝印因果。分组校准每折只有7–8张FC75正常图，沿用ceil(.9*(n+1))次序统计需第8–9项，超过n，标准保形规则为无穷阈值；不能以零报警冒充可靠改进。[ICLR2025 Conditional Testing](https://proceedings.iclr.cc/paper_files/paper/2025/file/99d303dd12761464e1ecc612627b1693-Paper-Conference.pdf)摘要/引言/§2.1已有localized calibration与条件异常检测，FDR不等同各子群FPR。结论是可重复的本队列问题证据，普通分组校准不晋级。下一关核查少数正常外观的覆盖诊断/参考选择是否存在区别于已有方法的可迁移信号；暂不新增方法或改旧门槛。
+
 **同标注值重复性核查（2026-11-02）：** [机器回执](../research/outputs/crossworktree_direction_audit_v1/pcb4_value7_replication_audit.json)汇总原始 value7 的42图/301连通区域：baseline、marked、unmarked 区域命中53/68/56，至少一处命中图21/27/24。marked相对baseline新增16区域、丢失1区域；图级区域命中新增7图、丢失仅095。正常FP仍10/9/10。该值官方语义未确认，不能称同类缺陷；碎片也非独立缺陷。095保留为反例，但未得到重复的家族损害证据，因此不以它单独推进新方法。下一轮转向筛选正常子群间报警预算失衡是否为可重复问题，先审已有校准/条件异常检测先例；普通分组阈值不算创新，当前仅候选问题、未冻结或运行新方法。
 
 **095芯片表面损伤与同部件匹配线索（2026-11-02）。** [四丢失区审图/095匹配回执](../research/outputs/crossworktree_direction_audit_v1/pcb4_chip_trace_review.json)已核4RGB/GT、两区域面板与一匹配面板SHA。045/079为丝印附近细痕，044为邻近丝印的小型102标记元件，095为芯片顶面较大深色粗糙区域；这些是可见外观，不把原mask值擅自映射官方类型。
