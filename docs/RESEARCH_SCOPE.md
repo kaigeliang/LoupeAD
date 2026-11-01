@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**pcb4正常外观与高分关联得到小样本支持（2026-11-02），非方法GO。** `f307c96`固定的高10/低10正常图全部原图SHA核验通过，按文件名排序渲染五张不显示分数/分组的面板，先保存[逐图观察](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_visual_annotations.json)，再与分组连接。[结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_visual_result.json)：FC-75可见为高组9/10、低组0/10；剔除此前两张已暴露高分图后为7/8对0/10，无不可辨样本。审阅由同一assistant完成，不是独立人工或完整盲法；高低极端开发样本不能估计总体比例，未计算显著性或更改阈值。
+
+这支持继续核查参考未覆盖的正常外观，而非直接学习忽略丝印：可见芯片字样和板面细节也共变，未确认制造版本身份。没有encoder干预、真实缺陷保护或跨类收益，不能宣布CVPR候选成立。下一关区分局部文字与整板外观效应，干预需同面积非文字区域控制和异常保护；不能只加参考后以性能改善声称新颖。原图及五面板保留在`cache/normal_peak_review/variant/`，panel SHA在观察文件中；原协议/旧STOP不变。
+
+
 **pcb4正常外观覆盖线索，尚非因果或方法收益（2026-11-02）。** [核查与后续固定正常对照](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_visual_protocol.json)：下载原K4参考并逐张核验原协议SHA，实际审阅四图。此前高分正常0952/0923的峰邻域都有FC-75丝印；四参考未见该丝印，0428另见HW-168。仅为可见外观差异，未验证产品版本身份，元件/姿态/反光仍可能共同变化。冻结原pcb4正常队列按max减本折阈值的高10/低10图，下一步不显示得分、仅记录FC-75可见/缺失/不可辨，保留两张已暴露病例。该对照只判断关联，不改阈值、不读异常GT、不以参考覆盖或通用正常变化抑制称新颖。未运行新encoder；尚无方法GO。
 
 
