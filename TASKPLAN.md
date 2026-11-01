@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-11-02。RAD重复正常资格不通过：1224正常对应1224唯一(instance,view)，18实例train/test为不同视角，不能隔离重复采集噪声；仅有train位姿且官方校验器只验文件存在。关闭此包的纯缺陷因果方案；通用配对残差监督已有NAGL/DifferAD先例，不训练。资源保留，继续选题，尚无CVPR方法GO。目标ACTIVE。入口RESEARCH_SCOPE§3.5。
+文档更新：2026-11-02。通道顺序迁移诊断RUNNING：协议c342f4d，复用1202图残差缓存，比较abs/sorted-abs/distance，保持两产品族隔离、ridge .01和正常对照；CPU6线程、900秒预算，无GPU。服务器PID1507329，exec session16941，源码/runs/residual_order_probe.py，输出/runs/residual_order_probe_result.json；仅完成macaroni1统计，暂无结果。VOD排序是已有先例，本轮非完整复现或新方法。目标ACTIVE。入口RESEARCH_SCOPE§3.5。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 

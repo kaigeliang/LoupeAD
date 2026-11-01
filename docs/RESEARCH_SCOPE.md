@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**通道顺序与迁移失败诊断（2026-11-02，运行中）：** `c342f4d`保存[拟合前已写入并上传的协议](../research/outputs/crossworktree_direction_audit_v1/residual_order_protocol.json)。[VOD v1 §3.1–3.2](https://arxiv.org/html/2606.14475v1)已提出绝对残差通道降序排序，故此变换不是本项目创新。该原文范围已读，未审完整图表/代码；作者还用adapter与合成异常参考，本实验不含这些部分，不能称VOD复现。原签名残差迁移失败尚不能区分通道身份与幅度分布的影响；本次仅追加固定abs/sorted-abs/distance三臂诊断，复用原K4seed17单位DINO缓存与1202图、两产品族holdout、源端标准化/等权ridge .01。GT只用于源监督及目标评价，不拟合目标标签；全部development。晋级须排序臂比两个对照各多≥10个持续漏检达到≤10%正常峰代价、覆盖≥3类，且≥4类AP至少高.05、无abs-AP损失>.02；通过也仅继续诊断，不是方法GO。CPU6线程/900秒预算，无新encoder、GPU、参数搜索，尚无结果。
+
 **RAD重复正常与因果资格收尾（2026-11-02）：** [全1224正常记录核验](../research/outputs/crossworktree_direction_audit_v1/rad_pair_control_audit.json)得到1224个唯一(instance,view)键、无同键重复、无完全相同文件；18实例均覆盖0–67，train59/test9视角不重叠。这是不同视角，不能充当同视角正常重复。官方`validate_instance(require_poses=True)`仅检查位姿文件存在，不验证所有图覆盖；论文v3 §IV-B明确3D基准用COLMAP估计位姿，不能将当前JSON当机器人真值。停止用此masked包识别纯缺陷因果响应；不推断作者所有资源都没有重复拍摄，不下载5.85GB包救当前假说。
 
 替代的“对应正常图辅助缺陷监督”也不能直接立项：[NAGL v3摘要](https://arxiv.org/abs/2510.00495)已用正常/异常参考残差迁移；[DifferAD-R1 v1 §III-C/D](https://arxiv.org/html/2606.16601v1)有双图差异定位和检索正常参考后筛选干扰主导配对的流程。后者是筛选配对，不是真实前后重复控制。未复现两者，亦不声称它们已检验精确配对对比检索配对；目前没有足够的新机制与增益证据，不启动泛化残差训练。持续选题ACTIVE，RAD保留为可选观察性资源。
