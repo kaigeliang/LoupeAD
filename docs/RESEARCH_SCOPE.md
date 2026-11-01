@@ -127,6 +127,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **melt参考亮区域连接：固定配方STOP。** [运行前冻结协议](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_protocol.json)与源码`cbf6190`：复用历史K4选参考/ECC，448灰度Otsu分别提取query/reference亮区，8px边界排除、8连通、面积≥4px；单query区域覆盖多个reference区域各≥50%时计数减1，无GT部位标注。全部134单melt+301正常、447RGB通过来源哈希，CPU16.17秒。[结果](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_result.json)：正常重叠≤10%的缺陷连接18、最大连通域面积14、模板49；连接vs面积新增11/丢失7（新增7有GT连接响应），vs模板新增15/丢失46（新增9有GT响应）。净增≥10且新增GT响应≥80%的两项门槛均失败。[402排名、变化及源码/协议哈希核验](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_audit.json)误差0，非独立像素重跑。停止该亮区域配方，不扫Otsu/面积/覆盖/形态学参数；没有语义部位真值，不能将失败推广为所有连接方法失败，也不以净增子类或15新增病例改判整体结果。开发集经验排名非部署FPR，零GPU，无新颖性GO。
 
+**重新排重：普通部件一对一匹配不作为新方向。** [ObjectCore原文/补充材料核查](../research/outputs/crossworktree_direction_audit_v1/objectcore_direct_prior_audit.json)已读§3–4相关方法、§5消融/§6限制和supp A/C/D/F；GroundingDINO伪标签微调+SAM、部件mask pooling、Hungarian匹配及未匹配部件评分均已有。supp已讨论旋转类与丢失伪框，不能把这些泛称研究空白。800输入/每类100epoch与本地DINOv2-S448缓存不等价。官方GitHub链接本轮web/API404，connector不可用；不据此宣称永久无代码。Eq7未匹配参考mask未显式写坐标变换，集合代数平移例中直加IoU0、已知平移后1，仅为公式条件反例，非ObjectCore效果/实现缺陷复现；此前expected-location已做配准证据诊断，不重包装为新贡献。当前排除generic matching立项，未运行检测器，目标保持ACTIVE。
+
+
 
 
 
