@@ -99,6 +99,15 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**下一问题筛选：检验要求变化时的局部干扰抑制（2026-11-01，数据/问题资格有支持，方法未成立）。** [I-BADAS固定revision资格](../research/outputs/crossworktree_direction_audit_v1/ibadas_qualification.json)读取公开非gated仓库`4ad35331f61152df1c5676bf91d8fe583cc3db61`的18份COCO、作者预测/划分及六组mask抽查。实际test1439图：596 empty_dirty、524 non_empty、319 empty_clean；452图同时有residual_content和nuisance标注。六组对应残留物/污渍PNG均可解码、同尺寸且非空，其中一对有1像素重叠，未强行抹去。两种train分别1003 clean和357 dirty，每scene dirty至少57图；总标注2799与README总3156未协调，不冒称完整RGB数或实物独立数。此为可复核的任务条件，不是同实物缺陷前后因果配对。
+
+[作者公开预测最小复算与来源边界](../research/outputs/crossworktree_direction_audit_v1/ibadas_direction_screen.json)：全部12个RGB模型×variant、每组1156图，路径与COCO分类一致；13872条决策按作者inclusive >=精确重放。首次strict >产生9个边界差异，改为保存输出支持的作者约定，未改本项目阈值。AnomalyDINO masked在426 residual中TP325、FN101；472 nuisance中125误报residual；258 clean中2误报residual。取消task1路由、直接读已有task2结果仍TP325，FP127→134。因此“仅移除前级gate”不能解释其主要错误，不作为方法。其他11组完整保留，无挑选获益配置。作者run/threshold经validation选定、K及masked来源未核，不能当本项目normal-only few-shot成绩或独立复现。6个multimodal配置有缺失task2分数且processed身份未与原始COCO接通，不填零比较。
+
+`OUR_HYPOTHESIS / UNVERIFIED`：在同图残留物与污渍共存时，抑制可忽略区域是否会同时损失应检出的局部证据？这与旧patch替换/空间z不同，但**任务条件本身不是创新**。[LAFT v1 §5.2及App.A](https://arxiv.org/html/2503.01184v1)已将语言概念投影作用于WinCLIP窗口特征，且指出忽略某属性未必改善其他属性；[SCAN官方README](https://github.com/tzjtatata/SCAN)也明确criteria-driven范围。本轮未验证新方法增益。下一门需要固定具体空间机制，并对照普通task2 detector、原始文本相似度/WinCLIP+LAFT；保持同K/normal校准预算，分别检查nuisance-only、residual-only、共存图的目标检出/定位与误报。不因新数据可用而直接跑大模型。I-BADAS只作补充，VisA仍是报告必需主任务；不能用补充任务取代报告。
+
+复现入口：`scripts/research/qualify_ibadas.py --root cache/ibadas_qualification/REV --out NEW_OUTPUT.json`（需numpy/Pillow，完整uv命令见来源回执）。固定源metadata/12个mask共约18MB保存在ignored cache，不提交第三方数据；每份SHA在回执内。导出的split仅覆盖755test/186val，与作者RGB1156图中另401图对应关系尚不完整，已核186val与这些预测无交集；尚未核RGB内容重复/物理身份、完整像素QA和训练预算。没有新模型forward或GPU。
+
+
 **报警依据候选资格补核（2026-11-01）：暂不晋级修复模型。** [逐图资格表](../research/outputs/crossworktree_direction_audit_v1/alarm_gap_qualification.json)进一步分解原生组件无命中的TP：AD17/29/43的47/52/60中，25/27/42张阈值地图完全为空，仅22/25/18张非空且未命中；这些图的448 GT均非空。AE/AC/template同样保留空图分层。因此上一轮数量不能当作“错误位置驱动报警”的证据。
 
 [预先固定的CPU诊断](../research/outputs/crossworktree_direction_audit_v1/alarm_evidence_protocol.json)覆盖现有完整bundle710记录（candle17/43各200、capsules17共160、cashew29共150），逐份校验NPZ SHA，K4图像分数按原top10-token mean重算。[结果](../research/outputs/crossworktree_direction_audit_v1/alarm_evidence_result.json)：43次TP但GT448无命中中，40次top10至少一个token的名义footprint与原生GT相交，只有3次完全不相交。GT-support token距离置零后25次仍报警；这是GT辅助readout删除，不是RGB修复或因果归因，token内容可能混合远处信息。全部710历史score/decision/地图空非空与保存表复核一致，见[审核](../research/outputs/crossworktree_direction_audit_v1/alarm_evidence_audit.json)；未另实现独立数组计算。四组正常图FP6/8/3/1，非空地图7/5/2/0，各分母100/100/60/50。不同seed重复图不扩充样本量。无模型forward、GPU、阈值拟合或参数扫描。
