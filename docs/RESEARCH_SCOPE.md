@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**公开多照明划痕内容资格通过，方法未成立（2026-11-02）。** `b901b5b`冻结选择和下载代码；[内容回执](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_content_receipt.json)记录55,264,509字节、40RGB与2GT，CRC/SHA通过；[像素回执](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_pixel_receipt.json)保留渲染时状态，后续[视觉复核](../research/outputs/crossworktree_direction_audit_v1/m2ad_scratch_visual_review.json)完成3页检查。Holder两划痕与两正常试件、view090、全部10灯，不按detectable选样；001细线在不同灯下明显程度改变，正常边缘/反光也强烈变化。4个独立试件不是40个独立样本，非缺陷前后配对；同视角不证明亚像素配准。GT裁图仅展示。
+
+[AFRD](https://arxiv.org/abs/2406.04573)已有多灯特征融合/反向蒸馏，[SAGR](https://experts.mcmaster.ca/scholarly-works/4007816)已有外观与光度立体几何一致性；本次网页核查为摘要级，不冒充全文复现。当前仅支持数据可用，不能宣称多灯teacher新颖或可迁移单RGB。下一门槛是先提出区别于亮度、方差、局部对比度及这些先例的可证伪统计，再冻结正常对照检验；没有独立假设就换方向，不以数据下载成功触发训练。原负结果保持，选题ACTIVE、无方法GO。本轮零GPU/模型前向；渲染唯一源码保存在资格cache，临时目录已清理。
+
 **剩余10单scratch及正常对照已审（2026-11-02），未形成新方向。** [选择清单](../research/outputs/crossworktree_direction_audit_v1/scratch_visual_selection.json)包含全部10缺陷和四类raw-CLIP最高/最低响应正常各一，共18RGB/10GT；[渲染回执](../research/outputs/crossworktree_direction_audit_v1/scratch_visual_receipt.json)逐输入SHA核对，3页均已模型视觉检查，非人工标注。[逐例复核](../research/outputs/crossworktree_direction_audit_v1/scratch_visual_review.json)：八张意面划痕为弧形/碎片亮线，邻近合法沟槽；两PCB划痕邻近白色丝印。正常macaroni2/0484背景亮线、pcb1/0306背景深色标记附近有高NN响应，但这不构成因果证明或总体误报估计。GT裁图只展示，不进入推理。
 
 原始NN有4/10图像报警而无GT命中，不能统称完全漏报；085的粗32格PixelAP为0.789但未过阈值，不能称没有表征证据。全部同类正常max≥缺陷GTmax的经验比例，rawNN为13%–88%，APRIL为29%–100%；20项用排序二分另法核验，不是部署FPR。所有10的原始RGB/mask及冻结分数保持，零encoder/GPU。
