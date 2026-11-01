@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**报警依据候选资格补核（2026-11-01）：暂不晋级修复模型。** [逐图资格表](../research/outputs/crossworktree_direction_audit_v1/alarm_gap_qualification.json)进一步分解原生组件无命中的TP：AD17/29/43的47/52/60中，25/27/42张阈值地图完全为空，仅22/25/18张非空且未命中；这些图的448 GT均非空。AE/AC/template同样保留空图分层。因此上一轮数量不能当作“错误位置驱动报警”的证据。
+
+[预先固定的CPU诊断](../research/outputs/crossworktree_direction_audit_v1/alarm_evidence_protocol.json)覆盖现有完整bundle710记录（candle17/43各200、capsules17共160、cashew29共150），逐份校验NPZ SHA，K4图像分数按原top10-token mean重算。[结果](../research/outputs/crossworktree_direction_audit_v1/alarm_evidence_result.json)：43次TP但GT448无命中中，40次top10至少一个token的名义footprint与原生GT相交，只有3次完全不相交。GT-support token距离置零后25次仍报警；这是GT辅助readout删除，不是RGB修复或因果归因，token内容可能混合远处信息。全部710历史score/decision/地图空非空与保存表复核一致，见[审核](../research/outputs/crossworktree_direction_audit_v1/alarm_evidence_audit.json)；未另实现独立数组计算。四组正常图FP6/8/3/1，非空地图7/5/2/0，各分母100/100/60/50。不同seed重复图不扩充样本量。无模型forward、GPU、阈值拟合或参数扫描。
+
+文献资格已从摘要推进至指定方法/评价段：[AR-Pro v1 §2.1–2.2、§3.2、§4](https://arxiv.org/html/2410.24178v1)以检测器相关损失引导扩散及masked infilling，评价局部/整体分数改善、相似性与区域外不退化；不是本项目few-shot复现。[Reimagining Anomalies v2 §3.2、§5.1–5.2及附录B](https://arxiv.org/html/2402.14469v2)生成器以目标检测分数训练，主体评价语义异常，作者对工业缺陷解释价值有保留。这是作者适用范围判断，不是所有工业修复研究不可能；两文代码、全部附录和图表未审。`OUR_INFERENCE`：检测器自身分数下降无法单独认证缺陷被修复；当前缺乏超出既有解释/遮挡敏感度的检测收益证据。停止把“TP但无GT命中”直接升级为反事实修复立项的推论，保留待检验问题；不声称候选已做效果实验并失败。下一筛选必须先提供不同且可检验的机制或操作资格，不能直接训练修复网络。
+
+
 **下一候选：报警依据与缺陷定位的一致性（2026-11-01，问题有支持，方法未验证）。** 本轮从保存的六配置逐图预测与原生组件表按configuration/image连接，保留原image/pixel阈值。[完整六类及逐类结果](../research/outputs/crossworktree_direction_audit_v1/alarm_localization_gap_screen.json)记录输入SHA：每配置600异常、360正常。AD-K4 seeds17/29/43的TP为518/451/493，其中47/52/60张没有任何GT组件被阈值地图命中；FP为24/23/25。AE为274 TP中130张无命中、17 FP；AC为382 TP中38张无命中、20 FP。这个差距支持研究问题，但不是背景因果证明：像素阈值、地图聚合和不完整定位均可能解释；不把GT命中当部署输入，全部仍是development。
 
 `OUR_HYPOTHESIS / UNVERIFIED`：用预测区域的正常替换响应检验报警依据，能否提供超出原始分数、普通遮挡敏感度的真实/正常热点区分信号。新范围是query RGB干预及image/pixel证据一致性，不重启reference-token删除、成对正常源身份或已停止空间z配方。**修复并非创新**：[AR-Pro v1摘要](https://arxiv.org/abs/2410.24178)已有VisA/MVTec反事实修复与形式性质；[Reimagining Anomalies v2摘要](https://arxiv.org/abs/2402.14469)已有多个正常反事实解释。本轮仅核验两篇摘要，尚未全文/代码排重，不能宣布新颖或直接启动完整实验。
