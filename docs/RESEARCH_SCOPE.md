@@ -125,6 +125,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **下一候选资格：melt可见连接，尚未准入。** [证据与先例核查](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_qualification.json)：17个single-melt全配置no-alert/no-GT-hit病例；原panel中pcb1/025疑似焊点相连，不能把melt一概解释为颜色变化或证明电连接，pcb2/010混合bent/melt不作单类型证据。原始RGB/GT哈希核查及3页诊断图已回传，17缺陷+每类按路径SHA选2张正常（共6张）全部视觉复核完成：[逐例观察/来源哈希](../research/outputs/crossworktree_direction_audit_v1/melt_visual_review.json)。025/034/039等疑似连接，但083为分离引脚增厚，067/073等孤立团块，不能将melt视为统一焊桥；正常图存在亮焊点、白丝印、金属框等混淆物，未测误报率。2026连通域+局部分水岭原论文方法已读，2021 normal-only beta-VAE摘要已读；普通焊桥检测/正常学习不新。下一门槛为冻结无GT的正常参考部位/端点提取和经典连接对照；若开展须包含全部134单melt及同类正常，不能只挑桥接子集作成功分母。当前仅假设收窄，尚无检测协议、性能结果或CVPR创新GO。
 
+**melt参考亮区域连接：固定配方STOP。** [运行前冻结协议](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_protocol.json)与源码`cbf6190`：复用历史K4选参考/ECC，448灰度Otsu分别提取query/reference亮区，8px边界排除、8连通、面积≥4px；单query区域覆盖多个reference区域各≥50%时计数减1，无GT部位标注。全部134单melt+301正常、447RGB通过来源哈希，CPU16.17秒。[结果](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_result.json)：正常重叠≤10%的缺陷连接18、最大连通域面积14、模板49；连接vs面积新增11/丢失7（新增7有GT连接响应），vs模板新增15/丢失46（新增9有GT响应）。净增≥10且新增GT响应≥80%的两项门槛均失败。[402排名、变化及源码/协议哈希核验](../research/outputs/crossworktree_direction_audit_v1/melt_connectivity_audit.json)误差0，非独立像素重跑。停止该亮区域配方，不扫Otsu/面积/覆盖/形态学参数；没有语义部位真值，不能将失败推广为所有连接方法失败，也不以净增子类或15新增病例改判整体结果。开发集经验排名非部署FPR，零GPU，无新颖性GO。
+
+
 
 
 
