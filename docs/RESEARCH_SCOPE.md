@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**原正常参考评分的旋转对照（2026-11-02）：** `99e6c4b`冻结[缓存验证](../research/outputs/crossworktree_direction_audit_v1/pcb1_nn_rotation_result.json)，重读200原图/180特征与K4seed17八角度32768-token库，逐份SHA通过；调用原PCA mask函数、阈值10、seed0及top10聚合，200原图评分与历史值误差0。零编码器、400次NN评分，共享A6000约6.55秒、峰值100.8MB。原mask图像AUROC .8996→.9222、AP .9012→.9115，固定历史阈值FP10→12、TP70→75；native32 token AP .4965→.4842。无mask AUROC .8487→.8643；它使用原mask阈值的报警仅为诊断交叉值，不是独立校准。原检测器没有呈现监督探针的整体崩塌，故不能以probe结果论证原AD主要受姿态捷径支配；这不证明所有姿态/类别不变性，也不把旋转增益改写为方法收益。pixel AP是native32诊断、非原平滑full-resolution指标。关闭该配置的probe失败迁移假设，不重校准、不新增角度/骨干搜索；没有方法GO。
+
 **PCAD合成包内容收尾（2026-11-02）：** [完整回执](../research/outputs/crossworktree_direction_audit_v1/pcad_synthetic_content_audit.json)通过作者公开下载页取得169,094,002字节ZIP，全部成员CRC通过并保存本地SHA256（非作者公布SHA）。五产品各288张、共1440PNG，全部no-defect路径；无其他文件，故本包无CAD、部件标注、姿态侧车或缺陷配对图。每产品哈希固定一图审阅，仅支持正常完整装配体多视角渲染观察。源码`format_dataset_regular.py:264–271/360–369`还会跳过投影后空缺陷mask，不能把格式化数据当作独立物理可见性标签。关闭“直接由该合成包训练部件缺失配对”的提案；结论限本包，120.72GB原始CAD和真实final未检查，不断言所有资源都无此信息。尚无区别于既有几何/部件方法的可迁移目标，不为泛化设想启动大包生成或训练。零GPU、无方法GO。
 
 **PCAD部件监督来源核查（2026-11-02）：** [源码与目录回执](../research/outputs/crossworktree_direction_audit_v1/pcad_source_qualification.json)固定[作者仓库commit](https://github.com/tmdt-buw/pcad-dataset/tree/64dbff78a79fd4d44f93b14d90d0f6e0ed028ddb)。`defect_masks.py`从meta components与给定location/exchange标签生成部件区域，不能视为无GT部件发现；`render_synthetic.py:198–199`跳过非no-defect，未证明已发布正常—异常渲染配对。作者Drive目录列出原始120.72GB、final3.91GB、synthetic169MB和lighting887MB文件；仅目录读取成功，合成包canonical fetch以Transport closed失败，无下载完成或后台句柄。实际CAD资产、配对身份、装配关系和数据许可尚未核验。该入口只作辅助监督资格核查，不重启泛化几何蒸馏STOP，也不将CAD可用性当创新；VisA仍无目标CAD，迁移价值必须单独验证。零GPU、无方法GO。
