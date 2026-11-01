@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**IPAD实际权重资格核查（2026-11-02）。** [资格记录](../research/outputs/crossworktree_direction_audit_v1/ipad_source_qualification.json)新增38,875字节权重SHA与Git blob校验，CPU `weights_only=True`读取元数据，未启动CLIP/DINO或GPU。实际19异常类、无normal，与README的20类含normal不符；加载器以实际class_names为准。元数据指向MVTec，base1258（类别/属性两路加和一致）、旋转后5032、mosaic1006、每epoch6038、epoch50；这些是checkpoint自述，不等于训练独立复现。固定源码树59项未截断，未找到逐图manifest/训练实现，不能证明逐样本隔离，也无证据断言VisA泄漏。
+
+分类器在19异常属性间softmax，Stage2取top1概率；它是条件属性置信度，不能直接当normal-vs-abnormal概率。**直接用属性置信度补漏检的配方停止资格推进**，不添加normal prompt或调阈值救回，不将项目宣称无效。训练来源/普通负例校准/候选覆盖及相对APRIL新增证据均未建立，完整方法实验NOT_RUN。后续选题应提出区别于现有二元异常监督与属性命名的机制；当前无方法GO。
+
 **连续性候选排重及属性分支代码资格（2026-11-02）。** [GaugeDefect v1](https://arxiv.org/html/2609.13282v1)本次补读§3.4–3.8公式：局部框架、正交传输、闭环差及按网格位置正常均值/标准差校准均明确，泛称“正常参考约束特征连续性”不立项；[旧排重记录](../research/outputs/crossworktree_direction_audit_v1/failure_family_rescreen.json)已补读范围，不冒充图/代码或独立性能复现。M−1方差式在K1需明确替代，但简单修补不是新颖性。
 
 [IPAD公开项目](https://github.com/lookie14/IPAD-Interpretable-Physical-attribute-based-Anomaly-Detection)提供候选后的属性分类；[固定源码资格](../research/outputs/crossworktree_direction_audit_v1/ipad_source_qualification.json)锁定`3b79e30687db7c2d6fedca69b1ff376799678ae6`，核查stage2与selector并执行原函数AST空候选分支。Stage2不新增原始bbox；但top-k默认至少选一个，因此不能从无报警推断无候选，也不能据空分支说整体方法无效。训练注释称MVTec来源，具体身份隔离仍未知；不下载权重/不运行GPU。下一步若继续属性证据，必须先确认训练来源并检查固定预算候选覆盖，不能只给已有报警换标签就声称补回漏检。当前没有方法GO。

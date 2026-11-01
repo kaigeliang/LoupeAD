@@ -13,5 +13,41 @@
     "No new original candidate boxes created in Stage2. Padding may include extra defect evidence but does not change returned original bbox.",
     "Source comment says MVTec-trained checkpoint; source identities/split isolation not verified."
   ],
-  "decision": "Do not treat typed attribution alone as recovery of absent proposals or a novel direction. No checkpoint/GPU run. Further use would require training provenance and bounded proposal coverage controls."
+  "decision": "STOP_DIRECT_ATTRIBUTE_CONFIDENCE_RECIPE: do not use 19-way defect softmax as abnormal probability. Existing project may be attribution comparator, not novel direction. No full baseline or proposal coverage run justified before source provenance and a distinct hypothesis.",
+  "checkpoint_audit": {
+    "status": "CPU_METADATA_VERIFIED_NO_ENCODER",
+    "weight_bytes": 38875,
+    "weight_sha256": "85f1485f99e44cc30bbe1e315c648c74ae78a81ff112c6fbb842a9cd826ac4c7",
+    "git_blob_sha1": "f20ea93551012861d89ee0c9210bd7749841e0a4",
+    "loading": "torch.load(map_location=cpu,weights_only=True); original unrestricted loader not executed",
+    "class_count": 19,
+    "normal_class_present": false,
+    "context_shape": [
+      16,
+      512
+    ],
+    "backbone": "ViT-B-16",
+    "training_root": "ad/mvtec_anomaly_detection",
+    "base_count": 1258,
+    "rotation_factor": 4,
+    "rotated_count": 5032,
+    "mosaic_extra_count": 1006,
+    "effective_train_samples_per_epoch": 6038,
+    "epoch": 50,
+    "counts_verified": "class sum and category sum independently equal base_count",
+    "tree_entries": 59,
+    "tree_truncated": false,
+    "metadata_sha256": "153f46bf3e728b83b63e348c3c4611aaf864f779076141c9500e000acef7be42",
+    "metadata_path": "cache/ipad_source_qualification/checkpoint_metadata.json",
+    "source_hashes": {
+      "tree.json": "d358505a8790df8e3400724dfcb61bd93c0640a2657eb9e1166d07a42731d151",
+      "README.md": "c8cfdb9f91e009c7ddb4a44d5d7e0867b718bba5c5b22cddc02d917ef2d4e208",
+      "stage2_default.yaml": "da7b3e799534fed4af55a1dd232e69d6cca7ac3a4da05f4aec71646507fadbdd",
+      "texture_attribute_classifier.py": "0e9ab7c328458166584b5329581173463037f4cb715c7a7b7d3e095773ceb24a",
+      "load_dtd_prompts.py": "2dbdb8d5ad62c8983a0f5a63bb4e73839f96de8a01ee7a07f2df3a714ccb1d9a"
+    },
+    "readme_discrepancy": "README lists 20 attributes including normal; actual checkpoint has 19 and excludes normal. Loader selects actual checkpoint class_names.",
+    "inference_boundary": "classify softmax normalizes over defect attributes. Top-class probability is conditional attribute confidence, not calibrated abnormal probability. A uniform logit shift leaves it unchanged; normal validation needed for any anomaly-score use.",
+    "provenance_limits": "No sample manifest or training implementation located in fixed complete tree. Metadata records MVTec root and category counts, not content hashes/split membership. No evidence of VisA contamination found; isolation not proven."
+  }
 }
