@@ -129,6 +129,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **重新排重：普通部件一对一匹配不作为新方向。** [ObjectCore原文/补充材料核查](../research/outputs/crossworktree_direction_audit_v1/objectcore_direct_prior_audit.json)已读§3–4相关方法、§5消融/§6限制和supp A/C/D/F；GroundingDINO伪标签微调+SAM、部件mask pooling、Hungarian匹配及未匹配部件评分均已有。supp已讨论旋转类与丢失伪框，不能把这些泛称研究空白。800输入/每类100epoch与本地DINOv2-S448缓存不等价。官方GitHub链接本轮web/API404，connector不可用；不据此宣称永久无代码。Eq7未匹配参考mask未显式写坐标变换，集合代数平移例中直加IoU0、已知平移后1，仅为公式条件反例，非ObjectCore效果/实现缺陷复现；此前expected-location已做配准证据诊断，不重包装为新贡献。当前排除generic matching立项，未运行检测器，目标保持ACTIVE。
 
+**剩余难例重筛与有向连接问题（2026-11-02）。** [全600异常/602正常、3600排名另法复算](../research/outputs/crossworktree_direction_audit_v1/failure_family_rank_audit.json)误差0，511单类型中60例六配置均正常重叠>10%（chip18/melt16/missing10/bent6/crack4/scratch3/spot3），89混合类型单列。每图择优配置是oracle非可部署融合，经验排名非部署FPR。bent48例任一配置区分42、共同难6；[6难例视觉与有向关系资格](../research/outputs/crossworktree_direction_audit_v1/bent_direction_qualification.json)全部RGB/mask哈希通过，pcb3/002、014仍近直但由header向板内折回，既有正常0991/0871向板外；其余4例主要为斜向/交叉，不能统一作同一故障。新问题限定为正常参考提取根部—自由端的有向关系；板旋转须归一，不能使用图像绝对角度、GT端点或只挑2例。下一门槛是normal-only根部提取资格，若开展检测应覆盖48bent+301正常并比较普通直线/无向角度及模板。PGPDM作者摘要已证实normal-only结构ROI先例，方法全文仍未核，不能称方向新颖。无新encoder/GPU，当前仅诊断/资格。
+
+
 
 
 
