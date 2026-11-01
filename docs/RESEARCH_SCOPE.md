@@ -296,6 +296,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 官方仓库`liyufei25/FastRef`本轮网页显示empty；GitHub连接器未知工具错误，改用公开网页核查；PDF工具403后用公开下载取得正式PDF并提取文本。只说明当前可访问状态，不断言永久无代码。当前未运行作者算法或任何适配实验，没有正常/异常保留结果。泛化的“待测图适配加异常抑制”已有直接先例，不直接立项；后续必须找到有真实失败证据的具体区别。旧子空间/参考覆盖/多视图/复检负结果不变，持续目标ACTIVE。缓存论文保留在ignored cache，不提交第三方PDF。
 
+**持续漏检的特征诊断资格（2026-11-02）：未训练探针。** [队列回执](../research/outputs/crossworktree_direction_audit_v1/persistent_miss_probe_qualification.json)从完整600异常/602正常逐图表选出AD-K4三seed均不报警的183异常。0/1/2/3个seed地图命中GT的数量为138/21/11/13；三张阈值地图均空126例。故45例至少已有一次阈值GT响应，但其余138例不能据阈值未命中断言表征没有缺陷证据。全部ID和来源SHA保留，不构造新阈值或改写正常代价。
+
+下一诊断考虑固定特征的跨图线性可读出检查，GT仅用于诊断，绝不当normal-only可部署方法。现有reference-expansion缓存102个不同query来自旧六类，与本次183例交集为0；missing-support恢复虽有593份特征，包含大量旋转参考，query仅11异常+6正常，不能把文件数充当独立目标样本数。因此未拟合探针、未启动编码，也没有阳性表征结论。下一步需先冻结目标图恢复预算、按图隔离拟合/评价、正常与位置/图像上下文对照；诊断结果只能决定继续研究读出还是证据获取，不能单独支持CVPR新颖性。当前持续目标ACTIVE，无方法GO。
+
 **参考分歧能否识别漏检：固定简单信号未胜margin（2026-11-02）。** 先回读独立`selective-reinspection`工作区冻结README：旧25%同编码signed读出差复检已TRADEOFF_STOP，不重跑或改判。本轮新检查不同参考seed的二值报警分歧，非旧尺度路由。执行前文字固定AD-K4-s17为base、s29/s43为额外参考、完整1202图、原阈值不动；[CPU回执](../research/outputs/crossworktree_direction_audit_v1/reference_disagreement.json)与`scripts/research/audit_reference_disagreement.py`保留规则和全部选择ID。原3612项严格阈值决策重放通过。base判正常789图=236FN+553TN；其中其他seed任一报警的92图含53FN/39TN，剩余183FN不会被分歧标记。以每类相同标记数为预算，在base-negative内按score/threshold降序、路径打破并列的margin控制选出66FN/26TN；六类分歧捕获FN依次13/18/3/3/11/5，对照15/19/3/9/14/6，没有任何类更多。被标记且原base已有GT-hit的异常分别20/31，不把flag当成修复或新定位。
 
 另一套用原score排序（同类别阈值恒定）及集合运算复核66项选择/计数，源码与输入SHA通过；未重新提取特征。margin依赖相同已知批预算，本轮不是在线选择器；多seed联合访问额外参考，不能称单组K4成本。数据全是development，旧少量参考三seed不是三倍独立测试样本。二值分歧没有超过强简单对照，停止此规则，不扫连续分歧/阈值来挽救，不恢复旧复检流程。
