@@ -292,6 +292,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **同部件缺陷空间资格：唯一正重叠是语义错配，停止该证据路径。** [先冻结协议](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_protocol.json)`ce12ccd`/源码`885ffc2`使用正常0363seed17的226报警像素，固定无膨胀；遍历pcb3全部100异常，只有相同历史模板参考0877且ECC成功、面积保留≥95%才合格。[结果](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_result.json)：6同参考、6面积合格，唯一与GT相交053（26像素、面积比1.0），矩阵往返误差7.11e-15。[原图与审核](../research/outputs/crossworktree_direction_audit_v1/bright_part_overlap_audit.json)显示053板朝向约180°相反，正常右侧深色圆头元件被传到了异常右侧缺失引脚位置，实际圆头元件在左侧；不是同部件反光/缺陷对照。故当前0个已验证同部件配对，不放宽ROI或参考条件救结果，不等于公开数据普遍没有合适样本。这个具体反例说明同参考/面积/矩阵往返不能替代语义对应核验；既有GT-ROI数值原样保留，物理部件对应的解释仍受此限制。此为模板ECC几何，不能冒称观察到AD特征匹配出错。零encoder/GPU；当前反光区分路线未准入，返回选题筛查，不把普通配准修复直接作为CVPR创新。
 
+**类型条件随机对照与留一检查（2026-11-02）：图像关联保留，定位晋级依据不足。** [回执](../research/outputs/crossworktree_direction_audit_v1/type_selection_null.json)及`scripts/research/audit_type_selection_null.py`固定seed17、10,000次产品类别内打乱类型，保留每个类别内各类型人数；主诊断仍为正常重叠≤10%覆盖。真实类型oracle384，随机均值362.8256、2.5/50/97.5%分位358/363/369，0次≥384，plus-one随机化p=1/10001。故上一轮30例增量不全是任意细分后择优的机械收益；这是条件随机化参照，非物理因果、人口显著性或独立确认。此前观察与多轮开发影响仍在，不把本次检查写成前瞻性确认实验。
+
+逐图留一时只以其他同类别×类型异常选配置；并列均匀期望，singleton回退到同类别且排除当前图。主口径类别351.5、类型367.3333，增量15.8333；原image-alert316.5→349.0833；原GT-hit309→304.5（−4.5）。GT-hit类型留一随机对照均值297.9861、522/10000≥观察值，plus-one p=.05229，且不优于类别对照。该附加口径只作描述，不选最有利p来晋级。图像与定位分别选配置，不构成联合有效检测器。小数是并列选择期望，不是分数样本。[独立复核](../research/outputs/crossworktree_direction_audit_v1/type_selection_null_audit.json)逐图重新构造peer集合、精确分数计算3066项，六个留一期望与源码/输入SHA一致；未独立重跑随机分布。
+
+当前保留类型关联线索，但没有不依赖真实类型的选择信号，也没有正常路由或定位保护；不启动MoE/融合训练，不将这项诊断标为候选GO。公开数据、现有阈值/预测及旧停止结论均保持，零encoder/GPU。后续若有新候选须直接检验GT-free证据与定位，而非再细分类型提高oracle数字。
+
 **类型条件证据选择上限（2026-11-02）：存在剩余互补，尚无可部署选择器。** [CPU诊断回执](../research/outputs/crossworktree_direction_audit_v1/type_selection_ceiling.json)及`scripts/research/audit_type_selection_ceiling.py`读取原600异常/602正常，保留511单类型、89混合不进入此分母；3066项正常排名原分数重算一致。以原10%正常重叠诊断口径，global/category/type/category×type/逐图事后择优分别覆盖329/354/357/384/451。类型在类别条件之上仍有30例上限增量，不能把它全部解释成产品类别差异；但逐图上限另多67，类型也不足以代表全部差异。原image-alert对应314/322/343/361/432，原GT-any-hit对应270/309/308/326/362；三个口径分别择优，不能合成同一模型的联合性能。另一套按组排序与正例集合计数复核1680组及输入/源码SHA通过。
 
 全部选择使用development异常及类型，是OUR_EXPERIMENT事后诊断，不能作为训练、校准或部署收益。602正常的原配置FP为template42/AE32/AC40/AD三seed49/58/49；没有正常图路由规则，不能声称选择后仍保持10%FPR，更不能把逐图正常成本上限当融合FPR。六配置是四架构含三个AD seed，辅助监督/计算预算不等价，文件名类型也非新人工真值核验。本轮没有改变阈值、训练或前向，没有重启D039/D040融合。
