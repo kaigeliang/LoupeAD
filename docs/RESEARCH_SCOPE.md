@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**跨家族复盘与下一问题筛选（2026-11-02）。** [残余清单](../research/outputs/crossworktree_direction_audit_v1/residual_failure_inventory.json)绑定四输入SHA，复算116个六评分均无GT命中病例。54例事后最佳GT峰/原正常阈值≥0.9，26例事后最佳pixel AP≤0.1；其中14例带missing标签（116例中共有32例带该标签）。低AP集合用逐臂排除法交叉核验一致。六臂是相关评分变换，不是六个独立架构；0.9/0.1为事后描述切点，AP受缺陷面积影响，不能证明编码器无信息或推断全数据集失败比例。此次不新增FPR、前向或训练。
+
+下一待核假设是**正常上下文是否能确定局部应有结构，以及这种歧义能否在不看缺陷GT时识别**；目前仅问题优先级，不是方法GO。[Hypergraph Normal World Models v1](https://arxiv.org/html/2606.25368v1)本轮读摘要、§1–3.8及§4.1开头文本公式，未审图/代码或复现：固定空间超边、余弦关系、位置对角高斯统计及校准能量和已经覆盖一般正常结构建模。不能用“正常世界”“关系评分”“不确定性缩放”名称立项。之前GT位置、SLIC区域、ComAD/CSAD及ObjectCore排重仍适用；尚缺具体区别于这些方法的可识别性机制与正常控制，未冻结新实验。持续搜索ACTIVE，不为低AP组重启旧STOP配方。
+
+
 **TSHRNet固定预处理最小检验STOP（2026-11-02）。** 官方433,911,387字节归档已完整下载，ZIP CRC、四权重SHA及CPU严格加载通过；[资格回执](../research/outputs/crossworktree_direction_audit_v1/tshrnet_qualification.json)保留原256×384拼接失败和256方形通过。`19685d7`冻结[真实图协议](../research/outputs/crossworktree_direction_audit_v1/tshrnet_probe_protocol.json)：官方短边256双线性、保持长宽比，反射填充至256倍数再裁回；与同缩放输入对照，模型不接GT/前景掩膜。
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/tshrnet_probe_result.json)：三个亮缺陷GT区域灰度局部对比度保留比例0.487/0.630/1.016，前两者未过0.90门槛；四正常整图最大局部响应比例1.064/0.723/0.980/0.672，仅2图满足至少10%降低。三个暗斑比例1.299/0.979/1.114，完整保留不掩盖亮斑损失。联合门槛失败，不换checkpoint/填充或调参数。10真实+1合成填充shape检查，核心8.48秒CPU、零GPU/训练。此为10development图的对比度代理检验，不是检测AP/FPR或物理分解真值，也未证明所有去高光无效。
