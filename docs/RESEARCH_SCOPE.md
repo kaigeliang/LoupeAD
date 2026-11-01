@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**同K4正常外观覆盖诊断通过预定定位门槛，但存在图像检出代价（2026-11-02）。** `b6dff2c`冻结协议、`9531eca`冻结producer；[执行回执](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_receipt.json)207forward、42.49秒/shared、峰值2.980GB，201张baseline地图最大差0、原决策变化0。完整地图先封存后读GT。原K4/FC-75替换/普通替换的[结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_result.json)分别为：正常FP10/9/10（101）；异常图像TP98/93/97（100）；GT定位65/82/70（100）；mean pixel AP .4032/.5294/.4090。marked相对两对照分别+17/+12定位、FP−1/−1，通过原门槛；仅为固定参考覆盖干预阳性，不是新算法或CVPR GO。
+
+阈值影响必须披露：保持原阈值时三臂GT命中65/67/73、正常FP10/5/10；因此主评价82包含按原规则重新校准带来的变化，不能说地图本身新增17定位。pixel AP改善与阈值独立，但不能证明丝印是原因。[另法审核](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_audit.json)重读201地图、重算603臂的峰值/GT峰/校准决策，并按分数ties分组积分重算AP，最大差2.22e−16；非独立encoder复现。相对baseline新增18/丢失1定位，丢失者045；5张图像报警消失为014/047/072/088/094，没有新增图像TP。不能隐去这一代价，也不能由主门通过声称整体改善。
+
+本轮GPU已释放，只余原他人uvicorn进程。源码与audit保留`cache/pcb4_reference_swap/`，远端`runs/pcb4_reference_swap_20261102/`。下一关先审丢失病例和正常误报转移，区分消除缺陷外高分与压低真实缺陷；随后才考虑能否形成超出普通参考覆盖的新机制。额外16训练图的人工外观筛选、单类别开发队列、局部文字/整板共变及无独立确认限制保持。目标ACTIVE，未修改原门槛、阈值规则或报告。
+
+
 **正常参考替换资格与固定对照（2026-11-02，尚未推理）。** [选择](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_donor_selection.json)从原normal_fit剔除K4后的50张中，按固定salt路径哈希取16张，与完整1202图评价队列无身份交集；16原图SHA均通过。[审图](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_donor_review.json)见2张FC-75，固定取字典序首张0863，另取不含者0075作对照。额外筛选16训练正常图必须披露，不冒称随机4shot或实体来源独立。
 
 [冻结三臂协议](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_protocol.json)：原K4、用0863替换0761、用0075替换0761，保持K4；原101正常+100异常全纳入。原CLIP脚本只存评分地图，不能用这些地图重构新参考距离，需最多207次新forward，先做201张baseline parity再评价。主门为marked相对两对照各至少新增3个GT定位命中、正常FP增量各≤2，保持原折/校准规则；不得换donor或阈值救回。整板替换只测正常外观覆盖，不能隔离丝印因果或建立新颖性；原局部干预与缺陷保护问题仍未解决。状态NOT_RUN，无方法GO。
