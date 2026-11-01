@@ -1,0 +1,30 @@
+{
+  "status": "FIXED_CONTOUR_SCREEN_COMPLETE_NOT_METHOD_GO",
+  "protocol_sha256": "a1dc492a7f55049d7fdd9c420c228014246bb1d68d9169cf8c0745f1aa495de1",
+  "script_sha256": "014d5845ddc6c6a5a3495f59c33757f6aa0a09420fdfd5cd2f5356593b1c6776",
+  "summary": {
+    "macaroni1": {
+      "normals": 100,
+      "defects": 21,
+      "boundary_coverage_ge80pct": 0,
+      "closing_gt_hit_cases": 5,
+      "mean_normal_cost": 0.7609523809523809,
+      "defects_cost_le10pct": 4
+    },
+    "macaroni2": {
+      "normals": 100,
+      "defects": 21,
+      "boundary_coverage_ge80pct": 10,
+      "closing_gt_hit_cases": 15,
+      "mean_normal_cost": 0.36952380952380953,
+      "defects_cost_le10pct": 5
+    }
+  },
+  "elapsed_seconds": 9.019065608968958,
+  "scope": [
+    "All42single-chip and200frozennormaltest images; development only.",
+    "Otsu usesqueryRGB butnotlabels; nofitcalibrationimagesorGTthresholdselection.",
+    "Normal-costisposthoc empiricalrank,notcalibrateddeploymentFPR.",
+    "No learnedencoder,GPU,newweights orclaimofnovelcontourmethod."
+  ]
+}
