@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-11-01。持续选题 ACTIVE，尚无 CVPR 方法 GO。加性扩展STOP保留。PIAD官方源码已核：RGB/reflectance误差相乘；实际反射率forward仅初始化分解，非完整unfolding。下一诊断先核实组件权重，冻结真实缺陷分解保留与正常误报对照，判断乘法是否压低缺陷证据；尚未运行、不称PIAD失败。唯一入口 RESEARCH_SCOPE §3.5。
+文档更新：2026-11-01。持续选题 ACTIVE，尚无 CVPR 方法 GO。PIAD仓库分解权重250KB已核SHA并CPU安全加载，零forward；发现默认外部权重路径不同，身份未证实。下一实验明确使用仓库checkpoint、冻结预处理与原失败cohort，作为组件诊断，不称完整PIAD复现。加性扩展STOP及旧负结果保持。唯一入口 RESEARCH_SCOPE §3.5。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
