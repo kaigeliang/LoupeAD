@@ -1,0 +1,33 @@
+{
+  "status": "PRIMARY_METHOD_AUDIT_NO_NOVELTY_CLAIM",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2403.06495v1",
+      "date": "2024-03-11",
+      "read_scope": "sections3.1-3.4",
+      "facts": [
+        "Auxiliary normal/anomaly labels; target few normal image prompts used at inference.",
+        "Patch residual Eq1 is cosine nearest-neighbor distance, averaged across layers Eq2.",
+        "Image residual Eq4 is adapted class-token minus mean adapted reference tokens."
+      ],
+      "not_done": "No code or author-result reproduction."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.04632v1",
+      "date": "2026-04-06",
+      "read_scope": "sections4.1-4.2 and4.3 introduction/4.3.1",
+      "facts": [
+        "Patch residual Eq3-4 retains NN cosine scalar distances and layer averaging.",
+        "Authors explicitly identify visual/domain and auxiliary seen-anomaly limitations.",
+        "Adds discriminative and normal-only auxiliary branches; overall method still uses anomaly supervision."
+      ],
+      "not_done": "No code or author-result reproduction; not full paper audit."
+    }
+  ],
+  "local_hypothesis": "Test signed nearest-reference residual vector versus scalar distance under fixed cross-family transfer; not yet executed.",
+  "algebra": [
+    "For unit q,v: ||q-v||^2=2(1-q dot v). Residual norm alone contains no additional information over cosine distance.",
+    "A linear score of q-v equals the same coefficient score of q minus score of v. Must control query-only and matched-reference-only effects."
+  ],
+  "boundary": "Signed direction is not automatically novel; existing G2SF direction-aware scoring audit remains relevant. A positive probe would support further mechanism diagnosis only, not CVPR GO."
+}

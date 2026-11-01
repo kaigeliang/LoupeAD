@@ -296,6 +296,14 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 官方仓库`liyufei25/FastRef`本轮网页显示empty；GitHub连接器未知工具错误，改用公开网页核查；PDF工具403后用公开下载取得正式PDF并提取文本。只说明当前可访问状态，不断言永久无代码。当前未运行作者算法或任何适配实验，没有正常/异常保留结果。泛化的“待测图适配加异常抑制”已有直接先例，不直接立项；后续必须找到有真实失败证据的具体区别。旧子空间/参考覆盖/多视图/复检负结果不变，持续目标ACTIVE。缓存论文保留在ignored cache，不提交第三方PDF。
 
+**正常参考残差排重与下一诊断冻结（2026-11-02）：已具缓存，尚未运行。** [原始来源审核](../research/outputs/crossworktree_direction_audit_v1/incontext_residual_prior_audit.json)读取InCTRL v1（2024-03-11）§3.1–3.4与InCTRLv2 v1（2026-04-06）§4.1–4.2、§4.3引入及4.3.1；非全文/代码复现。两者局部残差均为最近正常token的余弦距离再跨层平均，image分支使用适配CLS与参考均值的向量差。v2作者已指出域外观与辅助异常类型的限制，并加入判别/正常分支；整体仍使用异常监督，不能将正常辅助分支称整模型normal-only。因此泛称“相对正常残差迁移”已有直接先例，本轮没有作者算法复现或优劣结论。
+
+有区别但未证明价值的诊断是：固定同一最近邻，保留有符号q−v是否比距离标量更能跨族定位。单位向量满足||q−v||²=2(1−q·v)，故残差范数不增加信息；线性wᵀ(q−v)=wᵀq−wᵀv，必须比较query-only及matched-reference-only，不能把减法本身宣称新信息。既有G²SF方向度量先例仍适用，方向线索不等于创新。
+
+[参考清单](../research/outputs/crossworktree_direction_audit_v1/residual_vector_reference_qualification.json)与[现场审核](../research/outputs/crossworktree_direction_audit_v1/residual_vector_reference_live_audit.json)确认原seed17/K4、24正常图×8旋转共192份NPZ全部存在，逐份SHA、image/angle侧车、1024×384有限特征通过；与新1202query缓存可组合，零新增encoder/GPU。参考清单保留其初始receipt-only状态，由后续live回执补充，不覆盖冻结字节。
+
+[下一固定协议](../research/outputs/crossworktree_direction_audit_v1/signed_residual_transfer_protocol.json)为FROZEN_NOT_RUN：原query、匹配参考、signed residual、cosine scalar四臂；整macaroni/整PCB留出，固定ridge=.01。最近邻计算最多600秒/4GiB，CPU拟合900秒，零新前向；开始GPU前仍须现场资源核查。预设只准入后续诊断的门槛：持续FN上至少4/6类AP超过全部控制≥.05，无类较query-only下降>.02；GTmax正常成本≤10%至少20/183且超过各控制≥10例、覆盖至少3类。失败停止该固定配方，不扫参/翻分数/挑类；通过也不是新方法GO。当前仅完成数据资格、代数检查和协议冻结，未产生残差性能结果。下一步实现并执行该诊断，保留先前跨族读出负结果。
+
 **监督读出的跨类/跨产品族验证（2026-11-02）：通用线性读出不晋级。** [运行前协议](../research/outputs/crossworktree_direction_audit_v1/feature_readout_transfer_protocol.json)及源码`c9ba11f`冻结六个leave-one-class-out和两个整族留出（macaroni1/2、pcb1–4）。所有拟合统计仅源类别，类别/图像等权，固定ridge=.01；两臂是单位局部特征与其减去单图均值，不使用目标GT拟合，不新增encoder/GPU。这里仍是已暴露development迁移诊断，没有目标正常校准或K-shot方法收益。
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/feature_readout_transfer_result_20261102.json)148秒CPU、16个模型、4808行；183持续FN的token AP均值如下。整族留出同时改变来源类别和数据量，不能单独归因为同族泄漏或某个因果因素。
