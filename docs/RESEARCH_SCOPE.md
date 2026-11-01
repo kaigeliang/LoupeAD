@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**TSHRNet固定预处理最小检验STOP（2026-11-02）。** 官方433,911,387字节归档已完整下载，ZIP CRC、四权重SHA及CPU严格加载通过；[资格回执](../research/outputs/crossworktree_direction_audit_v1/tshrnet_qualification.json)保留原256×384拼接失败和256方形通过。`19685d7`冻结[真实图协议](../research/outputs/crossworktree_direction_audit_v1/tshrnet_probe_protocol.json)：官方短边256双线性、保持长宽比，反射填充至256倍数再裁回；与同缩放输入对照，模型不接GT/前景掩膜。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/tshrnet_probe_result.json)：三个亮缺陷GT区域灰度局部对比度保留比例0.487/0.630/1.016，前两者未过0.90门槛；四正常整图最大局部响应比例1.064/0.723/0.980/0.672，仅2图满足至少10%降低。三个暗斑比例1.299/0.979/1.114，完整保留不掩盖亮斑损失。联合门槛失败，不换checkpoint/填充或调参数。10真实+1合成填充shape检查，核心8.48秒CPU、零GPU/训练。此为10development图的对比度代理检验，不是检测AP/FPR或物理分解真值，也未证明所有去高光无效。
+
+[另法审核](../research/outputs/crossworktree_direction_audit_v1/tshrnet_probe_audit.json)从10保存数组以显式高斯核卷积、积分图GT汇聚复算20指标，最大误差8.21e−8，3页哈希与视觉核查完成；部分正常表面色调明显改变。源码、权重、原始失败回执、输入和预测均保存在`cache/tshrnet_qualification/`，无临时目录遗留。当前无方法GO，下一候选需独立机制及缺陷保护证据，不能将重建残差直接包装为新信号。
+
 **高光分解强对照来源资格（2026-11-02）。** [TSHRNet ICCV2023](https://arxiv.org/html/2309.06302v1)已读摘要/引言及§3.1–3.4文本公式，未看图或复现；其重建监督及过度去除局限说明不能直接把残差当缺陷。[资格记录](../research/outputs/crossworktree_direction_audit_v1/tshrnet_qualification.json)固定官方源码`3aeb48ae2e95f9fa546be5fde7e62db63ba8e255`及文件SHA：四网络前向只依赖RGB/预测，但官方评测loader需要GT七元组，保存图乘object_mask，直接照搬会引入不合适的掩膜条件。默认256输入需要同分辨率resize-only对照。
 
 官方SSHR checkpoint60归档链接已做1KB HTTP206探针，ZIP总长433,911,387字节；完整权重/CRC/加载仍未验证。下一步仅作为已有方法强对照资格检查，先核验归档，再冻结亮暗缺陷保护与正常代价试验；不能把去高光或物理分解本身宣称创新。无模型前向/GPU，旧多照明、亮度配方STOP不变，当前无方法GO。
