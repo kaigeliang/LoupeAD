@@ -94,5 +94,43 @@
       "No author training launched; no gate bypass or external contact."
     ],
     "remote_root": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102"
+  },
+  "projection_followup_screen": {
+    "status": "COMPLETE_PROJECTED_NN_NOT_SUPPORTED",
+    "freeze_commit": "ed784db",
+    "protocol": "april_projection_protocol.json",
+    "reason": "Parent contrast confounds affine projection with text-anchored readout. Saved NPZ has only summed maps, not tokens; projected-space NN requires new1226 forwards. All1202 development queries and24reference identities fixed.",
+    "code_observation": "Pinned LinearLayer mutates input list in place; followup passes list(ts). Four affine1024to768 transforms followed by normalized two-anchor text score. Two-class softmax depends on difference of logits, but this algebra alone does not show defect evidence lost.",
+    "sources": [
+      {
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Defect_Cue-Preserved_Structural_Feature_Refinement_for_Few-Shot_Anomaly_Detection_CVPR_2026_paper.html",
+        "scope": "Previous formal abstract only; directPDF403 again this turn. Search did not provide primary method text. Third-party method summaries not adopted.",
+        "conclusion": "Broad cue preservation overlaps prior; detailed distinction unresolved."
+      },
+      {
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Gao_Anomaly-Related_Residual_Fields_for_Cross-domain_Anomaly_Detection_CVPR_2026_paper.pdf",
+        "scope": "Primary indexedPDF text p35622 sections3.2B/C,3.3,4.1; directopen403; no fullPDF/figures review.",
+        "conclusion": "Author protocol trains separate target score network on unlabeled anomaly-contaminated mixture and aligns residual-field statistics. Not equivalent to K4 verified-normal-only inference; broad persistent transferable anomaly signal already addressed."
+      }
+    ],
+    "limits": [
+      "No random affine control; cannot attribute changes specifically to useful learned supervision.",
+      "Projected NN is ordinary baseline diagnostic, not proposed innovation.",
+      "Frozen normal thresholds and oldcohort limits unchanged."
+    ],
+    "result": "april_projection_result.json",
+    "audit": "april_projection_audit.json",
+    "execution": {
+      "seconds": 135.84453629795462,
+      "image_forwards": 1226,
+      "peak_gpu_bytes": 2924333568,
+      "mode": "shared",
+      "remote_root": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102",
+      "audit_source": "audit_projection.py",
+      "audit_source_sha256": "6ba899a5c82a6f531bcb73696ec334ab981a0d6035b14fa55ad5ee626996d98d",
+      "parity_max_abs": 0.0,
+      "post_gpu": "Only preexisting other-user uvicorn PID1165478,510MiB"
+    },
+    "interpretation": "Projected-space cosine NN hits2/183 versusraw45, FP56/602versus62; allsix persistent medianPixelAP decrease. Text scoring44hits means projected representation still supports useful alternative readout; no information-theoretic erasure claim. Next distinguish affine bias/metric distortion from irreversible loss before method formulation."
   }
 }

@@ -99,11 +99,17 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**投影空间普通近邻诊断完成（2026-11-02）。** `ed784db`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/april_projection_protocol.json)，同1202查询/24参考、四层、正常五折阈值，将同一APRIL仿射投影同时用于query与reference，再以FP32余弦近邻评分。[结果](../research/outputs/crossworktree_direction_audit_v1/april_projection_result.json)：投影NN/原始NN/文本评分在183持续漏检中的GT命中2/45/44，正常FP56/62/57（602），图像TP163/401/241（600）；投影NN六类persistent median PixelAP均下降。主比较宏平均命中差−23.996个百分点，条件95%CI[-30.705,-17.392]；FPR差−1个百分点、CI[-3.667,+1.820]。原预设增量门槛NOT_SUPPORTED，不调参救回。
+
+[独立审核](../research/outputs/crossworktree_direction_audit_v1/april_projection_audit.json)19938决策/地图检查、1800另法AP通过，1202原两臂重放最大误差0。核心135.845秒、1226image forwards、峰值2.924GB/shared，结束仅原服务占卡；审计源码保存在服务器资格根`audit_projection.py`，SHA及来源见[资格记录](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)。没有重跑bootstrap/独立encoder。**可支持的是既有余弦近邻几何在学习投影后明显变差，不是信息不可逆消失**：同一投影的文本评分仍命中44张。无随机等维投影或去偏置控制，不能将全部损失归因监督训练。下一步先排除仿射偏置、度量不匹配，再决定新机制是否成立；普通保留原特征/几何蒸馏不作为新方法。
+
+原文排重边界：DCP-SFR正文仍403，未采用第三方方法总结；[REF-CFA原文](https://openaccess.thecvf.com/content/CVPR2026/papers/Gao_Anomaly-Related_Residual_Fields_for_Cross-domain_Anomaly_Detection_CVPR_2026_paper.pdf)此次仅检索索引p35622§3.2B/C、3.3、4.1，目标异常污染混合数据训练另一个扩散score并对齐场统计，不等同K4正常参考推理。该设定差异不是我们方法的新颖性证据。当前ACTIVE，无新方法GO。
+
 **APRIL同主干真实缺陷对照已完成（2026-11-02）。** `be82f11`冻结[协议](../research/outputs/crossworktree_direction_audit_v1/april_transfer_protocol.json)，1226次图像forward覆盖1202张development查询及24张正常参考；没有训练。采用官方原精度逐层求和，固定正常五折阈值，不使用官方cohort minmax融合。[结果](../research/outputs/crossworktree_direction_audit_v1/april_transfer_result.json)：183持续漏检中，APRIL学习分数/同CLIP最近邻/旧DINO距离的GT命中为44/45/17，正常FP为57/62/60（分母602），图像TP为241/401/307（分母600）。主比较宏平均命中差+0.535个百分点，条件bootstrap区间[-8.176,+8.783]个百分点；FP差区间[-3.837,+2.327]个百分点。状态INCONCLUSIVE_OR_HARM_NOT_EXCLUDED：FP保护通过，但未建立预设3个百分点增量；不能解释成证明零效果。区间以已拟合阈值为条件，不包含校准估计不确定性；DINO主干/分辨率不同，不能作同预算因果结论。
 
 [独立复算](../research/outputs/crossworktree_direction_audit_v1/april_transfer_audit.json)19938项地图/决策及1800项另法AP通过，最大AP误差3.33e-16；未重跑encoder或bootstrap。首次审计末尾路径序列化失败日志保留，修复后全程重跑通过。四张结果后选择的macaroni1分歧图已视觉检查：异常000学习分数命中、004最近邻命中；正常0100学习分数在物体内误报、0011最近邻在背景左侧误报。仅是选择案例，不是普遍机制证据。结束GPU只剩原服务PID1165478/510MiB。
 
-**下一候选筛选问题：跨产品辅助监督是否选择性压低可迁移缺陷证据。** OUR_HYPOTHESIS / UNVERIFIED；先区分学习投影、文本读出和正常阈值三种来源，不能从上述总分比较直接归因训练。普通多层融合、尺度选择、保留原特征已有先例，不能作为创新。下一步读DCP-SFR与跨域残差方法原文，再决定是否冻结同特征读出分解；目前不训练、不扩参、不将简单CLIP替换或两臂融合晋级。持续搜索ACTIVE，无新方法GO。
+**下一候选筛选问题：跨产品辅助监督是否选择性压低可迁移缺陷证据。** OUR_HYPOTHESIS / UNVERIFIED；先区分学习投影、文本读出和正常阈值三种来源，不能从上述总分比较直接归因训练。普通多层融合、尺度选择、保留原特征已有先例，不能作为创新。同特征读出分解已完成，见本节顶部；目前不训练、不扩参、不将简单CLIP替换或两臂融合晋级。持续搜索ACTIVE，无新方法GO。
 
 **跨数据集学习对照已具可运行接口（2026-11-02，尚非效果验证）。** [资格记录](../research/outputs/crossworktree_direction_audit_v1/inctrl_baseline_qualification.json)：AdaptCLIP现有凭据HEAD返回403/GatedRepo，未接受新条款；改用APRIL-GAN官方`f13b8a6`的MVTec权重，12,597,583字节与Git blob一致，CLIP主干SHA已核对。先冻结`c976ab6`的[两正常图协议](../research/outputs/crossworktree_direction_audit_v1/april_gan_smoke_protocol.json)，[smoke](../research/outputs/crossworktree_direction_audit_v1/april_gan_smoke_result.json)4次forward、23.74秒、峰值2.68GB，重复误差0，保存地图SHA/形状/极值另行读回一致；结束仅原uvicorn占卡。此处逐层概率转FP32求和，官方直接原精度累加，因此只证明接口，不宣称逐值官方复现。其few-shot图像融合另含测试cohort minmax，后续须显式区分部署评分；不暗用测试分布归一化。APRIL是监督线性投影+文本锚，不冒称复杂非线性残差模型；完整正常/真实缺陷对照已完成，结果见本节顶部，尚无新方向GO。
 
