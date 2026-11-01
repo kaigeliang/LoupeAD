@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**chewinggum掩码因果缓存资格（2026-11-01）：** [三seed实时文件核查](../research/outputs/crossworktree_direction_audit_v1/chewinggum_mask_asset_qualification.json)确认指定crop rebuild的chewinggum_s17/29/43目录当前均无rawmaps.npy/native_top.npy，仅保留JSON分数/索引/参数/回执；历史SHA不证明数组仍存在。更关键，生产源码pilot_core.py:59先乘keep、:60高斯平滑，:202写入rawmaps，故该命名并非pre-mask距离，即使恢复也不能单独隔离掩码作用。此结论只覆盖该归档，不称全项目资产穷尽。该路径不具当前因果验证资格，未重跑/重编码，前景导致边角FN仍UNVERIFIED；停止追索此归档，不以热图倒推掩码。
+
 **远端掩码旧实验补核（2026-11-01）：** [实时回读](../research/outputs/crossworktree_direction_audit_v1/mask_archive_live_recheck.json)发现postprocess_factorial四类96图已完成mask/raw×smoothing×calibration对照：recalibrated mask_s4→raw_s4的macro recall81.94%→35.42%、FPR13.19%→7.64%、PixelAP33.59%→31.96%。capsules softmask48图也已完成：mask32→soft05_32的PixelAP38.14%→38.62%，small hit64→62，需保留取舍。此轮仅回读旧summary、核哈希和query身份，未独立重建指标；两组均无chewinggum，不能解释其边角FN。旧crop rebuild目录仍存在，但目录存在不证明包含精确keep/pre-mask距离。通用去掩码/软掩码不重跑；若续查边角机制，先定位同条件正常/异常的完整中间量，不能将原则近邻或跨类负结果当作该机制已被否定。
 
 **缺失材料方向资格（2026-11-01）：** [旧结果与原始近邻](../research/outputs/crossworktree_direction_audit_v1/missing_material_qualification.json)核对reverse-reference coverage固定版已失败停止，不重启；crop归档明确shift PCA keep未保存，不能从旧热图反推当前漏检由前景过滤导致。Marchi等2026原始出版页检索正文已描述正常渲染/test掩码并集保留缺失/新增区域；其3D重建与pose前提不同于VisA few-shot，不能直接移植，却足以否定“保留缺失区域”原则本身的新颖性。当前只有边角GT视觉描述，无筛选造成漏检的因果证据；不以名称变化恢复旧方向。
