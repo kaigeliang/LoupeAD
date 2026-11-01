@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常参考替换资格与固定对照（2026-11-02，尚未推理）。** [选择](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_donor_selection.json)从原normal_fit剔除K4后的50张中，按固定salt路径哈希取16张，与完整1202图评价队列无身份交集；16原图SHA均通过。[审图](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_donor_review.json)见2张FC-75，固定取字典序首张0863，另取不含者0075作对照。额外筛选16训练正常图必须披露，不冒称随机4shot或实体来源独立。
+
+[冻结三臂协议](../research/outputs/crossworktree_direction_audit_v1/pcb4_reference_swap_protocol.json)：原K4、用0863替换0761、用0075替换0761，保持K4；原101正常+100异常全纳入。原CLIP脚本只存评分地图，不能用这些地图重构新参考距离，需最多207次新forward，先做201张baseline parity再评价。主门为marked相对两对照各至少新增3个GT定位命中、正常FP增量各≤2，保持原折/校准规则；不得换donor或阈值救回。整板替换只测正常外观覆盖，不能隔离丝印因果或建立新颖性；原局部干预与缺陷保护问题仍未解决。状态NOT_RUN，无方法GO。
+
+
 **pcb4正常外观与高分关联得到小样本支持（2026-11-02），非方法GO。** `f307c96`固定的高10/低10正常图全部原图SHA核验通过，按文件名排序渲染五张不显示分数/分组的面板，先保存[逐图观察](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_visual_annotations.json)，再与分组连接。[结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_variant_visual_result.json)：FC-75可见为高组9/10、低组0/10；剔除此前两张已暴露高分图后为7/8对0/10，无不可辨样本。审阅由同一assistant完成，不是独立人工或完整盲法；高低极端开发样本不能估计总体比例，未计算显著性或更改阈值。
 
 这支持继续核查参考未覆盖的正常外观，而非直接学习忽略丝印：可见芯片字样和板面细节也共变，未确认制造版本身份。没有encoder干预、真实缺陷保护或跨类收益，不能宣布CVPR候选成立。下一关区分局部文字与整板外观效应，干预需同面积非文字区域控制和异常保护；不能只加参考后以性能改善声称新颖。原图及五面板保留在`cache/normal_peak_review/variant/`，panel SHA在观察文件中；原协议/旧STOP不变。
