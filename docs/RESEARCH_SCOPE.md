@@ -131,6 +131,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **剩余难例重筛与有向连接问题（2026-11-02）。** [全600异常/602正常、3600排名另法复算](../research/outputs/crossworktree_direction_audit_v1/failure_family_rank_audit.json)误差0，511单类型中60例六配置均正常重叠>10%（chip18/melt16/missing10/bent6/crack4/scratch3/spot3），89混合类型单列。每图择优配置是oracle非可部署融合，经验排名非部署FPR。bent48例任一配置区分42、共同难6；[6难例视觉与有向关系资格](../research/outputs/crossworktree_direction_audit_v1/bent_direction_qualification.json)全部RGB/mask哈希通过，pcb3/002、014仍近直但由header向板内折回，既有正常0991/0871向板外；其余4例主要为斜向/交叉，不能统一作同一故障。新问题限定为正常参考提取根部—自由端的有向关系；板旋转须归一，不能使用图像绝对角度、GT端点或只挑2例。下一门槛是normal-only根部提取资格，若开展检测应覆盖48bent+301正常并比较普通直线/无向角度及模板。PGPDM作者摘要已证实normal-only结构ROI先例，方法全文仍未核，不能称方向新颖。无新encoder/GPU，当前仅诊断/资格。
 
+**normal-only根部提取资格：固定配方STOP。** [运行前协议](../research/outputs/crossworktree_direction_audit_v1/normal_pin_root_protocol.json)、源码`1f89853`固定蓝色cue/Otsu最大轮廓矩形、LSD板边外向线段及4px根部合并；仅读301测试正常+12历史K4参考，零异常/GT。[CPU30.11秒结果](../research/outputs/crossworktree_direction_audit_v1/normal_pin_root_result.json)：3..6根部数量资格pcb1 8/100、pcb2 36/100、pcb3 94/101，参考分别0/4、2/4、4/4，未达各类≥90%且全部参考通过门槛。[313计数/几何与12参考叠图审核](../research/outputs/crossworktree_direction_audit_v1/normal_pin_root_audit.json)确认pcb1/2重复线边形成伪多根部；pcb3/0915只截出板右侧并误选LED引脚，数量过关也非语义正确。两关失败，不运行48bent异常评分；不调整角度/长度/聚类距离救结果。零GPU/encoder，固定提取配方停止，有向连接问题尚未准入而非已证伪。
+
+
 
 
 
