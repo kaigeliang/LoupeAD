@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正向对照与直接近邻回查（2026-11-01）：** [阅读范围及输入哈希](../research/outputs/crossworktree_direction_audit_v1/boundary_support_review.json)回核A多尺度和DPM。A有真实development收益但强对照/光照取舍已记载，不能重新包装通用融合；DPM正常/合成S0失败含坐标资格和数值约束问题，不能据此断言真实缺陷检出已失败，也不恢复旧训练。§7研究价值与baseline替换仍分别判断，历史保护合同不改。
+
+发现直接近邻[BoundarySupport v1](https://arxiv.org/html/2608.23299v1)，本轮读正文§1–6相关方法/实验，未审核附录全部实现或独立复现。其合成编辑排除实际RGB变化token，用像素保持邻域的改变上下文特征扩充正常证据；固定最终bank容量，候选按clean分数及编辑增量筛选，再做KCenter。作者同时报告pixel排序收益和部分image/category退化，并明确提出保持缺陷排序的后续问题。因此“补足缺陷邻域正常参考”及“边补足边保护缺陷”都不是可直接宣称的新空白。固定bank不等于固定正常源图或编码成本，若后续作公平对照须单列。**目前没有识别出超越该工作且被本地证据支持的新机制；不启动合成memory/adapter实验。**
+
+
 **多视角数据资格收尾（2026-11-01）：** [访问与元数据实检](../research/outputs/defect_type_diagnosis_v1/multiview_qualification.json)：Real-IAD服务器请求连接失败；本机现有凭据随后得到HTTP403/GatedRepo，明确账号不在授权列表。未代为申请、接受条款或修改权限；官方GitHub元数据目录仅`.gitkeep`。原论文§3.1–4.2支持同一实物五视角及逐图mask，却不能单凭此建立逐缺陷跨视角对应、可见性真值或缺陷前后配对。
 
 替代公开来源[MANTA作者页面](https://grainnet.github.io/MANTA)关联Figshare article27934938/version3，其API和`distribution.md`读取成功，MD5与平台元数据一致：38类各800条对象拼图，正常训练数500–731，测试异常23–100。只读取元数据，未下载约10GB图像档案。作者页数据许可CC-BY-NC-SA4.0与Figshare条目CC-BY4.0不一致，保留差异，不据较宽者宣称再分发权限。MANTA原论文§3.1–3.2描述五个裁切视角按固定顺序拼图及二值像素标注；目前未确认逐缺陷对应、标定或before/after身份。
