@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**输入拓扑资格筛查（2026-11-01）：** [近邻与视觉范围](../research/outputs/crossworktree_direction_audit_v1/topology_qualification.json)区分原图物体拓扑与异常热图拓扑。TopoTTA v1已有热图cubical persistence及测试时分类器；工业点云孔洞定位亦有2024先例。VisA `holes`是语义类型，不能直接解释为轮廓孔洞。缓存仅命中所请求异常中的cashew066，连同6正常制成小图审看：不能确认穿孔或拓扑改变。此为7图MODEL_VISUALLY_REVIEWED，非全组或3D真值。未运行新前向或检出评价，输入拓扑仍为未证实假设，不以名称差异晋级；若继续须先证明超出普通灰度/形态学的互补证据。
+
 **正常代理选型资格（2026-11-01）：** [缓存资格及尺度反例](../research/outputs/crossworktree_direction_audit_v1/selection_qualification.json)核验8064条分数、4类×3seed×12臂：逐组共享16 fit、16 cal、24 query且路径不交叉。fit已用于拟合；cal已用于定阈值；query历史暴露，不能直接宣称独立选型验证。144个臂均可经正比例改单位成为正常分数方差最小者，而排序和相应阈值判断不变，故原始正常紧致度不具选型资格。SWSA v3已直接覆盖正常支持生成合成异常来选择检测器/CLIP提示；此轮只读摘要、引言与相关工作。未计算代理相关性、未提出选择器或运行新前向；通用正常紧致度/合成选型不作为新方向晋级。继续寻找有独立机制和正常选择/校准分离方案的候选。
 
 **空间读出排重（2026-11-01）：** [旧协议/结果回核](../research/outputs/crossworktree_direction_audit_v1/spatial_readout_recheck.json)确认`multiscale_region_v1`已完整比较方窗scan、多个top-k、单尺度与固定空间置乱。clean的REGION相对HF为FP54→51、FN237→237、small hit2835→2835；不是本轮新实验。`anchor_edge_screen_v1`也已比较定锚四向邻居减中心特征与置乱、局部均值及TTA：候选AUROC0.87558对原0.90856，gridAP0.54591对0.58177，固定版已停止。故“空间连贯聚合”“方向特征差分”不重跑；不把宽泛机制描述当作未测方案。A-contrario工业区域检验和graph scan亦为已知原则，本轮只做摘要级近邻确认。
