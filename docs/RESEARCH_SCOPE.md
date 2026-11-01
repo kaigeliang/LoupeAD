@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**扩展六类逐图失败与视觉核查（2026-11-01）：** [完整逐图表](../research/outputs/crossworktree_direction_audit_v1/extended_failure_details.json)下载原36份detail并逐份匹配冻结compact `detail_sha256`，重放7212个严格大于阈值的决策，全部FP/FN与原汇总一致；正常rank计数另用排序二分核对。600异常、602正常：macaroni1/macaroni2/pcb1/pcb2/pcb3/pcb4的六配置共同FN分别15/20/17/14/20/1（合87）；AD三seed共同FN为40/41/27/34/27/14。87共同FN中62张即使事后选六配置最小正常成本仍>10%；该最小值仅是oracle诊断，不是部署选择器或阈值调整。pcb3/4各101正常，其余各100；不把重复配置观察当独立图。所有类已development。
+
+[17图视觉核查及源SHA](../research/outputs/crossworktree_direction_audit_v1/extended_failure_visual_review.json)按每类成本最高2个共同FN（pcb4仅1）加每类最多模型报警1正常固定取样；共11异常6正常，六张预览在ignored cache，原RGB/GT逐份核对已审manifest。macaroni四图是管口局部缺口，非整物数量变化；pcb1/057两外露引脚相对正常四根缺失、pcb3/050黑色元件缺失、pcb4/067右侧棕色元件缺失；pcb3/002引脚朝内跨板，pcb2/010有长金属条，另两焊盘/芯片局部变化不强判具体物理类别。这是模型视觉描述，不是新语义GT。pcb1/057、pcb3/050等GT包含本应有物体而现为背景的区域，提供了比旧边角病例更明确的缺失内容问题；**仍未证明PCA前景过滤造成漏检，也未证明反向匹配有效。**
+
+11异常中仅macaroni1两图AE保存地图有any-hit，其余所查配置均无GT命中；多数阈值地图为空，不能称为没有原始局部证据。正常对照只确认标为正常却被4或5个配置报警，未看模型地图，不把背景线/姿态外观当已确认误报原因。下一项检查应先复用保存的features/native距离，核对缺失区域是否被置零、未置零时与正常局部响应是否可分；原native导出已在keep后，不能拿零值直接当独立keep或未屏蔽距离。不会据此重启已停止reverse coverage。代码 `scripts/research/analyze_extended_failures.py CACHE COMPACT_ROOT OUTPUT.json`；仅CPU、零forward/训练/阈值拟合。两个传输tar已在原文件核验后移除，保留全部detail与图像cache。
+
+
 **首层互换响应检查（2026-11-01，固定判据未通过）：** [协议](../research/outputs/crossworktree_direction_audit_v1/stem_response_protocol.json)在读取数值前固定原8个site、5图、其余4图不可用，复用原RGB448 NPZ并核SHA；零GPU/encoder/training。D处N−D与N处D−N有相同归一化RGB能量，比较W投影输出能量比；所有site须D/N≤0.9仅为预设必要模式筛查，不构成方法门。**线性代数限制：二者是同一差值图案的移位与取反，输出差只能支持位置/相位敏感，不能识别缺陷语义偏好。**
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/stem_response_result.json)：capsules030两site比0.473/0.409、035为0.795、038为0.561/0.779、041为0.506/0.508、044为1.058；7/8较弱但1/8反向，固定必要判据未通过。D零空间能量占1.29–3.66%、N占1.20–3.19%，不支持“这些改动主要落在精确零空间”。这一比例不是缺陷信息量比例；剩余能量也不意味着下游检测成功。标量内积对照与行空间/零空间能量分解通过，CPU2.51秒；源码commit `3bb37ea`，脚本 `scripts/research/probe_stem_edit_response.py PROTOCOL GEOMETRY WEIGHTS OUTPUT`；输入、protocol/script SHA与8个能量比重算一致，远端与上一资格同根。停止用此互换配方继续解释语义主导，不调整site或门槛救结论。
