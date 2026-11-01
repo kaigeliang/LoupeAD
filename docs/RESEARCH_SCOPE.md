@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**9张高成本共同漏检视觉核查（2026-11-01）：** [逐图记录与源哈希](../research/outputs/crossworktree_direction_audit_v1/common_miss_visual_review.json)覆盖全部9图及3类各1正常。5张candle的GT在烛芯附近，4支蜡烛仍在；3张chewinggum为边角/窄边区域；capsules029为单个微小气泡标注。故missing/extra语义不能推成整物数量异常。原mask低整数值先经>0→255显示，修正初次近黑缩图后才解释，源mask未改。MODEL_VISUALLY_REVIEWED/GT辅助诊断，正常变化仅3样本不足，尚未证明统一机制。下一步需正常侧结构变异及无GT对应资格，不恢复已撤回语义标注或已停止reverse coverage；简单计数不是此组的有据方向。
+
 **共同漏检问题重排序（2026-11-01）：** [28图×6配置的正常排名诊断](../research/outputs/crossworktree_direction_audit_v1/common_miss_rank_priority.json)计算：strict score>threshold要检出某异常，所有normal score>=该异常者必同时报警；事后取六配置最小成本仅为oracle诊断，绝非选择器或阈值拟合。9/28图在最有利配置下仍需>10%本类正常报警，14/28需>=10%；candle000/031分别22%/20%，capsules029为16.7%，chewinggum032/033为16%、037为14%。cashew071最小为2%，不宜继续将其当成所有基线共同缺乏信号的代表。168个计数逐一与二分排序公式核对。数据历史暴露、图像分数非表征证明，不能据此声称人口FPR或独立确认；后续优先核查高成本失败的具体内容，不恢复已撤回语义标注或停止版本。
 
 **频率/相位方向近邻筛查（2026-11-01）：** [阅读范围及判断](../research/outputs/crossworktree_direction_audit_v1/frequency_novelty_screen.json)发现FreqPrompt-AD（2026-08-19）已用冻结VLM语义门控高频残差及局部正常原型，并明确讨论正常边缘/纹理误响应；本轮读摘要/引言及检索返回的§4.6片段，未复现。PFR机构库摘要已有相位重建抑制规则结构但依赖不同照明的暗图选择，PDF直连失败；WACV2025 Fourier蒸馏为摘要级近邻。故通用“高频+语义抑制正常纹理”不作为新方向投入实验；不等于证明全部频率研究无空间。下一候选必须具明确不同机制及简单空间滤波/直接近邻对照，不能只换模块名称。
