@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**部件缺失过滤干预完成（2026-11-01，局部恢复未成立）：** 在保留前轮输入缺失尝试后，[独立恢复协议](../research/outputs/crossworktree_direction_audit_v1/missing_support_recovery_protocol.json)冻结最多593forward/900秒/4GiB/2GiB输出，源码 `7656635`；按AGENTS既有共享GPU授权运行。恢复使用原PIL BILINEAR448、官方rotate_image/特征提取及原NN/postprocess；每份NPZ必须精确匹配历史SHA，首个差异停止，不改容差。[恢复回执](../research/outputs/crossworktree_direction_audit_v1/missing_support_recovery_receipt.json)确认593特征与51地图全部逐字节一致，43.90秒shared、峰值allocated177,872,896字节、产物974,607,486字节，零训练。原退休路径/元数据未回写；产物单独保存 `/data/disk1/home/kgliang033/runs/missing_support_v1_20261101/recovered`，GPU释放后只余原其他用户服务。恢复不是新方法成绩。
+
+随后在恢复项目根执行原CPU `probe_missing_support.py`，没有扩大其0encoder预算。[51观察结果](../research/outputs/crossworktree_direction_audit_v1/missing_support_result.json)的PCA keep逐位置等于原native正距离支持，float32 CPU NN与历史距离最大误差1.073e-6（预设2e-5内），地图和图像分数亦复现。11异常×3seed：关闭keep沿用原图像/像素阈值，报警0→5/33，但GT any-hit始终0/33；新增报警为macaroni1/000一次、pcb1/057一次、pcb3/050三次，不能称为缺陷定位恢复。两张可见整部件缺失的GT支持确实部分被keep删除：pcb1/057保留7/10 tokens，pcb3/050保留16/24；其余9张GT支持均保留。pcb4/067元件缺失但8/8支持原已保留。故屏蔽不是这批局部漏检的充分解释，也不否定它对分数有影响。
+
+六张预选正常误报图×3seed，关闭keep前后均18/18报警；该样本有选择且无可新增FP的余量，不能宣称正常代价为零或全体FPR不变。[回执复核](../research/outputs/crossworktree_direction_audit_v1/missing_support_audit.json)核对协议/源码SHA、593个旧特征hash及51条阈值决策/GT峰值关系；CPU27.52秒，不是独立模型复现。当前“保留缺失区域即可恢复定位”没有支持，不能包装为新方法，也不重启reverse coverage。剩余问题需区分背景/局部正常匹配与对象结构证据；如进一步研究，仍须额外区分信息、全正常对照及已有ObjectCore/UniVAD等近邻，不由此结果直接宣布新方向GO。原失败日志保留，当前恢复成功不追溯改写它。
+
+
 **缺失区域前景归因的输入门禁（2026-11-01）：** [零forward协议](../research/outputs/crossworktree_direction_audit_v1/missing_support_protocol.json)固定上一轮全部17图×3seed，不挑缺失图有利配置；源码 `b321fe8`、`scripts/research/probe_missing_support.py` 拟重建PCA keep与归一化NN，并比较原阈值下屏蔽前后GT支持/分数。计划正常图只6个已选FP，不能作为总体FPR；关闭keep未重新正常校准也不能当新方法成绩。原预测native字段在keep之后，未保存独立原始距离。
 
 [实际尝试](../research/outputs/crossworktree_direction_audit_v1/missing_support_attempt.json)和[原失败日志](../research/outputs/crossworktree_direction_audit_v1/missing_support_failure.log)：首张macaroni1/017的特征NPZ不存在，计算前停止，0forward/0GPU/0结果行，**没有新的前景归因结论**。先前“特征目录可用”的判断仅基于目录/源码，未证明数组存在，此处更正。账户projects/runs定名查找未找到该数组；原预测NPZ亦不存在。[2026-10-26清理回执](../research/archive/20261026-server-cleanup/receipt.json)明确获用户授权退役这些旧二进制，保留源/标量/哈希，非本次删除或未知损坏。
