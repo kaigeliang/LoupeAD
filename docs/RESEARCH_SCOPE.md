@@ -99,6 +99,28 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+
+**四角原始RGB诊断（2026-11-02）：通过后续核查门槛，尚非方法GO。** 动机是检查此前全局特征图像分类阳性是否伴随缺陷外的标签相关信息，不能用整图ViT背景token证明这一点。[冻结协议](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_protocol.json)与producer `1044fb5`：完整600异常/602正常、原五折、448 bilinear RGB，固定四个16×16角落池化的54维RGB直方图/均值/标准差，对照同维整图颜色；每类训练折标准化，ridge λ=.01、60次拟合。标签用于监督诊断，不是normal-only few-shot方法；全体仍为已暴露development。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_result.json)CPU85.96秒、零GPU：
+
+| 类别 | 四角OOF AUROC | 整图颜色OOF AUROC |
+|---|---:|---:|
+| macaroni1 | .8332 | .9584 |
+| macaroni2 | .7645 | .9309 |
+| pcb1 | .8953 | .9052 |
+| pcb2 | .8982 | .9560 |
+| pcb3 | .8133 | .8527 |
+| pcb4 | .8288 | .9814 |
+
+预设门槛是≥3类四角OOF AUROC≥.80、平均fold AUROC≥.75且四角零GT重叠；实际五类通过，macaroni2未过，不改门槛。[独立sklearn SVD重拟合审核](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_audit.json)60模型/2404预测最大差4.42e−13，1200正常成本排名与24项AUC/AP复算通过。[原RGB另法提取与内容回执](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_content_receipt.json)1202图bincount/二阶矩描述子差0；600异常mask投影到更宽20px原生角落仍零GT交叠。RGB/mask来源SHA均核对。原脚本的最近邻448 mask检查与后续原生扩大范围检查分别保留。
+
+[六张完整角落接触表的模型视觉审核](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_visual_review.json)已完成，24张固定按路径选取的全图提供上下文；角落呈绿/灰/黑纹理底材，未见明显主体部件，但有小亮点/痕迹。不把接触表观察冒充人工逐像素背景标注。PNG保留远端`runs/corner_rgb_visual_20261102`及本地ignored `cache/corner_rgb_visuals`。全部角落仅占448输入约0.51%，统计特征不含物体内部的直接空间内容。
+
+**可支持的问题：缺陷外背景外观与正常/异常标签有关联。** 尚不能断言拍摄批次、压缩、重复来源或缺陷本身的间接效应是哪一种原因；image-disjoint不是source-group-disjoint。四角分类没有定位能力，不能据此否定旧局部token AP阳性，也不能断言原AnomalyDINO或全局特征读出依赖该线索。[原始文献初筛](../research/outputs/crossworktree_direction_audit_v1/corner_rgb_prior_screen.json)仅核查摘要/引言可访问片段：WACV2024 CFA已有背景去混淆，OpenReview匿名稿已有representation/reliance区分，后者完整工业实验尚未读、发表资格未核。通用背景抑制不是新颖性结论。
+
+**下一步**先核查公开图像编码/采集元数据与重复来源资格，再冻结保持缺陷内容的干预及正常对照，验证现有检测器是否依赖相关背景；必须区分可预测相关性、模型依赖和真实收益。若不能建立独特可复验机制则换方向，不直接训练背景分类器当异常检测改进，不重启已停止普通mask/光照投影路线。持续搜索ACTIVE，CVPR方法GO未建立。
+
 **局部重叠视觉归因与照明控制入口（2026-11-01）：** [固定视觉方案](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_protocol.json)源码`67534c3`，选050及同参考43正常中局部峰最低/最高各3；[7峰原环境重放](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_receipt.json)误差均0。[视觉记录](../research/outputs/crossworktree_direction_audit_v1/local_overlap_visual_review.json)显示0569反光条带、0654反光与连接边缘差异、0804局部连接边缘主导高响应；050的峰也在焊盘附近。只支持可见贡献线索，不证明反光导致全部17正常重叠，不在这6张极端正常上拟合新公式。
 
 新检索的[M²AD原论文](https://arxiv.org/html/2505.10996v1)及[公开HF](https://huggingface.co/datasets/ChengYuQi99/M2AD)提供同试件视角/照明条件。[实际元数据资格](../research/outputs/crossworktree_direction_audit_v1/m2ad_metadata_qualification.json)：固定revision `05abc5d`、无门禁、Apache-2.0声明，下载1.10MB jsons.zip核查998试件×120配置=119,760图；按(class,Good/NG,object_name)无train/test交叉、无重复配置。与论文999/119,880相差一试件，原因未明，不能静默补齐。9,080张来自缺陷试件但image_anomaly=0，需区分物体缺陷与该视图可见性。[有界实图回执](../research/outputs/crossworktree_direction_audit_v1/m2ad_content_receipt.json)实际读取29,843,997字节；Motor/Dice/Holder目录与元数据逐路径一致，因此论文计数差尚不能归因于这三个压缩包漏列元数据。[像素资格检查](../research/outputs/crossworktree_direction_audit_v1/m2ad_pixel_qualification.json)核对20张1024×1024 RGB和1张共用mask的SHA、解码及尺寸；固定正常000/异常bending_1_036、view000的十种照明可见反光变化，无明显大幅姿态变化，但未证实像素级配准。十个mask路径实际指向同一文件，且mask含灰度边缘，不能称十份独立标注一致；评估二值化需核对官方实现。当前仅BOUNDED_CONTENT_QUALIFIED_NOT_METHOD_GO，同试件多照明不是缺陷前后配对。下一步核查官方mask语义及照明不变性先例，再冻结正常数据控制，不用这两个已查看试件做独立确认；VisA主任务不变。
@@ -300,7 +322,7 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 作者还明确描述按类别设置面积过滤、重复相似对象/分割粒度限制。GitHub连接器精确仓库查询`"SAM-LAD" anomaly`无结果，论文页面未定位到作者仓库；不据此断言永久无代码，也未联系作者。当前无法把假定的最终mask裁剪当作作者实现来跑。故不以“没有query对象mask就必然漏检”为改进动机；它在本地AD之外尚未成立。原两例缺失位置匹配普通外观的观察保持，未重跑SAM或基线，零GPU/encoder，持续目标ACTIVE。
 
-下一轮需从实际可复核的错误与实现出发筛选不同机制；若继续研究缺失定位，必须先明确完整图上的评分支持、reference/query坐标以及缺失对象的处理，不能以未证实的比较器缺陷制造新颖性。当前未找到可晋级方法。
+SAM-LAD该项核查到此收尾；若未来研究缺失定位，仍须明确完整图评分支持、reference/query坐标及缺失对象处理，不能以未证实的比较器缺陷制造新颖性。当前活跃核查见本节顶部四角RGB诊断。
 
 **实际匹配视觉复核（2026-11-02）：缺失区域可呈正常外观，不能用GT覆盖率代替缺陷材质证据。** 渲染源码`5cfb825`先冻结选择规则：每类持续FN取GT token覆盖率最高者（clip[0,1]、round5后路径并列）；正常取全类raw距离最高token。183持续FN中85张至少有token覆盖≥.5，六类9/10/11/21/21/13；不是独立样本新确认，也非检测方法。[渲染回执](../research/outputs/crossworktree_direction_audit_v1/signed_match_visual_receipt.json)记录12个实际query/ref/旋转/token索引与RGB SHA。原448bilinear及cv2旋转重放，红框14×14，84px近邻显示并保留全图；crop外黑色是显示padding，不是模型输入。
 
@@ -308,7 +330,7 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 六个normal高raw响应分别在物体间隙、图像背景边缘、板外暗痕、板外暗痕、元件间隙/边界、板缘。历史seed17图像误报仅pcb1/0694、pcb2/0011、pcb4/0957三例，其余三例图像未报警但阈值地图非空；六异常则均图像漏检且阈值图空。normal极端值大于选中GT值是选择条件相关的描述，不是FPR改善或分离证明；不能把全部normal样本称真实图像误报。原PCA关闭、背景过滤、模板配准等负结果保持，不据这几张图重启普通mask路线。
 
-[原始SAM-LAD v1](https://arxiv.org/html/2406.00625v1)，2024-06-02，本轮实际读摘要/引言及§III-E/F：已有query/ref对象mask、对象匹配以及matched/unmatched query对象计分，通用缺失部件/对象匹配不是新空白。当前待核查的是候选区域是否能覆盖已经消失的部件位置，以及其对普通背景误报的代价；仅凭本文公式与我们的AD图不能断言SAM-LAD有该缺陷。未运行SAM/作者算法，无方法GO。下一步先做实现与mask-support资格检查，发现有区别且可验证的机制才立方案。六张PNG在远端`runs/signed_matches_visual_20261102`与本地ignored `cache/signed_matching_visuals`保留，哈希在review中，原数据/报告不改。
+[原始SAM-LAD v1](https://arxiv.org/html/2406.00625v1)，2024-06-02，本轮实际读摘要/引言及§III-E/F：已有query/ref对象mask、对象匹配以及matched/unmatched query对象计分，通用缺失部件/对象匹配不是新空白。当前待核查的是候选区域是否能覆盖已经消失的部件位置，以及其对普通背景误报的代价；仅凭本文公式与我们的AD图不能断言SAM-LAD有该缺陷。未运行SAM/作者算法，无方法GO。后续v4评分支持核查见上方，未成立mask外必零分推断。六张PNG在远端`runs/signed_matches_visual_20261102`与本地ignored `cache/signed_matching_visuals`保留，哈希在review中，原数据/报告不改。
 
 **有符号最近邻残差四臂完成（2026-11-02）：FIXED_RECIPE_STOP。** 原协议`4a5a696`、初始实现`20430d3`先于运行。首轮GPU GEMM在第12图macaroni1/Normal/0484的等价检查失败，11份数组与原日志保留；未拟合、不是科学负结果。[CPU诊断](../research/outputs/crossworktree_direction_audit_v1/signed_residual_numerical_audit.json)/[单图GPU诊断](../research/outputs/crossworktree_direction_audit_v1/signed_residual_gpu_numerical_audit.json)定位为选中点积GPU与float64差1.0143e-6，使范数等价误差2.0713e-6略超固定2e-6；TF32关闭，非数据缺失。先冻结[数值恢复补充](../research/outputs/crossworktree_direction_audit_v1/signed_residual_recovery_protocol.json)`97d74f2`：最近邻argmax不变，仅对选中q/v以float32逐元素乘加重算cosine；不放宽容差、训练或晋级门槛，单独新输出目录，原源码/产物不改。
 
