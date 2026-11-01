@@ -135,6 +135,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **bent模板连续空间证据：局部阳性，完整资格未过。** [协议](../research/outputs/crossworktree_direction_audit_v1/bent_spatial_protocol.json)/源码`2d2338e`预先固定48single-bent+301正常、历史参考与ECC、同参考正常ROI传输、≥10正常/面积保留≥95%，同面积224px移位、全局max与原top1%对照。[CPU18.50秒结果](../research/outputs/crossworktree_direction_audit_v1/bent_spatial_result.json)349maps/361RGB，原图像score误差0。46完整病例中正常重叠≤10%：局部38、移位15、全局max24、原总分19，均用相同匹配正常分母；不能与此前全部正常的17/48混用。5完整共同难例局部4通过；pcb3/002与014局部0/43，原总分12/43、11/43，证明原RGB模板已有位置条件下的连续区分证据。pcb1/000、001仅6同参考正常，不足10；完整48关失败，不能删除2例后改称PASS。[184排名/资格/哈希核验](../research/outputs/crossworktree_direction_audit_v1/bent_spatial_audit.json)误差0。保留局部阳性与资格不足；不据no-alert继续推断必须新有向特征。GT-free区域选取仍未解决，旧missing expected-location诊断及空间方法排重保留，无新方法或创新GO。
 
+**bent交换ROI特异性核查：对照资格不足。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/bent_crossed_roi_protocol.json)/源码`c1ec5bf`：48例不同病例且同参考的全部有序对，donorGT经原warp传到target，比较其峰值与donorROI原正常峰值；面积保留≥95%、相对targetGT面积0.8–1.25、IoU≤0.1。预设每target≥5合格donor且≥20完整target。[CPU19.39秒结果](../research/outputs/crossworktree_direction_audit_v1/bent_crossed_roi_result.json)326对中324基础有效、51严格合格，0完整target；不能将0胜出解释为零效应。原349分数和逐行回放一致。[324排名/条件/哈希另法审核](../research/outputs/crossworktree_direction_audit_v1/bent_crossed_roi_audit.json)误差0；保留缺陷局部阳性、不给空间特异性新结论，不放宽donor条件。已读2026-08-15 paired/crossed评价原文§3.5/5.2，该思想不新且非因果检验；PaDiM位置分布建模及本地candle空间z/多尺度扫描也已有，不能将换成PCB模板直接包装成新方法。当前不启动空间校准训练，下一机制尚未确定。
+
+
 
 
 
