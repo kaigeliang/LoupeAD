@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**对齐先例及真实边缘缺陷保护边界（2026-11-02）。** [核查记录](../research/outputs/synthetic_utility_screen_v1/alignment_prior_and_protection.json)补读IJCAI2025官方自动提取正文§3.1–3.3/4.2：双分支图像/掩码去噪与对齐正则、生成反馈辅助分割已存在；其训练用真实图像mask，区别于当前black-box合成后处理，但设定差异不自动构成创新。公式未解码、PDF仍未取得、未审图表或复现。另按字典序取真实zipper/fabric_border/000，图像与GT SHA均匹配课程manifest；已视觉确认两侧轮廓的布料破损被GT标注。因此不能仅按边界位置统一删除监督。此为保护反例，不是实际配准抹除率，也不是之前配对白边异或规则的误删实测。下一步需区分全局共同位移与局部破损并设正常变换控制；零训练，无研究GO。
+
 **生成附带边界变化的定量证据（2026-11-02，单例development）。** 先冻结`17bfe19`固定RGB各通道>240、逐行左右边界连通白区，source仅bilinear到生成尺寸。[zipper结果](../research/outputs/synthetic_utility_screen_v1/zipper_border_result.json)：发布mask45809像素，其中27411（59.84%）位于源/生成白边异或区域；中央半高同类重叠14143/29179。[另法行跨度复算](../research/outputs/synthetic_utility_screen_v1/zipper_border_audit.json)相同。此为边界代理，不是缺陷GT，不证明变化无害、不估计全库比例或下游监督损伤。
 
 [作者代码范围核查](../research/outputs/synthetic_utility_screen_v1/change_producer_scope.json)固定`b27ae7b`：G-DINO/shared helper作同位置归一化特征差、空间均值消除、范数及minmax；已读路径未见几何warp，未穷尽postprocessing/依赖，更非发布流程复现。IJCAI2025图像—掩码对齐工作官方索引已描述对齐正则/去噪loss对应性，但全文下载失败；不将普通配准或掩码对齐包装为新颖性。零训练/encoder；仍需缺陷保护与独立可辨识信号，持续目标ACTIVE。
