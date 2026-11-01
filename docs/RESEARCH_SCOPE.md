@@ -133,6 +133,9 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 **normal-only根部提取资格：固定配方STOP。** [运行前协议](../research/outputs/crossworktree_direction_audit_v1/normal_pin_root_protocol.json)、源码`1f89853`固定蓝色cue/Otsu最大轮廓矩形、LSD板边外向线段及4px根部合并；仅读301测试正常+12历史K4参考，零异常/GT。[CPU30.11秒结果](../research/outputs/crossworktree_direction_audit_v1/normal_pin_root_result.json)：3..6根部数量资格pcb1 8/100、pcb2 36/100、pcb3 94/101，参考分别0/4、2/4、4/4，未达各类≥90%且全部参考通过门槛。[313计数/几何与12参考叠图审核](../research/outputs/crossworktree_direction_audit_v1/normal_pin_root_audit.json)确认pcb1/2重复线边形成伪多根部；pcb3/0915只截出板右侧并误选LED引脚，数量过关也非语义正确。两关失败，不运行48bent异常评分；不调整角度/长度/聚类距离救结果。零GPU/encoder，固定提取配方停止，有向连接问题尚未准入而非已证伪。
 
+**bent模板连续空间证据：局部阳性，完整资格未过。** [协议](../research/outputs/crossworktree_direction_audit_v1/bent_spatial_protocol.json)/源码`2d2338e`预先固定48single-bent+301正常、历史参考与ECC、同参考正常ROI传输、≥10正常/面积保留≥95%，同面积224px移位、全局max与原top1%对照。[CPU18.50秒结果](../research/outputs/crossworktree_direction_audit_v1/bent_spatial_result.json)349maps/361RGB，原图像score误差0。46完整病例中正常重叠≤10%：局部38、移位15、全局max24、原总分19，均用相同匹配正常分母；不能与此前全部正常的17/48混用。5完整共同难例局部4通过；pcb3/002与014局部0/43，原总分12/43、11/43，证明原RGB模板已有位置条件下的连续区分证据。pcb1/000、001仅6同参考正常，不足10；完整48关失败，不能删除2例后改称PASS。[184排名/资格/哈希核验](../research/outputs/crossworktree_direction_audit_v1/bent_spatial_audit.json)误差0。保留局部阳性与资格不足；不据no-alert继续推断必须新有向特征。GT-free区域选取仍未解决，旧missing expected-location诊断及空间方法排重保留，无新方法或创新GO。
+
+
 
 
 
