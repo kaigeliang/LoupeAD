@@ -99,6 +99,15 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**下一候选：报警依据与缺陷定位的一致性（2026-11-01，问题有支持，方法未验证）。** 本轮从保存的六配置逐图预测与原生组件表按configuration/image连接，保留原image/pixel阈值。[完整六类及逐类结果](../research/outputs/crossworktree_direction_audit_v1/alarm_localization_gap_screen.json)记录输入SHA：每配置600异常、360正常。AD-K4 seeds17/29/43的TP为518/451/493，其中47/52/60张没有任何GT组件被阈值地图命中；FP为24/23/25。AE为274 TP中130张无命中、17 FP；AC为382 TP中38张无命中、20 FP。这个差距支持研究问题，但不是背景因果证明：像素阈值、地图聚合和不完整定位均可能解释；不把GT命中当部署输入，全部仍是development。
+
+`OUR_HYPOTHESIS / UNVERIFIED`：用预测区域的正常替换响应检验报警依据，能否提供超出原始分数、普通遮挡敏感度的真实/正常热点区分信号。新范围是query RGB干预及image/pixel证据一致性，不重启reference-token删除、成对正常源身份或已停止空间z配方。**修复并非创新**：[AR-Pro v1摘要](https://arxiv.org/abs/2410.24178)已有VisA/MVTec反事实修复与形式性质；[Reimagining Anomalies v2摘要](https://arxiv.org/abs/2402.14469)已有多个正常反事实解释。本轮仅核验两篇摘要，尚未全文/代码排重，不能宣布新颖或直接启动完整实验。
+
+下一资格顺序：先审读上述方法/评价，判断固定正常供体、无检测分数优化的干预及等面积负对照是否仍有明确未覆盖问题；再检查公开数据的正常替换能否保持区域外像素不变，并在正常图上估计接缝/重采样自身影响。预测区域、供体、面积、次数和评分方向必须在异常结果读取前冻结；必要对照为不编辑、等面积移位区域、普通遮挡、同流程正常图。只观察修复后分数下降不足以通过；若正常热点同样下降、简单敏感度等效、或操作伪影无法分离，停止。尚未冻结数值效果门槛、运行预算或实施新forward，不称执行协议完成。此阶段选择的是待反证问题，不是CVPR方法GO；后续仍须无GT规则、image/pixel共同验证及未暴露数据确认。
+
+**前轮停止结论补核。** [保存分数的200项逐一剔除校准样本诊断](../research/outputs/crossworktree_direction_audit_v1/spatial_null_threshold_diagnosis.json)中，spatial-z的TP范围仅10–17/18–18，不能由删除一个极端正常图恢复到raw-top1的87–88/94–94；各方法误报不同。这只是阈值敏感性诊断，未实际删除正常图、未改正式阈值；不支持扫描SD下限或恢复旧配方。
+
+
 **无GT逐位置简单对照（2026-11-01）：** [固定协议](../research/outputs/crossworktree_direction_audit_v1/spatial_null_protocol.json)按100正常SHA分50fit/25cal/25eval，100异常eval，2seed共享原图；仅CPU复用K4距离。逐位置mean/sampleSD（floor1e-6）后全图max是已知简单控制，不冒称新方法。[结果与复算](../research/outputs/crossworktree_direction_audit_v1/spatial_null_result.json)：s17/s43 spatial-z AUROC0.9096/0.8944、TP10/18、FP0/1；raw-top1 AUROC0.9468/0.93、TP87/94、FP3/5；空间错配z AUROC0.712/0.7692。原正常最大值校准无改动；z校准阈值8982/5974，胜出坐标[439,316]/[328,7]的fitSD约1.23e-6/1e-6，说明近零方差区域主导本配方校准。补充只读诊断重放未调参数，8组AUROC/计数及阈值算术核对。固定配方停止；GT辅助分离尚未转成有效无GT检测，不能仅凭正向oracle结果晋级，也不能泛化为全部空间条件化无效。旧regional-normal-scale实为capsules两区域，与本次固定坐标简单控制范围不同。
 
 **同面积同坐标正常对照（2026-11-01）：** [冻结诊断](../research/outputs/crossworktree_direction_audit_v1/matched_area_protocol.json)用现有逐参考距离重绘同一448地图，对5张candle×2seed×8参考比较GT区域峰值与100正常图相同像素集合峰值。[结果](../research/outputs/crossworktree_direction_audit_v1/matched_area_result.json)：037两个seed前4参考的同区域normal cost均0%，而whole-map为95%–100%；031为4%–14%/8%–22%（前4），039仍16%–50%/17%–34%。既有whole cost逐项对齐通过，matched区域未另实现独立重建。此反事实诊断明确限制前轮解释：整图对局部的高代价不能证明局部距离不可分。GT区域选择有oracle优势，同坐标不等于语义配准，100normal重复seed不扩样，0/100不保证总体零风险。下一最小验证需无GT空间区域与整图多重比较校准，且先核既有regional-normal-scale/PaDiM类近邻；不能把此次GT辅助可分性称方法或新颖性GO。
