@@ -1,5 +1,6 @@
 # 实验结果索引
 
+- 一次性准入终审：[关闭结论](crossworktree_direction_audit_v1/FACTORIAL_ADMISSION.md)。标签交叉存在，机制控制及CVPR差异性未建立；无训练、不自动续题。
 - 研究收敛首读：[已有证据、失败原因与唯一候选](crossworktree_direction_audit_v1/RESEARCH_RESET.md)。有界资格门，尚无CVPR GO。
 - 同族迁移定向核查：[结论与证据](crossworktree_direction_audit_v1/SAME_FAMILY_CLOSEOUT.md)。共同困难例4/47联合命中，类型混杂未排除，不晋级CVPR方法方向。
 - 同族异类等预算迁移：[结果与复核](crossworktree_direction_audit_v1/same_family_transfer_audit.json)。诊断阳性6/6，非新方法GO；原停止路线保持。

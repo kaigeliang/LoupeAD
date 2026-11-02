@@ -1,0 +1,332 @@
+{
+  "status": "CLOSE_CURRENT_CANDIDATE_NO_TRAINING",
+  "input_sha256": {
+    "research/course/mvtec_ad_v1/manifest.json": "d4c22a566b3eb1a77a1ebb112138807f1d5186ca82a39b113de6fe45749d8929",
+    "research/outputs/defect_type_diagnosis_v1/image_join.json": "7519298939faccd5ca025d81339d6e93f230790ae66e136aafc8cb5309cf355a",
+    "research/outputs/crossworktree_direction_audit_v1/extended_defect_type_join.json": "55cdb35f856750eb2a92a72d6bcfae469755e68c1b97d86c1c3d7ca69eee9939"
+  },
+  "label_rectangles": {
+    "mvtec": [
+      {
+        "products": [
+          "capsule",
+          "pill"
+        ],
+        "types": [
+          "crack",
+          "scratch"
+        ],
+        "counts": [
+          23,
+          23,
+          26,
+          24
+        ]
+      },
+      {
+        "products": [
+          "metal_nut",
+          "pill"
+        ],
+        "types": [
+          "color",
+          "scratch"
+        ],
+        "counts": [
+          22,
+          23,
+          25,
+          24
+        ]
+      }
+    ],
+    "visa": [
+      {
+        "products": [
+          "cashew",
+          "fryum"
+        ],
+        "types": [
+          "broken",
+          "spot"
+        ],
+        "counts": [
+          20,
+          21,
+          28,
+          33
+        ]
+      },
+      {
+        "products": [
+          "macaroni1",
+          "macaroni2"
+        ],
+        "types": [
+          "chip",
+          "spot"
+        ],
+        "counts": [
+          21,
+          37,
+          21,
+          35
+        ]
+      }
+    ]
+  },
+  "mvtec_area_diagnostic": [
+    {
+      "products": [
+        "capsule",
+        "pill"
+      ],
+      "type": "crack",
+      "common_range": [
+        0.0018828125,
+        0.0198046875
+      ],
+      "retained_counts": {
+        "capsule": 17,
+        "pill": 26
+      },
+      "medians": {
+        "capsule": 0.003043,
+        "pill": 0.00670703125
+      }
+    },
+    {
+      "products": [
+        "capsule",
+        "pill"
+      ],
+      "type": "scratch",
+      "common_range": [
+        0.0033296875,
+        0.015261
+      ],
+      "retained_counts": {
+        "capsule": 20,
+        "pill": 14
+      },
+      "medians": {
+        "capsule": 0.00635,
+        "pill": 0.01166015625
+      }
+    },
+    {
+      "products": [
+        "metal_nut",
+        "pill"
+      ],
+      "type": "color",
+      "common_range": [
+        0.004357142857142857,
+        0.007359375
+      ],
+      "retained_counts": {
+        "metal_nut": 4,
+        "pill": 7
+      },
+      "medians": {
+        "metal_nut": 0.02090204081632653,
+        "pill": 0.001734375
+      }
+    },
+    {
+      "products": [
+        "metal_nut",
+        "pill"
+      ],
+      "type": "scratch",
+      "common_range": [
+        0.018983673469387754,
+        0.096353125
+      ],
+      "retained_counts": {
+        "metal_nut": 20,
+        "pill": 9
+      },
+      "medians": {
+        "metal_nut": 0.05536530612244898,
+        "pill": 0.01166015625
+      }
+    }
+  ],
+  "visual_records": [
+    {
+      "image": "capsule/test/crack/000.png",
+      "sha256": "6462a533da731a19e4df05fc1815719b94603aee341a2ac620add75ec2334ef4",
+      "mask_sha256": "650a3bca9dda64b435441238a0d0fd6e4db4ec3cd74f25a5c152e6a2333beb2d",
+      "crop_box": [
+        674,
+        561,
+        927,
+        664
+      ]
+    },
+    {
+      "image": "capsule/test/crack/001.png",
+      "sha256": "dd07c258e465acf0dc3770da851f3671fb4721df60bc460e053a95b9b21acccb",
+      "mask_sha256": "23c7bacb513324ce3700635657f209d2ab8809a530bc2d00e2607ce6bc8fbe32",
+      "crop_box": [
+        50,
+        418,
+        552,
+        651
+      ]
+    },
+    {
+      "image": "capsule/test/scratch/000.png",
+      "sha256": "f2affe78c2d06202819520c1d74a13cd4ff2467d5c6eaa52f073c2b0644f449f",
+      "mask_sha256": "59d5cfde64cf7de7bc7a6123daadc9827153bad3f0af7c6408d2fd71b70ebf42",
+      "crop_box": [
+        562,
+        358,
+        877,
+        533
+      ]
+    },
+    {
+      "image": "capsule/test/scratch/001.png",
+      "sha256": "873e3d60c26ebf78d3da28ebeaf98cdeb9e9cd54e9e417123cd42ada9dfda00a",
+      "mask_sha256": "5ae09290751369ee1051632d65805568d314cb0a08ccff2029e4e0916e40d6df",
+      "crop_box": [
+        549,
+        513,
+        857,
+        634
+      ]
+    },
+    {
+      "image": "pill/test/crack/000.png",
+      "sha256": "6b28d1c24c0e50453e7c55a6c6f62bf10e6364c4adeabc584e3e9804622c16eb",
+      "mask_sha256": "4ebc84d264763997ad40a3fc72f820dba8b7476f63058d7041e92f45bdd6cc96",
+      "crop_box": [
+        401,
+        123,
+        658,
+        275
+      ]
+    },
+    {
+      "image": "pill/test/crack/001.png",
+      "sha256": "494c837e45293c4f3ddc864dbb8dfc639db3c4f5a49ec18aa1e28cafc421ea3e",
+      "mask_sha256": "b8010d6e9c80ed31ea59dcfb0b5262f269b89381c74e0fde8b18280bd72e3340",
+      "crop_box": [
+        122,
+        145,
+        307,
+        288
+      ]
+    },
+    {
+      "image": "pill/test/scratch/000.png",
+      "sha256": "e1e5e72e0b032c96ee1c012f385e9cb78f04a63b636a24dc597f954d840c2c35",
+      "mask_sha256": "f4660620e938e218901b74242228ac9f95503d63e2a2e08957552751ffab1f51",
+      "crop_box": [
+        447,
+        414,
+        643,
+        581
+      ]
+    },
+    {
+      "image": "pill/test/scratch/001.png",
+      "sha256": "982b8cc0d5fdba71524cae3d4f1e27f1550cadc082f2f312829f3826bca06235",
+      "mask_sha256": "40090bb72f1d38f43013c203d4080d1ac751b8da2db9f199047a3b074975aeda",
+      "crop_box": [
+        483,
+        417,
+        614,
+        566
+      ]
+    },
+    {
+      "image": "pill/test/color/000.png",
+      "sha256": "d3f975073a5fde118e8848e495370c32c714f58870127537e74bb8b9a32ef74c",
+      "mask_sha256": "4b987232ba22f83865db68b82ca9b484fe62eabfaca0d7fab9159d913160c277",
+      "crop_box": [
+        537,
+        378,
+        641,
+        483
+      ]
+    },
+    {
+      "image": "pill/test/color/001.png",
+      "sha256": "4a1dbaee70c8e0e2bc32943def4697002919c4bcfe37e0013f85bf93dfcb9bc9",
+      "mask_sha256": "719c7b229fe8a16a1e82a192711b16294b79ef3907b205f9d8102d8cbf6e6d6c",
+      "crop_box": [
+        494,
+        307,
+        700,
+        491
+      ]
+    },
+    {
+      "image": "metal_nut/test/scratch/000.png",
+      "sha256": "1e5637c3409d05709eae62c7254f38900afa296902b1626e5902a5a2a4095f3d",
+      "mask_sha256": "627a9f61b8f7d4ed7edfb5379be7a8fc31329f0e53b59960fcb1e0179e7b2376",
+      "crop_box": [
+        304,
+        368,
+        555,
+        588
+      ]
+    },
+    {
+      "image": "metal_nut/test/scratch/001.png",
+      "sha256": "9d0fb31fac7ab42ddce02f5d1fd27940b04dfb10e28a1ab76c7ce010ba7bd772",
+      "mask_sha256": "4c04756e8a91fdf5528a836f26709eecef0d88ac45ae67d3bce0fcf912634924",
+      "crop_box": [
+        283,
+        297,
+        650,
+        665
+      ]
+    },
+    {
+      "image": "metal_nut/test/color/000.png",
+      "sha256": "0baf957a972988323713a48fdf85c5e93cd3f21ac3d829095c13f703e6aed14b",
+      "mask_sha256": "50b93801a92d4fbc526ddc9f8ef88ec329fe448b0cb61f245d4a82fa1775d2a5",
+      "crop_box": [
+        357,
+        137,
+        509,
+        259
+      ]
+    },
+    {
+      "image": "metal_nut/test/color/001.png",
+      "sha256": "cc71de463f69646b944cf0d1eda8a878a876fdcc060dc726f26e78180aa7bedb",
+      "mask_sha256": "ab5eb32ea644f7c5b21f30d9e156ea5fcc72aca307e248c726dfabb4594e37f2",
+      "crop_box": [
+        422,
+        176,
+        640,
+        328
+      ]
+    }
+  ],
+  "panel_sha256": "f80a8c2724350b302ddca51e2b9473fd9e787a3f128583e4da3aa459d8979258",
+  "visual_review": "MODEL_VISUALLY_REVIEWED: 14 lexicographically first examples, RGB and GT-bbox crop. Capsule cracks include shell breakage, pill cracks are edge notches; scratches range from thin lines to broad metal abrasion; color spots differ. Illustrative, not full morphology equivalence assessment.",
+  "data_verdict": "Label-level crossings feasible; mechanism and normal-appearance controls NOT_ESTABLISHED. No inference of impossibility for all public data.",
+  "area_limit": "Posthoc diagnostic, not a new frozen rejection threshold; fraction of image area is not object-relative physical severity. Does not enumerate all possible mixtures or synonyms.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2203.14506",
+      "read_scope": "Sections4.2-4.4, Appendix A.2 and C.3 text/Table9",
+      "finding": "DRA separates known/unseen anomaly tests and evaluates cross-domain transfer with normal-target adaptation. Not the proposed fully crossed design."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.02905v1",
+      "read_scope": "Sections4.1.1-4.1.2, Appendix A.1-A.2 text",
+      "finding": "InsA splits defect classes within four datasets and tests three separate domains. Uses labeled defect exemplars and removes normal images; not normal-reference FPR evaluation."
+    }
+  ],
+  "novelty_verdict": "Adjacent questions established; exact equivalence not demonstrated, and novelty not established by absence of a matching paper in this bounded review.",
+  "decision": "Close this candidate under the agreed admission gate; preserve diagnostic findings, do not train, relabel, expand budget or start another direction.",
+  "new_training_runs": 0,
+  "new_encoder_forwards": 0
+}
