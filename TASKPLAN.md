@@ -1,5 +1,7 @@
 # 当前状态与待办
 
+2026-11-02 MPDD访问根因已更正：之前urllib未保留分享重定向Cookie，导致403；使用CookieJar后Mac/服务器均匿名200并列出六类。作者链接可用，访问阻塞解除；全量数据资格与独立确认仍待执行。见[访问诊断](research/outputs/modern_confirmation_v1/access_diagnosis.json)，历史失败回执保留。
+
 2026-11-02 现代对照已按冻结协议实际执行：22组配对、390份现代类配置detail核验；AD主检验3seed与18次检验均双标准净改善，AC几何对照any-hit+12/>50%−40。已将反证写进研究稿；独立MPDD确认因作者链接两端403且无合格副本而未运行，非实验负结果。首读[现代对照与确认入口](research/outputs/modern_confirmation_v1/README.md)。用户已授权必要实验；数据门未过，不启动无效GPU任务。
 
 2026-11-02 缓存补证与英文研究稿完成：600原GT哈希/7200组件记录核验；61/75丢失命中可解析身份且非单像素。MVTec15类1725图1888原区域的既有配准对照复算，always-output any-hit净+11而>50%覆盖净−5；另一家族案例，非JOINT独立确认。首读[报告入口](report/README.md)及8页研究稿；E1/E2/E3均有进展但未全部通过。只读CPU/旧缓存，无训练或新推理，旧STOP保留。

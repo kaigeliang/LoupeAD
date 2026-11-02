@@ -36,3 +36,6 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 
 
 现代检测器补证已按预先冻结协议执行，见[唯一实验入口](../research/outputs/modern_confirmation_v1/README.md)。AD参考数增长全部预定对照均双标准净改善，AC几何对照有符号反转；支持与反证均进入正文。MPDD独立确认因作者下载403及无合格副本，保持NOT_RUN。用户已授权必要新实验，当前阻塞是数据资格，不是未获实验许可。
+
+
+MPDD访问更新：403已查明为我们的urllib客户端未保留重定向Cookie；加CookieJar后匿名目录可读，两端复现。不是已证实的作者链接失效。见[诊断回执](../research/outputs/modern_confirmation_v1/access_diagnosis.json)；访问已恢复，独立确认仍需完成全量数据资格。

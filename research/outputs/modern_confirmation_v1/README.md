@@ -1,6 +1,6 @@
 # 现代检测器对照与独立确认 v1
 
-状态：**MODERN_MATRIX_COMPLETE_VERIFIED / INDEPENDENT_CONFIRMATION_BLOCKED_DATA_ACCESS**。协议冻结commit `c6062ae`，随后实际执行22组完整配对；零新模型forward、零训练。没有用缺少独立数据的事实把旧数据重标为holdout。
+状态：**MODERN_MATRIX_COMPLETE_VERIFIED / ACCESS_RECOVERED_DATA_QUALIFICATION_PENDING**。协议冻结commit `c6062ae`，随后实际执行22组完整配对；零新模型forward、零训练。没有用缺少独立数据的事实把旧数据重标为holdout。
 
 ## 冻结与复现
 
@@ -27,3 +27,12 @@ AC几何对照always-output any-hit净+12、>50%净−40；gated净−16/−47�
 ## 写作
 
 现代支持与反证均进入[英文研究稿](../../../report/analysis.tex)的现代对照节，完整22行矩阵入附录。独立确认未完成写入正文。当前支持“操作依赖的异质性”，不支持“现代检测器普遍符号反转”或“独立确认已通过”。
+
+
+## 403根因更正（同日后续核查）
+
+[请求对照回执](access_diagnosis.json)推翻了“需换作者链接才能继续”的阻塞判断：Python默认urllib没有CookieJar，分享链接302后丢失匿名授权Cookie，onedrive.aspx返回403；仅换浏览器UA会转微软登录；**保留Cookie后，两种UA都返回200 OneDrive**。Mac与kliang-server复现一致，页面标记anonymous guest，REST接口已经列出全部六类。无需登录、账号、修改权限或改VPN。此前`data_access.json`保留为历史失败记录，不删改。
+
+最小修复：`urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))`，后续分享解析、目录查询与文件下载使用同一个opener/session。当前访问阻塞解除；全量数据获取、hash/split资格与正式推理仍未完成。不能继续将此次403归因于作者或链接失效。
+
+已在服务器读取`bracket_black/train/good/000.png`的64字节并确认PNG签名；原目录列出289文件。可复用修复客户端为`scripts/research/mpdd_source.py`（`--probe-normal`只读正常样本头，不解码图像或GT）。直接文件URL一次超时，REST文件端点成功；不将单次超时再误判为权限故障。
