@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**压缩证据候选的最小数据核查（2026-11-02）。** [JPEG头信息回执](../research/outputs/crossworktree_direction_audit_v1/jpeg_header_qualification.json)记录服务器当前 visa12/raw 中实际可枚举的 macaroni1/2、pcb1/2/3/4 六类6616图，PIL只读头、不解码像素、不运行模型；逐路径唯一，全部使用同一非空quantization-table SHA，正常/异常一致，各类内部尺寸亦一致。因此“这批图正常/异常量化表差异驱动误报”没有数据支持。不是全部VisA十二类审计，不认证该目录为原始官方划分，不排除像素重复、早期重压缩或内容相关空间伪影；不能据头信息说压缩完全无影响。完整逐图头信息保存在cache及服务器回执，摘要绑定其SHA，原图未修改。
+
+[原始出版页 MVTec-C / Robustness benchmark for unsupervised anomaly detection models](https://just.ustc.edu.cn/cn/article/doi/10.52396/JUSTC-2022-0165?viewType=HTML)摘要明确已有常见降质鲁棒性评估和用于减小降质特征偏移的FAM。此次仅摘要阅读，未复现。与已有frequency_novelty_screen的频域语义门控先例合看，通用加噪/重压缩扫描或频率分支不构成当前新方法；未建立本地真实FP/FN与伪影关联，故不启动训练/前向。该局部候选 NOT_QUALIFIED，总目标 ACTIVE；下一项须来自尚未解释的真实错误及新增信息，不继续纯输出融合。
+
 **现有三读出的互补性筛查（2026-11-02；固定输出CPU诊断）。** [逐目标回执](../research/outputs/crossworktree_direction_audit_v1/dapo_fixed_readout_union_audit.json)绑定原评价文件SHA，689个可见类型目标身份一致；三臂各类别命中与上一预算回执18项全部一致，逐目标OR核验通过。固定共同正常阈值的三读出OR相对raw仅救回10个目标（450→460），正常误报36→52；89张多类型可见图全部类型命中51→52。这个OR仅表示三组固定二值决策的互补性，**不是所有连续分数融合或学习方法的性能上界**。
 
 进一步用每臂正常图跨类型最大分数的经验rank统一量纲，取三臂最大rank分数，再按每类正常样本的10%预算阈值化（公式与严格比较见回执），得到443个目标命中、33/360正常误报；相对raw救4丢11，多类型全部命中48/89。因并列分数未用满预算，不能声称这是与raw的36误报完全等成本比较，不能推断raw支配该点，也不通过随机拆并列或扫阈值追平。所有正常样本仍同时定义和评估rank，只是development诊断；GT仅用于事后对应类型峰值评价。没有新的融合支持，三臂原STOP保持；零模型前向。下一候选需要新增可迁移信息而非仅重排这三组已有响应。
