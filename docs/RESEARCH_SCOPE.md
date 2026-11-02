@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**ResAD++ flow 调度检查（2026-11-02）。** [CPU回执](../research/outputs/crossworktree_direction_audit_v1/resad_flow_dispatch_audit.json)从固定0afc30e源码抽取未改动train函数，用可微dummy decoder及替代loss/boundary辅助函数验证正常mask路径：给定batch32、56/28/14尺寸、N_batch8192，epoch0和10的decoder调用/更新均12/3/0，与整除循环一致。实际timm骨干尺寸尚未实测；不是完整flow训练、异常loss验证或性能结论，VQ/constraintor不在检查范围。probe首次缺math导入失败已记录并修正。60/100epoch按现有源数量及drop_last分别9480/16160训练batch；不据此估计耗时。暂不启动全量ResAD；下步核实实际特征形状及源内容身份，只有形成有界且目标GT隔离的对照协议后才运行。强对照资格审核不能算新方向获支持。
+
 **ResAD++源监督及裁剪视野核查（2026-11-02）。** [源码/输入范围审核](../research/outputs/crossworktree_direction_audit_v1/resad_input_scope_audit.json)在同一0afc30e读main.py、datasets/mvtec.py/visa.py、classes.py、utils.py和extract_ref_features.py相关路径：MVTec→VisA的seen/unseen类别分开，前10epoch正常train流，随后MVTECANO读取源train+test（含源异常及mask）。这是额外源监督，不因目录名test就等于VisA目标泄漏；跨数据集字节去重尚未做。源参考从train/good用未排序os.listdir加randint有放回抽样，无显式排除当前normal query，故可重复/自匹配；未量化效果，不当新颖贡献。
 
 `00c755a`先封存scripts/research/preflight_resad_inputs.py，再运行[CPU输入预检](../research/outputs/crossworktree_direction_audit_v1/resad_input_preflight_result.json)：源15类目录3629 train正常、467 test正常、1258源异常，关联mask无缺项，仅目录与存在性检查、未全源hash/decode。第一轮误查上一级data/mvtec_ad显示0，进入raw后确认数据齐备，不能把目录层级误判为数据不可用。600目标mask逐份原SHA核验，按作者Resize(int224,nearest)+CenterCrop224实作：resize消失0、中心crop完全消失7、部分裁掉23；完全丢失均macaroni2。47优先难例中macaroni2/051全失、另4例部分损失。此为mask几何检查、非RGB语义可见性或模型检测结果；5.85秒CPU、零encoder/GPU。
