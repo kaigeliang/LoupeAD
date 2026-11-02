@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**AnomalyMoE分发核查收尾（2026-11-02）。** [原回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)补齐全部5issue及评论、空release列表，未发现作者认可替代分发；两公开链接加download=1实测401。状态DEFER_REAL_MODEL_TEST_ASSET_NOT_ACQUIRED，不是方法NO_GO，也不是证明资源永久不可用。仅在有新可访问来源时恢复，不反复同链探测、不用随机权重或全训练替代。issue1作者已确认hard-count load项无直接梯度，importance项可导；该已知问题不当新颖性，不外推实际路由损害。切换其他资产可用的候选；持续研究目标ACTIVE。
+
 **AnomalyMoE资产及读出边界（2026-11-02）。** [同一实现回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)追加实查：两OneDrive链接HEAD/HTML为200，未取得checkpoint/mask文件，公开shares元数据接口均401；不把网页可达写成payload已验证，也不称链接已失效。官方模型对各expert的执行循环为`if True`，稀疏性在加权读出，不能推断减少expert计算；可供未来同前向路由反事实，但尚无真实结果。train.py收集包含VisA的各类正常训练数据，不是K-shot配方，具体checkpoint训练清单仍待核。test.py使用strict=False加载，未来必须逐键审核。保留有界真实地图对照候选资格，不以下载问题启动完整训练或改用随机权重；下一步查官方替代分发，尚无方法GO。
 
 **专家路由实现资格补查（2026-11-02）。** 旧类型oracle/分歧margin负结果已核，不重启普通融合。新读[官方代码回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)，AnomalyMoE固定`c612630`：models/anomalymoe.py用最终CLS产生整图top-k权重；test.py:392–446汇总整类测试地图后各分支全局min-max，再按每图分支最大路由权重融合，raw地图此前已加权。故评价含无标签测试集合依赖，不能当单图归一化，亦不能误称读取异常标签。局部缺陷可能被整图专家选择漏掉仍只是OUR_HYPOTHESIS；还须排除该归一化混杂。README公开checkpoint及component mask链接，尚未验证payload/训练来源，不启动50k迭代训练或宣称few-shot复现。下一步仅核模型与mask可得性，再判断有界真实地图对照是否可行；没有新方法GO。
