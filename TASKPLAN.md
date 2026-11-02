@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-02：用户授权实现BNM及四强对照的小规模正常/异常联合评价。独立分支 `research/bnm-pilot`；实现与协议已冻结（e0d1c6a），来源名单已封存（9dd1c55）；GPU推理/评价正在执行。两类K4、三组参考、128测试原图＋40正常demo校准；唯一入口：[BNM小试](research/outputs/bnm_pilot_v1/README.md)。旧停止实验不重启。
+2026-11-02：BNM及四强对照小试已完成并独立核验，COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED；当前固定配方不晋级。独立分支 `research/bnm-pilot`，[PR #36](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/36)待集成；冻结实现e0d1c6a、来源名单9dd1c55。两类K4、三组参考、128测试原图＋40正常demo校准；364前向、504官方重放零误差，匹配/指标独立核验PASS，GPU已释放。BNM Image AUROC95.30%，官方96.18%，独立平均97.12%；正常图已纳入评价，保留全部得失。唯一入口：[BNM小试](research/outputs/bnm_pilot_v1/README.md)。不调参、不扩矩阵；旧停止实验不重启。
 
 文档更新：2026-10-27。本轮按用户修订的共享效率标准完成MVTec补测与基线收尾；原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 

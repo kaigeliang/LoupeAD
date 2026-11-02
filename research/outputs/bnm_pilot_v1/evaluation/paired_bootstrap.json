@@ -1,0 +1,115 @@
+{
+  "repeats": 2000,
+  "rng_seed": 20261102,
+  "unit": "source image; class/label stratified; reference seeds paired",
+  "conditional_on": "fixed references, calibration, selected historical development cohort",
+  "multiple_comparison_family": "four BNM image-AUROC contrasts",
+  "fpr_fnr_intervals": "marginal 95%; same source bootstrap weights as AUROC; negative deltas favor BNM",
+  "interval_method": "percentile; marginal 95% and familywise Bonferroni 98.75%",
+  "contrasts": {
+    "bnm_minus_official": {
+      "image_auroc_delta": -0.0087890625,
+      "ci95": [
+        -0.02783203125,
+        0.009440104166666633
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.033611043294270906,
+        0.013671874999999889
+      ],
+      "bootstrap_positive_fraction_descriptive": 0.1905,
+      "image_fpr": {
+        "delta": 0.031249999999999997,
+        "ci95": [
+          -0.010416666666666657,
+          0.06770833333333333
+        ]
+      },
+      "image_fnr": {
+        "delta": -0.041666666666666685,
+        "ci95": [
+          -0.09375,
+          0.00520833333333337
+        ]
+      }
+    },
+    "bnm_minus_independent_mean": {
+      "image_auroc_delta": -0.01822916666666663,
+      "ci95": [
+        -0.03304443359374993,
+        -0.005045572916666741
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.03898620605468752,
+        -0.003172810872395812
+      ],
+      "bootstrap_positive_fraction_descriptive": 0.0,
+      "image_fpr": {
+        "delta": -0.02604166666666667,
+        "ci95": [
+          -0.057291666666666685,
+          0.005208333333333332
+        ]
+      },
+      "image_fnr": {
+        "delta": 0.06249999999999997,
+        "ci95": [
+          0.02083333333333333,
+          0.10416666666666669
+        ]
+      }
+    },
+    "bnm_minus_independent_max": {
+      "image_auroc_delta": -0.007649739583333259,
+      "ci95": [
+        -0.02180989583333348,
+        0.006351725260416755
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.026126098632812445,
+        0.010661824544270929
+      ],
+      "bootstrap_positive_fraction_descriptive": 0.136,
+      "image_fpr": {
+        "delta": -0.010416666666666671,
+        "ci95": [
+          -0.041666666666666664,
+          0.020833333333333336
+        ]
+      },
+      "image_fnr": {
+        "delta": -0.005208333333333343,
+        "ci95": [
+          -0.05208333333333334,
+          0.04166666666666666
+        ]
+      }
+    },
+    "bnm_minus_joint_mean": {
+      "image_auroc_delta": -0.00341796875,
+      "ci95": [
+        -0.011722819010416774,
+        0.004231770833333262
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.014650472005208222,
+        0.006022135416666686
+      ],
+      "bootstrap_positive_fraction_descriptive": 0.1885,
+      "image_fpr": {
+        "delta": -0.015625,
+        "ci95": [
+          -0.036458333333333336,
+          0.005208333333333336
+        ]
+      },
+      "image_fnr": {
+        "delta": 0.04687499999999997,
+        "ci95": [
+          0.010416666666666657,
+          0.08333333333333331
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "domain": [
+    0,
+    2
+  ],
+  "primary_bins": 131072,
+  "coarse_bins": 65536,
+  "fixed_exact_subset": "lexical first 1 normal and 1 abnormal per class",
+  "checks": [
+    {
+      "class_name": "capsules",
+      "seed": 0,
+      "arm": "official",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.999823665657358,
+        "ap": 0.723215350291624
+      },
+      "histogram_131072": {
+        "auroc": 0.999823665657358,
+        "ap": 0.7231641883125781
+      },
+      "abs_error": {
+        "auroc": 0.0,
+        "ap": 5.116197904586617e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 0,
+      "arm": "independent_mean",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9998705847613284,
+        "ap": 0.7502565864055365
+      },
+      "histogram_131072": {
+        "auroc": 0.999870575200716,
+        "ap": 0.7501768788099119
+      },
+      "abs_error": {
+        "auroc": 9.560612412862213e-09,
+        "ap": 7.970759562458962e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 0,
+      "arm": "independent_max",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9998992964756004,
+        "ap": 0.7863387385490072
+      },
+      "histogram_131072": {
+        "auroc": 0.9998992998616506,
+        "ap": 0.7862758291066793
+      },
+      "abs_error": {
+        "auroc": 3.386050217990544e-09,
+        "ap": 6.290944232789641e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 0,
+      "arm": "joint_mean",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9991975244167595,
+        "ap": 0.5032887417090698
+      },
+      "histogram_131072": {
+        "auroc": 0.9991975266077332,
+        "ap": 0.5032098576169809
+      },
+      "abs_error": {
+        "auroc": 2.1909737357717063e-09,
+        "ap": 7.888409208889335e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 0,
+      "arm": "bnm",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9995716299869567,
+        "ap": 0.6661248596597398
+      },
+      "histogram_131072": {
+        "auroc": 0.9995716266009065,
+        "ap": 0.666026537690149
+      },
+      "abs_error": {
+        "auroc": 3.386050217990544e-09,
+        "ap": 9.832196959080886e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 1,
+      "arm": "official",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9998033378034893,
+        "ap": 0.775888582645524
+      },
+      "histogram_131072": {
+        "auroc": 0.9998033501526137,
+        "ap": 0.7758541330992227
+      },
+      "abs_error": {
+        "auroc": 1.2349124389743338e-08,
+        "ap": 3.444954630127395e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 1,
+      "arm": "independent_mean",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9989778470375632,
+        "ap": 0.6713064496583966
+      },
+      "histogram_131072": {
+        "auroc": 0.9989778364810536,
+        "ap": 0.6711987454628705
+      },
+      "abs_error": {
+        "auroc": 1.0556509555392779e-08,
+        "ap": 0.00010770419552608157
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 1,
+      "arm": "independent_max",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9993165883006568,
+        "ap": 0.6941899173167053
+      },
+      "histogram_131072": {
+        "auroc": 0.9993165526475395,
+        "ap": 0.6941254937013661
+      },
+      "abs_error": {
+        "auroc": 3.5653117347322905e-08,
+        "ap": 6.442361533920415e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 1,
+      "arm": "joint_mean",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9981059566276099,
+        "ap": 0.1668988786124587
+      },
+      "histogram_131072": {
+        "auroc": 0.998105979533244,
+        "ap": 0.16692013834156358
+      },
+      "abs_error": {
+        "auroc": 2.290563405615842e-08,
+        "ap": 2.1259729104883274e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 1,
+      "arm": "bnm",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9982766637531059,
+        "ap": 0.2075746855708522
+      },
+      "histogram_131072": {
+        "auroc": 0.9982766631555676,
+        "ap": 0.20754630933001267
+      },
+      "abs_error": {
+        "auroc": 5.975382411094188e-10,
+        "ap": 2.837624083953938e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 2,
+      "arm": "official",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9998834991569577,
+        "ap": 0.7899702212133344
+      },
+      "histogram_131072": {
+        "auroc": 0.9998834985594195,
+        "ap": 0.789939479600937
+      },
+      "abs_error": {
+        "auroc": 5.975382411094188e-10,
+        "ap": 3.0741612397355844e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 2,
+      "arm": "independent_mean",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.999598518811121,
+        "ap": 0.7062440957784685
+      },
+      "histogram_131072": {
+        "auroc": 0.999598516420968,
+        "ap": 0.7061760174240945
+      },
+      "abs_error": {
+        "auroc": 2.3901530754599776e-09,
+        "ap": 6.807835437394605e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 2,
+      "arm": "independent_max",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9997586809794405,
+        "ap": 0.774123503245128
+      },
+      "histogram_131072": {
+        "auroc": 0.9997586787884668,
+        "ap": 0.7740722382487755
+      },
+      "abs_error": {
+        "auroc": 2.1909737357717063e-09,
+        "ap": 5.126499635255133e-05
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 2,
+      "arm": "joint_mean",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9987774685513204,
+        "ap": 0.5378773999011236
+      },
+      "histogram_131072": {
+        "auroc": 0.9987774645677319,
+        "ap": 0.5377732166768832
+      },
+      "abs_error": {
+        "auroc": 3.983588570122265e-09,
+        "ap": 0.00010418322424043946
+      }
+    },
+    {
+      "class_name": "capsules",
+      "seed": 2,
+      "arm": "bnm",
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9992092106720475,
+        "ap": 0.6894858267086191
+      },
+      "histogram_131072": {
+        "auroc": 0.9992092134605595,
+        "ap": 0.6894242956624552
+      },
+      "abs_error": {
+        "auroc": 2.788511976881125e-09,
+        "ap": 6.153104616390959e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 0,
+      "arm": "official",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9946609492023204,
+        "ap": 0.10746688039482638
+      },
+      "histogram_131072": {
+        "auroc": 0.9946610203325257,
+        "ap": 0.10747802183061057
+      },
+      "abs_error": {
+        "auroc": 7.113020528137781e-08,
+        "ap": 1.1141435784192688e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 0,
+      "arm": "independent_mean",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9950875275156826,
+        "ap": 0.12043497344247417
+      },
+      "histogram_131072": {
+        "auroc": 0.9950874975817212,
+        "ap": 0.12044678405994427
+      },
+      "abs_error": {
+        "auroc": 2.9933961420702815e-08,
+        "ap": 1.1810617470103812e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 0,
+      "arm": "independent_max",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9954630444183908,
+        "ap": 0.11573471466947827
+      },
+      "histogram_131072": {
+        "auroc": 0.9954630286116786,
+        "ap": 0.11579237703372801
+      },
+      "abs_error": {
+        "auroc": 1.5806712272414813e-08,
+        "ap": 5.766236424974147e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 0,
+      "arm": "joint_mean",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9952394246860958,
+        "ap": 0.09230495462490033
+      },
+      "histogram_131072": {
+        "auroc": 0.9952394899875759,
+        "ap": 0.09231096633600579
+      },
+      "abs_error": {
+        "auroc": 6.530148011218984e-08,
+        "ap": 6.011711105452511e-06
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 0,
+      "arm": "bnm",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9949521922232469,
+        "ap": 0.09352321334737757
+      },
+      "histogram_131072": {
+        "auroc": 0.9949522231451279,
+        "ap": 0.09355988002768867
+      },
+      "abs_error": {
+        "auroc": 3.0921880944667635e-08,
+        "ap": 3.666668031110376e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 1,
+      "arm": "official",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9942011082315189,
+        "ap": 0.1007202446287746
+      },
+      "histogram_131072": {
+        "auroc": 0.9942010616017176,
+        "ap": 0.10071920149208949
+      },
+      "abs_error": {
+        "auroc": 4.6629801242481506e-08,
+        "ap": 1.043136685113799e-06
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 1,
+      "arm": "independent_mean",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9922656664089553,
+        "ap": 0.09355045854646533
+      },
+      "histogram_131072": {
+        "auroc": 0.9922655662339162,
+        "ap": 0.0935322517589699
+      },
+      "abs_error": {
+        "auroc": 1.0017503915271675e-07,
+        "ap": 1.8206787495436694e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 1,
+      "arm": "independent_max",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9931765317616066,
+        "ap": 0.0973376139021512
+      },
+      "histogram_131072": {
+        "auroc": 0.9931764166689827,
+        "ap": 0.09733614469101773
+      },
+      "abs_error": {
+        "auroc": 1.1509262387576769e-07,
+        "ap": 1.4692111334757563e-06
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 1,
+      "arm": "joint_mean",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9943464019502859,
+        "ap": 0.11443015910411093
+      },
+      "histogram_131072": {
+        "auroc": 0.9943462805349771,
+        "ap": 0.11442535390774188
+      },
+      "abs_error": {
+        "auroc": 1.2141530880693807e-07,
+        "ap": 4.805196369056519e-06
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 1,
+      "arm": "bnm",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9938322449667684,
+        "ap": 0.11692132965264665
+      },
+      "histogram_131072": {
+        "auroc": 0.993832348401942,
+        "ap": 0.11691718697284802
+      },
+      "abs_error": {
+        "auroc": 1.0343517364841404e-07,
+        "ap": 4.142679798632698e-06
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 2,
+      "arm": "official",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9972515780641101,
+        "ap": 0.1384031972445661
+      },
+      "histogram_131072": {
+        "auroc": 0.9972516123449174,
+        "ap": 0.1384200742676326
+      },
+      "abs_error": {
+        "auroc": 3.428080730394356e-08,
+        "ap": 1.6877023066491637e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 2,
+      "arm": "independent_mean",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.996577416845026,
+        "ap": 0.13165577394046496
+      },
+      "histogram_131072": {
+        "auroc": 0.9965773830581784,
+        "ap": 0.13177146297149858
+      },
+      "abs_error": {
+        "auroc": 3.378684754196115e-08,
+        "ap": 0.00011568903103362227
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 2,
+      "arm": "independent_max",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9971256414428065,
+        "ap": 0.13940998622252482
+      },
+      "histogram_131072": {
+        "auroc": 0.9971256952844203,
+        "ap": 0.13940755459239607
+      },
+      "abs_error": {
+        "auroc": 5.384161383403807e-08,
+        "ap": 2.431630128751916e-06
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 2,
+      "arm": "joint_mean",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.9967234422169885,
+        "ap": 0.12650567900767623
+      },
+      "histogram_131072": {
+        "auroc": 0.9967234774857152,
+        "ap": 0.1265238622782719
+      },
+      "abs_error": {
+        "auroc": 3.526872671688608e-08,
+        "ap": 1.8183270595661938e-05
+      }
+    },
+    {
+      "class_name": "cashew",
+      "seed": 2,
+      "arm": "bnm",
+      "source_ids": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Normal/006.JPG"
+      ],
+      "exact": {
+        "auroc": 0.996090269185979,
+        "ap": 0.13142698845735376
+      },
+      "histogram_131072": {
+        "auroc": 0.9960901894608738,
+        "ap": 0.13148709534464245
+      },
+      "abs_error": {
+        "auroc": 7.972510518428066e-08,
+        "ap": 6.010688728869118e-05
+      }
+    }
+  ],
+  "interpretation": "empirical numerical sensitivity, not confidence interval or strict error bound"
+}
