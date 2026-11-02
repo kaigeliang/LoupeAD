@@ -1,10 +1,18 @@
 # BNM 两类严格参考预算小试
 
-状态：IMPLEMENTED / PROTOCOL_REVIEW，尚未开始模型推理。用户2026-11-02明确授权实现BNM，并和官方AnomalyDINO、双层独立平均、独立max、联合平均比较，正常图一起评价。
+状态：FROZEN / RUNNING。实现冻结e0d1c6a，来源名单封存9dd1c55；实际阶段以TASKPLAN及服务器pipeline_status为准。用户2026-11-02明确授权实现BNM，并和官方AnomalyDINO、双层独立平均、独立max、联合平均比较，正常图一起评价。
 
 ## 问题与固定范围
 
 BNM在冻结DINOv2-S/14第6/12层配对正常token上计算 `min_j max(d6(q,j),d12(q,j))`。距离为单位特征平方L2/2。它检验共同正常解释是否优于独立匹配及可补偿的平均目标；不预先认定这种失配是实际漏检原因，不声称全领域首创。
+
+| 方法 | 每个query token的距离 | 主要比较用途 |
+|---|---|---|
+| 官方AnomalyDINO | `min_j d12(q,j)` | 不变末层基线 |
+| 双层独立平均 | `(min_j d6(q,j) + min_j d12(q,j))/2` | 双层信息本身 |
+| 独立max | `max(min_j d6(q,j), min_j d12(q,j))` | 去掉共同token约束的BNM对照 |
+| 联合平均 | `min_j (d6(q,j)+d12(q,j))/2` | 同token匹配但允许一层补偿另一层 |
+| BNM | `min_j max(d6(q,j),d12(q,j))` | 同一个正常token在两层均须匹配 |
 
 - capsules、cashew，两者均为课程六类；前者考察正常外观变化，后者接续中层补充线索。两类已用于历史开发，非独立确认。
 - K4、seeds0/1/2；排除按序前20张正常train后，按官方源码连续切片选每seed4参考，不称随机抽样。
@@ -27,6 +35,8 @@ BNM在冻结DINOv2-S/14第6/12层配对正常token上计算 `min_j max(d6(q,j),d
 - [producer](../../../scripts/research/run_bnm.py)：准备/身份核验、360主前向＋4官方API检查、五臂穷举检索；完整504条官方detector缓存重放检查。GT像素只在预测封存后交给evaluator。
 - [evaluator](../../../scripts/research/evaluate_bnm.py)：输入封存校验、正常阈值、原尺寸像素/区域、配对统计。
 - [CPU评价回归](../../../scripts/research/test_evaluate_bnm.py)；producer `selftest`覆盖独立公式、分块、tie和代数关系。
+- [独立匹配核验](../../../scripts/research/audit_bnm_matching.py)：完整bank配对和文件哈希，每条记录固定8个token用FP64距离重算，所有图像分数独立重算；不读GT或加载encoder。
+- [独立指标核验](../../../scripts/research/audit_bnm_metrics.py)：复算q95、图像指标、正常/异常得失及2000次配对bootstrap；[定性图工具](../../../scripts/research/plot_bnm.py)仅在评价完成后选择四个事后诊断例，图例不作为总体收益证据。
 
 服务器产物根：`/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102`。代码与协议复制到独立run目录，既有冻结产物只读；原图、checkpoint、完整特征和地图不进入Git。CPU环境为既有aiaa3201-p1p2；完整原数据使用主项目visa_course/raw，不能用luna的局部raw符号链接。
 
@@ -35,6 +45,9 @@ python source/run_bnm.py selftest
 python source/run_bnm.py prepare --protocol protocol.json --run .
 python source/run_bnm.py infer --protocol protocol.json --run .
 python source/evaluate_bnm.py --run-root . --protocol protocol.json --output evaluation
+python source/audit_bnm_matching.py --run . --output audit_matching
+python source/audit_bnm_metrics.py --run-root .
+python source/plot_bnm.py --run-root .
 ```
 
 资源：RTX A6000共享使用，400前向硬上限、GPU阶段30分钟/8GiB，CPU评价60分钟计划上限；无训练，不占卡守位。五臂共用检索的耗时不冒充单方法延迟，当前不作效率优势主张。启动、失败和最终资源实测另由运行回执记录。
