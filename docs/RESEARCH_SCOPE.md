@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**ResAD实际骨干尺寸与资格收束（2026-11-02）。** [结构回执](../research/outputs/crossworktree_direction_audit_v1/resad_backbone_shape_audit.json)：作者固定timm0.6.12在Python3.11导入时触发MaxxVitConvCfg mutable-default错误；未改作者代码，隔离cache安装0.6.13，并核验resnet.py/features.py与0.6.12字节相同。随机WRN、zero RGB224、一次CPU前向得到256×56²、512×28²、1024×14²，1.04秒。结合原train调度实验证实默认batch32/N_batch8192的flow组数12/3/0。非预训练准确率复现，未核验全部依赖等价；VQ/constraintor照常更新，不把整个粗尺度称为未训练。validate.py69–98及114–150静态读取显示各尺度参与评分，未量化最终影响。
+
+**决策：默认ResAD++暂不作为合格强对照启动60轮训练。** 先前目标GT选模、裁剪损失和本次flow调度均要求显式受控改版；修补工程不是创新。源资格审核至此收束，后续若具体候选确需此对照，再冻结无目标GT选模、保全视野、完整flow更新及成本的改版协议；不将默认实现不足作为新方法优势。下一筛选回到47共同高重叠失败及全正常对照寻找有区别于既有负结果/先例的可检验信息来源，保留原预算和STOP。
+
 **ResAD源内容身份复核（2026-11-02）。** [当前服务器回执](../research/outputs/crossworktree_direction_audit_v1/resad_source_identity_result.json)重新读取5354源图像及1258 mask，共6612文件，SHA全部与既有MVTec manifest一致；与冻结1202 VisA开发图像SHA集合无精确字节重叠。CPU四线程14.69秒，无新解码/encoder/GPU；目标SHA沿用冻结协议，本轮未重读目标图片。非近重复/语义同一性检查，不覆盖全部VisA身份，不是模型有效性。源内容一致性关口通过；实际骨干形状、视野保持、完整flow更新和目标GT隔离选模仍待形成有界运行协议。
 
 **ResAD++ flow 调度检查（2026-11-02）。** [CPU回执](../research/outputs/crossworktree_direction_audit_v1/resad_flow_dispatch_audit.json)从固定0afc30e源码抽取未改动train函数，用可微dummy decoder及替代loss/boundary辅助函数验证正常mask路径：给定batch32、56/28/14尺寸、N_batch8192，epoch0和10的decoder调用/更新均12/3/0，与整除循环一致。实际timm骨干尺寸尚未实测；不是完整flow训练、异常loss验证或性能结论，VQ/constraintor不在检查范围。probe首次缺math导入失败已记录并修正。60/100epoch按现有源数量及drop_last分别9480/16160训练batch；不据此估计耗时。暂不启动全量ResAD；下步核实实际特征形状及源内容身份，只有形成有界且目标GT隔离的对照协议后才运行。强对照资格审核不能算新方向获支持。
