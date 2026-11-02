@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**同族迁移定向核查收束（2026-11-02）。** [首读结论](../research/outputs/crossworktree_direction_audit_v1/SAME_FAMILY_CLOSEOUT.md)。53e83c1冻结后完成60原头完整正常池重放，7220行、143.45秒CPU，原预测误差0，10868项审核；47共同困难例联合image/GT峰值成本≤10%同族4/跨族0，均macaroni2。41/47单类型仅同族训练源含同名标签；两来源同含scratch的3例联合命中0。完整六类类型名称交集只有scratch，主要困难类型无法在此池内做跨族同名匹配；并未排除类型/形态混杂。故保留同族迁移阳性，但不晋级CVPR方法方向，不继续路由或源组合搜索；公开辅助监督诊断符合范围，不等于报告完整K/seed方法交付。
+
 **同族异类等预算迁移诊断阳性（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/same_family_transfer_protocol.json)与runner在34d589a先冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/same_family_transfer_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/same_family_transfer_audit.json)。补原within/cross-family之间缺失的同族异类对照：按类别名分macaroni与PCB，排除目标类别及同编号fold，固定hash取20正常+20异常源图；原30目标fold、unit384特征、source-only标准化、ridge=.01及评价保持。30个新头，CPU37.06秒，零encoder/GPU；旧cross-family结果原字节读取。
 
 macaroni1/2、pcb1/2/3/4同族异类mean token AP为.37489/.33786/.24259/.32132/.27872/.34086，较跨族提高31.83/26.87/15.90/24.70/21.82/28.46pp，6/6超过预设10pp。600异常中折内正常rank≤10%的image count93→300、GTmax count17→202，诊断门通过；不是部署FPR或基线真实修复数。2593项采样隔离/旧行连续性/正常rank/汇总检查通过，最大误差5.55e−17；未独立ridge重拟合。该证据排除了训练图数作为这一次差距的唯一解释，未匹配缺陷类型/形态，不证明正常外观因果。已有DFTGL/局部源选择先例，不能把同族选择直接当创新；下一步先对齐共同漏检及实际源类型覆盖，不启动路由或重启去均值/残差STOP。
