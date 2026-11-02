@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**复杂背景合成PAD来源资格（2026-11-02）。** [发布包核查](../research/outputs/crossworktree_direction_audit_v1/pose_background_source_qualification.json)：作者README指向公开Figshare30521012 v4，CC BY4.0，ZIP873883394bytes。仅读取尾部1MiB和一个元数据条目，中央目录2440项，9类900训练图/1053测试图/433mask，测试有13对象×9视角文件编号。Amphibious相机JSON的100帧全为train/good，size/CRC通过；其他JSON及图像未解码，整包MD5未验证。论文§3.4背景在同对象视图内固定、不同对象间移动，未建立固定缺陷/视角的背景干预对；不能拿多视角文件名代替该资格。仅为公开合成辅助源，无方法GO，不启动GPU。PL-SCEA已在旧locality文献表中，本次重读不算新方向；late2及四角STOP保持。
+
 **局部可读出证据边界复核（2026-11-02）。** [逐图配对复核](../research/outputs/crossworktree_direction_audit_v1/readout_locality_evidence_audit.json)由scripts/research/audit_readout_locality.py复现，600异常图及183持续漏检子集共3915项身份/常量对照检查。原token指标是同一异常图内GT与非GT比较，局部读出AP胜二次坐标先验584/600；整图均值重复臂AUC恒.5、AP为GT占比。因此空间常量的整图偏移不足以解释定位阳性，不能以此再开去偏移实验。整族留出AP胜坐标先验：macaroni1 96/100、macaroni2 95/100，pcb1–4分别24/23/16/14；跨族PCB局部证据弱，并非仅报警阈值问题。两种拟合的监督预算不同，不能把差值全部因果归于类别迁移；上下文相关空间伪线索仍未排除。正常成本池不同（fold内/全类），本次不直接比较FPR。零训练/编码/GPU，仅重析既有development，不是新方法阳性。下一步只追有独立公开控制的具体局部内容/上下文机制，保留所有旧STOP。
 
 **正常锚点与跨类异常方向排重（2026-11-02）。** [原文核查](../research/outputs/crossworktree_direction_audit_v1/normal_anchor_transfer_prior_audit.json)：DE-CLIP §3.2–3.3已有跨类方向替换及正常均值锚点；Res²CLIP v1 §3.2已有query减正常参考、文本异常减正常、残差投影及可学习适配。不能把通用“去类别差异后迁移缺陷方向”作为新贡献。它们不证明本项目跨族失败已解决，也不证明所有DINO对齐算子相同。此次仅方法文本排重，未复现性能、未跑GPU；旧有符号残差、去均值及同名缺陷迁移负结果保持。后续先找能区分已有方法的具体失败条件及公开分组证据，再冻结实验；目标ACTIVE，无方法GO。
