@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-02：用户进一步要求检查Δ-Memory设定并争取更大提升，新增独立settings小试，FROZEN / NOT_RUN；三份实现自检和独立预审通过。仍在`research/delta-memory` / PR #37，由本线程负责、三个子agent分别实现/复核。冻结严格K参考方差平衡与early/late聚合的9臂对照，不用cal20/test选择权重，零新encoder；原版科学文件和结果不变。唯一入口：[设置小试](research/outputs/delta_memory_settings_v1/README.md)。本项是后续新授权，下段“不扫参、不扩矩阵”继续约束已结束的原版，不覆盖本项。
+2026-11-02：Δ-Memory设置九臂小试COMPLETE_VERIFIED / SMALL_POINT_GAIN_UNCONFIRMED。冻结558276f，仍在`research/delta-memory` / [PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)（依赖#36，未合并）。严格K参考方差平衡+晚融合AUROC96.3216%，原版96.2728%，仅+0.0488pp；正常FP同为4/192，FN47→46（救3、丢2）。五项99%区间均跨零；同设定Q96.3379%、双层平均96.8913%，原始双层平均97.1191%。28,944预测/21,148指标检查PASS，216像素敏感度检查无flag；CPU-only751秒、零新encoder。旧版96份受保护文件保持，结束本轮固定矩阵，不追加测试驱动调参。唯一入口：[设置小试结果与复现](research/outputs/delta_memory_settings_v1/README.md)。
 
 2026-11-02：Δ-Memory五臂小试COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED，固定配方不晋级。独立分支`research/delta-memory`，[PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)依赖#36、未合并；科学冻结`870421a`。Δ融合Image AUROC96.27%，官方96.18%，独立平均97.12%，Q对照96.13%；四个调整后区间均跨零。正常FP同官方4/192，FN51→47；对独立平均少11FP但多16FN。零新encoder/训练，4032token匹配和7325统计检查通过；纯Δ对照1项像素AP数值flag保留披露。唯一入口：[结果、边界与复现](research/outputs/delta_memory_pilot_v1/README.md)。不扫参、不扩矩阵，旧BNM停止结论保持。
 
