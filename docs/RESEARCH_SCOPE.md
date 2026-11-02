@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**峰值汇聚前提与ResAD强对照资格（2026-11-02）。** [GT峰值诊断](../research/outputs/crossworktree_direction_audit_v1/common_miss_peak_audit.json)核验649份旧缓存（47异常+602正常）SHA；native32、angle0 DINO最近邻距离中，47共同高重叠例只有3例GT最大值的正常峰值重叠≤10%，整图最大值则5例。不是完整旋转/PCA/smoothing后的AD复现，GT峰值是oracle，完整正常池含历史校准；不据此排除利用新空间/特征信息的方法。仅说明当前没有充分依据把“换峰值聚合”作为下一创新；不与正常池不同的类别内监督probe数值直接比较。
+
+[ResAD官方源码资格](../research/outputs/crossworktree_direction_audit_v1/resad_strong_control_qualification.json)固定[0afc30e](https://github.com/xcyao00/ResAD/tree/0afc30e97cd340d80bd11ee9bcfdb6da50014d8d)：README明确当前为改进ResAD++，不是NeurIPS2024精确实现。读取README、main.py训练/测试/选模路径及文件树；main.py173–238每轮在unseen目标类测试，并在目标pix_AUPRO改善时保存checkpoint。此默认选模不符合本项目目标异常标签隔离；未复现作者分数，不推测其影响幅度。默认100epoch、README建议约60epoch；源normal/anomaly两条数据流和mask可见，loader具体来源还需审核。224px WRN骨干亦不同于现有448DINO。
+
+官方HF目录列ResAD-data.zip与brats.zip；只读取434052462字节ResAD-data.zip末1MiB，HTTP206范围正确、866中央目录项、均位于data前缀，无checkpoint扩展名。README/仓库文件树亦未找到训练头下载；不声称所有外部发布都不存在。未下载全包或解码图片，ImageBind链接只是骨干。本轮因此具备源码入口、尚无现成合格检测器；后续如采用，先核源数据/参考身份、固定独立于目标GT的训练轮次、预算与正常运行点，再运行有界preflight。强对照不是新方向；零新模型forward/GPU，目标ACTIVE。
+
 **形变候选去重与编辑配对数据资格（2026-11-02）。** 本轮停止继续堆同类病例统计，复筛“从正常参考学习允许形变”的候选；本地既有geometric_topology_prior_audit已覆盖配准分布、变换先验及正常校正，属恢复旧先例，不重启几何Jacobian配方。[本轮来源记录](../research/outputs/crossworktree_direction_audit_v1/edited_pair_projection_qualification.json)另核查[CPMP作者SSRN摘要](https://ssrn.com/abstract=6986033)，索引posted2026-06-23，direct landing403；只读索引摘要/元数据，未读全文、图或源码。作者描述用多模态编辑器在MVTec-AD/VisA生成及修复缺陷，共1816编辑图并含pair/mask/prompt，学习多分支特征到正常流形的投影。因此通用编辑配对＋正常投影不是空白。
 
 定向题名/作者/GitHub/HF检索未定位可核验的数据下载、源图身份表或checkpoint，**不能把论文写有数据集等同公开数据已经可用**，也不声称作者绝无公开发布。MVTec-only辅助子集、VisA目标泄漏隔离、编辑局部性/配准、许可及训练预算均未验证；编辑pair不等于同实物真实缺陷前后因果配对。本轮不下载训练、不声称性能负结果；无新GPU/encoder/fit。未来若获得公开payload须先重新做来源资格，不能沿用旧MIRAGE被排除的目标源图。47例只是病例优先级、完整评价预算及所有旧STOP保持，目标ACTIVE，无方法GO。
