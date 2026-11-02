@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**局部特征谱差异固定探针STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_protocol.json)commit fe63144在运行前冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_audit.json)。固定3×3反射padding的unit-token邻域，中心化Gram特征值按trace归一；比较query与原最近正常token邻域的谱L1差。普通trace变化绝对差/9作为局部变化强度对照。K4 seed17 angle0全部1202图；normal d1 decile内每图等权比较GT token与正常图token。≥4/6类需谱AUC≥.55且同时超d1及trace对照≥.02，实际0/6。
+
+条件AUROC（d1/trace/谱）：macaroni1 .58413/.52109/.50379，macaroni2 .59639/.54847/.52606，pcb1 .62260/.56894/.49607，pcb2 .56506/.45965/.55185，pcb3 .54409/.45989/.46520，pcb4 .53081/.48625/.48796。零encoder，共享query阶段GPU6.064秒（参考描述子准备未单独计时）、wall18.480秒、峰值79828992bytes。全部1202 d1/索引/GT与旧angle0结果相等；独立rank AUC及mean/gate共7419检查，最大误差4.29e−14。descriptor另以合成随机特征6位置（含四角）直接float64 SVD对照，最大误差1.43e−7；未独立重建真实全部Gram。停止该谱信号，不翻转符号/换窗口/挑特征值；不外推所有邻域关系无效。GaugeDefect已研究局部中心化特征框架与关系几何，此处不是其复现或首次关系建模创新。没有新检测器收益、没有held-out FPR结论；目标ACTIVE。
+
+
 **ISP-AD重复采集配对资格未建立（2026-11-02）。** [回执](../research/outputs/crossworktree_direction_audit_v1/ispad_pair_identity_qualification.json)：作者[论文v2](https://arxiv.org/html/2503.04997v2)§3.2.5提到同缺陷可能在不同位置、ASM照明下重复出现；这不是同一实物缺陷前后配对。作者仓库commit cce20cdc及Zenodo concept14911042→version14911043实查。unsupervised.zip 425983226bytes，只读末2MiB（HTTP206范围验证），完整central directory1101707bytes/9439entries解析通过；未下载整包、未验整包MD5或解码PNG。目录无独立实物/重复缺陷pair manifest；顺序编号不能用于跨模态连接。CRC/大小验证提取changelog和license，未给配对信息；loader只验证图像-mask同stem。监督HDF5、PNG内嵌信息未查，不能声称所有潜在身份线索均不存在。
 
 作者已披露ASM异常裁块边框伪影及裁剪建议；监督实验用test作validation亦见§4.2，不能照搬为独立确认。旧四角干预已经STOP，不以这项资料重启背景去偏或将已披露伪影包装成创新。该数据尚不能支撑我们所需的真实缺陷/采集变化成对验证；零模型运行，VisA目标不变，无方法GO。
