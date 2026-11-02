@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**等预算scratch形态补充审图（2026-11-02）。** [选择/审图回执](../research/outputs/crossworktree_direction_audit_v1/budget_scratch_visual_review.json)：从83双侧有类型覆盖目标中，每类按路径取前2个不在旧scratch_semantics_review的样本，共10图，pcb4无剩余；不是全历史未见数据。20源RGB/mask哈希通过，实际查看10个GT框裁片与二值mask，初版低对比mask显示修正并保留哈希记录。观察到单弯线、宽亮带、多平行线及铜白混合密集痕迹；macaroni2/082的GT细曲线不应等同附近整条显眼亮带。缩放不同，不能凭图量化宽度；此现象也非标注错误证明。没有同缺陷跨材料或无缺陷配对，因此83例同名控制不能冒称形态控制，暂不立项材料条件适配。单assistant审图、非独立标注验收，零模型前向；旧STOP保持，下一机制需明确控制外观/标注范围。
+
 **等预算实际源样本的类型覆盖复核（2026-11-02）。** [逐图覆盖回执](../research/outputs/crossworktree_direction_audit_v1/budget_transfer_type_coverage_audit.json)由scripts/research/audit_budget_transfer_types.py复现。不是复用整类类型列表：逐个读取60个冻结模型实际20张源异常图，连接公开类型文件名标签，保持模型/测试fold/正常对照不变。600目标中83张为单类型且两臂实际源集合均覆盖其类型，全部为scratch；同类AP逐图胜83/83。macaroni1/2、pcb1/2/3合格数16/18/14/14/20，同类减跨族mean AP为.542/.606/.630/.515/.477；pcb4仅1例，差.040，不能作类别推广。源scratch数量仍不同，同名不等于同形态/严重度/采集条件，未做像素类型QA，不能据此证明材料依赖。此为事后子集诊断，无新门槛、无重选样本/训练/GPU。旧全类同名类型诊断保留；本次新增的是对等预算实验实际源成员的覆盖检查。下一步需具体形态证据后再决定机制，不据类型同名直接设计新适配器。
 
 **等样本预算跨族读出诊断完成（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_protocol.json)与runner在c33b816冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_audit.json)。每头20正常+20异常源图，同类来源排除目标fold；跨族来源按类均分。六类×五fold×两臂=60头，L2单位局部特征、source-only标准化、ridge .01；两臂使用完全相同测试图和fold正常对照。零新编码/GPU，CPU6线程69.43秒，2404预测行；6232项预算、身份、保存行正常成本及汇总复算通过，未独立重拟合或重建token预测。远端/本地SHA一致，进程已结束。
