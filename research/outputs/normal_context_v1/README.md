@@ -1,5 +1,7 @@
 # 固定正常上下文编码：机制与检测小试
 
+当前：用户已授权应用修正并完整重跑。[FP64正式协议](fp64_protocol.json)仅改变外部attention内部精度，两新context臂对称重编码；原标准capture、self-only、五臂、样本与容差不变。12项CPU检查及独立窄diff复核通过。新轮预计2068次forward、cap2200，历史1067保守等价另计；全部新臂重新建库，不复用旧partial。正式入口为`run_normal_context_fp64.py`，原冻结版本保留用于证据复现。
+
 状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。后续固定输入数值诊断已完成并独立复算：误差首先产生于FP32 SDPA的K/V行顺序敏感性；原检测轮不自动重启，原容差与失败结论保持。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
 
 ## 实际结果与未完成项
