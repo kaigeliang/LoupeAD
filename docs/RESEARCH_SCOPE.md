@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**Patch分散程度动机检查：STOP（2026-11-02）。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/patch_fragmentation_protocol.json)、[分析源码](../research/outputs/crossworktree_direction_audit_v1/patch_fragmentation_analysis.py)、[结果](../research/outputs/crossworktree_direction_audit_v1/patch_fragmentation_result.json)。复用600异常的448/32×32 GT占比及已有64个all-six normal-cost>10%困难标签，不改变原正常图成本或阈值。每类按GT总面积四分位分层，比较−max_patch_share与−面积识别困难缺陷的AUROC。macaroni1 .4267/.4571、macaroni2 .5167/.2832、pcb1 .4371/.5770、pcb2 .6573/.4902、pcb3 .5327/.4663；pcb4无困难正例不可评价。预定≥4/5类同时满足分散分数AUROC≥.60且超过面积≥.02，实际1/5，仅pcb2通过；不扫分箱、不改变信号方向。600文件SHA与36项AUC成对计数复算共636检查通过，零encoder/GPU。
+
+这仅是否支持几何动机的诊断：GT分散也受形状、方向影响，四分位并非精确面积匹配，all-six困难也不是DINO单模型标签；不证明相位因果效应，不是GT-free检测器，未新测平移响应或正常FPR。此前stem线性互换实验也没有建立稳定缺陷特异模式，原STOP保留。文献方面，[Reviving Shift Equivariance](https://arxiv.org/abs/2306.07470)摘要已明确patch embedding、位置编码等影响平移性质；[Deep ViT Features官方补充§1](https://dino-vit-features.github.io/sm/assets/sm.pdf)明确以改变stride取得重叠patch。前者本轮读摘要、后者读相关文本，未复现；不能把普通平移融合/重叠token化包装为新方法。当前候选不晋级，继续寻找不同机制。
+
 **参考审核删除身份实查（2026-11-02）。** [固定源码/发布树核查](../research/outputs/crossworktree_direction_audit_v1/reference_audit_identity_qualification.json)确认：作者提取脚本会写路径清单，但当前17个tracked文件中没有路径清单、特征或被删参考索引；结果CSV只记录删图数量。VisA加载器还会跳过当时不存在的文件，因此“官方split+seed”不能直接保证重建作者实际参考身份。原CLIP四层518与作者HF CLIP视觉特征不同，原DINOv2-S缓存也不等于作者DINOv2-L；不能把本地FC75排序当作其audit输出。
 
 结论是证据不足，不是作者方法失败；保留作者PCB4多数改善的反证。当前宽泛“保护稀有正常以改进清理”不晋级，不为追逐该机制启动大规模复现。自行从公开数据重建实验是可行的独立条件，但必须先有可识别、非GT的区分机制及课程任务必要性；目前未满足。下一轮回到真实错误中的其他机制，目标仍ACTIVE，无新GPU。
