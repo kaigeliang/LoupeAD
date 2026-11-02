@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- 当前写作入口：[课程收尾报告、主张清单与分析故事](../../report/README.md)。仅整理已有证据，历史停止结论保留；不启动新实验。
+
 - 一次性准入终审：[关闭结论](crossworktree_direction_audit_v1/FACTORIAL_ADMISSION.md)。标签交叉存在，机制控制及CVPR差异性未建立；无训练、不自动续题。
 - 研究收敛首读：[已有证据、失败原因与唯一候选](crossworktree_direction_audit_v1/RESEARCH_RESET.md)。有界资格门，尚无CVPR GO。
 - 同族迁移定向核查：[结论与证据](crossworktree_direction_audit_v1/SAME_FAMILY_CLOSEOUT.md)。共同困难例4/47联合命中，类型混杂未排除，不晋级CVPR方法方向。
@@ -8,7 +10,7 @@
 - ResAD实际骨干尺寸及对照资格收束：[CPU结构回执](crossworktree_direction_audit_v1/resad_backbone_shape_audit.json)。随机权重1次前向，非性能复现；默认完整训练暂不执行。
 - ResAD源数据当前身份：[6612文件哈希及1202目标身份精确去重回执](crossworktree_direction_audit_v1/resad_source_identity_result.json)。仅数据资格，非研究GO。
 - ResAD++ flow调度检查：[回执](crossworktree_direction_audit_v1/resad_flow_dispatch_audit.json)。仅原函数合成CPU执行；非模型复现或研究GO，解释见研究范围§3.5。
-当前四区域审图/095芯片匹配追踪、pcb4覆盖干预与旧STOP结果见[研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；持续选题，尚无新方法GO。
+当前四区域审图/095芯片匹配追踪、pcb4覆盖干预与旧STOP结果见[研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；当前转入报告与分析叙事整理，尚无新方法GO。
 这是已完成实验及明确延后方案的唯一总索引。研究代码与目录用途见[研究目录](../README.md)。当前任务、分支与 PR 见 [TASKPLAN](../../TASKPLAN.md)；本页不维护第二份待办。每轮先读表中的一个入口，详细数值、源码/数据回执与复现附件从该轮记录按需查阅。
 
 | 实验 | 结论边界 | 单一阅读入口 |

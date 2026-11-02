@@ -1,9 +1,6 @@
 # 当前状态与待办
 
-2026-11-02 一次性准入检查完成：关闭“外观/缺陷类型解耦评测”候选。标签交叉有4组，但机制/形态/正常域控制未建立；DRA/InsA部分覆盖、未证实完全同设计，创新未成立。不训练、不扩数据/预算、不自动换题。首读 research/outputs/crossworktree_direction_audit_v1/FACTORIAL_ADMISSION.md。
-2026-11-02 新方向筛查：相位/小波通用提案已有PHOT、WE-PaDiM、WDAM直接先例，本轮不晋级、不运行；区别于旧Gram局部谱STOP。详见 RESEARCH_SCOPE §3.5；继续目标未完成。
-2026-11-02 当前检查点：ResAD实际WRN结构CPU一次前向得到56/28/14，结合原train验证默认flow分组12/3/0。源码字节一致的timm0.6.13用于绕开0.6.12的Python3.11导入错误，非预训练复现。强对照资格审查收束，不启动默认60轮；如后续需要须单立受控改版。回到真实共同漏检筛选信息来源；CVPR方向仍未建立。详见 RESEARCH_SCOPE §3.5。
-文档更新：2026-11-02。ResAD++源数据目录/监督路径核查完成：3629+467正常/1258源异常及mask齐备，未全源内容审核。600目标mask几何预检发现crop全失7/部分23，其中47难例全失1；1207算术/身份检查。尚未装环境或训练，须冻结视野/选模/成本，目标ACTIVE，入口RESEARCH_SCOPE §3.5。
+2026-11-02 用户要求按课程项目收尾，暂停新实验；随后要求重新评估已有结果能否支撑分析型研究故事。当前仅核对现有证据、写作与编译，不训练、不推理、不排队新实验。已有方法STOP不改判，也不等同于分析贡献被否定。首读 [报告与证据边界](report/README.md)，研究叙事见其中 STORY.md。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
@@ -11,7 +8,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 真实FP/FN问题表与参考身份控制 / 本线程 | ACTIVE_DIRECTION_SCREEN：四区域审图及095匹配追踪完成；同部件外观匹配仍降低芯片表面异常分数，未形成新方法GO | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；继续寻找能解释并改善跨图分数重叠的可迁移机制；不把普通MIL/partialAUC换名立项。[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)，分支`research/failure-led-agenda` |
+| 真实FP/FN问题表与参考身份控制 / 本线程 | REPORT_CLOSEOUT / EXPERIMENTS_PAUSED：现有正负结果汇总；分析故事审查，不继续新模块筛选 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；当前只做证据写作，历史下一步不构成新实验授权。[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)，分支`research/failure-led-agenda` |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
 | 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)负结果归档；本轮保存向量复算通过，非人工科学验收 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |
@@ -27,7 +24,7 @@
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | 课程到 CVPR 可行性 / A统筹，后续B复核 | COMPLETE_VERIFIED：原12臂21600行/216校准组；同特征6头129600行/1296校准组，独立CPU审核PASS。两项解释检查有结果，研究GO未建立 | [研究路线§5.2.3](docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口)。新增[64图局部诊断§5.2.5](docs/RESEARCH_SCOPE.md#525-局部高响应与已命中小缺陷保护)已完成并独立核验，pixel-supported同样NO_GO；[真实错误桥接§5.2.4](docs/RESEARCH_SCOPE.md#524-排序与真实错误及小缺陷保护)已完成：同库Hi/Lo存在双向错误变化；top-only五门槛全失败。异常/shift仅为旧development回放，无独立确认；不自动扩参。冻结source2ba857a及独立服务器run根`/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024`保留；历史PID见启动回执，不据旧PID操作。不自动扩参或重跑 |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
-| 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 本线程保留该副本；本次补充QA与研究结果通过PR交接给写作，不冒充已整合或正式提交 |
+| 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 原dirty副本保持；本分支 report/ 已整合现有QA、负结果及失败分析，附主张边界与研究故事；未正式提交 |
 | Demo / 外部提交 / A+B | PENDING | 本地论文写作之外，Demo、Overleaf 同步及 Canvas/arXiv 提交另行安排；交付要求见[课程要求](docs/COURSE_REQUIREMENTS.md) |
 
 原六类已用于开发；新增类中的 pcb1/macaroni1 有历史 pilot，不能将新增六类整体称为未见 holdout。基线旧流水线已结束；保护冻结源码/输出，不争用服务器资源，不重启 RHPM/RDR/DPM 等已停止版本。
