@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**空间候选间隔诊断：STOP（2026-11-02）。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_protocol.json)、[运行源码](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_runner.py)、[结果](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_result.json)、[复算与资源回执](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_audit.json)。1202图（600异常、602正常），六类K4/seed17，仅0°参考，排除最佳候选同一参考内3×3位置后计算d2−d1；这明确是新受控条件，不是原八旋转基线复现。所有query与24个参考NPZ逐文件SHA核验、query/reference身份分离；零encoder，检索GPU共享计时8.01秒，总24.05秒，峰值110297088 bytes，任务已退出、显存释放。
+
+正常图d1十分位分层，每层每图等权，GT只选择评价用缺陷token；小gap为预定异常方向。条件AUROC（d1 / −gap）：macaroni1 .5841/.4318、macaroni2 .5964/.4490、pcb1 .6226/.5261、pcb2 .5651/.5130、pcb3 .5441/.4604、pcb4 .5308/.4232。预定门槛为至少4/6类同时满足−gap AUROC≥.55且高于同层d1≥.02，实际0/6。停止该固定候选，不翻转符号、不扫分层数或排除半径。3735项保存数组哈希、排除规则和独立加权秩公式检查通过；AUROC最大误差4.39e−14，服务器/本地结果SHA一致。未独立重建全相似度矩阵；分层不等于精确匹配距离，因此既不能宣称已完全条件化，也不能否定所有歧义信息。
+
+[Lowe原文§7.1](https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf)已明确比较最近/次近距离及排除同一对象对应的必要性（本轮仅读相关文本）。本实验只排除旋转与相邻位置重复，没有认证跨参考候选的语义身份；简单gap不能单独主张创新。下一阶段继续从剩余真实错误和原始文献寻找不同机制，不把该负结果反向包装成方法；目前仍无CVPR方法GO。
+
 **多候选缓存资格实查（2026-11-02）。** [服务器回执](../research/outputs/crossworktree_direction_audit_v1/correspondence_cache_qualification.json)检查全部1202个匹配NPZ的archive目录，只有distance/index/residual三键；单例数组是1024个最近距离/索引与1024×384残差，没有top-k列表或全候选相似度，不能由旧argmin声称已测匹配熵。另对六类各一正常/一异常共12个固定字典序query文件核验原SHA及1024×384特征；这不是1202个query的全量payload复核。四参考×八旋转×六类共192个reference feature文件全部SHA一致，源路径记录；192视图只对应24张正常参考，不是192独立实物。
 
 因此可以在不重新编码的情况下重算多候选检索，但当前仅数据资格通过，尚无误报/漏检增益。后续需先保持原1NN数值一致，再控制旋转副本和相邻patch重复、最近距离相同条件下的增量信息，并同时包含正常图。当前未选择entropy温度/top-k或改门槛，不将缓存可用当作研究GO。CPU文件检查，无新检索或encoder/GPU。
