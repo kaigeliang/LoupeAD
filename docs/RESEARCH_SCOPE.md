@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**集合归一化边界（2026-11-02）。** [原实现回执追加代数核验](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)：两不变query分支分数A=(.9,.2)、B=(.5,.5)，分支范围原[1,1]时等权和A>B；加入仅扩第一分支范围至10的样本后变A<B。这仅证明融合前各分支集合缩放可以改变顺序，不是AnomalyMoE真实失败验证；融合后统一正仿射不会改变排名，二者必须区分。[Robust Statistical Scaling v3](https://arxiv.org/abs/2408.15874v3)本轮仅读摘要/版本信息，已有无标签鲁棒缩放与跨检测器分数可比性；普通固定校准修复不作CVPR新方向。该问题仅保留为后续评价控制，权重未取得的路由实验仍搁置，零新模型前向。
+
 **AnomalyMoE分发核查收尾（2026-11-02）。** [原回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)补齐全部5issue及评论、空release列表，未发现作者认可替代分发；两公开链接加download=1实测401。状态DEFER_REAL_MODEL_TEST_ASSET_NOT_ACQUIRED，不是方法NO_GO，也不是证明资源永久不可用。仅在有新可访问来源时恢复，不反复同链探测、不用随机权重或全训练替代。issue1作者已确认hard-count load项无直接梯度，importance项可导；该已知问题不当新颖性，不外推实际路由损害。切换其他资产可用的候选；持续研究目标ACTIVE。
 
 **AnomalyMoE资产及读出边界（2026-11-02）。** [同一实现回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)追加实查：两OneDrive链接HEAD/HTML为200，未取得checkpoint/mask文件，公开shares元数据接口均401；不把网页可达写成payload已验证，也不称链接已失效。官方模型对各expert的执行循环为`if True`，稀疏性在加权读出，不能推断减少expert计算；可供未来同前向路由反事实，但尚无真实结果。train.py收集包含VisA的各类正常训练数据，不是K-shot配方，具体checkpoint训练清单仍待核。test.py使用strict=False加载，未来必须逐键审核。保留有界真实地图对照候选资格，不以下载问题启动完整训练或改用随机权重；下一步查官方替代分发，尚无方法GO。

@@ -118,5 +118,48 @@
       "boundary": "Does not establish practical router failure; fixing known hard-count differentiability alone is not new research."
     },
     "decision": "Do not retry same inaccessible assets without new source; do not substitute full training or random weights. Overall research search remains active."
+  },
+  "cohort_dependence_boundary": {
+    "status": "ALGEBRA_CHECK_ONLY_NOT_REAL_MODEL_VALIDATION",
+    "example": {
+      "fixed_scores": {
+        "A": [
+          0.9,
+          0.2
+        ],
+        "B": [
+          0.5,
+          0.5
+        ]
+      },
+      "initial_group_min": [
+        0,
+        0
+      ],
+      "initial_group_max": [
+        1,
+        1
+      ],
+      "new_group_max_after_extra_sample": [
+        10,
+        1
+      ],
+      "equal_weight_sum_before": [
+        1.1,
+        1.0
+      ],
+      "after": [
+        0.29,
+        0.55
+      ]
+    },
+    "finding": "Per-group cohort scaling before fusion can reverse ordering of unchanged queries. A single shared positive affine transform after final fusion preserves ranking, so it is not the same operation.",
+    "limits": "Constructed scalar counterexample, not measured AnomalyMoE failure or prevalence effect. Image-specific weights and actual expert errors not simulated.",
+    "prior": {
+      "url": "https://arxiv.org/abs/2408.15874v3",
+      "scope": "Abstract and version metadata only",
+      "finding": "Unlabelled robust score scaling and cross-detector score comparability already studied; generic replacement of scaling is not a novel contribution."
+    },
+    "decision": "Retain evaluation-control requirement; do not promote batch-independence correction alone to CVPR direction. Real-model routing remains asset-deferred."
   }
 }
