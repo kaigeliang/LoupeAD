@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常参考引导的辅助源选择排重（2026-11-02）。** [原文回执](../research/outputs/crossworktree_direction_audit_v1/normal_guided_source_selection_prior_audit.json)：DFTGL预印本v1 §3.1.1/Eq1–3/Algorithm1已对每个源训练5epoch，以目标正常特征方差增量和median+N×MAD筛源；随后目标MixUp引导。已下载原PDF并固定SHA，阅读方法文字，未审图/代码；2025期刊版仅核对出版社索引方法摘要，全文403，版本差异未核实。AAAI2020 localized unsupervised instance selection的官方摘要也明确选择带标签源样本、结合未标目标；未读全文，不宣称工业像素实现同构。通用正常引导源选择不是空白；我们的异常监督读出设置不同，但还没有证据支持独立于正常分布选择的新准则，因此不为普通normal affinity启动矩阵扫查。零新训练/编码，目标ACTIVE，无方法GO。
+
 **等预算scratch形态补充审图（2026-11-02）。** [选择/审图回执](../research/outputs/crossworktree_direction_audit_v1/budget_scratch_visual_review.json)：从83双侧有类型覆盖目标中，每类按路径取前2个不在旧scratch_semantics_review的样本，共10图，pcb4无剩余；不是全历史未见数据。20源RGB/mask哈希通过，实际查看10个GT框裁片与二值mask，初版低对比mask显示修正并保留哈希记录。观察到单弯线、宽亮带、多平行线及铜白混合密集痕迹；macaroni2/082的GT细曲线不应等同附近整条显眼亮带。缩放不同，不能凭图量化宽度；此现象也非标注错误证明。没有同缺陷跨材料或无缺陷配对，因此83例同名控制不能冒称形态控制，暂不立项材料条件适配。单assistant审图、非独立标注验收，零模型前向；旧STOP保持，下一机制需明确控制外观/标注范围。
 
 **等预算实际源样本的类型覆盖复核（2026-11-02）。** [逐图覆盖回执](../research/outputs/crossworktree_direction_audit_v1/budget_transfer_type_coverage_audit.json)由scripts/research/audit_budget_transfer_types.py复现。不是复用整类类型列表：逐个读取60个冻结模型实际20张源异常图，连接公开类型文件名标签，保持模型/测试fold/正常对照不变。600目标中83张为单类型且两臂实际源集合均覆盖其类型，全部为scratch；同类AP逐图胜83/83。macaroni1/2、pcb1/2/3合格数16/18/14/14/20，同类减跨族mean AP为.542/.606/.630/.515/.477；pcb4仅1例，差.040，不能作类别推广。源scratch数量仍不同，同名不等于同形态/严重度/采集条件，未做像素类型QA，不能据此证明材料依赖。此为事后子集诊断，无新门槛、无重选样本/训练/GPU。旧全类同名类型诊断保留；本次新增的是对等预算实验实际源成员的覆盖检查。下一步需具体形态证据后再决定机制，不据类型同名直接设计新适配器。
