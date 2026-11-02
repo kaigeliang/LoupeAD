@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**M²AD筛选对照的可证边界（2026-11-02）。** 重查旧响应结果仅固定少量试件，不具完整多模型预测，不能称发生排名反转。[CPU有理数核验](../research/outputs/crossworktree_direction_audit_v1/m2ad_selection_auc_bound.json)从原标记回执取47855保留阳性、2945剔除阳性，p=2945/50800。若每图分数固定且负例集合不变，pooled image AUC满足A_full=(1−p)A_keep+p A_drop，每方法绝对变化≤p≈.05797；两方法保留集差值>2945/47855≈.06154时，剔除组再差也不能反转完整集顺序。该界不适用类别宏平均、AUPRO、对象/视角聚合或重新归一化的transductive分数，也不证明实际有变化。作者约75%描述与这里阳性分母/聚合未对齐，不据此指称发布错误。筛选标记仍非独立可见性真值；没有新缺陷保护信号，不因计数启动全量实验或立项。
+
 **异常远程影响候选排重（2026-11-02）。** 本轮回读locality_intervention_v1/README：8正常源图合成编辑、late2四组稳定性门槛全失败，不能换称真实缺陷外溢验证。[EfficientAD v2 §3.1](https://arxiv.org/html/2303.14535v2)正文明确描述长距离特征依赖可能使一处异常在远处触发异常特征，并采用33×33受限感受野PDN；§3.3另用全局分支处理逻辑异常。本轮只读相关正文/图注，未审图或复现实验。因此“限制远程污染/局部与全局分支组合”已有直接先例，不以换骨干或重新命名启动方法。当前缺真实缺陷配对因果证据；GT外热点也可能来自平滑、边界混合或原本正常变化，不能自行称halo。旧late2/ContextNormal停止状态不变，零新推理，未取得新方法GO。
 
 **局部专家路由直接先例核实（2026-11-02）。** [同一资格回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)追加[MoECLIP v1](https://arxiv.org/html/2603.03101v1)摘要/§4.2–4.4及官方`f9b2574`代码：将B×token展平，逐token gate/softmax/top-k；辅助mask分割损失训练，非normal-only。因此“整图路由改局部路由”直接排重，不能作为下一方法。README仅骨干权重链接，测试读取本地moe_epoch权重，当前树无checkpoint；不据此断言全网无权重。PromptMoE v1摘要已有image-gated提示词混合；搜索到的sprice134同名仓库题名/任务不同，不误认官方。未新训练/推理，继续筛选不同机制。
