@@ -45,4 +45,4 @@ AC几何对照always-output any-hit净+12、>50%净−40；gated净−16/−47�
 
 服务器回执：`data/inventory.json`、`data/download_manifest.json`、`qualification.json`、`normal_smoke.json`、`prediction_seal.json`、`evaluation.json`；按阶段产生，文件不存在代表未完成。`pipeline_status.json`与`download.log`用于实时状态，不能当作研究结论。
 
-[启动代码封存](mpdd_pipeline_launch.json)、[项目暴露范围核查](mpdd_exposure_audit.json)、[运行状态快照](mpdd_execution_status.json)。状态快照不是实时监控；后续以服务器回执为准。当前下载145/1628，download PID1563115、pipeline PID1563729均存活，未开始模型forward。
+[启动代码封存](mpdd_pipeline_launch.json)、[项目暴露范围核查](mpdd_exposure_audit.json)、[运行状态快照](mpdd_execution_status.json)。状态快照不是实时监控；后续以服务器回执为准。本轮检查下载294/1628，download PID1563115、pipeline PID1563729均存活，未开始模型forward。
