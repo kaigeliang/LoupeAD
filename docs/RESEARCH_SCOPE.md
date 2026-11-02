@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**多候选缓存资格实查（2026-11-02）。** [服务器回执](../research/outputs/crossworktree_direction_audit_v1/correspondence_cache_qualification.json)检查全部1202个匹配NPZ的archive目录，只有distance/index/residual三键；单例数组是1024个最近距离/索引与1024×384残差，没有top-k列表或全候选相似度，不能由旧argmin声称已测匹配熵。另对六类各一正常/一异常共12个固定字典序query文件核验原SHA及1024×384特征；这不是1202个query的全量payload复核。四参考×八旋转×六类共192个reference feature文件全部SHA一致，源路径记录；192视图只对应24张正常参考，不是192独立实物。
+
+因此可以在不重新编码的情况下重算多候选检索，但当前仅数据资格通过，尚无误报/漏检增益。后续需先保持原1NN数值一致，再控制旋转副本和相邻patch重复、最近距离相同条件下的增量信息，并同时包含正常图。当前未选择entropy温度/top-k或改门槛，不将缓存可用当作研究GO。CPU文件检查，无新检索或encoder/GPU。
+
 **候选位置歧义的资格边界（2026-11-02）。** [核查回执](../research/outputs/crossworktree_direction_audit_v1/correspondence_ambiguity_qualification.json)区分三种不同信息：既有跨seed报警分歧已STOP；[DINOv2不确定性论文v1 §3.3](https://arxiv.org/html/2510.13643v1)用20%测试标签校准Platt概率再求熵，并不是候选位置不确定性；[CFR官方摘要](https://proceedings.mlr.press/v306/guo26ai.html)处理RGB–3D一对多重建，不能仅因ambiguity一词便断言单RGB问题被覆盖。本轮前者读方法文本、后者仅摘要，不复现成绩，不导入异常标签校准。
 
 构造性重复候选检查显示：距离[0.1,0.3,0.8]复制最佳候选为[0.1,0.1,0.3,0.8]，1NN与实际支持内容不变，但raw entropy改变、top2 gap归零。因此直接把候选熵/最近两点间隔当新增可靠性证据尚不合格；这只是数学反例，不证明真实数据上无用，也不是新贡献。后续需先查缓存是否保留argmin以外候选，并控制近邻空间重复、参考副本数和原始最近距离，才能在真实正常/FN上检验新增信息。不得复活已停止reference-disagreement选择器；当前无新模型前向、无方法GO。
