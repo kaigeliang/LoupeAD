@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**位移双侧差分候选的固定诊断准备（2026-11-02；真实数据 NOT_RUN）。** [协议](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_protocol.json)、[runner](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_runner.py)、[执行状态](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_execution.json)固定原20缺件+101正常、已有RGB/R及ECC变换、113窗口，比较先绝对值后空间汇总与先汇总有符号残差后绝对值。三项联合门槛是image AUROC、mean pixelAP及固定10%正常成本的GT峰值命中均改善；否则停止，不扫窗口。普通低通差分本身不宣称创新，不能重启旧reverse-reference coverage/OT负结果。GT只用于评价，地图和整图搜索不使用GT。
+
+本地AST及三种数值控制通过；完整窗口中移位正负差分抵消，但滑窗可截断一侧，整图最大值仍非零，故不能由玩具恒等式推断真实收益。服务器连续SSH关闭，末次set-e脚本在上传阶段失败，真实评价明确未启动，无活跃作业。已保留冻结脚本/协议及失败记录；下一次恢复连接后只执行该固定CPU诊断，180秒上限、零神经前向。不是候选通过或方法GO。
+
 **正常峰值的对齐参考复核（2026-11-02）。** [回执](../research/outputs/crossworktree_direction_audit_v1/reflectance_aligned_peak_review.json)读取冻结template明细、原RGB与已有R数组并核验SHA，使用原ECC warp而不重拟合。三张selected normals均以0926作参考；复算R残差在保存峰值坐标的误差全部0。实际查看五列裁片：query RGB、aligned reference RGB、query R、aligned reference R、固定0–0.5色阶R残差。0320/0804峰值的query RGB约(0.14,0.47,0.22)，aligned reference约(0.09,0.08,0.07)，实图为绿色背景对应黑色部件，证实当前配准后的局部几何错配；不能进一步区分整板配准误差、相对部件姿态、透视或形状变化。0518两边均在黑色部件表面，未呈现同一物体/背景错配。
 
 数值上三处R残差高于RGB，但表示尺度改变，不能以此证明物理反射率错误或缺陷证据损坏。三例不能统一归因为反光，也不能用屏蔽部件解决。当前新事实是同一高响应集合含几何与外观两类来源，需分别验证；通用重新配准/反射率融合本身不构成新方向。panel传输后SHA核验通过，模型前向0；一次SSH只读断连后重试成功，没有重复启动模型或改动冻结结果。下一步仅在能提出保留真实missing证据的具体区分检验时继续，否则退出该候选。
