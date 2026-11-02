@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**ReinAD真实配对资格实查（2026-11-02）。** [源码与HDF5回执](../research/outputs/crossworktree_direction_audit_v1/reinad_pair_identity_qualification.json)核查作者项目链接代码commit `4eb5bffe07366dde96b92614202f5b0d01ee7108`，HF公开数据revision `cfdff64a23f293bf0d32fc53ac1898c470da5bfb`。下载最小train类别`cable_2.h5`（8343076 bytes），SHA与HF LFS一致。实际包含Images/Normal_0的100张、Normal_1的22张、Anomaly_0的39张及39张掩码；根属性仅category/split，检查到的各组/数组无额外属性。未读取图像像素或掩码内容，仅结构检查，不外推其余55类。
+
+作者`utils.py:55-71`从类别正常图随机抽参考；`main.py:96-107`及训练loader传递类别而非实物身份。论文§3.1/§5.1相关文本也未给同一实物缺陷前后声明。因此contrastive pairs不能当作因果干预配对，Normal_0与Anomaly_0同块编号也不是对应关系。该公开资产可供辅助检测，但当前未资格化“真实缺陷变化与采集变化分离”的成对验证。没有新训练/GPU，VisA主体任务和旧负结果不变；继续寻找可验证机制，不把数据可下载写成研究GO。
+
 **PCB4文字变化候选：固定OCR接口未通过（2026-11-02）。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/pcb4_ocr_feasibility_protocol.json)、[源码](../research/outputs/crossworktree_direction_audit_v1/pcb4_ocr_feasibility_runner.py)、[结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_ocr_feasibility_result.json)。仅原16张normal-fit donor，SHA核对；原图0/90/180/270°，Tesseract5.5.2 English psm11，整图无裁剪/白名单/异常GT，统一token大写字母数字后精确FC75；64次CPU调用50.41秒，TSV先封存再关联原人工文字标签。两张positive均未识别（TP0/FN2），其余14张TN14/FP0；144项TSV哈希与独立解析检查通过。没有文字路由、屏蔽或新检测指标；不据此否定其他OCR模型，也不以GT裁剪追结果。
 
 重新视觉检查并核对原panel SHA：Normal0952峰值落在FC75丝印，Anomaly045有紧邻75文字的小GT缺陷，因此“识别文字即抑制”缺少缺陷保护依据；板体/材料等共变仍未隔离。[OANet2403.11536v1](https://arxiv.org/html/2403.11536v1)方法及§4.1用OCR额外统计/文本特征和有监督分类，不直接覆盖本few-shot设定；[铭牌检测2503.03395v1](https://arxiv.org/html/2503.03395v1)§3.1/3.4/3.6及Algorithm1则已将MES预期字符串核验与ResVAE字符质量检测分开，内容与损伤分工本身有先例。本轮读上述方法文本，非全图表审阅或复现，不声称其数据公开。候选没有新方法GO，停止当前简单接口，不复活参考替换/条件校准已封存结论。
