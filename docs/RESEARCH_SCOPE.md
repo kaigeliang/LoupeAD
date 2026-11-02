@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**固定非线性读出对照STOP，不能外推所有非线性模型（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/nonlinear_readout_protocol.json)和scripts/research/probe_nonlinear_readout.py先在`32cc3f5`冻结：原60个within/cross-family模型、40图预算、测试身份、source-only标准化、ridge=.01及384拟合系数全部不变；只将单位特征换为固定seed17 Gaussian投影后的384维ReLU，隐层不训练，不扫seed/width/ridge。该对照用于约束线性诊断的解释，不声称新方法或完整非线性强基线。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/nonlinear_readout_result.json)：跨族AP相对线性增量mac1/2、pcb1/2/3/4为+0.694/−2.490/−2.314/−1.104/+1.563/+5.779pp，1/6达到预设5pp，未达4/6，且两个类别超过允许2pp下降；正常排名≤10%例数image93→94、GT17→15。固定映射STOP。类别内AP全部下降2.05–6.11pp，因此不能据这一较弱映射反推非线性表达无用，更不能把线性失败写成特征缺失或所有generalist模型失效。60模型CPU48.91秒、零新encoder/GPU。
+
+[复核](../research/outputs/crossworktree_direction_audit_v1/nonlinear_readout_audit.json)2562项训练/测试身份、原协议/结果/源码哈希、saved-row正常排名及汇总计算通过，最大误差1.11e−16；单assistant另一段计算，未独立refit/token预测。初次本机投影哈希检查失败已记录：本机NumPy2.4.6与服务器1.26.4重生成矩阵仅1/147456元素不同，差5.55e−17，具体平台/库根因未隔离；在原服务器环境重生成后与原实验projection SHA逐字节一致，保存replay数组身份。未修改fit/score/门槛或通过调容差掩盖哈希失败。旧STOP保留，目标ACTIVE；本轮没有可晋级的新方法。
+
 **高分正常尾部空间审图（2026-11-02）：正常产品结构混淆，非方法GO。** [协议](../research/outputs/crossworktree_direction_audit_v1/transfer_tail_review_protocol.json)与scripts/research/review_transfer_tail.py在`e2f2348`先冻结：每类从既有AUC>.5/AP<.1集合按路径取首张异常，并取同fold最高image-score正常对照。6个旧跨族线性头按原40图/ridge重拟合，12图所有保存score/AP/AUC等与旧值差<1e−12；6.61秒CPU、零新encoder/GPU。[回执与审图](../research/outputs/crossworktree_direction_audit_v1/transfer_tail_visual_review.json)保存6panel/12map哈希、逐图坐标与原分数；18产物SHA和54项保存数组检查通过。实际看过全部六组RGB：绿色为GT相交token，红色为异常图top10非GT token，黄色为正常图top10token，非阈值检测框。
 
 选中mac1/2的高分非GT区域主要为正常切口、端部及曲边；pcb1/2/4为印字、焊点、元件周围和板边，正常图也可见相似响应；pcb3另混有透明LED、板边/阴影/背景区域。60个选中非GT高分token有55个离GT超过一格Chebyshev距离（逐类10/10/10/10/7/8），不能仅用紧邻GT扩散解释其空间位置，但ViT上下文感受野的因果影响未排除。超过各图GT最大分数的非GT token数依次46/7/87/51/35/7，明确存在高分干扰。此为按分数条件选择的6异常+6正常案例，不是全局比例、物理因果或人工标注验收；GT用于诊断选点，不是部署信号。单纯外部背景抑制不足以覆盖这些例子，不据此重启已撤回部件代理或已停止背景方案。后续候选应提供区分正常结构与真实破坏的新证据并对正常成本验证，目标ACTIVE。
