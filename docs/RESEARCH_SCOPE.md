@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**共同漏检的运行点与分数区分能力再分离（2026-11-02）。** [统一正常池回执](../research/outputs/crossworktree_direction_audit_v1/common_miss_operating_point_audit.json)对68个共同no-alert病例重算每种原评分的正常排名。先核实旧六配置与APRIL正常图路径集合完全相同（六类共602图），再按类别采用同一完整正常池。读取probe_april_transfer.py:43–109确认learned-map只逐图计算一次，fold进入阈值阶段，故该臂跨fold原分数可作描述性排序；并不外推到不同fold重新训练的ridge头。
+
+68中21例至少一种原评分的正常重叠≤10%，47例全部>10%。47分布mac1/2、pcb1/2/3为4/16/8/10/9，单类型chip13/crack2/scratch3/spot1/melt10/missing10/bent5、混合3。APRIL在完整同类正常池下只有1例≤10%，只取同fold约20正常时是11例；两种分母与逐图结果均保存，不能把小池排序当更强区分能力。1429项路径、旧整数排名、另法sorted/bisect排名复核通过，零新forward/GPU/拟合。全部正常池含历史校准正常，因此是经验重叠、不是独立FPR认证；21例也不构成可部署恢复，因为逐图选评分使用oracle。
+
+下一机制优先解释47例的跨正常分数重叠；这是病例优先级，不是新验证集或只在47例上报收益。未来方法仍须冻结完整异常/正常评价及已检出缺陷保护，旧600异常和正常预算不因子集而缩减。不得将该47例宣称“表征无信息”，也不为21例重调目标异常标签阈值。目标ACTIVE，尚无方法GO。
+
 **将辅助读出错误重新对齐真实基线失败（2026-11-02）。** [逐图交集与来源审核](../research/outputs/crossworktree_direction_audit_v1/transfer_failure_alignment_audit.json)以完全相同600异常路径连接旧六配置、等预算跨族ridge、APRIL及公开类型；3000项六配置/AD持续漏检、APRIL分数与GT分数阈值判断复核通过。六配置包含三AD seed、合计四种架构，不是六独立模型；APRIL另有不同骨干、辅助监督与fold校准，不能把交集写成同预算比较。
 
 此前407张AUC>.5/AP<.1的跨族尾部病例中，248张至少有一个旧配置同时alert且GT any-hit，58张旧六配置全部no-alert，加APRIL后46张仍全部no-alert。全部600则为377张有旧配置alert+GT hit、87张六配置no-alert、68张再加APRIL仍no-alert。此前六例尾部审图仅macaroni1/001仍属于后一交集；其余五例不能据辅助ridge失败就称为各模型共同瓶颈。单图择优是oracle组合、GT any-hit不是完整定位，也不代表某一个可部署算法覆盖所有248/377例。
