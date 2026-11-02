@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**MIRAD公开数据入口已实查，变体身份待核（2026-11-02）。** [来源/目录回执](../research/outputs/crossworktree_direction_audit_v1/mirad_source_qualification.json)固定作者仓库commit `3095b9177844a4344b13bba4c4878a0dba97ed5f`。论文数据说明与官方示例图显示多种合法设计变化；仓库仅README/LICENSE/六图，尚无逐图变体或节点manifest。官方Drive元数据为`MIRAD.rar`3402779062bytes；首次请求是Google大文件扫描提示，按其公开下载表单读取64KiB范围，HTTP206及Content-Range一致、RAR签名通过。无整包下载、无整体SHA声明。
+
+RAR解析首20个命名条目均为building_block/ground_truth/combined/mask_000…019.png，全部位于已读prefix，无额外范围请求。仅此样本不能断言整包没有变体ID或其他元数据。该来源可继续核查“未见合法设计与缺陷”的问题，但需完整目录、正常数据的设计/采集分组、明确额外监督预算后才能冻结有意义实验；多对象、背景及设计变化可能共变。当前仅数据入口资格进展，零模型推理/GPU，无方法GO；不替换VisA主任务。
+
 **ReinAD真实配对资格实查（2026-11-02）。** [源码与HDF5回执](../research/outputs/crossworktree_direction_audit_v1/reinad_pair_identity_qualification.json)核查作者项目链接代码commit `4eb5bffe07366dde96b92614202f5b0d01ee7108`，HF公开数据revision `cfdff64a23f293bf0d32fc53ac1898c470da5bfb`。下载最小train类别`cable_2.h5`（8343076 bytes），SHA与HF LFS一致。实际包含Images/Normal_0的100张、Normal_1的22张、Anomaly_0的39张及39张掩码；根属性仅category/split，检查到的各组/数组无额外属性。未读取图像像素或掩码内容，仅结构检查，不外推其余55类。
 
 作者`utils.py:55-71`从类别正常图随机抽参考；`main.py:96-107`及训练loader传递类别而非实物身份。论文§3.1/§5.1相关文本也未给同一实物缺陷前后声明。因此contrastive pairs不能当作因果干预配对，Normal_0与Anomaly_0同块编号也不是对应关系。该公开资产可供辅助检测，但当前未资格化“真实缺陷变化与采集变化分离”的成对验证。没有新训练/GPU，VisA主体任务和旧负结果不变；继续寻找可验证机制，不把数据可下载写成研究GO。
