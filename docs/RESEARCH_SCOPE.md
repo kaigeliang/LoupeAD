@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**参考审核删除身份实查（2026-11-02）。** [固定源码/发布树核查](../research/outputs/crossworktree_direction_audit_v1/reference_audit_identity_qualification.json)确认：作者提取脚本会写路径清单，但当前17个tracked文件中没有路径清单、特征或被删参考索引；结果CSV只记录删图数量。VisA加载器还会跳过当时不存在的文件，因此“官方split+seed”不能直接保证重建作者实际参考身份。原CLIP四层518与作者HF CLIP视觉特征不同，原DINOv2-S缓存也不等于作者DINOv2-L；不能把本地FC75排序当作其audit输出。
+
+结论是证据不足，不是作者方法失败；保留作者PCB4多数改善的反证。当前宽泛“保护稀有正常以改进清理”不晋级，不为追逐该机制启动大规模复现。自行从公开数据重建实验是可行的独立条件，但必须先有可识别、非GT的区分机制及课程任务必要性；目前未满足。下一轮回到真实错误中的其他机制，目标仍ACTIVE，无新GPU。
+
 **参考多样性与污染清理的区分：机制待验证（2026-11-02）。** [代码与作者CSV核查](../research/outputs/crossworktree_direction_audit_v1/reference_diversity_audit_qualification.json)固定作者仓库commit `463e891f264948142d576e502c1f5b912837262b`，[复算源码](../research/outputs/crossworktree_direction_audit_v1/reference_diversity_audit_reanalysis.py)只分析公开标量结果，没有新模型推理。作者audit为每patch对其他参考图mean5 L2，再取image max；median+1.5×1.4826×MAD阈值，最多删floor(.4N)，MAD极小时不删。因此不能拿本项目原CLIP四层1NN覆盖排名直接代替其LOO审核器。
 
 统一取Setup B、无污染、N10/20、固定1.5倍率，与none成对，每backbone350cells：DINOv3/DINOv2/CLIP分别291/314/316cells有删图，135/153/164cells imageAUROC下降，119/122/113上升；总体均差−.00227/−.00323/−.00203。这是作者结果的新描述性聚合，不是独立复现、显著性检验或与作者其他scope headline矛盾。尤其PCB4五seed均差：N10分别+.0009/+.0036/+.0052，N20分别+.0002/+.0034/−.0011；多数改善，不能声称已证实清理破坏PCB4合法变体。
