@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "result_sha256": "6fba39f386e733805e79970197290ef783641f3fa7cd5a5aa3e1d6f84d210f18",
+  "checks": 2751,
+  "max_error": 8.326672684688674e-17,
+  "feasibility_gate_passed": false,
+  "scope": "Separate saved-row and identity arithmetic, same assistant; no independent refit, token prediction reconstruction or human review.",
+  "normal_cost_counts": {
+    "target_normal": {
+      "image_cost_le10": 189,
+      "gt_cost_le10": 66
+    },
+    "extra_source_normal": {
+      "image_cost_le10": 102,
+      "gt_cost_le10": 18
+    }
+  },
+  "limits": [
+    "GT cost is an oracle defect-score diagnostic, not deployable alert recall.",
+    "Within-fold empirical normal ranks, not independently calibrated population FPR.",
+    "All images previously exposed development; no CVPR novelty established."
+  ]
+}

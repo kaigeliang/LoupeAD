@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**目标正常反例纠正跨族读出：部分收益，固定配方STOP（2026-11-02）。** 用户授权持续选题后，以此前等预算跨族失败为动机，检验“源缺陷证据是否可被少量目标正常反例纠正”，不把该解释当已证实因果。[协议](../research/outputs/crossworktree_direction_audit_v1/normal_counterexample_protocol.json)和scripts/research/probe_normal_counterexample.py在`f321df9`先冻结；保留原20源正常+20源异常，分别增加4目标正常或4源正常，60模型/5 query folds，两臂同为44拟合图，固定ridge=.01、原图等权。目标异常不参与拟合；目标正常选择仅身份hash，排除当前query fold。公开VisA缓存，辅助源异常像素监督单独披露，不称纯normal-only或正式K4基线。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/normal_counterexample_result.json)：macaroni1/2、pcb1/2/3/4的mean token AP增量分别+5.744/+3.319/−0.004/+12.977/+5.058/+4.972个百分点，仅3/6达到预设≥5pp、未达4/6门槛；PCB4接近也不改判。经验正常排名成本≤10%的image score例数102→189、GT最大分数例数18→66，说明存在局部收益；后者依赖GT、不是可部署召回，前者也不是独立正常校准FPR。当前固定配方STOP，不调权重/样本数/ridge救门槛，不把失败外推为所有目标正常适配无效。仅正常反例降低误报不证明“正常纹理”物理因果；尚无独立机制或CVPR方法GO。
+
+60次CPU拟合64.04秒、零encoder/GPU、2404行。[复核](../research/outputs/crossworktree_direction_audit_v1/normal_counterexample_audit.json)2751项身份、预算、saved-row正常排名和汇总检查通过，最大误差8.33e−17；同assistant另一段计算，未独立重拟合或重建token预测，非人工验收。所有样本为已曝光development、单次确定性支持选择，5 folds不等于5独立reference seeds。正常反例/困难负例学习非新方法；补查[2304.02221v1摘要](https://arxiv.org/abs/2304.02221)已讨论源异常监督且目标无异常的适配、域条件解码与加权损失，只读摘要、未声称工业像素实现等价。旧DFTGL、InCTRL及hard-negative排重仍保留。持续目标ACTIVE；下一候选须有独立于简单负例训练的机制依据，不重启本配方。
+
 **条件层间预测候选取消：恢复FBFT直接先例（2026-11-02）。** 旧[小缺陷诊断](../research/outputs/crossworktree_direction_audit_v1/failure_size_proxy_audit.json)已记录FBFT；本次不是发现新论文，而是补读[2407.04092v1 §3/Eq1–4](https://arxiv.org/html/2407.04092v1)。冻结ViT的两个层在相同patch位置通过两个共享MLP双向预测，只用同类正常图拟合，训练cosine loss、推理Euclidean残差相乘。由此可确认“正常数据学习层间变化、异常以条件预测误差显现”已被直接覆盖，不能当作区别于层融合的新贡献；仅换ridge、小骨干或少shot不足以成立。原文把contextualization/de-contextualization映射可逆性作为假设，不能引用成已证明的缺陷因果机制。此次只补读方法文字/公式，未审图或源码，未复现实验，也不改变此前publication资格边界。取消上一条中通用条件层间预测的候选保留状态，未启动新编码/GPU；已完成的真实失败诊断和所有STOP保持，目标ACTIVE。
 
 **层选择/融合先例与公开实现资格（2026-11-02）。** [核查回执](../research/outputs/crossworktree_direction_audit_v1/layer_selection_prior_qualification.json)：ALF出版社索引摘要已有按响应分布估计每图每层权重，基于transductive MuSc；未读完整方法，不能声称同预算实现。FARAD官方README描述伪异常评价选层窗口、频率路由；固定commit9fe245e的main.py仅12行，AST确认调用main但无定义/导入，不能当可直接复现的层选择实现；未反编译pyc或运行模型。通用选层/融合已非空白。旧late2仅合成上下文机制且已失败，不能冒称真实缺陷逐层证据；1202缓存仅末层。更具体的条件层间变化需先排查单层/融合/特征预测先例并提出区别假设，当前未冻结新实验，零前向，无方法GO。
