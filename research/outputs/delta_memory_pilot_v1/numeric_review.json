@@ -1,0 +1,30 @@
+{
+  "candidate_max_exact_ap_error": 0.0001289647715194686,
+  "dual_histogram_comparisons": 60,
+  "fixed_exact_comparisons": 60,
+  "flags": [
+    {
+      "absolute_error": 0.0010980338392758693,
+      "arm": "delta_only",
+      "class_name": "capsules",
+      "exact": 0.45176077626011735,
+      "histogram": 0.4506627424208415,
+      "kind": "fixed_exact_subset",
+      "metric": "ap",
+      "seed": 0,
+      "source_ids": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Normal/013.JPG"
+      ]
+    }
+  ],
+  "inputs_sha256": {
+    "evaluation/metrics.json": "5b40ab0816b9ee490e790cabf2277a18a3d1b808dd027d82ed8fb0c5a76814fb",
+    "evaluation/numeric_checks.json": "b72204c0fda2c779067d1af26a6940cb119790d3c2c95d322cfeb8a266bbb94d",
+    "protocol.json": "34806a0874bdca112e293bd6b4addbaa400adbbff5cda46eadf779a52d68a576"
+  },
+  "interpretation": "Empirical subset and bins sensitivity; not a full-dataset error bound.",
+  "primary_image_auroc": "exact; unaffected by pixel histogram approximation",
+  "status": "FLAGGED_DISCLOSED",
+  "threshold": 0.001
+}
