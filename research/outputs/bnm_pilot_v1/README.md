@@ -116,3 +116,79 @@ Pixel AP相对官方下降4.55pp，相对独立max下降1.70pp；Pixel AUROC相�
 - 独立统计审核6873项通过，最大差1.49e−16，包括cal20阈值、图像AUROC/AP、FP/FN、macro、得失和2000次配对bootstrap；该脚本不重算像素指标。见[统计核验](audit_metrics/receipt.json)。这是独立脚本/agent复核，不是人工科学验收。
 - [GPU阶段回执](execution.json)：364次前向、0训练更新，1531.36秒（含CPU检索和官方重放），峰值CUDA allocated 628636160 bytes（约0.59GiB）；特征主调用累计6.27秒，不含额外API检查，不能当完整推理时延。[CPU评价](evaluation/receipt.json)376.01秒；匹配审核162.22秒与评价部分并行。共享A6000，五臂共算，无单方法效率优势结论。
 - 原始特征、bank、prediction NPZ及执行日志保留在上述服务器run根。Git仅保存轻量manifest/回执/指标和诊断图；[逐图成本](costs.json)与[预测manifest](predictions/manifest.json)可定位原始证据。临时恢复工具从未执行，已删除；主实验未失败或重跑，也无新参数试验。统计审核首次因解释器路径拼写错误未执行，修正后通过，原错误保留在服务器audit_metrics.log。
+
+## 用户追问后的事后诊断：官方来源与排序损失
+
+本节是原实验结束后，按用户要求解释低分的保存产物分析。没有新encoder前向、训练、超参数选择或队列替换；原冻结协议/预测/评价/收尾回执保持原字节。后续诊断有独立回执，不把事后分析升级为独立确认。
+
+### 96.18%的来源
+
+96.18%是我们使用官方AnomalyDINO实现，在本轮两类/K4/三参考组/128测试原图上的Image AUROC；不是论文引用值，也不是全VisA或全课程矩阵的复现成绩。
+
+官方checkout来源为`dammsi/AnomalyDINO`，固定commit `b9d1c2648e3a5247437d4d953d907a8f3d994457`；使用的9个官方文件与协议SHA一致。DINOv2固定checkout为`7764ea0f912e53c92e82eb78a2a1631e92725fc8`，实际权重SHA `b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9`。本地主repo checkout干净，服务器使用相同SHA的复制资产，后者没有`.git`。
+
+实际编码360次（192个参考旋转视图＋128测试＋40cal），另有4次原官方feature API调用，末层特征误差均0；4次检查恰为每类cal的000/001.JPG。504条官方detector重放包括384条test与120条cal，地图和图像分数误差均0；重放复用了缓存特征，没有把全部图像独立重编码第二遍。来源证据见[冻结代码](../../../scripts/research/run_bnm.py)、[parity](parity.json)、[执行回执](execution.json)和[独立图像指标核验](audit_metrics/receipt.json)。
+
+相对原默认CLI，本轮明确限定两类子集/K4/3组参考，排除前20cal后再按官方连续切片选reference，固定每图PCA RNG=0，并使用CPU精确FAISS。它们属于本轮受控设置；没有验证完整CPU/GPU FAISS运行数值一致。cal20 q95只影响报警指标，不进入Image AUROC。原尺寸bilinear＋sigma4是官方地图处理本身；自写像素指标的直方图近似也不进入Image AUROC。
+
+### 分数没有降低，排序变差了
+
+[保存分数诊断](analysis_scores/summary.json)逐类/seed枚举全部32正常×32异常的排序对，三项对照合计保存18432条记录；[回执](analysis_scores/receipt.json)绑定全部输入/输出，脚本和算术已独立交叉复核。每项比较有6144个重复参考seed下的排序对，无ties；这些不是6144次独立试验。
+
+| 固定消融链条 | 修正排序对 | 损坏排序对 | 净变化 | Image AUROC差，pp |
+|---|---:|---:|---:|---:|
+| 官方→独立max | 107 | 114 | −7 | −0.114 |
+| 独立max→BNM | 77 | 124 | −47 | −0.765 |
+| 官方→BNM | 92 | 146 | −54 | −0.879 |
+
+这是指定链条的算术分解，不把47/54解释为共同token约束的因果贡献比例。类别情况也不同：
+
+| 类别 | 官方 | 独立max | BNM | 对本轮点估计的解释 |
+|---|---:|---:|---:|---|
+| capsules | 98.210 | 96.582 | 97.070 | 加入中层max先损失50对；共同token约束追回15对；净损35对 |
+| cashew | 94.141 | 95.540 | 93.522 | 中层max先改善43对；共同token约束损失62对；净损19对 |
+
+所有保存的BNM query/cal图像分数均不低于官方。capsules正常/异常图的平均增量为+0.07342/+0.05189；cashew为+0.02819/+0.02262。正常图平均抬升更多，但平均值本身不决定AUROC，直接证据是具体排序反转。
+
+例如cashew seed0的异常061.JPG与正常405.JPG：
+
+| 方法 | 异常061分数 | 正常405分数 | 两图排序 |
+|---|---:|---:|---|
+| 官方 | 0.161469 | 0.147167 | 正确，异常更高 |
+| BNM | 0.185170 | 0.205340 | 反转，正常更高 |
+
+该对在三个seed均由正确变为错误。这是按反转结果事后选择的算术例，不代表总体频率或物理成因。跨seed主要正常来源包括capsules303、cashew344/405；异常来源包括capsules065和cashew069。正常侧与异常侧是同一AUROC差异的两种完整分解，不能相加；逐图身份和贡献见[跨seed来源贡献](analysis_scores/source_rank_across_seeds.csv)。
+
+### 阈值变化是另一件事
+
+capsules的平均cal20阈值从0.150655升至0.222138：正常margin平均+0.00193、异常−0.01959；FP从4到8，TP仍85（挽回5次、丢失5次）。cashew阈值从0.193356升至0.207422：正常margin+0.01412、异常+0.00856；FP从0到2，TP从56到64（挽回9次、丢失1次）。均为每类96次重复seed判断。见[逐图分数/阈值/margin](analysis_scores/source_score_shifts.csv)。
+
+因此cashew召回改善与AUROC下降可以同时发生；不能通过更换q95阈值解释或修复AUROC。BNM相对官方下降0.879pp仍是开发小试点估计，既有95%区间[−2.783,+0.944]pp跨零，不宣称稳定显著劣于官方。此次分析定位了当前数值差异的来源，没有证实唯一视觉/因果失败机制。
+
+### 全量地图：两类的空间表现不同
+
+[地图诊断](analysis_maps/summary.json)读取全部128原图×3参考组的封存预测，共384条；原尺寸地图沿用冻结evaluator。GT按面积投影到最终评分网格，计算image top1%格的GT平均覆盖；这不是ViT感受野或精确的原尺寸top像素覆盖。前景诊断区域为同一PCA keep网格nearest放大，GT外前景不是人工标注的正常物体分割。
+
+| 异常图上的描述性指标 | 官方 | 独立max | BNM |
+|---|---:|---:|---:|
+| capsules：top1%格的GT面积覆盖均值 | 26.64% | 23.98% | 23.48% |
+| capsules：GT均分−GT外前景均分 | 0.13592 | 0.11525 | 0.13024 |
+| cashew：top1%格的GT面积覆盖均值 | 18.98% | 19.32% | 19.32% |
+| cashew：GT均分−GT外前景均分 | 0.12690 | 0.12586 | 0.13182 |
+
+capsules加入中层max时，GT平均增分0.02294，GT外前景平均增分0.04361，降低局部对比；共同token约束又部分恢复对比，但最终top1%格GT覆盖仍低于官方，与Pixel AP下降方向一致。这里是相同图内固定区域的均值差，不用区域总质量或面积大小解释优劣。
+
+cashew的共同token约束几乎不改变top1%格GT覆盖，并提高图内GT/非GT均值对比。因此不能把其Image AUROC下降归结为整体空间支持转离缺陷；更直接的证据是正常图的共同约束增分，以及新增的跨图错误排序。图内对比与跨图可分性是不同性质。
+
+BNM top1%格中由中层距离主导的比例，capsules正常/异常图为72.43%/47.22%，cashew为48.13%/30.42%。这只表示所选参考token处中层距离较大，不能单凭它证明中层噪声、尺度失配或层质量较差。全部top1%格均属于keep区域，无跨cutoff ties；分数重建与各步增量的代数分解通过。原尺寸绝对对比仍受分数尺度影响，以上是事后描述，不新增显著性或因果主张。
+
+capsules正常图上95.58%的保留网格满足中层最近距离大于末层最近距离，因此独立max的正常响应大多由中层决定。当前实现只做向量L2归一化，没有拟合两层距离分布；单位向量并不保证不同层的正常距离具有相同分布。这是值得检验的解释线索，尚未通过层间尺度干预证实，不能据此声称校准后就会恢复收益。
+
+复算入口：[分数诊断脚本](../../../scripts/research/diagnose_bnm_scores.py)、[地图诊断脚本](../../../scripts/research/diagnose_bnm_maps.py)；[地图回执](analysis_maps/receipt.json)保留输入/输出哈希与CPU耗时，原[closeout](closeout.json)只绑定本次追问之前的实验交付。
+
+```sh
+python scripts/research/diagnose_bnm_scores.py --run-root research/outputs/bnm_pilot_v1
+python source/diagnose_bnm_maps.py --run-root . --output analysis_maps
+```
+
+两条命令均要求输出目录尚不存在；如需复算，使用相同输入身份的新run根或新的输出路径，不覆盖既有产物。地图命令需在有原始prediction NPZ和GT的服务器run根执行。诊断不加载encoder、不构造新评分臂，不改旧输出。地图输出与原分数、全部分区增量及汇总已独立交叉复算，最大汇总误差1.11e−16。
