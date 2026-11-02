@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**高分正常尾部空间审图（2026-11-02）：正常产品结构混淆，非方法GO。** [协议](../research/outputs/crossworktree_direction_audit_v1/transfer_tail_review_protocol.json)与scripts/research/review_transfer_tail.py在`e2f2348`先冻结：每类从既有AUC>.5/AP<.1集合按路径取首张异常，并取同fold最高image-score正常对照。6个旧跨族线性头按原40图/ridge重拟合，12图所有保存score/AP/AUC等与旧值差<1e−12；6.61秒CPU、零新encoder/GPU。[回执与审图](../research/outputs/crossworktree_direction_audit_v1/transfer_tail_visual_review.json)保存6panel/12map哈希、逐图坐标与原分数；18产物SHA和54项保存数组检查通过。实际看过全部六组RGB：绿色为GT相交token，红色为异常图top10非GT token，黄色为正常图top10token，非阈值检测框。
+
+选中mac1/2的高分非GT区域主要为正常切口、端部及曲边；pcb1/2/4为印字、焊点、元件周围和板边，正常图也可见相似响应；pcb3另混有透明LED、板边/阴影/背景区域。60个选中非GT高分token有55个离GT超过一格Chebyshev距离（逐类10/10/10/10/7/8），不能仅用紧邻GT扩散解释其空间位置，但ViT上下文感受野的因果影响未排除。超过各图GT最大分数的非GT token数依次46/7/87/51/35/7，明确存在高分干扰。此为按分数条件选择的6异常+6正常案例，不是全局比例、物理因果或人工标注验收；GT用于诊断选点，不是部署信号。单纯外部背景抑制不足以覆盖这些例子，不据此重启已撤回部件代理或已停止背景方案。后续候选应提供区分正常结构与真实破坏的新证据并对正常成本验证，目标ACTIVE。
+
 **跨族分数方向核查与相对响应先例（2026-11-02）。** [saved-row诊断](../research/outputs/crossworktree_direction_audit_v1/transfer_sign_audit.json)核对旧等预算结果SHA，600异常逐图配对：跨族token AUC<.5为100例，类别内为4例；六类跨族中位AUC依次.847/.834/.841/.764/.702/.692。407例同时AUC>.5且AP<.1。因而整体排序方向反转不是这批线性读出的主导现象；AUC/AP差异与高分正常尾部、类别不平衡相容，但没有raw score-tail或物理纹理因果验证。GT仅用于事后诊断，无翻分数、重拟合、阈值或新门槛，不能推广到完整generalist模型。1800范围检查及逐类计数保存，单assistant复算；零新forward/GPU。
 
 [LRAR资格记录](../research/outputs/crossworktree_direction_audit_v1/relative_response_prior_qualification.json)来自[出版社索引摘要/引言及section snippets](https://www.sciencedirect.com/science/article/pii/S0031320326017371)，直接访问403，非全文/实现审核。其PCL对比normal/abnormal prototypes，NRS以margin约束正常区域中的正常响应超过异常响应；因此普通相对原型对比/正常分支压制不能当新机制。目标异常参考是否必需、精确mask监督、源/目标预算与公开权重仍未核明。期刊期号为2027年2月，首次上线日期未核实，不将期号误作首发时间。当前不启动全局符号翻转或通用正常优势损失；继续寻找有区别的机制，旧STOP保留，目标ACTIVE。
