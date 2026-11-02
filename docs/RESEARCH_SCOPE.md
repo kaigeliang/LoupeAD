@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**反向匹配竞争附加信号STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/reverse_competition_protocol.json)在commit80e7f03冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/reverse_competition_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/reverse_competition_audit.json)。对query q最近参考r*，再找该参考在当前query图的最近token q*，regret=d(q,r*)−d(q*,r*)。同最近距离正常decile内，用正regret区分缺陷token与正常图token，每图等权；与旧gap实验的信号不同，保留旧STOP。全部1202图/24参考、K4 seed17仅angle0，零encoder。门槛≥4/6类conditional AUC≥.55且超同stratum距离≥.02，实际0/6。
+
+距离/正regret条件AUROC：macaroni1 .58413/.54380；macaroni2 .59639/.49187；pcb1 .62260/.45318；pcb2 .56506/.52208；pcb3 .54409/.47779；pcb4 .53081/.43084。共享GPU5.063秒、总17.650秒、峰值168563200bytes。保存数组rank-AUC独立计算最大误差4.29e−14；1202图d1、最近索引与GT同旧angle0检索完全一致，未独立重建全部反向矩阵。无FPR/最终检测收益声明。正信号六类均弱于d1，停止，不翻转符号、不扫排除半径。HETMM互匹配与ReConPatch互近邻为已有先例；此探针只验证机制资格，不能主张互匹配首次创新。目标仍ACTIVE。
+
+
 **IDEAL v3实现与CPS2D协议边界（2026-11-02）。** [IDEAL源码核查](../research/outputs/crossworktree_direction_audit_v1/ideal_v3_code_qualification.json)固定commit7198427；v3§3/4.1–4.4/C.4/D/G与源码确认NVE局部正常子空间消除已是先例，且附录接入正常参考方法。此次是旧normal_variation_eraser_prior_audit的版本/源码补充，不能算新方向。源码使用softmax加权近邻中心，论文Eq1为最近邻残差；实际复现必须区分。MIRAD分组不提供区别于该算子的机制，取消把通用normal-only PCA或单纯覆盖收益作为新方法验证的计划。
 
 [CPS2D来源初查](../research/outputs/crossworktree_direction_audit_v1/cps2d_source_qualification.json)固定作者commit047e610；README称40产品/6缺陷、公开Drive仍注明partial。已看问题定义原图，seen/unseen样本符号不足以证明未见产品设计划分。ZIP116条，loader按query label_class取支持并读mask，活动12类配置与40产品映射未明确；不能直接当课程normal-only few-shot基线。CVF PDF两域直接读取403，未称全文审读；未下载数据或运行模型。保留MIRAD数据成果，继续找有具体机制及公开证据的候选，不因数据可用就立项。
