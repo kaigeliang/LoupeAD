@@ -1,0 +1,32 @@
+/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/third_party/dinov2/dinov2/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/third_party/dinov2/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/third_party/dinov2/dinov2/layers/attention.py:29: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/third_party/dinov2/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/third_party/dinov2/dinov2/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/third_party/dinov2/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+{"stage": "predict", "class_name": "capsules", "seed": 0, "completed": 1, "total": 84, "forwards": 609, "seconds": 83.15377760899719}
+{"stage": "predict", "class_name": "capsules", "seed": 0, "completed": 21, "total": 84, "forwards": 669, "seconds": 93.72122314700391}
+{"stage": "predict", "class_name": "capsules", "seed": 0, "completed": 41, "total": 84, "forwards": 729, "seconds": 104.64147930999752}
+{"stage": "predict", "class_name": "capsules", "seed": 0, "completed": 61, "total": 84, "forwards": 789, "seconds": 114.55402381904423}
+{"stage": "predict", "class_name": "capsules", "seed": 0, "completed": 81, "total": 84, "forwards": 849, "seconds": 124.07621392200235}
+{"stage": "predict", "class_name": "capsules", "seed": 1, "completed": 1, "total": 84, "forwards": 873, "seconds": 130.47056472301483}
+{"stage": "predict", "class_name": "capsules", "seed": 1, "completed": 21, "total": 84, "forwards": 913, "seconds": 138.89909542305395}
+{"stage": "predict", "class_name": "capsules", "seed": 1, "completed": 41, "total": 84, "forwards": 953, "seconds": 146.99148135608993}
+{"stage": "predict", "class_name": "capsules", "seed": 1, "completed": 61, "total": 84, "forwards": 993, "seconds": 154.74779199808836}
+{"stage": "predict", "class_name": "capsules", "seed": 1, "completed": 81, "total": 84, "forwards": 1033, "seconds": 162.98516320809722}
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/runs/normal_context_v1_backend_20261102/source/run_normal_context_backend.py", line 510, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/data/disk1/home/kgliang033/runs/normal_context_v1_backend_20261102/source/run_normal_context_backend.py", line 502, in main
+    {'prepare':prepare,'infer':infer,'benchmark':benchmark}[args.stage](args.protocol,args.run)
+  File "/data/disk1/home/kgliang033/runs/normal_context_v1_backend_20261102/source/run_normal_context_backend.py", line 346, in infer
+    assert error<=p['raw_feature_tolerance'],('JOINT_PERMUTATION',error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('JOINT_PERMUTATION', 0.00021409988403320312)

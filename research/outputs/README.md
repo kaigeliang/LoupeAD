@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 固定正常上下文编码小试 | ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED：24标准参考重放零差异，但joint K/V重排raw差异0.0002141超过0.0002；两轮1056次前向，168/504预测未封存，未计算GT指标或效率。部分合成局部性不能证明鲁棒性，失败原样保留 | [检查结果与复现入口](normal_context_v1/README.md) |
 | Δ-Memory尺度/聚合九臂小试 | COMPLETE_VERIFIED / SMALL_POINT_GAIN_UNCONFIRMED：严格K参考拟合、零新增图像/编码；主候选96.3216%，较原版+0.0488pp，FP4/192不变、FN47→46；五项99%区间跨零，同设定Q及双层平均点值更高。216项像素敏感度无flag，保留类别/召回/定位取舍 | [结果与复现入口](delta_memory_settings_v1/README.md) |
 | Δ-Memory五臂两类小试 | COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED：同128测试图K4×3参考组，零新编码；Δ融合AUROC96.27%，官方96.18%、独立平均97.12%、固定Q96.13%，四调整区间跨零；正常FP同官方4/192，FN51→47。保留误报/漏检取舍及1项纯Δ像素AP数值flag，固定配方不晋级 | [结果与复现入口](delta_memory_pilot_v1/README.md) |
 | BNM五臂两类小试 | COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED：128原图、K4、3参考seed；BNM Image AUROC95.30%，低于官方96.18%及独立平均97.12%，对独立平均的调整后区间全负；正常FP10对官方4（各192重复seed判断），当前配方不晋级 | [结果与复现入口](bnm_pilot_v1/README.md) |

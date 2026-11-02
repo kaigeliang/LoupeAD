@@ -1,18 +1,36 @@
 # 固定正常上下文编码：机制与检测小试
 
-状态：初次执行ENGINEERING_PARITY_FAIL；后端作用域修正FROZEN_READY。用户2026-11-02授权先验证本候选。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)继承PR #37的冻结小试工具与样本身份；不修改或重新判定旧BNM、Δ、ContextNormal或局部隔离实验。
+状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。本轮不自动重启或放宽门槛；后续须先补齐数值机制定位，再另行冻结恢复方式。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
+
+## 实际结果与未完成项
+
+| 检查 | 实际结果 | 能支持的结论 |
+|---|---|---|
+| 合成编码器/评价器/审计器测试 | 11项 / 42项 / 47项加4拒绝测试通过；冻结cf618db的GitHub CPU检查392通过 | 代码接口和合成算术通过，不能替代真实前向 |
+| 修正后标准参考重放 | 6组、24张参考raw特征与父BNM缓存逐值相等，最大差异0 | 恢复标准默认SDPA调度后解决了首次reference parity失败 |
+| 正常K/V与bank | 六组全部完成，606次前向后封存 | 仅参考阶段完整；不等于预测审计通过 |
+| 远处扰动局部特征检查 | 同一capsules正常图在seeds0/1参考组的三新臂，中心raw向量两种比较差异均0 | 只支持已保存的合成局部性；mask仍依赖标准整图编码器，不能称最终检测鲁棒 |
+| Joint K/V重排 | capsules seed1 raw最大差异0.00021409988403320312，超过冻结0.0002 | 工程门失败；失败完整差分向量未保存，尚不能定位具体层/patch |
+| 五臂检测评价、正常FP/FN、像素指标、bootstrap | **NOT_RUN**，仅生成168/504份未最终封存的query/cal预测 | 没有完整方法分数、误报/漏检或收益结论；不是科学NO_GO |
+| 独立预测审计 / 独立效率 / 指标审计 | **NOT_RUN** | 无真实匹配审计或速度收益结论 |
+
+修正版在1052次前向预留、infer阶段174.27秒后停止；加首次失败4次，总1056/2200次。两次infer耗时分别7.89与174.27秒，完整流水线分别18.81与184.39秒；这些是失败运行耗时，不是每图效率。最后一次前向已有比较值，ledger预留在调用前写入，成本仍统一按reservation口径。保留996份特征、6份context、6份bank、168份预测及8份中心probe；大数组仍在服务器，仅compact回执与8份小向量复制到仓库。未进入GT解码阶段。剩余1144次预算理论上容纳原计划尾部，但当前阻塞是已失败的冻结数值门，不是单纯预算不足；跳过该检查或更改误差定义不能把原轮改为通过。上述部分结果不能拼接为完整五臂评价。
+
+证据入口：[收尾回执](closeout.json)、[修正版失败](backend_run/failure.json)、[流水线记录](backend_run/pipeline_status.json)、[前向ledger](backend_run/forward_ledger.jsonl)、[全部服务器文件身份](backend_inventory.json)、[独立机制复核](mechanism_review.json)、[独立失败范围复核](failure_review.json)。
+
+源码中joint重排对K、V使用完全相同的逐层row permutation，未发现错配；normal_context不读取value-only permutation。浮点运算顺序变化可能引入差异，这是与[PyTorch 2.5.1数值说明](https://github.com/pytorch/pytorch/blob/v2.5.1/docs/source/notes/numerical_accuracy.rst)一致的**待验证解释**，不是本次因果诊断。完整失败向量及逐层query轨迹未保存，不能从现有中心probe复算失败最大值；不事后改容差为PASS。下一工程步骤应先固定同一输入/KV的逐层FP32与FP64对照并保存差分，再决定数值合同及是否重启；该步骤未运行。
 
 ## 初次执行与后端修正
 
 原冻结`a9b913c`在第一组4张正常参考的标准前向复现门停止：最大raw差异0.0002002716064453125，超过既定0.0002。尚未生成候选bank、query/cal预测或读取GT；不是方法检测负结果。[原失败](initial_failure/failure.json)、[4次前向ledger](initial_failure/forward_ledger.jsonl)及原运行日志保留，旧producer、协议和服务器目录不变。
 
-代码审查确认原BNM未覆盖PyTorch SDPA默认调度，而初次producer全局关闭flash/memory-efficient后端，影响了标准模型路径。最小修正让standard capture、manual replay、official probe和mask encoder恢复默认调度，仅在conditioned `encode`中局部启用MATH；不放宽容差，不换样本或方法。后端差异是否解决原误差仍须同参考重放验证，未profile具体kernel。
+代码审查确认原BNM未覆盖PyTorch SDPA默认调度，而初次producer全局关闭flash/memory-efficient后端，影响了标准模型路径。最小修正让standard capture、manual replay、official probe和mask encoder恢复默认调度，仅在conditioned `encode`中局部启用MATH；不放宽容差，不换样本或方法。修正后的24张参考已独立复算为零差异；未profile具体kernel，不能把原失败归因到某个已识别kernel。
 
-修正单独冻结`run_normal_context_backend.py`及`backend_protocol.json`。保留两个producer是冻结证据保护的明确例外，原文件不作为当前运行入口。新运行上限2196加原失败4次，总上限仍2200，预计总2072次；校验原失败文件和ledger后才启动。GPU阶段仍是infer≤3600秒、benchmark另≤900秒。
+修正单独冻结`run_normal_context_backend.py`及`backend_protocol.json`。保留两个producer是冻结证据保护的明确例外，原文件不作为当前运行入口。新运行上限2196加原失败4次，总上限仍2200，原计划总2072次；实际两轮合计1056次。修正版启动前校验了原失败文件和ledger。GPU阶段仍是infer≤3600秒、benchmark另≤900秒。
 
 ## 固定问题与方法
 
-OUR_HYPOTHESIS / UNVERIFIED：用K张正常参考的固定上下文替代待测图的token间交互，能否在排除无关query上下文影响后保留缺陷区分能力？本轮只检查实现和clean检测资格，不把结构保证直接称为部署鲁棒性。
+OUR_HYPOTHESIS / UNVERIFIED（检测阶段未完成）：用K张正常参考的固定上下文替代待测图的token间交互，能否在排除无关query上下文影响后保留缺陷区分能力？本轮只检查实现和clean检测资格，不把结构保证直接称为部署鲁棒性。
 
 1. 标准冻结DINOv2-S/14读取每组K4原始正常参考的0°图，保存全部12层`norm1→qkv`产生的patch K/V；标准前向中的CLS仍参与参考表征生成，但不进入外部上下文行。
 2. 新编码从patch embedding与原位置编码开始。每层query只读取该层固定K/V，不读取自身或其他query的K/V；保留原projection、LayerScale、残差、逐token LayerNorm/MLP。去除query CLS反馈。
@@ -35,9 +53,9 @@ OUR_HYPOTHESIS / UNVERIFIED：用K张正常参考的固定上下文替代待测�
 
 ## 成本与复现
 
-计划1860次预测/探针前向，加208次独立计时前向；总上限2200，预测GPU阶段3600秒、计时900秒、峰值20GiB。使用共享A6000，保留他人进程。计时使用seed0、每类固定2正常+2异常、3重复及每方法/类1次排除warmup，包含RGB解码、特征提取、PCA mask、同一GPU完整匹配和native map，准备建库成本单列。没有训练或速度收益承诺。
+原计划1860次预测/探针前向，加208次独立计时前向；总上限2200，预测GPU阶段3600秒、计时900秒、峰值20GiB。实际在预测阶段中止，未取得完整峰值回执和独立计时；不能把GPU阶段总耗时当每图延迟。使用共享A6000，保留他人进程。计时使用seed0、每类固定2正常+2异常、3重复及每方法/类1次排除warmup，包含RGB解码、特征提取、PCA mask、同一GPU完整匹配和native map，准备建库成本单列。没有训练或速度收益承诺。
 
-入口（`RUN`与`PROTOCOL`须指向全新运行目录和已冻结协议）：
+原冻结运行的复现顺序如下（保留失败，不代表当前版本通过准入；不可覆盖已有RUN，后续恢复需另冻结）：
 
 ```sh
 python scripts/research/test_normal_context_encoder.py
@@ -46,9 +64,9 @@ python scripts/research/audit_normal_context.py --selftest
 python scripts/research/run_normal_context_backend.py prepare --protocol "$PROTOCOL" --run "$RUN"
 python scripts/research/run_normal_context_backend.py infer --protocol "$PROTOCOL" --run "$RUN"
 python scripts/research/audit_normal_context.py --run-root "$RUN" --stage predictions --output "$RUN/audit_predictions"
+python scripts/research/run_normal_context_backend.py benchmark --protocol "$PROTOCOL" --run "$RUN"
 python scripts/research/evaluate_normal_context.py --run-root "$RUN" --protocol "$PROTOCOL" --output "$RUN/evaluation"
 python scripts/research/audit_normal_context.py --run-root "$RUN" --stage metrics --output "$RUN/audit_metrics"
-python scripts/research/run_normal_context_backend.py benchmark --protocol "$PROTOCOL" --run "$RUN"
 ```
 
 编码器合成测试需要PyTorch；其余CPU评价/指标selftest使用已有CI依赖。服务器大数组只保留run根及hash manifest，不进入Git。失败日志和冻结源码不可覆盖；工程失败与科学负结果分别报告。

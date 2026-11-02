@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-02：固定正常上下文编码初次ENGINEERING_PARITY_FAIL，手工复核后准备后端作用域修正。独立`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖#37；原冻结a9b913c、失败日志/4次正常reference前向保持。恢复标准SDPA默认调度、conditioned encode局部MATH，原容差/五臂/样本不变，新cap2196+原4≤2200。无query/GT结果，不是科学NO_GO；唯一入口：[方法、协议与复现](research/outputs/normal_context_v1/README.md)。
+2026-11-02：固定正常上下文编码ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED。独立`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖#37。原a9b913c失败4次reference前向保留；cf618db修正使24张标准reference与父BNM逐值一致，但1052次后joint K/V重排raw差异0.0002141超过冻结0.0002而停止。总1056/2200，GPU释放；168/504份预测未最终封存，GT/检测指标/效率未运行，非科学NO_GO。不自动改容差或重启；唯一入口：[实际检查、限制与复现](research/outputs/normal_context_v1/README.md)。
 
 2026-11-02：Δ-Memory设置九臂小试COMPLETE_VERIFIED / SMALL_POINT_GAIN_UNCONFIRMED。冻结558276f，仍在`research/delta-memory` / [PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)（依赖#36，未合并）。严格K参考方差平衡+晚融合AUROC96.3216%，原版96.2728%，仅+0.0488pp；正常FP同为4/192，FN47→46（救3、丢2）。五项99%区间均跨零；同设定Q96.3379%、双层平均96.8913%，原始双层平均97.1191%。28,944预测/21,148指标检查PASS，216像素敏感度检查无flag；CPU-only751秒、零新encoder。旧版96份受保护文件保持，结束本轮固定矩阵，不追加测试驱动调参。唯一入口：[设置小试结果与复现](research/outputs/delta_memory_settings_v1/README.md)。
 
