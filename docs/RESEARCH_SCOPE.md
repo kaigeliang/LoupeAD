@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**完整空间标注先验对照（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/spatial_label_prior_protocol.json)及runner在6c09cc5冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/spatial_label_prior_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/spatial_label_prior_audit.json)。沿用等预算实验30个同类fold及每头20正常+20异常源图，构建32×32逐位置GT频率与每图正负平衡加权频率两臂，无平滑/移位调参。1202缓存哈希验证，零编码/GPU、CPU1.17秒。每类取两模板中更高mean AP作强对照：macaroni1/2、pcb1/2/3/4为.0724/.0187/.2104/.0913/.1042/.3849；局部读出差距.6200/.6141/.3658/.4104/.3283/.1387，预冻结≥.10且≥4/6条件实际6/6。pcb4静态位置规律明显，但仍不足以解释全部局部读出优势。两个模板在同fold所有正常/异常图输出相同，无图像级判别能力。4822项保存分数/独立分组rank AP/AUC与汇总核对通过，误差≤3.34e−16；未独立重拟合读出或复核原始像素。所有数据仍为监督development；排除的是这两个固定空间先验，不是图像条件位置伪线索或全部上下文混淆，无方法GO。
+
 **正常参考引导的辅助源选择排重（2026-11-02）。** [原文回执](../research/outputs/crossworktree_direction_audit_v1/normal_guided_source_selection_prior_audit.json)：DFTGL预印本v1 §3.1.1/Eq1–3/Algorithm1已对每个源训练5epoch，以目标正常特征方差增量和median+N×MAD筛源；随后目标MixUp引导。已下载原PDF并固定SHA，阅读方法文字，未审图/代码；2025期刊版仅核对出版社索引方法摘要，全文403，版本差异未核实。AAAI2020 localized unsupervised instance selection的官方摘要也明确选择带标签源样本、结合未标目标；未读全文，不宣称工业像素实现同构。通用正常引导源选择不是空白；我们的异常监督读出设置不同，但还没有证据支持独立于正常分布选择的新准则，因此不为普通normal affinity启动矩阵扫查。零新训练/编码，目标ACTIVE，无方法GO。
 
 **等预算scratch形态补充审图（2026-11-02）。** [选择/审图回执](../research/outputs/crossworktree_direction_audit_v1/budget_scratch_visual_review.json)：从83双侧有类型覆盖目标中，每类按路径取前2个不在旧scratch_semantics_review的样本，共10图，pcb4无剩余；不是全历史未见数据。20源RGB/mask哈希通过，实际查看10个GT框裁片与二值mask，初版低对比mask显示修正并保留哈希记录。观察到单弯线、宽亮带、多平行线及铜白混合密集痕迹；macaroni2/082的GT细曲线不应等同附近整条显眼亮带。缩放不同，不能凭图量化宽度；此现象也非标注错误证明。没有同缺陷跨材料或无缺陷配对，因此83例同名控制不能冒称形态控制，暂不立项材料条件适配。单assistant审图、非独立标注验收，零模型前向；旧STOP保持，下一机制需明确控制外观/标注范围。
