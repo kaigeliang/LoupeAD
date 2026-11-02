@@ -59,3 +59,5 @@ VisA仍为主任务；MVTec等现有公开数据仅作披露的辅助来源。�
 4. 最小验证若没有超出抽样波动、跨产品可重复的结论变化，停止，不扩类别/参数追显著。不能只凭AUROC排序翻转，必须关联漏检、定位与正常代价。
 
 只有跨过上述门槛，才可称“值得投入CVPR周期的方向”；当前仅为唯一待验证候选。失败时提交关闭结论，不自动换下一方向。禁止继续无限搜索。
+
+初步数据盘点（非准入通过）：现有MVTec manifest中scratch在capsule/metal_nut/pill/wood分别23/23/24/21图，crack在capsule/hazelnut/pill/tile分别23/18/26/17图，bent在grid/metal_nut分别12/25图。见[标签计数](factorial_candidate_inventory.json)。仅文件夹名统计，未合并同义名、未审核形态、未分配近远域或构造四格，不作为泛化证据。
