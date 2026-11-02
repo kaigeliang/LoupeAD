@@ -1,6 +1,6 @@
 # 现代检测器对照与独立确认 v1
 
-状态：**MODERN_MATRIX_COMPLETE_VERIFIED / ACCESS_RECOVERED_DATA_QUALIFICATION_PENDING**。协议冻结commit `c6062ae`，随后实际执行22组完整配对；零新模型forward、零训练。没有用缺少独立数据的事实把旧数据重标为holdout。
+状态：**MODERN_MATRIX_COMPLETE_VERIFIED / MPDD_DOWNLOAD_AND_FROZEN_PIPELINE_STARTED**。协议冻结commit `c6062ae`，随后实际执行22组完整配对；零新模型forward、零训练。没有用缺少独立数据的事实把旧数据重标为holdout。
 
 ## 冻结与复现
 
@@ -36,3 +36,11 @@ AC几何对照always-output any-hit净+12、>50%净−40；gated净−16/−47�
 最小修复：`urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))`，后续分享解析、目录查询与文件下载使用同一个opener/session。当前访问阻塞解除；全量数据获取、hash/split资格与正式推理仍未完成。不能继续将此次403归因于作者或链接失效。
 
 已在服务器读取`bracket_black/train/good/000.png`的64字节并确认PNG签名；原目录列出289文件。可复用修复客户端为`scripts/research/mpdd_source.py`（`--probe-normal`只读正常样本头，不解码图像或GT）。直接文件URL一次超时，REST文件端点成功；不将单次超时再误判为权限故障。
+
+## 本轮正式执行
+
+用户已明确授权“下载然后做实验”。官方全量清单为1628文件、1,824,764,281字节。下载及后续实验已在服务器独立目录`/data/disk1/home/kgliang033/runs/mpdd_confirmation_v1`启动；原403回执仍保留。当前未取得最终实验结果，不能称独立确认完成。
+
+可复现入口：`scripts/research/download_mpdd.py`保留Cookie并按大小/SHA256断点续传；`mpdd_confirmation.py`先完整核验原件并仅解码RGB做重复组排除，再执行冻结正常校准和推理；`evaluate_mpdd.py`只有核验prediction seal后才解码GT。`run_mpdd_confirmation.py`串联各阶段，任何失败停止，不自动重跑推理。代码快照、协议及权重哈希随运行封存，所有大数据/地图留服务器，不进Git。
+
+服务器回执：`data/inventory.json`、`data/download_manifest.json`、`qualification.json`、`normal_smoke.json`、`prediction_seal.json`、`evaluation.json`；按阶段产生，文件不存在代表未完成。`pipeline_status.json`与`download.log`用于实时状态，不能当作研究结论。
