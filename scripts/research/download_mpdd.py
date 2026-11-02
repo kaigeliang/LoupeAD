@@ -10,7 +10,7 @@ def digest(p):
     return h.hexdigest()
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--workers',type=int,default=4,choices=range(1,13));args=ap.parse_args()
     out=args.output;out.mkdir(parents=True,exist_ok=True)
     inv=out/'inventory.json';session=connect()
     if inv.exists():items=json.loads(inv.read_text())
@@ -54,7 +54,7 @@ def main():
                 if hasattr(local,'session'):del local.session
                 time.sleep(2**attempt)
     records=[]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         for record in pool.map(fetch,items):
             records.append(record)
             if len(records)%25==0:print(json.dumps(dict(stage='download',complete=len(records),total=len(items))),flush=True)

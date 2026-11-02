@@ -46,3 +46,9 @@ AC几何对照always-output any-hit净+12、>50%净−40；gated净−16/−47�
 服务器回执：`data/inventory.json`、`data/download_manifest.json`、`qualification.json`、`normal_smoke.json`、`prediction_seal.json`、`evaluation.json`；按阶段产生，文件不存在代表未完成。`pipeline_status.json`与`download.log`用于实时状态，不能当作研究结论。
 
 [启动代码封存](mpdd_pipeline_launch.json)、[项目暴露范围核查](mpdd_exposure_audit.json)、[运行状态快照](mpdd_execution_status.json)。状态快照不是实时监控；后续以服务器回执为准。本轮检查下载294/1628，download PID1563115、pipeline PID1563729均存活，未开始模型forward。
+
+## 阈值/响应补充分析（结果前冻结）
+
+用户授权沿参考扩充机制继续。原主协议与运行源码保持不变；[补充协议](mpdd_mechanism_protocol.json)在MPDD预测前单独冻结，增加地图/阈值2×2交叉、20次配对leave-one-normal-out校准敏感度，以及旧地图空间集中度对低余量基线的风险预测比较。不得把新地图或GT区域的响应下降当作事前预测器，不拟合、不调阈值、不筛种子；未通过预设门槛即记录无新增预测价值。[启动封存](mpdd_mechanism_launch.json)。
+
+下载基础设施因四路过慢调整为12路断点续传，旧日志和初始启动记录保留在服务器`acquisition/`，原科学代码目录未改；[续传回执](mpdd_acquisition_resume.json)。此调整发生在任何模型推理之前，不重启已执行的实验。
