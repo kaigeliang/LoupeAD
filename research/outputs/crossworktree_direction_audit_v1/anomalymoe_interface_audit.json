@@ -1,0 +1,41 @@
+{
+  "status": "OFFICIAL_CODE_INTERFACE_QUALIFIED_NOT_MODEL_RESULT",
+  "repository": "https://github.com/CASIA-LMC-Lab/AnomalyMoE",
+  "commit": "c612630731fdc3b5c91b2132e72b14edd998288a",
+  "files": {
+    "README.md": "2af1657ae9ae3588d93c6fee2f1195e101504dbfd23803400b12d65e4d810029",
+    "models/anomalymoe.py": "2d68df9168d5454702140fd7304745df9c46d1ee6b14fc2f0c4043626a6f95b6",
+    "test.py": "3a8afe72fd0f994bbfd2392774fa3bf014b21d9752d45594ecdfaaf40411d961"
+  },
+  "findings": [
+    {
+      "kind": "CODE_OBSERVATION",
+      "location": "models/anomalymoe.py:327-343",
+      "claim": "Final CLS drives per-image top-k expert weights, shared across spatial locations."
+    },
+    {
+      "kind": "CODE_OBSERVATION",
+      "location": "test.py:392-446",
+      "claim": "All class test maps are concatenated; each group globally min-max normalized across that cohort, then weighted by per-image maximum routing weight in each group."
+    },
+    {
+      "kind": "CODE_OBSERVATION",
+      "location": "test.py:309-350",
+      "claim": "Raw group maps already contain per-expert routing weights before the later group-weighted fusion."
+    },
+    {
+      "kind": "QUALIFICATION",
+      "location": "README.md:35,80",
+      "claim": "Official model weights and presegmented component masks linked via OneDrive; payloads not downloaded or validated."
+    }
+  ],
+  "hypothesis": "Global routing could omit evidence needed by a local defect, but no real routed/unrouted paired result exists. Test-cohort normalization must be separated before attribution.",
+  "protocol_boundary": "Original method uses trained experts and external component masks, not a direct K-shot baseline. Published 50k-iteration setting not launched. Any adapted evaluation must disclose training source, masks, geometry and cohort-derived normalization.",
+  "next_action": "Resolve checkpoint/mask payload availability and provenance, then determine bounded real-map diagnostic feasibility; do not claim new routing method or reopen old fusion STOP.",
+  "limits": [
+    "No model inference or measured detection gain.",
+    "A potential cohort dependency is code-based; magnitude and practical ranking effects unmeasured.",
+    "No claim author uses anomaly labels for normalization: values come from unlabelled test maps.",
+    "Generic routing already prior; local routing hypothesis needs separate novelty audit."
+  ]
+}
