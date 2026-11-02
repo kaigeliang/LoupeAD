@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-02 新版课程PDF核查完成：5页，arXiv/AE/AC/额外鲁棒性可选，六类及5困难例；指定seeds0/1/2与排序前20正常demo校准，旧冻结结果尚未按此对齐，agnostic本身已符合。见[课程约束](docs/COURSE_REQUIREMENTS.md)。用户要求加入CVPR三项证据补强，已在[研究稿§7](report/STORY.md#7-三项证据补强包用户要求加入尚未执行新实验)列E1设计认识/E2泛化范围/E3区域与门控语义；尚非完成补证，当前不启动新实验。
+2026-11-02 新版课程PDF核查完成：5页，arXiv/AE/AC/额外鲁棒性可选，六类及5困难例；指定seeds0/1/2与排序前20正常demo校准，旧冻结结果尚未按此对齐，agnostic本身已符合。见[课程约束](docs/COURSE_REQUIREMENTS.md)。用户要求加入CVPR三项证据补强，已在[研究稿§7](report/STORY.md#7-三项证据补强包已开始缓存补证)列E1设计认识/E2泛化范围/E3区域与门控语义；现已获用户授权先做缓存补证，首轮7200异常组件关联与4320正常零GT核验通过；149条小图漏报中仅73条/31原图丢失既有小区域命中。E1部分、E2未通过、E3语义已收窄；MVTec数组存在但进一步分类SSH超时。见[研究稿§8](report/STORY.md#8-缓存补证首轮结果2026-11-02部分完成)，不训练/新推理。
 
 2026-11-02 分析故事定向核查完成：AUPIMO正式版及IAP/PL/PCT/像素评价论文共5篇相关正文已核读；逐图、区域成功、negative flips均非新概念。主线收窄为具体操作的证据/决策归因；补入英文摘要、引言与CVPR缺口。仅复核11520既有决策，未运行新指标、训练、推理或新实验。首读[报告入口](report/README.md)，其中STORY与PRIOR_ART分别为叙事和先例依据。已有STOP保持，当前仍无CVPR投稿强度确认。
 
@@ -10,7 +10,7 @@
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
-| 真实FP/FN问题表与参考身份控制 / 本线程 | REPORT_CLOSEOUT / EXPERIMENTS_PAUSED：现有正负结果汇总；分析故事审查，不继续新模块筛选 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；当前只做证据写作，历史下一步不构成新实验授权。[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)，分支`research/failure-led-agenda` |
+| 真实FP/FN问题表与参考身份控制 / 本线程 | REPORT_CLOSEOUT / EXPERIMENTS_PAUSED：现有正负结果汇总；分析故事审查，不继续新模块筛选 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；当前允许已有缓存补证，不训练或新推理；历史下一步不构成扩实验授权。[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)，分支`research/failure-led-agenda` |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
 | 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)负结果归档；本轮保存向量复算通过，非人工科学验收 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |

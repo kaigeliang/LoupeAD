@@ -33,3 +33,51 @@ limits=['Repeated seed/condition decisions, not independent images or regions.',
 result={'status':'EXISTING_PAIRED_ROWS_VERIFIED','date':'2026-11-02','new_experiments':False,'rows':len(rows),'unique_images':len({r['image'] for r in rows}),'unique_new_small_miss_images':58,'source_sha256':{str(p.relative_to(ROOT)):sha(p) for p in [P/'receipt.json',P/'predictions.csv',P/'intervals.csv',ROOT/'scripts/joint_calibration/evaluate.py']},'by_condition':out,'limitations':limits}
 (OUT/'story_evidence_verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({'rows':len(rows),'unique_images':result['unique_images'],'by_condition':out},indent=2))
+
+# Saved-data supplement: distinguish decision flips from loss of an existing hit.
+import gzip
+component_path=ROOT/'research/outputs/course_p3_af_v1/components.csv.gz'
+with gzip.open(component_path,'rt') as f:
+ component_reader=csv.DictReader(f); component_fields=component_reader.fieldnames
+ components={ (r['class_name'],r['seed'],r['condition'],r['image']):r
+              for r in component_reader if r['arm']=='Amulti' }
+for r in rows:
+ if not r['label']:
+  assert all(r[k]==0 for k in ['small_regions','small_hits','hits','any_hit'])
+  continue
+ c=components[(r['class_name'],r['seed'],r['condition'],r['image'])]
+ for k in ['small_regions','small_hits','hits']:
+  assert int(c[k])==r[k],(r['image'],k)
+ assert int(c['gt_any_hit'])==r['any_hit']
+extra=[]
+for cond in conds:
+ rr=[r for r in rows if r['condition']==cond]
+ a=[r for r in rr if r['label']];n=[r for r in rr if not r['label']]
+ loss=[r for r in a if r['EA203'] and not r['JOINT203']]
+ small_loss=[r for r in loss if r['small_regions']>0]
+ z={'condition':cond,'anomaly_denominator':len(a),'normal_denominator':len(n),
+    'anomaly_alert_transitions':{f'{old}{new}':sum(r['EA203']==old and r['JOINT203']==new for r in a) for old in [0,1] for new in [0,1]},
+    'normal_alert_transitions':{f'{old}{new}':sum(r['EA203']==old and r['JOINT203']==new for r in n) for old in [0,1] for new in [0,1]},
+    'small_image_alert_losses':len(small_loss),
+    'small_image_alert_losses_without_prior_small_hit':sum(r['small_hits']==0 for r in small_loss),
+    'small_image_alert_losses_with_prior_small_hit':sum(r['small_hits']>0 for r in small_loss),
+    'always_output_small_hits_old_and_new':sum(r['small_hits'] for r in a),
+    'always_output_hit_changes':0,
+    'image_nfr_all_images':(len(loss)+sum(not r['EA203'] and r['JOINT203'] for r in n))/len(rr)}
+ assert sum(z['anomaly_alert_transitions'].values())==len(a)
+ assert sum(z['normal_alert_transitions'].values())==len(n)
+ extra.append(z)
+loss_rows=[r for r in rows if r['label'] and r['small_regions'] and r['EA203'] and not r['JOINT203']]
+supplement={'status':'SAVED_ROW_SUPPLEMENT_VERIFIED','date':'2026-11-02',
+ 'scope':'No inference, training, threshold search or raw-map metric evaluation.',
+ 'inputs_sha256':{str(p.relative_to(ROOT)):sha(p) for p in [component_path,P/'predictions.csv']},
+ 'component_schema':component_fields,'matched_anomaly_rows':sum(r['label'] for r in rows),'verified_zero_gt_normal_rows':sum(not r['label'] for r in rows),'by_condition':extra,
+ 'unique_images_with_small_alert_loss':len({r['image'] for r in loss_rows}),
+ 'unique_images_with_lost_preexisting_small_hit':len({r['image'] for r in loss_rows if r['small_hits']>0}),
+ 'interpretation':['Transition 10 means old alert, new no-alert; 01 means the reverse.',
+ 'NFR is old-correct to new-incorrect divided by all image decisions; normal and anomaly transitions are both included.',
+ 'Always-output equality follows from fixed maps and archived hit counts, not a newly measured AUPIMO score.',
+ 'Component table contains per-image counts, not component IDs, areas, intersection pixels or IoU; these fields cannot reconstruct IAP, PL or AUPIMO.',
+ 'No new independent cohort or method replication is established by this supplement.']}
+(OUT/'cache_evidence_supplement.json').write_text(json.dumps(supplement,indent=2)+'\n')
+print(json.dumps(supplement,indent=2))

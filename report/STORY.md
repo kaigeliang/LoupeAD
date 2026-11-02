@@ -136,9 +136,9 @@ The evidence supports a limited but concrete account. The crop comparison weaken
 
 明确结论：**这次不关闭分析线；完成一版可以被审稿人具体质疑的主线。仍不能声称稿件已经值得直接投CVPR。** 真正待建立的是超出既有指标和negative-flip常识的设计洞见及适用范围，不是新网络或更高均分。若后续证据最终只支持常识在当前项目中的重现，应据实保留课程/技术报告价值，而不是靠叙事强行扩大贡献。
 
-## 7. 三项证据补强包（用户要求加入；尚未执行新实验）
+## 7. 三项证据补强包（已开始缓存补证）
 
-三项均纳入研究稿，不把计划写成结果。以下是需要补齐的证据与判定标准；没有运行新指标、筛选新样本、重拟合或启动GPU。课程新版seed/校准对齐是独立交付事项，不能当作CVPR证据自动补齐。
+三项均纳入研究稿，不把计划写成结果。用户已授权先用已有缓存实际补证；首轮新增逐图负翻转及输出语义复核见§8。以下保留完整验收要求；没有重拟合、模型推理或启动GPU。课程新版seed/校准对齐是独立交付事项，不能当作CVPR证据自动补齐。
 
 ### E1：控制试验是否带来超出已有指标和negative flips的设计认识
 
@@ -173,3 +173,37 @@ The evidence supports a limited but concrete account. The crop comparison weaken
 ### 研究稿中的缺口段落（可直接使用）
 
 Three questions remain before a broader research claim is justified. First, the controlled comparisons must establish a design-level explanation beyond what existing localization metrics and negative-flip analysis already reveal. Second, the observed relations require support beyond the small set of pipelines and repeatedly exposed development cohorts used here. Third, region identities, localization sufficiency, and the reporting policy must be validated before changes in any-hit counts can be described as repairs or losses of real defects. We therefore distinguish verified changes in archived decisions from unverified claims about physical defect recovery. These are evidence requirements, not completed experiments or guarantees of publication.
+
+
+## 8. 缓存补证首轮结果（2026-11-02；部分完成）
+
+复现入口 `python3 report/build_story_evidence.py`；[机器回执](generated/cache_evidence_supplement.json)绑定输入SHA256。7200条异常记录逐条对齐原Amulti组件表，4320条正常记录验证GT计数为零。初次连接组件表时正常图无对应行，已按原表仅含异常图的语义分开处理，不填造组件。
+
+### E1 / E3：新增的实算结果
+
+| 条件 | 小缺陷图新增漏报 | 此前无小区域命中 | 此前有小区域命中 | always-output两版本小区域命中 | 全图像NFR |
+|---|---:|---:|---:|---:|---:|
+| clean | 38 | 19 | 19 | 2859 / 2859 | 2.222% |
+| dim_070 | 40 | 23 | 17 | 2823 / 2823 | 2.292% |
+| bright_130 | 39 | 20 | 19 | 2827 / 2827 | 2.465% |
+| shift_12_m8 | 32 | 14 | 18 | 2879 / 2879 | 2.257% |
+
+每条件1800异常、1080正常判断；NFR分子同时计异常的TP→FN和正常的TN→FP，分母2880。完整四状态计数见回执，不仅选损失项。NFR是已有定义的应用，没有指标创新主张。
+
+**149次小缺陷图新增漏报中76次此前未命中小区域；73次确实丢失已报告的小区域命中，涉及31张不同原图，合计75次区域命中。** 58张是前一集合的原图数，不能写成58张都丢失已定位小缺陷。73/75差异来自每图可能含多个区域；均含seed/扰动重复，没有新增独立样本。
+
+在always-output语义下，两版本地图固定，区域命中变化为零；在image-gated语义下才有75次丢失、180次新增、净增105次。该结果支持“报告策略改变可见命中”的有条件归因，不能写成地图损坏或真实物理缺陷被修复/损伤。此前四条件净改善与原置信区间跨零的限制均保留。
+
+### E1 / E2 / E3：缓存可行性与剩余缺口
+
+| 资产 | 本轮核查 | 可做与不可做 |
+|---|---|---|
+| JOINT预测及AF组件表 | 本地逐行交叉核验通过，包含逐图组件总数及any-hit总数 | 可计算配对翻转、计数和输出语义；没有组件ID、面积、交集像素、完整地图，不能逆推AUPIMO/IAP/PL或检验标注噪声 |
+| 旧member-b runs | 服务器实时只读检查目录存在，递归npz计数0；与2026-10-26退役回执一致 | 此路径不能提供旧地图；不是对所有磁盘/备份的穷尽搜索，不能断言所有副本不存在 |
+| MVTec baseline runs | 服务器实时只读检查目录存在，69361份npz，包含gt_audit示例 | 有继续审查价值；只确认文件存在，尚未核每份键/哈希/配对资格，不是69361张独立图或主机制复制 |
+| MVTec目录进一步分类 | 第二次SSH在banner阶段超时 | 分类/地图资格尚未完成；网络失败不代表数组丢失 |
+| 已有跨数据集证据 | 封存MVTec入口是基线及测时；VisA主要干预仍为既有开发队列 | 当前未建立匹配干预的独立确认，不能把基线模型数量当E2通过 |
+
+实时检查路径分别为服务器`/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs`与`/data/disk1/home/kgliang033/projects/aiaa3201-mvtec-ad-baselines/runs/course_p1p2_mvtec_ad_v1`。文件存在性不是内容验证。本轮没有恢复退役数组、运行新encoder或用MVTec重新挑候选。
+
+**首轮判定：E1部分补证（已有NFR可表达回归，额外设计价值仍未证明）；E2未通过；E3完成计数和语义收窄，物理区域真实性与定位充分性仍未通过。** 下一步限定为尚存MVTec缓存的schema/来源/同语义配对资格审查，以及旧地图其他已知副本定位；未取得合格地图前不声称完成现有区域指标对照。当前不足以把三个缺口标记为补齐，也不据此重启方法搜索。
