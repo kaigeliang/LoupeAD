@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**MIRAD整包目录与正常分组可行性（2026-11-02）。** [完整回执](../research/outputs/crossworktree_direction_audit_v1/mirad_archive_normal_qualification.json)：3402779062bytes下载完成，本地SHA `fe86e41428c2158384b5eea6c2f5cea503e45567c7c1856680036853fecbd7ff`；无作者整包hash，不能称作者hash验收。RAR解析6713entries/6526PNG：2398正常训练、654正常测试、1737异常测试和1737mask；每个异常文件按mask_文件名一一对应，计数与作者介绍一致。整包无非PNG文件，未验证所有压缩像素CRC或全部PNG内嵌元数据。
+
+正常可行性检查预先按SHA256(mirad-normal-style-v1|path)排序，从rabbit_pendant/train/good228图抽16；仅解码这些正常图，16文件大小/CRC通过，均无额外PNG info键。审图支持花束图案跨黑/蓝/黄背景、旋涡脸图案跨黑/绿背景；5/16帧多对象，其中一帧同款两件。回执逐图记录视觉设计集合和背景，这不是物理实物ID、采集节点或光照标签，亦不是全类独立标注。16图已暴露为development，未解码异常测试图。
+
+下一步可冻结正常设计/背景分组协议并检验标注可识别性，需把多设计同帧作为划分约束、披露正常人工标注成本；未见设计与采集变化应分别控制，不能仅随机划分或按背景替代node。数据现已能支持进一步资格检查，但没有模型收益或CVPR方法GO，VisA仍为主任务。原3.4GB包及16原图保留为实验来源，零GPU。
+
 **MIRAD公开数据入口已实查，变体身份待核（2026-11-02）。** [来源/目录回执](../research/outputs/crossworktree_direction_audit_v1/mirad_source_qualification.json)固定作者仓库commit `3095b9177844a4344b13bba4c4878a0dba97ed5f`。论文数据说明与官方示例图显示多种合法设计变化；仓库仅README/LICENSE/六图，尚无逐图变体或节点manifest。官方Drive元数据为`MIRAD.rar`3402779062bytes；首次请求是Google大文件扫描提示，按其公开下载表单读取64KiB范围，HTTP206及Content-Range一致、RAR签名通过。无整包下载、无整体SHA声明。
 
 RAR解析首20个命名条目均为building_block/ground_truth/combined/mask_000…019.png，全部位于已读prefix，无额外范围请求。仅此样本不能断言整包没有变体ID或其他元数据。该来源可继续核查“未见合法设计与缺陷”的问题，但需完整目录、正常数据的设计/采集分组、明确额外监督预算后才能冻结有意义实验；多对象、背景及设计变化可能共变。当前仅数据入口资格进展，零模型推理/GPU，无方法GO；不替换VisA主任务。
