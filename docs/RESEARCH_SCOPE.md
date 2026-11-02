@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**等预算实际源样本的类型覆盖复核（2026-11-02）。** [逐图覆盖回执](../research/outputs/crossworktree_direction_audit_v1/budget_transfer_type_coverage_audit.json)由scripts/research/audit_budget_transfer_types.py复现。不是复用整类类型列表：逐个读取60个冻结模型实际20张源异常图，连接公开类型文件名标签，保持模型/测试fold/正常对照不变。600目标中83张为单类型且两臂实际源集合均覆盖其类型，全部为scratch；同类AP逐图胜83/83。macaroni1/2、pcb1/2/3合格数16/18/14/14/20，同类减跨族mean AP为.542/.606/.630/.515/.477；pcb4仅1例，差.040，不能作类别推广。源scratch数量仍不同，同名不等于同形态/严重度/采集条件，未做像素类型QA，不能据此证明材料依赖。此为事后子集诊断，无新门槛、无重选样本/训练/GPU。旧全类同名类型诊断保留；本次新增的是对等预算实验实际源成员的覆盖检查。下一步需具体形态证据后再决定机制，不据类型同名直接设计新适配器。
+
 **等样本预算跨族读出诊断完成（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_protocol.json)与runner在c33b816冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_audit.json)。每头20正常+20异常源图，同类来源排除目标fold；跨族来源按类均分。六类×五fold×两臂=60头，L2单位局部特征、source-only标准化、ridge .01；两臂使用完全相同测试图和fold正常对照。零新编码/GPU，CPU6线程69.43秒，2404预测行；6232项预算、身份、保存行正常成本及汇总复算通过，未独立重拟合或重建token预测。远端/本地SHA一致，进程已结束。
 
 同类/跨族mean token AP：macaroni1 .6924/.0566，macaroni2 .6328/.0692，pcb1 .5763/.0836，pcb2 .5017/.0743，pcb3 .4325/.0606，pcb4 .5235/.0563；预冻结差距≥.10且≥4/6类的诊断条件实际6/6。支持“训练图数量不能解释全部迁移落差”，不支持把差距全部归因于类别本身：形态、正token数、来源多样性及采集组仍不匹配。所有数据为development且使用异常GT，非normal-only部署方法、非CVPR创新证据。后续优先寻找可区分形态/正常材料依赖的具体机制；旧同名类型子集、残差及去均值STOP不变，不做无依据的适配器扫参。边界/内部边缘路线回读仍无新增支撑，未重启。
