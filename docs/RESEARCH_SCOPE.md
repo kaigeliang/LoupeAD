@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**条件层间预测候选取消：恢复FBFT直接先例（2026-11-02）。** 旧[小缺陷诊断](../research/outputs/crossworktree_direction_audit_v1/failure_size_proxy_audit.json)已记录FBFT；本次不是发现新论文，而是补读[2407.04092v1 §3/Eq1–4](https://arxiv.org/html/2407.04092v1)。冻结ViT的两个层在相同patch位置通过两个共享MLP双向预测，只用同类正常图拟合，训练cosine loss、推理Euclidean残差相乘。由此可确认“正常数据学习层间变化、异常以条件预测误差显现”已被直接覆盖，不能当作区别于层融合的新贡献；仅换ridge、小骨干或少shot不足以成立。原文把contextualization/de-contextualization映射可逆性作为假设，不能引用成已证明的缺陷因果机制。此次只补读方法文字/公式，未审图或源码，未复现实验，也不改变此前publication资格边界。取消上一条中通用条件层间预测的候选保留状态，未启动新编码/GPU；已完成的真实失败诊断和所有STOP保持，目标ACTIVE。
+
 **层选择/融合先例与公开实现资格（2026-11-02）。** [核查回执](../research/outputs/crossworktree_direction_audit_v1/layer_selection_prior_qualification.json)：ALF出版社索引摘要已有按响应分布估计每图每层权重，基于transductive MuSc；未读完整方法，不能声称同预算实现。FARAD官方README描述伪异常评价选层窗口、频率路由；固定commit9fe245e的main.py仅12行，AST确认调用main但无定义/导入，不能当可直接复现的层选择实现；未反编译pyc或运行模型。通用选层/融合已非空白。旧late2仅合成上下文机制且已失败，不能冒称真实缺陷逐层证据；1202缓存仅末层。更具体的条件层间变化需先排查单层/融合/特征预测先例并提出区别假设，当前未冻结新实验，零前向，无方法GO。
 
 **正常/异常引导与残差代理先例边界（2026-11-02）。** [原文及源码回执](../research/outputs/crossworktree_direction_audit_v1/residual_guidance_supervision_audit.json)：NAGL v1已有正常/异常双分数及残差→query异常代理；官方commit5466edf的detection.py实际从目标test/type取异常参考并读mask，异常query按同目录选参考、正常query随机类型。query循环遍历该目录全部文件，所读评估路径未排除所选异常参考；未跑数据/权重，不声明论文分数膨胀幅度。VisA单异常目录不等于细类型oracle，须与MVTec区分。其额外目标异常、掩码、目录路由及参考查询重叠不符合本项目正常参考对照预算。HNQ-GAD的CVF官方摘要已提出残差引导support正常性代理；PDF403，仅摘要审读，不能声称实现同构。通用双引导/残差代理不是新贡献，监督设置不同也不自动成立创新。零新前向，无方法GO，继续筛选具体区别机制。
