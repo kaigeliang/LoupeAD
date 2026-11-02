@@ -56,7 +56,7 @@ python source/plot_bnm.py --run-root .
 
 **完成并独立核验；当前固定BNM配方不晋级。** BNM的Image AUROC为95.30%，低于四个对照；相对独立平均的下降在四比较校正后的区间内仍为负。相对官方或独立max的区间跨零，说明增益未确认，不能写成已证明两者等效。保留全部正负变化，不再沿本轮配方扫层号、权重或扩矩阵。
 
-以下为两类等权macro，先每seed平均类别、再跨三个reference seed取均值；AUROC给出sample std（ddof=1），其余列为均值，单位%。
+以下为两类等权macro，先每seed平均类别、再跨三个reference seed取均值；Image AUROC给出sample std（ddof=1），其余列为均值，单位%。
 
 | 方法 | Image AUROC ↑ | Pixel AUROC ↑ | Pixel AP ↑ | 正常图FPR ↓ | 异常召回 ↑ |
 |---|---:|---:|---:|---:|---:|
