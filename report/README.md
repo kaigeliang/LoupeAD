@@ -27,7 +27,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 
 课程要求映射：Part1模板/AE；Part2 AD四shot三seed及AC比较；Part3裁块、边界回退和校准尝试及受控负结果。指标、预算、效率、二十例以上病例材料均有既有来源；报告正文展示代表图，完整病例在各结果目录。不得把课程分析完成等同于成功新方法、正式课程验收或CVPR投稿资格。
 
-待外部交付事项：合作者信息、独立人工审阅、demo及任何要求的外部提交。未同步Overleaf、未提交Canvas/arXiv/CVPR，未修改仓库可见性。当前新实验暂停。新版课程要求已更新于[课程约束](../docs/COURSE_REQUIREMENTS.md)：arXiv可选；现有报告仍为旧seed/校准协议，不能直接标为新版指定复现。研究稿三项补强包E1/E2/E3见[STORY §7](STORY.md#7-三项证据补强包已开始缓存补证)，首轮缓存补证已完成逐图关联与语义拆分，三项仍未全部通过；详见[补证结果§8](STORY.md#8-缓存补证首轮结果2026-11-02部分完成)及[机器回执](generated/cache_evidence_supplement.json)。
+待外部交付事项：合作者信息、独立人工审阅、demo及任何要求的外部提交。未同步Overleaf、未提交Canvas/arXiv/CVPR，未修改仓库可见性。课程旧候选保持停止；本轮单独授权的MPDD确认已完成。新版课程要求已更新于[课程约束](../docs/COURSE_REQUIREMENTS.md)：arXiv可选；现有报告仍为旧seed/校准协议，不能直接标为新版指定复现。研究稿三项补强包E1/E2/E3见[STORY §7](STORY.md#7-三项证据补强包已开始缓存补证)，首轮缓存补证已完成逐图关联与语义拆分，三项仍未全部通过；详见[补证结果§8](STORY.md#8-缓存补证首轮结果2026-11-02部分完成)及[机器回执](generated/cache_evidence_supplement.json)。
 
 
 研究稿新增补证：600张原GT哈希及7200条区域计数核验；[GT身份回执](generated/story_asset_audit.json)。MVTec全15类、1725图、1888原区域的[配准对照回执](generated/cached_alignment_evidence.json)显示always-output下any-hit净+11、>50%覆盖净−5；仅回放保存记录，不是完整IAP或新独立确认。范围判断见[STORY §9](STORY.md#9-第二轮缓存补证与成稿2026-11-02)。
@@ -35,7 +35,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 研究稿复现：先运行`python3 report/build_story_evidence.py`；需要重新读取远端原件时运行`python3 report/audit_story_assets.py`与`python3 report/audit_cached_alignment.py`。用含matplotlib环境运行`python report/build_analysis_figures.py`生成图表，再在report目录执行`latexmk -pdf -outdir=build analysis.tex`。图表PDF随源稿保存；预览图和编译中间件留在忽略的build目录。课程源稿不被替换。
 
 
-现代检测器补证已按预先冻结协议执行，见[唯一实验入口](../research/outputs/modern_confirmation_v1/README.md)。AD参考数增长全部预定对照均双标准净改善，AC几何对照有符号反转；支持与反证均进入正文。MPDD独立确认因作者下载403及无合格副本，保持NOT_RUN。用户已授权必要新实验，当前阻塞是数据资格，不是未获实验许可。
+现代检测器补证已按预先冻结协议执行，见[唯一实验入口](../research/outputs/modern_confirmation_v1/README.md)。AD参考数增长全部预定对照均双标准净改善，AC几何对照有符号反转；支持与反证均进入正文。MPDD六类独立确认现已完成：主结果与校准敏感性进入正文，预设风险预测器未通过门槛；完整矩阵和不可估计项均保留。
 
 
-MPDD访问更新：403已查明为我们的urllib客户端未保留重定向Cookie；加CookieJar后匿名目录可读，两端复现。不是已证实的作者链接失效。见[诊断回执](../research/outputs/modern_confirmation_v1/access_diagnosis.json)；访问已恢复，独立确认仍需完成全量数据资格。
+MPDD访问更新：403已查明为我们的urllib客户端未保留重定向Cookie；加CookieJar后匿名目录可读，两端复现。不是已证实的作者链接失效。见[诊断回执](../research/outputs/modern_confirmation_v1/access_diagnosis.json)；访问修复后已完成全量数据资格与实验；历史403回执保留。
+
+MPDD新增表格复现：`python3 report/build_mpdd_tables.py`，使用实验入口的主结果和机制回执；研究稿现为8页正文、1页参考文献、2页附录。对应最新判定见STORY§12。

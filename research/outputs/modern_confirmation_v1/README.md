@@ -1,6 +1,6 @@
 # 现代检测器对照与独立确认 v1
 
-状态：**MODERN_MATRIX_COMPLETE_VERIFIED / MPDD_DOWNLOAD_AND_FROZEN_PIPELINE_STARTED**。协议冻结commit `c6062ae`，随后实际执行22组完整配对；零新模型forward、零训练。没有用缺少独立数据的事实把旧数据重标为holdout。
+状态：**MODERN_MATRIX_COMPLETE_VERIFIED / MPDD_PRIMARY_AND_MECHANISM_COMPLETE**。协议冻结commit `c6062ae`，随后完成22组历史配对回放（零新forward）及MPDD新增643次前向（零训练）。没有用缺少独立数据的事实把旧数据重标为holdout。
 
 ## 冻结与复现
 
@@ -16,39 +16,57 @@ AC几何对照always-output any-hit净+12、>50%净−40；gated净−16/−47�
 
 以上MVTec数据早已评价；本轮只是在计算新配对区域结果前冻结分析，不构成新独立样本。AD参考增长与AC几何变化也不是同一种干预。
 
-## 独立确认：已冻结，未运行
+## 独立确认的数据门历史（现已完成，结果见下文）
 
 按[MPDD作者仓库](https://github.com/stepanje/MPDD)指定全官方队列，预定AD common448 agnostic K1→4、seeds0/1/2、前20正常校准、剩余正常哈希排序嵌套参考；不训练，最多3000query/100reference forward、60 GPU分钟。必须先获得可核验原件、冻结hash manifest、查train/test重复与项目暴露，预测封存前不读test masks。
 
 [数据访问回执](data_access.json)：作者SharePoint链接在Mac两种正常请求和kliang-server均403；范围明确的服务器副本搜索无合格MPDD命中。未完成内容/暴露资格，未运行正常smoke或正式推理。GPU资源只读检查有余量，不是算力不足；未终止或干预其他用户510MiB驻留进程。访问失败不是检测负结果。
 
-下一项具体依赖：全量合法MPDD官方原件（train、test/validation和像素mask）或可访问的作者下载链接。取得后沿用冻结协议完成资格、正常smoke和有界推理；不得根据已知现代矩阵结果换数据集或调标准。
+当时的具体依赖（现已解决）：全量合法MPDD官方原件（train、test/validation和像素mask）或可访问的作者下载链接。取得后沿用冻结协议完成资格、正常smoke和有界推理；不得根据已知现代矩阵结果换数据集或调标准。
 
 ## 写作
 
-现代支持与反证均进入[英文研究稿](../../../report/analysis.tex)的现代对照节，完整22行矩阵入附录。独立确认未完成写入正文。当前支持“操作依赖的异质性”，不支持“现代检测器普遍符号反转”或“独立确认已通过”。
+现代支持与反证均进入[英文研究稿](../../../report/analysis.tex)的现代对照节，完整22行矩阵入附录。MPDD独立队列现已进入正文，支持与反证均保留。当前支持“操作依赖的异质性”，不支持“现代检测器普遍符号反转”或“新预测规则已验证”。
 
 
 ## 403根因更正（同日后续核查）
 
 [请求对照回执](access_diagnosis.json)推翻了“需换作者链接才能继续”的阻塞判断：Python默认urllib没有CookieJar，分享链接302后丢失匿名授权Cookie，onedrive.aspx返回403；仅换浏览器UA会转微软登录；**保留Cookie后，两种UA都返回200 OneDrive**。Mac与kliang-server复现一致，页面标记anonymous guest，REST接口已经列出全部六类。无需登录、账号、修改权限或改VPN。此前`data_access.json`保留为历史失败记录，不删改。
 
-最小修复：`urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))`，后续分享解析、目录查询与文件下载使用同一个opener/session。当前访问阻塞解除；全量数据获取、hash/split资格与正式推理仍未完成。不能继续将此次403归因于作者或链接失效。
+最小修复：`urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))`，后续分享解析、目录查询与文件下载使用同一个opener/session。当时访问阻塞解除但全量资格与推理尚未完成；现已完成，见下文结果与执行回执。不能继续将此次403归因于作者或链接失效。
 
 已在服务器读取`bracket_black/train/good/000.png`的64字节并确认PNG签名；原目录列出289文件。可复用修复客户端为`scripts/research/mpdd_source.py`（`--probe-normal`只读正常样本头，不解码图像或GT）。直接文件URL一次超时，REST文件端点成功；不将单次超时再误判为权限故障。
 
-## 本轮正式执行
+## 下载与执行启动记录（已完成）
 
-用户已明确授权“下载然后做实验”。官方全量清单为1628文件、1,824,764,281字节。下载及后续实验已在服务器独立目录`/data/disk1/home/kgliang033/runs/mpdd_confirmation_v1`启动；原403回执仍保留。当前未取得最终实验结果，不能称独立确认完成。
+用户已明确授权“下载然后做实验”。官方全量清单为1628文件、1,824,764,281字节。下载及后续实验已在服务器独立目录`/data/disk1/home/kgliang033/runs/mpdd_confirmation_v1`启动；原403回执仍保留。启动时尚未取得最终实验结果；现已完成，以下结果节与完成回执为准。
 
 可复现入口：`scripts/research/download_mpdd.py`保留Cookie并按大小/SHA256断点续传；`mpdd_confirmation.py`先完整核验原件并仅解码RGB做重复组排除，再执行冻结正常校准和推理；`evaluate_mpdd.py`只有核验prediction seal后才解码GT。`run_mpdd_confirmation.py`串联各阶段，任何失败停止，不自动重跑推理。代码快照、协议及权重哈希随运行封存，所有大数据/地图留服务器，不进Git。
 
 服务器回执：`data/inventory.json`、`data/download_manifest.json`、`qualification.json`、`normal_smoke.json`、`prediction_seal.json`、`evaluation.json`；按阶段产生，文件不存在代表未完成。`pipeline_status.json`与`download.log`用于实时状态，不能当作研究结论。
 
-[启动代码封存](mpdd_pipeline_launch.json)、[项目暴露范围核查](mpdd_exposure_audit.json)、[运行状态快照](mpdd_execution_status.json)。状态快照不是实时监控；后续以服务器回执为准。本轮检查下载294/1628，download PID1563115、pipeline PID1563729均存活，未开始模型forward。
+[初始启动代码封存](mpdd_pipeline_launch.json)、[项目暴露范围核查](mpdd_exposure_audit.json)、[最终执行核验](mpdd_execution_status.json)。旧下载PID与进度属于历史，当前主实验和补充分析均已完成。
 
 ## 阈值/响应补充分析（结果前冻结）
 
 用户授权沿参考扩充机制继续。原主协议与运行源码保持不变；[补充协议](mpdd_mechanism_protocol.json)在MPDD预测前单独冻结，增加地图/阈值2×2交叉、20次配对leave-one-normal-out校准敏感度，以及旧地图空间集中度对低余量基线的风险预测比较。不得把新地图或GT区域的响应下降当作事前预测器，不拟合、不调阈值、不筛种子；未通过预设门槛即记录无新增预测价值。[启动封存](mpdd_mechanism_launch.json)。
 
 下载基础设施因四路过慢调整为12路断点续传，旧日志和初始启动记录保留在服务器`acquisition/`，原科学代码目录未改；[续传回执](mpdd_acquisition_resume.json)。此调整发生在任何模型推理之前，不重启已执行的实验。
+
+## 完成结果：MPDD与机制分析
+
+状态：**COMPLETE_PRIMARY_AND_MECHANISM_VERIFIED / NO_ADDED_PREDICTIVE_VALUE_ESTABLISHED**。完整1628文件，888训练正常、458测试（176正常/282异常）、508原区域；RGB重复组0。578 query+65 reference forwards，零训练，GPU约106秒。见[核验回执](mpdd_execution_status.json)、[主结果](mpdd_evaluation.json)、[补充结果](mpdd_mechanism_result.json)。
+
+| Seed | ΔAUROC(pp) | always any | always >50% | gated any | gated >50% | 正常新FP/移除 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | +8.21 | +13 | +30 | -1 | +23 | 7/23 |
+| 1 | +8.60 | +53 | +40 | +25 | +19 | 7/4 |
+| 2 | +9.18 | +52 | +47 | +35 | +40 | 11/5 |
+
+**机制而非恒等式**：seed0充分覆盖成功数的地图/阈值2×2为111（旧/旧）、66（新/旧）、272（旧/新）、141（新/新）；对应正常图报警30/2/115/14。只下调旧地图阈值与联合更新不是同一正常成本。主队列充分覆盖净增在任何单个正常校准样本删去时仍为正，范围27–42/39–55/41–51。
+
+**具体失败敏感性**：13个名义充分覆盖丢失出现次数只有2个对所有校准删一保持。metal_plate/seed1去掉正常校准011后，K4地图阈值0.32813→0.29602，地图不变，区域净−8→+7；但正常正像素1837→8612、带正地图正常图7→12，图像报警仍11/26。[完整正常成本审计](mpdd_normal_cost_audit.json)是结果后的成本披露，不冒称预注册，也不建议按GT表现丢弃校准样本。
+
+**预测检验未通过**：只有metal_plate/seed1满足至少5丢失/5保留（8/25），集中度AUROC0.80，对照map/image低余量0.72/0.73；其余无足够事件，不能据一个小单元宣称泛化。既定三类/三seed门槛未过，不追加特征搜索。
+
+**设计结论**：扩库与校准联合验收；记录正常校准影响范围；图像与空间误报成本分开；可事前测量阈值敏感性，但尚不能据此预测真实缺陷损失。不是新的安全参考选择方法，也未证明CVPR创新充分。

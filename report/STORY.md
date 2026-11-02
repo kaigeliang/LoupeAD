@@ -267,3 +267,24 @@ AC common448→native518在always-output下any-hit+12/>50%−40，gated−16/−
 ### 新颖性边界
 
 本轮补查[AnomalyDINO作者摘要](https://arxiv.org/abs/2405.14529)确认其本来就是patch最近邻路线；[Anomalib后处理文档](https://anomalib.readthedocs.io/en/feat-benchmark-dashboard/markdown/guides/how_to/models/post_processor.html)已有正常验证集最大分数阈值；不能把正常校准本身当创新。另发现[Training-Free Human-in-the-Loop Anomaly Detection via Memory Bank Correction](https://arxiv.org/abs/2608.17775)的作者摘要已讨论正常patch增补、自校准novelty gate与修正集泄漏。本轮仅核读其摘要，未判定完整技术重复；它足以阻止我们把“编辑memory bank减少误报”当作未有人做过的方向。当前不展开新的候选搜索。
+
+
+## 12. MPDD完成后的设计判断
+
+状态：**COMPLETE_PRIMARY_AND_MECHANISM_VERIFIED / NO_ADDED_PREDICTIVE_VALUE_ESTABLISHED**。完整1628文件，888训练正常、458测试（176正常/282异常）、508原区域；RGB重复组0。578 query+65 reference forwards，零训练，GPU约106秒。见[核验回执](../research/outputs/modern_confirmation_v1/mpdd_execution_status.json)、[主结果](../research/outputs/modern_confirmation_v1/mpdd_evaluation.json)、[补充结果](../research/outputs/modern_confirmation_v1/mpdd_mechanism_result.json)。
+
+| Seed | ΔAUROC(pp) | always any | always >50% | gated any | gated >50% | 正常新FP/移除 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | +8.21 | +13 | +30 | -1 | +23 | 7/23 |
+| 1 | +8.60 | +53 | +40 | +25 | +19 | 7/4 |
+| 2 | +9.18 | +52 | +47 | +35 | +40 | 11/5 |
+
+**机制而非恒等式**：seed0充分覆盖成功数的地图/阈值2×2为111（旧/旧）、66（新/旧）、272（旧/新）、141（新/新）；对应正常图报警30/2/115/14。只下调旧地图阈值与联合更新不是同一正常成本。主队列充分覆盖净增在任何单个正常校准样本删去时仍为正，范围27–42/39–55/41–51。
+
+**具体失败敏感性**：13个名义充分覆盖丢失出现次数只有2个对所有校准删一保持。metal_plate/seed1去掉正常校准011后，K4地图阈值0.32813→0.29602，地图不变，区域净−8→+7；但正常正像素1837→8612、带正地图正常图7→12，图像报警仍11/26。[完整正常成本审计](../research/outputs/modern_confirmation_v1/mpdd_normal_cost_audit.json)是结果后的成本披露，不冒称预注册，也不建议按GT表现丢弃校准样本。
+
+**预测检验未通过**：只有metal_plate/seed1满足至少5丢失/5保留（8/25），集中度AUROC0.80，对照map/image低余量0.72/0.73；其余无足够事件，不能据一个小单元宣称泛化。既定三类/三seed门槛未过，不追加特征搜索。
+
+**设计结论**：扩库与校准联合验收；记录正常校准影响范围；图像与空间误报成本分开；可事前测量阈值敏感性，但尚不能据此预测真实缺陷损失。不是新的安全参考选择方法，也未证明CVPR创新充分。
+
+上述实验入口链接均位于`research/outputs/modern_confirmation_v1/`。E2新增独立项目队列证据，但不是VisA干预的直接复现；E1得到具体校准敏感性和输出成本诊断，未得到可靠跨类预测器；E3仍不支持物理缺陷被修复或损伤的强表述。
