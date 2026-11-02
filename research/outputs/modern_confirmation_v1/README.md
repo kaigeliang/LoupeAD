@@ -44,3 +44,5 @@ AC几何对照always-output any-hit净+12、>50%净−40；gated净−16/−47�
 可复现入口：`scripts/research/download_mpdd.py`保留Cookie并按大小/SHA256断点续传；`mpdd_confirmation.py`先完整核验原件并仅解码RGB做重复组排除，再执行冻结正常校准和推理；`evaluate_mpdd.py`只有核验prediction seal后才解码GT。`run_mpdd_confirmation.py`串联各阶段，任何失败停止，不自动重跑推理。代码快照、协议及权重哈希随运行封存，所有大数据/地图留服务器，不进Git。
 
 服务器回执：`data/inventory.json`、`data/download_manifest.json`、`qualification.json`、`normal_smoke.json`、`prediction_seal.json`、`evaluation.json`；按阶段产生，文件不存在代表未完成。`pipeline_status.json`与`download.log`用于实时状态，不能当作研究结论。
+
+[启动代码封存](mpdd_pipeline_launch.json)、[项目暴露范围核查](mpdd_exposure_audit.json)、[运行状态快照](mpdd_execution_status.json)。状态快照不是实时监控；后续以服务器回执为准。当前下载145/1628，download PID1563115、pipeline PID1563729均存活，未开始模型forward。
