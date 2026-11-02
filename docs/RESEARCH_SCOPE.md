@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**ISP-AD重复采集配对资格未建立（2026-11-02）。** [回执](../research/outputs/crossworktree_direction_audit_v1/ispad_pair_identity_qualification.json)：作者[论文v2](https://arxiv.org/html/2503.04997v2)§3.2.5提到同缺陷可能在不同位置、ASM照明下重复出现；这不是同一实物缺陷前后配对。作者仓库commit cce20cdc及Zenodo concept14911042→version14911043实查。unsupervised.zip 425983226bytes，只读末2MiB（HTTP206范围验证），完整central directory1101707bytes/9439entries解析通过；未下载整包、未验整包MD5或解码PNG。目录无独立实物/重复缺陷pair manifest；顺序编号不能用于跨模态连接。CRC/大小验证提取changelog和license，未给配对信息；loader只验证图像-mask同stem。监督HDF5、PNG内嵌信息未查，不能声称所有潜在身份线索均不存在。
+
+作者已披露ASM异常裁块边框伪影及裁剪建议；监督实验用test作validation亦见§4.2，不能照搬为独立确认。旧四角干预已经STOP，不以这项资料重启背景去偏或将已披露伪影包装成创新。该数据尚不能支撑我们所需的真实缺陷/采集变化成对验证；零模型运行，VisA目标不变，无方法GO。
+
+
 **反向匹配竞争附加信号STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/reverse_competition_protocol.json)在commit80e7f03冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/reverse_competition_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/reverse_competition_audit.json)。对query q最近参考r*，再找该参考在当前query图的最近token q*，regret=d(q,r*)−d(q*,r*)。同最近距离正常decile内，用正regret区分缺陷token与正常图token，每图等权；与旧gap实验的信号不同，保留旧STOP。全部1202图/24参考、K4 seed17仅angle0，零encoder。门槛≥4/6类conditional AUC≥.55且超同stratum距离≥.02，实际0/6。
 
 距离/正regret条件AUROC：macaroni1 .58413/.54380；macaroni2 .59639/.49187；pcb1 .62260/.45318；pcb2 .56506/.52208；pcb3 .54409/.47779；pcb4 .53081/.43084。共享GPU5.063秒、总17.650秒、峰值168563200bytes。保存数组rank-AUC独立计算最大误差4.29e−14；1202图d1、最近索引与GT同旧angle0检索完全一致，未独立重建全部反向矩阵。无FPR/最终检测收益声明。正信号六类均弱于d1，停止，不翻转符号、不扫排除半径。HETMM互匹配与ReConPatch互近邻为已有先例；此探针只验证机制资格，不能主张互匹配首次创新。目标仍ACTIVE。
