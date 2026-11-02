@@ -2,6 +2,7 @@
 
 本轮只使用已有结果，未训练、推理或启动新实验。报告定位为十二类 VisA 基线、Part 3 受控改进尝试与失败分析；不宣称新检测器或已具备CVPR贡献。
 
+- [完整英文研究稿 PDF](build/analysis.pdf) / [LaTeX](analysis.tex)：6页主文+参考文献+复现附录，含两图三表；原GT核查及MVTec完整配准对照已补入，非投稿就绪声明。
 - [课程报告 PDF](build/main.pdf)：8页正文 + 1页参考文献；英文CVPR版式。
 - [LaTeX 主文件](main.tex)：可编辑源稿，保留方法/预算/校准定义；完整逐类及划分表在 generated/。
 - [可写与不可写清单](CLAIMS.md)：证据、负结果、未运行及归因限制。
@@ -27,3 +28,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 课程要求映射：Part1模板/AE；Part2 AD四shot三seed及AC比较；Part3裁块、边界回退和校准尝试及受控负结果。指标、预算、效率、二十例以上病例材料均有既有来源；报告正文展示代表图，完整病例在各结果目录。不得把课程分析完成等同于成功新方法、正式课程验收或CVPR投稿资格。
 
 待外部交付事项：合作者信息、独立人工审阅、demo及任何要求的外部提交。未同步Overleaf、未提交Canvas/arXiv/CVPR，未修改仓库可见性。当前新实验暂停。新版课程要求已更新于[课程约束](../docs/COURSE_REQUIREMENTS.md)：arXiv可选；现有报告仍为旧seed/校准协议，不能直接标为新版指定复现。研究稿三项补强包E1/E2/E3见[STORY §7](STORY.md#7-三项证据补强包已开始缓存补证)，首轮缓存补证已完成逐图关联与语义拆分，三项仍未全部通过；详见[补证结果§8](STORY.md#8-缓存补证首轮结果2026-11-02部分完成)及[机器回执](generated/cache_evidence_supplement.json)。
+
+
+研究稿新增补证：600张原GT哈希及7200条区域计数核验；[GT身份回执](generated/story_asset_audit.json)。MVTec全15类、1725图、1888原区域的[配准对照回执](generated/cached_alignment_evidence.json)显示always-output下any-hit净+11、>50%覆盖净−5；仅回放保存记录，不是完整IAP或新独立确认。范围判断见[STORY §9](STORY.md#9-第二轮缓存补证与成稿2026-11-02)。
+
+研究稿复现：先运行`python3 report/build_story_evidence.py`；需要重新读取远端原件时运行`python3 report/audit_story_assets.py`与`python3 report/audit_cached_alignment.py`。用含matplotlib环境运行`python report/build_analysis_figures.py`生成图表，再在report目录执行`latexmk -pdf -outdir=build analysis.tex`。图表PDF随源稿保存；预览图和编译中间件留在忽略的build目录。课程源稿不被替换。

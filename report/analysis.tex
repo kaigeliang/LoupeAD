@@ -1,0 +1,206 @@
+% Research analysis draft. Separate from the course closeout main.tex.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\input{preamble}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue,hyperfootnotes=false]{hyperref}
+\usepackage[capitalize]{cleveref}
+\def\confName{Research Draft}
+\def\confYear{2026}
+\title{What Changed When Anomaly Detection Improved?\\Controlled Audits of Evidence, Decisions, and Reported Localization}
+\author{Kaige Liang\\The Hong Kong University of Science and Technology (Guangzhou)\\\small Research draft --- author list pending review}
+\begin{document}
+\maketitle
+\begin{abstract}
+A higher anomaly-detection score does not identify which part of an inspection pipeline improved. We examine this ambiguity through controlled comparisons of image views, spatial fallback, and image readout, using archived experiments on public industrial datasets. On six VisA categories, a matched low-detail crop control reproduces nearly all of the image-ranking gain of high-detail crops, while a localization advantage remains. A separate fixed-map comparison increases reported small-region hits by 105 yet loses 75 previously reported hits across repeated seed and condition evaluations; these changes disappear when maps are reported without image gating. On all 15 MVTec AD categories, a saved-record comparison of template alignment improves average image AUROC and pixel AP, but the net change in original-region successes changes from +11 under any-hit to -5 under greater-than-50\% coverage. These results distinguish explanations about local evidence from changes in decisions and in the definition of success. We use established localization and negative-flip concepts rather than propose a new metric. The study is retrospective: it supports specific counterexamples and design cautions, not a universal failure mechanism or a newly validated detector.
+\end{abstract}
+
+\section{Introduction}
+An industrial inspection system may return an image-level alarm, a continuous anomaly map, and a set of locations presented for inspection. These outputs are related but need not improve together. A change in image readout can alter which samples trigger alarms while leaving every localization map unchanged. Conversely, an operation that suppresses a distracting response can remove defect evidence without changing a correct image-level decision. Interpreting an improvement therefore requires specifying both the operation and the output being evaluated.
+
+The need for careful evaluation is well established. AUPIMO evaluates localization per anomalous image under a stringent normal-image pixel false-positive budget~\cite{aupimo}. DeSTSeg's instance evaluation and Proportion Localised assess whether defect regions are sufficiently detected~\cite{destseg,visionad}. Positive-congruent training establishes that lower average error can coexist with regressions on previously correct examples~\cite{pct}. Neither per-instance evaluation nor negative flips are new observations of this work.
+
+Our question is narrower: \emph{which explanation of a concrete pipeline change is justified by its measured gain?} Consider three explanations: an added crop recovers useful fine detail; a revised readout improves localized defect evidence; and an alignment operation finds more regions. Each sounds plausible when supported by a suitable headline score. Each also requires a different check. A matched low-detail control tests the first explanation. Holding maps fixed tests the second. Evaluating sufficient coverage alongside any-hit tests the third.
+
+We assemble these checks from frozen experiments rather than propose a new architecture. The strongest observations are not that some examples get worse. They are that changing the control or the output definition changes what the results support. Low-detail crops preserve the image-ranking gain attributed to high-detail views. A fixed-map readout changes reported region hits solely through image decisions. In a distinct MVTec template comparison, the sign of net region improvement reverses when success requires coverage of more than half the region, even without image gating (\cref{fig:overview}).
+
+These cases motivate three practical cautions. Image-ranking improvements do not establish a detail-recovery explanation. Reported-region regressions do not necessarily indicate degraded maps. More regions touched by a threshold mask do not necessarily mean more regions sufficiently covered. We support each statement within its own cohort, preserve gains as well as losses, and report normal-image costs. We do not combine the cases into one causal experiment or claim that all common anomaly detectors exhibit the same behavior.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{generated/analysis_overview.pdf}
+\caption{Two distinct ambiguities in improvement claims. Left: a fixed-map VisA readout comparison gains more small-region hits than it loses, but changes only image-gated reporting; always-output maps retain identical hits. Counts repeat original images over seeds and conditions. Right: on MVTec AD, template alignment increases original-region any-hit successes but decreases successes requiring over 50\% coverage. This comparison uses always-output maps. The panels have different cohorts and units and must not be pooled.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Related Work and Scope}
+\paragraph{Localization evaluation.}
+AUPIMO integrates each anomalous image's pixel recall over a low false-positive range defined by the mean pixel FPR on normal images~\cite{aupimo}. Its default range is $10^{-5}$--$10^{-4}$, integrated on a logarithmic axis. This is not an image-alarm FPR: a small number of false pixels on every normal image can yield a small pixel FPR but a high image-alarm rate. We preserve this distinction rather than treat different operating budgets as interchangeable.
+
+DeSTSeg considers a ground-truth connected region detected when more than 50\% of its pixels are covered and combines instance recall with pixel precision in IAP~\cite{destseg}. Proportion Localised uses geometric matching with an IoU-based criterion and a specified threshold-selection procedure~\cite{visionad}. Both go beyond the presence of a single positive pixel. Our MVTec audit uses the strict $>50\%$ coverage criterion at already frozen operating thresholds. It does \emph{not} compute IAP, IAP@90, PL, or their threshold curves.
+
+\paragraph{Regressions across model versions.}
+Negative flip rate measures the fraction of examples correct under an old model and incorrect under an updated model~\cite{pct}. Applying this definition to region success is straightforward once success is specified. Our contribution cannot be the claim that net gains hide losses. We instead use preserved example identities and controls to distinguish a changed map, a changed image decision, and a changed criterion for interpreting those outcomes.
+
+\paragraph{Anomaly detection systems.}
+Frozen visual retrieval, including AnomalyDINO~\cite{anomalydino}, provides useful few-shot baselines. Text-guided detectors such as AnomalyCLIP~\cite{anomalyclip} provide another source of image and local scores, with their auxiliary supervision disclosed. Our VisA readout comparison combines existing expert scores and uses fixed localization maps. The MVTec supplement examines a classical template system with and without ECC registration. This adds a distinct method family and dataset, but it does not reproduce the VisA fixed-map intervention.
+
+\paragraph{Novelty boundary.}
+Existing metrics can express the changes reported here. Identical raw maps imply identical map-based metrics when all other inputs are fixed; that is a consequence of the inputs, not a defect in AUPIMO. If the evaluated output is instead gated by an image decision, an appropriate existing localization metric can reflect that change. The potential value of controlled analysis lies in interpreting an operation, not in asserting that existing measures are intrinsically blind to it. We have not established exhaustive novelty relative to every recent analysis of industrial anomaly evaluation.
+
+\section{Evaluation Objects and Evidence Design}
+\subsection{Three Different Outputs}
+For image $x$, let $M(x)$ be a continuous anomaly map and let
+\begin{equation}
+ A(x)=\mathbb{1}[s(x)>\tau]
+\end{equation}
+be the image alarm at a normal-calibrated threshold. For a ground-truth region $g$, let $C(x,g)$ be the fraction of its pixels above a frozen map threshold. We distinguish
+\begin{equation}
+ L_{\rm any}=\mathbb{1}[C>0],\qquad L_{\rm half}=\mathbb{1}[C>0.5].
+\end{equation}
+These are established binary success criteria, not new metrics. Their spatial sampling and interpolation must follow the relevant archived evaluation; the VisA and MVTec cases are not silently assigned a common implementation.
+
+If all maps are available for inspection, the region outcome is $L$. If locations are reported only for images that trigger an alarm, the outcome is
+\begin{equation}
+ J(x,g)=A(x)L(x,g).
+\end{equation}
+The second policy is an explicit evaluation convention, not an assumption about every deployment. For two versions,
+\begin{equation}
+ J_1-J_0=A_1(L_1-L_0)+L_0(A_1-A_0).
+\label{eq:decomp}
+\end{equation}
+This is an algebraic identity. When both factors change, reversing the expansion order allocates their interaction differently; it does not identify a unique causal mechanism. When $L_1=L_0$, however, changes in $J$ are exactly attributable to changes in $A$ under this reporting policy.
+
+\subsection{Paired Transitions and Normal Cost}
+For any binary outcome we retain all four old-to-new states: $00$, $01$, $10$, and $11$. Region gains are $01$ and losses are $10$, with net change equal to gains minus losses. For image correctness, anomaly $10$ and normal $01$ are negative flips. Our image NFR divides their combined count by all evaluated image decisions. We report both directions of normal alarm changes rather than only the anomalous cases recovered by an operation.
+
+Counts and rates serve different purposes. Class-macro rates give each category equal weight; pooled counts represent the actual number of recorded outcomes. Repeated reference seeds and synthetic conditions do not create independent original images. A region counted under several such conditions is not several physical defects.
+
+\subsection{Cohorts and Frozen Choices}
+The main VisA experiments use candle, capsules, cashew, chewinggum, fryum, and pipe\_fryum~\cite{visa}, with 960 distinct test originals: 360 normal and 600 anomalous. Three reference seeds (17, 29, 43) and four conditions produce 11,520 image decisions per evaluated version. Conditions are clean, brightness multipliers 0.7 and 1.3, and translation $(+12,-8)$ in 448-coordinate units. Individual experiments retain their own transformation order and geometry; sharing original identities does not make their maps interchangeable.
+
+The crop experiment uses $K=4$ normal references, 50 normal images for fitting scale statistics, and another 50 for thresholds. The image-readout experiment retains 50 fitting normals and 203 threshold normals, with threshold rank 196 and strict comparison. These are research information budgets, not a claim that only four target images were accessed. No current test labels refit these thresholds.
+
+The MVTec AD supplement~\cite{mvtec} uses every test image in all 15 categories: 467 normal and 1,258 anomalous originals. It compares the already evaluated template no-alignment and ECC configurations. Each configuration has its existing, separately calibrated image and map thresholds from 20 normal images. The same four-reference budget and frozen reference selection procedure are retained. This is a comparison at the original operating rules, not an equal-realized-FPR experiment.
+
+The analysis is retrospective. VisA was repeatedly used for development, and MVTec baseline outcomes had already been evaluated before this research narrative was assembled. The latter provides a separate dataset and method-family case, not a newly untouched confirmation set.
+
+\section{Controlled Cases on VisA}
+\subsection{Does a Crop Gain Require High-Detail Input?}
+The high-detail path forms four crops from the source image. The matched low-detail control first reduces the image to 448 resolution and then restores its size before applying the same crop geometry. References, readout, and fusion structure are matched. The fused map and score use the frozen whole/crop recipe, with clean-calibrated thresholds retained under perturbations.
+
+\begin{table}[t]
+\centering\small
+\caption{VisA crop comparison, equal-class/seed/condition means in percent. Whole denotes the AD\_P image readout and whole localization map. Hi/Lo denote matched fused views. These are archived results, not newly fitted models.}
+\label{tab:crop}
+\begin{tabular}{lrrr}\toprule
+ & Whole & Hi & Lo\\\midrule
+Image AUROC &95.44&97.04&97.04\\
+Recall &79.32&87.39&87.67\\
+Image FPR &5.97&9.61&9.68\\
+Pixel AP &48.10&53.21&52.84\\
+AUPRO@0.05 &80.50&84.87&83.84\\\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:crop} separates two conclusions. The low-detail control reproduces nearly all of the image-ranking gain: the Hi--Lo image AUROC difference is only 0.00162 percentage points, with its archived paired interval crossing zero. This limits the explanation that the observed image-ranking gain requires the original high-frequency information. It does not establish statistical equivalence, eliminate residual defect information in the low-detail view, or identify a unique alternative source of the gain.
+
+Localization differs. Hi has 0.377 percentage points higher pixel AP and 1.031 points higher AUPRO@0.05 than Lo. The original experiment did not compute confidence intervals for these pixel differences. We retain the descriptive localization advantage rather than use similar image scores to declare high detail useless.
+
+The gains also incur normal cost. Relative to Whole, Hi's all-condition recall difference has an archived conditional 95\% interval of $[6.78,9.40]$ percentage points, while its FPR increase has interval $[2.51,4.74]$. Bootstrap weights were shared across versions, seeds, and conditions at the original-image level. These are development-set intervals conditional on the selected recipe, not a correction for the preceding search process.
+
+\subsection{A Map-Changing Fallback}
+A spatial fallback illustrates a different failure stage. On translated capsules, it reduces image FPR from 16.67\% to 3.33\%, while image recall falls from 87.33\% to 83.67\%. Edge-pixel recall decreases from 8.14\% to 5.39\%, and edge-region any-hit from 33.33\% to 29.17\%. An archived capsules/062, seed-17 case remains a true-positive image while losing its positive edge-GT response.
+
+The case establishes that a correct image decision can coexist with lost local support. It does not establish that all fallback operations damage defects, or that every reported change is attributable to one pixel mechanism: the original map and threshold choices remain part of the intervention. This comparison is not pooled with the fixed-map experiment below.
+
+\subsection{A Readout Change with Identical Maps}
+We compare EA203 with JOINT203. The old readout uses aligned expert scalar scores; the new readout uses the mean of five smallest positive-part distances to a normal bank in each expert's standardized global/local score space, followed by fixed normal alignment and equal expert fusion. Both use the same 50 fitting normals and the same 203 threshold normals. Their Amulti localization maps and pixel thresholds are unchanged. Thus, this is a controlled test of image decisions, not of improved pixel evidence.
+
+\begin{table}[t]
+\centering\small
+\caption{EA203 $\rightarrow$ JOINT203. Region counts are small-region any-hits under image gating. Each condition contains 1,080 normal and 1,800 anomalous decisions, including repeated reference seeds.}
+\label{tab:joint}
+\begin{tabular}{lrrrr}\toprule
+Condition&FP old/new&Gain&Loss&Net\\\midrule
+Clean&40/42&37&19&+18\\
+Dim&32/35&35&17&+18\\
+Bright&90/72&79&20&+59\\
+Shift&53/51&29&19&+10\\\bottomrule
+\end{tabular}
+\end{table}
+
+All four conditions have a positive net change in reported small-region hits (\cref{tab:joint}). Across conditions, 180 hits are gained and 75 are lost, for a net increase of 105. The previous hit totals are 2,762, 2,719, 2,674, and 2,798 respectively. These observations do not support a claim that aggregate region coverage worsens. The image NFRs are 2.222\%, 2.292\%, 2.465\%, and 2.257\%, including both normal and anomalous regressions. All archived paired recall and FPR intervals against EA203 cross zero.
+
+Under always-output maps, the two versions have exactly the same small-region hits: 2,859, 2,823, 2,827, and 2,879 in the four conditions. This equality is verified from the fixed-map component records; it is not a new numerical AUPIMO measurement. Equation~\ref{eq:decomp} therefore locates the change in reported hits at the image-decision stage. Calling it deterioration of local evidence would be incorrect.
+
+\subsection{Recovered Alarms and Normal Counterparts}
+A separate reference/position diagnostic reuses 710 image-seed records from 510 distinct images. At $K=8$, the constrained reference intervention restores 69 anomalous alerts but introduces 141 normal alerts. Of the restored anomalous alerts, 22 also have a GT any-hit. At $K=4$, the corresponding counts are 57, 57, and 17.
+
+This result limits an interpretation of restored alerts as defect-selective evidence. It does not estimate performance after a new calibration: the original thresholds were inherited. The study's frozen candidate remains stopped. We use the result to motivate normal counterparts for intervention claims, not to revive the candidate or infer that all constrained retrieval is ineffective.
+
+\section{Region Semantics and the MVTec Supplement}
+\subsection{Which VisA Regions Were Actually Lost?}
+The small-region criterion in the fixed-map study refers to original eight-connected GT components with equivalent area at most 196 pixels on a $448\times448$ grid, after checking visibility. Any-hit is computed by sampling the frozen map at original component locations. This differs from declaring components directly on a resized GT mask.
+
+There are 149 new image misses among images containing small regions, involving 58 original images. That count is not the number of previously localized defects lost. Of those 149 decisions, 76 had no prior small-region hit. The remaining 73 decisions involve 31 original images and account for the 75 lost region hits. An image may contain more than one region, which explains why image and region counts differ.
+
+We re-read and hash-verify all 600 anomalous original GT masks and reproduce the visible/small component counts for all 7,200 anomalous decision rows. For a loss row where every visible small component was previously hit, the affected component identities can be inferred from the saved count. This resolves 61 lost-hit occurrences in 59 decisions. Their original areas range from 13 to 1,187 pixels, or approximately 1.74 to 158.82 equivalent pixels at 448 resolution. None is an original single-pixel component. The other 14 lost-hit occurrences remain ambiguous because only a subset of the image's small components was hit and the archived table does not preserve their identities.
+
+This rules out a single-pixel explanation for the resolved subset only. It does not validate annotation correctness or prove sufficient localization. Connectivity and resampling remain relevant: across all 600 anomalous originals, 96 have different component counts under four- versus eight-connectivity, and 131 have a different count after nearest-neighbor resizing to 448 under eight-connectivity. These are sensitivity diagnostics; the original protocol is not retroactively changed and no regions are removed to improve results.
+
+\subsection{A Complete Existing Alignment Comparison}
+To inspect the success criterion beyond the VisA pipeline, we audit the entire saved no-alignment-to-ECC template comparison on MVTec AD. We verify 30 class/configuration detail records against their archived hashes and metric summaries. Image predictions agree with their saved scores and thresholds, and both configurations share identical original-region identities and areas. The cohort contains 1,888 original GT components across 1,258 anomalous images.
+
+The comparison uses a classical template method, so its absolute performance is low and it should not stand in for modern detectors. Nevertheless, it provides a complete, interpretable operation pair. Mean image AUROC improves from 68.41\% to 69.84\%, pixel AP from 18.18\% to 20.71\%, and AUPRO@0.05 from 23.30\% to 26.28\%. Mean image recall changes from 24.14\% to 23.80\%, and FPR from 8.780\% to 8.804\%. In pooled image counts, 11 anomaly alerts are gained and 19 lost; five normal alerts are introduced and four removed.
+
+\begin{table}[t]
+\centering\small
+\caption{MVTec template no-alignment $\rightarrow$ ECC: all 1,888 original regions, existing operating thresholds. ``Half'' means strict coverage $>50\%$, not IAP. Old/New count successes, not all regions.}
+\label{tab:alignment}
+\input{generated/analysis_alignment_table}
+\end{table}
+
+The success criterion changes the interpretation of regional improvement (\cref{tab:alignment}). Without image gating, any-hit increases from 280 to 291 successful regions: 25 gains and 14 losses. Requiring more than half the region to be covered changes the totals from 91 to 86: one gain and six losses. Thus the net change reverses from $+11$ to $-5$ despite improvements in ranking metrics. The corresponding gated counts show the same sign contrast: $+13$ for any-hit and $-4$ for greater-than-half coverage.
+
+This is stronger evidence than simply observing negative flips because it identifies a specific ambiguity in the conclusion ``more regions are localized.'' It remains a descriptive result at the archived operating thresholds. ECC changes maps, and thresholds are calibrated separately for the two configurations; the comparison does not isolate registration geometry from calibration, nor establish behavior at equal realized normal FPR. The result also does not mean that alignment is generally harmful: both gains and losses are retained, and class-level heterogeneity is shown in \cref{fig:classes}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{generated/analysis_classes.pdf}
+\caption{The complete MVTec class breakdown, with no category selected by outcome. Bars show changes in original-region successes at the saved map thresholds, without image gating. Any-hit and greater-than-half coverage answer different questions. Dataset-level totals should not be interpreted as a uniform class-level effect.}
+\label{fig:classes}
+\end{figure*}
+
+\section{Discussion}
+\paragraph{What do the controls add?}
+A localization metric or negative-flip table describes an outcome. A suitable control can restrict its explanation. The Hi/Lo comparison restricts a high-frequency-necessity account of image gains. The fixed-map comparison excludes degraded maps as the explanation for changes in gated reports. The MVTec criterion comparison shows that a positive regional conclusion can depend on treating any overlap as success. These are distinct restrictions on interpretation, not evidence for a shared physical root cause.
+
+\paragraph{What changes for system design?}
+For a view or resolution modification, a matched-detail control should accompany any claim that gains come from recovered fine structure. For an image-readout modification, unchanged maps should be reported explicitly, and downstream gating should be specified before calling a region repaired or lost. For localization-oriented changes, both a success criterion and a fixed operating rule are necessary: counts under any-hit alone may support a different conclusion from sufficient-coverage counts. Normal-image transitions remain part of the comparison, since recovered anomaly alerts may reflect a broader shift in scores.
+
+These cautions do not prescribe one universal utility function. An application may accept some regressions for a larger aggregate benefit, or may prioritize retention of previously detected critical defects. Our original zero-regression protection gates were engineering choices. Failing them does not prove a scientifically invalid method, and a positive net gain does not guarantee acceptability under every use case.
+
+\paragraph{What remains unestablished?}
+First, no experiment here demonstrates that AUPIMO, IAP, PL, or NFR cannot express the relevant effects. The added value must be assessed as a controlled explanation, not metric novelty. Second, MVTec adds a separate family and dataset but not an independent replication of the same VisA intervention. Third, the VisA maps needed to re-evaluate localization sufficiency are absent from the audited original run directories after an earlier cache retirement. Saved counts cannot reconstruct missing coverage curves. Finally, annotation geometry is not physical defect severity; the study does not include industrial harm labels or an operational deployment audit.
+
+\paragraph{Selection and uncertainty.}
+The narrative was assembled after multiple development investigations. Existing bootstrap intervals do not correct for that selection. The new MVTec supplement uses the complete specified comparison and reports all categories, but it was not a prospective holdout experiment. We make no significance or broad population claim for its small net region differences. Replication would need a fixed central hypothesis, matched operating budgets, additional qualifying systems, and data not used to select that hypothesis.
+
+\section{Conclusion}
+An improvement in anomaly detection is not a complete explanation of what improved. In the evaluated cases, matched controls separate image-ranking gains from a high-detail explanation, fixed maps separate reported-region changes from local evidence changes, and a stricter region criterion reverses the sign of an apparent localization gain. The resulting account is conditional and testable: specify the operation, preserve paired outcomes and normal costs, and identify the output and success criterion before describing defects as repaired or lost. The present evidence supports these case-level conclusions; broader design laws remain to be established.
+
+\clearpage
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references,analysis_references}}
+\clearpage
+\appendix
+\section{Artifact Trail and Reproduction}
+This draft uses frozen public-dataset experiments and CPU-only saved-record analyses. It introduces no model training, encoder inference, threshold fitting, or parameter search. Historical candidate stops remain unchanged.
+
+The companion repository provides the following entry points under \texttt{report/}. \texttt{build\_story\_evidence.py} reproduces the VisA paired counts and checks their archived receipt hashes. \texttt{audit\_story\_assets.py} verifies original GT hashes and component geometry and probes surviving cache contents. \texttt{audit\_cached\_alignment.py} verifies the full MVTec template pair and computes the two region criteria. \texttt{build\_analysis\_figures.py} generates the figures and region table from those receipts. The remote audits require access to the retained source data and saved outputs; the committed summaries alone are not a replacement for those assets.
+
+The VisA supplement contains 7,200 matched anomalous records and 4,320 zero-GT normal records. The source manifests bind the original GT files, historical component table, and image predictions by SHA256. The MVTec comparison binds every class/configuration detail file to its compact receipt and the frozen metric table. The 29 inspected MVTec map samples, one per configuration, are integrity probes only; they are not a full revalidation of all 58,725 prediction arrays. The new alignment calculations use verified saved coverage records, not those 29 samples.
+
+For prior work, the source manifest records the exact paper versions and reading scope. AUPIMO's main text and metric definition were reviewed; its formal supplement was not fully audited. The IAP, PL, and negative-flip discussions are based on their primary definitions. No absence-of-prior-work claim follows from this targeted review.
+
+\paragraph{Relationship to the course project.}
+The course report is maintained separately as \texttt{main.tex}. Its prescribed baseline protocol and any updated seed or calibration requirements are not silently replaced by this research analysis. The current research settings retain their historical seeds, normal-data budgets, and outcome definitions. This document is a research draft, not a submitted or accepted CVPR paper.
+\end{document}

@@ -78,27 +78,11 @@ flowchart LR
 
 AUPIMO对**相同原始地图和正常地图**给出相同结果，这只是其输入定义。把最终门控输出交给已有地图/区域指标，可能已经可以看见损失；把J定义成二元正确性后，NFR也能计算区域负翻转。因此不能宣称任何一种现有指标原则上无法处理我们的案例。
 
-## 4. 可直接进入研究稿的文字
+## 4. 完整研究稿
 
-### Abstract draft
+已将摘要、引言、相关工作、协议、受控案例、MVTec补证、讨论及复现附录写入独立[英文研究稿](analysis.tex)，可读版为[PDF](build/analysis.pdf)。标题为 **What Changed When Anomaly Detection Improved? Controlled Audits of Evidence, Decisions, and Reported Localization**。本文件保留证据判断与补证边界，不再并列维护旧英文摘要/引言草稿。
 
-Improvements in few-shot visual anomaly detection can arise from changes in local evidence, image-level decisions, or both. Building on per-image localization evaluation and regression analysis, we examine which stage accounts for observed gains and losses in a frozen-feature inspection pipeline. Matched high- and low-detail crop controls yield nearly identical image-ranking gains, limiting a detail-specific explanation. Spatial fallback reduces some false alarms while removing previously localized defect responses. A separate fixed-map comparison isolates changes in reported region hits to image decisions: aggregate small-region hits increase in all four conditions, yet previously reported regions are lost in each. Reference interventions additionally recover anomaly alerts while introducing normal-image alerts. These controlled cases motivate an audit that relates each operation to localized evidence, decision transitions, and normal-image cost. We do not introduce a new metric or establish that all improvements are harmful. Our observations are conditional on exposed development data, an explicit reporting policy, and the evaluated configurations; broader design conclusions remain to be established.
-
-### Introduction argument
-
-Evaluation in anomaly localization has progressed beyond pooled pixel AUROC. AUPIMO exposes per-image localization performance under strict normal-image false-positive constraints, while IAP and Proportion Localised explicitly assess anomaly instances. Work on positive-congruent model updates further establishes that improved average accuracy can coexist with errors on previously correct examples. These advances provide the appropriate starting point for our analysis, rather than observations we claim to rediscover.
-
-Our question concerns the interpretation of a change to an inspection pipeline. When an additional view, a spatial fallback, or a calibrated readout improves a headline result, which stage changed, and does the result support the proposed explanation? A paired evaluation can reveal gains and regressions, but identifying their source requires controls that hold a relevant part of the pipeline fixed. We examine this distinction using matched-detail views, fixed localization maps, and normal-image counterparts to reference interventions.
-
-The evidence supports a limited but concrete account. The crop comparison weakens a high-frequency explanation for image gains without denying localization benefits. The fixed-map comparison attributes changed reported coverage to image decisions without concluding that aggregate coverage worsens. Normal controls show why recovered anomaly alerts alone do not establish defect-selective improvement. Each conclusion is restricted to its original cohort and protocol; we do not combine separate investigations into a single causal experiment.
-
-### Contribution wording that is currently defensible
-
-1. We organize controlled comparisons of view detail, spatial fallback, and image readout around the distinction between local evidence and reported defect coverage.
-2. We document matched gains and regressions while preserving normal-image cost, supervision budgets, and the original reporting policy.
-3. We delimit explanations supported by the controls, retaining positive results and explicitly separating recipe failures from representation or causal claims.
-
-这些是当前实证贡献描述，不等于已满足CVPR新颖性/影响力要求。删除“first”“universal”“new evaluation metric”“causal defect mechanism”等措辞。
+新增MVTec全15类的既有模板配准对照：AUROC/AP改善时，原区域净命中变化从any-hit的+11变为覆盖>50%的−5，且不依赖图像门控。它补充“成功定义会改变改善结论”的具体案例，仍不是现代检测器普遍规律或JOINT的独立复现。详见§9。
 
 ## 5. 正文图表顺序
 
@@ -111,7 +95,7 @@ The evidence supports a limited but concrete account. The crop comparison weaken
 | Table2：正常代价与新增/丢失病例 | 所谓修复是否同时损伤正常判断？ | reference与JOINT分别成表 | 不同校准预算是等FPR比较 |
 | Appendix：负结果和监督诊断 | 哪些解释仍未成立？ | 原收尾与各回执 | 多个STOP证明所有方案不行 |
 
-本轮只设计图表结构，未生成新模型图、未重评AUPIMO/IAP/PL/NFR、未扩参数或队列。
+已从回执生成净变化总览和MVTec全类别图；新增NFR及既有覆盖率标准复算。未计算AUPIMO/IAP/PL曲线，未扩参数或运行新推理。
 
 ## 全部既有工作的取舍
 
@@ -119,7 +103,7 @@ The evidence supports a limited but concrete account. The crop comparison weaken
 - **附录或边界讨论**：共同漏检分层、同主干辅助读出、监督对应/静态空间先验、同族迁移与类型覆盖、背景关联及反证。它们不是同一个实验条件。
 - **负结果登记**：热点、跨模型融合、PCA、top-only、ContextNormal、paired response、固定残差/谱/非线性方案。用于防止选择性报告；不逐个占正文，也不把很多失败当普适规律的证明。
 - **资格与工程附录**：DPM/RHPM/RDR未运行阶段、MIRAGE来源隔离、ResAD实现资格、公开数据交叉审查、V3权限缺口、各类文献排重。它们解释为什么没做，不能充当检测效果证据。
-- **补充benchmark**：MVTec AD已完成基线和shared测时可作为范围说明；目前不能声称本文主机制已在MVTec复现。AD2未评价。
+- **补充案例**：MVTec AD已有基线/shared测时，并完成模板配准的原区域标准对照（§9）；目前不能声称JOINT固定地图机制已在MVTec复现。AD2未评价。
 
 范围依据：当前[实验总索引](../research/outputs/README.md)全部条目及[研究路线](../docs/RESEARCH_SCOPE.md)，关键定量叙述核到对应收尾/结果文件。本轮未重算全部历史原始地图；不能称“所有实验独立复现完毕”。
 
@@ -129,7 +113,7 @@ The evidence supports a limited but concrete account. The crop comparison weaken
 |---|---|---|---|
 | 相对既有评价与回归分析的额外认识 | 部分澄清；新颖性未成立 | NFR与区域评价已能表达大部分现象，不能靠新术语 | 写明具体操作解释与可被反驳的中心主张；保留近期未核实近邻 |
 | 对既有工具的实质增量 | 未验证 | 未证明AUPIMO/IAP/PL+NFR已经不足，或我们的控制会改变方法解释 | 完成定义/输入/阈值来源对照；不捏造这些指标的实测结果 |
-| 从自研尝试到广泛设计认识 | 不足 | 多个改法依附少数流水线，不等于跨方法复现；MVTec只有基线 | 明确主张限于当前设置，列出需要将来确认的范围；不扩模型 |
+| 从自研尝试到广泛设计认识 | 不足 | 多个改法依附少数流水线，不等于跨方法复现；MVTec已补模板配准案例，但非主机制复现 | 明确主张限于当前设置，列出需要将来确认的范围；不扩模型 |
 | 区域单位与真实严重程度 | 不足 | any-hit、≤196的小组件可能受标注噪声影响，75次不是75物理缺陷；PL/IAP标准不同 | 披露单位/分母/重复结构，不把小面积自动当工业高风险 |
 | 证据独立性与效应稳定性 | development；部分CI跨0 | 多次试探与后选故事有选择偏差；不能由筛选失败推出零效果 | 保留全集索引、原门槛、所有有利和不利点；不重标holdout |
 | 真实输出语义 | 仅代码评价约定已确认 | 若用户看所有地图，门控造成的“丢失”不是同一任务；已知cascade误差不能冒充新发现 | 同时描述always-output与gated两种任务，避免普适部署措辞 |
@@ -158,7 +142,7 @@ The evidence supports a limited but concrete account. The crop comparison weaken
 - **可优先复用**：先审查现有MVTec或其他模型保存产物是否含相同语义的成对比较。只有不匹配baseline时，不强行拼成复制实验。已看过的样本不能改叫holdout。
 - **通过判据**：预先固定同一观察命题，报告全部指定比较及其异质性；至少有对主要结论的独立方法/队列支持。具体范围与效应标准需在新评价前冻结，本稿不凭空规定“两个模型就足够CVPR”。
 - **不通过时**：明确论文是当前流水线的case study，不外推“工业异常检测普遍如此”；不能用实验次数或模型名字数量替代独立性。
-- **当前可写**：多个受控反例共同提示问题，但跨方法/独立确认尚未建立。
+- **当前可写**：已有VisA主线与MVTec模板配准的不同家族案例；同命题跨方法复现与独立确认尚未建立。
 
 ### E3：any-hit、小区域标注与门控语义能否支撑真实修复/损伤
 
@@ -207,3 +191,35 @@ Three questions remain before a broader research claim is justified. First, the 
 实时检查路径分别为服务器`/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs`与`/data/disk1/home/kgliang033/projects/aiaa3201-mvtec-ad-baselines/runs/course_p1p2_mvtec_ad_v1`。文件存在性不是内容验证。本轮没有恢复退役数组、运行新encoder或用MVTec重新挑候选。
 
 **首轮判定：E1部分补证（已有NFR可表达回归，额外设计价值仍未证明）；E2未通过；E3完成计数和语义收窄，物理区域真实性与定位充分性仍未通过。** 下一步限定为尚存MVTec缓存的schema/来源/同语义配对资格审查，以及旧地图其他已知副本定位；未取得合格地图前不声称完成现有区域指标对照。当前不足以把三个缺口标记为补齐，也不据此重启方法搜索。
+
+
+## 9. 第二轮缓存补证与成稿（2026-11-02）
+
+### E3：原GT与身份可追溯性
+
+[GT/缓存回执](generated/story_asset_audit.json)核验600张异常原始mask的历史哈希，并复现全部7200条异常记录的可见/小区域数。73条丢失决策、75次区域命中中，59条决策的全部可见小区域都曾命中，因此可确定61次命中的组件身份；另14次仅知部分命中，身份仍不明确。可确定部分原面积13–1187像素、448等效面积1.74–158.82，原图单像素组件为0；这些是含重复条件的命中次数。
+
+这排除了**已解析子集**的单像素解释，不证明标注正确或充分定位。600张中96张的四/八连通组件数不同，131张的原图/448最近邻resize组件数不同；不据此删除GT、不改历史阈值。旧AF与member-b两个原路径实时检查npz/npy均为0；尚未找到能直接重评JOINT覆盖率的原地图。没有声称所有可能备份均被穷尽。
+
+### E1 / E2：MVTec另一方法家族的完整配对
+
+[配准补证](generated/cached_alignment_evidence.json)核实全部15类×两配置的detail哈希、原指标一致性、逐图score/threshold判定与TP/FP、组件身份/面积一致性。固定对比是既有template_noalign→ECC；全部1725图（467正常、1258异常）、1888原区域，原校准阈值，未选类、重校准或跑模型。严格>50%采用已有覆盖充分性标准，**不是完整IAP指标**。
+
+| 原区域成功标准 | 输出语义 | 旧→新 | 新增 / 丢失 | 净变化 |
+|---|---|---|---|---|
+| any-hit | always-output | 280→291 | 25 / 14 | +11 |
+| >50% coverage | always-output | 91→86 | 1 / 6 | −5 |
+| any-hit | image-gated | 226→239 | 18 / 5 | +13 |
+| >50% coverage | image-gated | 90→86 | 1 / 5 | −4 |
+
+宏平均AUROC68.41→69.84%、PixelAP18.18→20.71%、PRO.05 23.30→26.28%，但recall24.14→23.80%、FPR8.780→8.804%。异常报警新增11/丢失19，正常新增误报5/消除4。主文给出全部15类分布，不能把小幅总净变化当成各类一致或统计显著。
+
+**新增认识**：这组明确操作的“更多区域被定位”结论依赖成功标准，符号反转在不门控时也存在。已有区域评价能表达这一点，不宣称新指标。该操作同时改变地图与分别校准的阈值，不是等实测FPR，也不是固定地图控制。模板性能较弱、MVTec数据此前已评价，不将它包装成现代模型广泛复现或新holdout。
+
+另已核服务器69361份npz的类别：58725预测、9378特征、1258GT审计。每配置按字典序取1份，共29份map读取并校验哈希、有限值与448形状；仅为完整性抽查。上述MVTec结果来自30份完整类别detail，不来自29份抽样地图。
+
+### 当前结论与文章交付
+
+E1新增了可落到操作和成功标准的反例；E2从单一主线增加到另一数据集/方法家族案例，但同命题独立确认仍缺；E3完成部分身份核验并在MVTec比较更严格覆盖标准，JOINT本身的充分定位与真实物理缺陷表述仍未通过。**研究稿已比仅列negative flips更具体，但不能宣布CVPR投稿强度已建立。** 已完成6页主文、1页参考文献、1页复现附录，两幅数据图、三张结果表；不为叙事改判旧STOP。缺图的JOINT评价不以别的模型地图替代。
+
+复现新增部分：`python3 report/audit_story_assets.py`、`python3 report/audit_cached_alignment.py`（只读SSH/CPU），随后用含matplotlib环境运行`report/build_analysis_figures.py`并编译`report/analysis.tex`。回执保存输入/源码SHA256；课程`main.tex`、原始数据和冻结实验文件未改写。

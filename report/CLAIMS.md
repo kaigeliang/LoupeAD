@@ -29,3 +29,10 @@
 报告结论：Part 1/2 基线与 Part 3 已实现尝试、受控消融和失败分析有实证基础。课程不要求发明新模型或击败所有SOTA；不保证评分或验收。补作者信息、人工审阅、demo和外部提交另计。关于研究故事的重新判断见[叙事评估](STORY.md)，不修改任何历史STOP或恢复实验。
 
 研究叙事新增边界：AUPIMO已有逐图低误报定位；IAP/PL已有区域成功定义；CVPR2021 PCT已有negative flips。不能把这些概念称为本项目首创。JOINT四条件的净小区域命中均增加，同时有原区域损失；不能据损失数宣称总体恶化。详见[先例核查](PRIOR_ART.md)与[修订主线](STORY.md)。
+
+
+研究稿缓存补证边界（2026-11-02）：
+
+- [GT复核](generated/story_asset_audit.json)：75丢失命中中61可解析身份且非原图单像素，另14仍不明确；不能写75个独立缺陷或GT均已人工确认。
+- [MVTec原区域复算](generated/cached_alignment_evidence.json)：全15类模板配准对照中，always-output any-hit净+11而>50%覆盖净−5，normal FP新增5/消除4；不能写完整IAP已算、等FPR比较、现代检测器普遍失效或JOINT机制独立复现。
+- 该MVTec对照补充跨家族/数据集案例；前表“主机制未在第二数据集复现”的边界仍成立。正文见[analysis.tex](analysis.tex)，不以新增缓存分析重新开放历史候选。
