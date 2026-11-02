@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**ResAD++源监督及裁剪视野核查（2026-11-02）。** [源码/输入范围审核](../research/outputs/crossworktree_direction_audit_v1/resad_input_scope_audit.json)在同一0afc30e读main.py、datasets/mvtec.py/visa.py、classes.py、utils.py和extract_ref_features.py相关路径：MVTec→VisA的seen/unseen类别分开，前10epoch正常train流，随后MVTECANO读取源train+test（含源异常及mask）。这是额外源监督，不因目录名test就等于VisA目标泄漏；跨数据集字节去重尚未做。源参考从train/good用未排序os.listdir加randint有放回抽样，无显式排除当前normal query，故可重复/自匹配；未量化效果，不当新颖贡献。
+
+`00c755a`先封存scripts/research/preflight_resad_inputs.py，再运行[CPU输入预检](../research/outputs/crossworktree_direction_audit_v1/resad_input_preflight_result.json)：源15类目录3629 train正常、467 test正常、1258源异常，关联mask无缺项，仅目录与存在性检查、未全源hash/decode。第一轮误查上一级data/mvtec_ad显示0，进入raw后确认数据齐备，不能把目录层级误判为数据不可用。600目标mask逐份原SHA核验，按作者Resize(int224,nearest)+CenterCrop224实作：resize消失0、中心crop完全消失7、部分裁掉23；完全丢失均macaroni2。47优先难例中macaroni2/051全失、另4例部分损失。此为mask几何检查、非RGB语义可见性或模型检测结果；5.85秒CPU、零encoder/GPU。
+
+1207项源/协议hash与保存几何算术复核通过，未另写插值实现或人工审图。后续须分别声明作者裁剪视野与全视野受控版本，不能将7例裁除后的无GT评价当原任务收益；也不能把预处理修正当CVPR创新。现有venv缺timm/FrEIA、检测头未取得，尚未装环境、下载骨干或启动训练。先冻结源隔离选轮次、输入身份与有界资源preflight，再决定强对照成本。目标ACTIVE，无新方法GO。
+
 **峰值汇聚前提与ResAD强对照资格（2026-11-02）。** [GT峰值诊断](../research/outputs/crossworktree_direction_audit_v1/common_miss_peak_audit.json)核验649份旧缓存（47异常+602正常）SHA；native32、angle0 DINO最近邻距离中，47共同高重叠例只有3例GT最大值的正常峰值重叠≤10%，整图最大值则5例。不是完整旋转/PCA/smoothing后的AD复现，GT峰值是oracle，完整正常池含历史校准；不据此排除利用新空间/特征信息的方法。仅说明当前没有充分依据把“换峰值聚合”作为下一创新；不与正常池不同的类别内监督probe数值直接比较。
 
 [ResAD官方源码资格](../research/outputs/crossworktree_direction_audit_v1/resad_strong_control_qualification.json)固定[0afc30e](https://github.com/xcyao00/ResAD/tree/0afc30e97cd340d80bd11ee9bcfdb6da50014d8d)：README明确当前为改进ResAD++，不是NeurIPS2024精确实现。读取README、main.py训练/测试/选模路径及文件树；main.py173–238每轮在unseen目标类测试，并在目标pix_AUPRO改善时保存checkpoint。此默认选模不符合本项目目标异常标签隔离；未复现作者分数，不推测其影响幅度。默认100epoch、README建议约60epoch；源normal/anomaly两条数据流和mask可见，loader具体来源还需审核。224px WRN骨干亦不同于现有448DINO。
