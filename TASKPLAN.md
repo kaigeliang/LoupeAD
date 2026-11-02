@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-03：用户授权正式修复并完整重跑；attention-only FP64版本已冻结，12项CPU检查及独立源码复核通过。五臂同cohort/原容差/原评价，重新生成所有新臂bank/query，单独新预算2200（预计2068）；旧1067保守开销另记，旧失败保持。唯一入口：[修正与实验](research/outputs/normal_context_v1/README.md)。
+2026-11-03：固定正常上下文正式FP64修正重跑COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。冻结e8aef34，2,068forward、504预测及两项独立审计通过，六组joint差0。候选AUROC72.12%、PixelAP2.86%、FP31/FN103，对official96.18%/46.84%/FP4/FN51；四保护线全失败。共享延迟621对170ms，耗时约为官方3.65倍。停止本配方，原失败/诊断保留，正常图完整评价。唯一入口：[修正及结果](research/outputs/normal_context_v1/README.md)。
 
 2026-11-03：固定正常上下文数值定位COMPLETE_VERIFIED。冻结1cb8fb7，同capsules/013.JPG、seed1；原失败raw差0.000214099884精确重现，最早分歧在第1层FP32 SDPA（1.03712e−5），之前input/norm1/Q及重复/trace/历史canonical均逐值一致。仅attention FP64的final两序差0，整block FP64差3.29514e−13；84文件/877张量及31,661独立检查PASS。新增10完整forward+1prepare，保守总1067/2200，GPU释放；零GT/NN/检测评价。原ENGINEERING_INCOMPLETE及容差保持，不自动恢复五臂；后续修正需新冻结和一致重编码。独立`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)；唯一入口：[实际检查、数值定位与复现](research/outputs/normal_context_v1/README.md)。
 

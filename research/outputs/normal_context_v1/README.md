@@ -1,10 +1,31 @@
 # 固定正常上下文编码：机制与检测小试
 
-当前：用户已授权应用修正并完整重跑。[FP64正式协议](fp64_protocol.json)仅改变外部attention内部精度，两新context臂对称重编码；原标准capture、self-only、五臂、样本与容差不变。12项CPU检查及独立窄diff复核通过。新轮预计2068次forward、cap2200，历史1067保守等价另计；全部新臂重新建库，不复用旧partial。正式入口为`run_normal_context_fp64.py`，原冻结版本保留用于证据复现。
+## 正式修正后的五臂结果
 
-状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。后续固定输入数值诊断已完成并独立复算：误差首先产生于FP32 SDPA的K/V行顺序敏感性；原检测轮不自动重启，原容差与失败结论保持。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
+**COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。冻结`e8aef34`的完整重跑已完成；数值修复成功，但本配方不晋级。两类K4、三参考组，同128张历史development query及40正常cal，所有新臂重建bank/query，阈值与原容差保持。
 
-## 实际结果与未完成项
+| 方法 | Image AUROC % | Pixel AP % | 正常FP /192 | 异常FN /192 | shared ms/图 |
+|---|---:|---:|---:|---:|---:|
+| official | 96.1751 | 46.8427 | 4 | 51 | 170.08 |
+| independent_mean | 97.1191 | 47.4587 | 15 | 31 | 182.69 |
+| self_only | 49.4141 | 1.7440 | 23 | 170 | 187.96 |
+| shuffled_value | 56.8522 | 1.4954 | 17 | 148 | 626.24 |
+| normal_context | 72.1191 | 2.8642 | 31 | 103 | 621.16 |
+
+192是64个原始来源×3参考组的重复判断，不是192张独立图；指标按类别等权再跨参考组汇总。q95阈值只由cal20确定，不保证总体5%误报率。PixelAP为包含正常全零mask的native直方图估计，敏感度检查无flag；独立指标审计不重建全部native像素指标。
+
+相对official，候选AUROC−24.056pp、召回−27.083pp、正常FPR+14.063pp、PixelAP−43.978pp，四条预设保护线全失败。低FPR诊断召回21.354%对84.896%，调整区间差[−76.04,−42.01]pp；AUROC调整区间差[−34.13,−14.71]pp。正常K/V比self_only和shuffled_value的AUROC更好，但相对打乱对照的低FPR召回区间跨零，不能称为鲁棒性提升。误报净增27、漏检净增52；不通过追调阈值改变本轮结论。
+
+六组joint重排raw差均0；1,752特征、504预测封存，12,096个FP64全bank token距离、2,520图像分数及1,008继承基线map/score对通过独立审核。预测44,019检查、指标19,696检查PASS。共享A6000完整计时含标准mask encoder，新方法621.16ms对170.08ms，耗时约为官方3.65倍；峰值0.6645对0.2365GiB。trace/建库成本未混入每图计时。
+
+本轮2,068forward；历史1,067保守等价另计，累计3,135。12项编码器CPU检查通过；原失败、诊断与冻结源码均保留。完整数组留在服务器，仓库保存compact metadata及结果；清理仅移除传输产生的空目录。
+
+证据：[结果](fp64_run/evaluation/summary.json)、[配对区间](fp64_run/evaluation/paired_bootstrap.json)、[逐图结果](fp64_run/evaluation/per_image.csv)、[预测审核](fp64_run/audit_predictions/receipt.json)、[指标审核](fp64_run/audit_metrics/receipt.json)、[效率](fp64_run/efficiency.json)、[保护线判定](fp64_result_review.json)、[完整流水线](fp64_run/pipeline_status.json)。当前正式复现入口为`run_normal_context_fp64.py`，使用[fp64_protocol.json](fp64_protocol.json)，依次prepare/infer→audit predictions→benchmark→evaluate→audit metrics；命令参数同下文旧流水线，仅替换producer及新RUN/protocol。
+
+
+历史前两轮状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。后续固定输入数值诊断已完成并独立复算：误差首先产生于FP32 SDPA的K/V行顺序敏感性；原检测轮不自动重启，原容差与失败结论保持。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
+
+## 历史两轮：实际结果与未完成项
 
 | 检查 | 实际结果 | 能支持的结论 |
 |---|---|---|
@@ -40,7 +61,7 @@
 
 原FP32两序最终特征的RMS差约6.08668e−6，整体relative L2约2.46732e−6；FP64单位化后的最大token L2差1.650885e−5、最大坐标差3.587443e−6。这些是特征数值变化，不是image score变化、误报率或性能等价证明。
 
-定位所得的最小**后续修正候选**是仅提升外部K/V SDPA内部精度、随即转回FP32，保留标准参考capture及其余结构；本次已验证它在该失败输入上消除order gap。新精度也会改变canonical特征（本图raw最大变化1.71661e−4），若后续采用，必须新冻结并一致重算候选及V-only对照的bank/query，不能混用旧partial特征。完整检测效果、跨输入稳定性与推理开销仍未测；trace包含保存张量等开销，不能作为效率比较。
+定位所得的最小**修正方向（已在正式轮采用）**是仅提升外部K/V SDPA内部精度、随即转回FP32，保留标准参考capture及其余结构；本次已验证它在该失败输入上消除order gap。新精度也会改变canonical特征（本图raw最大变化1.71661e−4），正式采用时须新冻结并一致重算候选及V-only对照的bank/query，本轮已执行，不能混用旧partial特征。该数值诊断当时未测完整检测与开销，后续正式重跑见首节；trace包含保存张量等开销，不能作为效率比较。
 
 证据：[诊断结果](diagnostic_run/diagnostic_summary.json)、[FP32逐层差分](diagnostic_run/layers_fp32_order.json)、[独立保存张量审核](numerical_diagnosis_review.json)、[诊断收尾](diagnostic_closeout.json)。独立CPU审核复算84文件/877张量、13终端比较和432逐层比较，31,661检查通过；冻结代码13项CPU synthetic检查及CI394通过。执行10次完整forward+1次独立prepare，诊断总41.59秒、进程46.53秒、峰值1.860GiB；加旧轮为1066完整forward预留+1prepare，保守1067/2200。零GT解码、零NN检索、零参考重新提取。
 
@@ -63,7 +84,7 @@ python scripts/research/diagnose_normal_context.py --protocol "$DIAGNOSTIC_PROTO
 
 ## 固定问题与方法
 
-OUR_HYPOTHESIS / UNVERIFIED（检测阶段未完成）：用K张正常参考的固定上下文替代待测图的token间交互，能否在排除无关query上下文影响后保留缺陷区分能力？本轮只检查实现和clean检测资格，不把结构保证直接称为部署鲁棒性。
+OUR_HYPOTHESIS / 本轮未获支持（正式检测已完成，固定配方NO_GO）：用K张正常参考的固定上下文替代待测图的token间交互，能否在排除无关query上下文影响后保留缺陷区分能力？本轮只检查实现和clean检测资格，不把结构保证直接称为部署鲁棒性。
 
 1. 标准冻结DINOv2-S/14读取每组K4原始正常参考的0°图，保存全部12层`norm1→qkv`产生的patch K/V；标准前向中的CLS仍参与参考表征生成，但不进入外部上下文行。
 2. 新编码从patch embedding与原位置编码开始。每层query只读取该层固定K/V，不读取自身或其他query的K/V；保留原projection、LayerScale、残差、逐token LayerNorm/MLP。去除query CLS反馈。
@@ -82,11 +103,11 @@ OUR_HYPOTHESIS / UNVERIFIED（检测阶段未完成）：用K张正常参考的�
 
 主候选相对官方若宏平均AUROC下降超过1pp、召回下降超过3.125pp、正常FPR增加超过3.125pp或PixelAP下降超过1pp，停止固定配方。容差为本轮预先设置的描述性保护线，不是等效性检验。通过保护线只获得clean资格；还需与self-only及打乱控制比较才能讨论正常上下文的价值。AUROC提升不是主目标；合成不变性不能独自晋级为鲁棒性收益。不扫层数、权重、阈值或扩大样本，不自动启动后续扰动矩阵。
 
-当前修正方案见[backend_protocol.json](backend_protocol.json)，原[protocol.json](protocol.json)保持冻结。三项AUROC对比与三项低FPR召回对比分别使用配对source bootstrap及各自Bonferroni区间，不声称六项共同FWER控制；三参考组不是独立随机抽样的稳健性证据。
+当前方案见[fp64_protocol.json](fp64_protocol.json)；历史后端修正见[backend_protocol.json](backend_protocol.json)，原[protocol.json](protocol.json)保持冻结。三项AUROC对比与三项低FPR召回对比分别使用配对source bootstrap及各自Bonferroni区间，不声称六项共同FWER控制；三参考组不是独立随机抽样的稳健性证据。
 
 ## 成本与复现
 
-原计划1860次预测/探针前向，加208次独立计时前向；总上限2200，预测GPU阶段3600秒、计时900秒、峰值20GiB。实际在预测阶段中止，未取得完整峰值回执和独立计时；不能把GPU阶段总耗时当每图延迟。使用共享A6000，保留他人进程。计时使用seed0、每类固定2正常+2异常、3重复及每方法/类1次排除warmup，包含RGB解码、特征提取、PCA mask、同一GPU完整匹配和native map，准备建库成本单列。没有训练或速度收益承诺。
+原计划1860次预测/探针前向，加208次独立计时前向；总上限2200，预测GPU阶段3600秒、计时900秒、峰值20GiB。历史后端版本在预测阶段中止；当前FP64正式轮已取得独立计时，见首节。GPU阶段总耗时不作为每图延迟。使用共享A6000，保留他人进程。计时使用seed0、每类固定2正常+2异常、3重复及每方法/类1次排除warmup，包含RGB解码、特征提取、PCA mask、同一GPU完整匹配和native map，准备建库成本单列。没有训练或速度收益承诺。
 
 原冻结运行的复现顺序如下（保留失败，不代表当前版本通过准入；不可覆盖已有RUN，后续恢复需另冻结）：
 
