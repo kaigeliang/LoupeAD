@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**AnomalyMoE资产及读出边界（2026-11-02）。** [同一实现回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)追加实查：两OneDrive链接HEAD/HTML为200，未取得checkpoint/mask文件，公开shares元数据接口均401；不把网页可达写成payload已验证，也不称链接已失效。官方模型对各expert的执行循环为`if True`，稀疏性在加权读出，不能推断减少expert计算；可供未来同前向路由反事实，但尚无真实结果。train.py收集包含VisA的各类正常训练数据，不是K-shot配方，具体checkpoint训练清单仍待核。test.py使用strict=False加载，未来必须逐键审核。保留有界真实地图对照候选资格，不以下载问题启动完整训练或改用随机权重；下一步查官方替代分发，尚无方法GO。
+
 **专家路由实现资格补查（2026-11-02）。** 旧类型oracle/分歧margin负结果已核，不重启普通融合。新读[官方代码回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)，AnomalyMoE固定`c612630`：models/anomalymoe.py用最终CLS产生整图top-k权重；test.py:392–446汇总整类测试地图后各分支全局min-max，再按每图分支最大路由权重融合，raw地图此前已加权。故评价含无标签测试集合依赖，不能当单图归一化，亦不能误称读取异常标签。局部缺陷可能被整图专家选择漏掉仍只是OUR_HYPOTHESIS；还须排除该归一化混杂。README公开checkpoint及component mask链接，尚未验证payload/训练来源，不启动50k迭代训练或宣称few-shot复现。下一步仅核模型与mask可得性，再判断有界真实地图对照是否可行；没有新方法GO。
 
 **四张AP损害的原图与类型审查（2026-11-02）。** [审查回执](../research/outputs/crossworktree_direction_audit_v1/pcb4_ap_loss_family_review.json)保存4RGB/GT及6正常参考/供图SHA；五面板全部模型审阅。原公开tar中pcb4/image_anno.csv核实018=damage、045=scratch,missing、093/094=extra，与所见芯片损伤、缺接口、新增R400/棕色元件相符。不能将该图级标签直接映射mask原始值。全100图按原标签连接，含extra30图仅2图AP下降、28图上升；纯extra分层见回执，避免混合类型掩盖该检查。两例都在左侧近接口位置，为可见共同点，但未查全体位置分布或匹配来源；不据此宣称位置导致损害。原图说明损害并非统一表面纹理机制，也不支持“新增元件普遍受参考覆盖损害”。不扩大新算法或重启既有空间/运输STOP；仍需独立信号，尚无方法GO。
