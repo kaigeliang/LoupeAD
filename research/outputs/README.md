@@ -1,5 +1,6 @@
 # 实验结果索引
 
+- 相位/小波提案先例：[资格记录](crossworktree_direction_audit_v1/frequency_phase_prior_qualification.json)。泛化创新表述不晋级，未做新性能实验。
 - ResAD实际骨干尺寸及对照资格收束：[CPU结构回执](crossworktree_direction_audit_v1/resad_backbone_shape_audit.json)。随机权重1次前向，非性能复现；默认完整训练暂不执行。
 - ResAD源数据当前身份：[6612文件哈希及1202目标身份精确去重回执](crossworktree_direction_audit_v1/resad_source_identity_result.json)。仅数据资格，非研究GO。
 - ResAD++ flow调度检查：[回执](crossworktree_direction_audit_v1/resad_flow_dispatch_audit.json)。仅原函数合成CPU执行；非模型复现或研究GO，解释见研究范围§3.5。

@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**相位/小波候选先例筛查（2026-11-02）。** [来源与范围](../research/outputs/crossworktree_direction_audit_v1/frequency_phase_prior_qualification.json)：既有局部Gram谱STOP不等于Fourier相位无效，但[PHOT作者PDF](https://perso.esiee.fr/~aigerd/phot.pdf)摘要已有纯相位表面缺陷检测；[WE-PaDiM官方README](https://github.com/BioHPC/WE-PaDiM)已有DWT子带特征选择；[WDAM v1 §3.2–3.3](https://arxiv.org/html/2603.02964v1)已有四子带可学习注意力及逆DWT重建。因此仅以相位/小波突出缺陷的泛化提案不晋级；这是先例边界而非实测失败，不启动参数搜索。PHOT未全文图审、WE-PaDiM未代码审，WDAM只读相关方法文本；不声称同预算可复现或性能等价。零新模型前向/GPU，原负结果保留。
+
 **ResAD实际骨干尺寸与资格收束（2026-11-02）。** [结构回执](../research/outputs/crossworktree_direction_audit_v1/resad_backbone_shape_audit.json)：作者固定timm0.6.12在Python3.11导入时触发MaxxVitConvCfg mutable-default错误；未改作者代码，隔离cache安装0.6.13，并核验resnet.py/features.py与0.6.12字节相同。随机WRN、zero RGB224、一次CPU前向得到256×56²、512×28²、1024×14²，1.04秒。结合原train调度实验证实默认batch32/N_batch8192的flow组数12/3/0。非预训练准确率复现，未核验全部依赖等价；VQ/constraintor照常更新，不把整个粗尺度称为未训练。validate.py69–98及114–150静态读取显示各尺度参与评分，未量化最终影响。
 
 **决策：默认ResAD++暂不作为合格强对照启动60轮训练。** 先前目标GT选模、裁剪损失和本次flow调度均要求显式受控改版；修补工程不是创新。源资格审核至此收束，后续若具体候选确需此对照，再冻结无目标GT选模、保全视野、完整flow更新及成本的改版协议；不将默认实现不足作为新方法优势。下一筛选回到47共同高重叠失败及全正常对照寻找有区别于既有负结果/先例的可检验信息来源，保留原预算和STOP。
