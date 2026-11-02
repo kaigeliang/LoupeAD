@@ -15,6 +15,9 @@ python scripts/research/audit_rank_errors.py --self-test
 python scripts/research/evaluate_delta_memory.py --selftest
 python scripts/research/audit_delta_memory.py --selftest
 python scripts/research/audit_delta_metrics.py --selftest
+python scripts/research/run_delta_settings.py selftest
+python scripts/research/evaluate_delta_settings.py --selftest
+python scripts/research/audit_delta_settings.py --selftest
 review_dir=$(mktemp -d)
 trap 'rm -f "$review_dir/audit.json"; rmdir "$review_dir"' EXIT
 python scripts/research/audit_rank_errors.py \
