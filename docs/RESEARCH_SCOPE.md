@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**异常远程影响候选排重（2026-11-02）。** 本轮回读locality_intervention_v1/README：8正常源图合成编辑、late2四组稳定性门槛全失败，不能换称真实缺陷外溢验证。[EfficientAD v2 §3.1](https://arxiv.org/html/2303.14535v2)正文明确描述长距离特征依赖可能使一处异常在远处触发异常特征，并采用33×33受限感受野PDN；§3.3另用全局分支处理逻辑异常。本轮只读相关正文/图注，未审图或复现实验。因此“限制远程污染/局部与全局分支组合”已有直接先例，不以换骨干或重新命名启动方法。当前缺真实缺陷配对因果证据；GT外热点也可能来自平滑、边界混合或原本正常变化，不能自行称halo。旧late2/ContextNormal停止状态不变，零新推理，未取得新方法GO。
+
 **局部专家路由直接先例核实（2026-11-02）。** [同一资格回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)追加[MoECLIP v1](https://arxiv.org/html/2603.03101v1)摘要/§4.2–4.4及官方`f9b2574`代码：将B×token展平，逐token gate/softmax/top-k；辅助mask分割损失训练，非normal-only。因此“整图路由改局部路由”直接排重，不能作为下一方法。README仅骨干权重链接，测试读取本地moe_epoch权重，当前树无checkpoint；不据此断言全网无权重。PromptMoE v1摘要已有image-gated提示词混合；搜索到的sprice134同名仓库题名/任务不同，不误认官方。未新训练/推理，继续筛选不同机制。
 
 **集合归一化边界（2026-11-02）。** [原实现回执追加代数核验](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)：两不变query分支分数A=(.9,.2)、B=(.5,.5)，分支范围原[1,1]时等权和A>B；加入仅扩第一分支范围至10的样本后变A<B。这仅证明融合前各分支集合缩放可以改变顺序，不是AnomalyMoE真实失败验证；融合后统一正仿射不会改变排名，二者必须区分。[Robust Statistical Scaling v3](https://arxiv.org/abs/2408.15874v3)本轮仅读摘要/版本信息，已有无标签鲁棒缩放与跨检测器分数可比性；普通固定校准修复不作CVPR新方向。该问题仅保留为后续评价控制，权重未取得的路由实验仍搁置，零新模型前向。

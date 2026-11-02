@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-11-02。MoECLIP原文及固定官方代码确认逐patch专家路由已有直接先例，普通全局→局部路由不立项。辅助mask训练/骨干与adapter权重分清，PromptMoE同名非对应仓库已排除。零新模型前向，AnomalyMoE仍资产搁置；继续不同机制筛选，无方法GO，目标ACTIVE。入口RESEARCH_SCOPE§3.5。
+文档更新：2026-11-02。异常远程影响方向排重：EfficientAD §3.1已有明确机制及受限感受野方案；本地旧late2仅合成编辑且门槛失败，无真实缺陷因果证据。不重启locality/ContextNormal，不将GT外热点直接称halo。继续不同机制筛选，零前向，无方法GO，目标ACTIVE；入口RESEARCH_SCOPE§3.5。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
