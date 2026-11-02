@@ -1,37 +1,117 @@
-# 已有证据能否支撑分析型论文？
+# When Does an Anomaly Detection Gain Actually Repair a Defect?
 
-判断：**可以写出一条有实证支撑的统一分析故事，值得先写完整；当前证据尚不足以认定已达到 CVPR 接收强度。** 没有新方法、没有全面更高分，不是关闭分析论文的理由。历史方法 STOP 只关闭对应改进主张，不关闭其中可复用的科学观察。本轮不启动实验。
+*A controlled analysis of evidence, decisions, and reported localization*
 
-建议题目：**When Does an Anomaly Detection Gain Actually Repair a Defect?**
-副题：*A Controlled Study of Detection, Localization, and Normal-Image Cost*。
-这是论文定位草案，不是已证实的新颖性声明。
+2026-11-02。本轮判断：**继续写一篇受控分析稿；不启动新方法筛选，不宣称已有CVPR投稿强度。** 最接近工作的核查见[实质区别](PRIOR_ART.md)，原课程报告独立保留。历史STOP不改判，稿件不以通过原改进门槛为唯一贡献标准。
 
-## 一句话论点
+## 1. 经过先例核查后，还剩什么主线
 
-在我们已测试的少样本工业异常检测系统中，图像判定改善、局部缺陷证据改善和最终报告出缺陷，并不一致。只检查平均指标或一个输出层，会把部分失败迁移误认为失败修复；逐病例关联图像报警、区域证据和正常代价，能区分这些变化。
+AUPIMO已覆盖正常图低误报、逐图定位评分与统计比较；IAP/PL已评价“区域是否找到”；Positive-Congruent Training已指出平均改善伴随旧例退化。**因此删除“我们首次提出逐例评估/低误报/联合计数/负翻转”的定位。** 这也不是把AUPIMO与NFR拼起来换名字的新指标论文。
 
-不能扩大为“现有异常检测普遍靠捷径”“所有收益都是虚假”“所有骨干均未学习缺陷”。也不把我们自定的保护门槛当作论文价值的唯一判据：局部阳性应写，未过门的原因也必须写。
+剩下的具体问题是：**当我们修改视图、正常匹配或图像读出时，观察到的收益究竟来自局部证据增强、正常/异常分数一起变化，还是图像决策重排？** 哪些控制足以排除一种解释，哪些仍不能？
 
-## 叙事顺序与已有支柱
+当前可成立的中心句：在本项目已测试设置下，改善图像检测、增强缺陷区域响应、保留原有区域报告，是不同事件。我们利用固定地图、匹配的低细节视图和完整正常对照，定位这些事件的分离发生在哪一步。**现有证据支持若干受控反例，不支持统一物理根因、跨方法普遍规律或所有改进都是虚假。**
 
-| 章节作用 | 已有观察 | 支持的解释 | 还不能推出 |
+最有潜力的贡献是操作层面的解释。指标与翻转计数作为既有分析工具；需要读者因研究改变对某项设计的判断，不能只因表格列更多而称创新。
+
+## 2. 用已有证据串成三幕，避免实验流水账
+
+### 第一幕：图像收益能否证明恢复了细节？
+
+动机使用十二类基线，但它不是新颖性证据。进入Hi/Lo对照：同类裁块几何、参考与读出下，高细节和低细节融合I-AUROC均约97.04%，召回87.39%与87.67%；高细节仍有局部指标优势。结论限定为：**低细节控制已复现大部分图像增益，因而当前结果不足以支持“该增益必须依赖恢复原始高频”的解释；定位收益应单独解释。**
+
+这比“AUROC高也会错”多了一个干预对照，但不能说已经找到收益的唯一来源；低细节控制仍改变视图、尺度、上下文与插值。也不能把低细节图当作完全没有缺陷信息；近似均值不等于完成了统计等效性检验。
+
+来源：[crop完整结果](../research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/README.md)。六类、三seed、四条件；960不同图，72配置不是独立数据集。HiFusion原联合门25/72保留，但“NO_GO”不是此分析的论据本身。
+
+### 第二幕：降低正常误报，可能在哪一步伤到缺陷？
+
+对照两个不同操作，不能合成单一队列或总效应：
+
+- **地图变化**：boundary fallback在capsules shift下FPR16.67→3.33%，但edge pixel recall8.14→5.39%；原案例图像仍TP，边缘GT支持却全失。这说明图像是否正确不足以表达地图变化的代价。位置、地图与阈值影响按原臂披露，不能从单例外推全族。
+- **地图固定、图像读出变化**：EA203→JOINT203使用同一Amulti地图和像素阈值。联合报告变化由图像决策变化产生，因而这里可以排除“新地图局部变差”的解释。它并不证明距离、尺度对齐等哪个子因素是根因。
+
+JOINT203是主图最干净的例子，以下从原封存逐图CSV复核，未重跑模型、阈值或bootstrap：
+
+| 条件 | 正常误报旧→新 | 新增小区域命中 | 丢失原小区域命中 | 净变化 | 新增含小缺陷图像漏检 |
+|---|---:|---:|---:|---:|---:|
+| clean | 40→42 | 37 | 19 | +18 | 38 |
+| dim | 32→35 | 35 | 17 | +18 | 40 |
+| bright | 90→72 | 79 | 20 | +59 | 39 |
+| shift | 53→51 | 29 | 19 | +10 | 32 |
+
+来源：[可复核表](generated/repair_transitions.csv)、[本轮核验](generated/story_evidence_verification.json)、[原评价](../research/outputs/course_p3_joint_calibration_v1/README.md)。每条件1080正常/1800异常**判断**，含3个参考seed；总11520记录来自960原图。149次新增含小缺陷图像漏检涉及58原图；75次区域损失不等于75独立物理缺陷。小区域沿用原common448等效面积≤196且以阈值地图any-hit计数，不是IAP/PL式充分定位。
+
+必须同时报告正面：四条件净小区域命中都增加，旧命中基数分别2762/2719/2674/2798。**不能用75损失隐藏180新增命中，不能据此宣称总体系统恶化。** 失败源于原预设保护门，而不是证明所有用户都应采取零退化偏好。四条件相对EA203的召回/FPR配对区间均跨0；bright改善是点估计，非显著普遍收益。
+
+由此要表达的insight是：净增益、原有成功保留率和正常代价共同描述改动；在固定地图这个控制下，还可定位报告损失发生在图像决策层。这是现有negative-flip概念的具体使用，概念本身不新。
+
+### 第三幕：恢复一个漏检，是否获得了缺陷特异性的信号？
+
+Reference cross-position控制在K8下恢复69次异常报警，同时新增141次正常报警；恢复报警且有GT any-hit为22次。因使用原阈值，结果是干预诊断，不能冒充重校准后的部署收益。正常同样受操作影响，限制了把异常分数上升解释为“发现缺陷”的说法。
+
+来源：[决策回执](../research/outputs/reference_spatial_cover_v1/decision.json)。710图像-seed记录来自510不同图，K4/K8是重用队列；不能同JOINT203或crop拼接计算一个总修复率。
+
+这一幕只作限制条件：改动必须同时交代正常响应。原始正常成本重要已有AUPIMO等先例；本项目区别若存在，来自对**具体干预解释**的核验，不能来自正常代价概念本身。
+
+## 3. 形式化只为明确评价对象，不包装成新方法
+
+对GT区域g，令：
+
+- A(x)=1[s(x)>τ]：图像报警；
+- L(x,g)：在固定像素阈值下的区域命中。当前历史结果是any-hit，不能改称充分定位；
+- J(x,g)=A(x)L(x,g)：只在图像报警时报告区域的评价约定。
+
+```mermaid
+flowchart LR
+    X[同一查询与正常参考] --> M[异常地图 M]
+    X --> S[图像分数 s]
+    M --> L[固定像素阈值下区域证据 L]
+    S --> A[正常校准阈值下报警 A]
+    L --> J[按约定报告区域 J = A × L]
+    A --> J
+```
+
+对两版本，`J1−J0 = A1(L1−L0) + L0(A1−A0)`。这是代数恒等式，不是新因果定理；一般情况下交互的分配依赖展开顺序。仅在JOINT固定L时，差异严格归于A的变化。各层都保留成功/失败状态及旧→新身份，不能把四类状态叫作四种已识别的物理机制。
+
+图像门控是本项目评价代码的约定：`scripts/joint_calibration/evaluate.py:24–37`读取固定Amulti命中数并乘图像判定。本轮没有证据证明实际部署一定隐藏地图。若系统始终输出地图，J不应替代L；若图像分数是地图max且阈值关系使L蕴含A，额外门控也可能没有新信息。论文必须明确这些适用边界。
+
+AUPIMO对**相同原始地图和正常地图**给出相同结果，这只是其输入定义。把最终门控输出交给已有地图/区域指标，可能已经可以看见损失；把J定义成二元正确性后，NFR也能计算区域负翻转。因此不能宣称任何一种现有指标原则上无法处理我们的案例。
+
+## 4. 可直接进入研究稿的文字
+
+### Abstract draft
+
+Improvements in few-shot visual anomaly detection can arise from changes in local evidence, image-level decisions, or both. Building on per-image localization evaluation and regression analysis, we examine which stage accounts for observed gains and losses in a frozen-feature inspection pipeline. Matched high- and low-detail crop controls yield nearly identical image-ranking gains, limiting a detail-specific explanation. Spatial fallback reduces some false alarms while removing previously localized defect responses. A separate fixed-map comparison isolates changes in reported region hits to image decisions: aggregate small-region hits increase in all four conditions, yet previously reported regions are lost in each. Reference interventions additionally recover anomaly alerts while introducing normal-image alerts. These controlled cases motivate an audit that relates each operation to localized evidence, decision transitions, and normal-image cost. We do not introduce a new metric or establish that all improvements are harmful. Our observations are conditional on exposed development data, an explicit reporting policy, and the evaluated configurations; broader design conclusions remain to be established.
+
+### Introduction argument
+
+Evaluation in anomaly localization has progressed beyond pooled pixel AUROC. AUPIMO exposes per-image localization performance under strict normal-image false-positive constraints, while IAP and Proportion Localised explicitly assess anomaly instances. Work on positive-congruent model updates further establishes that improved average accuracy can coexist with errors on previously correct examples. These advances provide the appropriate starting point for our analysis, rather than observations we claim to rediscover.
+
+Our question concerns the interpretation of a change to an inspection pipeline. When an additional view, a spatial fallback, or a calibrated readout improves a headline result, which stage changed, and does the result support the proposed explanation? A paired evaluation can reveal gains and regressions, but identifying their source requires controls that hold a relevant part of the pipeline fixed. We examine this distinction using matched-detail views, fixed localization maps, and normal-image counterparts to reference interventions.
+
+The evidence supports a limited but concrete account. The crop comparison weakens a high-frequency explanation for image gains without denying localization benefits. The fixed-map comparison attributes changed reported coverage to image decisions without concluding that aggregate coverage worsens. Normal controls show why recovered anomaly alerts alone do not establish defect-selective improvement. Each conclusion is restricted to its original cohort and protocol; we do not combine separate investigations into a single causal experiment.
+
+### Contribution wording that is currently defensible
+
+1. We organize controlled comparisons of view detail, spatial fallback, and image readout around the distinction between local evidence and reported defect coverage.
+2. We document matched gains and regressions while preserving normal-image cost, supervision budgets, and the original reporting policy.
+3. We delimit explanations supported by the controls, retaining positive results and explicitly separating recipe failures from representation or causal claims.
+
+这些是当前实证贡献描述，不等于已满足CVPR新颖性/影响力要求。删除“first”“universal”“new evaluation metric”“causal defect mechanism”等措辞。
+
+## 5. 正文图表顺序
+
+| 图表 | 要回答的问题 | 现成证据 | 不能暗示 |
 |---|---|---|---|
-| 建立实际问题 | 十二类基线完整；native AD K4 AUROC92.61%、recall73.00%、FPR6.33%，常规指标和运行点均记录 | 排序、运行点、定位需共同解释 | “AUROC无用”或新发现仅是指标不一致 |
-| 追问收益来源 | crop六类、三seed、四条件：Hi/Lo I-AUROC同为97.04%；Lo recall87.67略高于Hi87.39；Hi有局部指标优势 | 图像收益不足以证明恢复高频缺陷细节；区分图像与定位的收益归因 | Lo完全消除了所有细节；高频对所有定位无价值 |
-| 展示修复如何转移失败 | 边界回退：capsules shift FPR16.67→3.33，但edge pixel recall8.14→5.39；图像仍TP而边缘GT全失的原例 | 降正常响应的操作也可能删掉真实区域证据 | 所有背景抑制必然有害；一个案例解释所有类别 |
-| 最清楚的系统级反例 | JOINT203地图不变，新增149次含小缺陷图像漏检判断（58原图），损失75次原已命中小区域 | 即使pixel指标不变，图像门控后“被报告的缺陷”仍会变化；分别平均两项不能描述联合结果 | 149/75是独立图像数；所有部署都采用图像门控 |
-| 排除“选一个参考就好” | K8跨位置控制在原阈值下恢复69异常报警，同时新增141正常报警；GT-free差值未区分缺陷与正常 | reference操作会同时改变正常与异常解释；恢复数不等于低误报修复 | 原阈值结果等于重校准部署收益；参考混合本身是新理论 |
-| 将无报警和无信息分开 | 单参考持续漏检病例有图内显著GT响应，却与正常图分数重叠；共同68例中21有某读出的低成本排序，47所有已有读出均高重叠 | 不能由二元错误直接诊断表征失败；读出/阈值和区域信息应分开 | oracle选读出可部署；所有47例缺乏可学信息 |
+| Fig.1：地图不变的两版本，gain/loss并列 | 为何净覆盖增加仍有旧例损失？ | JOINT逐图表与上述复核 | 所有部署都门控；损失大于收益 |
+| Table1：与AUPIMO/IAP/PL/NFR区别 | 哪些概念已有，本文具体分析什么？ | PRIOR_ART.md与原论文 | 拼指标就是创新 |
+| Fig.2：Hi/Lo同视图控制 | 图像增益是否需要原始高频？ | crop现有表、同条件样本 | 高频对定位无价值 |
+| Fig.3：boundary地图变化 vs fixed-map决策变化 | 损失发生在哪一层？ | 两组各自冻结证据，分面展示 | 两组是同一数据的连续干预 |
+| Table2：正常代价与新增/丢失病例 | 所谓修复是否同时损伤正常判断？ | reference与JOINT分别成表 | 不同校准预算是等FPR比较 |
+| Appendix：负结果和监督诊断 | 哪些解释仍未成立？ | 原收尾与各回执 | 多个STOP证明所有方案不行 |
 
-前五项可以构成主体。第六项用于解释边界。各实验使用不同已暴露队列，不能拼成同一批样本的连续因果链或合并计算一个总效应。主线是多个受控反例揭示同一种评价盲点，不是假称已经找到统一物理根因。
-
-若系统显式只在 image-positive 时输出区域，实际报告区域可记为 `R(x)=1[s(x)>tau]·1[M(x)>eta]`。保持 M、eta 不变而改变 s、tau，就能改变 R。这个恒等关系本身不新；有价值的是已有真实病例、影响规模、正常代价以及对改进结论的影响。若应用始终输出地图、不用图像门控，必须并列报告该语义，不能把门控后指标强加为唯一正确评价。
-
-## 辅助监督线如何使用
-
-局部读出、图像-mask交换、静态位置先验对照有真正的阳性价值：空间对应信息可读出，不能简单归为整图常量偏移或所测试的静态位置模板。但同族/跨族差距与缺陷类型、形态混杂，47难例联合恢复4例且均macaroni2。把它放入“可读出信息不等于可迁移修复”的讨论，不能作为已经建立的产品外观因果机制。
-
-同CLIP特征下辅助学习44/183、NN45/183的GT命中，适合解释为什么强简单对照会改变增益归因；不能写成作者完整方法失败。四角RGB关联及干预失败只能说明“关联不充分”，不能作为数据集捷径依赖的核心指控。
+本轮只设计图表结构，未生成新模型图、未重评AUPIMO/IAP/PL/NFR、未扩参数或队列。
 
 ## 全部既有工作的取舍
 
@@ -43,23 +123,15 @@
 
 范围依据：当前[实验总索引](../research/outputs/README.md)全部条目及[研究路线](../docs/RESEARCH_SCOPE.md)，关键定量叙述核到对应收尾/结果文件。本轮未重算全部历史原始地图；不能称“所有实验独立复现完毕”。
 
-## 与现有分析工作的关系
+## 6. 冲CVPR还缺什么：按影响而非工作量排序
 
-- [AUPIMO（作者论文，2024）](https://arxiv.org/abs/2401.01984)已经讨论高AUROC/AUPRO与实际定位不一致，并以每图召回和正常图低误报范围改进评估。本轮读取作者摘要；不是全文排重。**只讲“高分不可靠/正常代价重要”不足以作为我们的新贡献。** 可能的区别在于逐病例的改进归因、图像门控和区域损失，而非再发明一个正常成本指标；这一差异仍需完整相关工作核对。
-- [Localization Is All You Evaluate，CVPR2024](https://openaccess.thecvf.com/content/CVPR2024/papers/Lilja_Localization_Is_All_You_Evaluate_Data_Leakage_in_Online_Mapping_CVPR_2024_paper.pdf)及[作者说明](https://research.zenseact.com/publications/localization-is-all-you-evaluate/)证明问题诊断可以成为核心贡献：其定位到具体数据泄漏，并重新评测使既有结论改变。本轮读取作者摘要/说明，未做全文复核。此例支持论文类型的可行性，不意味着我们的证据强度等同。
+| 缺口 | 当前状态 | 为什么影响投稿 | 不启动实验时能完成的部分 |
+|---|---|---|---|
+| 相对既有评价与回归分析的额外认识 | 部分澄清；新颖性未成立 | NFR与区域评价已能表达大部分现象，不能靠新术语 | 写明具体操作解释与可被反驳的中心主张；保留近期未核实近邻 |
+| 对既有工具的实质增量 | 未验证 | 未证明AUPIMO/IAP/PL+NFR已经不足，或我们的控制会改变方法解释 | 完成定义/输入/阈值来源对照；不捏造这些指标的实测结果 |
+| 从自研尝试到广泛设计认识 | 不足 | 多个改法依附少数流水线，不等于跨方法复现；MVTec只有基线 | 明确主张限于当前设置，列出需要将来确认的范围；不扩模型 |
+| 区域单位与真实严重程度 | 不足 | any-hit、≤196的小组件可能受标注噪声影响，75次不是75物理缺陷；PL/IAP标准不同 | 披露单位/分母/重复结构，不把小面积自动当工业高风险 |
+| 证据独立性与效应稳定性 | development；部分CI跨0 | 多次试探与后选故事有选择偏差；不能由筛选失败推出零效果 | 保留全集索引、原门槛、所有有利和不利点；不重标holdout |
+| 真实输出语义 | 仅代码评价约定已确认 | 若用户看所有地图，门控造成的“丢失”不是同一任务；已知cascade误差不能冒充新发现 | 同时描述always-output与gated两种任务，避免普适部署措辞 |
 
-## 目前能交付什么，CVPR还缺什么
-
-**现在能交付**：一篇结论限定清楚、含正负结果的课程分析报告；一版以上述问题为中心的研究叙事与图表布局。无须为了写作再试新模块。
-
-**仍缺的研究论证**：
-1. 精确区别于已有低FPR/逐图/联合检测定位评价；目前没有完整的新颖性证明。
-2. 主体机制主要来自一条retrieval/crop家族与开发集；多种改法不等于多种独立方法。第二数据集的基线不能补成机制重复。
-3. 将“平均改进掩盖具体损失”提升到会改变哪些已发表设计结论，需要直接对应、预算明确的既有方法证据；当前主要解释我们自己的改进尝试。
-4. 区域单位、图像门控语义和正常成本要一致；any-hit/GT峰值不能代替完整区域恢复，反复使用数据的选择偏差需要披露。
-
-这些不是要求必须创造一个新模块、必须更高分或必须完成物理因果识别。它们是在判断“读者会因这篇分析改变什么认识”。当前可合理选择**继续写分析故事，不继续发散找模块**；不能承诺只靠文字润色就已足够CVPR，也不应因为方法STOP就放弃已有insight。
-
-## 可直接用于研究稿的摘要草案
-
-Improvements in visual anomaly detection are commonly summarized by image-level and pixel-level metrics, but these summaries need not describe whether an originally missed defect is recovered. We revisit frozen-feature few-shot inspection through controlled comparisons of crop detail, spatial fallback, reference composition, and image-level calibration. In the evaluated settings, low-detail crops reproduce most image-detection gains, false-alarm suppression can erase localized defect responses, and changing image decisions can reduce reported defect coverage even when anomaly maps remain unchanged. Reference interventions also affect normal images, preventing recovered anomaly counts from being interpreted as cost-free repairs. Together, these observations motivate an instance-linked audit of image decisions, localized evidence, and normal-image cost. Our evidence is drawn from exposed development data and does not establish a universal mechanism or a new detector. It supports a narrower conclusion: assessing an improvement requires tracking which defects it recovers, which it loses, and at what normal-image cost.
+明确结论：**这次不关闭分析线；完成一版可以被审稿人具体质疑的主线。仍不能声称稿件已经值得直接投CVPR。** 真正待建立的是超出既有指标和negative-flip常识的设计洞见及适用范围，不是新网络或更高均分。若后续证据最终只支持常识在当前项目中的重现，应据实保留课程/技术报告价值，而不是靠叙事强行扩大贡献。

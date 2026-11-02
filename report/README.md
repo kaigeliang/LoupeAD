@@ -5,7 +5,9 @@
 - [课程报告 PDF](build/main.pdf)：8页正文 + 1页参考文献；英文CVPR版式。
 - [LaTeX 主文件](main.tex)：可编辑源稿，保留方法/预算/校准定义；完整逐类及划分表在 generated/。
 - [可写与不可写清单](CLAIMS.md)：证据、负结果、未运行及归因限制。
-- [分析型研究故事](STORY.md)：回答“没有更高分或新方法，现有insight能否成文”；统一论点、证据取舍、摘要草案与CVPR仍缺的论证。
+- [分析型研究故事](STORY.md)：按三个受控问题组织主线，含英文摘要/引言/贡献措辞、图表结构及CVPR缺口。
+- [与AUPIMO等工作的实质区别](PRIOR_ART.md)：核读5篇一手文献；明确已有概念、尚存区别和未核实近邻。
+- [逐例修复与损失复核](generated/story_evidence_verification.json)：仅重算11520条既有记录，含960不同原图；未启动实验。
 - [表格验证](generated/verification.json)和[后续结果验证](generated/closeout_verification.json)：953项基线检查及31项后续哈希/来源检查；仅保存产物复核，不是新实验或人工验收。
 
 源稿来自独立 worktree 的既有未提交稿；[快照身份](draft_source_manifest.json)记录来源，原稿未修改。原作者套件出处保留于PROVENANCE.txt。文献来源清单与证据表位于sources/；本轮没有重新阅读全文核验全部历史引用。STORY的新增先例链接另注明实际阅读范围。
@@ -15,6 +17,7 @@
 ```sh
 python3 report/build_results.py
 python3 report/verify_closeout.py
+python3 report/build_story_evidence.py
 cd report
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
