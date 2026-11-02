@@ -26,4 +26,4 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 
 课程要求映射：Part1模板/AE；Part2 AD四shot三seed及AC比较；Part3裁块、边界回退和校准尝试及受控负结果。指标、预算、效率、二十例以上病例材料均有既有来源；报告正文展示代表图，完整病例在各结果目录。不得把课程分析完成等同于成功新方法、正式课程验收或CVPR投稿资格。
 
-待外部交付事项：合作者信息、独立人工审阅、demo及任何要求的外部提交。未同步Overleaf、未提交Canvas/arXiv/CVPR，未修改仓库可见性。当前新实验暂停。
+待外部交付事项：合作者信息、独立人工审阅、demo及任何要求的外部提交。未同步Overleaf、未提交Canvas/arXiv/CVPR，未修改仓库可见性。当前新实验暂停。新版课程要求已更新于[课程约束](../docs/COURSE_REQUIREMENTS.md)：arXiv可选；现有报告仍为旧seed/校准协议，不能直接标为新版指定复现。研究稿三项补强包E1/E2/E3见[STORY §7](STORY.md#7-三项证据补强包用户要求加入尚未执行新实验)，均未执行。

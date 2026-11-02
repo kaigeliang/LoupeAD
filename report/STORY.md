@@ -135,3 +135,41 @@ The evidence supports a limited but concrete account. The crop comparison weaken
 | 真实输出语义 | 仅代码评价约定已确认 | 若用户看所有地图，门控造成的“丢失”不是同一任务；已知cascade误差不能冒充新发现 | 同时描述always-output与gated两种任务，避免普适部署措辞 |
 
 明确结论：**这次不关闭分析线；完成一版可以被审稿人具体质疑的主线。仍不能声称稿件已经值得直接投CVPR。** 真正待建立的是超出既有指标和negative-flip常识的设计洞见及适用范围，不是新网络或更高均分。若后续证据最终只支持常识在当前项目中的重现，应据实保留课程/技术报告价值，而不是靠叙事强行扩大贡献。
+
+## 7. 三项证据补强包（用户要求加入；尚未执行新实验）
+
+三项均纳入研究稿，不把计划写成结果。以下是需要补齐的证据与判定标准；没有运行新指标、筛选新样本、重拟合或启动GPU。课程新版seed/校准对齐是独立交付事项，不能当作CVPR证据自动补齐。
+
+### E1：控制试验是否带来超出已有指标和negative flips的设计认识
+
+- **待证明主张**：在同一组样本和明确正常代价下，控制能区分至少两种设计解释，而不只是换一种方式报告负翻转。
+- **已有支撑**：Hi/Lo匹配视图；JOINT固定地图/像素阈值；reference正常对照。仅对固定地图一项，已有代码直接支持损失发生在图像判定变化之后。
+- **待补材料**：同一封存对比的image指标、AUPIMO、IAP或PL、image/region negative flips与我们的阶段分析并列；逐条列“已有工具已经揭示什么、控制进一步排除什么”。必须使用原始地图与明确的最终输出两种语义，不能故意给对方指标遗漏输入。
+- **可优先复用**：现有逐图分数、地图/GT来源回执及参考身份；先查缓存是否完整，缺地图不能由摘要伪造。新算指标仍须标为新增评价，而非本轮已完成。
+- **通过判据**：至少一个有明确对照的结论改变了对具体操作的解释，并能说明不是AUPIMO/NFR重命名；必须交代未排除的解释。没有等FPR比较时只作机制诊断。
+- **不通过时**：保留为已有评价在本任务的应用；撤下新评价框架/新机制主张。不能只因为原保护门失败就宣布有insight。
+- **当前可写**：固定地图排除了“新地图变坏”的解释；是否超出既有工具的实质增量尚未验证。
+
+### E2：结论能否超出少数流水线和反复使用的开发集
+
+- **待证明主张**：相同的、事先明确的失效关系在独立方法家族或新的合格数据队列中仍成立，且不是我们事后挑改动造成的。
+- **已有支撑**：VisA与MVTec基线齐备，部分不同骨干/读出已有结果；主体干预仍主要依附既有retrieval/crop和融合流水线。基线覆盖不等于干预结论跨数据集复现。
+- **待补材料**：方法家族×数据来源×干预类型的证据矩阵；每格标记已运行、仅有baseline、资产缺失、是否暴露、是否同预算。参考seed和扰动重复不能当独立样本。
+- **可优先复用**：先审查现有MVTec或其他模型保存产物是否含相同语义的成对比较。只有不匹配baseline时，不强行拼成复制实验。已看过的样本不能改叫holdout。
+- **通过判据**：预先固定同一观察命题，报告全部指定比较及其异质性；至少有对主要结论的独立方法/队列支持。具体范围与效应标准需在新评价前冻结，本稿不凭空规定“两个模型就足够CVPR”。
+- **不通过时**：明确论文是当前流水线的case study，不外推“工业异常检测普遍如此”；不能用实验次数或模型名字数量替代独立性。
+- **当前可写**：多个受控反例共同提示问题，但跨方法/独立确认尚未建立。
+
+### E3：any-hit、小区域标注与门控语义能否支撑真实修复/损伤
+
+- **待证明主张**：所计区域对应可信的缺陷实体，定位充分性达到明确标准，而且损失在实际任务输出语义下成立。
+- **已有支撑**：历史小区域按common448等效面积≤196、连通区域any-hit计数；149条图像判断涉及58原图；75区域命中损失含seed/condition重复。代码证实J=A×L，但不证实部署会隐藏地图。
+- **待补材料**：原分辨率GT与图像叠图、区域连通/面积/疑似噪声记录；any-hit与覆盖率/IoU类成功标准并列；always-output-map与image-gated报告并列。不能用最有利阈值挑标准，也不能把标注噪声清理成事后抬分工具。
+- **可优先复用**：原逐图身份与GT可追溯记录；优先审查已计数损失的实际区域，不先扩大样本或训练。图像/区域/独立原图的分母分别保留。
+- **通过判据**：主要解释在合理、预先声明的区域标准下保留；损失不主要由单像素噪声、下采样断裂或任意报告门控造成。若输出语义改变结论，写成有条件结论，不能强行宣称普遍成立。
+- **不通过时**：将“真实缺陷被修复/损伤”降级为“阈值地图的GT连通区域命中发生变化”，保留原始记录。
+- **当前可写**：已存在局部响应的报告命中因图像判定而变化；完整物理缺陷修复与工业严重程度尚未证实。
+
+### 研究稿中的缺口段落（可直接使用）
+
+Three questions remain before a broader research claim is justified. First, the controlled comparisons must establish a design-level explanation beyond what existing localization metrics and negative-flip analysis already reveal. Second, the observed relations require support beyond the small set of pipelines and repeatedly exposed development cohorts used here. Third, region identities, localization sufficiency, and the reporting policy must be validated before changes in any-hit counts can be described as repairs or losses of real defects. We therefore distinguish verified changes in archived decisions from unverified claims about physical defect recovery. These are evidence requirements, not completed experiments or guarantees of publication.
