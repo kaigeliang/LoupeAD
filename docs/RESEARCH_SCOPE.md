@@ -99,6 +99,14 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**图像—掩码对应关系诊断通过，非方法GO（2026-11-02）。** 前一轮完成受控正常反例实验，属新增证据而非空转；本轮检查跨族失败前提中的类别内监督优势是否只由图像级/静态位置关联支撑。[协议](../research/outputs/crossworktree_direction_audit_v1/mask_coupling_protocol.json)和scripts/research/probe_mask_coupling.py在`b6bbbde`先冻结；30个原within训练集各20正常+20异常，paired与reassigned共60模型。仅在同类训练异常图之间按路径排序循环交换mask，保留完全相同的40张RGB、20异常mask集合及图像总权重，测试fold隔离、ridge=.01不变。单次固定置换不提供随机化显著性检验，所有图均development，监督诊断不是目标normal-only部署方案。
+
+[结果](../research/outputs/crossworktree_direction_audit_v1/mask_coupling_result.json)：macaroni1/2、pcb1/2/3/4的paired/reassigned mean token AP分别.6924/.1642、.6328/.0809、.5763/.2604、.5017/.1905、.4325/.1805、.5235/.2986；差距22.50–55.19pp，6/6超过预设10pp、通过至少4/6的诊断门。**只支持图像特定mask对应关系对该读出重要，不证明RGB缺陷内容物理因果、非全部捷径排除、更不是新方法GO。** 交换会同时破坏图像特定几何与纹理关联；原前景/部件等因素仍可能混杂。
+
+[输入复核](../research/outputs/crossworktree_direction_audit_v1/mask_coupling_input_audit.json)保留每个donor及缓存SHA：交换后原阳性位置平均保留率mac1/2为1.83%/.62%、PCB1/2/3/4为15.73%/9.76%/9.29%/26.17%；尤其PCB4不是完全移除真实监督。[结果复核](../research/outputs/crossworktree_direction_audit_v1/mask_coupling_audit.json)18305项预算、身份、mask集合、saved-row正常排名/汇总及paired臂与旧等预算结果逐行一致通过，最大误差1.11e−16；同assistant另一段计算、未独立refit或重建token预测、非人工验收。60模型CPU89.82秒、2404输出行、零新encoder/GPU，远端进程已结束。
+
+下一选题应解释并解决“具图像特定监督价值的局部判据为何不能跨产品迁移”，而不能只提出消除静态位置模板或泛化背景去偏。此前signed residual、normal-anchor、normal-guided selection和简单加入目标正常的各自STOP不因本诊断重启；继续核查具体机制与公开可控证据，目标ACTIVE。
+
 **目标正常反例纠正跨族读出：部分收益，固定配方STOP（2026-11-02）。** 用户授权持续选题后，以此前等预算跨族失败为动机，检验“源缺陷证据是否可被少量目标正常反例纠正”，不把该解释当已证实因果。[协议](../research/outputs/crossworktree_direction_audit_v1/normal_counterexample_protocol.json)和scripts/research/probe_normal_counterexample.py在`f321df9`先冻结；保留原20源正常+20源异常，分别增加4目标正常或4源正常，60模型/5 query folds，两臂同为44拟合图，固定ridge=.01、原图等权。目标异常不参与拟合；目标正常选择仅身份hash，排除当前query fold。公开VisA缓存，辅助源异常像素监督单独披露，不称纯normal-only或正式K4基线。
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/normal_counterexample_result.json)：macaroni1/2、pcb1/2/3/4的mean token AP增量分别+5.744/+3.319/−0.004/+12.977/+5.058/+4.972个百分点，仅3/6达到预设≥5pp、未达4/6门槛；PCB4接近也不改判。经验正常排名成本≤10%的image score例数102→189、GT最大分数例数18→66，说明存在局部收益；后者依赖GT、不是可部署召回，前者也不是独立正常校准FPR。当前固定配方STOP，不调权重/样本数/ridge救门槛，不把失败外推为所有目标正常适配无效。仅正常反例降低误报不证明“正常纹理”物理因果；尚无独立机制或CVPR方法GO。
