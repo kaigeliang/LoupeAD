@@ -161,5 +161,30 @@
       "finding": "Unlabelled robust score scaling and cross-detector score comparability already studied; generic replacement of scaling is not a novel contribution."
     },
     "decision": "Retain evaluation-control requirement; do not promote batch-independence correction alone to CVPR direction. Real-model routing remains asset-deferred."
+  },
+  "local_routing_prior": {
+    "status": "GENERIC_LOCAL_ROUTING_ALREADY_ESTABLISHED",
+    "paper": "https://arxiv.org/html/2603.03101v1",
+    "read_scope": "Abstract and sections4.2-4.4 text; no independent performance reproduction",
+    "repository": "https://github.com/CoCoRessa/MoECLIP",
+    "commit": "f9b2574f3527f7b0e6d470cf31df32276f7302c8",
+    "files_sha256": {
+      "README.md": "910d8bb71a3de8484ae278b1e0a6e0b3e9d682d4fb084d5b377817e27b467b98",
+      "model/moe_adapter.py": "cc53742a82e8c5a238709d2b20abad7be348e96dc9c18f13fc261c07ed80b5ca",
+      "train.py": "6ff4cf8969e7e1ed6cda71555b619c41f285f351bcbdd1546acf19481109fc3b",
+      "test.py": "8d7583d0e0ca05610b27d1d8242162c18ffde05dc0c537fa2817661e1a2a66e6"
+    },
+    "code_evidence": {
+      "model/moe_adapter.py:181-198": "Flattens Bxsequence tokens, linear gate, per-token softmax/top-k and renormalization.",
+      "train.py:85-110": "Uses input masks and segmentation loss: auxiliary-supervised, not normal-only.",
+      "test.py:240-264": "Loads locally globbed moe_epoch checkpoints. README has backbone download, no trained-adapter link found; tree has no pt/pth/ckpt."
+    },
+    "asset_boundary": "Only README/tree checked here; no claim all distribution channels exhausted.",
+    "promptmoe_boundary": {
+      "paper": "https://arxiv.org/html/2511.18116v1",
+      "read_scope": "Abstract and author identities",
+      "finding": "Image-gated prompt mixtures already prior. Search result sprice134/PromptMoE is a differently titled segmentation framework; not an authenticated implementation of this paper."
+    },
+    "decision": "Do not propose replacing global routing with patch routing as new method. Any further router hypothesis requires a distinct measurable failure and controls against existing patch routing; no model training launched."
   }
 }

@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**局部专家路由直接先例核实（2026-11-02）。** [同一资格回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)追加[MoECLIP v1](https://arxiv.org/html/2603.03101v1)摘要/§4.2–4.4及官方`f9b2574`代码：将B×token展平，逐token gate/softmax/top-k；辅助mask分割损失训练，非normal-only。因此“整图路由改局部路由”直接排重，不能作为下一方法。README仅骨干权重链接，测试读取本地moe_epoch权重，当前树无checkpoint；不据此断言全网无权重。PromptMoE v1摘要已有image-gated提示词混合；搜索到的sprice134同名仓库题名/任务不同，不误认官方。未新训练/推理，继续筛选不同机制。
+
 **集合归一化边界（2026-11-02）。** [原实现回执追加代数核验](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)：两不变query分支分数A=(.9,.2)、B=(.5,.5)，分支范围原[1,1]时等权和A>B；加入仅扩第一分支范围至10的样本后变A<B。这仅证明融合前各分支集合缩放可以改变顺序，不是AnomalyMoE真实失败验证；融合后统一正仿射不会改变排名，二者必须区分。[Robust Statistical Scaling v3](https://arxiv.org/abs/2408.15874v3)本轮仅读摘要/版本信息，已有无标签鲁棒缩放与跨检测器分数可比性；普通固定校准修复不作CVPR新方向。该问题仅保留为后续评价控制，权重未取得的路由实验仍搁置，零新模型前向。
 
 **AnomalyMoE分发核查收尾（2026-11-02）。** [原回执](../research/outputs/crossworktree_direction_audit_v1/anomalymoe_interface_audit.json)补齐全部5issue及评论、空release列表，未发现作者认可替代分发；两公开链接加download=1实测401。状态DEFER_REAL_MODEL_TEST_ASSET_NOT_ACQUIRED，不是方法NO_GO，也不是证明资源永久不可用。仅在有新可访问来源时恢复，不反复同链探测、不用随机权重或全训练替代。issue1作者已确认hard-count load项无直接梯度，importance项可导；该已知问题不当新颖性，不外推实际路由损害。切换其他资产可用的候选；持续研究目标ACTIVE。
