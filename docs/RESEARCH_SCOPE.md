@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**跨族分数方向核查与相对响应先例（2026-11-02）。** [saved-row诊断](../research/outputs/crossworktree_direction_audit_v1/transfer_sign_audit.json)核对旧等预算结果SHA，600异常逐图配对：跨族token AUC<.5为100例，类别内为4例；六类跨族中位AUC依次.847/.834/.841/.764/.702/.692。407例同时AUC>.5且AP<.1。因而整体排序方向反转不是这批线性读出的主导现象；AUC/AP差异与高分正常尾部、类别不平衡相容，但没有raw score-tail或物理纹理因果验证。GT仅用于事后诊断，无翻分数、重拟合、阈值或新门槛，不能推广到完整generalist模型。1800范围检查及逐类计数保存，单assistant复算；零新forward/GPU。
+
+[LRAR资格记录](../research/outputs/crossworktree_direction_audit_v1/relative_response_prior_qualification.json)来自[出版社索引摘要/引言及section snippets](https://www.sciencedirect.com/science/article/pii/S0031320326017371)，直接访问403，非全文/实现审核。其PCL对比normal/abnormal prototypes，NRS以margin约束正常区域中的正常响应超过异常响应；因此普通相对原型对比/正常分支压制不能当新机制。目标异常参考是否必需、精确mask监督、源/目标预算与公开权重仍未核明。期刊期号为2027年2月，首次上线日期未核实，不将期号误作首发时间。当前不启动全局符号翻转或通用正常优势损失；继续寻找有区别的机制，旧STOP保留，目标ACTIVE。
+
 **图像—掩码对应关系诊断通过，非方法GO（2026-11-02）。** 前一轮完成受控正常反例实验，属新增证据而非空转；本轮检查跨族失败前提中的类别内监督优势是否只由图像级/静态位置关联支撑。[协议](../research/outputs/crossworktree_direction_audit_v1/mask_coupling_protocol.json)和scripts/research/probe_mask_coupling.py在`b6bbbde`先冻结；30个原within训练集各20正常+20异常，paired与reassigned共60模型。仅在同类训练异常图之间按路径排序循环交换mask，保留完全相同的40张RGB、20异常mask集合及图像总权重，测试fold隔离、ridge=.01不变。单次固定置换不提供随机化显著性检验，所有图均development，监督诊断不是目标normal-only部署方案。
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/mask_coupling_result.json)：macaroni1/2、pcb1/2/3/4的paired/reassigned mean token AP分别.6924/.1642、.6328/.0809、.5763/.2604、.5017/.1905、.4325/.1805、.5235/.2986；差距22.50–55.19pp，6/6超过预设10pp、通过至少4/6的诊断门。**只支持图像特定mask对应关系对该读出重要，不证明RGB缺陷内容物理因果、非全部捷径排除、更不是新方法GO。** 交换会同时破坏图像特定几何与纹理关联；原前景/部件等因素仍可能混杂。
