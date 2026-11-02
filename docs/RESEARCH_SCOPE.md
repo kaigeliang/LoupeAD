@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**形变候选去重与编辑配对数据资格（2026-11-02）。** 本轮停止继续堆同类病例统计，复筛“从正常参考学习允许形变”的候选；本地既有geometric_topology_prior_audit已覆盖配准分布、变换先验及正常校正，属恢复旧先例，不重启几何Jacobian配方。[本轮来源记录](../research/outputs/crossworktree_direction_audit_v1/edited_pair_projection_qualification.json)另核查[CPMP作者SSRN摘要](https://ssrn.com/abstract=6986033)，索引posted2026-06-23，direct landing403；只读索引摘要/元数据，未读全文、图或源码。作者描述用多模态编辑器在MVTec-AD/VisA生成及修复缺陷，共1816编辑图并含pair/mask/prompt，学习多分支特征到正常流形的投影。因此通用编辑配对＋正常投影不是空白。
+
+定向题名/作者/GitHub/HF检索未定位可核验的数据下载、源图身份表或checkpoint，**不能把论文写有数据集等同公开数据已经可用**，也不声称作者绝无公开发布。MVTec-only辅助子集、VisA目标泄漏隔离、编辑局部性/配准、许可及训练预算均未验证；编辑pair不等于同实物真实缺陷前后因果配对。本轮不下载训练、不声称性能负结果；无新GPU/encoder/fit。未来若获得公开payload须先重新做来源资格，不能沿用旧MIRAGE被排除的目标源图。47例只是病例优先级、完整评价预算及所有旧STOP保持，目标ACTIVE，无方法GO。
+
 **共同漏检的运行点与分数区分能力再分离（2026-11-02）。** [统一正常池回执](../research/outputs/crossworktree_direction_audit_v1/common_miss_operating_point_audit.json)对68个共同no-alert病例重算每种原评分的正常排名。先核实旧六配置与APRIL正常图路径集合完全相同（六类共602图），再按类别采用同一完整正常池。读取probe_april_transfer.py:43–109确认learned-map只逐图计算一次，fold进入阈值阶段，故该臂跨fold原分数可作描述性排序；并不外推到不同fold重新训练的ridge头。
 
 68中21例至少一种原评分的正常重叠≤10%，47例全部>10%。47分布mac1/2、pcb1/2/3为4/16/8/10/9，单类型chip13/crack2/scratch3/spot1/melt10/missing10/bent5、混合3。APRIL在完整同类正常池下只有1例≤10%，只取同fold约20正常时是11例；两种分母与逐图结果均保存，不能把小池排序当更强区分能力。1429项路径、旧整数排名、另法sorted/bisect排名复核通过，零新forward/GPU/拟合。全部正常池含历史校准正常，因此是经验重叠、不是独立FPR认证；21例也不构成可部署恢复，因为逐图选评分使用oracle。
