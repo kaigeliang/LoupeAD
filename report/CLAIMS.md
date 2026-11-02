@@ -36,3 +36,6 @@
 - [GT复核](generated/story_asset_audit.json)：75丢失命中中61可解析身份且非原图单像素，另14仍不明确；不能写75个独立缺陷或GT均已人工确认。
 - [MVTec原区域复算](generated/cached_alignment_evidence.json)：全15类模板配准对照中，always-output any-hit净+11而>50%覆盖净−5，normal FP新增5/消除4；不能写完整IAP已算、等FPR比较、现代检测器普遍失效或JOINT机制独立复现。
 - 该MVTec对照补充跨家族/数据集案例；前表“主机制未在第二数据集复现”的边界仍成立。正文见[analysis.tex](analysis.tex)，不以新增缓存分析重新开放历史候选。
+
+
+现代矩阵新增边界：AD三组主检验和18组相邻K对照均在any-hit与>50%下净改善，必须报告为对普遍符号反转的反证；AC另一几何操作存在+12/−40的符号反转。不得只挑AC支持叙事。冻结后复算已暴露MVTec不等于独立确认；MPDD协议已有但数据403、实际推理NOT_RUN。见[实验入口](../research/outputs/modern_confirmation_v1/README.md)。

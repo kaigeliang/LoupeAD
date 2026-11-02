@@ -223,3 +223,14 @@ Three questions remain before a broader research claim is justified. First, the 
 E1新增了可落到操作和成功标准的反例；E2从单一主线增加到另一数据集/方法家族案例，但同命题独立确认仍缺；E3完成部分身份核验并在MVTec比较更严格覆盖标准，JOINT本身的充分定位与真实物理缺陷表述仍未通过。**研究稿已比仅列negative flips更具体，但不能宣布CVPR投稿强度已建立。** 已完成6页主文、1页参考文献、1页复现附录，两幅数据图、三张结果表；不为叙事改判旧STOP。缺图的JOINT评价不以别的模型地图替代。
 
 复现新增部分：`python3 report/audit_story_assets.py`、`python3 report/audit_cached_alignment.py`（只读SSH/CPU），随后用含matplotlib环境运行`report/build_analysis_figures.py`并编译`report/analysis.tex`。回执保存输入/源码SHA256；课程`main.tex`、原始数据和冻结实验文件未改写。
+
+
+## 10. 现代检测器冻结对照：支持与反证并列
+
+协议在配对区域结果计算前冻结于`c6062ae`；[完整入口](../research/outputs/modern_confirmation_v1/README.md)含结果及复现。核验390个类配置detail，完成22对×15类。AD common448 K1→4主检验3seed的any-hit净变化为+183/+351/+275，>50%为+192/+331/+273；18组相邻K次检验也全部双正，门控与否均如此。**因此不能将模板符号反转推广到现代检索器参考扩展。** 存在局部丢失及正常代价，不能反过来说现代方法无回归。
+
+AC common448→native518在always-output下any-hit+12/>50%−40，gated−16/−47；AUROC/AP/PRO点估计上升、图像FPR下降但召回下降。它支持另一现代家族的操作依赖案例，非单独分辨率因果、非等FPR，也不是AD同种干预的复制。
+
+独立确认指定MPDD全部官方类别，方法、指标、参考/校准预算、推理上限和退出条件已冻结；作者下载链接在Mac与服务器均403，未取得可审核原件、未封存样本hash，**独立确认未运行**。不能因为protocol已冻结就把旧MVTec改叫独立验证；本文仍缺新队列结果。补足依赖是合法完整MPDD原件或可工作的作者链接，不是继续调参/换方向。
+
+当前文章结论收窄为“具体操作与成功定义存在异质性”，现代AD反证进入摘要/正文，AC支持与完整矩阵一起报告。旧课程稿和STOP均保留；不宣称CVPR投稿资格通过。

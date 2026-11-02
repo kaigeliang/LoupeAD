@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [现代检测器冻结矩阵与独立确认](modern_confirmation_v1/README.md)：22组成对结果完成，含AD反证与AC支持；独立MPDD数据访问失败，未运行，不冒充已确认。
+
 - 当前写作入口：[课程收尾报告、先例核查与分析故事](../../report/README.md)。已有完整英文研究稿；600原GT及MVTec全15类既有配准对照补证完成，范围见报告入口。5篇相关正文核查及既有逐图决策复核完成；以受控操作解释组织主线，不将AUPIMO/区域指标/negative flips改名为新贡献；仅CPU缓存复核，无训练/新推理。
 
 - 一次性准入终审：[关闭结论](crossworktree_direction_audit_v1/FACTORIAL_ADMISSION.md)。标签交叉存在，机制控制及CVPR差异性未建立；无训练、不自动续题。
