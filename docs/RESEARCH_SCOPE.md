@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**参考多样性与污染清理的区分：机制待验证（2026-11-02）。** [代码与作者CSV核查](../research/outputs/crossworktree_direction_audit_v1/reference_diversity_audit_qualification.json)固定作者仓库commit `463e891f264948142d576e502c1f5b912837262b`，[复算源码](../research/outputs/crossworktree_direction_audit_v1/reference_diversity_audit_reanalysis.py)只分析公开标量结果，没有新模型推理。作者audit为每patch对其他参考图mean5 L2，再取image max；median+1.5×1.4826×MAD阈值，最多删floor(.4N)，MAD极小时不删。因此不能拿本项目原CLIP四层1NN覆盖排名直接代替其LOO审核器。
+
+统一取Setup B、无污染、N10/20、固定1.5倍率，与none成对，每backbone350cells：DINOv3/DINOv2/CLIP分别291/314/316cells有删图，135/153/164cells imageAUROC下降，119/122/113上升；总体均差−.00227/−.00323/−.00203。这是作者结果的新描述性聚合，不是独立复现、显著性检验或与作者其他scope headline矛盾。尤其PCB4五seed均差：N10分别+.0009/+.0036/+.0052，N20分别+.0002/+.0034/−.0011；多数改善，不能声称已证实清理破坏PCB4合法变体。
+
+本地已知FC75正常变体补充参考有定位收益但图像召回代价，提供研究动机；公开CSV没有被删图片身份，无法把负效应归因为该变体或稀有语义。下一门槛是同一固定audit、明确reference身份的成对干预，同时检验真正污染与合法正常变化；在此之前不立“保留稀有正常”新方法，不以替换course可信正常参考设定制造问题。原先成像可观测性设想也尚无资格：mask面积/保留不证明RGB证据充分，ISDD出版商摘要已有主动成像方向，而现有公开配对资产未确认能支撑相同验证。当前无新GPU或方法GO。
+
 **空间候选间隔诊断：STOP（2026-11-02）。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_protocol.json)、[运行源码](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_runner.py)、[结果](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_result.json)、[复算与资源回执](../research/outputs/crossworktree_direction_audit_v1/spatial_candidate_gap_audit.json)。1202图（600异常、602正常），六类K4/seed17，仅0°参考，排除最佳候选同一参考内3×3位置后计算d2−d1；这明确是新受控条件，不是原八旋转基线复现。所有query与24个参考NPZ逐文件SHA核验、query/reference身份分离；零encoder，检索GPU共享计时8.01秒，总24.05秒，峰值110297088 bytes，任务已退出、显存释放。
 
 正常图d1十分位分层，每层每图等权，GT只选择评价用缺陷token；小gap为预定异常方向。条件AUROC（d1 / −gap）：macaroni1 .5841/.4318、macaroni2 .5964/.4490、pcb1 .6226/.5261、pcb2 .5651/.5130、pcb3 .5441/.4604、pcb4 .5308/.4232。预定门槛为至少4/6类同时满足−gap AUROC≥.55且高于同层d1≥.02，实际0/6。停止该固定候选，不翻转符号、不扫分层数或排除半径。3735项保存数组哈希、排除规则和独立加权秩公式检查通过；AUROC最大误差4.39e−14，服务器/本地结果SHA一致。未独立重建全相似度矩阵；分层不等于精确匹配距离，因此既不能宣称已完全条件化，也不能否定所有歧义信息。
