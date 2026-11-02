@@ -99,6 +99,12 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**将辅助读出错误重新对齐真实基线失败（2026-11-02）。** [逐图交集与来源审核](../research/outputs/crossworktree_direction_audit_v1/transfer_failure_alignment_audit.json)以完全相同600异常路径连接旧六配置、等预算跨族ridge、APRIL及公开类型；3000项六配置/AD持续漏检、APRIL分数与GT分数阈值判断复核通过。六配置包含三AD seed、合计四种架构，不是六独立模型；APRIL另有不同骨干、辅助监督与fold校准，不能把交集写成同预算比较。
+
+此前407张AUC>.5/AP<.1的跨族尾部病例中，248张至少有一个旧配置同时alert且GT any-hit，58张旧六配置全部no-alert，加APRIL后46张仍全部no-alert。全部600则为377张有旧配置alert+GT hit、87张六配置no-alert、68张再加APRIL仍no-alert。此前六例尾部审图仅macaroni1/001仍属于后一交集；其余五例不能据辅助ridge失败就称为各模型共同瓶颈。单图择优是oracle组合、GT any-hit不是完整定位，也不代表某一个可部署算法覆盖所有248/377例。
+
+68共同no-alert分布macaroni1/2、pcb1/2/3为8/18/11/12/19，pcb4无；61单类型为chip14、scratch6、crack3、spot2、melt17、missing13、bent6，混合7另记。该描述性交集只用于研究病例优先级，未创建新的通过门槛、重选阈值或新测试集；no-alert不等于表征没有证据。melt连接等旧失败配方已回查，不能因新交集重启。**后续不再仅围绕辅助线性头自造的误报继续改模型；候选需对原任务共同难例有机制证据，并同时纳入正常成本及已检出缺陷保护。** 本轮零新forward/GPU/训练，持续目标ACTIVE，无方法GO。
+
 **固定非线性读出对照STOP，不能外推所有非线性模型（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/nonlinear_readout_protocol.json)和scripts/research/probe_nonlinear_readout.py先在`32cc3f5`冻结：原60个within/cross-family模型、40图预算、测试身份、source-only标准化、ridge=.01及384拟合系数全部不变；只将单位特征换为固定seed17 Gaussian投影后的384维ReLU，隐层不训练，不扫seed/width/ridge。该对照用于约束线性诊断的解释，不声称新方法或完整非线性强基线。
 
 [结果](../research/outputs/crossworktree_direction_audit_v1/nonlinear_readout_result.json)：跨族AP相对线性增量mac1/2、pcb1/2/3/4为+0.694/−2.490/−2.314/−1.104/+1.563/+5.779pp，1/6达到预设5pp，未达4/6，且两个类别超过允许2pp下降；正常排名≤10%例数image93→94、GT17→15。固定映射STOP。类别内AP全部下降2.05–6.11pp，因此不能据这一较弱映射反推非线性表达无用，更不能把线性失败写成特征缺失或所有generalist模型失效。60模型CPU48.91秒、零新encoder/GPU。
