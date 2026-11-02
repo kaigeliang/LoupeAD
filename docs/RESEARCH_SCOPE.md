@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**局部可读出证据边界复核（2026-11-02）。** [逐图配对复核](../research/outputs/crossworktree_direction_audit_v1/readout_locality_evidence_audit.json)由scripts/research/audit_readout_locality.py复现，600异常图及183持续漏检子集共3915项身份/常量对照检查。原token指标是同一异常图内GT与非GT比较，局部读出AP胜二次坐标先验584/600；整图均值重复臂AUC恒.5、AP为GT占比。因此空间常量的整图偏移不足以解释定位阳性，不能以此再开去偏移实验。整族留出AP胜坐标先验：macaroni1 96/100、macaroni2 95/100，pcb1–4分别24/23/16/14；跨族PCB局部证据弱，并非仅报警阈值问题。两种拟合的监督预算不同，不能把差值全部因果归于类别迁移；上下文相关空间伪线索仍未排除。正常成本池不同（fold内/全类），本次不直接比较FPR。零训练/编码/GPU，仅重析既有development，不是新方法阳性。下一步只追有独立公开控制的具体局部内容/上下文机制，保留所有旧STOP。
+
 **正常锚点与跨类异常方向排重（2026-11-02）。** [原文核查](../research/outputs/crossworktree_direction_audit_v1/normal_anchor_transfer_prior_audit.json)：DE-CLIP §3.2–3.3已有跨类方向替换及正常均值锚点；Res²CLIP v1 §3.2已有query减正常参考、文本异常减正常、残差投影及可学习适配。不能把通用“去类别差异后迁移缺陷方向”作为新贡献。它们不证明本项目跨族失败已解决，也不证明所有DINO对齐算子相同。此次仅方法文本排重，未复现性能、未跑GPU；旧有符号残差、去均值及同名缺陷迁移负结果保持。后续先找能区分已有方法的具体失败条件及公开分组证据，再冻结实验；目标ACTIVE，无方法GO。
 
 **局部特征谱差异固定探针STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_protocol.json)commit fe63144在运行前冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_audit.json)。固定3×3反射padding的unit-token邻域，中心化Gram特征值按trace归一；比较query与原最近正常token邻域的谱L1差。普通trace变化绝对差/9作为局部变化强度对照。K4 seed17 angle0全部1202图；normal d1 decile内每图等权比较GT token与正常图token。≥4/6类需谱AUC≥.55且同时超d1及trace对照≥.02，实际0/6。
