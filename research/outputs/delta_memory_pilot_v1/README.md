@@ -25,6 +25,7 @@
 - [producer](../../../scripts/research/run_delta_memory.py)：父缓存核验、五臂预测、baseline逐值重放及封存；`selftest`比较FP64直接距离、Q距离不变性、tie及零差分。
 - [evaluator](../../../scripts/research/evaluate_delta_memory.py)：绑定自身和未修改的`evaluate_bnm.py`，显式使用第3索引候选，对四对照计算统计。先封存核验，再解码GT。
 - [independent auditor](../../../scripts/research/audit_delta_memory.py)：独立FP64完整bank计算固定8个kept token/record，并重算全部图像分数、两baseline地图与元数据。
+- [independent metrics audit](../../../scripts/research/audit_delta_metrics.py)：不导入producer/evaluator，以保存逐图分数独立重算q95、AUROC/AP/FPR/FNR、原图索引bootstrap及旧两臂结果一致性。新像素指标不称第二套独立重算。
 
 在包含固定source、protocol以及父缓存路径的服务器独立run根执行：
 
@@ -34,6 +35,7 @@ python source/evaluate_delta_memory.py --selftest
 python source/run_delta_memory.py infer --protocol protocol.json --run .
 python source/audit_delta_memory.py --run . --source-run PARENT_RUN --output audit_matching --budget-seconds 1200
 python source/evaluate_delta_memory.py --run-root . --protocol protocol.json --output evaluation
+python source/audit_delta_metrics.py --run-root . --output audit_metrics
 ```
 
 协议在运行前提交；结果与失败日志追加保存，不覆写原BNM或本轮已封存文件。当前没有性能结果，完成后在本页加入完整五臂结果及核验范围。
