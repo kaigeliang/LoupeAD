@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**等样本预算跨族读出诊断完成（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_protocol.json)与runner在c33b816冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/budget_matched_transfer_audit.json)。每头20正常+20异常源图，同类来源排除目标fold；跨族来源按类均分。六类×五fold×两臂=60头，L2单位局部特征、source-only标准化、ridge .01；两臂使用完全相同测试图和fold正常对照。零新编码/GPU，CPU6线程69.43秒，2404预测行；6232项预算、身份、保存行正常成本及汇总复算通过，未独立重拟合或重建token预测。远端/本地SHA一致，进程已结束。
+
+同类/跨族mean token AP：macaroni1 .6924/.0566，macaroni2 .6328/.0692，pcb1 .5763/.0836，pcb2 .5017/.0743，pcb3 .4325/.0606，pcb4 .5235/.0563；预冻结差距≥.10且≥4/6类的诊断条件实际6/6。支持“训练图数量不能解释全部迁移落差”，不支持把差距全部归因于类别本身：形态、正token数、来源多样性及采集组仍不匹配。所有数据为development且使用异常GT，非normal-only部署方法、非CVPR创新证据。后续优先寻找可区分形态/正常材料依赖的具体机制；旧同名类型子集、残差及去均值STOP不变，不做无依据的适配器扫参。边界/内部边缘路线回读仍无新增支撑，未重启。
+
 **复杂背景合成PAD来源资格（2026-11-02）。** [发布包核查](../research/outputs/crossworktree_direction_audit_v1/pose_background_source_qualification.json)：作者README指向公开Figshare30521012 v4，CC BY4.0，ZIP873883394bytes。仅读取尾部1MiB和一个元数据条目，中央目录2440项，9类900训练图/1053测试图/433mask，测试有13对象×9视角文件编号。Amphibious相机JSON的100帧全为train/good，size/CRC通过；其他JSON及图像未解码，整包MD5未验证。论文§3.4背景在同对象视图内固定、不同对象间移动，未建立固定缺陷/视角的背景干预对；不能拿多视角文件名代替该资格。仅为公开合成辅助源，无方法GO，不启动GPU。PL-SCEA已在旧locality文献表中，本次重读不算新方向；late2及四角STOP保持。
 
 **局部可读出证据边界复核（2026-11-02）。** [逐图配对复核](../research/outputs/crossworktree_direction_audit_v1/readout_locality_evidence_audit.json)由scripts/research/audit_readout_locality.py复现，600异常图及183持续漏检子集共3915项身份/常量对照检查。原token指标是同一异常图内GT与非GT比较，局部读出AP胜二次坐标先验584/600；整图均值重复臂AUC恒.5、AP为GT占比。因此空间常量的整图偏移不足以解释定位阳性，不能以此再开去偏移实验。整族留出AP胜坐标先验：macaroni1 96/100、macaroni2 95/100，pcb1–4分别24/23/16/14；跨族PCB局部证据弱，并非仅报警阈值问题。两种拟合的监督预算不同，不能把差值全部因果归于类别迁移；上下文相关空间伪线索仍未排除。正常成本池不同（fold内/全类），本次不直接比较FPR。零训练/编码/GPU，仅重析既有development，不是新方法阳性。下一步只追有独立公开控制的具体局部内容/上下文机制，保留所有旧STOP。
