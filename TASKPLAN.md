@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-02：固定正常上下文编码PREPARING / NOT_RUN。用户授权小规模验证，独立`research/normal-context`（依赖PR #37）：同两类K4×3参考组，官方/独立平均/self-only/打乱V/固定正常K/V五臂；先冻结代码、严格K身份及停止条件，再做局部性检查、真实正常/异常评价与含mask encoder的完整计时。唯一入口：[方法、协议与复现](research/outputs/normal_context_v1/README.md)。旧冻结实验保持原字节，不自动扩参。
+2026-11-02：固定正常上下文编码FROZEN_READY / NOT_RUN。用户授权小规模验证，独立`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)（依赖PR #37）：同两类K4×3参考组，官方/独立平均/self-only/打乱V/固定正常K/V五臂；先冻结代码、严格K身份及停止条件，再做局部性检查、真实正常/异常评价与含mask encoder的完整计时。唯一入口：[方法、协议与复现](research/outputs/normal_context_v1/README.md)。旧冻结实验保持原字节，不自动扩参。
 
 2026-11-02：Δ-Memory设置九臂小试COMPLETE_VERIFIED / SMALL_POINT_GAIN_UNCONFIRMED。冻结558276f，仍在`research/delta-memory` / [PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)（依赖#36，未合并）。严格K参考方差平衡+晚融合AUROC96.3216%，原版96.2728%，仅+0.0488pp；正常FP同为4/192，FN47→46（救3、丢2）。五项99%区间均跨零；同设定Q96.3379%、双层平均96.8913%，原始双层平均97.1191%。28,944预测/21,148指标检查PASS，216像素敏感度检查无flag；CPU-only751秒、零新encoder。旧版96份受保护文件保持，结束本轮固定矩阵，不追加测试驱动调参。唯一入口：[设置小试结果与复现](research/outputs/delta_memory_settings_v1/README.md)。
 

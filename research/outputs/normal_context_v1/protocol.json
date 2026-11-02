@@ -181,7 +181,7 @@
     "weights/dinov2_vits14_pretrain.pth": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
   },
   "audit_seconds": 1200,
-  "auditor_sha256": null,
+  "auditor_sha256": "cc48571c269bb86a2665d40179a723312ba73b007a5294fefde7d410c7cf5531",
   "bank": "For each mode, re-encode all original K4 times8 raw RGB rotations, same source/angle order and grids as BNM; finalnorm then FAISS L2-normalize; exact squaredL2/2. No references are added by caching contexts.",
   "base_evaluator_sha256": "da4cc7b5a801dde851fe8c05cee378f83d03df226b03b7b55e95fd29f8c5026d",
   "benchmark_seconds": 900,
@@ -198,7 +198,14 @@
     "macro_pixel_ap_max_drop": 0.01,
     "macro_recall_max_drop": 0.03125
   },
-  "code_sha256": {},
+  "code_sha256": {
+    "audit_normal_context.py": "cc48571c269bb86a2665d40179a723312ba73b007a5294fefde7d410c7cf5531",
+    "evaluate_bnm.py": "da4cc7b5a801dde851fe8c05cee378f83d03df226b03b7b55e95fd29f8c5026d",
+    "evaluate_normal_context.py": "738f57bd4d84e8f079e0e9e091194af49733d17cf7847b9e5341b4abc02e0575",
+    "normal_context_encoder.py": "a67551ca2a85b78317f0ab23df03f73b753daf97e6f0bc084774f7bda690baa5",
+    "run_normal_context.py": "14e44758c9d67e76030dcddd62b774f80193d2f048cf636fa3598921b36eb97d",
+    "test_normal_context_encoder.py": "864c44eae539dccb609456d19dca740aef223d59e3e00dfb4d41eabc48ef4324"
+  },
   "context": "Exactly four original zero-degree references for each class/reference group. Standard frozen DINOv2 forward; layer input norm1 then original QKV. Cache patch K/V for all12 layers; no CLS/register, no query/cal tokens. Full concatenate in reference order, no compression or fitting.",
   "course_pdf_sha256": "266206a8b2cc68842a11b4268faca8aa827e9a0f00dd6ff1861b9657be0db994",
   "data_root": "/data/disk1/home/kgliang033/projects/aiaa3201/data/visa_course/raw",
@@ -206,7 +213,7 @@
   "distance_tolerance": 2e-05,
   "efficiency": "Same A6000 shared process, seed0; lexicographic first2 normal+2 anomaly query/class,3 repetitions and1 excluded warmup/method/class. RGB decode through full native map included; all5 use same exhaustive GPU matcher, check against sealed maps/scores. Include extra standard encoder for new-arm PCA mask. Setup/context construction excluded from per-query timing, separately report full preparation cost and context/bank storage.",
   "encoder": "From prepare_tokens_with_masks patch embeddings plus original position encoding, remove CLS. Every layer: norm1/QKV Q reads fixed reference K/V (no query self-KV); original projection, LayerScale, residual, norm2/MLP/LayerScale/residual. Final model.norm. self_only reads its own V only; shuffled_value permutes only V. Bank/query both use same encoder.",
-  "evaluator_sha256": null,
+  "evaluator_sha256": "738f57bd4d84e8f079e0e9e091194af49733d17cf7847b9e5341b4abc02e0575",
   "fairness": "All five arms use shared frozen original official PCA foreground masks. Thus feature locality does not imply masked score/map locality. New arms need a standard encoder pass for the mask in standalone inference; benchmark includes it. Baseline0/1 predictions are byte-identical inherited arrays; new cache-only evaluation does not measure new baseline runtime.",
   "forward_cap": 2200,
   "geometry": "Official short-edge448 bicubic, ImageNet normalization, crop right/bottom to multiple14. Eight raw RGB reference rotations; one query view. LayerNorm + FAISS L2 unit features. Query mask from raw last layer official PCA threshold10; np.random.seed(0) per image shared by all arms, disclosed reproducibility adjustment.",
@@ -261,6 +268,6 @@
   "split_csv": "/data/disk1/home/kgliang033/projects/aiaa3201/third_party/spot-diff/split_csv/1cls.csv",
   "split_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
   "statistics": "Paired source bootstrap stratified class/label, same resampled original images across arms and seeds; three candidate AUROC contrasts with95% marginal/98.333333% Bonferroni intervals, FP/FN95%. Conditional on fixed cal20 and3 reference groups, not reference-sampling inference. Low-FPR recall uses exact grouped ROC endpoint at FPR<=0.05 without interpolation; threshold uses query labels, diagnostic only. Bootstrap recomputes endpoint per draw. Three low-FPR contrasts form a separate predeclared family from the three AUROC contrasts; no joint six-comparison FWER guarantee.",
-  "status": "DRAFT",
+  "status": "FROZEN",
   "training_updates": 0
 }

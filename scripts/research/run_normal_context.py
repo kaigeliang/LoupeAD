@@ -347,6 +347,17 @@ def infer(protocol_path, run):
 def benchmark(protocol_path, run):
     """Same-process, same-device end-to-end benchmark, including mask encoder."""
     p=read(protocol_path)
+    seal=read(run/'prediction_seal.json')
+    assert p['status']=='FROZEN' and p['arms']==ARMS
+    assert seal['protocol_sha256']==sha(protocol_path)
+    assert seal['parent_hashes']==p['parent_hashes']
+    for name in ('cohort','bank_manifest','context_manifest','execution'):
+        assert sha(run/(name+'.json'))==seal[name+'_sha256'],name
+    assert sha(run/'predictions/manifest.json')==seal['manifest_sha256']
+    for name,expected in p['parent_hashes'].items():
+        assert sha(Path(p['source_run'])/name)==expected,name
+    for name,expected in p['asset_sha256'].items():
+        assert sha(Path(p['asset_root'])/name)==expected,name
     for name,expected in p['code_sha256'].items():
         assert sha(Path(__file__).parent/name)==expected
     assert read(run/'execution.json')['status']=='COMPLETE_PREDICTIONS'
@@ -377,15 +388,21 @@ def benchmark(protocol_path, run):
         for label in (0,1):
             rows.extend(sorted((r for r in cohort['samples'] if r['class_name']==cls and r['role']=='query' and r['label']==label),
                                key=lambda r:r['image'])[:2])
+        for row in rows:
+            assert sha(root/row['image'])==row['sha256']
+            rec=saved[row['image'],0]
+            assert sha(run/'predictions'/rec['file'])==rec['sha256']
         for arm in ARMS:
             context=None
             bankrow=next(r for r in (old_banks if arm in ARMS[:2] else new_banks) if r['class_name']==cls and r['seed']==0)
             bankroot=source if arm in ARMS[:2] else run
+            assert sha(bankroot/bankrow['file'])==bankrow['sha256']
             keys=['deep'] if arm=='official' else ['deep','mid'] if arm=='independent_mean' else [arm]
             with np.load(bankroot/bankrow['file']) as z:
                 bank={key:torch.from_numpy(z[key]).cuda() for key in keys}
             if arm in ('normal_context','shuffled_value'):
                 cr=next(r for r in context_rows if r['class_name']==cls and r['seed']==0)
+                assert sha(run/cr['file'])==cr['sha256']
                 context=ContextCache.from_state(torch.load(run/cr['file'],weights_only=True,map_location='cpu'),device='cuda:0')
             persistent=int(torch.cuda.memory_allocated())
             bank_costs.append(dict(class_name=cls,arm=arm,bank_bytes=sum(x.numel()*x.element_size() for x in bank.values()),

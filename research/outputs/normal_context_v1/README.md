@@ -1,6 +1,6 @@
 # 固定正常上下文编码：机制与检测小试
 
-状态：PREPARING / NOT_RUN。用户2026-11-02授权先验证本候选。独立分支`research/normal-context`继承PR #37的冻结小试工具与样本身份；不修改或重新判定旧BNM、Δ、ContextNormal或局部隔离实验。
+状态：FROZEN_READY / NOT_RUN。用户2026-11-02授权先验证本候选。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)继承PR #37的冻结小试工具与样本身份；不修改或重新判定旧BNM、Δ、ContextNormal或局部隔离实验。
 
 ## 固定问题与方法
 
@@ -37,9 +37,9 @@ python scripts/research/evaluate_normal_context.py --selftest
 python scripts/research/audit_normal_context.py --selftest
 python scripts/research/run_normal_context.py prepare --protocol "$PROTOCOL" --run "$RUN"
 python scripts/research/run_normal_context.py infer --protocol "$PROTOCOL" --run "$RUN"
-python scripts/research/audit_normal_context.py --run-root "$RUN" --stage predictions
+python scripts/research/audit_normal_context.py --run-root "$RUN" --stage predictions --output "$RUN/audit_predictions"
 python scripts/research/evaluate_normal_context.py --run-root "$RUN" --protocol "$PROTOCOL" --output "$RUN/evaluation"
-python scripts/research/audit_normal_context.py --run-root "$RUN" --stage metrics
+python scripts/research/audit_normal_context.py --run-root "$RUN" --stage metrics --output "$RUN/audit_metrics"
 python scripts/research/run_normal_context.py benchmark --protocol "$PROTOCOL" --run "$RUN"
 ```
 
