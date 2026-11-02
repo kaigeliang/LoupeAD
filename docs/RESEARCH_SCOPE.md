@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正证据重审：pcb4参考覆盖不只是阈值效应（2026-11-02）。** [保存分数逐图复算](../research/outputs/crossworktree_direction_audit_v1/pcb4_threshold_free_reaudit.json)核验三臂完整同身份101正常+100异常，重新聚合逐图pixel AP并以全部10100异常/正常分数对重算image AUROC。marked比baseline的AP为96升4降，平均+.12612、中位+.11190；比unmarked为95升5降，平均+.12038、中位+.10950。image AUROC依次baseline .96257、marked .97218、unmarked .96347。故应保留覆盖带来连续排序收益的阳性证据，不能以重新校准贡献较大否定全部收益；原阈值报警98→93及正常FP10→9亦保留。此为已暴露队列的保存行复算，未重算地图AP，不是新独立实验。额外16训练正常筛选预算、单一donor/产品、难正常选择先例及095反例继续限制主张；普通参考选择不晋级CVPR方法。下一候选须解释并预测覆盖有益与缺陷混同的边界，先找到可迁移的GT-free信息，不能换donor扫结果。
+
 **跨层与正常敏感度先例补查（2026-11-02）。** 本轮先查历史，确认§3.5后文已筛过跨深度匹配，不重启相同提取。DCP-SFR官方PDF仍403，仅保留已核实摘要范围。补读 [Flownomaly v1](https://arxiv.org/html/2610.32964v1) §3.5、Appendix A.3公式S3–S5：作者已用正常支持的残差Jacobian随机方向增益除以正常残差上尾选择恢复时间。因此“正常敏感度/误报噪声比选参数”也须作为已有强对照，不能直接作为新意；该比值不提供真实缺陷方向的保证，是本文推断而非实测失败。原有§3.5结构缺失记录已读其B.4，不能将同一失败重新当新证据。本轮无新推理，无新增方法结论；后续候选先查全部历史机制及回执，再作外部检索，避免重复筛查。
 
 **Register 高范数候选资格筛查（2026-11-02）：不晋级。** 原始论文 [Vision Transformers Need Registers v1](https://arxiv.org/html/2309.16588v1) §2.1 正文报告所测 DINOv2 仅 Large/Huge/giant 出现该类 outlier，不能直接外推到本项目 `dinov2_vits14_pretrain.pth`。本轮阅读该节正文/图注，未另作图像审阅。[Vision Transformers Don’t Need Trained Registers v1](https://arxiv.org/html/2506.08010v1) 摘要、§3.2及Appendix A.6已有推理期神经元干预与无需训练register；通用修正不是新方法。现有 [LayerNorm 审计](../research/outputs/crossworktree_direction_audit_v1/layernorm_norm_audit.json)仅194正常视图的post-LN特征，不能验证内部高范数机制；其范数可恢复结论也不否定pre-LN机制。状态为 LOCAL_CAUSAL_EVIDENCE_UNESTABLISHED / GENERIC_FIX_HAS_PRIOR，并非证明ViT-S绝无outlier。本轮未运行新推理，不重启既有locality干预STOP；继续不同机制筛选，无方法GO。
