@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常配置候选的文献资格核查（2026-11-02；非方法验证）。** 新筛选问题是“参考未覆盖的合法部件组合与错误组合能否区分”，目前仅为 OUR_HYPOTHESIS / UNVERIFIED，没有合法配置标签、真实对照队列或方法收益。不能把正常参考覆盖、部件计数、关系图或匹配本身重新命名为贡献。原始来源：[ObjectCore WACV 2026 官方摘要](https://openaccess.thecvf.com/content/WACV2026/html/Fucka_ObjectCore_-_Efficient_Few-shot_Logical_Anomaly_Detection_using_Object_Representations_WACV_2026_paper.html)已明确部件表示集合、与最相似支持图的二分匹配；本轮阅读官方摘要，全文 PDF 请求 403，未完成全文或代码审查。[Hypergraph Normal World Models v1 摘要](https://arxiv.org/abs/2606.25368v1)已提出正常数据学习计数/共现/空间关系，所报主要结果限 breakfast-box validation；本轮未复现，不把摘要当全面验证。
+
+需要修正过宽的先例判断：[UniVAD v2 v1 §III-D](https://arxiv.org/html/2606.29714v1)先给双边边际约束 OT 定义，但实际 Eq.14 明确采用 masked row-softmax 的 one-sided transport relaxation。其结构约束和支持竞争构成相关先例，但**不能据此声称实际网络已严格执行双边容量守恒**，也不能反向将“改成严格 Sinkhorn”直接认定创新。旧 occupancy/transport 负结果继续保留，不重启。下一准入条件：先在公开数据中确认与 VisA 真实失败对应的合法配置变化及错误配置对照，且能定义不使用测试 GT 的区分信息；若仅依赖未观察配置的任意合法性假设，则信息不足，停止该候选。当前零新模型前向，无方法 GO；总体目标 ACTIVE。
+
 **M²AD筛选对照的可证边界（2026-11-02）。** 重查旧响应结果仅固定少量试件，不具完整多模型预测，不能称发生排名反转。[CPU有理数核验](../research/outputs/crossworktree_direction_audit_v1/m2ad_selection_auc_bound.json)从原标记回执取47855保留阳性、2945剔除阳性，p=2945/50800。若每图分数固定且负例集合不变，pooled image AUC满足A_full=(1−p)A_keep+p A_drop，每方法绝对变化≤p≈.05797；两方法保留集差值>2945/47855≈.06154时，剔除组再差也不能反转完整集顺序。该界不适用类别宏平均、AUPRO、对象/视角聚合或重新归一化的transductive分数，也不证明实际有变化。作者约75%描述与这里阳性分母/聚合未对齐，不据此指称发布错误。筛选标记仍非独立可见性真值；没有新缺陷保护信号，不因计数启动全量实验或立项。
 
 **异常远程影响候选排重（2026-11-02）。** 本轮回读locality_intervention_v1/README：8正常源图合成编辑、late2四组稳定性门槛全失败，不能换称真实缺陷外溢验证。[EfficientAD v2 §3.1](https://arxiv.org/html/2303.14535v2)正文明确描述长距离特征依赖可能使一处异常在远处触发异常特征，并采用33×33受限感受野PDN；§3.3另用全局分支处理逻辑异常。本轮只读相关正文/图注，未审图或复现实验。因此“限制远程污染/局部与全局分支组合”已有直接先例，不以换骨干或重新命名启动方法。当前缺真实缺陷配对因果证据；GT外热点也可能来自平滑、边界混合或原本正常变化，不能自行称halo。旧late2/ContextNormal停止状态不变，零新推理，未取得新方法GO。
