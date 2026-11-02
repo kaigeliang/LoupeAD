@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**候选位置歧义的资格边界（2026-11-02）。** [核查回执](../research/outputs/crossworktree_direction_audit_v1/correspondence_ambiguity_qualification.json)区分三种不同信息：既有跨seed报警分歧已STOP；[DINOv2不确定性论文v1 §3.3](https://arxiv.org/html/2510.13643v1)用20%测试标签校准Platt概率再求熵，并不是候选位置不确定性；[CFR官方摘要](https://proceedings.mlr.press/v306/guo26ai.html)处理RGB–3D一对多重建，不能仅因ambiguity一词便断言单RGB问题被覆盖。本轮前者读方法文本、后者仅摘要，不复现成绩，不导入异常标签校准。
+
+构造性重复候选检查显示：距离[0.1,0.3,0.8]复制最佳候选为[0.1,0.1,0.3,0.8]，1NN与实际支持内容不变，但raw entropy改变、top2 gap归零。因此直接把候选熵/最近两点间隔当新增可靠性证据尚不合格；这只是数学反例，不证明真实数据上无用，也不是新贡献。后续需先查缓存是否保留argmin以外候选，并控制近邻空间重复、参考副本数和原始最近距离，才能在真实正常/FN上检验新增信息。不得复活已停止reference-disagreement选择器；当前无新模型前向、无方法GO。
+
 **匹配/评分分离候选的直接先例核查（2026-11-02）。** [DeMuS固定代码回执](../research/outputs/crossworktree_direction_audit_v1/demus_interface_prior_audit.json)核查[官方仓库](https://github.com/evoLonation/DeMuS) commit93f587ed6b394f6ebabd2182213229c7c6adbed0。eval.py明确以matching features求top-k及softmax权重，再以相同索引取scoring features距离；同批排除自己后其余图均可作参考，默认跨参考取最小。train.py使用辅助缺陷mask，官方VisA配方为MVTec辅助训练、DINOv3-L16、512输入、batch4；不能与原固定K正常支持、DINOv2缓存当作同条件比较。release loader512/topk3与通用config518/topk5有区别；PCA背景mask默认None，不可误称必用。
 
 因此泛化的where-to-match/how-to-score拆分已有直接实现，不能将其当新方向；把batch换成固定正常支持也不足以建立创新。本轮只读官方README和相关代码片段，未全文审读/复现论文指标。LFS跳过下载，仅取得361MB适配器的pointer；骨干需单独DINOv3授权资产，当前项目V3不可用状态未在本轮重查。不下载未知替代权重、不以随机adapter或DINOv2冒充复现。零前向，无方法GO；下一候选应提出超出这种双特征对应的具体可检验信息。
