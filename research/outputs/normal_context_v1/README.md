@@ -1,6 +1,6 @@
 # 固定正常上下文编码：机制与检测小试
 
-状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。本轮不自动重启或放宽门槛；后续须先补齐数值机制定位，再另行冻结恢复方式。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
+状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。2026-11-02用户已另行授权定位数值问题，诊断已冻结，待执行；原检测轮不自动重启，原容差与失败结论保持。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
 
 ## 实际结果与未完成项
 
@@ -18,7 +18,7 @@
 
 证据入口：[收尾回执](closeout.json)、[修正版失败](backend_run/failure.json)、[流水线记录](backend_run/pipeline_status.json)、[前向ledger](backend_run/forward_ledger.jsonl)、[全部服务器文件身份](backend_inventory.json)、[独立机制复核](mechanism_review.json)、[独立失败范围复核](failure_review.json)。
 
-源码中joint重排对K、V使用完全相同的逐层row permutation，未发现错配；normal_context不读取value-only permutation。浮点运算顺序变化可能引入差异，这是与[PyTorch 2.5.1数值说明](https://github.com/pytorch/pytorch/blob/v2.5.1/docs/source/notes/numerical_accuracy.rst)一致的**待验证解释**，不是本次因果诊断。完整失败向量及逐层query轨迹未保存，不能从现有中心probe复算失败最大值；不事后改容差为PASS。下一工程步骤应先固定同一输入/KV的逐层FP32与FP64对照并保存差分，再决定数值合同及是否重启；该步骤未运行。
+源码中joint重排对K、V使用完全相同的逐层row permutation，未发现错配；normal_context不读取value-only permutation。浮点运算顺序变化可能引入差异，这是与[PyTorch 2.5.1数值说明](https://github.com/pytorch/pytorch/blob/v2.5.1/docs/source/notes/numerical_accuracy.rst)一致的**待验证解释**，不是本次因果诊断。完整失败向量及逐层query轨迹未保存，不能从现有中心probe复算失败最大值；不事后改容差为PASS。下一工程步骤应先固定同一输入/KV的逐层FP32与FP64对照并保存差分，再决定数值合同及是否重启；该步骤已获新授权，准备按[数值诊断协议](diagnostic_protocol.json)固定原输入、10次完整forward及1次prepare：原编码器重复、逐层FP32重放、attention-only FP64和整block FP64。新输出使用独立目录；已通过13项CPU合成检查及独立代码复核，冻结后待执行；零GT和检测评价。
 
 ## 初次执行与后端修正
 
