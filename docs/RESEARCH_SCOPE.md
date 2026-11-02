@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常峰值的对齐参考复核（2026-11-02）。** [回执](../research/outputs/crossworktree_direction_audit_v1/reflectance_aligned_peak_review.json)读取冻结template明细、原RGB与已有R数组并核验SHA，使用原ECC warp而不重拟合。三张selected normals均以0926作参考；复算R残差在保存峰值坐标的误差全部0。实际查看五列裁片：query RGB、aligned reference RGB、query R、aligned reference R、固定0–0.5色阶R残差。0320/0804峰值的query RGB约(0.14,0.47,0.22)，aligned reference约(0.09,0.08,0.07)，实图为绿色背景对应黑色部件，证实当前配准后的局部几何错配；不能进一步区分整板配准误差、相对部件姿态、透视或形状变化。0518两边均在黑色部件表面，未呈现同一物体/背景错配。
+
+数值上三处R残差高于RGB，但表示尺度改变，不能以此证明物理反射率错误或缺陷证据损坏。三例不能统一归因为反光，也不能用屏蔽部件解决。当前新事实是同一高响应集合含几何与外观两类来源，需分别验证；通用重新配准/反射率融合本身不构成新方向。panel传输后SHA核验通过，模型前向0；一次SSH只读断连后重试成功，没有重复启动模型或改动冻结结果。下一步仅在能提出保留真实missing证据的具体区分检验时继续，否则退出该候选。
+
 **搜索成本的正常峰值实图追踪（2026-11-02）。** [选择与审图回执](../research/outputs/crossworktree_direction_audit_v1/reflectance_search_peak_review.json)：按扩大已保存ROI搜索后新增正常超越次数选前三张，0320/0804/0518分别增加9/8/7次（是目标-正常比较次数，不是独立样本数），三者最大值都来自Anomaly048所映射ROI。实际查看RGB与保存反射率图的全图/112像素裁片；前两张峰值落在黑色圆头部件邻近背景，第三张落在部件表面，分解后黑色部件显著变亮。这个图没有对齐参考和残差图，不能据此区分分解伪影、正常外观变化、配准误差或平滑扩散，更不能宣称物理反射率已恢复。不得直接屏蔽该部件，因为真实missing缺陷需要它。源RGB与panel SHA记录、传输后panel核验通过；零新前向。当前仅定位了需要解释的正常证据来源，未建立新机制/方法；下步若继续必须读取对齐参考残差而非猜测物理原因。
 
 **反射率局部正信号的搜索成本下界（2026-11-02；无新前向）。** 重读既有候选后，选择补齐 reflectance_evidence 的 GT-ROI 依赖，而非重启已停止配方。[下界回执](../research/outputs/crossworktree_direction_audit_v1/reflectance_search_cost_bound.json)绑定 reflectance_peak_result SHA：对每张正常图，将旧20例映射ROI的已保存峰值取最大；这个最大值不超过该正常图未知的整图峰值。保持原每例的同参考正常身份集合，比较原缺陷GT峰值，80个原局部rank精确复现，80个下界均不小于原值；全部ROI涉及101张正常图。
