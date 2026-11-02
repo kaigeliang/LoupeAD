@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常锚点与跨类异常方向排重（2026-11-02）。** [原文核查](../research/outputs/crossworktree_direction_audit_v1/normal_anchor_transfer_prior_audit.json)：DE-CLIP §3.2–3.3已有跨类方向替换及正常均值锚点；Res²CLIP v1 §3.2已有query减正常参考、文本异常减正常、残差投影及可学习适配。不能把通用“去类别差异后迁移缺陷方向”作为新贡献。它们不证明本项目跨族失败已解决，也不证明所有DINO对齐算子相同。此次仅方法文本排重，未复现性能、未跑GPU；旧有符号残差、去均值及同名缺陷迁移负结果保持。后续先找能区分已有方法的具体失败条件及公开分组证据，再冻结实验；目标ACTIVE，无方法GO。
+
 **局部特征谱差异固定探针STOP（2026-11-02）。** [协议](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_protocol.json)commit fe63144在运行前冻结；[结果](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_result.json)、[复核](../research/outputs/crossworktree_direction_audit_v1/local_spectrum_audit.json)。固定3×3反射padding的unit-token邻域，中心化Gram特征值按trace归一；比较query与原最近正常token邻域的谱L1差。普通trace变化绝对差/9作为局部变化强度对照。K4 seed17 angle0全部1202图；normal d1 decile内每图等权比较GT token与正常图token。≥4/6类需谱AUC≥.55且同时超d1及trace对照≥.02，实际0/6。
 
 条件AUROC（d1/trace/谱）：macaroni1 .58413/.52109/.50379，macaroni2 .59639/.54847/.52606，pcb1 .62260/.56894/.49607，pcb2 .56506/.45965/.55185，pcb3 .54409/.45989/.46520，pcb4 .53081/.48625/.48796。零encoder，共享query阶段GPU6.064秒（参考描述子准备未单独计时）、wall18.480秒、峰值79828992bytes。全部1202 d1/索引/GT与旧angle0结果相等；独立rank AUC及mean/gate共7419检查，最大误差4.29e−14。descriptor另以合成随机特征6位置（含四角）直接float64 SVD对照，最大误差1.43e−7；未独立重建真实全部Gram。停止该谱信号，不翻转符号/换窗口/挑特征值；不外推所有邻域关系无效。GaugeDefect已研究局部中心化特征框架与关系几何，此处不是其复现或首次关系建模创新。没有新检测器收益、没有held-out FPR结论；目标ACTIVE。
