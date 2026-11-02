@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**正常配置候选的数据与输入边界（2026-11-02）。** 本轮核查 [LOCO 原论文 §3.1–3.2](https://link.springer.com/article/10.1007/s11263-022-01578-9)正文：splicing connectors 的线色/夹口数量对应、两端位置一致，juice bottle 的液体/标签对应，属于作者明确规定的合法性；因此公开数据确有真实组合约束，而不是必须重新采集。但这不证明少量支持图已覆盖这些规则，也不证明 VisA 当前失败属于同一机制。区分两项：未见布局是否满足已观测关系，与未观测任意关系究竟是否被允许。后者在没有额外先验时不能从相同支持样本唯一确定；这是输入可识别性推论，不是新实验或论文贡献。没有逐图正常配置分层、匹配的真实错误队列及正常误报控制前，不启动该候选。
+
+同时核实新增直接先例 [SCAN / Beyond Common Sense（ECCV 2026，出版页摘要）](https://link.springer.com/chapter/10.1007/978-3-032-37032-7_26)：显式 inspection criteria、逐条推理监督与规则级 RL 已有工作。仅阅读原始摘要，全文付费预览未读，作者指标未复现。[官方仓库](https://github.com/tzjtatata/SCAN)本轮网页显示 README 与 Coming soon 项，未取得代码/数据；不据此断言其他渠道不存在。不能将手写目标类规则静默加入 few-normal 输入，也不能把 generic criteria prompting 当新方向。当前“未覆盖合法组合”提案维持 NOT_QUALIFIED，公开数据存在性通过不等于创新或有效性通过；本轮零前向，保留上一轮单边 OT 纠正及所有旧负结果。下一筛选回到 VisA 已有真实失误中尚未被简单对照解释的证据，不因 LOCO 可用而替换课程主任务。
+
 **正常配置候选的文献资格核查（2026-11-02；非方法验证）。** 新筛选问题是“参考未覆盖的合法部件组合与错误组合能否区分”，目前仅为 OUR_HYPOTHESIS / UNVERIFIED，没有合法配置标签、真实对照队列或方法收益。不能把正常参考覆盖、部件计数、关系图或匹配本身重新命名为贡献。原始来源：[ObjectCore WACV 2026 官方摘要](https://openaccess.thecvf.com/content/WACV2026/html/Fucka_ObjectCore_-_Efficient_Few-shot_Logical_Anomaly_Detection_using_Object_Representations_WACV_2026_paper.html)已明确部件表示集合、与最相似支持图的二分匹配；本轮阅读官方摘要，全文 PDF 请求 403，未完成全文或代码审查。[Hypergraph Normal World Models v1 摘要](https://arxiv.org/abs/2606.25368v1)已提出正常数据学习计数/共现/空间关系，所报主要结果限 breakfast-box validation；本轮未复现，不把摘要当全面验证。
 
 需要修正过宽的先例判断：[UniVAD v2 v1 §III-D](https://arxiv.org/html/2606.29714v1)先给双边边际约束 OT 定义，但实际 Eq.14 明确采用 masked row-softmax 的 one-sided transport relaxation。其结构约束和支持竞争构成相关先例，但**不能据此声称实际网络已严格执行双边容量守恒**，也不能反向将“改成严格 Sinkhorn”直接认定创新。旧 occupancy/transport 负结果继续保留，不重启。下一准入条件：先在公开数据中确认与 VisA 真实失败对应的合法配置变化及错误配置对照，且能定义不使用测试 GT 的区分信息；若仅依赖未观察配置的任意合法性假设，则信息不足，停止该候选。当前零新模型前向，无方法 GO；总体目标 ACTIVE。
