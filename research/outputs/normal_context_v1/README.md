@@ -1,6 +1,6 @@
 # 固定正常上下文编码：机制与检测小试
 
-状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。2026-11-02用户已另行授权定位数值问题，诊断已冻结，待执行；原检测轮不自动重启，原容差与失败结论保持。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
+状态：**ENGINEERING_INCOMPLETE / DETECTION_NOT_EVALUATED**。固定正常上下文编码已实现并实际运行；修正版在joint K/V permutation零效应检查停止，尚不能判断检测增益。原始及修正运行均已退出，GPU已释放。后续固定输入数值诊断已完成并独立复算：误差首先产生于FP32 SDPA的K/V行顺序敏感性；原检测轮不自动重启，原容差与失败结论保持。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)依赖PR #37，旧BNM、Δ与其他停止结论保持。
 
 ## 实际结果与未完成项
 
@@ -10,7 +10,7 @@
 | 修正后标准参考重放 | 6组、24张参考raw特征与父BNM缓存逐值相等，最大差异0 | 恢复标准默认SDPA调度后解决了首次reference parity失败 |
 | 正常K/V与bank | 六组全部完成，606次前向后封存 | 仅参考阶段完整；不等于预测审计通过 |
 | 远处扰动局部特征检查 | 同一capsules正常图在seeds0/1参考组的三新臂，中心raw向量两种比较差异均0 | 只支持已保存的合成局部性；mask仍依赖标准整图编码器，不能称最终检测鲁棒 |
-| Joint K/V重排 | capsules seed1 raw最大差异0.00021409988403320312，超过冻结0.0002 | 工程门失败；失败完整差分向量未保存，尚不能定位具体层/patch |
+| Joint K/V重排 | capsules seed1 raw最大差异0.00021409988403320312，超过冻结0.0002 | 工程门失败；原失败轮未保存完整差分向量，后续同输入重放定位见下节 |
 | 五臂检测评价、正常FP/FN、像素指标、bootstrap | **NOT_RUN**，仅生成168/504份未最终封存的query/cal预测 | 没有完整方法分数、误报/漏检或收益结论；不是科学NO_GO |
 | 独立预测审计 / 独立效率 / 指标审计 | **NOT_RUN** | 无真实匹配审计或速度收益结论 |
 
@@ -18,7 +18,38 @@
 
 证据入口：[收尾回执](closeout.json)、[修正版失败](backend_run/failure.json)、[流水线记录](backend_run/pipeline_status.json)、[前向ledger](backend_run/forward_ledger.jsonl)、[全部服务器文件身份](backend_inventory.json)、[独立机制复核](mechanism_review.json)、[独立失败范围复核](failure_review.json)。
 
-源码中joint重排对K、V使用完全相同的逐层row permutation，未发现错配；normal_context不读取value-only permutation。浮点运算顺序变化可能引入差异，这是与[PyTorch 2.5.1数值说明](https://github.com/pytorch/pytorch/blob/v2.5.1/docs/source/notes/numerical_accuracy.rst)一致的**待验证解释**，不是本次因果诊断。完整失败向量及逐层query轨迹未保存，不能从现有中心probe复算失败最大值；不事后改容差为PASS。下一工程步骤应先固定同一输入/KV的逐层FP32与FP64对照并保存差分，再决定数值合同及是否重启；该步骤已获新授权，准备按[数值诊断协议](diagnostic_protocol.json)固定原输入、10次完整forward及1次prepare：原编码器重复、逐层FP32重放、attention-only FP64和整block FP64。新输出使用独立目录；已通过13项CPU合成检查及独立代码复核，冻结后待执行；零GT和检测评价。
+源码中joint重排对K、V使用完全相同的逐层row permutation，未发现错配；normal_context不读取value-only permutation。最初只能将浮点运算顺序差异列为候选原因；下方固定输入诊断现已将最早分歧定位到FP32 SDPA。没有继续分解SDPA内部的矩阵乘法、softmax和归约kernel，不能宣称某个具体kernel存在bug。[PyTorch 2.5.1数值说明](https://github.com/pytorch/pytorch/blob/v2.5.1/docs/source/notes/numerical_accuracy.rst)支持浮点顺序可能影响结果这一背景，具体归因依据本轮控制实验。
+
+## 固定输入数值定位
+
+**COMPLETE_VERIFIED / FP32_SDPA_ORDER_SENSITIVITY_LOCALIZED**。用户另行授权后，冻结`1cb8fb7`及[诊断协议](diagnostic_protocol.json)，仅重放同一正常图`capsules/013.JPG`与seed1参考030–033的旧K/V缓存；不读取GT或计算检测指标。
+
+| 计算路径 | 两种K/V顺序的最终raw最大差异 |
+|---|---:|
+| 原FP32编码器 | 0.00021409988403320312 |
+| 仅SDPA用FP64，输出转回FP32后执行原投影/残差/MLP | 0 |
+| 整个Transformer block及最终norm用FP64 | 3.2951419370874646e−13 |
+
+原顺序输出与历史clean特征逐值一致；原/置换顺序各自重复一次均差0；两条逐层FP32 trace与对应未改编码器均逐值一致。权重、输入、prepared tokens及两份K/V缓存前后hash不变。因此这里的差异可归因到受控的计算顺序与精度，未观察到自身重复运行漂移。
+
+最早分歧在**第1层SDPA**：input、norm1与Q差异均0，attention_compute差异1.0371208190917969e−5。误差随后非单调传播：第1层norm2差异2.13623e−4、该block输出回落到1.19209e−6；第11层输出2.19822e−4；最终raw为原失败值，最大位置为0-based token1468（32×48网格row30/col28）、channel253。不能把中间的max比值解释为同一元素的因果放大系数。
+
+只提升SDPA精度时，内部重排仍有约1e−14量级差异；转回FP32及后续投影消除了可观察输出差异。第8层castback曾留下3.638e−12，projection后归零；全部12个block输出和final均逐值相等。表中0不是比全FP64“更准确”的证据，而是此输入上后续FP32舍入合并了差异。
+
+原FP32两序最终特征的RMS差约6.08668e−6，整体relative L2约2.46732e−6；FP64单位化后的最大token L2差1.650885e−5、最大坐标差3.587443e−6。这些是特征数值变化，不是image score变化、误报率或性能等价证明。
+
+定位所得的最小**后续修正候选**是仅提升外部K/V SDPA内部精度、随即转回FP32，保留标准参考capture及其余结构；本次已验证它在该失败输入上消除order gap。新精度也会改变canonical特征（本图raw最大变化1.71661e−4），若后续采用，必须新冻结并一致重算候选及V-only对照的bank/query，不能混用旧partial特征。完整检测效果、跨输入稳定性与推理开销仍未测；trace包含保存张量等开销，不能作为效率比较。
+
+证据：[诊断结果](diagnostic_run/diagnostic_summary.json)、[FP32逐层差分](diagnostic_run/layers_fp32_order.json)、[独立保存张量审核](numerical_diagnosis_review.json)、[诊断收尾](diagnostic_closeout.json)。独立CPU审核复算84文件/877张量、13终端比较和432逐层比较，31,661检查通过；冻结代码13项CPU synthetic检查及CI394通过。执行10次完整forward+1次独立prepare，诊断总41.59秒、进程46.53秒、峰值1.860GiB；加旧轮为1066完整forward预留+1prepare，保守1067/2200。零GT解码、零NN检索、零参考重新提取。
+
+本次新增可复用入口：
+
+```sh
+python scripts/research/diagnose_normal_context.py --selftest
+python scripts/research/diagnose_normal_context.py --protocol "$DIAGNOSTIC_PROTOCOL" --output "$NEW_DIAGNOSTIC_RUN"
+```
+
+`NEW_DIAGNOSTIC_RUN`必须是协议指定且尚不存在的独立目录；诊断与原检测流水线分开。完整逐层张量按[artifact清单](diagnostic_run/artifacts.jsonl)保留在服务器，仓库只保存compact结果。两轮原失败、旧closeout、冻结源码/协议/数组原样保留；临时独立审计文件已清理，审计源码嵌入回执；诊断源码、完整张量与结果继续保留。
 
 ## 初次执行与后端修正
 
