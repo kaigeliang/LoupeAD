@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**反射率局部正信号的搜索成本下界（2026-11-02；无新前向）。** 重读既有候选后，选择补齐 reflectance_evidence 的 GT-ROI 依赖，而非重启已停止配方。[下界回执](../research/outputs/crossworktree_direction_audit_v1/reflectance_search_cost_bound.json)绑定 reflectance_peak_result SHA：对每张正常图，将旧20例映射ROI的已保存峰值取最大；这个最大值不超过该正常图未知的整图峰值。保持原每例的同参考正常身份集合，比较原缺陷GT峰值，80个原局部rank精确复现，80个下界均不小于原值；全部ROI涉及101张正常图。
+
+在固定描述性10%正常超越成本下，RGB原13/20低成本目标，搜索下界仅4个仍未被排除；reflectance原17/20变为最多11个；product与mean原17/20均变为最多7个。注意11/7是**尚可能满足整图成本的上界数量**，不是已实现检测数。单独报告全101正常比较，避免把扩大正常集合与扩大搜索区域混为一谈；同参考列已足以说明局部收益不能直接外推。旧反射率相对RGB的局部收益保留，不能以本下界声称它完全无效；但当前证据没有解决GT-free搜索，也没有新方法GO。两类图没有新增、阈值预算不变、零encoder/GPU；评价使用已暴露GT，只作机制边界诊断。下一步需具体解释新增高响应正常区域，并证明可在不丢缺陷的前提下区分，而不是继续换融合算子。
+
 **压缩证据候选的最小数据核查（2026-11-02）。** [JPEG头信息回执](../research/outputs/crossworktree_direction_audit_v1/jpeg_header_qualification.json)记录服务器当前 visa12/raw 中实际可枚举的 macaroni1/2、pcb1/2/3/4 六类6616图，PIL只读头、不解码像素、不运行模型；逐路径唯一，全部使用同一非空quantization-table SHA，正常/异常一致，各类内部尺寸亦一致。因此“这批图正常/异常量化表差异驱动误报”没有数据支持。不是全部VisA十二类审计，不认证该目录为原始官方划分，不排除像素重复、早期重压缩或内容相关空间伪影；不能据头信息说压缩完全无影响。完整逐图头信息保存在cache及服务器回执，摘要绑定其SHA，原图未修改。
 
 [原始出版页 MVTec-C / Robustness benchmark for unsupervised anomaly detection models](https://just.ustc.edu.cn/cn/article/doi/10.52396/JUSTC-2022-0165?viewType=HTML)摘要明确已有常见降质鲁棒性评估和用于减小降质特征偏移的FAM。此次仅摘要阅读，未复现。与已有frequency_novelty_screen的频域语义门控先例合看，通用加噪/重压缩扫描或频率分支不构成当前新方法；未建立本地真实FP/FN与伪影关联，故不启动训练/前向。该局部候选 NOT_QUALIFIED，总目标 ACTIVE；下一项须来自尚未解释的真实错误及新增信息，不继续纯输出融合。
