@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**有符号像素抵消诊断完成：固定方案 STOP（2026-11-02）。** 连接恢复后核实远端目录为空；再次scp失败后改用单连接传输同一冻结脚本/协议，CPU一次运行18.86秒完成，121图不变、零encoder/GPU。原失败记录保留于execution。[结果](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_result.json)与[审核](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_audit.json)：RGB unsigned→signed 的image AUROC 0.72228→0.83119，mean pixelAP 0.09778→0.09036，低成本目标7→8；reflectance为0.78317→0.82277、0.13977→0.18420、9→8。两种表示的三项严格联合门槛均失败，保留各项改善与代价，不称信号完全不存在。停止固定113窗口抵消，不扫窗口、不换缺陷集合。
+
+94项保存输出审核通过：手算全部2020正负排序对、80个GT峰值正常rank、保存AP均值、低成本计数与联合门槛；未独立重算像素AP数组。数据仍是20个已暴露missing缺陷与101正常，不代表全缺陷任务或独立泛化。该诊断已完成，不再把NOT_RUN当当前状态；后续寻找不同的新信息，不继续同一差分的融合/尺度变体。
+
 **位移双侧差分候选的固定诊断准备（2026-11-02；真实数据 NOT_RUN）。** [协议](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_protocol.json)、[runner](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_runner.py)、[执行状态](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_execution.json)固定原20缺件+101正常、已有RGB/R及ECC变换、113窗口，比较先绝对值后空间汇总与先汇总有符号残差后绝对值。三项联合门槛是image AUROC、mean pixelAP及固定10%正常成本的GT峰值命中均改善；否则停止，不扫窗口。普通低通差分本身不宣称创新，不能重启旧reverse-reference coverage/OT负结果。GT只用于评价，地图和整图搜索不使用GT。
 
 本地AST及三种数值控制通过；完整窗口中移位正负差分抵消，但滑窗可截断一侧，整图最大值仍非零，故不能由玩具恒等式推断真实收益。服务器连续SSH关闭，末次set-e脚本在上传阶段失败，真实评价明确未启动，无活跃作业。已保留冻结脚本/协议及失败记录；下一次恢复连接后只执行该固定CPU诊断，180秒上限、零神经前向。不是候选通过或方法GO。
