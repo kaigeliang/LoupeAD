@@ -99,6 +99,10 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**匹配/评分分离候选的直接先例核查（2026-11-02）。** [DeMuS固定代码回执](../research/outputs/crossworktree_direction_audit_v1/demus_interface_prior_audit.json)核查[官方仓库](https://github.com/evoLonation/DeMuS) commit93f587ed6b394f6ebabd2182213229c7c6adbed0。eval.py明确以matching features求top-k及softmax权重，再以相同索引取scoring features距离；同批排除自己后其余图均可作参考，默认跨参考取最小。train.py使用辅助缺陷mask，官方VisA配方为MVTec辅助训练、DINOv3-L16、512输入、batch4；不能与原固定K正常支持、DINOv2缓存当作同条件比较。release loader512/topk3与通用config518/topk5有区别；PCA背景mask默认None，不可误称必用。
+
+因此泛化的where-to-match/how-to-score拆分已有直接实现，不能将其当新方向；把batch换成固定正常支持也不足以建立创新。本轮只读官方README和相关代码片段，未全文审读/复现论文指标。LFS跳过下载，仅取得361MB适配器的pointer；骨干需单独DINOv3授权资产，当前项目V3不可用状态未在本轮重查。不下载未知替代权重、不以随机adapter或DINOv2冒充复现。零前向，无方法GO；下一候选应提出超出这种双特征对应的具体可检验信息。
+
 **有符号像素抵消诊断完成：固定方案 STOP（2026-11-02）。** 连接恢复后核实远端目录为空；再次scp失败后改用单连接传输同一冻结脚本/协议，CPU一次运行18.86秒完成，121图不变、零encoder/GPU。原失败记录保留于execution。[结果](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_result.json)与[审核](../research/outputs/crossworktree_direction_audit_v1/signed_pixel_cancellation_audit.json)：RGB unsigned→signed 的image AUROC 0.72228→0.83119，mean pixelAP 0.09778→0.09036，低成本目标7→8；reflectance为0.78317→0.82277、0.13977→0.18420、9→8。两种表示的三项严格联合门槛均失败，保留各项改善与代价，不称信号完全不存在。停止固定113窗口抵消，不扫窗口、不换缺陷集合。
 
 94项保存输出审核通过：手算全部2020正负排序对、80个GT峰值正常rank、保存AP均值、低成本计数与联合门槛；未独立重算像素AP数组。数据仍是20个已暴露missing缺陷与101正常，不代表全缺陷任务或独立泛化。该诊断已完成，不再把NOT_RUN当当前状态；后续寻找不同的新信息，不继续同一差分的融合/尺度变体。
