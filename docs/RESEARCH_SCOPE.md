@@ -99,6 +99,8 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**四张AP损害的原图与类型审查（2026-11-02）。** [审查回执](../research/outputs/crossworktree_direction_audit_v1/pcb4_ap_loss_family_review.json)保存4RGB/GT及6正常参考/供图SHA；五面板全部模型审阅。原公开tar中pcb4/image_anno.csv核实018=damage、045=scratch,missing、093/094=extra，与所见芯片损伤、缺接口、新增R400/棕色元件相符。不能将该图级标签直接映射mask原始值。全100图按原标签连接，含extra30图仅2图AP下降、28图上升；纯extra分层见回执，避免混合类型掩盖该检查。两例都在左侧近接口位置，为可见共同点，但未查全体位置分布或匹配来源；不据此宣称位置导致损害。原图说明损害并非统一表面纹理机制，也不支持“新增元件普遍受参考覆盖损害”。不扩大新算法或重启既有空间/运输STOP；仍需独立信号，尚无方法GO。
+
 **尺度排除改变归因，停止普遍损害解释（2026-11-02）。** [固定排名诊断](../research/outputs/crossworktree_direction_audit_v1/pcb4_rank_ap_protocol.json)将每臂每图转为midrank/N，保留ties；[201图CPU结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_rank_ap_decomposition.json)0.72秒、原AP误差0，100图净变化及贡献恒等式逐项回读通过。GT内负贡献由raw81图变为5图，均值由−.02532变+.06582；GT外正贡献96图，均值+.06031，总AP收益仍+.12612。101正常的跨臂排名相关中位.99004。故原raw分量不能作为“多数缺陷证据受损”的尺度稳健证据，不以其训练保护模块。四个AP下降图018/045/093/094仍下降；额外052内贡献负但净AP微升.000326，仍是GT辅助描述。排名变换不是图像报警方法，也未证明所有效应只是统一缩放；实际排序改善/下降均保留。停止扩大普遍掩盖机制，无跨类别重复性或GT-free区分支持，不改原STOP、选择预算或门槛。
 
 **pcb4正负贡献分解（2026-11-02）：** [执行前固定诊断](../research/outputs/crossworktree_direction_audit_v1/pcb4_ap_decomposition_protocol.json)限定原201地图、120秒CPU、零新forward；[结果](../research/outputs/crossworktree_direction_audit_v1/pcb4_ap_decomposition.json)实际0.63秒，逐地图SHA通过、200项sklearn AP与原保存结果误差0，100图双顺序对称贡献恒等式回读核验。保持旧32网格any-positive GT，分别仅替换GT内/外分数形成两个oracle混合图，再平均两种替换顺序的边际AP变化。GT内贡献81/100为负，均值−.02532；GT外贡献100/100为正，均值+.15144，合计+.12612。四个AP下降病例为018/045/093/094，均GT内负贡献大于外部正贡献，不等同此前区域阈值损害清单。101完整正常地图亦纳入：只有26图max降低，mean变化中位+.00592，不能泛称所有正常分数下降。**混合图不是可实现模型干预；跨臂统一尺度变化也可产生分量异号，尚不能推出缺陷信息丢失或GT-free selector。** 下一必要核查是分数尺度解释/强简单对照，不扫donor、阈值或复活旧centering配方。无方法GO。
