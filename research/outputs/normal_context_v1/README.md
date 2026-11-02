@@ -1,6 +1,14 @@
 # 固定正常上下文编码：机制与检测小试
 
-状态：FROZEN_READY / NOT_RUN。用户2026-11-02授权先验证本候选。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)继承PR #37的冻结小试工具与样本身份；不修改或重新判定旧BNM、Δ、ContextNormal或局部隔离实验。
+状态：初次执行ENGINEERING_PARITY_FAIL；后端作用域修正FROZEN_READY。用户2026-11-02授权先验证本候选。独立分支`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)继承PR #37的冻结小试工具与样本身份；不修改或重新判定旧BNM、Δ、ContextNormal或局部隔离实验。
+
+## 初次执行与后端修正
+
+原冻结`a9b913c`在第一组4张正常参考的标准前向复现门停止：最大raw差异0.0002002716064453125，超过既定0.0002。尚未生成候选bank、query/cal预测或读取GT；不是方法检测负结果。[原失败](initial_failure/failure.json)、[4次前向ledger](initial_failure/forward_ledger.jsonl)及原运行日志保留，旧producer、协议和服务器目录不变。
+
+代码审查确认原BNM未覆盖PyTorch SDPA默认调度，而初次producer全局关闭flash/memory-efficient后端，影响了标准模型路径。最小修正让standard capture、manual replay、official probe和mask encoder恢复默认调度，仅在conditioned `encode`中局部启用MATH；不放宽容差，不换样本或方法。后端差异是否解决原误差仍须同参考重放验证，未profile具体kernel。
+
+修正单独冻结`run_normal_context_backend.py`及`backend_protocol.json`。保留两个producer是冻结证据保护的明确例外，原文件不作为当前运行入口。新运行上限2196加原失败4次，总上限仍2200，预计总2072次；校验原失败文件和ledger后才启动。GPU阶段仍是infer≤3600秒、benchmark另≤900秒。
 
 ## 固定问题与方法
 
@@ -23,7 +31,7 @@ OUR_HYPOTHESIS / UNVERIFIED：用K张正常参考的固定上下文替代待测�
 
 主候选相对官方若宏平均AUROC下降超过1pp、召回下降超过3.125pp、正常FPR增加超过3.125pp或PixelAP下降超过1pp，停止固定配方。容差为本轮预先设置的描述性保护线，不是等效性检验。通过保护线只获得clean资格；还需与self-only及打乱控制比较才能讨论正常上下文的价值。AUROC提升不是主目标；合成不变性不能独自晋级为鲁棒性收益。不扫层数、权重、阈值或扩大样本，不自动启动后续扰动矩阵。
 
-详细固定数值与统计口径见[protocol.json](protocol.json)。三项AUROC对比与三项低FPR召回对比分别使用配对source bootstrap及各自Bonferroni区间，不声称六项共同FWER控制；三参考组不是独立随机抽样的稳健性证据。
+当前修正方案见[backend_protocol.json](backend_protocol.json)，原[protocol.json](protocol.json)保持冻结。三项AUROC对比与三项低FPR召回对比分别使用配对source bootstrap及各自Bonferroni区间，不声称六项共同FWER控制；三参考组不是独立随机抽样的稳健性证据。
 
 ## 成本与复现
 
@@ -35,12 +43,12 @@ OUR_HYPOTHESIS / UNVERIFIED：用K张正常参考的固定上下文替代待测�
 python scripts/research/test_normal_context_encoder.py
 python scripts/research/evaluate_normal_context.py --selftest
 python scripts/research/audit_normal_context.py --selftest
-python scripts/research/run_normal_context.py prepare --protocol "$PROTOCOL" --run "$RUN"
-python scripts/research/run_normal_context.py infer --protocol "$PROTOCOL" --run "$RUN"
+python scripts/research/run_normal_context_backend.py prepare --protocol "$PROTOCOL" --run "$RUN"
+python scripts/research/run_normal_context_backend.py infer --protocol "$PROTOCOL" --run "$RUN"
 python scripts/research/audit_normal_context.py --run-root "$RUN" --stage predictions --output "$RUN/audit_predictions"
 python scripts/research/evaluate_normal_context.py --run-root "$RUN" --protocol "$PROTOCOL" --output "$RUN/evaluation"
 python scripts/research/audit_normal_context.py --run-root "$RUN" --stage metrics --output "$RUN/audit_metrics"
-python scripts/research/run_normal_context.py benchmark --protocol "$PROTOCOL" --run "$RUN"
+python scripts/research/run_normal_context_backend.py benchmark --protocol "$PROTOCOL" --run "$RUN"
 ```
 
 编码器合成测试需要PyTorch；其余CPU评价/指标selftest使用已有CI依赖。服务器大数组只保留run根及hash manifest，不进入Git。失败日志和冻结源码不可覆盖；工程失败与科学负结果分别报告。
