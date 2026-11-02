@@ -99,6 +99,11 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**IDEAL v3实现与CPS2D协议边界（2026-11-02）。** [IDEAL源码核查](../research/outputs/crossworktree_direction_audit_v1/ideal_v3_code_qualification.json)固定commit7198427；v3§3/4.1–4.4/C.4/D/G与源码确认NVE局部正常子空间消除已是先例，且附录接入正常参考方法。此次是旧normal_variation_eraser_prior_audit的版本/源码补充，不能算新方向。源码使用softmax加权近邻中心，论文Eq1为最近邻残差；实际复现必须区分。MIRAD分组不提供区别于该算子的机制，取消把通用normal-only PCA或单纯覆盖收益作为新方法验证的计划。
+
+[CPS2D来源初查](../research/outputs/crossworktree_direction_audit_v1/cps2d_source_qualification.json)固定作者commit047e610；README称40产品/6缺陷、公开Drive仍注明partial。已看问题定义原图，seen/unseen样本符号不足以证明未见产品设计划分。ZIP116条，loader按query label_class取支持并读mask，活动12类配置与40产品映射未明确；不能直接当课程normal-only few-shot基线。CVF PDF两域直接读取403，未称全文审读；未下载数据或运行模型。保留MIRAD数据成果，继续找有具体机制及公开证据的候选，不因数据可用就立项。
+
+
 **MIRAD全正常图案分组完成（2026-11-02）。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/mirad_normal_group_protocol.json)、[逐帧结果](../research/outputs/crossworktree_direction_audit_v1/mirad_normal_group_result.json)：单assistant检查15张contact sheets覆盖228正常训练图，记录307个对象、10个图案家族；149单对象、79双对象。新增A橙围裙动物和D红帽绿背带动物；镜像外观归同图案家族，不声明SKU或物理实物身份。背景165黑/41绿/12蓝/8黄/2不确定（122、124）；所有10家族都有黑绿蓝单对象图。零未知图案标签不等于独立标注准确率；尚无第二标注者。228源文件SHA/size/CRC共684检查通过，集合与预冻结228条完全一致。
 
 这支持设计/背景分开控制的最小正常探针，但蓝背景每家族仅1–2单对象图，不能做可靠分组尾部阈值。全部228为development；不能混入独立确认，也不能把人工家族标签作为免费推理输入。未看异常测试像素/掩码、未运行检测器，未证明缺陷保留；VisA仍是报告主体。多对象需按全部家族排除泄漏，最初探针优先单对象，物理实物身份未知仍要披露。
