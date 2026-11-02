@@ -99,6 +99,13 @@ E9提供了比泛泛“few-shot不稳定”更具体的起点：21次新增FN无
 
 ### 3.5 下一项验证及退出条件
 
+**MIRAD全正常图案分组完成（2026-11-02）。** [冻结协议](../research/outputs/crossworktree_direction_audit_v1/mirad_normal_group_protocol.json)、[逐帧结果](../research/outputs/crossworktree_direction_audit_v1/mirad_normal_group_result.json)：单assistant检查15张contact sheets覆盖228正常训练图，记录307个对象、10个图案家族；149单对象、79双对象。新增A橙围裙动物和D红帽绿背带动物；镜像外观归同图案家族，不声明SKU或物理实物身份。背景165黑/41绿/12蓝/8黄/2不确定（122、124）；所有10家族都有黑绿蓝单对象图。零未知图案标签不等于独立标注准确率；尚无第二标注者。228源文件SHA/size/CRC共684检查通过，集合与预冻结228条完全一致。
+
+这支持设计/背景分开控制的最小正常探针，但蓝背景每家族仅1–2单对象图，不能做可靠分组尾部阈值。全部228为development；不能混入独立确认，也不能把人工家族标签作为免费推理输入。未看异常测试像素/掩码、未运行检测器，未证明缺陷保留；VisA仍是报告主体。多对象需按全部家族排除泄漏，最初探针优先单对象，物理实物身份未知仍要披露。
+
+原始来源初筛发现[IDEAL v3](https://arxiv.org/abs/2605.23231v3)摘要已提出normal-variation erasure与intrinsic deviation directions，并使用正常及异常参考；目前仅摘要审读，下一步读方法再决定最小探针，不能把“消除正常变化”或只改normal-only设定作为创新成立。目标继续ACTIVE，无CVPR方法GO。
+
+
 **MIRAD整包目录与正常分组可行性（2026-11-02）。** [完整回执](../research/outputs/crossworktree_direction_audit_v1/mirad_archive_normal_qualification.json)：3402779062bytes下载完成，本地SHA `fe86e41428c2158384b5eea6c2f5cea503e45567c7c1856680036853fecbd7ff`；无作者整包hash，不能称作者hash验收。RAR解析6713entries/6526PNG：2398正常训练、654正常测试、1737异常测试和1737mask；每个异常文件按mask_文件名一一对应，计数与作者介绍一致。整包无非PNG文件，未验证所有压缩像素CRC或全部PNG内嵌元数据。
 
 正常可行性检查预先按SHA256(mirad-normal-style-v1|path)排序，从rabbit_pendant/train/good228图抽16；仅解码这些正常图，16文件大小/CRC通过，均无额外PNG info键。审图支持花束图案跨黑/蓝/黄背景、旋涡脸图案跨黑/绿背景；5/16帧多对象，其中一帧同款两件。回执逐图记录视觉设计集合和背景，这不是物理实物ID、采集节点或光照标签，亦不是全类独立标注。16图已暴露为development，未解码异常测试图。
