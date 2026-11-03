@@ -1,0 +1,18 @@
+{
+  "auditor": "audit03_source/audit_adaptive_softmask_validation.py",
+  "auditor_sha256": "808cc260ca5221486c8f53a7f3ae894cc8bf2d6bbb2e93905bd2a6bb57137cd4",
+  "command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 timeout 1850 /data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python -u audit03_source/audit_adaptive_softmask_validation.py --protocol source/protocol.json --run . --producer source/run_adaptive_softmask_validation.py --output audit01.json > audit01.log 2>&1",
+  "cpu_threads": 2,
+  "gpu_used": false,
+  "internal_seconds_cap": 1800,
+  "launch_checks": "Remote evaluate receipt COMPLETE; protocol, producer, prepare seal and auditor source hashes verified before starting.",
+  "launched_at": "2026-10-29T06:13:20.008308+00:00",
+  "model_forwards": 0,
+  "prior_audit_versions": "audit_source and audit02_source plus selftest01/02 preserved; final source used selftest03.",
+  "process_session_id": 74638,
+  "producer_sha256": "fdf512ed514fcbec6a9872f2b26eef4ee394dac54ede7eb98f77cd58b35e8d3a",
+  "protocol_sha256": "354da1e2f9427b5ff3fb214711ef8974f3f5de573b0f4079fad514dd9802adf1",
+  "run_root": "/data/disk1/home/kgliang033/runs/adaptive_softmask_fresh_v1_20261029",
+  "status": "NATIVE_AUDIT_LAUNCHED",
+  "wrapper_seconds": 1850
+}

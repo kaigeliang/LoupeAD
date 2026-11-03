@@ -1,0 +1,36 @@
+{
+  "status": "VISUAL_DIAGNOSIS_NOT_CAUSAL_INTERVENTION",
+  "receipt_sha256": "ef815a1c0b5b7936bb6ea0f7bd9fc68aba58576f636f77c232324df56aac277d",
+  "source_commit": "67534c3",
+  "reviewed_panel": "cache/extended_failure_screen/local_overlap_panel.png",
+  "peak_parity": "7/7 error0",
+  "observations": [
+    {
+      "image": "pcb3/Data/Images/Anomaly/050.JPG",
+      "finding": "Missing dark lower component; local max marker lies near lower solder pad while broad body footprint has moderate residual."
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0569.JPG",
+      "finding": "Bright horizontal band on intact dark component aligns with high residual and peak; reflection appearance is a plausible contributor."
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0654.JPG",
+      "finding": "Bright band and local connection/pin boundary differences visible; peak at left connection edge."
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0804.JPG",
+      "finding": "Peak at lower connection/board edge; intact dark component differs in local pose/extent from reference."
+    }
+  ],
+  "low_controls": [
+    "pcb3/Data/Images/Normal/0427.JPG",
+    "pcb3/Data/Images/Normal/0619.JPG",
+    "pcb3/Data/Images/Normal/0631.JPG"
+  ],
+  "limits": [
+    "Extreme normal samples selected by existing residual; not representative prevalence or independent test cohort.",
+    "Single RGB observations cannot establish specular physics or causal contribution.",
+    "No new score, threshold, correction or detector evaluated."
+  ],
+  "decision": "High-contrast reflections and connection edges can plausibly dominate the selected local maxima. Do not attribute all17 overlapping normals to specularity. Next distinguish real acquisition variation from defect visibility using qualified public paired-condition data, rather than tuning on these six normals."
+}

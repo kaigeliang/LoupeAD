@@ -1,0 +1,166 @@
+{
+  "status": "VISUAL_AND_SCORE_OVERLAP_REVIEWED_NO_METHOD_GO",
+  "scope": "Model visual inspection, not human annotation; 8 development anomalies,4 extreme normal controls,3 panels. GT crops for display only. No new encoder or GPU.",
+  "observations": {
+    "macaroni1/075": "Faint narrow fissure with small dark interruption; no complete silhouette split.",
+    "macaroni1/083": "Long bright seam extending from rim; adjacent concentric normal grooves.",
+    "macaroni2/003_and_005": "Local small cavity or damaged patch with pale rough boundary, rather than full object fragmentation.",
+    "macaroni2/073_074_076_079": "Bright irregular seams or patches partly track concentric grooves; neither universally dark nor consistently transverse.",
+    "normals": "Concentric bright ridges and open tube rims are normal. Highest raw-score controls include strong background response; not causal evidence."
+  },
+  "score_checks": [
+    {
+      "image": "macaroni1/Data/Images/Anomaly/075.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 82,
+      "pixel_ap": 0.05415910696174552,
+      "image_alert": true,
+      "gt_max_over_threshold": 0.7927369200967781
+    },
+    {
+      "image": "macaroni1/Data/Images/Anomaly/075.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.05069617640406092,
+      "image_alert": true,
+      "gt_max_over_threshold": 0.5881019076056271
+    },
+    {
+      "image": "macaroni1/Data/Images/Anomaly/083.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 18,
+      "pixel_ap": 0.4216042411694585,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.9470312902349208
+    },
+    {
+      "image": "macaroni1/Data/Images/Anomaly/083.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 71,
+      "pixel_ap": 0.17665278108301835,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.8190976343407221
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/003.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 97,
+      "pixel_ap": 0.029740632849452907,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7750425541148069
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/003.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.05212607495777459,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7023652174109988
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/005.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 43,
+      "pixel_ap": 0.3061657221027946,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.9090464655100543
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/005.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 10,
+      "pixel_ap": 0.520364010989011,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.9954195659191989
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/073.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 97,
+      "pixel_ap": 0.10066616659122224,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7926803765920463
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/073.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.04958835010060236,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.5626825539392879
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/074.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.05591259874835852,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.742404298345227
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/074.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.07127905626532868,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.6025177856930205
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/076.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 93,
+      "pixel_ap": 0.16173750346173554,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7997415871779991
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/076.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 96,
+      "pixel_ap": 0.054534007999192696,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7457643040951278
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/079.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 19,
+      "pixel_ap": 0.41232422468835517,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.9616546595607792
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/079.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 68,
+      "pixel_ap": 0.12419667278230098,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.8559154520140138
+    }
+  ],
+  "audit": "3 panel hashes,8 records,16 empirical overlap counts recomputed by direct count and sorted bisection. Existing 32x32 AP read from frozen results,not independently recalculated here.",
+  "decision": "Do not claim crack presence implies topology change, dark-line separation, or loss of all feature evidence. Generic topology or ridge enhancement not justified by these observations. Next inspect normal-reference-conditioned local groove continuity feasibility and direct precedents before any frozen probe; abandon if equivalent to existing matching/filtering.",
+  "limitations": [
+    "No diagnosis of true physical damage from RGB alone.",
+    "macaroni1/075 alerts outside GT under both shown scores; not total no-alert.",
+    "macaroni2/005 APRIL GTmax/tau=0.99542 and AP=0.52036 supports near-threshold ranking evidence,not evidence absence.",
+    "Empirical normal overlap is descriptive,not calibrated deployment FPR."
+  ],
+  "renderer": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102/render_crack_broken.py"
+}

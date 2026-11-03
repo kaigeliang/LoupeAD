@@ -1,0 +1,47 @@
+{
+  "macro_auroc": {
+    "max": 0.8848379629629629,
+    "permuted_scan": 0.8825231481481483,
+    "rotation_score_mean": 0.9236111111111108,
+    "scan": 0.9039351851851852,
+    "top1": 0.9085648148148149
+  },
+  "mean_fn_per_48": {
+    "max": 25.666666666666668,
+    "permuted_scan": 23.666666666666668,
+    "rotation_score_mean": 13.666666666666666,
+    "scan": 24.666666666666668,
+    "top1": 16.333333333333332
+  },
+  "mean_fp_per_48": {
+    "max": 2.0,
+    "permuted_scan": 3.6666666666666665,
+    "rotation_score_mean": 3.0,
+    "scan": 1.6666666666666667,
+    "top1": 3.0
+  },
+  "per_class_scan_minus_top1": {
+    "capsules": {
+      "auroc": -0.0023148148148148806,
+      "fn": 6.0,
+      "fp": -1.0
+    },
+    "cashew": {
+      "auroc": 0.0023148148148148806,
+      "fn": 1.666666666666667,
+      "fp": 0.0
+    },
+    "macaroni1": {
+      "auroc": -0.01388888888888884,
+      "fn": 0.6666666666666661,
+      "fp": -0.33333333333333337
+    },
+    "pcb1": {
+      "auroc": -0.004629629629629761,
+      "fn": 0.0,
+      "fp": 0.0
+    }
+  },
+  "scope": "Development only; 3 reference seeds share same query images. 32 normal-fit images and 32 separate calibration normals per class, plus K4 reference. One fixed permutation is a negative control, not a valid permutation p-value. Rotation score-average is a higher-cost prior control, not an equal-forward-cost arm; localization maps unchanged, no pixel AP improvement claim. Adaptive development selection limits inference.",
+  "status": "SCREEN_CRITERIA_NOT_MET"
+}

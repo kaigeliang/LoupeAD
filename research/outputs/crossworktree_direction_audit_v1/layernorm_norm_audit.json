@@ -1,0 +1,46 @@
+{
+  "status": "NORMAL_TOKEN_ALGEBRA_AUDIT_NOT_DETECTION",
+  "views": 194,
+  "tokens": 198656,
+  "dimension": 384,
+  "affine_sum_beta_over_gamma": -0.09550784512191468,
+  "min_abs_gamma": 0.6213053464889526,
+  "norm_quantiles": {
+    "min": 39.557278084916916,
+    "median": 47.9400797715645,
+    "p99": 53.61392345969935,
+    "max": 56.611491729809515
+  },
+  "relative_norm_recovery_error": {
+    "min": 8.75463427544778e-13,
+    "median": 2.4248415739224705e-05,
+    "p99": 8.301456660985745e-05,
+    "max": 0.00013998261261791666
+  },
+  "abs_denominator": {
+    "min": 0.0016871307840352068,
+    "median": 0.001992227682799219,
+    "p99": 0.002217040809884832,
+    "max": 0.002414518643674174
+  },
+  "pre_affine_mean_abs": {
+    "min": 6.621092563108277e-14,
+    "median": 5.9859936255476e-09,
+    "p99": 2.041256198364688e-08,
+    "max": 3.427286084101144e-08
+  },
+  "formula": "r=sum(beta/gamma)/sum(u/gamma), y=r*u; LayerNorm pre-affine mean is zero",
+  "sha256": {
+    "features": "07421f9ca782f9b853042c4b4cdd78d8a125e8f3092ab3ff616a9d23cd134856",
+    "weights": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "script": "6ee8707daeee04b4ad1cfc1037edf3109266189549891d03a535c43cbb15f9fc",
+    "wrapper": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540",
+    "vit": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea"
+  },
+  "limits": [
+    "All cached views are normal; no anomaly separation or preservation evaluated.",
+    "Magnitude is not constant; inversion applies only when affine sum and denominator are nonzero.",
+    "Information recoverability does not make cosine and Euclidean scoring identical.",
+    "Does not recover pre-LayerNorm magnitude or prove that magnitude scoring cannot help."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "baseline_parity": 144,
+    "cache_arrays": 56,
+    "cal_loo": 144,
+    "compared_fields": 92769,
+    "components": 1728,
+    "fit_loo": 48,
+    "histogram_groups": 24,
+    "max_numeric_error": 4.440892098500626e-16,
+    "normal_profiles": 528,
+    "observations": 1728,
+    "q99_certificates": 162,
+    "scales": 6,
+    "summaries": 24,
+    "threshold_certificates": 216
+  },
+  "cpu_threads": 2,
+  "exact_elapsed_seconds": null,
+  "execution_exit_code": 0,
+  "gpu_used": false,
+  "last_logged_elapsed_seconds": 201.89,
+  "limitations": [
+    "This is captured process-completion evidence, not the remote native audit receipt.",
+    "Full audit receipt, full native audit log, exact elapsed time and their remote hashes have not been retrieved.",
+    "No password change, authentication workaround, production rerun, new forward or GPU operation was attempted."
+  ],
+  "local_input_sha256": {
+    "research/outputs/residual_failure_audit_v1/regional/audit_selftest.json": "62004e4f80e66f01ff9d4eeda6ae0a73bcce87dd654c33d2f9a4862395156c7d",
+    "research/outputs/residual_failure_audit_v1/regional/protocol.json": "9fc7752a9df556245395c07080e808a5ac221d47443c43d5cbb1c51a164b1d79",
+    "scripts/research/audit_regional_normal_scale.py": "f998aa0a3b711a8b2826f4de48ff36d3f95134fc64a904d74cd2c88a27b70f1b"
+  },
+  "local_receipt_present": false,
+  "model_forwards": 0,
+  "observed_final_stdout": "AUDIT_PASS {'compared_fields': 92769, 'max_numeric_error': 4.440892098500626e-16, 'q99_certificates': 162, 'threshold_certificates': 216, 'cache_arrays': 56, 'scales': 6, 'fit_loo': 48, 'cal_loo': 144, 'normal_profiles': 528, 'observations': 1728, 'components': 1728, 'histogram_groups': 24, 'summaries': 24, 'baseline_parity': 144}",
+  "recorded_at": "2026-10-29T05:20:39.005353+00:00",
+  "remote_log": "audit01.log",
+  "remote_receipt": "audit01.json",
+  "remote_run": "/data/disk1/home/kgliang033/runs/regional_normal_scale_v1_20261029",
+  "status": "REMOTE_AUDIT_PASS_OBSERVED_RECEIPT_TRANSFER_BLOCKED",
+  "tool_session_id": 5705,
+  "transfer_failures": [
+    {
+      "exit_code": 255,
+      "message": "You are required to change your password immediately (administrator enforced). scp: Connection closed",
+      "operation": "scp audit01.json and audit01.log",
+      "tool_session_id": 16075
+    },
+    {
+      "chunk_id": "147cc8",
+      "exit_code": 1,
+      "message": "You are required to change your password immediately (administrator enforced). WARNING: Your password has expired. Password change required but no TTY available.",
+      "operation": "ssh read-only sha256sum and elapsed-time read"
+    }
+  ]
+}

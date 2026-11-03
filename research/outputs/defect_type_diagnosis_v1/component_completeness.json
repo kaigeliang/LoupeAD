@@ -1,0 +1,558 @@
+{
+  "status": "DESCRIPTIVE_COMPLETE",
+  "source_sha256": "b5a422d54a411f31022ef52867d418b64c11030d465e1395b593c3ac243f51e3",
+  "identity_join_sha256": "7519298939faccd5ca025d81339d6e93f230790ae66e136aafc8cb5309cf355a",
+  "definitions": {
+    "hit": "existing component detected_any; no new threshold",
+    "large": "every original component equivalent_area_448 >=196; 14x14 pixel patch area, not patch overlap",
+    "scope": "six frozen configurations, all600 anomaly images; no semantic per-type component attribution"
+  },
+  "limitations": [
+    "any pixel hit is not complete defect coverage",
+    "component count/area and type count confounded; no claim of defect competition",
+    "same images reused across configs; no significance test",
+    "normal false positives remain exactly those in parent receipt; no output changes"
+  ],
+  "groups": [
+    {
+      "configuration": "template_common448",
+      "type_group": "all",
+      "component_group": "all",
+      "n_images": 600,
+      "any_component_hit": 45,
+      "every_component_hit": 32,
+      "partial_only": 13,
+      "none_hit": 555
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "all",
+      "component_group": "multiple_components",
+      "n_images": 245,
+      "any_component_hit": 14,
+      "every_component_hit": 1,
+      "partial_only": 13,
+      "none_hit": 231
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "all",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 22,
+      "any_component_hit": 2,
+      "every_component_hit": 1,
+      "partial_only": 1,
+      "none_hit": 20
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "single_type",
+      "component_group": "all",
+      "n_images": 510,
+      "any_component_hit": 33,
+      "every_component_hit": 28,
+      "partial_only": 5,
+      "none_hit": 477
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "single_type",
+      "component_group": "multiple_components",
+      "n_images": 172,
+      "any_component_hit": 6,
+      "every_component_hit": 1,
+      "partial_only": 5,
+      "none_hit": 166
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "single_type",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 10,
+      "any_component_hit": 1,
+      "every_component_hit": 1,
+      "partial_only": 0,
+      "none_hit": 9
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "multiple_types",
+      "component_group": "all",
+      "n_images": 90,
+      "any_component_hit": 12,
+      "every_component_hit": 4,
+      "partial_only": 8,
+      "none_hit": 78
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components",
+      "n_images": 73,
+      "any_component_hit": 8,
+      "every_component_hit": 0,
+      "partial_only": 8,
+      "none_hit": 65
+    },
+    {
+      "configuration": "template_common448",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 12,
+      "any_component_hit": 1,
+      "every_component_hit": 0,
+      "partial_only": 1,
+      "none_hit": 11
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "all",
+      "component_group": "all",
+      "n_images": 600,
+      "any_component_hit": 161,
+      "every_component_hit": 104,
+      "partial_only": 57,
+      "none_hit": 439
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "all",
+      "component_group": "multiple_components",
+      "n_images": 245,
+      "any_component_hit": 65,
+      "every_component_hit": 8,
+      "partial_only": 57,
+      "none_hit": 180
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "all",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 22,
+      "any_component_hit": 2,
+      "every_component_hit": 1,
+      "partial_only": 1,
+      "none_hit": 20
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "single_type",
+      "component_group": "all",
+      "n_images": 510,
+      "any_component_hit": 132,
+      "every_component_hit": 96,
+      "partial_only": 36,
+      "none_hit": 378
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "single_type",
+      "component_group": "multiple_components",
+      "n_images": 172,
+      "any_component_hit": 44,
+      "every_component_hit": 8,
+      "partial_only": 36,
+      "none_hit": 128
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "single_type",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 10,
+      "any_component_hit": 2,
+      "every_component_hit": 1,
+      "partial_only": 1,
+      "none_hit": 8
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "multiple_types",
+      "component_group": "all",
+      "n_images": 90,
+      "any_component_hit": 29,
+      "every_component_hit": 8,
+      "partial_only": 21,
+      "none_hit": 61
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components",
+      "n_images": 73,
+      "any_component_hit": 21,
+      "every_component_hit": 0,
+      "partial_only": 21,
+      "none_hit": 52
+    },
+    {
+      "configuration": "ae_common448",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 12,
+      "any_component_hit": 0,
+      "every_component_hit": 0,
+      "partial_only": 0,
+      "none_hit": 12
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "all",
+      "component_group": "all",
+      "n_images": 600,
+      "any_component_hit": 457,
+      "every_component_hit": 347,
+      "partial_only": 110,
+      "none_hit": 143
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "all",
+      "component_group": "multiple_components",
+      "n_images": 245,
+      "any_component_hit": 193,
+      "every_component_hit": 83,
+      "partial_only": 110,
+      "none_hit": 52
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "all",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 22,
+      "any_component_hit": 21,
+      "every_component_hit": 13,
+      "partial_only": 8,
+      "none_hit": 1
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "single_type",
+      "component_group": "all",
+      "n_images": 510,
+      "any_component_hit": 381,
+      "every_component_hit": 303,
+      "partial_only": 78,
+      "none_hit": 129
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "single_type",
+      "component_group": "multiple_components",
+      "n_images": 172,
+      "any_component_hit": 133,
+      "every_component_hit": 55,
+      "partial_only": 78,
+      "none_hit": 39
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "single_type",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 10,
+      "any_component_hit": 9,
+      "every_component_hit": 6,
+      "partial_only": 3,
+      "none_hit": 1
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "multiple_types",
+      "component_group": "all",
+      "n_images": 90,
+      "any_component_hit": 76,
+      "every_component_hit": 44,
+      "partial_only": 32,
+      "none_hit": 14
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components",
+      "n_images": 73,
+      "any_component_hit": 60,
+      "every_component_hit": 28,
+      "partial_only": 32,
+      "none_hit": 13
+    },
+    {
+      "configuration": "ac_common448",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 12,
+      "any_component_hit": 12,
+      "every_component_hit": 7,
+      "partial_only": 5,
+      "none_hit": 0
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "all",
+      "component_group": "all",
+      "n_images": 600,
+      "any_component_hit": 486,
+      "every_component_hit": 378,
+      "partial_only": 108,
+      "none_hit": 114
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "all",
+      "component_group": "multiple_components",
+      "n_images": 245,
+      "any_component_hit": 197,
+      "every_component_hit": 89,
+      "partial_only": 108,
+      "none_hit": 48
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "all",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 22,
+      "any_component_hit": 22,
+      "every_component_hit": 18,
+      "partial_only": 4,
+      "none_hit": 0
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "single_type",
+      "component_group": "all",
+      "n_images": 510,
+      "any_component_hit": 407,
+      "every_component_hit": 327,
+      "partial_only": 80,
+      "none_hit": 103
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "single_type",
+      "component_group": "multiple_components",
+      "n_images": 172,
+      "any_component_hit": 135,
+      "every_component_hit": 55,
+      "partial_only": 80,
+      "none_hit": 37
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "single_type",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 10,
+      "any_component_hit": 10,
+      "every_component_hit": 7,
+      "partial_only": 3,
+      "none_hit": 0
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "multiple_types",
+      "component_group": "all",
+      "n_images": 90,
+      "any_component_hit": 79,
+      "every_component_hit": 51,
+      "partial_only": 28,
+      "none_hit": 11
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components",
+      "n_images": 73,
+      "any_component_hit": 62,
+      "every_component_hit": 34,
+      "partial_only": 28,
+      "none_hit": 11
+    },
+    {
+      "configuration": "ad_common448_k4_s17",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 12,
+      "any_component_hit": 12,
+      "every_component_hit": 11,
+      "partial_only": 1,
+      "none_hit": 0
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "all",
+      "component_group": "all",
+      "n_images": 600,
+      "any_component_hit": 443,
+      "every_component_hit": 332,
+      "partial_only": 111,
+      "none_hit": 157
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "all",
+      "component_group": "multiple_components",
+      "n_images": 245,
+      "any_component_hit": 184,
+      "every_component_hit": 73,
+      "partial_only": 111,
+      "none_hit": 61
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "all",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 22,
+      "any_component_hit": 22,
+      "every_component_hit": 17,
+      "partial_only": 5,
+      "none_hit": 0
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "single_type",
+      "component_group": "all",
+      "n_images": 510,
+      "any_component_hit": 365,
+      "every_component_hit": 283,
+      "partial_only": 82,
+      "none_hit": 145
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "single_type",
+      "component_group": "multiple_components",
+      "n_images": 172,
+      "any_component_hit": 123,
+      "every_component_hit": 41,
+      "partial_only": 82,
+      "none_hit": 49
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "single_type",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 10,
+      "any_component_hit": 10,
+      "every_component_hit": 6,
+      "partial_only": 4,
+      "none_hit": 0
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "multiple_types",
+      "component_group": "all",
+      "n_images": 90,
+      "any_component_hit": 78,
+      "every_component_hit": 49,
+      "partial_only": 29,
+      "none_hit": 12
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components",
+      "n_images": 73,
+      "any_component_hit": 61,
+      "every_component_hit": 32,
+      "partial_only": 29,
+      "none_hit": 12
+    },
+    {
+      "configuration": "ad_common448_k4_s29",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 12,
+      "any_component_hit": 12,
+      "every_component_hit": 11,
+      "partial_only": 1,
+      "none_hit": 0
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "all",
+      "component_group": "all",
+      "n_images": 600,
+      "any_component_hit": 456,
+      "every_component_hit": 342,
+      "partial_only": 114,
+      "none_hit": 144
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "all",
+      "component_group": "multiple_components",
+      "n_images": 245,
+      "any_component_hit": 190,
+      "every_component_hit": 76,
+      "partial_only": 114,
+      "none_hit": 55
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "all",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 22,
+      "any_component_hit": 20,
+      "every_component_hit": 16,
+      "partial_only": 4,
+      "none_hit": 2
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "single_type",
+      "component_group": "all",
+      "n_images": 510,
+      "any_component_hit": 379,
+      "every_component_hit": 292,
+      "partial_only": 87,
+      "none_hit": 131
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "single_type",
+      "component_group": "multiple_components",
+      "n_images": 172,
+      "any_component_hit": 130,
+      "every_component_hit": 43,
+      "partial_only": 87,
+      "none_hit": 42
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "single_type",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 10,
+      "any_component_hit": 9,
+      "every_component_hit": 5,
+      "partial_only": 4,
+      "none_hit": 1
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "multiple_types",
+      "component_group": "all",
+      "n_images": 90,
+      "any_component_hit": 77,
+      "every_component_hit": 50,
+      "partial_only": 27,
+      "none_hit": 13
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components",
+      "n_images": 73,
+      "any_component_hit": 60,
+      "every_component_hit": 33,
+      "partial_only": 27,
+      "none_hit": 13
+    },
+    {
+      "configuration": "ad_common448_k4_s43",
+      "type_group": "multiple_types",
+      "component_group": "multiple_components_at_least_1_patch_each",
+      "n_images": 12,
+      "any_component_hit": 11,
+      "every_component_hit": 11,
+      "partial_only": 0,
+      "none_hit": 1
+    }
+  ]
+}

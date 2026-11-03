@@ -1,0 +1,37 @@
+{
+  "status": "CONTROL_RECORDS_AUDIT_PASS",
+  "source_commit": "d7c90ff",
+  "means": {
+    "gt_local_normal_cost": 0.09354580547971,
+    "original_top_normal_cost": 0.2935622822709726,
+    "global_max_normal_cost": 0.2755366726296959,
+    "rolled_max_normal_cost": 0.35997081254119195
+  },
+  "local_vs_globalmax_better_worse_equal": [
+    11,
+    3,
+    6
+  ],
+  "checks": [
+    "Base20rows and121parity errors exactly match prior run",
+    "40 new ranks independently recomputed with sorted insertion positions",
+    "Script, protocol and replay receipt hashes matched"
+  ],
+  "scope": "GT-only posthoc diagnosis. Fixed displaced ROI is not exchangeable or randomized null. No deployed region search or normal calibration performed.",
+  "conclusion": "Correct oracle location provides information beyond top1percent-vs-max aggregation change; not proof automatic regions preserve it.",
+  "prior_art": [
+    {
+      "title": "CSAD",
+      "url": "https://arxiv.org/html/2408.15628v1",
+      "read_scope": "Sections3.1-3.3 andF.1-F.2",
+      "finding": "Normal-only foundation-model pseudo component labels, patch histograms and training already exist; author notes patch-size prior and segmentation/clustering omissions."
+    },
+    {
+      "title": "PSAD",
+      "url": "https://arxiv.org/html/2312.13783v1",
+      "read_scope": "Abstract/introduction",
+      "finding": "Uses a few human-labeled part segmentations plus unlabeled data; supervision differs from our normal-RGB-only setup."
+    }
+  ],
+  "decision": "Do not claim automatic component segmentation as novel. Next screen must explain part-region uncertainty/normal variation concretely and compare direct prior methods; GT-oracle advantage alone is insufficient."
+}

@@ -1,0 +1,50 @@
+{
+  "status": "CORRESPONDENCE_AMBIGUITY_NOT_YET_QUALIFIED",
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/html/2510.13643v1",
+      "read_scope": "Abstract and methodology3.2/3.3, setup4.1 text; no reproduction",
+      "observation": "Platt scaling uses scores and binary labels,20pct of test set held out for calibration; entropy is a deterministic function of calibrated score. This is not a measurement of multi-position correspondence ambiguity and not our normal-only target calibration protocol."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v306/guo26ai.html",
+      "read_scope": "Official abstract only",
+      "observation": "CFR addresses3D-to-RGB one-to-many reconstruction with bidirectional mapping and feature replacement. Additional modality; not direct evidence that single-RGB correspondence uncertainty is solved."
+    }
+  ],
+  "local_prior": {
+    "file": "reference_disagreement.json",
+    "sha256": "51438aa9a8e02bca680db9425ce6ad08bfa137b1845c9fe6dfc6167507359684",
+    "boundary": "Prior image-level seed disagreement was negative; it neither validates nor disproves per-query candidate-location uncertainty. Do not restart its stopped selector."
+  },
+  "mathematical_control": {
+    "type": "CONSTRUCTED_COUNTEREXAMPLE_NOT_REAL_DATA_RESULT",
+    "original_distances": [
+      0.1,
+      0.3,
+      0.8
+    ],
+    "duplicate_best_distances": [
+      0.1,
+      0.1,
+      0.3,
+      0.8
+    ],
+    "original": {
+      "minimum": 0.1,
+      "top2_gap": 0.19999999999999998,
+      "entropy": 1.060404112983842
+    },
+    "duplicate_best": {
+      "minimum": 0.1,
+      "top2_gap": 0.0,
+      "entropy": 1.3527934173987135
+    },
+    "meaning": "Repeating an identical candidate leaves1NNscore and semantic support unchanged yet changes raw candidate entropy and forces top2 gap0. Unnormalized entropy/gap alone is sensitive to bank multiplicity, not intrinsically calibrated uncertainty. Does not prove these signals empirically useless."
+  },
+  "next_gate": "Before inference, qualify cached candidates beyond argmin. A candidate-location uncertainty probe must distinguish spatially adjacent or replicated descriptors from genuinely different parts, control same nearest distance and bank multiplicity, and include real normals and misses. Without that, do not name raw entropy as a new method.",
+  "resources": {
+    "model_forwards": 0,
+    "gpu": false
+  }
+}

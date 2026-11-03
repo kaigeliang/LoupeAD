@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_BEFORE_CPU_SVD",
+  "question": "Does full-patch stem nullity imply exact invisibility for the actual small fixed defect supports?",
+  "geometry_sha256": "4ad6e18ab7f02477f208f8f4d90c04e016d9cd63818021d6721207de821c16eb",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "matrix": "patch_embed.proj.weight reshape384x588, float64, columns CHW; normalized input coordinates",
+  "selection": "All9 frozen D supports and all8 existing same-shape nonGT N supports; no new selection",
+  "rank": "SVD singular value > full matrix largest singular value *1e-6; also report raw singular values, eigenvalue Gram crosscheck",
+  "budget": {
+    "gpu": false,
+    "forward": 0,
+    "training": 0,
+    "wall_seconds": 120,
+    "cpu_threads": 1
+  },
+  "interpretation": "Full column rank on a support rules out a nonzero exact stem-null perturbation confined there at stated numerical tolerance. It does not establish adequate sensitivity, detector success or real defect-clean correspondence.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2403.10476v2",
+      "scope": "Abstract, section3.1/Table1/Proposition discussion, author project page",
+      "claim": "Patch-embedding nullspace and its invariance are existing work; not our novelty"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/WACV2026/html/Fucka_ObjectCore_-_Efficient_Few-shot_Logical_Anomaly_Detection_using_Object_Representations_WACV_2026_paper.html",
+      "scope": "CVF abstract only",
+      "claim": "Few-shot composition with bipartite matching already exists; missing/extra object concept not new"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Rojas-Gomez_Making_Vision_Transformers_Truly_Shift-Equivariant_CVPR_2024_paper.pdf",
+      "scope": "Search-returned abstract and adaptive patch-merging excerpt only",
+      "claim": "Shift-equivariant tokenization already exists; generic patch-shift solution not new"
+    }
+  ]
+}

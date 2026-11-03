@@ -1,5 +1,18 @@
 # 实验结果索引
 
+- [现代检测器冻结矩阵与独立确认](modern_confirmation_v1/README.md)：22组历史配对及MPDD六类独立确认完成；扩库充分覆盖净增稳健，局部退步对校准敏感，预设风险信号未通过跨类门槛。
+
+- 当前写作入口：[课程收尾报告、先例核查与分析故事](../../report/README.md)。已有完整英文研究稿；600原GT及MVTec全15类既有配准对照补证完成，范围见报告入口。5篇相关正文核查及既有逐图决策复核完成；以受控操作解释组织主线，不将AUPIMO/区域指标/negative flips改名为新贡献；仅CPU缓存复核，无训练/新推理。
+
+- 一次性准入终审：[关闭结论](crossworktree_direction_audit_v1/FACTORIAL_ADMISSION.md)。标签交叉存在，机制控制及CVPR差异性未建立；无训练、不自动续题。
+- 研究收敛首读：[已有证据、失败原因与唯一候选](crossworktree_direction_audit_v1/RESEARCH_RESET.md)。有界资格门，尚无CVPR GO。
+- 同族迁移定向核查：[结论与证据](crossworktree_direction_audit_v1/SAME_FAMILY_CLOSEOUT.md)。共同困难例4/47联合命中，类型混杂未排除，不晋级CVPR方法方向。
+- 同族异类等预算迁移：[结果与复核](crossworktree_direction_audit_v1/same_family_transfer_audit.json)。诊断阳性6/6，非新方法GO；原停止路线保持。
+- 相位/小波提案先例：[资格记录](crossworktree_direction_audit_v1/frequency_phase_prior_qualification.json)。泛化创新表述不晋级，未做新性能实验。
+- ResAD实际骨干尺寸及对照资格收束：[CPU结构回执](crossworktree_direction_audit_v1/resad_backbone_shape_audit.json)。随机权重1次前向，非性能复现；默认完整训练暂不执行。
+- ResAD源数据当前身份：[6612文件哈希及1202目标身份精确去重回执](crossworktree_direction_audit_v1/resad_source_identity_result.json)。仅数据资格，非研究GO。
+- ResAD++ flow调度检查：[回执](crossworktree_direction_audit_v1/resad_flow_dispatch_audit.json)。仅原函数合成CPU执行；非模型复现或研究GO，解释见研究范围§3.5。
+当前四区域审图/095芯片匹配追踪、pcb4覆盖干预与旧STOP结果见[研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；当前转入报告与分析叙事整理，尚无新方法GO。
 这是已完成实验及明确延后方案的唯一总索引。研究代码与目录用途见[研究目录](../README.md)。当前任务、分支与 PR 见 [TASKPLAN](../../TASKPLAN.md)；本页不维护第二份待办。每轮先读表中的一个入口，详细数值、源码/数据回执与复现附件从该轮记录按需查阅。
 
 | 实验 | 结论边界 | 单一阅读入口 |
@@ -7,6 +20,99 @@
 | Δ-Memory尺度/聚合九臂小试 | COMPLETE_VERIFIED / SMALL_POINT_GAIN_UNCONFIRMED：严格K参考拟合、零新增图像/编码；主候选96.3216%，较原版+0.0488pp，FP4/192不变、FN47→46；五项99%区间跨零，同设定Q及双层平均点值更高。216项像素敏感度无flag，保留类别/召回/定位取舍 | [结果与复现入口](delta_memory_settings_v1/README.md) |
 | Δ-Memory五臂两类小试 | COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED：同128测试图K4×3参考组，零新编码；Δ融合AUROC96.27%，官方96.18%、独立平均97.12%、固定Q96.13%，四调整区间跨零；正常FP同官方4/192，FN51→47。保留误报/漏检取舍及1项纯Δ像素AP数值flag，固定配方不晋级 | [结果与复现入口](delta_memory_pilot_v1/README.md) |
 | BNM五臂两类小试 | COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED：128原图、K4、3参考seed；BNM Image AUROC95.30%，低于官方96.18%及独立平均97.12%，对独立平均的调整后区间全负；正常FP10对官方4（各192重复seed判断），当前配方不晋级 | [结果与复现入口](bnm_pilot_v1/README.md) |
+| ResAD++源监督与输入预检 | 源目录/掩码齐备；600目标中心crop全失7/部分23，需明确视野；未启动模型训练 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 共同难例峰值与ResAD资格 | 47例GT峰值低正常重叠3例；ResAD++源码可核、训练头未定位、目标选模需隔离；未运行模型 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 形变排重与编辑配对来源资格 | 形变为旧先例；CPMP仅作者摘要可核、payload与源图隔离未验证；未启动训练 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 共同漏检运行点诊断 | 同一完整正常池：68例中21有低重叠评分、47均高重叠；1429复核，非部署恢复或方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 辅助读出与真实基线失败对齐 | 407尾部例中248已有旧配置alert+GT命中；共同no-alert46，全600为68；非部署组合或方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 固定非线性读出容量对照 | 同样本/维数/正则，跨族强增益1/6；固定映射STOP，不外推全部非线性方法 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 跨族高分尾部空间审图 | 6异常+6正常，原分数重现；正常产品结构干扰可见，非仅外背景或近GT扩散，非方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 跨族分数方向与相对响应先例 | 整体反转非主导；LRAR索引预览覆盖正常响应优势约束，监督预算未核明；无方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 图像—掩码对应关系诊断 | 固定图片/mask集合，交换后六类AP下降22.50–55.19pp；18305项复核，非因果或方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 目标正常反例跨族纠正 | 60 CPU模型；定位强增益3/6未达冻结门槛，部分正常成本收益保留；2751项复核，固定配方STOP | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 条件层间预测排重补充 | 恢复旧FBFT记录并核对方法公式；通用层间预测候选取消，零新实验 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 层选择/融合先例资格 | ALF摘要与FARAD固定源码核查；通用融合非新，FARAD入口不完整；无方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 残差引导先例与监督边界 | NAGL固定源码预算核验、HNQ官方摘要排重；不作同条件基线或新方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 完整空间标注先验对照 | 两静态模板/相同训练预算；局部AP优势6/6保留，4822复核；非内容因果或方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 正常引导辅助源选择排重 | DFTGL方法文字及AAAI2020摘要核查；通用筛源已有先例，无方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 等预算scratch形态审图 | 10裁片/20源哈希；同名形态异质，不能据类型覆盖推断材料机制；无方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 等预算实际源类型覆盖 | 60模型实际训练成员核查；83单scratch有双侧覆盖，定位差距仍在；非形态匹配或方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 等预算跨族读出诊断 | 60头/2404行；六类保留≥.10 AP差距，6232项复核；支持机制诊断，不是方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 复杂背景合成PAD来源资格 | 公开v4 ZIP目录及一个相机JSON核验；背景因果配对未确认，非方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 局部可读出证据边界 | 600图配对、3915检查；排除整图常量偏移解释，跨族PCB局部排序仍弱；仅既有开发证据重析 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 正常锚点跨类方向排重 | DE-CLIP/Res²CLIP方法原文已有直接先例；通用方案不立项，未运行新实验 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 局部特征谱差异诊断 | 1202图；含trace强度对照，条件区分0/6通过，固定候选STOP | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 反向匹配竞争诊断 | 1202图、零编码；正regret条件区分0/6通过，固定候选STOP | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| MIRAD正常图案分组资格 | 228正常图、10图案家族、149单对象/79双对象；仅支持分组可行性，非方法收益或CVPR GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 真实错误问题表与参考身份控制 | 完整4组710记录及160×13单token干预通过独立审核；目标η8单加充分9、单删必要4（图像恢复1），60正常无新增FP。三项GT-free信号与ring_mean控制的160图、8指标、1280coverage复算PASS，均未建立超越同支持d1的价值；目标正常支持仅2图。追加混合内容33+33forward独立复算：3图MIXED、6图控制不足，无稳定来源主导；成对响应48normal/864+864forward亦未通过附加价值门，P较Bthin仅+0.1736pp；四项替代配对数据未确认资格。跨位置覆盖710记录零forward复算完成，K8恢复69异常报警/新增141正常报警，八组AUROC全下降，固定候选停止。追加持续漏检检查：图像1/0、局部51/28，正常分数重叠，阈值修复和表征失效均未建立。跨模型2880pair重查确认互补及正常代价，D039/D040已有失败融合实验，不重启。旧限制、负结果及CVPR GO未建立保持 | [问题表、近邻与受控归因](../../docs/RESEARCH_SCOPE.md#31-当前边界与计数口径) |
+| 真实失败家族重筛 | chip42+正常200：轮廓STOP；内部梯度11/42、结构张量15/42，均未过多数门槛，固定配方STOP；melt134+正常301连接配方STOP：18/134，模板49/134；两项门槛失败；ObjectCore直接排重完成；bent根部提取STOP；局部模板38/46阳性；交换ROI仅51合格对、无完整病例；candle同图正常差异阳性，但真实检测STOP：外参TP15/FP2，同图13/6、融合16/5，未过联合门槛；两例正常误报194forward重建分数差0，定位到板边/元件亮纹线索；同部件重叠唯一正例语义错配，CAReg/CFR排重不支持通用可信匹配创新；511单类型的类别/类别×类型oracle覆盖354/384，未建立正常路由或方法收益；AnomalyMoE排重完成；类型随机对照图像关联阳性、留一定位−4.5；G²SF局部方向度量排重完成；post-LN幅度可恢复性CPU核查反驳独立幅度遗漏动机；1NN参考重复不增加票数；参考分歧92名额捕获53FN，margin66FN，固定规则STOP；FastRef正式方法与版本差异核查完成；183持续FN分层为45至少一次GT-hit/138无GT-hit，现有102图缓存与该队列无交集，后续完整1202图五折探针局部定位阳性，但整族留出低正常成本GTmax仅2/183，去均值不统一修复；通用跨类读出不晋级；InCTRL/v2排重、192参考缓存核验通过，有符号残差对照已完成STOP：17/183不胜距离18/183，六类AP均低于距离，数值失败及严格恢复保留；12实际匹配已视觉复核，缺失位置可借用普通背景/裸板，SAM-LAD v4公式不支持query mask外必零分推断，作者实现未核验，非方法GO；四角RGB完整1202图监督诊断五类AUROC≥.80，六类零角落GT交叠，独立重拟合与描述子重提取通过；仅支持缺陷外标签关联；后续元数据同类编码一致且无EXIF，双供图干预2416forward/0类过方向性门槛，固定四角机制STOP，非所有背景效应不存在；几何拓扑直接先例及602正常图坐标资格完成，多参考索引无共同坐标，原始池化Jacobian不进入检测实验；物理配对来源核查：ICTPolarReal仅样例、2021划痕训练为细线代理，未取得真实损伤公开配对资格；通用变化迁移已有AD-Copilot先例，未启动训练；token重复占用1202图诊断STOP，六类AP低于距离；MIRAGE辅助来源7500行核查及固定15对及正常源图SHA/三联图审阅完成，zipper白边代理与mask重叠59.84%，对齐先例/真实边缘缺陷已核查，普通仿射正常13/15通过；真实zipper684fits AP升、FP5→0但TP26→11，联合门槛失败；几何迁移宽泛候选停止；InCTRL批次轴9组合CPU检查完成，仅合成实现诊断，APRIL同主干1202图对照及独立复算完成，183持续漏检GT命中44/45，正常FP57/62，新增收益未建立；投影NN同队列命中2/183对原始45，独立审核及重放一致通过，度量控制去偏置2/行空间39/随机42/原始45，独立复算通过，学习子空间增量未建立STOP；10剩余单scratch/8正常原图与响应已审，20分数重叠复算，频率门控原文确认直接先例，无新方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 局部重叠、照明与反射率组件诊断 | 055融合反例由空间响应错位解释；延后融合对R改善/恶化持平，GT依赖，不晋级；R正向证据保留 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 正常参考区域支持资格 | 固定SLIC仅5/20胜网格，按预设门槛停止；区域oracle不是检测收益，ComAD软区域先例已核查 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 局部证据聚合与错位控制 | 局部/整图max/错位成本9.35%/27.55%/36.00%；支持oracle位置价值，非自动区域收益，CSAD先例已核查 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 预期位置局部证据诊断 | 20缺失/101正常；121地图分数复算误差0，10例局部排序改善；GT-only，未建立部署收益 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| PCB已有配准对照重放 | 802图/1604决策；missing收益伴正常代价，pcb3排序均值变差；两图原环境分数复算误差0 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 缺失部件外部证据与对照 | Flownomaly原图支持同类失败；官方模型预算不同，未复现；DMAD覆盖变形评分原则 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| VID-AD公开数据资格 | 10,395图目录与6图核验；无mask/配对/序列清单，不启动同名因果配对；非方法失败 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| PCB结构关系排重与类型核查 | 新六类600异常路径连接；PCB52共同FN，疑似连接病例标签需修正；通用图关系已有先例，不晋级 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 缺失区域前景过滤归因 | 593特征/51地图精确恢复；关闭keep后图像报警0→5/33但GT命中仍0/33；选中正常FP18/18不变，不支持定位修复 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 扩展六类逐图失败筛查 | 36detail哈希/7212决策重放，87共同FN、62高正常成本；17图视觉核查确认部分整部件缺失，根因未建立 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 首层零空间与局部支持资格 | 零forward；完整patch零空间204维，原9缺陷/8正常支持均满列秩，不能直接解释局部缺陷完全消失；已有近邻，无方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| I-BADAS参考组成最小对照 | 476forward；污渍响应下降但残留物响应损失超限、正常误报增加，NO_GO；54库距离抽查通过，仅补充development诊断 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 公开缺陷类型事后诊断 | 600异常完整路径连接；28共同FN分散18种组合，808项复算通过；仅诊断无方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 四旋转联合响应筛查 | 零forward；联合离群分数未胜均值/对角控制，固定配方停止，144项指标复算通过 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 合成异常池源图预算核查 | 72组reference交集复算通过，K1/2/4/8空组9/5/1/0；固定池不足以直接做完整K-shot筛选比较，未训练 | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 原生组件与评价排序复核 | 29配置原生组件身份一致；16 common448配置120对比较出现召回3对/覆盖4对翻转，非标签单因素因果；没有方法GO | [研究路线§3.5](../../docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件) |
+| 缺陷共存证据干扰 | 六类24原生缺陷+24正常合成背景，360CPU forward；主要远端干预0/24大幅下降、0局部hit丢失，联合门槛NO_GO；独立审核通过 | [唯一入口](defect_composition_v1/README.md) |
+| 缺陷独立光照校正 Stage A | 24已暴露正常背景、2304配对干预完成；块排除未胜Huber/trimmed，STOP；独立CPU复算通过，非真实few-shot或检测性能 | [唯一入口](photometric_contamination_v1/README.md) |
+| 缺陷可观测性 Stage 0 | 36条件解析/数值核验通过；当前准则等价经典 PS 信息，NO_GO_AS_DISTINCT_CRITERION。998个M²AD逻辑样本元数据已审计，数值标定/实物身份未确认；真实实验NOT_RUN | [首轮检查](defect_observability_v1/README.md) |
+| 强基线残余错误、后处理、校准及跨层对应 | cashew/pcb1新160来源/9臂/852前向：deep→mid的AP较mean−0.0047pp、concat−0.1305pp，两CI跨零；同0.1%误报small命中81/177 vs mean113/concat98，523,089项独立复算PASS。停止该非对称配方，保留简单平均低误报定位线索，不替换baseline；此前区域估权等结果完整保留 | [诊断、协议与独立审核](residual_failure_audit_v1/README.md) |
+| 局部四视图融合 | 1272次新前向/12臂；PixelAP较热图均值+0.0633pp但CI跨0，略低于全局加权；位置对照未支持局部增量，独立CPU复算通过，研究UNCERTAIN、不替换baseline | [结果、冻结协议与审核](local_view_fusion_v1/README.md) |
+| 响应标定与稳健读出 | CPU 2×2×3臂完整回放；主simple读出修正约10%，probe额外收益未建立；raw_huber简单读出约14%修复但强参考增量小；独立全量复算通过 | [结果与冻结协议](probe_calibration_v1/README.md) |
+| Capsules新来源确认 | 16新来源/72固定模型，578新增/3978累计前向；跨算子−0.0105%且CI跨0，同算子+0.9251%亦未确认；CPU方向诊断发现跨算子劣于zero参考，原INCONCLUSIVE保持，baseline替换未评估 | [结果与冻结合同](probe_confirmation_v1/README.md) |
+| 探针分组交叉拟合 | 0新encoder；96已暴露来源的nested分组CV及独立复算通过；同算子宏平均+0.0808%、跨算子−0.5555%；类别异质，探索标记非有效性确认，baseline替换未评估 | [结果与冻结合同](probe_refit_v1/README.md) |
+| 局部探针跨算子预测 | 3400前向、96来源、独立CPU重建通过；主MAE改善0.618%但95%CI跨0，INCONCLUSIVE；位置特异性未建立、baseline替换未评估 | [结果与冻结入口](probe_transfer_v1/README.md) |
+| 跨分支结果与门槛回顾审核 | 127个结果/准备目录、94阶段解释；保留工程收益、机制线索与真实伤害，区分INVALID/NOT_RUN；不是127次实验或新确认 | [全量台账与结论](results_audit_v1/README.md) |
+| 按需多尺度复检 | TRADEOFF_STOP：固定分支有oracle机会，候选未优于简单路由且误报/类别保护失败；序列化恢复与独立复算PASS | [本轮协议与结果](selective_reinspection_v1/README.md) |
+| DINO patch投影盲区补偿 | COMPLETE / SCREEN_CRITERIA_NOT_MET：零空间204维数学通过；271新前向后TTA＋null AUROC 90.22% vs 92.36%，总错误未减少；停止固定方案 | [核查入口](patch_nullspace_audit_v1/README.md) |
+| 匹配参考源色度残差 | 6/19门槛失败；参考源中心与全局中心288决策一致、网格AP略低 | [结果入口](anchor_chroma_residual_v1/README.md) |
+| 正常干预响应反演迁移门 | 合成正常图7/11未过；反演对已知编辑位置不优于直接最大值，未评真实缺陷 | [结果入口](normal_response_inverse_v1/README.md) |
+| 同参考局部匹配位移 | 6/15门槛未过；误报下降但漏检、AUROC及粗网格AP弱于原identity | [结果入口](reference_displacement_v1/README.md) |
+| 匹配参考块干预响应 | 固定筛查8/16门槛失败；错位源更差但候选FN远高于原K4和四旋转 | [结果入口](matched_patch_intervention_v1/README.md) |
+| 锚点局部gamma方向 | 5/17门槛未过；FN优于identity但不达预设幅度、低于四旋转且网格AP低于局部正常散布PCA | [结果入口](anchor_gamma_direction_v1/README.md) |
+| 像素粘贴合成监督头 | 固定筛查未过：主MLP漏检41.67/48，对K4 16.33，四旋转13.67；128干预重建及算术审核通过 | [结果入口](pixel_paste_head_v1/README.md) |
+| 传统纹理与四旋转融合 | 仅图像级固定筛查未过6/11门槛；误报减少但漏检增加，LBP单路接近全漏 | [结果入口](lbp_complement_screen_v1/README.md) |
+| 查询-参考-查询双向竞争差额 | 固定筛查未达3/12门槛；比原K4及四旋转漏检更多，独立算术审核通过 | [结果入口](mutual_anchor_gap_v1/README.md) |
+| 跨旋转参考来源一致性 | 固定门槛未过：比原始与四旋转漏检更多，网格AP低于原始及错位对照 | [固定筛查](rotation_source_consistency_v1/README.md) |
+| 旋转×gamma视角交互 | 固定正常拟合交互读出未达门槛；相对纯旋转FN增加、AUROC/AP下降，原32校准对照精确重放 | [筛查结果](rotation_gamma_interaction_v1/README.md) |
+| 旋转×gamma亮度TTA | 固定门槛未过；相对纯旋转288个查询/seed决策完全相同，排序指标略高，查询前向3倍 | [筛查协议](rotation_gamma_tta_v1/README.md) / [正常图幅度检查](rotation_gamma_probe_v1/README.md) |
+| 锚点条件四方向局部残差 | 固定门槛未过：相对K4漏检增加且网格AP下降；打乱关系更差 | [筛查协议](anchor_edge_screen_v1/README.md) |
+| 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |
+| CoinDefect开发集接入 | 完整包已按发布者MD5验证；旧截断及错误转录校验失败记录保留，开发支线不阻塞主线 | [恢复核验](coindefect_archive_recovery_v1/README.md) / [旧续传](coindefect_resume_v1/README.md) |
+| CoinDefect开发角色与强基线 | 540图已物化及独立审计；近重复筛查无标记但物理独立性未建立；基线模型未运行 | [选择](coindefect_development_selection_v1/README.md) / [物化](coindefect_development_materialization_v1/README.md) / [独立审计](coindefect_materialization_audit_v1/README.md) / [近重复筛查](coindefect_nearduplicate_screen_v1/README.md) / [基线v1.2](coindefect_baseline_v1_2/README.md) |
+| MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [新参考复现](mvtec_rotation_newrefs_v1/README.md) / [方向对照](mvtec_direction_pair_audit_v1/README.md) / [配对诊断](mvtec_rotation_paired_audit_v1/README.md) / [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
+| 位置正常尾部有上限扣除 | 15类已曝光开发：相对原基线有收益，但未达打乱位置的预设误报条件；原定位图不变 | [结果入口](spatial_capped_normal_tail_v1/README.md) |
+| 同参考锚点跨深度距离差 | 固定开发筛查未保护原基线，漏检及网格AP恶化；错配与联合检索控制保留 | [结果入口](cross_depth_anchor_engineering_v1_1/README.md) |
+| 跨参考一致性反向覆盖 | 已曝光开发筛查几乎漏掉所有异常，未达冻结条件；仅图像级 | [结果入口](reference_coverage_screen_v1/README.md) |
+| 正常条件残差融合 | 固定开发筛查未达错配对照门槛，直接均值更好；定位与确认未评 | [结果入口](conditional_score_residual_v1/README.md) |
+| 合成特征噪声判别头 | 工程修订后真实特征复现及固定筛查完成；主MLP漏检增加且网格AP下降，未达门槛，保留v1失败 | [长度干预诊断](noise_head_radial_diagnostic_v1/README.md) / [修订结果](noise_head_engineering_v2/README.md) / [v1失败](noise_head_screen_v1/README.md) |
+| 多尺度空间scan读出 | 独立normal-fit/校准的固定开发筛查未达线；置换、max和旋转分数对照均保留 | [结果入口](scan_readout_screen_v1/README.md) |
+| 持续漏检配对图谱与确认资格 | 12例agent视觉描述；2066预留ID已有项目历史暴露，独立确认资格未成立 | [结果入口](miss_atlas_diagnostic_v1/README.md) |
+| register骨干替换 | 官方预训练checkpoint与原基线共享mask的开发筛查未达条件；不归因于register | [结果入口](register_backbone_screen_v1/README.md) |
+| 跨筛查配对错误审计 | 10个已暴露候选在同一开发图的误差重叠；并集有明显误报代价，非确认或新方法 | [结果入口](crossscreen_error_audit_v1/README.md) |
+| 查询旋转一致性 | 四视图对齐网格均值未达筛查线，同预算分数平均及错位对照已保存 | [结果入口](query_rotation_screen_v1/README.md) |
+| 输入亮度归一化探针 | 固定median候选在正常像素配对和合成局部对比门槛未通过，未运行模型 | [结果入口](exposure_input_probe_v1/README.md) |
+| 参考局部密度 | 真实异常开发筛查未达固定条件，原基线、欧氏和密度置换对照均保留 | [结果入口](reference_density_screen_v1/README.md) |
+| 邻域特征配对 | 相对原基线及局部均值/错配的固定开发筛查未达条件，停止候选 | [结果入口](neighborhood_pair_screen_v1/README.md) |
+| 全图描述符互补性 | CLS 未达固定开发筛查线；独立复核通过，仅图像级诊断 | [结果入口](global_descriptor_screen_v1/README.md) |
+| 参考位置约束 | 位置窗口与等候选数随机对照未达开发筛查线；两种完整参考基线与候选不变量复核，未做确认或自然位移评价 | [结果入口](spatial_reference_screen_v1/README.md) |
+| 同图非局部匹配 | 逐图transductive固定候选未达开发筛查线；外部基线、同候选数随机控制及不变量复核，不作新颖或确认结论 | [结果入口](selfmatch_screen_v1/README.md) |
+| 局部环形分数对比 | 开发筛查未达冻结条件；全图与打乱对照、144组异常网格独立公式复核，未做确认或完整定位 | [结果入口](local_contrast_screen_v1/README.md) |
+| 随机秩校准简单对照 | 开发数据上的随机期望收益与误报代价未达冻结筛查线；可交换性未知，未验证实际FPR | [结果入口](randomized_calibration_screen_v1/README.md) |
+| K4参考文件分组筛查 | 对全库1NN及等容量打乱分组的开发筛查未达晋级条件；来源采集独立性未知，未做确认或完整定位 | [结果入口](source_consensus_screen_v1/README.md) |
+| 参考 token PCA筛选 | 完整库、PCA和等容量随机三臂开发筛查未达晋级条件；两处最近邻索引歧义，未建立语义前景或完整定位效果 | [结果入口](refmask_screen_v1/README.md) |
+| DINOv2 第6层检索筛查 | 开发集固定候选未达晋级条件；与末层基线分数 parity 及独立算术复核通过，无确认或完整定位结论 | [结果入口](depth_screen_v1/README.md) |
+| RotRef rotation-reference stage 1 | 4类 development 五臂筛查完成；mean A0/A1 image AUROC/AP近零且类别异质；rotated-match关联不证明因果；无完整pixel/localization或确认评估，机制/方法未建立 | [结果入口](rotref_minimal_v1/README.md) |
+| PhotoMaxCal-v1 normal-only阈值候选 | STOPPED_PARITY_FAIL：clean E_mean parity最大误差4.28e-6，超过冻结1e-6；候选效果未评估，未读测试结果/GT | [结果入口](photomaxcal_v1/README.md) |
 | 经典 MVTec AD P1/P2 | 15类435组、58,725预测完成数值审核及30例模型视觉检查；共享效率195组/4,680计时通过，修订标准下基线收尾完成；原独占NOT_RUN保留，人工验收/提交另计 | [结果与收尾入口](course_p1p2_mvtec_ad_v1/README.md) |
 | 正常H/L×检索容量与同特征评分对照 | 原12臂21,600行/216组、6头对照129,600行/1,296组及独立审核完成；固定评分适配未消除正常排序残差，未建立检测收益或研究GO | [研究路线§5.2.3](../../docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口) |
 | 64图局部响应与命中保护 | 12描述/3,456固定方向AUC及88例图册完成；pixel-supported减少163次FP、新增188次FN（100次small），NO_GO；已报告像素命中不变 | [研究路线§5.2.5](../../docs/RESEARCH_SCOPE.md#525-局部高响应与已命中小缺陷保护) |
@@ -78,3 +184,4 @@
 - [早期研究归档](../archive/20261021-before-course-review/README.md)、[入口整理前快照](../archive/20261023-doc-navigation/README.md)。旧执行安排不作为当前待办。
 
 </details>
+

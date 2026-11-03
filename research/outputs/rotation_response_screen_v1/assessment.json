@@ -1,0 +1,61 @@
+{
+  "status": "NO_ADDED_VALUE_FIXED_JOINT_RESPONSE_RECIPE_STOP",
+  "freeze_commit": "6e8ab38",
+  "source_and_protocol_hash_verified": true,
+  "result_sha256": "c42bd11bc019c1c165fdcd27ec42d28642835a782875e2bff6ed85d0ee113654",
+  "independent_rank_sum_metric_checks": 144,
+  "cache_files_checked_by_producer": 160,
+  "observations": 2304,
+  "summary": {
+    "contrast": {
+      "macro_auroc": 0.6527777777777778,
+      "FP": 2,
+      "FN": 125
+    },
+    "contrast_diag": {
+      "macro_auroc": 0.6521990740740741,
+      "FP": 2,
+      "FN": 126
+    },
+    "joint": {
+      "macro_auroc": 0.8634259259259259,
+      "FP": 7,
+      "FN": 61
+    },
+    "joint_diag": {
+      "macro_auroc": 0.8712384259259259,
+      "FP": 9,
+      "FN": 55
+    },
+    "map_mean": {
+      "macro_auroc": 0.9265046296296297,
+      "FP": 5,
+      "FN": 53
+    },
+    "score_max": {
+      "macro_auroc": 0.908275462962963,
+      "FP": 5,
+      "FN": 69
+    },
+    "score_mean": {
+      "macro_auroc": 0.9253472222222222,
+      "FP": 6,
+      "FN": 54
+    },
+    "score_std": {
+      "macro_auroc": 0.5943287037037037,
+      "FP": 3,
+      "FN": 122
+    }
+  },
+  "primary_auc_gate": {
+    "map_mean": false,
+    "score_mean": false,
+    "score_max": false,
+    "score_std": true,
+    "joint_diag": false
+  },
+  "interpretation": "Joint and contrast-only outlier scores do not exceed simple mean; no new covariance tuning, no positive novelty claim. Previous covariance-weighted fusion is separate and also remains stopped.",
+  "verification_boundary": "Rank-sum AUROC and decisions independently recomputed from saved scores; fit covariance and raw grid extraction not independently re-executed.",
+  "new_forwards": 0
+}

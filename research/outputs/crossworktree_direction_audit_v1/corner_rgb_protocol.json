@@ -1,0 +1,29 @@
+{
+  "status": "FROZEN_BEFORE_RGB_READ_AND_FIT",
+  "source_protocol": "research/outputs/crossworktree_direction_audit_v1/feature_readout_probe_protocol.json",
+  "source_sha256": "6b7523716483272f896eb35919c13d69a31b1d1864d180aac59ea40ea63cc353",
+  "cohort": "all 1202 cases and original image folds from source; development only",
+  "arms": [
+    "pooled_four_corners",
+    "whole_image"
+  ],
+  "preprocess": "PIL RGB resize448 bilinear; corners 16x16 at (0,0),(432,0),(0,432),(432,432), pooled without position",
+  "descriptor": "54 float64 dimensions: each RGB channel 16-bin histogram over [0,256), divided by pixels; RGB mean/255 and population std/255",
+  "fit": "per category 5fold ridge squared loss mean per image, intercept unpenalized, train-only mean/std (std<1e-12 set1), lambda .01; labels 0/1, no flips or tuning",
+  "evaluation": "OOF AUROC/AP, fold AUROC, same-fold normal rank costs for all anomalies and persistent misses; GT masks never fit, nearest448 only for corner overlap diagnostic",
+  "followup_gate": "corner OOF AUROC>=.80 and mean fold AUROC>=.75 in >=3 classes, and zero corner GT overlap in those classes; qualifies content/source audit only, not method or novelty GO",
+  "budget": {
+    "rgb_images": 1202,
+    "mask_images": 600,
+    "fits": 60,
+    "cpu_wall_seconds": 600,
+    "gpu": 0
+  },
+  "limits": [
+    "Corners not guaranteed background; resize filter may mix adjacent pixels.",
+    "Image disjoint not source-group disjoint.",
+    "Auxiliary supervised diagnosis, not few-shot normal-only method.",
+    "Failure rejects this fixed descriptor only, not absence of acquisition bias.",
+    "Generic background robustness already studied; no novelty claim."
+  ]
+}
