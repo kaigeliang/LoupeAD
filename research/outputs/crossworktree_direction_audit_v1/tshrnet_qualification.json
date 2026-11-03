@@ -1,0 +1,146 @@
+{
+  "status": "WEIGHTS_AND_CPU_PROBE_VERIFIED_FIXED_RECIPE_STOP",
+  "role": "Existing highlight-removal comparator,not novel method",
+  "paper": {
+    "url": "https://arxiv.org/html/2309.06302v1",
+    "version": "v1 2023-09-12",
+    "read_scope": "Abstract,introduction,method3.1-3.4 text/equations; no figures/code-output reproduction.",
+    "author_data": "SSHR uses1500ShapeNet objects split1300/200 and90HDR lights; reconstruction supervision,not industrial defect labels.",
+    "boundary": "Authors discuss over-removal/color artifacts and LDR product approximation. Real bright-defect preservation not established by this reading."
+  },
+  "repo": "https://github.com/fu123456/TSHRNet",
+  "commit": "3aeb48ae2e95f9fa546be5fde7e62db63ba8e255",
+  "source_sha256": {
+    "source.json": "03bd5041b07cad1445f3f38d172bb0e1034dcef5c2c0058762c51e158bdc73f2",
+    "data_loader_seven_tuples.py": "b3e909b2d94b35e06f584a051888fc26c313e22f2446d38de6afc98288d1846d",
+    "UNet.py": "45459455602c0dd49611ccfe70492d0f0b2bc1824dbf3d1ecb3c190dd7e75e17",
+    "README.md": "ee812c2d3ad372aee35c252cbf56c10de7fce60355f59bf94b183849f9ee16a4",
+    "test_4_networks.py": "7da7aabe5787c56f64da9c075f7442832c55c4ed38b6dd5c477de1e1a79330e6",
+    "README.org": "7ea0814bd103c3c6063147dfd076e87c055054c5b76c27bf0f46fa63938203a1",
+    "test.sh": "5dbd9eb6805a168db43288981942fef8a62eb60b54efb30a21aa9a0f20c34b6b",
+    "tree.json": "f2c526748807a2b29f204a19c4ab7f4b11741fdcf3128c63e5d96c99720c75e6",
+    "seven_tuple_data_processing.py": "4028d7d894de8991fadc449fe20727130ba0468b68e40930ca27e38e5096dfac"
+  },
+  "code_observations": [
+    "Official test.sh chooses SSHR checkpoint60.",
+    "FourUNets have3/3/6/9 input channels; forward uses RGB and previous predictions,not GT.",
+    "Dataset loader requires seven-tuples including GT and mask for evaluation; output saves multiply by object_mask. RGB-only full-frame evaluation needs explicit adapter without GT mask.",
+    "Default image_size256. Must include identical resize-only control to separate resampling from removal."
+  ],
+  "weight_availability": {
+    "url": "https://drive.google.com/file/d/1Nl4y--ZP6iqyIAbd7erQpR76lAfa8OG_/view",
+    "name": "checkpoints_SSHR.zip",
+    "range_probe_status": 206,
+    "content_range": "bytes 0-1023/433911387",
+    "read_bytes": 1024,
+    "zip_magic": "504b0304",
+    "scope": "Header/range probe only. No full archive,member list,CRC,weight SHA or state load yet."
+  },
+  "next_gate": [
+    "Current fixed restoration recipe stopped; do not change padding/checkpoint or tune on the10images.",
+    "Future candidate must have independent mechanism and real-defect preservation; restoration residual alone is not physicaltruth or novelty."
+  ],
+  "compute": "10real and1synthetic padded pipeline forward onCPU; prior architecture smoke1square pipeline and1failed rectangular first-network call; no GPU/training.",
+  "weight_acquisition": {
+    "archive_bytes": 433911387,
+    "archive_sha256": "78b1399a45fdbaace8753886f134dc31c6e8b2346efd07a60a56d7bb84fa47d3",
+    "elapsed_seconds": 43.938400983810425,
+    "members": [
+      {
+        "path": "checkpoints_SSHR/",
+        "bytes": 0,
+        "crc32": 0
+      },
+      {
+        "path": "checkpoints_SSHR/UNet3_60.pth",
+        "bytes": 117038697,
+        "crc32": 4115846755
+      },
+      {
+        "path": "checkpoints_SSHR/UNet2_60.pth",
+        "bytes": 117026409,
+        "crc32": 2793145866
+      },
+      {
+        "path": "checkpoints_SSHR/UNet1_60.pth",
+        "bytes": 117026409,
+        "crc32": 3599227119
+      },
+      {
+        "path": "checkpoints_SSHR/UNet4_60.pth",
+        "bytes": 117050985,
+        "crc32": 4124650137
+      }
+    ],
+    "weights": {
+      "UNet3_60.pth": "bf70b1cf398144901f10f9008602d3d7d1bdbd4bf00831317e34a36509d912e1",
+      "UNet1_60.pth": "b6be9a77ffd4da6df9c445140c752e29178372f46b52bc3cb90ec3ac47eb3c23",
+      "UNet2_60.pth": "6d9a3a8eeaf5f2d23e9fb10e16410e10c87cc5ead6cad22e8e67288c01e4a697",
+      "UNet4_60.pth": "6ef497e6ef22be079a75199d90f1be80e6e15c75032d30c2113070fc912ed769"
+    },
+    "status": "ZIP_CRC_AND_HASH_VERIFIED_NOT_LOADED"
+  },
+  "architecture_check": {
+    "status": "CPU_ARCHITECTURE_CHECK_NOT_IMAGE_EVALUATION",
+    "weights": [
+      {
+        "network": 1,
+        "parameter_count": 29245507,
+        "keys": 63,
+        "finite": true,
+        "sha256": "b6be9a77ffd4da6df9c445140c752e29178372f46b52bc3cb90ec3ac47eb3c23"
+      },
+      {
+        "network": 2,
+        "parameter_count": 29245507,
+        "keys": 63,
+        "finite": true,
+        "sha256": "6d9a3a8eeaf5f2d23e9fb10e16410e10c87cc5ead6cad22e8e67288c01e4a697"
+      },
+      {
+        "network": 3,
+        "parameter_count": 29248579,
+        "keys": 63,
+        "finite": true,
+        "sha256": "bf70b1cf398144901f10f9008602d3d7d1bdbd4bf00831317e34a36509d912e1"
+      },
+      {
+        "network": 4,
+        "parameter_count": 29251651,
+        "keys": 63,
+        "finite": true,
+        "sha256": "6ef497e6ef22be079a75199d90f1be80e6e15c75032d30c2113070fc912ed769"
+      }
+    ],
+    "checks": [
+      {
+        "shape": [
+          256,
+          256
+        ],
+        "status": "PASS",
+        "output_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "finite": true,
+        "seconds": 0.22649312019348145
+      },
+      {
+        "shape": [
+          256,
+          384
+        ],
+        "status": "RUNTIME_SHAPE_FAILURE",
+        "error": "Sizes of tensors must match except in dimension 1. Expected size 2 but got size 3 for tensor number 1 in the list.",
+        "seconds": 0.01792001724243164
+      }
+    ],
+    "script_sha256": "d4d98f4801f7fb1ff5e38280b32e01d28a6eb50a26e93a83c2dba059571d5a0f",
+    "scope": "Synthetic zero tensors only; no real image inference,GT,training or GPU."
+  },
+  "probe": "tshrnet_probe_result.json",
+  "audit": "tshrnet_probe_audit.json"
+}

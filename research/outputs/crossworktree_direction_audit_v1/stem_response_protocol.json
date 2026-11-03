@@ -1,0 +1,16 @@
+{
+  "status": "FROZEN_BEFORE_CPU_RESPONSE",
+  "geometry_sha256": "4ad6e18ab7f02477f208f8f4d90c04e016d9cd63818021d6721207de821c16eb",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "selection": "All8 pre-existing reciprocal sites across5 images; all other4 images unavailable, no new sites",
+  "formula": "DeltaD=N-D at original D; DeltaN=D-N at translated N. Channelwise normalize by255 and ImageNet std. Compare squared norm W delta divided by input energy; full-rowspace/nullspace energy also report.",
+  "gate": "Descriptive necessary-pattern screen only: D/N output-energy ratio <=0.9 at every available site of every eligible image; zero input/output <=1e-12 is inconclusive. No detector GO regardless of result.",
+  "boundary": "Reciprocal deltas are negatives of the same RGB pattern at different coordinates. A linear stem response difference therefore measures position/phase sensitivity, not semantic defect-versus-normal selectivity. GT only sets historical support. No real before/after pair, no independent normal-image FPR evidence.",
+  "budget": {
+    "gpu": false,
+    "encoder_forwards": 0,
+    "training": 0,
+    "wall_seconds": 120,
+    "cpu_threads": 1
+  }
+}

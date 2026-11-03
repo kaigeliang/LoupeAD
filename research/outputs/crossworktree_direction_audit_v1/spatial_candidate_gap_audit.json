@@ -1,0 +1,31 @@
+{
+  "status": "SAVED_ARRAY_RANK_RECOMPUTATION_PASS",
+  "checks": 3735,
+  "max_auc_absolute_error": 4.3853809472693683e-14,
+  "result_sha256": "dd00326b12b57fb33a9023a85a703ee0008111c15b47a3b508443134ed36c022",
+  "limits": [
+    "Independently reimplemented weighted AUC from saved maps; retrieval matrix not independently recomputed.",
+    "Normal-image decile strata do not exactly match distance; negative gate does not prove all conditional information absent."
+  ],
+  "prior": {
+    "url": "https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf",
+    "scope": "Section7.1 pages19-20 text",
+    "finding": "Nearest/second candidate distance comparison and distinct-object candidate requirement already explicit; gap itself is not a novelty claim."
+  },
+  "execution": {
+    "frozen_commit": "3459112",
+    "pid": 1522040,
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "before": {
+      "used_mib": 518,
+      "utilization_percent": 0,
+      "other_pid": 1165478,
+      "other_owner": "user",
+      "other_process": "uvicorn",
+      "other_used_mib": 510
+    },
+    "after": "own PID absent; only preexisting PID1165478 on GPU",
+    "remote_result_sha256": "dd00326b12b57fb33a9023a85a703ee0008111c15b47a3b508443134ed36c022",
+    "original_eight_rotation_parity": "NOT_APPLICABLE_NEW_ZERO_ANGLE_CONDITION"
+  }
+}

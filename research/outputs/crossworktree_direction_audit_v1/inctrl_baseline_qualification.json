@@ -1,0 +1,462 @@
+{
+  "status": "NOT_ADMITTED_FOR_VISA_TRANSFER",
+  "date": "2026-11-02",
+  "purpose": "Strong learned cross-product comparator qualification, not a novel method",
+  "inctrl": {
+    "commit": "2a08559f12f10fa2a0b71882bd9b323c2acddd6c",
+    "read_files": [
+      "README.md",
+      "test.py",
+      "main.py",
+      "engine_test.py",
+      "engine_IC.py",
+      "open_clip/model.py",
+      "open_clip/config/defaults.py",
+      "open_clip/transformer.py (selected encoder output paths)"
+    ],
+    "weights": {
+      "official_folder": "https://drive.google.com/drive/folders/1mqDC-GSpJEueERPkqP7u8ORLQUU0KdYt",
+      "listed_file": "trained_on_visa.zip",
+      "id": "1Q7-rnGc_jkuDBqpzJDGjDO6rrAk3dWJU",
+      "size_bytes": 2324633039,
+      "downloaded": false,
+      "qualification": "Filename indicates target-data training; no verified MVTec-trained checkpoint in returned directory. Do not use as unseen-VisA transfer."
+    },
+    "output_scope": "Default evaluator uses image ROC/AP; model forward returns final image score and image-reference score, not a validated pixel output.",
+    "batch_audit": {
+      "freeze_commit": "e02f1b5",
+      "result": "inctrl_batch_axes_result.json",
+      "source_lines": "model.py:495-524 and 538-555; transformer.py:795; defaults.py:23/108",
+      "finding": "Layer-major/shot-major tensors reshaped without sample-axis permutation; synthetic provenance differs for batch>1. Default test batch1 passes.",
+      "independent_check": "18 provenance counts independently reproduced with integer flat-index division/modulo; corrected map equals per-image evaluation in all9 synthetic cases.",
+      "limits": "No torch model, checkpoint, training run or real image evaluated. Not evidence paper scores fail. A corrected implementation would be a separate variant requiring retraining/parity, not drop-in equivalence."
+    }
+  },
+  "inctrlv2": {
+    "commit": "a15449a3fd8162907dbf498ee683250e39ff90bc",
+    "tree": [
+      "LICENSE",
+      "README.md"
+    ],
+    "status": "No executable implementation in inspected tree"
+  },
+  "adaptclip_alternative": {
+    "status": "SOURCE_QUALIFIED_PAYLOAD_NOT_ACQUIRED",
+    "github_commit": "354d9e3332ec5348b3d8e4439111d34f8e94c0a9",
+    "read_scope": "README; test shell; selected scoring/loading paths in test.py/build_model.py",
+    "source": "https://github.com/gaobb/AdaptCLIP",
+    "hf_repo": "csgaobb/AdaptCLIP",
+    "hf_revision": "e9f5c06c9abd4015b73a8bb4e0477e48b7bd7b86",
+    "gated": "auto",
+    "private": false,
+    "mvtec_adapter_path": "adaptclip_checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+    "adapter_size": 7520074,
+    "advertised_lfs_sha256": "90b95703879af490b6ce841e141625516db63d23fdaef4cf86731b3d7bb3b1bb",
+    "downloaded": false,
+    "scope": "Official code explicitly runs MVTec-trained weights on VisA and yields image/pixel scores; requires CLIP backbone and adapter, all not yet qualified locally. No access acceptance requested or performed.",
+    "implementation_notes": [
+      "pq_context enabled in official shell",
+      "518px and fourCLIP layers differ from original DINO448 baseline",
+      "Second shell block comment says reverse direction but variables repeat mvtec->visa; use explicit manifest/config rather than invoking whole shell"
+    ],
+    "access_check": {
+      "method": "Authenticated HTTP HEAD using existing local credential; credential not emitted",
+      "status": 403,
+      "provider_error": "GatedRepo",
+      "action": "No access terms accepted; use another public comparator."
+    }
+  },
+  "next": "Freeze real normal/abnormal diagnostic with source-isolated MVTec checkpoint, explicit scoring precision and normal-only operating point. Report source-model result separately from controlled modifications. Strong comparator execution is not new-direction GO.",
+  "april_gan": {
+    "status": "NORMAL_INTERFACE_SMOKE_PASS_NOT_DETECTION_RESULT",
+    "source": "https://github.com/xuhai-chen/VAND-APRIL-GAN",
+    "commit": "f13b8a634e04f9fde8fa03db125b25af5695d8e1",
+    "training_source": "README and official test shell label checkpoint MVTec-trained; full training provenance beyond author declaration unavailable",
+    "weight_path": "exps/pretrained/mvtec_pretrained.pth",
+    "bytes": 12597583,
+    "sha256": "534a2b9a8893d147d862f30777ff74e957d05a666f73e40250da05d768fe8f48",
+    "git_blob_sha1": "a057cec6c2ba5996baa0160a51e155908156813f",
+    "download_verified_against_git_blob": true,
+    "backbone_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "protocol": "april_gan_smoke_protocol.json",
+    "freeze_commit": "c976ab6",
+    "result": "april_gan_smoke_result.json",
+    "independent_checks": "Saved NPZ SHA, both shapes/finiteness/extrema read back and matched; no independent encoder replay. Post-run GPU contains original uvicorn only.",
+    "important_limits": [
+      "APRIL uses supervised linear projections with CLIP text anchors, not evidence for nonlinear residual learning",
+      "518-square bicubic versus original DINO448 differs; not a same-backbone ablation",
+      "Smoke casts per-layer probabilities to float32 before summing, unlike official original-dtype numpy sum; no bitwise official-parity claim",
+      "Few-shot official image fusion uses cohort min/max normalization; must not silently adopt this as per-image normal-only calibration",
+      "Smoke includes no anomaly or GT; does not show missed-defect recovery or new research contribution"
+    ],
+    "operational_log": [
+      "First rsync failed because parent did not exist; created dedicated directory and retried before inference.",
+      "No author training launched; no gate bypass or external contact."
+    ],
+    "remote_root": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102"
+  },
+  "projection_followup_screen": {
+    "status": "COMPLETE_PROJECTED_NN_NOT_SUPPORTED",
+    "freeze_commit": "ed784db",
+    "protocol": "april_projection_protocol.json",
+    "reason": "Parent contrast confounds affine projection with text-anchored readout. Saved NPZ has only summed maps, not tokens; projected-space NN requires new1226 forwards. All1202 development queries and24reference identities fixed.",
+    "code_observation": "Pinned LinearLayer mutates input list in place; followup passes list(ts). Four affine1024to768 transforms followed by normalized two-anchor text score. Two-class softmax depends on difference of logits, but this algebra alone does not show defect evidence lost.",
+    "sources": [
+      {
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Defect_Cue-Preserved_Structural_Feature_Refinement_for_Few-Shot_Anomaly_Detection_CVPR_2026_paper.html",
+        "scope": "Previous formal abstract only; directPDF403 again this turn. Search did not provide primary method text. Third-party method summaries not adopted.",
+        "conclusion": "Broad cue preservation overlaps prior; detailed distinction unresolved."
+      },
+      {
+        "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Gao_Anomaly-Related_Residual_Fields_for_Cross-domain_Anomaly_Detection_CVPR_2026_paper.pdf",
+        "scope": "Primary indexedPDF text p35622 sections3.2B/C,3.3,4.1; directopen403; no fullPDF/figures review.",
+        "conclusion": "Author protocol trains separate target score network on unlabeled anomaly-contaminated mixture and aligns residual-field statistics. Not equivalent to K4 verified-normal-only inference; broad persistent transferable anomaly signal already addressed."
+      }
+    ],
+    "limits": [
+      "No random affine control; cannot attribute changes specifically to useful learned supervision.",
+      "Projected NN is ordinary baseline diagnostic, not proposed innovation.",
+      "Frozen normal thresholds and oldcohort limits unchanged."
+    ],
+    "result": "april_projection_result.json",
+    "audit": "april_projection_audit.json",
+    "execution": {
+      "seconds": 135.84453629795462,
+      "image_forwards": 1226,
+      "peak_gpu_bytes": 2924333568,
+      "mode": "shared",
+      "remote_root": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102",
+      "audit_source": "audit_projection.py",
+      "audit_source_sha256": "6ba899a5c82a6f531bcb73696ec334ab981a0d6035b14fa55ad5ee626996d98d",
+      "parity_max_abs": 0.0,
+      "post_gpu": "Only preexisting other-user uvicorn PID1165478,510MiB"
+    },
+    "interpretation": "Projected-space cosine NN hits2/183 versusraw45, FP56/602versus62; allsix persistent medianPixelAP decrease. Text scoring44hits means projected representation still supports useful alternative readout; no information-theoretic erasure claim. Next distinguish affine bias/metric distortion from irreversible loss before method formulation."
+  },
+  "metric_control_screen": {
+    "status": "COMPLETE_NO_LEARNED_SUBSPACE_INCREMENT_STOP",
+    "freeze_commit": "c3d5cca",
+    "protocol": "april_metric_protocol.json",
+    "weight_inspection": "april_weight_spectrum.json",
+    "weight_observation": "Each768x1024 layer fullrowrank768;condition128.57to155.61. This is checkpoint-only, not data covariance or defect loss.",
+    "prior": {
+      "url": "https://arxiv.org/html/2610.34610v1",
+      "title": "Do Words Matter? What Text Contributes to Few and Full-Shot Vision-Language Anomaly Detection",
+      "version": "v1,2026-10-25,preprint",
+      "read_scope": "HTML abstract,sections3,4.1,4.2,5,6.5,7; no fullappendixproof or figures inspected",
+      "claim_type": "AUTHOR_RESULT_AND_LIMITATION",
+      "summary": "For rotation-closed trainable adapters and fixed binary anchors, matched effective scale permits equivalent attainable maps. Multi-category extension concerns the anchor-difference Gram matrix. Frozen adapter swaps do not inherit that guarantee. Experiments include medical transfer and industrial joint geometry; authors explicitly state interference mechanism unmeasured and no formal equivalence test.",
+      "decision": "Do not claim binary text-anchor geometry, output rotations or generic geometry preservation as new. This prior is not itself a test of pretrained affine projection NN geometry."
+    },
+    "next_gate": "Only fixed dimensionalitymatched rowspace-vs-random comparison is primary. Bias removal and original affine are descriptive. No new-methodGO from algebraic recovery.",
+    "remaining_failure_inventory": {
+      "status": "POST_RESULT_DESCRIPTIVE_NOT_FROZEN_NEW_TEST",
+      "source_sha256": {
+        "april_metric_result.json": "5c3fa9cd3788f301a16476560a7293f368627836a651ba42acf9901508c3e37c",
+        "april_transfer_result.json": "778961eaf4c6c7a2753fbcb108c1769e007a1d505fa90ee0802eaa24a89535d9",
+        "extended_defect_type_join.json": "55cdb35f856750eb2a92a72d6bcfae469755e68c1b97d86c1c3d7ca69eee9939"
+      },
+      "persistent_cohort": 183,
+      "no_gt_hit_under_all_six_scores": 116,
+      "also_no_image_alert_under_all_six": 77,
+      "type_combination_counts": [
+        {
+          "types": [
+            "bent"
+          ],
+          "n": 8
+        },
+        {
+          "types": [
+            "bent",
+            "melt"
+          ],
+          "n": 1
+        },
+        {
+          "types": [
+            "broken"
+          ],
+          "n": 2
+        },
+        {
+          "types": [
+            "chip"
+          ],
+          "n": 20
+        },
+        {
+          "types": [
+            "chip",
+            "scratch"
+          ],
+          "n": 4
+        },
+        {
+          "types": [
+            "crack"
+          ],
+          "n": 6
+        },
+        {
+          "types": [
+            "dirt",
+            "missing",
+            "scratch"
+          ],
+          "n": 1
+        },
+        {
+          "types": [
+            "melt"
+          ],
+          "n": 26
+        },
+        {
+          "types": [
+            "melt",
+            "scratch"
+          ],
+          "n": 1
+        },
+        {
+          "types": [
+            "missing"
+          ],
+          "n": 28
+        },
+        {
+          "types": [
+            "missing",
+            "scratch"
+          ],
+          "n": 3
+        },
+        {
+          "types": [
+            "scratch"
+          ],
+          "n": 10
+        },
+        {
+          "types": [
+            "spot"
+          ],
+          "n": 6
+        }
+      ],
+      "ids": [
+        "macaroni1/Data/Images/Anomaly/001.JPG",
+        "macaroni1/Data/Images/Anomaly/002.JPG",
+        "macaroni1/Data/Images/Anomaly/015.JPG",
+        "macaroni1/Data/Images/Anomaly/017.JPG",
+        "macaroni1/Data/Images/Anomaly/019.JPG",
+        "macaroni1/Data/Images/Anomaly/020.JPG",
+        "macaroni1/Data/Images/Anomaly/049.JPG",
+        "macaroni1/Data/Images/Anomaly/075.JPG",
+        "macaroni1/Data/Images/Anomaly/080.JPG",
+        "macaroni1/Data/Images/Anomaly/083.JPG",
+        "macaroni1/Data/Images/Anomaly/085.JPG",
+        "macaroni1/Data/Images/Anomaly/087.JPG",
+        "macaroni1/Data/Images/Anomaly/090.JPG",
+        "macaroni1/Data/Images/Anomaly/091.JPG",
+        "macaroni2/Data/Images/Anomaly/003.JPG",
+        "macaroni2/Data/Images/Anomaly/005.JPG",
+        "macaroni2/Data/Images/Anomaly/026.JPG",
+        "macaroni2/Data/Images/Anomaly/033.JPG",
+        "macaroni2/Data/Images/Anomaly/034.JPG",
+        "macaroni2/Data/Images/Anomaly/039.JPG",
+        "macaroni2/Data/Images/Anomaly/041.JPG",
+        "macaroni2/Data/Images/Anomaly/045.JPG",
+        "macaroni2/Data/Images/Anomaly/048.JPG",
+        "macaroni2/Data/Images/Anomaly/050.JPG",
+        "macaroni2/Data/Images/Anomaly/051.JPG",
+        "macaroni2/Data/Images/Anomaly/052.JPG",
+        "macaroni2/Data/Images/Anomaly/053.JPG",
+        "macaroni2/Data/Images/Anomaly/054.JPG",
+        "macaroni2/Data/Images/Anomaly/055.JPG",
+        "macaroni2/Data/Images/Anomaly/056.JPG",
+        "macaroni2/Data/Images/Anomaly/058.JPG",
+        "macaroni2/Data/Images/Anomaly/059.JPG",
+        "macaroni2/Data/Images/Anomaly/061.JPG",
+        "macaroni2/Data/Images/Anomaly/062.JPG",
+        "macaroni2/Data/Images/Anomaly/063.JPG",
+        "macaroni2/Data/Images/Anomaly/064.JPG",
+        "macaroni2/Data/Images/Anomaly/067.JPG",
+        "macaroni2/Data/Images/Anomaly/068.JPG",
+        "macaroni2/Data/Images/Anomaly/069.JPG",
+        "macaroni2/Data/Images/Anomaly/073.JPG",
+        "macaroni2/Data/Images/Anomaly/074.JPG",
+        "macaroni2/Data/Images/Anomaly/076.JPG",
+        "macaroni2/Data/Images/Anomaly/079.JPG",
+        "macaroni2/Data/Images/Anomaly/086.JPG",
+        "macaroni2/Data/Images/Anomaly/092.JPG",
+        "macaroni2/Data/Images/Anomaly/099.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG",
+        "pcb1/Data/Images/Anomaly/001.JPG",
+        "pcb1/Data/Images/Anomaly/002.JPG",
+        "pcb1/Data/Images/Anomaly/011.JPG",
+        "pcb1/Data/Images/Anomaly/013.JPG",
+        "pcb1/Data/Images/Anomaly/037.JPG",
+        "pcb1/Data/Images/Anomaly/047.JPG",
+        "pcb1/Data/Images/Anomaly/048.JPG",
+        "pcb1/Data/Images/Anomaly/049.JPG",
+        "pcb1/Data/Images/Anomaly/051.JPG",
+        "pcb1/Data/Images/Anomaly/052.JPG",
+        "pcb1/Data/Images/Anomaly/057.JPG",
+        "pcb1/Data/Images/Anomaly/058.JPG",
+        "pcb1/Data/Images/Anomaly/060.JPG",
+        "pcb1/Data/Images/Anomaly/062.JPG",
+        "pcb1/Data/Images/Anomaly/067.JPG",
+        "pcb1/Data/Images/Anomaly/076.JPG",
+        "pcb1/Data/Images/Anomaly/083.JPG",
+        "pcb1/Data/Images/Anomaly/096.JPG",
+        "pcb2/Data/Images/Anomaly/005.JPG",
+        "pcb2/Data/Images/Anomaly/010.JPG",
+        "pcb2/Data/Images/Anomaly/018.JPG",
+        "pcb2/Data/Images/Anomaly/022.JPG",
+        "pcb2/Data/Images/Anomaly/031.JPG",
+        "pcb2/Data/Images/Anomaly/035.JPG",
+        "pcb2/Data/Images/Anomaly/036.JPG",
+        "pcb2/Data/Images/Anomaly/038.JPG",
+        "pcb2/Data/Images/Anomaly/042.JPG",
+        "pcb2/Data/Images/Anomaly/045.JPG",
+        "pcb2/Data/Images/Anomaly/047.JPG",
+        "pcb2/Data/Images/Anomaly/049.JPG",
+        "pcb2/Data/Images/Anomaly/050.JPG",
+        "pcb2/Data/Images/Anomaly/051.JPG",
+        "pcb2/Data/Images/Anomaly/053.JPG",
+        "pcb2/Data/Images/Anomaly/055.JPG",
+        "pcb2/Data/Images/Anomaly/056.JPG",
+        "pcb2/Data/Images/Anomaly/057.JPG",
+        "pcb2/Data/Images/Anomaly/058.JPG",
+        "pcb2/Data/Images/Anomaly/062.JPG",
+        "pcb2/Data/Images/Anomaly/063.JPG",
+        "pcb2/Data/Images/Anomaly/066.JPG",
+        "pcb2/Data/Images/Anomaly/069.JPG",
+        "pcb2/Data/Images/Anomaly/080.JPG",
+        "pcb2/Data/Images/Anomaly/083.JPG",
+        "pcb3/Data/Images/Anomaly/002.JPG",
+        "pcb3/Data/Images/Anomaly/014.JPG",
+        "pcb3/Data/Images/Anomaly/023.JPG",
+        "pcb3/Data/Images/Anomaly/030.JPG",
+        "pcb3/Data/Images/Anomaly/037.JPG",
+        "pcb3/Data/Images/Anomaly/040.JPG",
+        "pcb3/Data/Images/Anomaly/042.JPG",
+        "pcb3/Data/Images/Anomaly/043.JPG",
+        "pcb3/Data/Images/Anomaly/046.JPG",
+        "pcb3/Data/Images/Anomaly/048.JPG",
+        "pcb3/Data/Images/Anomaly/050.JPG",
+        "pcb3/Data/Images/Anomaly/054.JPG",
+        "pcb3/Data/Images/Anomaly/055.JPG",
+        "pcb3/Data/Images/Anomaly/056.JPG",
+        "pcb3/Data/Images/Anomaly/057.JPG",
+        "pcb3/Data/Images/Anomaly/058.JPG",
+        "pcb3/Data/Images/Anomaly/068.JPG",
+        "pcb3/Data/Images/Anomaly/072.JPG",
+        "pcb3/Data/Images/Anomaly/073.JPG",
+        "pcb3/Data/Images/Anomaly/076.JPG",
+        "pcb3/Data/Images/Anomaly/079.JPG",
+        "pcb3/Data/Images/Anomaly/091.JPG",
+        "pcb4/Data/Images/Anomaly/047.JPG",
+        "pcb4/Data/Images/Anomaly/062.JPG",
+        "pcb4/Data/Images/Anomaly/063.JPG",
+        "pcb4/Data/Images/Anomaly/067.JPG"
+      ],
+      "no_image_alert_ids": [
+        "macaroni1/Data/Images/Anomaly/001.JPG",
+        "macaroni1/Data/Images/Anomaly/002.JPG",
+        "macaroni1/Data/Images/Anomaly/015.JPG",
+        "macaroni1/Data/Images/Anomaly/017.JPG",
+        "macaroni1/Data/Images/Anomaly/020.JPG",
+        "macaroni1/Data/Images/Anomaly/049.JPG",
+        "macaroni1/Data/Images/Anomaly/083.JPG",
+        "macaroni1/Data/Images/Anomaly/085.JPG",
+        "macaroni1/Data/Images/Anomaly/087.JPG",
+        "macaroni2/Data/Images/Anomaly/003.JPG",
+        "macaroni2/Data/Images/Anomaly/005.JPG",
+        "macaroni2/Data/Images/Anomaly/033.JPG",
+        "macaroni2/Data/Images/Anomaly/034.JPG",
+        "macaroni2/Data/Images/Anomaly/039.JPG",
+        "macaroni2/Data/Images/Anomaly/041.JPG",
+        "macaroni2/Data/Images/Anomaly/048.JPG",
+        "macaroni2/Data/Images/Anomaly/050.JPG",
+        "macaroni2/Data/Images/Anomaly/051.JPG",
+        "macaroni2/Data/Images/Anomaly/052.JPG",
+        "macaroni2/Data/Images/Anomaly/055.JPG",
+        "macaroni2/Data/Images/Anomaly/058.JPG",
+        "macaroni2/Data/Images/Anomaly/059.JPG",
+        "macaroni2/Data/Images/Anomaly/061.JPG",
+        "macaroni2/Data/Images/Anomaly/062.JPG",
+        "macaroni2/Data/Images/Anomaly/063.JPG",
+        "macaroni2/Data/Images/Anomaly/064.JPG",
+        "macaroni2/Data/Images/Anomaly/067.JPG",
+        "macaroni2/Data/Images/Anomaly/069.JPG",
+        "macaroni2/Data/Images/Anomaly/073.JPG",
+        "macaroni2/Data/Images/Anomaly/074.JPG",
+        "macaroni2/Data/Images/Anomaly/076.JPG",
+        "macaroni2/Data/Images/Anomaly/079.JPG",
+        "macaroni2/Data/Images/Anomaly/086.JPG",
+        "macaroni2/Data/Images/Anomaly/092.JPG",
+        "pcb1/Data/Images/Anomaly/001.JPG",
+        "pcb1/Data/Images/Anomaly/002.JPG",
+        "pcb1/Data/Images/Anomaly/047.JPG",
+        "pcb1/Data/Images/Anomaly/048.JPG",
+        "pcb1/Data/Images/Anomaly/051.JPG",
+        "pcb1/Data/Images/Anomaly/057.JPG",
+        "pcb1/Data/Images/Anomaly/067.JPG",
+        "pcb1/Data/Images/Anomaly/083.JPG",
+        "pcb2/Data/Images/Anomaly/005.JPG",
+        "pcb2/Data/Images/Anomaly/010.JPG",
+        "pcb2/Data/Images/Anomaly/022.JPG",
+        "pcb2/Data/Images/Anomaly/035.JPG",
+        "pcb2/Data/Images/Anomaly/038.JPG",
+        "pcb2/Data/Images/Anomaly/042.JPG",
+        "pcb2/Data/Images/Anomaly/045.JPG",
+        "pcb2/Data/Images/Anomaly/049.JPG",
+        "pcb2/Data/Images/Anomaly/050.JPG",
+        "pcb2/Data/Images/Anomaly/051.JPG",
+        "pcb2/Data/Images/Anomaly/053.JPG",
+        "pcb2/Data/Images/Anomaly/056.JPG",
+        "pcb2/Data/Images/Anomaly/057.JPG",
+        "pcb2/Data/Images/Anomaly/062.JPG",
+        "pcb2/Data/Images/Anomaly/063.JPG",
+        "pcb2/Data/Images/Anomaly/066.JPG",
+        "pcb2/Data/Images/Anomaly/069.JPG",
+        "pcb2/Data/Images/Anomaly/080.JPG",
+        "pcb2/Data/Images/Anomaly/083.JPG",
+        "pcb3/Data/Images/Anomaly/002.JPG",
+        "pcb3/Data/Images/Anomaly/023.JPG",
+        "pcb3/Data/Images/Anomaly/037.JPG",
+        "pcb3/Data/Images/Anomaly/040.JPG",
+        "pcb3/Data/Images/Anomaly/042.JPG",
+        "pcb3/Data/Images/Anomaly/046.JPG",
+        "pcb3/Data/Images/Anomaly/048.JPG",
+        "pcb3/Data/Images/Anomaly/050.JPG",
+        "pcb3/Data/Images/Anomaly/055.JPG",
+        "pcb3/Data/Images/Anomaly/057.JPG",
+        "pcb3/Data/Images/Anomaly/068.JPG",
+        "pcb3/Data/Images/Anomaly/072.JPG",
+        "pcb3/Data/Images/Anomaly/073.JPG",
+        "pcb3/Data/Images/Anomaly/076.JPG",
+        "pcb3/Data/Images/Anomaly/079.JPG",
+        "pcb3/Data/Images/Anomaly/091.JPG"
+      ],
+      "limits": "Sixscores are correlated transformations,not sixindependent models. GT-hit failure and image noalert differ. Types from official pathjoin not pixeltypeQA; mixedlabels kept as combinations. No parameter fitting."
+    },
+    "result": "april_metric_result.json",
+    "audit": "april_metric_audit.json",
+    "execution": {
+      "image_forwards": 1226,
+      "seconds": 162.28627128805965,
+      "peak_gpu_bytes": 3390116864,
+      "mode": "shared",
+      "remote_root": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102",
+      "audit_source": "audit_metric.py",
+      "audit_source_sha256": "e06e99d595ac86418e873224c9cb3979aa303bb1e4c9893df364c06932c9ff3c",
+      "post_gpu": "Only original other-user uvicorn PID1165478,510MiB"
+    },
+    "interpretation": "Bias-free NN still2hits; removing singularvalue scaling restores39,randomsame-dimension42,raw45. No3pp learnedrowspace increment. Supports metric mismatch as substantial contributor; does not prove no information loss or allsupervision useless. Stop this projection recipe; no rank/seed/spectrum tuning.",
+    "next_step": "Inspect all10remaining single-type scratch cases and normal controls before proposing mechanism; missing/melt/chip existing negative recipes remain stopped. This is failure inventory, not newmethod or claim of novelty."
+  }
+}

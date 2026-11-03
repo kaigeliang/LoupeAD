@@ -1,0 +1,33 @@
+{
+  "status": "GENERIC_FREQUENCY_PHASE_CANDIDATE_NOT_ADVANCED",
+  "date": "2026-11-02",
+  "candidate": "Use RGB phase or wavelet subband information absent from scalar nearest-neighbor distance",
+  "local_boundary": "Existing local_spectrum STOP concerns normalized feature-neighborhood Gram eigenvalues, not Fourier phase; do not conflate the two. Existing topology/shift gates remain unchanged.",
+  "sources": [
+    {
+      "url": "https://perso.esiee.fr/~aigerd/phot.pdf",
+      "title": "The Phase Only Transform for unsupervised surface defect detection",
+      "read_scope": "Author-hosted PDF extracted abstract and opening text; not full visual review",
+      "claim": "Phase-only Fourier surface-defect detection is established prior work",
+      "venue_metadata": "CVPR2010 DOI10.1109/CVPR.2010.5540198; author institutional publication record also inspected"
+    },
+    {
+      "url": "https://github.com/BioHPC/WE-PaDiM",
+      "read_scope": "Official README, not implementation audit",
+      "claim": "DWT before CNN feature concatenation; frequency subband selection replaces random-channel choice; MVTec and VisA supported",
+      "qualification": "README exposes hyperparameter search and best-config workflow; no assertion of target-label-free selection or same K-shot budget"
+    },
+    {
+      "url": "https://arxiv.org/html/2603.02964v1",
+      "read_scope": "Abstract, method sections3.2-3.3 text, not figure visual inspection",
+      "claim": "WDAM decomposes features into four subbands, learns attention weights, and reconstructs through inverse DWT",
+      "first_submission": "2026-03-03",
+      "qualification": "No result reproduced, no dataset availability or provenance qualification performed"
+    }
+  ],
+  "excluded_source": "WEDGE-Net DOI landing returned429; search excerpt not used as decisive method evidence",
+  "decision": "Generic phase-only saliency or wavelet weighting is insufficient novelty. Do not start a new frequency sweep or reopen prior stopped recipes. A future candidate needs a distinct falsifiable conditional signal and evidence beyond these controls.",
+  "model_forwards": 0,
+  "gpu_runs": 0,
+  "research_go": false
+}

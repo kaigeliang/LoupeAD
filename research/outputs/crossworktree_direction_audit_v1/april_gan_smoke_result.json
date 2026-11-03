@@ -1,0 +1,77 @@
+{
+  "status": "NORMAL_INTERFACE_SMOKE_PASS_NOT_DETECTION_RESULT",
+  "protocol_sha256": "b57d8520e587eb758f87d11e9cfaa26cc9d5bfc64a3df9f509c0240d70d335ed",
+  "script_sha256": "bde392d3010f1259594064f1739dfaa11184c89e5e66ed8f5371663a7bb9aeb8",
+  "image_encoder_calls": 4,
+  "text_categories": 1,
+  "rows": [
+    {
+      "image": "macaroni1/Data/Images/Normal/0797.JPG",
+      "image_sha256": "77180e703d8c4ebc592788b1a8d8bbc389109a6ff726b723382363e3036fa20b",
+      "token_shapes": [
+        [
+          1,
+          1370,
+          1024
+        ],
+        [
+          1,
+          1370,
+          1024
+        ],
+        [
+          1,
+          1370,
+          1024
+        ],
+        [
+          1,
+          1370,
+          1024
+        ]
+      ],
+      "image_score": 0.45713675022125244,
+      "map_min": 3.3624248317210004e-05,
+      "map_max": 3.1918888092041016,
+      "repeat_error": 0.0
+    },
+    {
+      "image": "macaroni1/Data/Images/Normal/0013.JPG",
+      "image_sha256": "b2961c30ec7ec668dedbe4f151b3aff6cfbbc1eea44b346c8e4d19c52d7a6986",
+      "token_shapes": [
+        [
+          1,
+          1370,
+          1024
+        ],
+        [
+          1,
+          1370,
+          1024
+        ],
+        [
+          1,
+          1370,
+          1024
+        ],
+        [
+          1,
+          1370,
+          1024
+        ]
+      ],
+      "image_score": 0.5,
+      "map_min": 2.4181656044675037e-05,
+      "map_max": 2.976841926574707,
+      "repeat_error": 0.0
+    }
+  ],
+  "map_sha256": "3928219af8a6a41b52b76f4da12c6099a514864482efa7a4187032e122b2736d",
+  "seconds": 23.739582123002037,
+  "peak_gpu_bytes": 2680887808,
+  "torch_version": "2.5.1+cu121",
+  "preprocess": "Compose(\n    Resize(size=(518, 518), interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(518, 518))\n    <function _convert_to_rgb at 0x7fcfd4d12f20>\n    ToTensor()\n    Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)",
+  "device": "NVIDIA RTX A6000",
+  "precision": "fp32 weights, CUDA autocast image path; author text encoder fp32",
+  "scope": "Official source model and head, image-score/pixel-map formulas replayed; no GT, no thresholds, no learned-method or novelty claim."
+}

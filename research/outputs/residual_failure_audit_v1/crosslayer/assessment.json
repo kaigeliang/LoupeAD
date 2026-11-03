@@ -1,0 +1,59 @@
+{
+  "actual_new_model_forwards": 852,
+  "baseline_replacement": "NOT_ESTABLISHED_BASELINE_UNCHANGED",
+  "fixed_recipe_stopped": true,
+  "freeze_commit": "cf73f3d1e52ead6609b7c9533fa038ba53717a7f",
+  "further_experiments_run": false,
+  "hard_forward_cap": 1000,
+  "independent_audit_fields": 523089,
+  "input_sha256": {
+    "cohort.json": "fc8165883367b4e3f423c3efa70efdcfc003f0667471a201104492aad9a1bf49",
+    "evaluation/ap_bootstrap.json": "aec6566b00b17088a8c02c50dab93de526c7e0bf6b3054672df6ec823b46eb4d",
+    "evaluation/numeric.json": "9780c3c51ce4dec310afac799a7675827c507591273e4900f12ce2237c64670b",
+    "evaluation/paired.json": "a3a193bf3635f136dc0ae4e41935b83bdadaf6ca3acba7bd3ca3fd4ae3228a6f",
+    "evaluation/receipt.json": "dcb85680638428b150436b02d05e191438ce2ce81c98be24ec1119fd8ee8d746",
+    "evaluation/summary.json": "e718a7ebdd2d8a23598f4f283b6f89c87a936a54bfe88dc3bf1e0ade69749493",
+    "independent_audit01.json": "31d90f63020e44aae7a7d30df6bf5fcbd917c3fbe0519f3be64b451edeccd38b",
+    "launch.json": "6f734e4ba44b12f9aae12f20de8b0f3b44d238343d4e82dabd573d65b12b4c68",
+    "pre_review.json": "ead760cc818e04feb9a61fd2143fe17d0d98880a841654743d13ec8209662f7a",
+    "prepared/seal.json": "d044ff7d9549d94386f21114c377c334ef80e1903c91e7e5c05aaaba40615c35",
+    "protocol.json": "4105b78280fab1de98c6a414c26e7162a927c6b240b5290b852670dd01cd63de",
+    "rebuild/receipt.json": "9a862a76ef5ad66213d75460f875d2984dc855d84079189e5b5e487c129231a6"
+  },
+  "limitations": [
+    "Two historically exposed development classes; unknown acquisition and near-duplicate groups.",
+    "Intervals condition on selected fit/cal/reference; repeated seeds are bound within sources.",
+    "177 small events are 59 unique components across 21 anomalous sources, repeated across 3 seeds.",
+    "Query-normal oracle thresholds are diagnostic and use additional normal information.",
+    "Full-bank matching independently checked at 8 fixed tokens per source/view/seed; encoder not rerun and exact raw-score subset sorting not independently repeated.",
+    "Shared nine-arm matching time is not a per-candidate deployment speed benchmark.",
+    "Current 16cal soft-mask controls are not the previous 32cal deployment controls."
+  ],
+  "primary": [
+    {
+      "conditional_95_interval_pp": [
+        -5.203251701883359,
+        1.4092573420595755
+      ],
+      "control": "independent_mean",
+      "delta_pp": -0.00471780530335586,
+      "empirical_numeric_sensitivity_pp": 0.0019510708939018961,
+      "pixel_ap_numeric_uncertain": false,
+      "positive_increment_established": false
+    },
+    {
+      "conditional_95_interval_pp": [
+        -3.80884105499461,
+        0.3189232501387233
+      ],
+      "control": "concat",
+      "delta_pp": -0.13046761848967137,
+      "empirical_numeric_sensitivity_pp": 0.0014651317994829327,
+      "pixel_ap_numeric_uncertain": false,
+      "positive_increment_established": false
+    }
+  ],
+  "research_verdict": "NO_ADDITIONAL_VALUE_ESTABLISHED_FOR_FIXED_DEEP_TO_MID_RECIPE",
+  "secondary_positive_signal": "Independent layer mean improves low-FP localization/region coverage in this development cohort; descriptive secondary evidence, not prespecified primary success or independent confirmation.",
+  "status": "COMPLETE_INDEPENDENTLY_VERIFIED"
+}

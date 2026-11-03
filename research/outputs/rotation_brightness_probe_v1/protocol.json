@@ -1,0 +1,24 @@
+{
+  "budget": "32 normal image decodes, CPU only, no model forward, no training or real abnormal labels/masks; 128 gain images on the fly.",
+  "candidate_magnitudes_priority": [
+    0.1,
+    0.05
+  ],
+  "classes": [
+    "pcb1",
+    "macaroni1",
+    "capsules",
+    "cashew"
+  ],
+  "clipping": "Count channels for which clean <1 and gain*clean >1 divided by all channels, including background; no additional saturation counted for already saturated clean pixels.",
+  "contrast": "Edit same fixed 8x8 [112:120,112:120] RGB patch by +/-0.1 clipped to [0,1]; retention is mean absolute transformed edit difference divided by untransformed edit difference; denominator >1/255 required. Synthetic local contrast, not real-defect preservation.",
+  "decision": "For each candidate and each class and each +/- brightness factor, maximum across 8 images of newly clipped bright channel fraction <=0.01; fixed 8x8 edits of +/-0.1 have >=7 valid out of 8 images and mean retention >=0.85 for each polarity. Use first qualifying magnitude in priority order; if neither qualifies stop, no manual adjustment.",
+  "limitations": "Normal-only sanity test, not evidence of recall, localization, real sensor saturation, physical illumination angle or candidate efficacy.",
+  "normal_data": "Eight SHA-ranked normal-fit files per class by rotation-bright-probe-v1|image from frozen normal-fit manifest; 32 files, hash-verified. No anomaly images, masks or confirmation; selected metadata contains paths.",
+  "normal_fit_sha256": "2ff4e7dd37c9d4c797080459c5be5b4f0c76c89ceb92a3645281586685dae95e",
+  "pipeline": "PIL RGB, torchvision bicubic resize shorter edge 448 with antialias, top-left crop each axis to multiple of 14, float RGB [0,1]. Multiplicative brightness factor then clip to [0,1]; no rounding. This is digital gain, not changing light angle.",
+  "purpose": "Choose one modest symmetric brightness magnitude using only normal images before any new combination-TTA anomaly scoring.",
+  "runner_sha256": "9883e5b7d33b70db4b1a327f8ecb70fec3c945a79faa0d1d11bde0379a46aad2",
+  "schema": "rotation-brightness-probe-v1",
+  "status": "FROZEN_BEFORE_PIXEL_PROBE"
+}

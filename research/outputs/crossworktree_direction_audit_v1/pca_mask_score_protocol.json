@@ -1,0 +1,18 @@
+{
+  "status": "FROZEN_BEFORE_SCORING",
+  "scope": "Baseline morphology correctness diagnostic, not novel method",
+  "cases": 1202,
+  "arms": [
+    "original_flat",
+    "grid_32x32"
+  ],
+  "fixed": "same PCA seed0 threshold10 sign kernel; same cached raw NN distances; mean top10; original K4 seed17 thresholds unchanged",
+  "parity_max_error": 2e-05,
+  "budget": "CPU only, no encoder, no fit, 180 seconds",
+  "evaluation": "all normal and abnormal images; native32 GT max diagnostic distinct from smoothed original pixel metrics",
+  "sources": {
+    "signed_residual_matching_receipt.json": "454a98b362820628254487c95f394d507f3485418d71e9d03096908228727717",
+    "feature_readout_probe_protocol.json": "6b7523716483272f896eb35919c13d69a31b1d1864d180aac59ea40ea63cc353",
+    "extended_failure_details.json": "88fb919beca63bb12570952a4f0340a2226ed395f653cbecd6f4e122914d2f08"
+  }
+}

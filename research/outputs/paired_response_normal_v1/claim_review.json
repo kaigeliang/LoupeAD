@@ -1,0 +1,271 @@
+{
+  "schema": "paired_response_normal_claim_review_v1",
+  "status": "PASS",
+  "utc": "2026-10-30T05:40:14.633890+00:00",
+  "reviewer_role": "Independent table/statistical replay by the same AI agent that implemented the first auditor; no original auditor functions imported.",
+  "source_sha256": {
+    "pair_scores.csv": "2cacc96956da66e6486ca1b9366cd41393c90e1eeca3ca41f3fd9050c7bee3f0",
+    "pairwise_comparisons.csv": "bc897502fed7867cb13fa1d2179d7c039230a31050814e51151ae3ab58064bb3",
+    "matching_coverage.csv": "9b8c310eea31fb829bfae617b621c95f87c2c57348140a2b49fd0466dc73eef7",
+    "fitted_heads.json": "f22cdb0e2ed3d979b439e9fe6db982ea3a1a4a76ca623876b1716ce91a9ccf2f",
+    "summary.json": "a3ab52a64ab6877ef7ee3187f4b42bb50a3f59524b121516b804c7934ed6b503",
+    "audit.json": "84ae9bfe3bd65b79599471971c67c99eb662521b030bd3ca7ec178ceb75da726"
+  },
+  "protocol_sha256": "becf895a6a854ae9707a0b92f200af51356c8571f4dde1b61696651dcb8c1bc6",
+  "scope": {
+    "normal_images": 48,
+    "fit_images": 24,
+    "screen_images": 24,
+    "pair_rows": 1536,
+    "comparisons": 1152,
+    "coverage_rows": 384,
+    "matched_screen_images": 20,
+    "matched_screen_comparisons": 82,
+    "new_encoder_forwards": 0,
+    "new_real_head_fits": 0,
+    "raw_features_replayed_this_review": false
+  },
+  "checks": [
+    "All saved result hashes match original audit receipt.",
+    "Pair source identities and roles rebuilt against frozen normal manifest; known-source labels independently checked.",
+    "Fit-only scaler means/std and all saved linear-head decision scores recomputed from saved coefficients.",
+    "All1152 ranking decisions independently rebuilt from1536 pair scores with frozen1e-10 tie band.",
+    "Exact Fraction macro aggregation and462 multinomial class-count compositions reconstruct all46656 class-bootstrap replicates.",
+    "Fit-selected scalar, all fixed probe effects, conditional caliper selection and full gate order independently reconstructed."
+  ],
+  "screen_macro": {
+    "static": 0.9513888888888888,
+    "multiview": 0.953125,
+    "norm_gap": 0.75,
+    "query_norm": 0.5,
+    "reference_norm": 0.5,
+    "S": 0.8767361111111112,
+    "S_reconstructed": 0.8767361111111112,
+    "Bthin": 0.9670138888888888,
+    "P": 0.96875,
+    "Bfull": 0.9635416666666666
+  },
+  "fit_selected_scalar": "multiview",
+  "primary_deltas": {
+    "Bthin": {
+      "macro": 0.001736111111111111,
+      "ci95": [
+        0.0,
+        0.005208333333333333
+      ],
+      "per_class": {
+        "candle": 0.0,
+        "capsules": 0.0,
+        "cashew": 0.010416666666666666,
+        "chewinggum": 0.0,
+        "fryum": 0.0,
+        "pipe_fryum": 0.0
+      }
+    },
+    "Bfull": {
+      "macro": 0.005208333333333333,
+      "ci95": [
+        0.0,
+        0.012152777777777778
+      ],
+      "per_class": {
+        "candle": 0.020833333333333332,
+        "capsules": 0.0,
+        "cashew": 0.010416666666666666,
+        "chewinggum": 0.0,
+        "fryum": 0.0,
+        "pipe_fryum": 0.0
+      }
+    },
+    "multiview": {
+      "macro": 0.015625,
+      "ci95": [
+        0.006944444444444444,
+        0.024305555555555556
+      ],
+      "per_class": {
+        "candle": 0.0,
+        "capsules": 0.020833333333333332,
+        "cashew": 0.020833333333333332,
+        "chewinggum": 0.010416666666666666,
+        "fryum": 0.010416666666666666,
+        "pipe_fryum": 0.03125
+      }
+    }
+  },
+  "per_probe_deltas": {
+    "contrast": {
+      "Bthin": {
+        "macro": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "per_class": {
+          "candle": 0.0,
+          "capsules": 0.0,
+          "cashew": 0.0,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": 0.0
+        }
+      },
+      "Bfull": {
+        "macro": 0.010416666666666666,
+        "ci95": [
+          0.0,
+          0.024305555555555556
+        ],
+        "per_class": {
+          "candle": 0.041666666666666664,
+          "capsules": 0.0,
+          "cashew": 0.0,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": 0.020833333333333332
+        }
+      },
+      "multiview": {
+        "macro": 0.024305555555555556,
+        "ci95": [
+          0.020833333333333332,
+          0.03125
+        ],
+        "per_class": {
+          "candle": 0.020833333333333332,
+          "capsules": 0.020833333333333332,
+          "cashew": 0.020833333333333332,
+          "chewinggum": 0.041666666666666664,
+          "fryum": 0.020833333333333332,
+          "pipe_fryum": 0.020833333333333332
+        }
+      }
+    },
+    "rotate": {
+      "Bthin": {
+        "macro": 0.003472222222222222,
+        "ci95": [
+          0.0,
+          0.010416666666666666
+        ],
+        "per_class": {
+          "candle": 0.0,
+          "capsules": 0.0,
+          "cashew": 0.020833333333333332,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": 0.0
+        }
+      },
+      "Bfull": {
+        "macro": 0.0,
+        "ci95": [
+          -0.010416666666666666,
+          0.010416666666666666
+        ],
+        "per_class": {
+          "candle": 0.0,
+          "capsules": 0.0,
+          "cashew": 0.020833333333333332,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": -0.020833333333333332
+        }
+      },
+      "multiview": {
+        "macro": 0.006944444444444444,
+        "ci95": [
+          -0.010416666666666666,
+          0.024305555555555556
+        ],
+        "per_class": {
+          "candle": -0.020833333333333332,
+          "capsules": 0.020833333333333332,
+          "cashew": 0.020833333333333332,
+          "chewinggum": -0.020833333333333332,
+          "fryum": 0.0,
+          "pipe_fryum": 0.041666666666666664
+        }
+      }
+    }
+  },
+  "matched_deltas": {
+    "Bthin": {
+      "macro": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "per_class": {
+        "candle": 0.0,
+        "capsules": 0.0,
+        "cashew": 0.0,
+        "chewinggum": 0.0,
+        "fryum": 0.0,
+        "pipe_fryum": 0.0
+      }
+    },
+    "Bfull": {
+      "macro": 0.008333333333333333,
+      "ci95": [
+        0.0,
+        0.025
+      ],
+      "per_class": {
+        "candle": 0.0,
+        "capsules": 0.0,
+        "cashew": 0.0,
+        "chewinggum": 0.0,
+        "fryum": 0.0,
+        "pipe_fryum": 0.05
+      }
+    },
+    "multiview": {
+      "macro": 0.017261904761904763,
+      "ci95": [
+        -0.009523809523809525,
+        0.03988095238095238
+      ],
+      "per_class": {
+        "candle": -0.03571428571428571,
+        "capsules": 0.0,
+        "cashew": 0.0,
+        "chewinggum": 0.047619047619047616,
+        "fryum": 0.041666666666666664,
+        "pipe_fryum": 0.05
+      }
+    }
+  },
+  "gates": {
+    "static_perfect": false,
+    "comparable_support": true,
+    "full_gain_and_ci": false,
+    "both_probe_gain": false,
+    "matched_positive_gain": false
+  },
+  "maximum_numeric_errors": {
+    "algebra": 8.881784197001252e-16,
+    "fit-only scaler mean": 0.0,
+    "fit-only scaler sd": 0.0,
+    "saved head decision": 3.552713678800501e-15,
+    "all pairwise ranks": 0.0,
+    "screen macro": 1.1102230246251565e-16,
+    "full delta": 0.0,
+    "full exact bootstrap": 3.469446951953614e-18,
+    "probe delta": 3.469446951953614e-18,
+    "probe exact bootstrap": 3.469446951953614e-18,
+    "matching fit-only scale": 0.0,
+    "matching selection distance": 0.0,
+    "matched delta": 3.469446951953614e-18,
+    "matched exact bootstrap": 6.938893903907228e-18
+  },
+  "decision": "NO_ADDED_VALUE_ON_NORMAL_PROXY",
+  "interpretation": [
+    "Comparable support and headroom existed, so this is the frozen added-value gate failing, not a coverage-only inconclusive result.",
+    "P improves only0.1736 percentage points over Bthin and0.5208 over Bfull; both class-bootstrap lower endpoints are0.",
+    "P gain against Bthin is0 for contrast and for the matched subset; gain against Bfull is0 for rotate.",
+    "The raw S score is below ordinary multiview ranking on this normal identity proxy.",
+    "Stop this fixed paired-response candidate without changing strengths/sites/gates; do not conclude every possible paired method is useless.",
+    "Normal-source correspondence ranking is not anomaly AUROC, semantic-normality evidence, defect detection, or CVPR novelty."
+  ]
+}

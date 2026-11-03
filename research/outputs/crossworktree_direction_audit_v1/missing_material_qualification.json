@@ -1,0 +1,33 @@
+{
+  "status": "PRINCIPLE_HAS_PRIORS_CAUSAL_LINK_UNVERIFIED",
+  "candidate": "Detect missing expected material rather than only novel appearance",
+  "local_evidence": [
+    {
+      "path": "../luna-experiment-loop/research/outputs/reference_coverage_screen_v1/README.md",
+      "sha256": "9e919cda1008d9b0574757cb6f4acbde7edcbfee73021723899e3f72986ade94"
+    },
+    {
+      "path": "research/outputs/p3_crop_boundary_v1/README.md",
+      "sha256": "1a921c577c9ac7109cb1dc0f4cf6548079a55fbcc1a291fa801674f4d69a81b9"
+    }
+  ],
+  "observations": [
+    "Fixed reverse-reference coverage already completed and stopped; not restarted. It lacks certified semantic foreground correspondence.",
+    "Crop-boundary archive explicitly says shifted PCA keep was not saved; cannot infer exact filtering from old maps. This limitation applies to that archive, not every possible current cache.",
+    "Existing crop work already identified the risk of deleting dark defects using foreground masks.",
+    "Chewinggum corner GT supports a missing-boundary visual description but does not prove foreground filtering caused current misses."
+  ],
+  "primary_prior": {
+    "url": "https://doi.org/10.1177/10692509261425164",
+    "title": "Unsupervised pose-agnostic visual anomaly detection in realistic industrial scenes",
+    "date": "2026-03-03",
+    "read_scope": "publisher search excerpts for mask union and sections3.1/3.3; direct page fetch timed out. Institutional abstract also retrieved. No code/reproduction.",
+    "author_claim": "Combines masks from synthesized normal view and test view to retain missing/added regions, within a pose-aware Gaussian-splatting pipeline.",
+    "scope_difference": "Requires multiview reconstruction/pose machinery; not automatically applicable to unrelated few-shot VisA images."
+  },
+  "decision": "Do not claim missing-material evidence or mask union as novel. Do not restart reverse-coverage/crop variants. A concrete new proposal needs proof of current failure mechanism and a way to retain missing regions despite normal shape/pose uncertainty, beyond existing mask-union and registration baselines.",
+  "resources": {
+    "new_forwards": 0,
+    "gpu": false
+  }
+}
