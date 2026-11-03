@@ -1,0 +1,94 @@
+{
+  "schema": "fullgrid-nullspace-complement-v1.1",
+  "status": "FROZEN",
+  "script_sha256": "b6255118731259237f9be1d239959ca0300c6bf4cbc2f43ffd0d24fa4366dc2d",
+  "encoder_source_root": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source",
+  "mask_base_seed": 20261027,
+  "forward_cap": 271,
+  "wall_seconds_cap": 1200,
+  "gpu_memory_cap_bytes": 6442450944,
+  "resource": {
+    "host": "kliang-server",
+    "user": "kgliang033",
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "mode": "shared",
+    "cpu_threads_at_most": 2,
+    "training_updates": 0,
+    "external_wall_cap_seconds": 1200
+  },
+  "sources": {
+    "normal_protocol": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_cpu_20261027_v1/normal_protocol.json",
+      "sha256": "5967c1ce6058564e358574a57155484777ebe0bd734e27a80f31c0dcbab0d671"
+    },
+    "normal_records": {
+      "path": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_cpu_20261027_v1/normal_probe01/records.json",
+      "sha256": "509649944f975cfe4c8843ba5a6891552db5856526357ad2c2eba877246fcdc2"
+    },
+    "tta_scores": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/runs/attempt01/scores.json",
+      "sha256": "05e9fadac087dce85594b9116355df0f5533ec0373e925c2f7a2e52a1b219317"
+    },
+    "common": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source/scripts/p1/common.py",
+      "sha256": "dcc526a38ab97f612eaeff8fa181e75ba21368982bc7ad4fd183ec5b86899104"
+    },
+    "trace_core": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source/scripts/p1/trace_core.py",
+      "sha256": "bd71c9497fd3db758fdd4d7c2e4a7f8ca70aa603696a8ad802b98a3b0cfd7bfe"
+    },
+    "asset_pins": {
+      "path": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/source/research/outputs/p1_cpu_prep/asset_pins.json",
+      "sha256": "847a968335a118ac7f38788367466f20979f35ae838912c0189c569c3d2285b0"
+    }
+  },
+  "primary_candidate": "tta_null",
+  "controls": [
+    "tta_random",
+    "tta_rowspace",
+    "tta_rgb",
+    "tta_wrong_null"
+  ],
+  "diagnostic_arm": "null_only",
+  "fusion": "per class/seed normal-fit16 median/IQR standardization; max(z_tta,z_aux); per-arm max of cal16 threshold, strict >",
+  "scoring": "all native query-grid patches, fixed identity-K4 CPU FAISS canonical nearest anchors; seeded original-view PCA keep; official top1% mean",
+  "comparison_scope": "TTA cached branch has eight-angle reference bank and four query views with prior cost; auxiliary uses identity references and a newly computed seeded mask, shared by all aux controls. No claim of equal masks to cached TTA.",
+  "eligibility": "historically exposed VisA four classes, 48 normal +48 anomaly query images; 3 reference seeds reuse them. Extra 128 calibration normals split16fit/16cal per class. No GT mask files read. Metadata labels qualify roles only; no anomaly labels in fitting or parameter selection; performance after score seal.",
+  "screen_decision": {
+    "supported_if": "ranking_path OR utility_path, all clauses within selected path; engineering checks must pass",
+    "ranking_path": {
+      "auroc_gain_vs_tta_min": 0.002,
+      "ap_loss_vs_tta_max": 0.002,
+      "auroc_gain_vs_best_control_min": 0.001,
+      "fp_increase_per48_max": 1,
+      "fn_increase_per48_max": 1,
+      "reference_seeds_with_positive_auroc_gain_min": 2
+    },
+    "utility_path": {
+      "total_fp_fn_reduction_vs_tta_min": 1,
+      "fp_increase_per48_max": 0.5,
+      "fn_increase_per48_max": 0.5,
+      "total_error_reduction_vs_best_control_min": 0.5,
+      "auroc_loss_vs_tta_max": 0.002,
+      "reference_seeds_with_lower_total_error_min": 2
+    },
+    "interpretation": "Engineering screening rules, not publication criteria or statistical confirmation. No all-class/all-metric improvement requirement; record class tradeoffs and repeated-data uncertainty. Failure stops this fixed fullgrid+max-fusion version without parameter sweep; does not refute all nullspace compensation."
+  },
+  "engineering_checks": {
+    "source_hashes": "all pinned before model use",
+    "forward_images_exact": 271,
+    "training_updates": 0,
+    "gt_masks_read": 0,
+    "cpu_faiss_is_canonical": true,
+    "sampled_gpu_distance_error_max": 2e-05,
+    "old_fixed_anchor_null_error_max": 1e-10,
+    "preprocess_parity_error_max": 1e-06,
+    "score_seal_before_performance": true
+  },
+  "engineering_repair": {
+    "prior_frozen_commit": "3cee9ef",
+    "previous_execution_sha256": "477935002164b3d969ccbcb3165f77d176ec6747e2bc66314aeadcbdac069921",
+    "change": "Resolve both sides of checkpoint path comparison; identical pinned bytes and scientific settings. Prior failure before model loading preserved.",
+    "new_model_forwards_in_failed_attempt": 0
+  }
+}

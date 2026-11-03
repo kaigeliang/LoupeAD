@@ -1,0 +1,29 @@
+{
+  "remote_run": "/data/disk1/home/kgliang033/runs/terra_patch_nullspace_fullgrid_20261027_v1_1",
+  "grid": {
+    "remote_relative_path": "attempt01/grids.npz",
+    "local_mirror": "/Users/kaigeliang/course/y3/cv/outputs/terra_nullspace_fullgrid_20261027_v1_1/grids.npz",
+    "bytes": 40772365,
+    "sha256": "0f53db6c1d03c6a137b5130e32ba77b6a8f16b2f11a3a4bb2fee88e90002553f",
+    "git_status": "not committed; retained locally and remotely"
+  },
+  "files": {
+    "metrics.json": "5b33b3ea619404d813dddf249b2f6bdb6d17e0c4d3e63189db197099335c3384",
+    "raw_aux.json": "46783b6d15a882fa5d5922ab62b3e94cb575900d710975e02ab181afd2a8a2a2",
+    "scores.json": "8165a4c96dfbd2768722c03525fb6f4f4491094d72922c74f88b69bbabda8d72",
+    "contract.log": "46dac3bf952f35606238a17e5711e2b0040ba2a5972f615d7bb2cfc2a2072bb0",
+    "evaluation_labels.json": "c30582cea0ee7e8b8610c1b0ac170499bfa3c2dbf8f374a5331252f22f2215cb",
+    "score_seal.json": "aa67ee33cb848e5e0f1f891d5ef41d0ffee9cf53d09765a55fd18a18fb48f130",
+    "normalization.json": "ef307022391d7052a66aa9c02d1f42a684cbb6f12c8201b1321193baa2611fe9",
+    "audit.log": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+    "attempt01.log": "6dc11729565b48edd670ea169541ce0ffe87986e17e259c89bd25d986a9cec33",
+    "transitions.json": "b8ef3b4a482c1b9d82e0a5350dfea0eee4aacb8ee226dfb9ef2f0f7eeabf22d7",
+    "launch.json": "536069d2317777b0f7401323425a250439d47f888a64ac778ee3c2e749315e98",
+    "resources.jsonl": "b5f981b9a036f972b6a86b75e5b7bcab577f2e1544e13c34d917c85131475ff0",
+    "independent_audit.json": "1ec5763d08e116e144f7a6b41a9f447076725b70d06c1b3a7bfed3599fb61c51",
+    "execution.json": "7e4f63099c018a0e506f20139ebe066968d01b46dc439f2119a4877d483fc193",
+    "receipt.json": "bd96a3e3303997c30652d279cc41657cb377cc1817ec18725b205a87ef03dbff"
+  },
+  "audit_scope": "Saved maps and metadata replay only; not independent image decode, DINO, PCA masks, NN search, RGB projections or collection group. Receipt forward/training/GT claims are producer reports. New seeded auxiliary mask differs potentially from cached TTA mask; identity K4 auxiliary bank differs from eight-angle TTA. Development images repeat across seeds; no confirmation or novelty claim. Nullspace existence does not prove detection benefit.",
+  "transfer_note": "Initial multi-source scp timed out on two final small logs; one tar stream recovered those exact logs. Grid mirror SHA matched the sealed source."
+}

@@ -1,0 +1,870 @@
+{
+  "status": "EXISTING_CALIBRATION_ARITHMETIC_PASS",
+  "scope": "Saved scalar and component replay only, native normal-map verification follows frozen validation. No threshold selected from query labels.",
+  "inputs_sha256": {
+    "research/outputs/residual_failure_audit_v1/postprocess/prepare01/scores.json": "f7fbf2235c181c6800ff4d63f9f88ffb0c493a4d2dc24b7e0f12f9c7a6ff021a",
+    "research/outputs/residual_failure_audit_v1/postprocess/prepare01/thresholds.json": "9aa58b77e76c8d20389c8e0cd5616d8504691509215b2321e11689b07aeea09d",
+    "research/outputs/residual_failure_audit_v1/postprocess/evaluate01/components_capsules_17_mask_s4_recalibrated.json": "b785b1acd9d74f32960862335feaf810eda42ee24d4ee7857e3cceb82211479c",
+    "research/outputs/residual_failure_audit_v1/postprocess/evaluate01/components_capsules_17_raw_s4_recalibrated.json": "d8f28f75c3902cfb8fd465c5f65dd213ba127e6756ee5d6b120c97838f803ea6",
+    "research/outputs/residual_failure_audit_v1/postprocess/evaluate01/components_capsules_29_mask_s4_recalibrated.json": "aea9811b4f45a5bfa02b8180e488435a35528698407b9f32b9fc8d2e05bf1a45",
+    "research/outputs/residual_failure_audit_v1/postprocess/evaluate01/components_capsules_29_raw_s4_recalibrated.json": "80a4f6fe9b401eadbbbe7b15336ff1e8b86832a43c3e297ddf22ec6681076c96",
+    "research/outputs/residual_failure_audit_v1/postprocess/evaluate01/components_capsules_43_mask_s4_recalibrated.json": "029af0cae82b4f8fa26b6192b455cd9af0f9d36bb30e939405618cd4e157345b",
+    "research/outputs/residual_failure_audit_v1/postprocess/evaluate01/components_capsules_43_raw_s4_recalibrated.json": "0725dfe424f18876e80390d9495c7cac2cee992fa1516da41e734304ab2e5dae"
+  },
+  "records": [
+    {
+      "seed": 17,
+      "arm": "mask_s4",
+      "threshold": 0.13298261877894352,
+      "cal_sorted": [
+        {
+          "image": "capsules/Data/Images/Normal/374.JPG",
+          "q999": 0.13298261877894352
+        },
+        {
+          "image": "capsules/Data/Images/Normal/105.JPG",
+          "q999": 0.12818599478900383
+        },
+        {
+          "image": "capsules/Data/Images/Normal/292.JPG",
+          "q999": 0.12342430640011975
+        },
+        {
+          "image": "capsules/Data/Images/Normal/398.JPG",
+          "q999": 0.11901795747131066
+        },
+        {
+          "image": "capsules/Data/Images/Normal/556.JPG",
+          "q999": 0.116444496825337
+        },
+        {
+          "image": "capsules/Data/Images/Normal/250.JPG",
+          "q999": 0.11630427853018044
+        },
+        {
+          "image": "capsules/Data/Images/Normal/014.JPG",
+          "q999": 0.11468865143507707
+        },
+        {
+          "image": "capsules/Data/Images/Normal/257.JPG",
+          "q999": 0.11450564584881034
+        },
+        {
+          "image": "capsules/Data/Images/Normal/565.JPG",
+          "q999": 0.1143200888633725
+        },
+        {
+          "image": "capsules/Data/Images/Normal/064.JPG",
+          "q999": 0.11369916320592147
+        },
+        {
+          "image": "capsules/Data/Images/Normal/227.JPG",
+          "q999": 0.11176647082716186
+        },
+        {
+          "image": "capsules/Data/Images/Normal/102.JPG",
+          "q999": 0.1117465317994353
+        },
+        {
+          "image": "capsules/Data/Images/Normal/278.JPG",
+          "q999": 0.11064407575875446
+        },
+        {
+          "image": "capsules/Data/Images/Normal/466.JPG",
+          "q999": 0.1097664132490751
+        },
+        {
+          "image": "capsules/Data/Images/Normal/184.JPG",
+          "q999": 0.10730149883776884
+        },
+        {
+          "image": "capsules/Data/Images/Normal/426.JPG",
+          "q999": 0.1055553332194686
+        }
+      ],
+      "median_q999": 0.11441286735609142,
+      "max_component_peak": 0.2884913384914398,
+      "components_peak_above": 14,
+      "components_hit": 14,
+      "loo_thresholds": [
+        {
+          "removed": "capsules/Data/Images/Normal/374.JPG",
+          "threshold": 0.12818599478900383
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/105.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/292.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/398.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/556.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/250.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/014.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/257.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/565.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/064.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/227.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/102.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/278.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/466.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/184.JPG",
+          "threshold": 0.13298261877894352
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/426.JPG",
+          "threshold": 0.13298261877894352
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "arm": "raw_s4",
+      "threshold": 0.3005559749603271,
+      "cal_sorted": [
+        {
+          "image": "capsules/Data/Images/Normal/292.JPG",
+          "q999": 0.3005559749603271
+        },
+        {
+          "image": "capsules/Data/Images/Normal/565.JPG",
+          "q999": 0.21461859610676748
+        },
+        {
+          "image": "capsules/Data/Images/Normal/278.JPG",
+          "q999": 0.1627572044134139
+        },
+        {
+          "image": "capsules/Data/Images/Normal/105.JPG",
+          "q999": 0.14831461131572715
+        },
+        {
+          "image": "capsules/Data/Images/Normal/374.JPG",
+          "q999": 0.13570262625813476
+        },
+        {
+          "image": "capsules/Data/Images/Normal/398.JPG",
+          "q999": 0.13505781331658218
+        },
+        {
+          "image": "capsules/Data/Images/Normal/227.JPG",
+          "q999": 0.12827242656051924
+        },
+        {
+          "image": "capsules/Data/Images/Normal/014.JPG",
+          "q999": 0.1280456808358429
+        },
+        {
+          "image": "capsules/Data/Images/Normal/257.JPG",
+          "q999": 0.12756182537972907
+        },
+        {
+          "image": "capsules/Data/Images/Normal/556.JPG",
+          "q999": 0.12356108963489496
+        },
+        {
+          "image": "capsules/Data/Images/Normal/426.JPG",
+          "q999": 0.1231120284870263
+        },
+        {
+          "image": "capsules/Data/Images/Normal/184.JPG",
+          "q999": 0.12296440458297729
+        },
+        {
+          "image": "capsules/Data/Images/Normal/250.JPG",
+          "q999": 0.12108341300487437
+        },
+        {
+          "image": "capsules/Data/Images/Normal/466.JPG",
+          "q999": 0.11913977742195117
+        },
+        {
+          "image": "capsules/Data/Images/Normal/064.JPG",
+          "q999": 0.11888116244971725
+        },
+        {
+          "image": "capsules/Data/Images/Normal/102.JPG",
+          "q999": 0.11609176556020974
+        }
+      ],
+      "median_q999": 0.12780375310778597,
+      "max_component_peak": 0.2884913384914398,
+      "components_peak_above": 0,
+      "components_hit": 0,
+      "loo_thresholds": [
+        {
+          "removed": "capsules/Data/Images/Normal/292.JPG",
+          "threshold": 0.21461859610676748
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/565.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/278.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/105.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/374.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/398.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/227.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/014.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/257.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/556.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/426.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/184.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/250.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/466.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/064.JPG",
+          "threshold": 0.3005559749603271
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/102.JPG",
+          "threshold": 0.3005559749603271
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "arm": "mask_s4",
+      "threshold": 0.14774630902707478,
+      "cal_sorted": [
+        {
+          "image": "capsules/Data/Images/Normal/278.JPG",
+          "q999": 0.14774630902707478
+        },
+        {
+          "image": "capsules/Data/Images/Normal/292.JPG",
+          "q999": 0.13541847513616082
+        },
+        {
+          "image": "capsules/Data/Images/Normal/257.JPG",
+          "q999": 0.13404658468067643
+        },
+        {
+          "image": "capsules/Data/Images/Normal/374.JPG",
+          "q999": 0.1253940054327247
+        },
+        {
+          "image": "capsules/Data/Images/Normal/398.JPG",
+          "q999": 0.12360750506818269
+        },
+        {
+          "image": "capsules/Data/Images/Normal/556.JPG",
+          "q999": 0.12112786816805587
+        },
+        {
+          "image": "capsules/Data/Images/Normal/105.JPG",
+          "q999": 0.12045075111836187
+        },
+        {
+          "image": "capsules/Data/Images/Normal/466.JPG",
+          "q999": 0.11769542779773427
+        },
+        {
+          "image": "capsules/Data/Images/Normal/064.JPG",
+          "q999": 0.11657907289266571
+        },
+        {
+          "image": "capsules/Data/Images/Normal/250.JPG",
+          "q999": 0.11620046225190162
+        },
+        {
+          "image": "capsules/Data/Images/Normal/102.JPG",
+          "q999": 0.11612131081521485
+        },
+        {
+          "image": "capsules/Data/Images/Normal/014.JPG",
+          "q999": 0.11485778854787328
+        },
+        {
+          "image": "capsules/Data/Images/Normal/565.JPG",
+          "q999": 0.11412114674597977
+        },
+        {
+          "image": "capsules/Data/Images/Normal/227.JPG",
+          "q999": 0.11043305001407858
+        },
+        {
+          "image": "capsules/Data/Images/Normal/184.JPG",
+          "q999": 0.10769440630078289
+        },
+        {
+          "image": "capsules/Data/Images/Normal/426.JPG",
+          "q999": 0.1044434318467974
+        }
+      ],
+      "median_q999": 0.11713725034519999,
+      "max_component_peak": 0.29769858717918396,
+      "components_peak_above": 13,
+      "components_hit": 13,
+      "loo_thresholds": [
+        {
+          "removed": "capsules/Data/Images/Normal/278.JPG",
+          "threshold": 0.13541847513616082
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/292.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/257.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/374.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/398.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/556.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/105.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/466.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/064.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/250.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/102.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/014.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/565.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/227.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/184.JPG",
+          "threshold": 0.14774630902707478
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/426.JPG",
+          "threshold": 0.14774630902707478
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "arm": "raw_s4",
+      "threshold": 0.40957975977659183,
+      "cal_sorted": [
+        {
+          "image": "capsules/Data/Images/Normal/292.JPG",
+          "q999": 0.40957975977659183
+        },
+        {
+          "image": "capsules/Data/Images/Normal/565.JPG",
+          "q999": 0.28019941350817645
+        },
+        {
+          "image": "capsules/Data/Images/Normal/278.JPG",
+          "q999": 0.15638048298656881
+        },
+        {
+          "image": "capsules/Data/Images/Normal/556.JPG",
+          "q999": 0.14609401163458705
+        },
+        {
+          "image": "capsules/Data/Images/Normal/257.JPG",
+          "q999": 0.14443931856751382
+        },
+        {
+          "image": "capsules/Data/Images/Normal/105.JPG",
+          "q999": 0.13866207408905
+        },
+        {
+          "image": "capsules/Data/Images/Normal/227.JPG",
+          "q999": 0.13542407754063607
+        },
+        {
+          "image": "capsules/Data/Images/Normal/398.JPG",
+          "q999": 0.1340160081982612
+        },
+        {
+          "image": "capsules/Data/Images/Normal/374.JPG",
+          "q999": 0.12751007607579196
+        },
+        {
+          "image": "capsules/Data/Images/Normal/064.JPG",
+          "q999": 0.1266741174906491
+        },
+        {
+          "image": "capsules/Data/Images/Normal/466.JPG",
+          "q999": 0.12356025284528711
+        },
+        {
+          "image": "capsules/Data/Images/Normal/426.JPG",
+          "q999": 0.12188883185386654
+        },
+        {
+          "image": "capsules/Data/Images/Normal/102.JPG",
+          "q999": 0.12113371703028664
+        },
+        {
+          "image": "capsules/Data/Images/Normal/250.JPG",
+          "q999": 0.12082317113876316
+        },
+        {
+          "image": "capsules/Data/Images/Normal/184.JPG",
+          "q999": 0.12054147758334863
+        },
+        {
+          "image": "capsules/Data/Images/Normal/014.JPG",
+          "q999": 0.1188552626073359
+        }
+      ],
+      "median_q999": 0.13076304213702658,
+      "max_component_peak": 0.29769858717918396,
+      "components_peak_above": 0,
+      "components_hit": 0,
+      "loo_thresholds": [
+        {
+          "removed": "capsules/Data/Images/Normal/292.JPG",
+          "threshold": 0.28019941350817645
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/565.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/278.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/556.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/257.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/105.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/227.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/398.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/374.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/064.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/466.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/426.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/102.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/250.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/184.JPG",
+          "threshold": 0.40957975977659183
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/014.JPG",
+          "threshold": 0.40957975977659183
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "mask_s4",
+      "threshold": 0.12758735270798174,
+      "cal_sorted": [
+        {
+          "image": "capsules/Data/Images/Normal/292.JPG",
+          "q999": 0.12758735270798174
+        },
+        {
+          "image": "capsules/Data/Images/Normal/105.JPG",
+          "q999": 0.12488136953860435
+        },
+        {
+          "image": "capsules/Data/Images/Normal/278.JPG",
+          "q999": 0.12419529179483349
+        },
+        {
+          "image": "capsules/Data/Images/Normal/374.JPG",
+          "q999": 0.12332810883969039
+        },
+        {
+          "image": "capsules/Data/Images/Normal/466.JPG",
+          "q999": 0.11601039606332739
+        },
+        {
+          "image": "capsules/Data/Images/Normal/565.JPG",
+          "q999": 0.11574726663529865
+        },
+        {
+          "image": "capsules/Data/Images/Normal/257.JPG",
+          "q999": 0.11487029109150095
+        },
+        {
+          "image": "capsules/Data/Images/Normal/250.JPG",
+          "q999": 0.11436639213561996
+        },
+        {
+          "image": "capsules/Data/Images/Normal/398.JPG",
+          "q999": 0.11306241475790614
+        },
+        {
+          "image": "capsules/Data/Images/Normal/102.JPG",
+          "q999": 0.11073207865655421
+        },
+        {
+          "image": "capsules/Data/Images/Normal/556.JPG",
+          "q999": 0.10928687577694646
+        },
+        {
+          "image": "capsules/Data/Images/Normal/227.JPG",
+          "q999": 0.10874391064047781
+        },
+        {
+          "image": "capsules/Data/Images/Normal/184.JPG",
+          "q999": 0.10811720407009048
+        },
+        {
+          "image": "capsules/Data/Images/Normal/014.JPG",
+          "q999": 0.10785455016791785
+        },
+        {
+          "image": "capsules/Data/Images/Normal/064.JPG",
+          "q999": 0.10727501119673238
+        },
+        {
+          "image": "capsules/Data/Images/Normal/426.JPG",
+          "q999": 0.10335098206996918
+        }
+      ],
+      "median_q999": 0.11371440344676305,
+      "max_component_peak": 0.2871367633342743,
+      "components_peak_above": 14,
+      "components_hit": 14,
+      "loo_thresholds": [
+        {
+          "removed": "capsules/Data/Images/Normal/292.JPG",
+          "threshold": 0.12488136953860435
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/105.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/278.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/374.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/466.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/565.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/257.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/250.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/398.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/102.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/556.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/227.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/184.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/014.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/064.JPG",
+          "threshold": 0.12758735270798174
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/426.JPG",
+          "threshold": 0.12758735270798174
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "arm": "raw_s4",
+      "threshold": 0.2857521512806413,
+      "cal_sorted": [
+        {
+          "image": "capsules/Data/Images/Normal/292.JPG",
+          "q999": 0.2857521512806413
+        },
+        {
+          "image": "capsules/Data/Images/Normal/565.JPG",
+          "q999": 0.24499738232791424
+        },
+        {
+          "image": "capsules/Data/Images/Normal/278.JPG",
+          "q999": 0.1591256180107589
+        },
+        {
+          "image": "capsules/Data/Images/Normal/105.JPG",
+          "q999": 0.14398538883030323
+        },
+        {
+          "image": "capsules/Data/Images/Normal/257.JPG",
+          "q999": 0.14112003925442643
+        },
+        {
+          "image": "capsules/Data/Images/Normal/398.JPG",
+          "q999": 0.1292222216129298
+        },
+        {
+          "image": "capsules/Data/Images/Normal/374.JPG",
+          "q999": 0.12778428705036604
+        },
+        {
+          "image": "capsules/Data/Images/Normal/250.JPG",
+          "q999": 0.12576623296737668
+        },
+        {
+          "image": "capsules/Data/Images/Normal/227.JPG",
+          "q999": 0.12485946935415253
+        },
+        {
+          "image": "capsules/Data/Images/Normal/064.JPG",
+          "q999": 0.12248502437770331
+        },
+        {
+          "image": "capsules/Data/Images/Normal/426.JPG",
+          "q999": 0.12144646161049545
+        },
+        {
+          "image": "capsules/Data/Images/Normal/556.JPG",
+          "q999": 0.12080086234956913
+        },
+        {
+          "image": "capsules/Data/Images/Normal/466.JPG",
+          "q999": 0.11864767464995368
+        },
+        {
+          "image": "capsules/Data/Images/Normal/184.JPG",
+          "q999": 0.11627721054852008
+        },
+        {
+          "image": "capsules/Data/Images/Normal/014.JPG",
+          "q999": 0.11604562807083102
+        },
+        {
+          "image": "capsules/Data/Images/Normal/102.JPG",
+          "q999": 0.11363051349669677
+        }
+      ],
+      "median_q999": 0.1253128511607646,
+      "max_component_peak": 0.2871367633342743,
+      "components_peak_above": 1,
+      "components_hit": 0,
+      "loo_thresholds": [
+        {
+          "removed": "capsules/Data/Images/Normal/292.JPG",
+          "threshold": 0.24499738232791424
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/565.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/278.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/105.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/257.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/398.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/374.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/250.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/227.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/064.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/426.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/556.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/466.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/184.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/014.JPG",
+          "threshold": 0.2857521512806413
+        },
+        {
+          "removed": "capsules/Data/Images/Normal/102.JPG",
+          "threshold": 0.2857521512806413
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    "All six original thresholds equal the prescribed max of 16 per-image q999 values; no scalar threshold implementation mismatch.",
+    "raw_s4 maximum comes from normal 292.JPG in all three seeds; removing it leaves 565.JPG as the maximum. LOO is attribution only, not a deployable deletion rule.",
+    "max-of-image-quantiles constrains each observed calibration image tail rather than average image false-positive area. Changing this objective is a new policy, not repair of a proven bug.",
+    "Raw/masked comparison must use the same new policy. Same nominal calibration target does not imply equal query false-positive costs."
+  ],
+  "model_forwards": 0,
+  "gpu_used": false
+}
