@@ -7,7 +7,7 @@
 | 项目 | 当前安排 |
 |---|---|
 | A / B | A完成19机制家族综合；B（baseline_audit）独立复核PASS，四项措辞/遗漏修正已验收；A技术APPROVED仅指本次证据材料 |
-| 分支 / 依赖 | research/evidence-map，project/evidence-map；固定base 524155a（未合并PR46，继承PR45）；不自动合入dev/main |
+| 分支 / 依赖 | research/evidence-map，project/evidence-map；固定base 524155a（未合并PR46，继承PR45）；[PR47](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/47)已推送、draft待审；不自动合入dev/main |
 | 授权 / 禁止 | 只读既有本地文档、标量结果和来源哈希；维护本任务文档、提交及push。0新模型/训练/GPU/服务器/新GT/性能重算；不重启旧STOP或新方向 |
 | 范围 | 旧results_audit的94阶段记录＋当前树及已登记worktree的后续证据；目录数量不等于独立方法数量；区分固定配方失败、有限阳性、不确定、工程失效和NOT_RUN |
 | 交付 / 检查 | [跨版本证据图谱](research/outputs/research_evidence_map_v1/README.md)，168目录、94旧审阅、247补充JSON索引；151旧引用与37直接引用hash一致，B复核绑定正文039ff2f4；链接/变更范围检查完成，旧协议/结果/报告原样保留 |
