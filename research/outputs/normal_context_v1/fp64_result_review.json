@@ -1,0 +1,56 @@
+{
+  "status": "COMPLETE_VERIFIED_NO_GO_FIXED_RECIPE",
+  "engineering": "PASS_ALL_SIX_JOINT_PERMUTATION_GAPS_ZERO",
+  "guardrails": {
+    "image_auroc": {
+      "delta": -0.24055989583333337,
+      "allowed_adverse_change": 0.01,
+      "pass": false
+    },
+    "image_recall": {
+      "delta": -0.2708333333333333,
+      "allowed_adverse_change": 0.03125,
+      "pass": false
+    },
+    "image_fpr": {
+      "delta": 0.140625,
+      "allowed_adverse_change": 0.03125,
+      "pass": false
+    },
+    "pixel_ap": {
+      "delta": -0.43978463489835207,
+      "allowed_adverse_change": 0.01,
+      "pass": false
+    }
+  },
+  "latency_shared": {
+    "official": {
+      "mean_ms": 170.07883218078254,
+      "peak_gpu_GiB": 0.23647308349609375
+    },
+    "independent_mean": {
+      "mean_ms": 182.6923287298996,
+      "peak_gpu_GiB": 0.3095874786376953
+    },
+    "self_only": {
+      "mean_ms": 187.9618810295748,
+      "peak_gpu_GiB": 0.23647308349609375
+    },
+    "shuffled_value": {
+      "mean_ms": 626.2434083231104,
+      "peak_gpu_GiB": 0.6732964515686035
+    },
+    "normal_context": {
+      "mean_ms": 621.1570224356061,
+      "peak_gpu_GiB": 0.6645073890686035
+    }
+  },
+  "counts_scope": "64distinctnormal+64distinctanomaly sources, eachrepeated3referencegroups;192normal+192anomalydecisions perarm",
+  "old_runs_unchanged": true,
+  "new_full_forwards": 2068,
+  "prior_conservative_equivalents": 1067,
+  "cumulative_conservative_equivalents": 3135,
+  "independent_pixel_metric_reconstruction": false,
+  "numeric_pixel_checks": "NO_FLAGS",
+  "decision": "Stop fixed recipe. Correct normal K/V improves AUROC over both ablations, but low-FPR recall gain over shuffled_value is not established; all four clean guardrails fail against official. No detection/robustness/speed gain over official."
+}

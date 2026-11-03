@@ -1,0 +1,63 @@
+{
+  "status": "NUMERICAL_DIAGNOSIS_COMPLETE_VERIFIED",
+  "scientific_status": "DETECTION_NOT_EVALUATED_OLD_FAILURE_UNCHANGED",
+  "freeze_commit": "1cb8fb700d52c8cf4c3e5705c31e2c0ad1ab2cc0",
+  "protocol_sha256": "bc260fc54c6425c5088651d1345261f896d07b909ed599b5a63ab48888db185c",
+  "script_sha256": "3d8034edc86c55a0f2990f7bbb15dc643b12c0b6cc8dc7bbe7ba4c47e909517f",
+  "run_root": "/data/disk1/home/kgliang033/runs/normal_context_numeric_diagnosis_20261102",
+  "new_forwards": {
+    "full": 10,
+    "explicit_prepare": 1,
+    "conservative_equivalents": 11
+  },
+  "aggregate": {
+    "full_reservations": 1066,
+    "explicit_prepare": 1,
+    "conservative_equivalents": 1067,
+    "cap": 2200
+  },
+  "copied_remote_files_sha256": {
+    "state_verification.json": "4a2dc3fb8a913544a414159bcf02d2a008c483e2b6760cbfeed545d460c85bc1",
+    "runtime.json": "29671510da3d581b538a51dcd436a9b785fdd43291279d0228e4969bc5039b46",
+    "forward_ledger.jsonl": "2b03eb1471b9bb358e4f6eb0c5ba841d7910c07cfe44508de87410fcc86abe98",
+    "input_verification.json": "5b2b7805ed594051cbd13e7c023b50ac4f4afefd9e6e1337166afb69f2c4f240",
+    "protocol.json": "bc260fc54c6425c5088651d1345261f896d07b909ed599b5a63ab48888db185c",
+    "layers_attention_fp64_order.json": "5a1644ce1b4dd87af653caabd9f14a7734d803dbe5de0f7a2c6ea102813ec740",
+    "diagnostic_summary.json": "6f41eef6551f3a1524686c72c939585eca5da71844518c76d1c4414ffcb79318",
+    "layers_blocks_fp64_order.json": "8a7f61dd231bd7591270ee20c15b18329b2a3c302d75895c1777d0944791f175",
+    "receipt.json": "62d3863eefe0e9829a2899d4fedd775b5421326b1c916e0c9cd271eea1eca448",
+    "artifacts.jsonl": "a51036f1fce21b039562c3dec046f1db14fe88237cb88f14de12bc7cb58ed92a",
+    "layers_fp32_order.json": "8dc56751761849eb14ece90e6a83c56258ea186e92b2e3383e7c394f828f2de1",
+    "run.log": "b27d8ecdac5b4cfde8167fc1b7eed3dd81fb84d1507f029d6542fb849f1e92e4",
+    "launcher.py": "e6560bdba5b53b9b47304340ede840372bed2b7c5d2f45dd2a320c35a8e33f9b",
+    "process_receipt.json": "019e7e68c631687811f64df973b96e372e8b339fdb816c93b4489180d1529276"
+  },
+  "independent_review_sha256": "0e6de4f7de0f38baceff52c13188b28d5558966200ca2889d98eda592ebdbae3",
+  "original_protected_output_files_byte_unchanged": 41,
+  "freeze_ci": {
+    "run": 41476952193,
+    "conclusion": "success"
+  },
+  "reviewers": [
+    "baseline_audit: source and causal interpretation",
+    "failure_audit: saved arrays and independent numeric recomputation"
+  ],
+  "verification_counts": {
+    "artifact_files": 84,
+    "tensor_hashes": 877,
+    "independent_checks": 31661
+  },
+  "conclusion": "Fixed-input finite-precision sensitivity to joint K/V row order enters inside FP32 SDPA; targeted attention FP64 suppresses final gap in this diagnostic. Specific internal operator/kernel not isolated.",
+  "gpu_release_observed": {
+    "uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "utilization_percent": 0,
+    "memory_used_MiB": 518,
+    "only_preexisting_compute_pid": 1165478,
+    "other_process_changed": false
+  },
+  "gt_masks_decoded": 0,
+  "nearest_neighbor_calls": 0,
+  "detection_metrics_computed": 0,
+  "readout_equivalence_or_speed_claim": false,
+  "completed_utc": "2026-11-02T16:08:00.361161+00:00"
+}

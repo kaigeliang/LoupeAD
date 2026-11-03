@@ -1,0 +1,152 @@
+{
+  "status": "COMPLETE",
+  "pid": 1608794,
+  "started_utc": "2026-11-02T16:18:19.739710+00:00",
+  "protocol_sha256": "e6b4e3d2c8dacf6e235c12b20a7032d1b0ef4745eda103c047aaee61f99d8de2",
+  "pipeline_sha256": "55b71a97f7a041a20afb7276930c472d81bd5ffc043091ea9e9178c1ed8abec8",
+  "freeze_commit": "e8aef34d4eaa06828982e417c50475c1055c2727",
+  "stages": [
+    {
+      "stage": "encoder_selftest",
+      "exit_code": 0,
+      "seconds": 3.9782324170228094,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/test_normal_context_fp64.py"
+      ],
+      "log_sha256": "f1efb90ef8ccb1e14fba4b254b1406ae7ac74e329c847d9e696c24c34fadf6f1"
+    },
+    {
+      "stage": "evaluator_selftest",
+      "exit_code": 0,
+      "seconds": 0.7670559959951788,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/evaluate_normal_context.py",
+        "--selftest"
+      ],
+      "log_sha256": "f19fc22c4dd5232d0838c67ec4d9c988c17684fbec7b2cacd610432ab3951a0a"
+    },
+    {
+      "stage": "auditor_selftest",
+      "exit_code": 0,
+      "seconds": 1.0173303778283298,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/audit_normal_context.py",
+        "--selftest"
+      ],
+      "log_sha256": "432d8b59e6a308957b755d9c802e600695b584730a129329a39badc27e59c09a"
+    },
+    {
+      "stage": "prepare",
+      "exit_code": 0,
+      "seconds": 10.14553727186285,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "-u",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/run_normal_context_fp64.py",
+        "prepare",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/protocol.json",
+        "--run",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103"
+      ],
+      "log_sha256": "c748e5a5a623b38151220b0a94cb2750b0459c459e922f57a12521c91b16e586"
+    },
+    {
+      "stage": "infer",
+      "exit_code": 0,
+      "seconds": 833.0865343539044,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "-u",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/run_normal_context_fp64.py",
+        "infer",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/protocol.json",
+        "--run",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103"
+      ],
+      "log_sha256": "9e3821702e8f3e30df883cd31d45646399c8fea9a9a6ee62a43bbeb140cecf1c"
+    },
+    {
+      "stage": "audit_predictions",
+      "exit_code": 0,
+      "seconds": 344.07324609695934,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "-u",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/audit_normal_context.py",
+        "--run-root",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103",
+        "--output",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/audit_predictions",
+        "--stage",
+        "predictions"
+      ],
+      "log_sha256": "655136ab2304483988d07ffe7c28647550f2f063e096780bae60d2c9556f5a06"
+    },
+    {
+      "stage": "benchmark",
+      "exit_code": 0,
+      "seconds": 65.9927665789146,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "-u",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/run_normal_context_fp64.py",
+        "benchmark",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/protocol.json",
+        "--run",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103"
+      ],
+      "log_sha256": "4f3ced7df4092190f45286def076a7d898c05e627df17b3982d33325ccc924fc"
+    },
+    {
+      "stage": "evaluate",
+      "exit_code": 0,
+      "seconds": 324.1894393709954,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "-u",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/evaluate_normal_context.py",
+        "--run-root",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/protocol.json",
+        "--output",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/evaluation"
+      ],
+      "log_sha256": "b037fdf0b670e2f337f4dafe3ca7b97d1dc09c207f8648f10c51af3005d1d3a7"
+    },
+    {
+      "stage": "audit_metrics",
+      "exit_code": 0,
+      "seconds": 1.7692861650139093,
+      "error": null,
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "-u",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/source/audit_normal_context.py",
+        "--run-root",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103",
+        "--output",
+        "/data/disk1/home/kgliang033/runs/normal_context_fp64_pilot_20261103/audit_metrics",
+        "--stage",
+        "metrics"
+      ],
+      "log_sha256": "8c320c27a21ffbda16536802e84e33cc2d5f4bcc4eca3227214c736b81925763"
+    }
+  ],
+  "elapsed_seconds": 1585.0626436371822,
+  "completed_utc": "2026-11-02T16:44:44.802345+00:00"
+}

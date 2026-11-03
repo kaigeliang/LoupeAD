@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+2026-11-03：固定正常上下文正式FP64修正重跑COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。冻结e8aef34，2,068forward、504预测及两项独立审计通过，六组joint差0。候选AUROC72.12%、PixelAP2.86%、FP31/FN103，对official96.18%/46.84%/FP4/FN51；四保护线全失败。共享延迟621对170ms，耗时约为官方3.65倍。停止本配方，原失败/诊断保留，正常图完整评价。唯一入口：[修正及结果](research/outputs/normal_context_v1/README.md)。
+
+2026-11-03：固定正常上下文数值定位COMPLETE_VERIFIED。冻结1cb8fb7，同capsules/013.JPG、seed1；原失败raw差0.000214099884精确重现，最早分歧在第1层FP32 SDPA（1.03712e−5），之前input/norm1/Q及重复/trace/历史canonical均逐值一致。仅attention FP64的final两序差0，整block FP64差3.29514e−13；84文件/877张量及31,661独立检查PASS。新增10完整forward+1prepare，保守总1067/2200，GPU释放；零GT/NN/检测评价。原ENGINEERING_INCOMPLETE及容差保持，不自动恢复五臂；后续修正需新冻结和一致重编码。独立`research/normal-context` / [PR #38](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/38)；唯一入口：[实际检查、数值定位与复现](research/outputs/normal_context_v1/README.md)。
+
 2026-11-02：Δ-Memory设置九臂小试COMPLETE_VERIFIED / SMALL_POINT_GAIN_UNCONFIRMED。冻结558276f，仍在`research/delta-memory` / [PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)（依赖#36，未合并）。严格K参考方差平衡+晚融合AUROC96.3216%，原版96.2728%，仅+0.0488pp；正常FP同为4/192，FN47→46（救3、丢2）。五项99%区间均跨零；同设定Q96.3379%、双层平均96.8913%，原始双层平均97.1191%。28,944预测/21,148指标检查PASS，216像素敏感度检查无flag；CPU-only751秒、零新encoder。旧版96份受保护文件保持，结束本轮固定矩阵，不追加测试驱动调参。唯一入口：[设置小试结果与复现](research/outputs/delta_memory_settings_v1/README.md)。
 
 2026-11-02：Δ-Memory五臂小试COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED，固定配方不晋级。独立分支`research/delta-memory`，[PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)依赖#36、未合并；科学冻结`870421a`。Δ融合Image AUROC96.27%，官方96.18%，独立平均97.12%，Q对照96.13%；四个调整后区间均跨零。正常FP同官方4/192，FN51→47；对独立平均少11FP但多16FN。零新encoder/训练，4032token匹配和7325统计检查通过；纯Δ对照1项像素AP数值flag保留披露。唯一入口：[结果、边界与复现](research/outputs/delta_memory_pilot_v1/README.md)。不扫参、不扩矩阵，旧BNM停止结论保持。
