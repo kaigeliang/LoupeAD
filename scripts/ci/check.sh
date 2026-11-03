@@ -32,6 +32,7 @@ python scripts/research/audit_image_failures.py --selftest
 python scripts/research/closed_peak_rescue.py selftest
 python scripts/research/coupled_normal_simplex.py selftest
 python scripts/research/audit_coupled_simplex.py --selftest
+python scripts/research/product_attributed_rescue.py --selftest
 python scripts/research/audit_closed_peak_rescue.py --selftest
 python scripts/research/validate_two_layer_rescue.py selftest
 python scripts/research/audit_two_layer_validation.py --selftest
