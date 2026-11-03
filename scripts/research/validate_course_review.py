@@ -29,6 +29,22 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
+REPORT_VERSION_MANIFEST = 'research/archive/pr_merge_20261103/report_version_manifest.json'
+REPORT_VERSION_SHA256 = '2392429ddcb6d1e590c922d615f32f14b27992519b4dd54d6242bdf25b13bd3a'
+
+
+def validate_report_version(root):
+    """Require the complete pinned tracked version, separate from legacy local files."""
+    manifest = root / REPORT_VERSION_MANIFEST
+    assert manifest.is_file() and digest(manifest) == REPORT_VERSION_SHA256, 'report version manifest identity'
+    files = read_json(manifest)['files']
+    assert files and all(name.startswith('report/') and '..' not in Path(name).parts for name in files)
+    for name, expected in files.items():
+        path = root / name
+        assert path.is_file() and digest(path) == expected, 'tracked report version: ' + name
+    return files
+
+
 def main():
     sources = read_json(OUT / 'source_manifest.json')['sources']
     assert len({s['id'] for s in sources}) == len(sources)
@@ -84,6 +100,8 @@ def main():
         if row['action'] == 'move':
             assert not (ROOT / row['original']).exists(), row['original']
     receipt = read_json(OUT / 'cleanup_receipt.json')
+    report_version = validate_report_version(ROOT)
+    versioned_protected = []
     protected = receipt['protected_file_hashes']
     missing_protected = []
     checked_protected = 0
@@ -92,8 +110,13 @@ def main():
         if not path.exists():
             missing_protected.append(row['path'])
             continue
-        assert path.is_file() and digest(path) == row['sha256'], row['path']
-        checked_protected += 1
+        assert path.is_file(), row['path']
+        actual = digest(path)
+        if actual == row['sha256']:
+            checked_protected += 1
+        else:
+            assert report_version.get(row['path']) == actual, row['path']
+            versioned_protected.append(row['path'])
     if '--require-protected-local-files' in sys.argv:
         assert not missing_protected, missing_protected
     # Check active navigation, not immutable historical Markdown's old relative paths.
@@ -151,6 +174,8 @@ def main():
                       'comparison_rows': len(comparisons), 'bibliography_entries': len(bibkeys),
                       'archive_files_verified': len(archive['records']),
                       'protected_report_files_verified': checked_protected,
+                      'tracked_report_version_files_verified': len(report_version),
+                      'tracked_version_replaces_legacy_path': versioned_protected,
                       'missing_optional_protected_files': missing_protected,
                       'active_local_links_checked': local_links,
                       'cached_code_hashes_checked': code_checked,

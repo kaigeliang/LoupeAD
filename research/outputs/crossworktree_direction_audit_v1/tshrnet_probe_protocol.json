@@ -1,0 +1,136 @@
+{
+  "status": "FROZEN_BEFORE_REAL_IMAGE_INFERENCE",
+  "cases": [
+    {
+      "image": "macaroni1/Data/Images/Anomaly/049.JPG",
+      "category": "macaroni1",
+      "label": 1,
+      "fold": 3,
+      "image_sha256": "6a805346b8f28c66f5ae7cd3de1b21b298564c293e56fab19607c3927212d3dc",
+      "mask": "macaroni1/Data/Masks/Anomaly/049.png",
+      "mask_sha256": "cf550b461853cb1fe303956fcef4907779c4e7c194f47c4c7771593386e3254f",
+      "persistent_miss": true,
+      "types": [
+        "spot"
+      ]
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/026.JPG",
+      "category": "macaroni2",
+      "label": 1,
+      "fold": 2,
+      "image_sha256": "6a9bad1e7169cd1eeafe1ff4e3cbf2e52e59a67263b0976dc5978723f037f302",
+      "mask": "macaroni2/Data/Masks/Anomaly/026.png",
+      "mask_sha256": "b506f9f7b3ae08025acc9243fd76b4ce8161587991d215d9fdedc5b0a8d667be",
+      "persistent_miss": true,
+      "types": [
+        "spot"
+      ]
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/033.JPG",
+      "category": "macaroni2",
+      "label": 1,
+      "fold": 3,
+      "image_sha256": "317e816014971aba9b15bb42aa852490303c86a2970b5de4309c7e4f581e03cb",
+      "mask": "macaroni2/Data/Masks/Anomaly/033.png",
+      "mask_sha256": "6abad29873848e8b396832d53cabd0a235341ad73ef3f95e54d2c22257fa0069",
+      "persistent_miss": true,
+      "types": [
+        "spot"
+      ]
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/034.JPG",
+      "category": "macaroni2",
+      "label": 1,
+      "fold": 4,
+      "image_sha256": "2270611ae08504e1e06dc28f276ba353f1ac81cc14774bb6ae439930aec8ed9c",
+      "mask": "macaroni2/Data/Masks/Anomaly/034.png",
+      "mask_sha256": "004f108ca0956b3c9d70eb05fc6088bb92cdcf78b00f31e31657781fc0cb19b8",
+      "persistent_miss": true,
+      "types": [
+        "spot"
+      ]
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/039.JPG",
+      "category": "macaroni2",
+      "label": 1,
+      "fold": 2,
+      "image_sha256": "fc0ef7ec1e9e4401b3e7916a041d3ede8f207386a1f5171b4b731905b2249e32",
+      "mask": "macaroni2/Data/Masks/Anomaly/039.png",
+      "mask_sha256": "0f257c32595c45e8bf2dbca6099e31d6a2c31c492ba7d0c947b13323360b7d4a",
+      "persistent_miss": true,
+      "types": [
+        "spot"
+      ]
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/041.JPG",
+      "category": "macaroni2",
+      "label": 1,
+      "fold": 2,
+      "image_sha256": "0a3cd55a57d0a780375cc7a90a2122c0d0d461bb04fb1acda27c1cebbb1175da",
+      "mask": "macaroni2/Data/Masks/Anomaly/041.png",
+      "mask_sha256": "eff9b921563ce69d0d988249809b3ef91e09bc970c33c687b64d3e3c862478b4",
+      "persistent_miss": true,
+      "types": [
+        "spot"
+      ]
+    },
+    {
+      "image": "macaroni1/Data/Images/Normal/0303.JPG",
+      "category": "macaroni1",
+      "label": 0,
+      "fold": 1,
+      "image_sha256": "d1afedee552c0aa87deae6d3ccb2af661bac503782684be37a92ca4b77169a77",
+      "mask": null,
+      "mask_sha256": null,
+      "persistent_miss": false,
+      "selection": "lowest"
+    },
+    {
+      "image": "macaroni1/Data/Images/Normal/0985.JPG",
+      "category": "macaroni1",
+      "label": 0,
+      "fold": 1,
+      "image_sha256": "389935da4244b1446092fc5393f0e61e8a0d050dd81e440ba0194331f50c9e00",
+      "mask": null,
+      "mask_sha256": null,
+      "persistent_miss": false,
+      "selection": "highest"
+    },
+    {
+      "image": "macaroni2/Data/Images/Normal/0790.JPG",
+      "category": "macaroni2",
+      "label": 0,
+      "fold": 4,
+      "image_sha256": "28a50f4fb4be0a7c6eaa69609e10a4c6ab25c9a7c40262ab07f1c7fd8c4f447e",
+      "mask": null,
+      "mask_sha256": null,
+      "persistent_miss": false,
+      "selection": "lowest"
+    },
+    {
+      "image": "macaroni2/Data/Images/Normal/0484.JPG",
+      "category": "macaroni2",
+      "label": 0,
+      "fold": 4,
+      "image_sha256": "25a689cfc9c2dcbf0fbff5249f260733edf2432dc28718fbbadb1a2bf370345a",
+      "mask": null,
+      "mask_sha256": null,
+      "persistent_miss": false,
+      "selection": "highest"
+    }
+  ],
+  "scope": "10-image development restoration diagnostic,not anomaly detector or novelty test.",
+  "preprocess": "Official PIL bilinear shortside256,normalize(x-.5)/.5; reflect-pad right/bottom to multiples256; unpad prediction. No GT or foreground input.",
+  "arms": [
+    "resize_only",
+    "SSHR_checkpoint60_tone_corrected"
+  ],
+  "metrics": "At256 native aspect: mean absolute gray Gaussian sigma3 residual over area-downsampled GT>0. Ratio restored/resize. For4normal controls: full-image max absolute gray residual ratio. These are contrast proxies,not detection rates.",
+  "gate": "All3bright cases049/026/041 retain>=.90 contrast AND each normal full-image max contrast reduces>=.10; else stop this fixed preprocessing recipe. Dark cases retained as secondary protection. No tuning.",
+  "budget": "10 real image forward pipelines plus one synthetic256x512 shape check;CPU only,300seconds maximum; no training."
+}

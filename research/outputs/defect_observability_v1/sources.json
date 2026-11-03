@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "task": "defect_observability_v1",
+  "as_of": "2026-10-29",
+  "purpose": "物理可观测性候选的来源与数据可行性审计；只读检索，不构成方法有效性或新颖性验收。",
+  "scope": {
+    "inspected": [
+      "原论文指定章节/摘要",
+      "M2AD 官方仓库递归文件树与五个文本文件",
+      "官方 Hugging Face 根目录页面与数据卡",
+      "GitHub issue #5"
+    ],
+    "not_performed": [
+      "下载或读取完整数据集、样本图像、测试 mask",
+      "训练、GPU forward、真实缺陷评测",
+      "独立复现文献结果",
+      "穷尽文献检索"
+    ],
+    "quotation_policy": "使用转述，无逐字引文。",
+    "status_meaning": "VERIFIED 表示来源确实支持该陈述，不表示作者结果被独立复现。UNVERIFIED 表示当前资料不足。"
+  },
+  "repository_pin": {
+    "repository": "https://github.com/hustCYQ/M2AD",
+    "commit": "a606aa0e1614f23dad70da26430dd66095192141",
+    "commit_date": "2026-04-05T05:07:47Z",
+    "git_tree_sha1": "c7b74c484490ca7c20e7aab5c911766096f30d16",
+    "inspected_tree_entry_count": 717,
+    "tree_truncated": false
+  },
+  "source_cache": {
+    "root": "/Users/kaigeliang/course/y3/cv/outputs/defect_observability_stage0_20261029_v1/source_cache",
+    "files": [
+      {
+        "path": "m2ad_source_text.json",
+        "sha256": "5dd6d14e39225f740a843fa3973793e2194042bb802fe3d9975b6b967df88760",
+        "contents": "五个已读取官方 UTF-8 源文件，包含 URL、Git blob SHA 与原文；无图像/标签数据"
+      },
+      {
+        "path": "m2ad_issue5_snapshot.json",
+        "sha256": "bb0b469d287eaf05f1f5fe5630f3c307a3a7dc6eded3034775d065587f58dc8a",
+        "contents": "外部 issue reporter 问题正文与更新时间快照；不等于作者确认"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "m2ad_paper_v1",
+      "title": "Visual Anomaly Detection under Complex View-Illumination Interplay: A Large-Scale Benchmark",
+      "source_type": "primary_paper",
+      "url": "https://arxiv.org/html/2505.10996v1",
+      "revision": "arXiv:2505.10996v1",
+      "first_public_date": "2025-05-16",
+      "content_sha256": null,
+      "hash_note": "通过 web 文本提取读取，未下载原始 PDF/HTML 字节，不编造文件哈希。",
+      "inspected_scope": [
+        "摘要/Introduction",
+        "Section 3.1 Data Collection and Construction",
+        "Section 3.2 protocol descriptions",
+        "Appendix A.2 Data Collection Details"
+      ],
+      "evidence": [
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "作者报告每件物体 12 视角×10 光照；转台每次 30°、重复精度 ±0.5°；装置含四个线性条形灯与一个同轴环形灯，单独或组合照明。"
+        },
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "拍摄相机为 iRAYPLE A3B00CG000，分辨率 3648×5472。正文将配置称为 calibrated，但已读采集章节没有列出可直接使用的数值光源方向/辐射强度/外参发布文件。"
+        },
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "Invariant 的 detectable 筛选来自人工标注与 Mask R-CNN/ResNeXt101 模型检查；三互斥子集交叉训练，按 IoU<0.3 或 confidence<0.5 排除，约保留 75% 异常图。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "VERIFIED",
+          "statement": "detectable 是基准构造中的人/模型筛选标记；不能直接当作校准过的物理可见性真值。此项是依据作者流程作出的证据解释。"
+        }
+      ]
+    },
+    {
+      "id": "m2ad_metadata",
+      "title": "data/gen_metadata/m2ad.py",
+      "source_type": "official_code",
+      "url": "https://github.com/hustCYQ/M2AD/blob/a606aa0e1614f23dad70da26430dd66095192141/data/gen_metadata/m2ad.py",
+      "revision": "a606aa0e1614f23dad70da26430dd66095192141",
+      "git_blob_sha1": "f256cb98aadd5b41286a00c64abcd891ca372c67",
+      "content_sha256": "b89633c4137530360eef59c09703dbe539b7c7e1f99f526f366b09bc981947ab",
+      "hash_scope": "exact UTF-8 content returned by GitHub connector; recomputed Git blob SHA-1 matches recursive tree",
+      "inspected_scope": [
+        "全文，重点 lines 33–85, 98–131"
+      ],
+      "evidence": [
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "mask_path/seg_path 用 image_path[:-8] 构造，view 从 [1:4] 取，illumination 从 [6:8] 取；代码契约按视角共享 mask 路径，不按光照建立独立 mask。未读取实际图像或 mask 验证其内容。"
+        },
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "异常物体的一帧 image_anomaly 由对应 mask 是否存在且非空决定；object_anomaly 与 image_anomaly 分开。不能将对象有缺陷解释为每一帧都有可见缺陷。"
+        },
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "detectable 从既有类别 JSON 查找；字段缺失返回 False，完全找不到对应图片时初始化 True 保留并打印提示。这是实现行为，不是新增标注证据。"
+        },
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "normal_ratio 默认0.6，seed42 对正常对象目录名打乱，前60%正常目录训练，其余正常与全部异常目录测试；目录级切分不能证明底层物理样件无复用。"
+        },
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "输出元数据包含 view/illumination 离散 ID、object_name、两级 anomaly 标签及 mask/seg 路径；此生成器未输出数值光源方向、强度、相机外参或法线真值。"
+        }
+      ]
+    },
+    {
+      "id": "m2ad_loader",
+      "title": "data/ad_dataset.py",
+      "source_type": "official_code",
+      "url": "https://github.com/hustCYQ/M2AD/blob/a606aa0e1614f23dad70da26430dd66095192141/data/ad_dataset.py",
+      "revision": "a606aa0e1614f23dad70da26430dd66095192141",
+      "git_blob_sha1": "d7a6e5abbe19e21aa86bff3a26184d5b740c1235",
+      "content_sha256": "ab3cbdfbbc06a4b8aceeb1279fe50651e0a34db075ef2eb6f708b5095ab5a99a",
+      "hash_scope": "exact UTF-8 content returned by GitHub connector; recomputed Git blob SHA-1 matches recursive tree",
+      "inspected_scope": [
+        "全文，重点 lines 43–50, 91–110"
+      ],
+      "evidence": [
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "M2AD-Synergy 保留测试元数据全部图像；M2AD-Invariant 过滤 detectable == False。"
+        },
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "返回 view/illumination 字符串 ID 与图像、mask、对象/图像级标签；未发现标定字段消费接口。"
+        }
+      ]
+    },
+    {
+      "id": "m2ad_fusion",
+      "title": "util/m2ad_utils.py",
+      "source_type": "official_code",
+      "url": "https://github.com/hustCYQ/M2AD/blob/a606aa0e1614f23dad70da26430dd66095192141/util/m2ad_utils.py",
+      "revision": "a606aa0e1614f23dad70da26430dd66095192141",
+      "git_blob_sha1": "33be8891bd7b35e80ccd18a437dc2740a77457bf",
+      "content_sha256": "e22c05165b65542d41f7f45828b0eb641614a0f84a7347ec9c1d17e1b855f009",
+      "hash_scope": "exact UTF-8 content returned by GitHub connector; recomputed Git blob SHA-1 matches recursive tree",
+      "inspected_scope": [
+        "全文，重点 lines 43–117"
+      ],
+      "evidence": [
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "同一物体/类别/视角跨光照做 mask 并集，并以均值或几何均值聚合分数/地图；对象级继续聚合全部对应行的分数。"
+        },
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "该融合实现未做基于数值相机/光照标定的三维投影。"
+        }
+      ]
+    },
+    {
+      "id": "m2ad_misc_data_readme",
+      "title": "data/README.md",
+      "source_type": "official_code",
+      "url": "https://github.com/hustCYQ/M2AD/blob/a606aa0e1614f23dad70da26430dd66095192141/data/README.md",
+      "revision": "a606aa0e1614f23dad70da26430dd66095192141",
+      "git_blob_sha1": "c9a209dd9c94cd2b8e81609b37de350c72d632b7",
+      "content_sha256": "20817254309c7f32f6ba62b047e7fe7e144b59166720858cec45e046f257ab8b",
+      "hash_scope": "exact UTF-8 content returned by GitHub connector; recomputed Git blob SHA-1 matches recursive tree",
+      "inspected_scope": [
+        "全文"
+      ],
+      "evidence": [
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "该文件是通用数据准备说明，主要描述其他异常检测数据集；不能从此文件推定 M2AD 提供完整标定。"
+        }
+      ]
+    },
+    {
+      "id": "m2ad_copied_download_doc",
+      "title": "docs/download.md",
+      "source_type": "official_code",
+      "url": "https://github.com/hustCYQ/M2AD/blob/a606aa0e1614f23dad70da26430dd66095192141/docs/download.md",
+      "revision": "a606aa0e1614f23dad70da26430dd66095192141",
+      "git_blob_sha1": "9519f1889239b37e44384a1207a12f133de4f43b",
+      "content_sha256": "a177aa01adb11b922b967ed13e1835872e49f5ea06dd21089b5d30c1c47f7ea1",
+      "hash_scope": "exact UTF-8 content returned by GitHub connector; recomputed Git blob SHA-1 matches recursive tree",
+      "inspected_scope": [
+        "全文，重点 lines 9–13 与数据格式段"
+      ],
+      "evidence": [
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "文件明确称 Eyecandies，链接 eyecan-ai/eyecandies；后续 normal/depth/pose/obj_params/focal-length 描述属于该模板中的 EyeCandies，不可归到 M2AD。"
+        }
+      ]
+    },
+    {
+      "id": "m2ad_hf_root",
+      "title": "ChengYuQi99/M2AD dataset repository",
+      "source_type": "official_dataset_listing",
+      "url": "https://huggingface.co/datasets/ChengYuQi99/M2AD/tree/main",
+      "revision": "页面观察到短 SHA 05abc5d；未通过 Hub API 独立确认完整 SHA",
+      "immutable_url": null,
+      "content_sha256": null,
+      "inspected_scope": [
+        "根目录文件清单页面",
+        "hub_repo_details 的数据卡/元数据摘要；未取 dataset_preview"
+      ],
+      "evidence": [
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "已读根目录列出十个类别 zip、jsons.zip、README、.gitattributes；未见根目录单独命名的光照/相机标定文件。未展开任何 zip。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "UNVERIFIED",
+          "statement": "压缩包内部是否包含额外标定、normal/depth 或物理样件身份表尚未核验；根目录和代码中未找到不等于这些数据不存在。"
+        }
+      ]
+    },
+    {
+      "id": "m2ad_issue5",
+      "title": "Clarification on physical specimen identities and subtype mapping",
+      "source_type": "external_issue_reporter",
+      "url": "https://github.com/hustCYQ/M2AD/issues/5",
+      "revision": {
+        "observed_at": "2026-10-29",
+        "updated_at": "2026-10-13T13:52:51Z",
+        "comments_observed": 0
+      },
+      "immutable_url": null,
+      "content_sha256": "bb0b469d287eaf05f1f5fe5630f3c307a3a7dc6eded3034775d065587f58dc8a",
+      "hash_scope": "规范化本地 issue 快照文件字节，不是 GitHub 页面字节",
+      "inspected_scope": [
+        "完整问题正文与 issue 列表返回的评论数"
+      ],
+      "evidence": [
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "外部 reporter 询问 Good 与 NG 是否可能来自相同物理样件的前后状态、目录与 subtype 的映射；观察时无评论。问题存在不证明样件实际复用。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "UNVERIFIED",
+          "statement": "物理样件独立性和 subtype ID 映射尚未由已读作者材料确认；不能根据目录编号自行推断。"
+        },
+        {
+          "label": "CODE_OBSERVATION",
+          "status": "VERIFIED",
+          "statement": "reporter 引用 HF revision 05abc5d03167354a7ef98541236b5c0bd00abadf 及目录计数差异；本轮未下载 jsons.zip 独立复核该计数或完整 revision。"
+        }
+      ]
+    },
+    {
+      "id": "lipids_v1",
+      "title": "LIPIDS: Learning-based Illumination Planning In Discretized (Light) Space for Photometric Stereo",
+      "source_type": "primary_paper",
+      "url": "https://arxiv.org/html/2409.02716v1",
+      "proceedings_url": "https://openaccess.thecvf.com/content/WACV2025/html/Tiwari_LIPIDS_Learning-Based_Illumination_Planning_in_Discretized_Light_Space_for_Photometric_WACV_2025_paper.html",
+      "revision": "arXiv:2409.02716v1; corresponding WACV2025 paper",
+      "first_public_date": "2024-09-01",
+      "content_sha256": null,
+      "inspected_scope": [
+        "全文 HTML 文本，重点 Section 2, Sections 3.1–3.5/Eqs 1–5；未做论文结果复现"
+      ],
+      "evidence": [
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "在离散光照空间训练 light sampling network，选择固定预算的光照集合以降低 normal regression loss；训练使用光照方向和 GT normals，学习可迁移的固定配置。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "VERIFIED",
+          "statement": "光照选择本身和以重建误差选择光照已有明确先例。将相同目标改名为 defect observability 不建立新颖性；需和 normal-reconstruction/experimental-design 对照区分。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "UNVERIFIED",
+          "statement": "M2AD 上精确复现 LIPIDS 的输入条件目前未满足核验；若只在合成光照几何上实现重建目标，应标注 LIPIDS-style objective，不能称原方法复现。"
+        }
+      ]
+    },
+    {
+      "id": "gruna_beyerer_2011",
+      "title": "Acquisition and Evaluation of Illumination Series for Unsupervised Defect Detection",
+      "authors": [
+        "Robin Gruna",
+        "Jürgen Beyerer"
+      ],
+      "source_type": "primary_paper_institutional_repository",
+      "url": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/4f42cc16-055c-40da-ad5f-729a1dd9f9c7/content",
+      "revision": "2011 institutional bitstream UUID 4f42cc16-055c-40da-ad5f-729a1dd9f9c7",
+      "first_public_date": "2011",
+      "content_sha256": null,
+      "inspected_scope": [
+        "PDF 文本全文；重点 Section III Eq 5, Section IV Eqs 6–9；本轮后续重开超时，先前成功读取保留；未下载 PDF 文件"
+      ],
+      "evidence": [
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "用光照序列的反射向量做 RX/Mahalanobis 无监督缺陷检测；基于熵相关系数 ECC（归一化互信息）建立图像相似度，谱聚类并挑选簇代表以减少冗余光照。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "VERIFIED",
+          "statement": "无标签光照选择并非新贡献。该文在输入照明序列上选择，不能自动改称只用独立正常训练样件。normal-fit-only 版本须明确是我们的协议适配。"
+        }
+      ]
+    },
+    {
+      "id": "piad_cvpr2025",
+      "title": "PIAD: Pose and Illumination agnostic Anomaly Detection",
+      "source_type": "primary_paper",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Yang_PIAD_Pose_and_Illumination_agnostic_Anomaly_Detection_CVPR_2025_paper.html",
+      "pdf_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Yang_PIAD_Pose_and_Illumination_agnostic_Anomaly_Detection_CVPR_2025_paper.pdf",
+      "project_url": "https://kaichen-yang.github.io/piad/",
+      "revision": "CVPR2025 pp.4734–4743",
+      "first_public_date": null,
+      "content_sha256": null,
+      "inspected_scope": [
+        "CVF 摘要与论文第一页/Introduction 提取文本；官方项目页；直接 open PDF/HTML 返回403，搜索返回的主来源文本可读；不称全文审读"
+      ],
+      "evidence": [
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "研究训练与查询姿态/光照不一致的异常检测，基线在 reflectance 与 RGB 域联合工作；包含合成与真实数据。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "VERIFIED",
+          "statement": "改变光照条件和分离材质/照明的异常检测问题已有先例。该已读证据不建立主动选择新光照的优先权，也不支持宣称我们的方向首次解决光照变化。"
+        }
+      ]
+    },
+    {
+      "id": "pico_arxiv_v1",
+      "title": "PiCo: Active Manifold Canonicalization for Robust Robotic Visual Anomaly Detection",
+      "source_type": "primary_preprint",
+      "url": "https://arxiv.org/abs/2603.23122v1",
+      "revision": "arXiv:2603.23122v1",
+      "first_public_date": "2026-03-24",
+      "content_sha256": null,
+      "inspected_scope": [
+        "摘要与提交历史；不是全文/代码审计"
+      ],
+      "evidence": [
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "摘要提出机器人重定向物体的 Active Physical Canonicalization 与神经潜空间规范化，并报告 M2AD 与闭环实验。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "VERIFIED",
+          "statement": "主动物理动作辅助异常检测已有先例；仅据摘要无法判断其具体动作目标、校准需求或与候选 Fisher 目标的等价性。"
+        }
+      ]
+    },
+    {
+      "id": "activeinspect_2026",
+      "title": "ActiveInspect: GRPO-Optimized Multi-Sensor Evidence Selection for Industrial Defect Detection",
+      "source_type": "primary_journal_article",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13468834/",
+      "doi_url": "https://doi.org/10.3390/s26154932",
+      "revision": "Sensors 2026;26(15):4932; published 2026-08-04",
+      "first_public_date": "2026-08-04",
+      "content_sha256": null,
+      "inspected_scope": [
+        "摘要、Introduction、Related Work/positioning；未做数据/代码或结果复现"
+      ],
+      "evidence": [
+        {
+          "label": "AUTHOR_RESULT",
+          "status": "VERIFIED",
+          "statement": "在预先采集的多视角/多模态观察池里，以预算约束的序贯策略选择观察、zoom、正常参考和停止；训练使用 PA-SFT 与 GRPO。"
+        },
+        {
+          "label": "OUR_HYPOTHESIS",
+          "status": "VERIFIED",
+          "statement": "预算下的异常检测主动证据选择也不是空白。预采集观察池选择与真正在线物理采集须区分；未独立验证其性能或训练数据边界。"
+        }
+      ]
+    }
+  ],
+  "audit_conclusions": [
+    {
+      "label": "OUR_HYPOTHESIS",
+      "status": "UNVERIFIED",
+      "statement": "M2AD 可作为离散 view/light 观察选择的候选基准；当前材料不足以确认其能支持经数值标定的物理可观测性实验。"
+    },
+    {
+      "label": "OUR_HYPOTHESIS",
+      "status": "VERIFIED",
+      "statement": "需要新颖性排除检验：比较 nuisance-profiled defect criterion 与经典 Fisher/Schur-complement normal estimation design。若只是代数等价，不能将其作为独立新方法；具体数值和结论由本轮父任务 Stage0 回执提供。"
+    },
+    {
+      "label": "OUR_HYPOTHESIS",
+      "status": "VERIFIED",
+      "statement": "已找到文献足以排除『首次主动异常检测』『首次选光』『首次无标签选光』『首次考虑光照变化』等宽泛主张；未穷尽检索不能用来证明剩余机制新颖。"
+    }
+  ],
+  "stage0_baseline_requirements": [
+    {
+      "baseline": "random and uniform/angularly separated light subsets",
+      "reason": "预算相同的基础几何对照。"
+    },
+    {
+      "baseline": "classical normal-estimation information design with albedo nuisance profiled out",
+      "reason": "检查 Fisher/Schur complement 的等价或差异，是本候选的新颖性必要对照。"
+    },
+    {
+      "baseline": "normal reconstruction objective",
+      "reason": "LIPIDS 直接相关；若未复现原网络，标注为目标级对照。"
+    },
+    {
+      "baseline": "illumination redundancy/diversity selector (ECC spectral clustering)",
+      "reason": "Gruna/Beyerer2011先例；若只用正常训练物体聚合，写明 protocol adaptation。"
+    },
+    {
+      "baseline": "same exposure/photon and acquisition budget",
+      "reason": "新光照的收益不能由更长曝光或更多离线采集开销解释；离线正常光照 sweep 成本单列。"
+    }
+  ],
+  "unresolved_before_physical_data_use": [
+    "数值光源方向/位置、相对强度及相机 radiometric response 是否公开，坐标系如何定义。",
+    "内外参与相机/物体对应关系、深度/表面法线真值或可独立校验的几何参考是否可用。",
+    "物理样件 across Good/NG/splits 的身份及复用映射，不能靠目录 suffix 判断。",
+    "每光照真实可见性没有由共享视角 mask 自动给出；detectable 筛选不能冒充物理真值。",
+    "任何未来实测须先固定方法与分组，再处理真实缺陷；本轮没有读取测试标签。"
+  ]
+}

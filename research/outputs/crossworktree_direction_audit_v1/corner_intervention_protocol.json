@@ -1,0 +1,27 @@
+{
+  "status": "FROZEN_BEFORE_INTERVENTION",
+  "base_protocol_sha256": "6b7523716483272f896eb35919c13d69a31b1d1864d180aac59ea40ea63cc353",
+  "encoding_receipt_sha256": "126492d24b3519fc9e1e0e29fb8201c4c54ab9c2b73135cac177f364a03370ca",
+  "old_probe_result_sha256": "386363f10baa4d6f6660de26edf40cfea2590deeaeb427fe6bafddefa06d2bef",
+  "target": "Original same-class supervised global DINO probe, not AnomalyDINO detector",
+  "cohort": "All 1202 development images, original five folds",
+  "donor": "For each query and each label0/1, choose same-category different-fold donor minimizing SHA256(corner-donor17|query|candidate). No score or GT selection.",
+  "intervention": "Resize query and donor RGB448 bilinear separately, replace only four16x16 corner squares with donor pixels. Rest exact unchanged. Two donors per query; same-label donor is seam/control, opposite-label donor is contrast.",
+  "head": "Refit exact archived global head using original cached features: normalize each token float64 then float32, global float64 mean and unit normalization; per-category originalfold ridge lambda .01, target .5*image_label, train-only standardization. Require original1202score parity<=1e-7. No training on interventions.",
+  "summaries": "Each category and querylabel: median(score_anomaly_donor-score_normal_donor)/original category OOF score std; fraction positive; median abs shifts original for both conditions; AUC by condition; no pvalues treating reused donors as independent.",
+  "gate": "Follow up only if signed median donor-label effect >=.05 original-score std in BOTH query-label groups in >=3 categories; diagnostic reliance only, no method GO. Failure stops exact tiny-corner mechanism, not all background causality.",
+  "budget": {
+    "intervention_forwards": 2404,
+    "parity_forwards": 12,
+    "max_seconds": 600,
+    "max_allocated_bytes": 2147483648,
+    "max_output_bytes": 50000000
+  },
+  "limits": [
+    "Uses donor labels and supervised head, diagnostic only; not deployable normal-only method.",
+    "Hard-paste seams can contribute; same-label donor control is included but cannot eliminate all edit artifacts.",
+    "Only four corners, not entire background.",
+    "All exposed development, source groups unverified.",
+    "No detection threshold calibration or pixel localization claim."
+  ]
+}

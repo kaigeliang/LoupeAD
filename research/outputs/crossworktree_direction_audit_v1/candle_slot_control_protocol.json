@@ -1,0 +1,11 @@
+{
+  "status": "FROZEN_BEFORE_RUN",
+  "source_sha256": "188b86c96f4767fa8fd6f8040210ebdbf914f045a48466fd460bfa05d2570626",
+  "scope": "Same 100 historical candle normal RGB; no anomalies or masks",
+  "geometry": "Exactly historical extraction: short edge448 bicubic, L>100 scipy connected components area>=1%, exactly4, top/bottom then left/right, bbox32x32 bicubic RGB float64/255",
+  "control": "Each ordered slot pair a!=b: within f[i,a] vs f[i,b], versus all99 other images f[j,b]. Average 12 pairs then image. No pair selection.",
+  "qualification": "All source hashes and 200 historical per-image statistics must agree to absolute1e-12; all100 images have4 components",
+  "gate": "Matched cross-slot mean MSE at least10% above within (reduction relative cross >=0.10), and within smaller in at least70 of100 sources",
+  "budget": "CPU only;100 RGB; no encoder, parameter search or GT",
+  "interpretation": "Descriptive normal-side utility only, no causal nuisance isolation, detection benefit or novelty. Historical exposed development data."
+}

@@ -1,0 +1,656 @@
+{
+  "schema": "paired_response_normal_v1_closeout",
+  "utc": "2026-10-30T05:44:10.348875+00:00",
+  "status": "COMPLETE_FIXED_CANDIDATE_STOPPED",
+  "decision": "NO_ADDED_VALUE_ON_NORMAL_PROXY",
+  "frozen_source_commit": "96950e0ccd0d5845e61a9355dc56c016d0af3898",
+  "protocol_sha256": "becf895a6a854ae9707a0b92f200af51356c8571f4dde1b61696651dcb8c1bc6",
+  "dataset": {
+    "source_images": 48,
+    "normal_fit_images": 24,
+    "normal_screen_images": 24,
+    "classes": 6,
+    "images_per_class_per_role": 4,
+    "extra_normal_diagnostic_budget": 48,
+    "scope": "Normal known-source correspondence proxy, not AD evaluation or a formal K-shot detector.",
+    "anomaly_images_read": 0,
+    "masks_read": 0,
+    "prior_exposure": "Previously exposed normal train; source-disjoint only within this fit/screen experiment."
+  },
+  "actual_execution": {
+    "producer_forwards": 864,
+    "auditor_forwards": 864,
+    "total_forwards": 1728,
+    "producer_seconds": 40.897444066009484,
+    "auditor_seconds": 30.24468068301212,
+    "producer_peak_allocated_bytes": 117189120,
+    "auditor_peak_allocated_bytes": 117189120,
+    "shared": true,
+    "encoder_training_updates": 0,
+    "normal_correspondence_logistic_heads_fitted": 3,
+    "anomaly_threshold_fits": 0
+  },
+  "engineering": {
+    "all_view_rgb_geometry_reconstruction_exact": true,
+    "maximum_feature_error": 0.0,
+    "maximum_algebra_error": 1.3322676295501878e-15,
+    "score_and_scaler_independent_reconstruction_max_error": 3.552713678800501e-15,
+    "table_review": "claim_review.json; independent source with exact Fraction and multinomial bootstrap calculation; same AI, not human validation."
+  },
+  "findings": {
+    "screen_macro": {
+      "static": 0.9513888888888888,
+      "multiview": 0.953125,
+      "norm_gap": 0.75,
+      "query_norm": 0.5,
+      "reference_norm": 0.5,
+      "S": 0.8767361111111112,
+      "S_reconstructed": 0.8767361111111112,
+      "Bthin": 0.967013888888889,
+      "P": 0.96875,
+      "Bfull": 0.9635416666666666
+    },
+    "primary_deltas": {
+      "Bthin": {
+        "macro": 0.001736111111111111,
+        "per_class": {
+          "candle": 0.0,
+          "capsules": 0.0,
+          "cashew": 0.010416666666666666,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": 0.0
+        },
+        "per_image": {
+          "candle/Data/Images/Normal/0253.JPG": 0.0,
+          "candle/Data/Images/Normal/0361.JPG": 0.0,
+          "candle/Data/Images/Normal/0583.JPG": 0.0,
+          "candle/Data/Images/Normal/0931.JPG": 0.0,
+          "capsules/Data/Images/Normal/349.JPG": 0.0,
+          "capsules/Data/Images/Normal/065.JPG": 0.0,
+          "capsules/Data/Images/Normal/502.JPG": 0.0,
+          "capsules/Data/Images/Normal/119.JPG": 0.0,
+          "cashew/Data/Images/Normal/186.JPG": 0.041666666666666664,
+          "cashew/Data/Images/Normal/140.JPG": 0.0,
+          "cashew/Data/Images/Normal/274.JPG": 0.0,
+          "cashew/Data/Images/Normal/218.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+          "fryum/Data/Images/Normal/463.JPG": 0.0,
+          "fryum/Data/Images/Normal/225.JPG": 0.0,
+          "fryum/Data/Images/Normal/491.JPG": 0.0,
+          "fryum/Data/Images/Normal/088.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/457.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+        },
+        "source_images": 24,
+        "comparisons": 576,
+        "ci95": [
+          0.0,
+          0.005208333333333333
+        ],
+        "resamples": 46656
+      },
+      "Bfull": {
+        "macro": 0.005208333333333333,
+        "per_class": {
+          "candle": 0.020833333333333332,
+          "capsules": 0.0,
+          "cashew": 0.010416666666666666,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": 0.0
+        },
+        "per_image": {
+          "candle/Data/Images/Normal/0253.JPG": 0.041666666666666664,
+          "candle/Data/Images/Normal/0361.JPG": 0.0,
+          "candle/Data/Images/Normal/0583.JPG": 0.041666666666666664,
+          "candle/Data/Images/Normal/0931.JPG": 0.0,
+          "capsules/Data/Images/Normal/349.JPG": 0.0,
+          "capsules/Data/Images/Normal/065.JPG": 0.0,
+          "capsules/Data/Images/Normal/502.JPG": 0.0,
+          "capsules/Data/Images/Normal/119.JPG": 0.0,
+          "cashew/Data/Images/Normal/186.JPG": 0.041666666666666664,
+          "cashew/Data/Images/Normal/140.JPG": 0.0,
+          "cashew/Data/Images/Normal/274.JPG": 0.0,
+          "cashew/Data/Images/Normal/218.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+          "fryum/Data/Images/Normal/463.JPG": 0.0,
+          "fryum/Data/Images/Normal/225.JPG": 0.0,
+          "fryum/Data/Images/Normal/491.JPG": 0.0,
+          "fryum/Data/Images/Normal/088.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/457.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+        },
+        "source_images": 24,
+        "comparisons": 576,
+        "ci95": [
+          0.0,
+          0.012152777777777776
+        ],
+        "resamples": 46656
+      },
+      "multiview": {
+        "macro": 0.015625,
+        "per_class": {
+          "candle": 0.0,
+          "capsules": 0.020833333333333332,
+          "cashew": 0.020833333333333332,
+          "chewinggum": 0.010416666666666666,
+          "fryum": 0.010416666666666666,
+          "pipe_fryum": 0.03125
+        },
+        "per_image": {
+          "candle/Data/Images/Normal/0253.JPG": -0.041666666666666664,
+          "candle/Data/Images/Normal/0361.JPG": 0.0,
+          "candle/Data/Images/Normal/0583.JPG": 0.041666666666666664,
+          "candle/Data/Images/Normal/0931.JPG": 0.0,
+          "capsules/Data/Images/Normal/349.JPG": 0.0,
+          "capsules/Data/Images/Normal/065.JPG": 0.08333333333333333,
+          "capsules/Data/Images/Normal/502.JPG": 0.0,
+          "capsules/Data/Images/Normal/119.JPG": 0.0,
+          "cashew/Data/Images/Normal/186.JPG": 0.08333333333333333,
+          "cashew/Data/Images/Normal/140.JPG": 0.0,
+          "cashew/Data/Images/Normal/274.JPG": 0.0,
+          "cashew/Data/Images/Normal/218.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/002.JPG": 0.08333333333333333,
+          "chewinggum/Data/Images/Normal/477.JPG": -0.041666666666666664,
+          "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+          "fryum/Data/Images/Normal/463.JPG": 0.0,
+          "fryum/Data/Images/Normal/225.JPG": 0.0,
+          "fryum/Data/Images/Normal/491.JPG": 0.041666666666666664,
+          "fryum/Data/Images/Normal/088.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/457.JPG": 0.041666666666666664,
+          "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/343.JPG": 0.08333333333333333
+        },
+        "source_images": 24,
+        "comparisons": 576,
+        "ci95": [
+          0.006944444444444444,
+          0.024305555555555552
+        ],
+        "resamples": 46656
+      }
+    },
+    "per_probe_deltas": {
+      "contrast": {
+        "Bthin": {
+          "macro": 0.0,
+          "per_class": {
+            "candle": 0.0,
+            "capsules": 0.0,
+            "cashew": 0.0,
+            "chewinggum": 0.0,
+            "fryum": 0.0,
+            "pipe_fryum": 0.0
+          },
+          "per_image": {
+            "candle/Data/Images/Normal/0253.JPG": 0.0,
+            "candle/Data/Images/Normal/0361.JPG": 0.0,
+            "candle/Data/Images/Normal/0583.JPG": 0.0,
+            "candle/Data/Images/Normal/0931.JPG": 0.0,
+            "capsules/Data/Images/Normal/349.JPG": 0.0,
+            "capsules/Data/Images/Normal/065.JPG": 0.0,
+            "capsules/Data/Images/Normal/502.JPG": 0.0,
+            "capsules/Data/Images/Normal/119.JPG": 0.0,
+            "cashew/Data/Images/Normal/186.JPG": 0.0,
+            "cashew/Data/Images/Normal/140.JPG": 0.0,
+            "cashew/Data/Images/Normal/274.JPG": 0.0,
+            "cashew/Data/Images/Normal/218.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+            "fryum/Data/Images/Normal/463.JPG": 0.0,
+            "fryum/Data/Images/Normal/225.JPG": 0.0,
+            "fryum/Data/Images/Normal/491.JPG": 0.0,
+            "fryum/Data/Images/Normal/088.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/457.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+          },
+          "source_images": 24,
+          "comparisons": 288,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "resamples": 46656
+        },
+        "Bfull": {
+          "macro": 0.010416666666666666,
+          "per_class": {
+            "candle": 0.041666666666666664,
+            "capsules": 0.0,
+            "cashew": 0.0,
+            "chewinggum": 0.0,
+            "fryum": 0.0,
+            "pipe_fryum": 0.020833333333333332
+          },
+          "per_image": {
+            "candle/Data/Images/Normal/0253.JPG": 0.08333333333333333,
+            "candle/Data/Images/Normal/0361.JPG": 0.0,
+            "candle/Data/Images/Normal/0583.JPG": 0.08333333333333333,
+            "candle/Data/Images/Normal/0931.JPG": 0.0,
+            "capsules/Data/Images/Normal/349.JPG": 0.0,
+            "capsules/Data/Images/Normal/065.JPG": 0.0,
+            "capsules/Data/Images/Normal/502.JPG": 0.0,
+            "capsules/Data/Images/Normal/119.JPG": 0.0,
+            "cashew/Data/Images/Normal/186.JPG": 0.0,
+            "cashew/Data/Images/Normal/140.JPG": 0.0,
+            "cashew/Data/Images/Normal/274.JPG": 0.0,
+            "cashew/Data/Images/Normal/218.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+            "fryum/Data/Images/Normal/463.JPG": 0.0,
+            "fryum/Data/Images/Normal/225.JPG": 0.0,
+            "fryum/Data/Images/Normal/491.JPG": 0.0,
+            "fryum/Data/Images/Normal/088.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/457.JPG": 0.08333333333333333,
+            "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+          },
+          "source_images": 24,
+          "comparisons": 288,
+          "ci95": [
+            0.0,
+            0.024305555555555552
+          ],
+          "resamples": 46656
+        },
+        "multiview": {
+          "macro": 0.024305555555555552,
+          "per_class": {
+            "candle": 0.020833333333333332,
+            "capsules": 0.020833333333333332,
+            "cashew": 0.020833333333333332,
+            "chewinggum": 0.041666666666666664,
+            "fryum": 0.020833333333333332,
+            "pipe_fryum": 0.020833333333333332
+          },
+          "per_image": {
+            "candle/Data/Images/Normal/0253.JPG": 0.0,
+            "candle/Data/Images/Normal/0361.JPG": 0.0,
+            "candle/Data/Images/Normal/0583.JPG": 0.08333333333333333,
+            "candle/Data/Images/Normal/0931.JPG": 0.0,
+            "capsules/Data/Images/Normal/349.JPG": 0.0,
+            "capsules/Data/Images/Normal/065.JPG": 0.08333333333333333,
+            "capsules/Data/Images/Normal/502.JPG": 0.0,
+            "capsules/Data/Images/Normal/119.JPG": 0.0,
+            "cashew/Data/Images/Normal/186.JPG": 0.08333333333333333,
+            "cashew/Data/Images/Normal/140.JPG": 0.0,
+            "cashew/Data/Images/Normal/274.JPG": 0.0,
+            "cashew/Data/Images/Normal/218.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/002.JPG": 0.16666666666666666,
+            "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+            "fryum/Data/Images/Normal/463.JPG": 0.0,
+            "fryum/Data/Images/Normal/225.JPG": 0.0,
+            "fryum/Data/Images/Normal/491.JPG": 0.08333333333333333,
+            "fryum/Data/Images/Normal/088.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/457.JPG": 0.08333333333333333,
+            "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+          },
+          "source_images": 24,
+          "comparisons": 288,
+          "ci95": [
+            0.020833333333333332,
+            0.03125
+          ],
+          "resamples": 46656
+        }
+      },
+      "rotate": {
+        "Bthin": {
+          "macro": 0.003472222222222222,
+          "per_class": {
+            "candle": 0.0,
+            "capsules": 0.0,
+            "cashew": 0.020833333333333332,
+            "chewinggum": 0.0,
+            "fryum": 0.0,
+            "pipe_fryum": 0.0
+          },
+          "per_image": {
+            "candle/Data/Images/Normal/0253.JPG": 0.0,
+            "candle/Data/Images/Normal/0361.JPG": 0.0,
+            "candle/Data/Images/Normal/0583.JPG": 0.0,
+            "candle/Data/Images/Normal/0931.JPG": 0.0,
+            "capsules/Data/Images/Normal/349.JPG": 0.0,
+            "capsules/Data/Images/Normal/065.JPG": 0.0,
+            "capsules/Data/Images/Normal/502.JPG": 0.0,
+            "capsules/Data/Images/Normal/119.JPG": 0.0,
+            "cashew/Data/Images/Normal/186.JPG": 0.08333333333333333,
+            "cashew/Data/Images/Normal/140.JPG": 0.0,
+            "cashew/Data/Images/Normal/274.JPG": 0.0,
+            "cashew/Data/Images/Normal/218.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+            "fryum/Data/Images/Normal/463.JPG": 0.0,
+            "fryum/Data/Images/Normal/225.JPG": 0.0,
+            "fryum/Data/Images/Normal/491.JPG": 0.0,
+            "fryum/Data/Images/Normal/088.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/457.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+          },
+          "source_images": 24,
+          "comparisons": 288,
+          "ci95": [
+            0.0,
+            0.010416666666666666
+          ],
+          "resamples": 46656
+        },
+        "Bfull": {
+          "macro": 0.0,
+          "per_class": {
+            "candle": 0.0,
+            "capsules": 0.0,
+            "cashew": 0.020833333333333332,
+            "chewinggum": 0.0,
+            "fryum": 0.0,
+            "pipe_fryum": -0.020833333333333332
+          },
+          "per_image": {
+            "candle/Data/Images/Normal/0253.JPG": 0.0,
+            "candle/Data/Images/Normal/0361.JPG": 0.0,
+            "candle/Data/Images/Normal/0583.JPG": 0.0,
+            "candle/Data/Images/Normal/0931.JPG": 0.0,
+            "capsules/Data/Images/Normal/349.JPG": 0.0,
+            "capsules/Data/Images/Normal/065.JPG": 0.0,
+            "capsules/Data/Images/Normal/502.JPG": 0.0,
+            "capsules/Data/Images/Normal/119.JPG": 0.0,
+            "cashew/Data/Images/Normal/186.JPG": 0.08333333333333333,
+            "cashew/Data/Images/Normal/140.JPG": 0.0,
+            "cashew/Data/Images/Normal/274.JPG": 0.0,
+            "cashew/Data/Images/Normal/218.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+            "fryum/Data/Images/Normal/463.JPG": 0.0,
+            "fryum/Data/Images/Normal/225.JPG": 0.0,
+            "fryum/Data/Images/Normal/491.JPG": 0.0,
+            "fryum/Data/Images/Normal/088.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/457.JPG": -0.08333333333333333,
+            "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+          },
+          "source_images": 24,
+          "comparisons": 288,
+          "ci95": [
+            -0.010416666666666666,
+            0.010416666666666666
+          ],
+          "resamples": 46656
+        },
+        "multiview": {
+          "macro": 0.006944444444444444,
+          "per_class": {
+            "candle": -0.020833333333333332,
+            "capsules": 0.020833333333333332,
+            "cashew": 0.020833333333333332,
+            "chewinggum": -0.020833333333333332,
+            "fryum": 0.0,
+            "pipe_fryum": 0.041666666666666664
+          },
+          "per_image": {
+            "candle/Data/Images/Normal/0253.JPG": -0.08333333333333333,
+            "candle/Data/Images/Normal/0361.JPG": 0.0,
+            "candle/Data/Images/Normal/0583.JPG": 0.0,
+            "candle/Data/Images/Normal/0931.JPG": 0.0,
+            "capsules/Data/Images/Normal/349.JPG": 0.0,
+            "capsules/Data/Images/Normal/065.JPG": 0.08333333333333333,
+            "capsules/Data/Images/Normal/502.JPG": 0.0,
+            "capsules/Data/Images/Normal/119.JPG": 0.0,
+            "cashew/Data/Images/Normal/186.JPG": 0.08333333333333333,
+            "cashew/Data/Images/Normal/140.JPG": 0.0,
+            "cashew/Data/Images/Normal/274.JPG": 0.0,
+            "cashew/Data/Images/Normal/218.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+            "chewinggum/Data/Images/Normal/477.JPG": -0.08333333333333333,
+            "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+            "fryum/Data/Images/Normal/463.JPG": 0.0,
+            "fryum/Data/Images/Normal/225.JPG": 0.0,
+            "fryum/Data/Images/Normal/491.JPG": 0.0,
+            "fryum/Data/Images/Normal/088.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/457.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+            "pipe_fryum/Data/Images/Normal/343.JPG": 0.16666666666666666
+          },
+          "source_images": 24,
+          "comparisons": 288,
+          "ci95": [
+            -0.010416666666666666,
+            0.024305555555555556
+          ],
+          "resamples": 46656
+        }
+      }
+    },
+    "matched_deltas": {
+      "Bthin": {
+        "macro": 0.0,
+        "per_class": {
+          "candle": 0.0,
+          "capsules": 0.0,
+          "cashew": 0.0,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": 0.0
+        },
+        "per_image": {
+          "candle/Data/Images/Normal/0253.JPG": 0.0,
+          "candle/Data/Images/Normal/0361.JPG": 0.0,
+          "candle/Data/Images/Normal/0583.JPG": 0.0,
+          "candle/Data/Images/Normal/0931.JPG": 0.0,
+          "capsules/Data/Images/Normal/119.JPG": 0.0,
+          "cashew/Data/Images/Normal/186.JPG": 0.0,
+          "cashew/Data/Images/Normal/274.JPG": 0.0,
+          "cashew/Data/Images/Normal/218.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+          "fryum/Data/Images/Normal/463.JPG": 0.0,
+          "fryum/Data/Images/Normal/225.JPG": 0.0,
+          "fryum/Data/Images/Normal/491.JPG": 0.0,
+          "fryum/Data/Images/Normal/088.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/457.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+        },
+        "source_images": 20,
+        "comparisons": 82,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "resamples": 46656
+      },
+      "Bfull": {
+        "macro": 0.008333333333333333,
+        "per_class": {
+          "candle": 0.0,
+          "capsules": 0.0,
+          "cashew": 0.0,
+          "chewinggum": 0.0,
+          "fryum": 0.0,
+          "pipe_fryum": 0.05
+        },
+        "per_image": {
+          "candle/Data/Images/Normal/0253.JPG": 0.0,
+          "candle/Data/Images/Normal/0361.JPG": 0.0,
+          "candle/Data/Images/Normal/0583.JPG": 0.0,
+          "candle/Data/Images/Normal/0931.JPG": 0.0,
+          "capsules/Data/Images/Normal/119.JPG": 0.0,
+          "cashew/Data/Images/Normal/186.JPG": 0.0,
+          "cashew/Data/Images/Normal/274.JPG": 0.0,
+          "cashew/Data/Images/Normal/218.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/002.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/477.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+          "fryum/Data/Images/Normal/463.JPG": 0.0,
+          "fryum/Data/Images/Normal/225.JPG": 0.0,
+          "fryum/Data/Images/Normal/491.JPG": 0.0,
+          "fryum/Data/Images/Normal/088.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/457.JPG": 0.2,
+          "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+        },
+        "source_images": 20,
+        "comparisons": 82,
+        "ci95": [
+          0.0,
+          0.025000000000000005
+        ],
+        "resamples": 46656
+      },
+      "multiview": {
+        "macro": 0.01726190476190476,
+        "per_class": {
+          "candle": -0.03571428571428571,
+          "capsules": 0.0,
+          "cashew": 0.0,
+          "chewinggum": 0.047619047619047616,
+          "fryum": 0.041666666666666664,
+          "pipe_fryum": 0.05
+        },
+        "per_image": {
+          "candle/Data/Images/Normal/0253.JPG": -0.14285714285714285,
+          "candle/Data/Images/Normal/0361.JPG": 0.0,
+          "candle/Data/Images/Normal/0583.JPG": 0.0,
+          "candle/Data/Images/Normal/0931.JPG": 0.0,
+          "capsules/Data/Images/Normal/119.JPG": 0.0,
+          "cashew/Data/Images/Normal/186.JPG": 0.0,
+          "cashew/Data/Images/Normal/274.JPG": 0.0,
+          "cashew/Data/Images/Normal/218.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/364.JPG": 0.0,
+          "chewinggum/Data/Images/Normal/002.JPG": 0.3333333333333333,
+          "chewinggum/Data/Images/Normal/477.JPG": -0.14285714285714285,
+          "chewinggum/Data/Images/Normal/230.JPG": 0.0,
+          "fryum/Data/Images/Normal/463.JPG": 0.0,
+          "fryum/Data/Images/Normal/225.JPG": 0.0,
+          "fryum/Data/Images/Normal/491.JPG": 0.16666666666666666,
+          "fryum/Data/Images/Normal/088.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/457.JPG": 0.2,
+          "pipe_fryum/Data/Images/Normal/199.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/205.JPG": 0.0,
+          "pipe_fryum/Data/Images/Normal/343.JPG": 0.0
+        },
+        "source_images": 20,
+        "comparisons": 82,
+        "ci95": [
+          -0.009523809523809523,
+          0.039880952380952385
+        ],
+        "resamples": 46656
+      }
+    },
+    "matched_screen_images": 20,
+    "matched_screen_comparisons": 82,
+    "matched_screen_classes": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "pipe_fryum"
+    ],
+    "gates": {
+      "static_perfect": false,
+      "comparable_support": true,
+      "full_gain_and_ci": false,
+      "both_probe_gain": false,
+      "matched_positive_gain": false
+    },
+    "P_vs_Bthin_changed_comparisons": {
+      "improved": 1,
+      "worse": 0,
+      "unchanged": 575,
+      "source_image": "cashew/Data/Images/Normal/186.JPG"
+    },
+    "interpretation": "Stop this frozen paired-response candidate. Adequate comparable support and nonzero headroom were observed, but the prescribed joint added-value conditions failed. No universal statement about all paired methods.",
+    "cvpr_status": "NOT_ESTABLISHED"
+  },
+  "fallback": {
+    "candidate": "Within-entity real defect effect versus acquisition nuisance",
+    "audit_receipt": "fallback_screening.json",
+    "datasets_screened": 4,
+    "verified_eligible_datasets": 0,
+    "status": "NO_ELIGIBLE_DATA_VERIFIED_NOT_PROOF_OF_ABSENCE",
+    "new_experiment_run": false,
+    "required_change": "Verified paired entity/state/nuisance/sham-repeat evidence; no invented correspondence or GT-based image pasting.",
+    "report_fit": "Potential Part3 supplement only; retain required VisA and few-normal image/pixel evaluation."
+  },
+  "retention": {
+    "server_run": "/data/disk1/home/kgliang033/runs/paired_response_normal_v1_20261030",
+    "raw_feature_npz_files": 48,
+    "raw_npz_hashes_verified": true,
+    "initial_preflight_path_failure_preserved": true,
+    "prior_frozen_sources_outputs_failures": "Untouched",
+    "remote_temporary_duplicates_removed": 4,
+    "local_temporary_duplicates_removed": 1,
+    "remote_tmp_removed": true,
+    "local_tmp_removed": true
+  },
+  "protected": {
+    "report_and_writing_diff_from_start": "EMPTY",
+    "report_updated": false,
+    "overleaf_updated": false,
+    "submission_made": false
+  },
+  "evidence_sha256": {
+    "independent_evaluation_completion.json": "4d3254dea8caa875d78737af9671b18fa1a0fe4018ac2cfa59f10e163725be66",
+    "claim_review.json": "21e2a574c574f225879857411d4be0e8e1198dff28191b5ad7c3dfc4826aa6e6",
+    "production_completion.json": "f94c071005184747ce0f9c1cd725822628e576bf712429ed0e01868c7ac06fe4",
+    "production.log": "fd9dcc7412cc057a3b4ee1f158db3c45904e0342e0a109bcc5612d8539e15b31",
+    "retention_and_cleanup.json": "9a4eb9b9aa215ffbd091e278aee397f1cf0d161fd73ee15eb7d8d0e0116ddc21",
+    "run_launcher.py": "04e729cdede8c61618bc89d89b5f0f470e39615583cab72c38b390684562cdf7",
+    "independent_evaluation.log": "a37c00a242041a3c8ef1415482ffcda5584c699c0f5be85afd0dd34974537b59",
+    "protocol.json": "becf895a6a854ae9707a0b92f200af51356c8571f4dde1b61696651dcb8c1bc6",
+    "launch.json": "6360af4ae4b738b71f9c02e0b2140d9bf5ef8080a0a799db43c3da04ab8cc5cc",
+    "fallback_screening.json": "fd641b53f4fcf547d9bf45541992d5b00e00fc3512dd4501a8de5fc458064ff8",
+    "completion.json": "a871040c184a9c64bbb2ed716e0e24d0177e3ad348c6224d8a08c6300238546b",
+    "preflight_initial_failure.json": "c6b804d0dadc77e490de388b1e8eb7b9cd26f14b4cd6c8f9a2385d4a3f036df6",
+    "independent_evaluation/summary.json": "a3ab52a64ab6877ef7ee3187f4b42bb50a3f59524b121516b804c7934ed6b503",
+    "independent_evaluation/audit.json": "84ae9bfe3bd65b79599471971c67c99eb662521b030bd3ca7ec178ceb75da726",
+    "independent_evaluation/fitted_heads.json": "f22cdb0e2ed3d979b439e9fe6db982ea3a1a4a76ca623876b1716ce91a9ccf2f",
+    "independent_evaluation/pairwise_comparisons.csv": "bc897502fed7867cb13fa1d2179d7c039230a31050814e51151ae3ab58064bb3",
+    "independent_evaluation/pair_scores.csv": "2cacc96956da66e6486ca1b9366cd41393c90e1eeca3ca41f3fd9050c7bee3f0",
+    "independent_evaluation/matching_coverage.csv": "9b8c310eea31fb829bfae617b621c95f87c2c57348140a2b49fd0466dc73eef7",
+    "production/bundle.json": "7edcf3253b17ed3ce9342dced0dd471d0e6794822b753171451a9dab810908be",
+    "production/input_hashes.json": "de0fc08d96fe5cf50c5d97ec9893783ab95b06d9b89ec865aac28a0b2e39de9b",
+    "preflight/manifest.json": "a6e50133049a6885ae7bd55491409cffbf789b76979d5e5a6a0a0b4e88cfb332",
+    "preflight/preflight.json": "917b1ef502a68234398b0f4d40a8a3990da7f6050e17ed592e5949735a78e68f"
+  }
+}

@@ -13,3 +13,11 @@ SHA256：`78a53b6c22875cd9dca539978d4e30d224b6361edfe879aa66efc116445e0835`，6�
 |6|续参考文献|后续报告需覆盖推荐清单，未将本轮六篇邻近工作视为替代清单|
 
 任务书中“may be sensitive to prompts”是课程启发，不是对AnomalyCLIP局限的论文证据；本轮AC04核对的有限同义词替换相对稳定。书面final提交/arXiv/deadline须按当前课程通知确认，原件未给具体截止日。
+
+## 2026-11-02 新版对照
+
+用户提供 `/Users/kaigeliang/Downloads/Project_2__Few_Shot_Industrial_Visual_Anomaly_Detection.pdf`，SHA256 `266206a8b2cc68842a11b4268faca8aa827e9a0f00dd6ff1861b9657be0db994`，5页。元数据CreationDate/ModDate为2026-10-31；不能代替课程正式通知日期。旧原件本轮重新hash，仍为上方78a53b6c…，全文文字diff确认实质变化，并非仅排版。
+
+新版全文pdftotext读取，pp.3–4视觉核对。当前条目及新旧对照集中于[课程要求](../../docs/COURSE_REQUIREMENTS.md)。重要变化：AE/AC/额外robustness/arXiv可选，六类足够，5困难例，主要AUROC；同时固定官方agnostic、448、seeds0/1/2、同参考身份、排序前20正常demo校准。旧协议为17/29/43及不同校准预算，不等同新版；agnostic本身已满足。新版没有提供明确截止日。
+
+仅核查与更新要求索引；未执行PDF里的安装/准备/运行命令，没有启动新实验、公开仓库或外部提交。历史原件及实验记录均不改写。

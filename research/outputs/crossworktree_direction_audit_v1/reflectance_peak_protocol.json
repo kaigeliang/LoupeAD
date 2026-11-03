@@ -1,0 +1,20 @@
+{
+  "status": "FROZEN_BEFORE_RUN",
+  "reflection_sha256": "b7f30a61445a35c0130aaae30caabc3e91a9094b32a403202a56bae851be8043",
+  "old_result_sha256": "defbe90917edc33a1c8714b5ed13e5f074899aa34fc9a7932970e07c240cb1e6",
+  "base_script_sha256": "2b9918a95e0bdfee546297c810f2403ccc9b9f000bc27647731fa9f33ac3a1e3",
+  "cohort": "same20defects/101normals; no exclusions",
+  "arms": "retainRGB,R,pointwiseproduct,pointwisemean; add productofROImax andmeanofROImax, identicalROI forbotharms",
+  "visual": "055plusmax-productmatchednormal; ROI bbox+28; fixedheatmap scales0.5forRGB/R,0.25product",
+  "budget": {
+    "new_forward": 0,
+    "new_gpu": 0,
+    "cpu_seconds_max": 120
+  },
+  "scope": [
+    "Posthoc mechanism diagnosis; GTdefinesROI,not deployable.",
+    "Peak distance alone not causal; comparelatefusion on all cases and correspondingnormals.",
+    "Any late-fusion gain may be generic pooling benefit,notnovelty orFPR benefit.",
+    "No threshold fit or parameter sweep."
+  ]
+}

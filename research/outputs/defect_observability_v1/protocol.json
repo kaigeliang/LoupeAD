@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "kind": "defect_identifiability_structural_preflight",
+  "protocol_id": "defect-observability-stage0-v1",
+  "authored_date": "2026-10-29",
+  "scope": "Analytical and numerical structural preflight only; no data-driven parameter choice, model training, image/GT access, or real-defect performance evaluation.",
+  "base_commit": "d2e45b0d6a3f134485abb6eb0478766e2cfa5a96",
+  "cases": [
+    {
+      "case_id": "regular2",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "albedo": 0.6,
+      "lights": [
+        [
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        [
+          0,
+          0.5,
+          0.8660254037844386
+        ]
+      ],
+      "gains": [
+        1,
+        1
+      ],
+      "measurement_covariance": [
+        [
+          0.0004,
+          6e-05
+        ],
+        [
+          6e-05,
+          0.0004
+        ]
+      ],
+      "context_calibration_covariance": [
+        [
+          4e-06,
+          0
+        ],
+        [
+          0,
+          4e-06
+        ]
+      ]
+    },
+    {
+      "case_id": "regular3",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "albedo": 0.6,
+      "lights": [
+        [
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        [
+          0,
+          0.5,
+          0.8660254037844386
+        ],
+        [
+          -0.8660254037844386,
+          0,
+          0.5
+        ]
+      ],
+      "gains": [
+        1,
+        1,
+        1
+      ],
+      "measurement_covariance": [
+        [
+          0.0004,
+          6e-05,
+          6e-05
+        ],
+        [
+          6e-05,
+          0.0004,
+          6e-05
+        ],
+        [
+          6e-05,
+          6e-05,
+          0.0004
+        ]
+      ],
+      "context_calibration_covariance": [
+        [
+          4e-06,
+          0,
+          0
+        ],
+        [
+          0,
+          4e-06,
+          0
+        ],
+        [
+          0,
+          0,
+          4e-06
+        ]
+      ]
+    },
+    {
+      "case_id": "regular4",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "albedo": 0.6,
+      "lights": [
+        [
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        [
+          0,
+          0.5,
+          0.8660254037844386
+        ],
+        [
+          -0.8660254037844386,
+          0,
+          0.5
+        ],
+        [
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ]
+      ],
+      "gains": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "measurement_covariance": [
+        [
+          0.0004,
+          6e-05,
+          6e-05,
+          6e-05
+        ],
+        [
+          6e-05,
+          0.0004,
+          6e-05,
+          6e-05
+        ],
+        [
+          6e-05,
+          6e-05,
+          0.0004,
+          6e-05
+        ],
+        [
+          6e-05,
+          6e-05,
+          6e-05,
+          0.0004
+        ]
+      ],
+      "context_calibration_covariance": [
+        [
+          4e-06,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4e-06,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4e-06,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4e-06
+        ]
+      ]
+    },
+    {
+      "case_id": "degenerate3",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "albedo": 0.6,
+      "lights": [
+        [
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ]
+      ],
+      "gains": [
+        1,
+        1,
+        1
+      ],
+      "measurement_covariance": [
+        [
+          0.0004,
+          6e-05,
+          6e-05
+        ],
+        [
+          6e-05,
+          0.0004,
+          6e-05
+        ],
+        [
+          6e-05,
+          6e-05,
+          0.0004
+        ]
+      ],
+      "context_calibration_covariance": [
+        [
+          4e-06,
+          0,
+          0
+        ],
+        [
+          0,
+          4e-06,
+          0
+        ],
+        [
+          0,
+          0,
+          4e-06
+        ]
+      ]
+    },
+    {
+      "case_id": "tilted3",
+      "normal": [
+        0.2,
+        0.1,
+        0.9746794344808963
+      ],
+      "albedo": 0.6,
+      "lights": [
+        [
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        [
+          0,
+          0.5,
+          0.8660254037844386
+        ],
+        [
+          -0.8660254037844386,
+          0,
+          0.5
+        ]
+      ],
+      "gains": [
+        0.8,
+        1.2,
+        1
+      ],
+      "measurement_covariance": [
+        [
+          0.0004,
+          6e-05,
+          6e-05
+        ],
+        [
+          6e-05,
+          0.0004,
+          6e-05
+        ],
+        [
+          6e-05,
+          6e-05,
+          0.0004
+        ]
+      ],
+      "context_calibration_covariance": [
+        [
+          4e-06,
+          0,
+          0
+        ],
+        [
+          0,
+          4e-06,
+          0
+        ],
+        [
+          0,
+          0,
+          4e-06
+        ]
+      ]
+    },
+    {
+      "case_id": "tilted4",
+      "normal": [
+        0.2,
+        0.1,
+        0.9746794344808963
+      ],
+      "albedo": 0.6,
+      "lights": [
+        [
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        [
+          0,
+          0.5,
+          0.8660254037844386
+        ],
+        [
+          -0.8660254037844386,
+          0,
+          0.5
+        ],
+        [
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ]
+      ],
+      "gains": [
+        0.8,
+        1.2,
+        1,
+        1.1
+      ],
+      "measurement_covariance": [
+        [
+          0.0004,
+          6e-05,
+          6e-05,
+          6e-05
+        ],
+        [
+          6e-05,
+          0.0004,
+          6e-05,
+          6e-05
+        ],
+        [
+          6e-05,
+          6e-05,
+          0.0004,
+          6e-05
+        ],
+        [
+          6e-05,
+          6e-05,
+          6e-05,
+          0.0004
+        ]
+      ],
+      "context_calibration_covariance": [
+        [
+          4e-06,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4e-06,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4e-06,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4e-06
+        ]
+      ]
+    }
+  ],
+  "nuisance_modes": [
+    "context_calibrated",
+    "full_per_light_gain",
+    "full_per_light_offset"
+  ],
+  "shared_offset_options": [
+    false,
+    true
+  ],
+  "finite_difference_steps": [
+    0.0001,
+    1e-05,
+    1e-06
+  ],
+  "tolerances": {
+    "rank_rtol": 1e-10,
+    "rank_atol": 1e-12,
+    "equivalence_atol": 1e-08,
+    "equivalence_rtol": 1e-09,
+    "finite_difference_atol": 1e-07,
+    "finite_difference_rtol": 1e-06
+  },
+  "budget": {
+    "max_cases": 64,
+    "cpu_minutes": 10,
+    "gpu_forwards": 0,
+    "real_images": 0
+  },
+  "interpretation": {
+    "equivalence": "NO_GO_AS_DISTINCT_CRITERION; expected analytical identity, not a performance test or rejection of all active imaging.",
+    "context_calibrated": "Gains are assumed independently calibrated; supplied covariance accounts for remaining uncertainty. No context estimator is learned or validated.",
+    "units": "Tangent-normal perturbations are radians to first order; albedo is dimensionless reflectance; covariance is in intensity squared.",
+    "model": "Local Lambertian, positive dot products, no saturation, no BRDF fit or shadow nonlinearity; unknown local albedo always nuisance.",
+    "next_stage": "NOT_RUN; requires distinct mechanism, verified physical identity mapping, calibration assets, and frozen real-data protocol."
+  }
+}

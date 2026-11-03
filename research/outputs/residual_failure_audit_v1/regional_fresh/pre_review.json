@@ -1,0 +1,109 @@
+{
+  "asset_recovery_review": {
+    "bytes": 55058183,
+    "files": 250,
+    "gt": 24,
+    "rgb": 226,
+    "scope": "Recovery SHA map exactly equals new80+old146 unique RGB and24 newquery GT file hashes; reference11 are a subset of old146. Archive restoration changed no source selection. Producer CPU preflight must recheck actual bytes, canonical RGB equality and native geometry.",
+    "status": "METADATA_CHAIN_PASS_BYTES_RECHECK_REQUIRED"
+  },
+  "cohort_review": {
+    "candidate_pool_counts": {
+      "calibration_normal": 65,
+      "query_anomaly": 88,
+      "query_normal": 48
+    },
+    "exposure": "All702 capsules identities are historical old_six_development; new only relative to the audited series. Acquisition and near-duplicate groups UNKNOWN.",
+    "historical_anomaly": 12,
+    "historical_ids": 146,
+    "historical_normal": 134,
+    "input_hashes_verified": 8,
+    "new_role_counts": {
+      "cal": 16,
+      "fit": 16,
+      "query_anomaly": 24,
+      "query_normal": 24
+    },
+    "new_sources": 80,
+    "reference_identities": 11,
+    "reference_seed_mapping": "Exact match to frozen p1 selection_manifest K4 banks for17/29/43",
+    "scope": "Independently reconstructed all old-series IDs from five input manifests, all exclusion provenance sets, SHA-salted full candidate orders, selected80 IDs/order/role/image metadata/GT file metadata and content disjointness from the bound dataset manifest. No new GT pixels or query scores read.",
+    "status": "INDEPENDENT_RESELECTION_PASS"
+  },
+  "independent_synthetic_review": {
+    "checks": 640,
+    "max_ap_error": 1.1102230246251565e-16,
+    "model_forwards": 0,
+    "producer_sha256": "fdf512ed514fcbec6a9872f2b26eef4ee394dac54ede7eb98f77cd58b35e8d3a",
+    "query_maps_or_gt_read": 0,
+    "random_cases": 64,
+    "source_function_sha256": {
+      "hist_ap": "a6f32b07516f3e3a52c5b12b6445af272b4fbba91f926ec3913c31a6a78af000",
+      "source_hist": "7617fa0458979dbb2208b2946b42ee2e258fcf68c221610ce5add38614cc19d9",
+      "transform": "bca1cf869398b9a032555b2e4685c18be183eaaa0c4b3bd59b4be89d74a15934"
+    },
+    "status": "INDEPENDENT_AST_SYNTHETIC_PASS",
+    "tested": "Source AST extracted pure transform/hist_ap/source_hist only. Independently implemented scalar float64->float32 multipliers, descending-bin precision integral and scalar quantization counts."
+  },
+  "input_sha256": {
+    "research/course/visa12_v1/manifest.json": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "research/outputs/course_p1p2/data_exposure_audit.json": "8e8779993930b3c7d7015a1f80cd940a5e9ce54f44f6420f9392456ae544a82e",
+    "research/outputs/local_view_fusion_v1/run/cache_manifest.json": "f972a4b9f0f2e86e4175e388c5f155c84eb1ec0f872338474b05aa1bb7f8136d",
+    "research/outputs/p1_cpu_prep/prepared_files.json": "d61226a0f21f9c18536a2ab01700be944b6dabc3345c5757a57395bc9deccd06",
+    "research/outputs/p1_cpu_prep/selection_manifest.json": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
+    "research/outputs/probe_confirmation_v1/run/manifest.json": "936d7fb7a612a98868c0ab6d61fe5bada09544679151ccd9eeabfe3c15b0d041",
+    "research/outputs/probe_transfer_v1/prior_probe_exclusions.json": "8e2cc119d7eaacc760c39ce9404c288ea9c5318d86401c17d4e7345cec53abd5",
+    "research/outputs/probe_transfer_v1/run/manifest.json": "ed54ad53424883cb7679157280d47233e10490860ed2f37f8062ade5dc57c4b4",
+    "research/outputs/residual_failure_audit_v1/regional_fresh/asset_inventory.json": "1a5da58660871c9d7bef15ef2fc513d3e67539a45adc7b88961f4c06bdba5345",
+    "research/outputs/residual_failure_audit_v1/regional_fresh/asset_recovery.json": "91a13dc3a4e8689f8153b3dd928f906d78663785ee0d0545e415c2e9d3d2c70e",
+    "research/outputs/residual_failure_audit_v1/regional_fresh/cohort.json": "40468be68f1e3826eda13f3c045aba04660875ee47a6951023d03723c008f9b7",
+    "research/outputs/residual_failure_audit_v1/regional_fresh/independent_selftest.json": "4f5535f081f57107f0801595fac5c727e7b747f1165f34c7bae038fea18b318d",
+    "research/outputs/residual_failure_audit_v1/regional_fresh/protocol.json": "354da1e2f9427b5ff3fb214711ef8974f3f5de573b0f4079fad514dd9802adf1",
+    "research/outputs/residual_failure_audit_v1/regional_fresh/selftest.json": "089442860511e58ab161d79c00e840be54a1a2a0743977da5b53d712482ed728",
+    "scripts/research/run_adaptive_softmask_validation.py": "fdf512ed514fcbec6a9872f2b26eef4ee394dac54ede7eb98f77cd58b35e8d3a"
+  },
+  "model_forwards": 0,
+  "native_audit_status": "IN_PREPARATION_NOT_YET_RUN",
+  "open_findings": [],
+  "query_gt_decodes": 0,
+  "query_results_read": 0,
+  "required_before_encoder": [
+    "Final frozen protocol/producer committed and transferred byte-identically.",
+    "CPU preflight PASS for actual recovered RGB/GT bytes,canonical source identity disjointness,reference/source pins andoldnormal sentinel caches.",
+    "Current GPU/resource identity and availability checked by orchestrator; frozen budget remains mandatory."
+  ],
+  "reviewed_at": "2026-10-29T05:55:30.027951+00:00",
+  "reviewer": "independent regional audit agent",
+  "scope": "Run-before review only. Does not claim a completed new experiment or new method efficacy. Native independent audit is required after the bounded production outputs exist.",
+  "source_review": {
+    "arms": 8,
+    "cpu_threads": 2,
+    "fairness": "Main matched16cal contrast versus development-chosen0.8; additional same32normal budget controls; frozen old factors transferred verbatim with matched16cal; same map/ranking parity forsoft08_16/32.",
+    "forward_cap": 416,
+    "gpu_allocated_bytes_cap": 8589934592,
+    "gpu_seconds": 600,
+    "normal_only_seal": true,
+    "resolved_findings": [
+      "Added full-sample8192/131k contrast discrepancy and explicit empirical sensitivity E combined with matched64 bootstrap draw discrepancies.",
+      "Added native source-clustered FP/GT/small-hit intervals; zero-small denominator draws counted and oracle intervals omitted.",
+      "Recheck each new and sentinel source encoded bytes and native geometry before encoder use.",
+      "Final stage and total production budget checks added; required protocol paths bound.",
+      "Move src.utils import after model initialization makes the frozen model source import path available.",
+      "Assert131k source histograms aggregate exactly to main PixelHistogram counts and AP within1e-12.",
+      "Protocol specifies fallback intervention eligibility, fixed histogram bounds, case-mix and approximate conditional interpretation."
+    ],
+    "resources": "Preflight/rebuild/prepare/evaluate stage caps and3300-second production cap enforced.416 forward reservations=11x8reference+80x4source+2x4sentinel.",
+    "status": "PASS"
+  },
+  "statistical_review": {
+    "bootstrap": "2000 paired24N/24A source-stratified draws shared across all3seeds/arms,8192 bins; first64identical draws at131072. Full point at131072,percentile interval at8192.",
+    "mechanism_eligibility": "Fallback raw seeds are reported as untested/partially tested intervention; no refitting attribution from fallback.",
+    "numeric_boundary": "E=max(fullsample coarse/fine contrast discrepancy,max64matched-draw discrepancy).CI lower>E plus no primary metric flags is only approximate conditional evidence. E is empirical,not a formal CI-endpoint bound.",
+    "oracle": "Two frozen absolute FP caps are diagnostic,require24extra known normalquery images,report achieved/slack/tail,do not determine primary or deployment threshold.",
+    "primary": "seed-mean pooled PixelAP(region2_16)-PixelAP(soft08_16)",
+    "research_vs_replacement": "A positive but uncertain effect remains a research lead; no universal1pp or zero-small-loss threshold. Singleclass historically exposed validation cannot establish global replacement.",
+    "secondary": "Frozen-prior transfer contrast is required before attributing a gain specifically to refitting.",
+    "status": "PASS"
+  },
+  "status": "PASS_FOR_FROZEN_PREFLIGHT_AND_BOUNDED_RUN"
+}

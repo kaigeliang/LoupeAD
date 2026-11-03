@@ -1,0 +1,50 @@
+{
+  "utc": "2026-10-29T18:18:01.908836+00:00",
+  "source_commit": "9021461faa316fe75e3e316207d79b7cfdf87e73",
+  "source_tar_sha256": "a6c1bb1bc071f45c8ab6cc33ffbf43f29f863c2370ab4dff3284a34bea6d8bc8",
+  "protocol_sha256": "86ad4dcdf277a9688bf478f531dff68d56711f7aa074d7d148d99d7d3787f5e6",
+  "feature_manifest_sha256": "c1dd86978324b26e397a19273cee1e2fa49b91b4672f33f653e50f6bb97a1c72",
+  "commands": [
+    [
+      "signal_retry1_extraction",
+      600,
+      [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signal_source/scripts/research/extract_match_signals.py",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signal_source/research/outputs/reference_token_causality_v1/signal_protocol.json",
+        "--bundle",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/reconstructed/case_bundle.json",
+        "--feature-manifest",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signal_source/research/outputs/reference_token_causality_v1/feature_manifest.json",
+        "--phase-a-audit",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/gate_input/independent_stage_a_audit.json",
+        "--out",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signals",
+        "--device",
+        "cuda:0"
+      ],
+      "0"
+    ],
+    [
+      "signal_retry1_evaluation",
+      600,
+      [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signal_source/scripts/research/evaluate_match_signals.py",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signal_source/research/outputs/reference_token_causality_v1/signal_protocol.json",
+        "--signal-bundle",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signals/signal_bundle.json",
+        "--parent-bundle",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/reconstructed/case_bundle.json",
+        "--out",
+        "/data/disk1/home/kgliang033/runs/reference_token_causality_v1_20261030/signal_evaluation"
+      ],
+      ""
+    ]
+  ],
+  "gpu_before": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401, NVIDIA RTX A6000, 0 %, 518 MiB, 48033 MiB\n",
+  "compute_processes": "1165478, /home/user/dhgj-hvac/.venv/bin/python, 510 MiB\n",
+  "scope": "SHARED, zero encoder, cached-feature arithmetic only"
+}

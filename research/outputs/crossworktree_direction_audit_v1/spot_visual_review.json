@@ -1,0 +1,131 @@
+{
+  "status": "CONTENT_REVIEWED_NO_METHOD_GO",
+  "observations": {
+    "macaroni1/049": "Small yellow/orange oval patch with bright rim; not dark spot.",
+    "macaroni2/026": "Bright yellow narrow local mark near outer edge.",
+    "macaroni2/033_034_039": "Dark small oval or round spots with local light reflection.",
+    "macaroni2/041": "Bright white small mark on yellow surface."
+  },
+  "normal_controls": "Same four extreme-score normal images as crack/broken review; exact panel SHA equality verified. Previously visually inspected; normal rims/ridges and background bright lines remain controls.",
+  "score_checks": [
+    {
+      "image": "macaroni1/Data/Images/Anomaly/049.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 26,
+      "pixel_ap": 0.6458333333333333,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.8645806259461347
+    },
+    {
+      "image": "macaroni1/Data/Images/Anomaly/049.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 17,
+      "pixel_ap": 0.4678030303030303,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.9219153264381112
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/026.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 9,
+      "pixel_ap": 0.06951117145266081,
+      "image_alert": true,
+      "gt_max_over_threshold": 0.9864588512108633
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/026.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.05218030335677395,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.666584981054687
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/033.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 33,
+      "pixel_ap": 0.7,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.931912245879503
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/033.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 92,
+      "pixel_ap": 0.11437908496732026,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7681587692187964
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/034.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.027874015748031496,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7283003530688741
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/034.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.065625,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.682995347994086
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/039.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 60,
+      "pixel_ap": 0.20238095238095238,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.8720555820752867
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/039.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.08551307847082494,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.7213242595970012
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/041.JPG",
+      "arm": "clip_nn_k4",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 58,
+      "pixel_ap": 0.11837680164722031,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.8819248234947331
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/041.JPG",
+      "arm": "april_learned",
+      "normal_n": 100,
+      "normal_max_ge_GTmax": 100,
+      "pixel_ap": 0.05474266132160869,
+      "image_alert": false,
+      "gt_max_over_threshold": 0.6669858280833112
+    }
+  ],
+  "audit": "Two new anomaly panels viewed; all3panel hashes checked;12 overlap counts direct vs sorted bisection agree. Original RGB/GT hashes verified by renderer; no independent recalculation of existing AP.",
+  "decision": "No single dark-spot assumption. No new method justified yet. Any future proposal must retain both polarities and outperform ordinary local-contrast/color controls with normal-image calibration; do not restart stopped frequency/brightness fusion recipes.",
+  "next_gate": "Inventory comparable normal surface marks from fixed normal cohort before defining a new signal; use full single-spot family for a future probe, not just these selected failures.",
+  "limits": [
+    "Six related scoring arms are not independent models.",
+    "macaroni2/026 raw-CLIP image alert exists outside GT.",
+    "macaroni1/049 and macaroni2/033 raw coarse AP .645833 and .7 show ranking evidence despite no alert.",
+    "No physical cause, material identity or before-after inference from RGB.",
+    "No encoder/GPU or fitting."
+  ],
+  "renderer": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102/render_spot.py"
+}

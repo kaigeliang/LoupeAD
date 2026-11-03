@@ -1,0 +1,55 @@
+{
+  "status": "MASK_SUPPORT_IMPLICATION_NOT_ESTABLISHED",
+  "paper": {
+    "url": "https://arxiv.org/html/2406.00625v4",
+    "version_date": "2025-02-14",
+    "publication": "Knowledge-Based Systems314(2025),113176",
+    "read_scope": "sections3.4.2-3.4.3,3.6 and5; no full-paper or code audit",
+    "facts": [
+      "Category-specific min/max mask area filters are described.",
+      "Object masks multiply full-grid features before anomaly scoring.",
+      "Eq11-12 scores distance to a normal object-feature mean/covariance; a zero query feature need not yield zero score.",
+      "Authors discuss segmentation granularity and repeated similar objects in section5."
+    ]
+  },
+  "code_search": {
+    "provider": "GitHub connector repository search",
+    "query": "\"SAM-LAD\" anomaly",
+    "returned_repositories": [],
+    "boundary": "No verified author implementation located; not proof none exists. No author contacted."
+  },
+  "counterexample": {
+    "kind": "OUR_ALGEBRA_NOT_AUTHOR_IMPLEMENTATION",
+    "query_mask": 0,
+    "masked_query_feature": [
+      0.0,
+      0.0
+    ],
+    "four_identical_normal_features": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ]
+    ],
+    "covariance": "sample covariance0 + illustrative epsilon1 times identity",
+    "mahalanobis_score": 2.23606797749979,
+    "background_both_zero_score": 0.0,
+    "claim": "Feature masking does not imply score masking.",
+    "limits": "Illustrative values, not author hyperparameters. Does not prove actual missing-object detection, matching correctness, or handling of zero query objects."
+  },
+  "decision": "Do not propose a SAM-LAD missing-support repair based solely on query mask coverage. Own AD matching observations remain valid; comparator-specific failure remains unverified.",
+  "gpu": false,
+  "encoder_forwards": 0
+}
