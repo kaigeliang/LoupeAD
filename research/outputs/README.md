@@ -4,6 +4,45 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 匹配参考源色度残差 | 6/19门槛失败；参考源中心与全局中心288决策一致、网格AP略低 | [结果入口](anchor_chroma_residual_v1/README.md) |
+| 正常干预响应反演迁移门 | 合成正常图7/11未过；反演对已知编辑位置不优于直接最大值，未评真实缺陷 | [结果入口](normal_response_inverse_v1/README.md) |
+| 同参考局部匹配位移 | 6/15门槛未过；误报下降但漏检、AUROC及粗网格AP弱于原identity | [结果入口](reference_displacement_v1/README.md) |
+| 匹配参考块干预响应 | 固定筛查8/16门槛失败；错位源更差但候选FN远高于原K4和四旋转 | [结果入口](matched_patch_intervention_v1/README.md) |
+| 锚点局部gamma方向 | 5/17门槛未过；FN优于identity但不达预设幅度、低于四旋转且网格AP低于局部正常散布PCA | [结果入口](anchor_gamma_direction_v1/README.md) |
+| 像素粘贴合成监督头 | 固定筛查未过：主MLP漏检41.67/48，对K4 16.33，四旋转13.67；128干预重建及算术审核通过 | [结果入口](pixel_paste_head_v1/README.md) |
+| 传统纹理与四旋转融合 | 仅图像级固定筛查未过6/11门槛；误报减少但漏检增加，LBP单路接近全漏 | [结果入口](lbp_complement_screen_v1/README.md) |
+| 查询-参考-查询双向竞争差额 | 固定筛查未达3/12门槛；比原K4及四旋转漏检更多，独立算术审核通过 | [结果入口](mutual_anchor_gap_v1/README.md) |
+| 跨旋转参考来源一致性 | 固定门槛未过：比原始与四旋转漏检更多，网格AP低于原始及错位对照 | [固定筛查](rotation_source_consistency_v1/README.md) |
+| 旋转×gamma视角交互 | 固定正常拟合交互读出未达门槛；相对纯旋转FN增加、AUROC/AP下降，原32校准对照精确重放 | [筛查结果](rotation_gamma_interaction_v1/README.md) |
+| 旋转×gamma亮度TTA | 固定门槛未过；相对纯旋转288个查询/seed决策完全相同，排序指标略高，查询前向3倍 | [筛查协议](rotation_gamma_tta_v1/README.md) / [正常图幅度检查](rotation_gamma_probe_v1/README.md) |
+| 锚点条件四方向局部残差 | 固定门槛未过：相对K4漏检增加且网格AP下降；打乱关系更差 | [筛查协议](anchor_edge_screen_v1/README.md) |
+| 合成相位等token对照 | 同32张正常图事后设计的等token筛查未达冻结线；不能推断真实缺陷效果 | [等token结果](phase_equal_window_v1/README.md) / [原合成诊断](phase_mechanism_v1/README.md) |
+| CoinDefect开发集接入 | 完整包已按发布者MD5验证；旧截断及错误转录校验失败记录保留，开发支线不阻塞主线 | [恢复核验](coindefect_archive_recovery_v1/README.md) / [旧续传](coindefect_resume_v1/README.md) |
+| CoinDefect开发角色与强基线 | 540图已物化及独立审计；近重复筛查无标记但物理独立性未建立；基线模型未运行 | [选择](coindefect_development_selection_v1/README.md) / [物化](coindefect_development_materialization_v1/README.md) / [独立审计](coindefect_materialization_audit_v1/README.md) / [近重复筛查](coindefect_nearduplicate_screen_v1/README.md) / [基线v1.2](coindefect_baseline_v1_2/README.md) |
+| MVTec查询旋转分数均值 | 已暴露15类扩展开发评价达到预设门槛；两视角强对照接近，类别退步、成本及独立确认仍需研究 | [新参考复现](mvtec_rotation_newrefs_v1/README.md) / [方向对照](mvtec_direction_pair_audit_v1/README.md) / [配对诊断](mvtec_rotation_paired_audit_v1/README.md) / [扩展结果](mvtec_rotation_expanded_v1/README.md) / [4类筛查](mvtec_query_rotation_screen_v1/README.md) |
+| 位置正常尾部有上限扣除 | 15类已曝光开发：相对原基线有收益，但未达打乱位置的预设误报条件；原定位图不变 | [结果入口](spatial_capped_normal_tail_v1/README.md) |
+| 同参考锚点跨深度距离差 | 固定开发筛查未保护原基线，漏检及网格AP恶化；错配与联合检索控制保留 | [结果入口](cross_depth_anchor_engineering_v1_1/README.md) |
+| 跨参考一致性反向覆盖 | 已曝光开发筛查几乎漏掉所有异常，未达冻结条件；仅图像级 | [结果入口](reference_coverage_screen_v1/README.md) |
+| 正常条件残差融合 | 固定开发筛查未达错配对照门槛，直接均值更好；定位与确认未评 | [结果入口](conditional_score_residual_v1/README.md) |
+| 合成特征噪声判别头 | 工程修订后真实特征复现及固定筛查完成；主MLP漏检增加且网格AP下降，未达门槛，保留v1失败 | [长度干预诊断](noise_head_radial_diagnostic_v1/README.md) / [修订结果](noise_head_engineering_v2/README.md) / [v1失败](noise_head_screen_v1/README.md) |
+| 多尺度空间scan读出 | 独立normal-fit/校准的固定开发筛查未达线；置换、max和旋转分数对照均保留 | [结果入口](scan_readout_screen_v1/README.md) |
+| 持续漏检配对图谱与确认资格 | 12例agent视觉描述；2066预留ID已有项目历史暴露，独立确认资格未成立 | [结果入口](miss_atlas_diagnostic_v1/README.md) |
+| register骨干替换 | 官方预训练checkpoint与原基线共享mask的开发筛查未达条件；不归因于register | [结果入口](register_backbone_screen_v1/README.md) |
+| 跨筛查配对错误审计 | 10个已暴露候选在同一开发图的误差重叠；并集有明显误报代价，非确认或新方法 | [结果入口](crossscreen_error_audit_v1/README.md) |
+| 查询旋转一致性 | 四视图对齐网格均值未达筛查线，同预算分数平均及错位对照已保存 | [结果入口](query_rotation_screen_v1/README.md) |
+| 输入亮度归一化探针 | 固定median候选在正常像素配对和合成局部对比门槛未通过，未运行模型 | [结果入口](exposure_input_probe_v1/README.md) |
+| 参考局部密度 | 真实异常开发筛查未达固定条件，原基线、欧氏和密度置换对照均保留 | [结果入口](reference_density_screen_v1/README.md) |
+| 邻域特征配对 | 相对原基线及局部均值/错配的固定开发筛查未达条件，停止候选 | [结果入口](neighborhood_pair_screen_v1/README.md) |
+| 全图描述符互补性 | CLS 未达固定开发筛查线；独立复核通过，仅图像级诊断 | [结果入口](global_descriptor_screen_v1/README.md) |
+| 参考位置约束 | 位置窗口与等候选数随机对照未达开发筛查线；两种完整参考基线与候选不变量复核，未做确认或自然位移评价 | [结果入口](spatial_reference_screen_v1/README.md) |
+| 同图非局部匹配 | 逐图transductive固定候选未达开发筛查线；外部基线、同候选数随机控制及不变量复核，不作新颖或确认结论 | [结果入口](selfmatch_screen_v1/README.md) |
+| 局部环形分数对比 | 开发筛查未达冻结条件；全图与打乱对照、144组异常网格独立公式复核，未做确认或完整定位 | [结果入口](local_contrast_screen_v1/README.md) |
+| 随机秩校准简单对照 | 开发数据上的随机期望收益与误报代价未达冻结筛查线；可交换性未知，未验证实际FPR | [结果入口](randomized_calibration_screen_v1/README.md) |
+| K4参考文件分组筛查 | 对全库1NN及等容量打乱分组的开发筛查未达晋级条件；来源采集独立性未知，未做确认或完整定位 | [结果入口](source_consensus_screen_v1/README.md) |
+| 参考 token PCA筛选 | 完整库、PCA和等容量随机三臂开发筛查未达晋级条件；两处最近邻索引歧义，未建立语义前景或完整定位效果 | [结果入口](refmask_screen_v1/README.md) |
+| DINOv2 第6层检索筛查 | 开发集固定候选未达晋级条件；与末层基线分数 parity 及独立算术复核通过，无确认或完整定位结论 | [结果入口](depth_screen_v1/README.md) |
+| RotRef rotation-reference stage 1 | 4类 development 五臂筛查完成；mean A0/A1 image AUROC/AP近零且类别异质；rotated-match关联不证明因果；无完整pixel/localization或确认评估，机制/方法未建立 | [结果入口](rotref_minimal_v1/README.md) |
+| PhotoMaxCal-v1 normal-only阈值候选 | STOPPED_PARITY_FAIL：clean E_mean parity最大误差4.28e-6，超过冻结1e-6；候选效果未评估，未读测试结果/GT | [结果入口](photomaxcal_v1/README.md) |
 | 经典 MVTec AD P1/P2 | 15类435组、58,725预测完成数值审核及30例模型视觉检查；共享效率195组/4,680计时通过，修订标准下基线收尾完成；原独占NOT_RUN保留，人工验收/提交另计 | [结果与收尾入口](course_p1p2_mvtec_ad_v1/README.md) |
 | 正常H/L×检索容量与同特征评分对照 | 原12臂21,600行/216组、6头对照129,600行/1,296组及独立审核完成；固定评分适配未消除正常排序残差，未建立检测收益或研究GO | [研究路线§5.2.3](../../docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口) |
 | 64图局部响应与命中保护 | 12描述/3,456固定方向AUC及88例图册完成；pixel-supported减少163次FP、新增188次FN（100次small），NO_GO；已报告像素命中不变 | [研究路线§5.2.5](../../docs/RESEARCH_SCOPE.md#525-局部高响应与已命中小缺陷保护) |
@@ -75,3 +114,4 @@
 - [早期研究归档](../archive/20261021-before-course-review/README.md)、[入口整理前快照](../archive/20261023-doc-navigation/README.md)。旧执行安排不作为当前待办。
 
 </details>
+

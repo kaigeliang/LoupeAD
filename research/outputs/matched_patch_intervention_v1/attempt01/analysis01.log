@@ -1,0 +1,69 @@
+{
+  "classes_with_fn_improvement": 0,
+  "gates": {
+    "ap_vs_identity": false,
+    "ap_vs_wrong": true,
+    "auroc_vs_identity": false,
+    "auroc_vs_top": false,
+    "auroc_vs_wrong": false,
+    "fn_vs_full8": false,
+    "fn_vs_identity": false,
+    "fn_vs_top": true,
+    "fn_vs_tta": false,
+    "fn_vs_wrong": true,
+    "fp_vs_full8": true,
+    "fp_vs_identity": true,
+    "fp_vs_top": true,
+    "fp_vs_tta": true,
+    "fp_vs_wrong": true,
+    "two_classes_fn_improve": false
+  },
+  "identity_replay_max_abs_error": 0.0,
+  "identity_replay_rows": 672,
+  "mean_metrics": {
+    "full8_1nn": {
+      "fn_per_48": 16.333333333333332,
+      "fp_per_48": 3.0,
+      "macro_ap": 0.9101244871005898,
+      "macro_auroc": 0.9085648148148149
+    },
+    "identity_1nn": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 4.333333333333333,
+      "macro_ap": 0.9051209694600111,
+      "macro_auroc": 0.902199074074074
+    },
+    "matched_response": {
+      "fn_per_48": 30.0,
+      "fp_per_48": 1.3333333333333333,
+      "macro_ap": 0.8686844594723206,
+      "macro_auroc": 0.8535879629629629
+    },
+    "response_only": {
+      "fn_per_48": 39.666666666666664,
+      "fp_per_48": 2.0,
+      "macro_ap": 0.7369993999283215,
+      "macro_auroc": 0.7054398148148149
+    },
+    "top_score": {
+      "fn_per_48": 30.0,
+      "fp_per_48": 2.0,
+      "macro_ap": 0.8923852762531489,
+      "macro_auroc": 0.8813657407407409
+    },
+    "tta_four": {
+      "fn_per_48": 13.666666666666666,
+      "fp_per_48": 3.0,
+      "macro_ap": 0.9240499145701029,
+      "macro_auroc": 0.9236111111111108
+    },
+    "wrong_response": {
+      "fn_per_48": 32.666666666666664,
+      "fp_per_48": 1.6666666666666667,
+      "macro_ap": 0.8394651469543434,
+      "macro_auroc": 0.8541666666666666
+    }
+  },
+  "scope": "Exposed development images; seeds share queries. Interventions can introduce seams and alter global feature context; response is not proof of causal defect removal. Single wrong-source shift is not a randomization test; no pixel localization, independent confirmation or novelty claim.",
+  "status": "SCREEN_CRITERIA_NOT_MET"
+}

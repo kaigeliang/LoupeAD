@@ -1,0 +1,70 @@
+{
+  "classes_with_fn_improvement": 1,
+  "gates": {
+    "auroc_vs_identity": true,
+    "fn_vs_full8": true,
+    "fn_vs_global": true,
+    "fn_vs_identity": false,
+    "fn_vs_scatter": true,
+    "fn_vs_shifted": false,
+    "fn_vs_tta": false,
+    "fp_vs_full8": true,
+    "fp_vs_global": true,
+    "fp_vs_identity": true,
+    "fp_vs_scatter": true,
+    "fp_vs_shifted": true,
+    "fp_vs_tta": true,
+    "grid_ap_vs_identity": true,
+    "grid_ap_vs_scatter": false,
+    "grid_ap_vs_shifted": true,
+    "two_classes_fn_improve": false
+  },
+  "grid_ap": {
+    "anchor_direction": 0.560904711124116,
+    "global_direction": 0.5559941678550993,
+    "identity_1nn": 0.555628873249913,
+    "scatter_pca": 0.5621461986793724,
+    "shifted_direction": 0.5558553460468247
+  },
+  "identity_replay_max_abs_error": 0.0,
+  "identity_replay_rows": 672,
+  "mean_metrics": {
+    "anchor_direction": {
+      "fn_per_48": 15.0,
+      "fp_per_48": 3.6666666666666665,
+      "macro_auroc": 0.9039351851851851
+    },
+    "full8_1nn": {
+      "fn_per_48": 16.333333333333332,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9085648148148149
+    },
+    "global_direction": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 4.333333333333333,
+      "macro_auroc": 0.9016203703703702
+    },
+    "identity_1nn": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 4.333333333333333,
+      "macro_auroc": 0.902199074074074
+    },
+    "scatter_pca": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 2.6666666666666665,
+      "macro_auroc": 0.9114583333333331
+    },
+    "shifted_direction": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 4.0,
+      "macro_auroc": 0.9016203703703702
+    },
+    "tta_four": {
+      "fn_per_48": 13.666666666666666,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9236111111111108
+    }
+  },
+  "scope": "Exposed development data, seeds share images; gamma is digital tone change, not physical relighting. GT-grid AP is not pixel AP/AUPRO. Single deterministic shifted-direction control is not a randomization test. No independent confirmation.",
+  "status": "SCREEN_CRITERIA_NOT_MET"
+}
