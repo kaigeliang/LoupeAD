@@ -1,0 +1,3920 @@
+{
+  "schema": "visual_anomaly_review_v1",
+  "status": "COMPLETE_AI_VISUAL_REVIEW",
+  "scope": {
+    "unique_anomaly_sources": 64,
+    "capsules": 32,
+    "cashew": 32,
+    "atlas_pages_viewed": 8,
+    "official_ever_fn_detail_cards_viewed": 22,
+    "rendered_files_actually_viewed": 30,
+    "reviewed_seeds": [
+      0,
+      1,
+      2
+    ],
+    "reviewed_heatmap_arm": "official",
+    "other_arm_information": "alarm patterns from existing numerical evidence only; their maps not visually reviewed here",
+    "human_review": false,
+    "blinded_review": false,
+    "GT_guided_review": true,
+    "new_encoder_forwards": 0,
+    "gpu_used": false,
+    "new_native_rgb_decodes": 0,
+    "new_gt_mask_decodes": 0,
+    "rendered_jpegs_decoded_for_view": true,
+    "threshold_changes": false,
+    "new_method_or_hyperparameter_selection": false
+  },
+  "display_contract": {
+    "input_and_heatmaps_have_red_GT_contours": true,
+    "detail_left_tile_has_unmarked_RGB": true,
+    "model_overlay_formula": "uint8(0.35*RGB + 0.65*INFERNO(map/vmax)); GT contour drawn afterwards",
+    "color_range": "Fixed per class from saved calibration thresholds, same across its query images and three seeds; capsules header vmax0.2411, cashew0.2988. Not a shared cross-class scale.",
+    "interpretation": "Yellow/white/orange neighborhoods, not red contour strokes, were used for response descriptions. Brightness also mixes original RGB; descriptions are qualitative, not recomputed pixel peaks.",
+    "crop_selection": "All detail crops are GT-selected post-hoc for anomaly diagnosis, not autonomous detector proposals.",
+    "location": "Text locations refer to the full input image unless the note explicitly says detail."
+  },
+  "input_sha256": {
+    "research/outputs/per_image_failure_v1/results/cases.json": "bc7b93f90856bb58a75199e9676963eee03fbf03a04c110d04f1bba7b4526214",
+    "research/outputs/per_image_failure_v1/independent_scores.json": "01d4f8960ad6730af624127f57bdc7e86c1ed91e98f96f4ce0877b6e7492ac6b",
+    "scripts/research/analyze_image_failures.py": "c3846014f617e1d31e87f9a6211460079c7f6a98eaee85b99f1d6a97957a63c2",
+    "research/outputs/per_image_failure_v1/results/atlas/capsules_A_1.jpg": "193d82b138cb625ceaca82c55fd8d48c8bbf58216849d34e98ef28a5f185bc2a",
+    "research/outputs/per_image_failure_v1/results/atlas/capsules_A_2.jpg": "e66ad87284ad51400ef56042de4f9048bdf489075be85e370a6739cdc0d4aa5c",
+    "research/outputs/per_image_failure_v1/results/atlas/capsules_A_3.jpg": "925ababa25330b96ba93bd1110274acb99e619095d7a814cf11766ec3b48a905",
+    "research/outputs/per_image_failure_v1/results/atlas/capsules_A_4.jpg": "1067beee1e68d247b9dfeb0a9c44e70c9fcd22b487bf7d4159dafc8eaec4b0c0",
+    "research/outputs/per_image_failure_v1/results/atlas/cashew_A_1.jpg": "4d1a243a18e713a1cce42de528fae9aa5f98dd974a26d81d747a45a53376476c",
+    "research/outputs/per_image_failure_v1/results/atlas/cashew_A_2.jpg": "ee7ddf3612cf8e006bf5a24e515d6cd1cc0c0efb5f28078ed8e5518d2c9b70d5",
+    "research/outputs/per_image_failure_v1/results/atlas/cashew_A_3.jpg": "47a02c36e67d37bb0e36b678313dc558b21bea84551224ba597993612bee01fa",
+    "research/outputs/per_image_failure_v1/results/atlas/cashew_A_4.jpg": "2d43798f94d25da422743e2ddb7e8f6a47db49e76e1a5b220c4ace2d64edaf72",
+    "research/outputs/per_image_failure_v1/results/cases/capsules_A_008.jpg": "f3d202b305f30a8018ecb758fe9894901bd968ece3f996104a4b4839c01073c2",
+    "research/outputs/per_image_failure_v1/results/cases/capsules_A_038.jpg": "6bf08a5c3f82f213d24ed63e1758450c6f66c1e13baeeed6643aa241095a7d1a",
+    "research/outputs/per_image_failure_v1/results/cases/capsules_A_040.jpg": "cab1e7ba81b787c24816f7144920f6847c68519383538fb557e45a944ca6605c",
+    "research/outputs/per_image_failure_v1/results/cases/capsules_A_065.jpg": "5de27d29f9f4190456bfde1c4d84f2f69c533cfcb167453d62bdcb4ce1b34e0e",
+    "research/outputs/per_image_failure_v1/results/cases/capsules_A_086.jpg": "91ec83bfc89fd5e630b5dc571f5ef6c9fef99d99d634f23bbb9c723d3d107ee0",
+    "research/outputs/per_image_failure_v1/results/cases/capsules_A_087.jpg": "8b925236f030b4e8ec1ec8303db98472b163ee990753d7332aca189e6002d519",
+    "research/outputs/per_image_failure_v1/results/cases/capsules_A_093.jpg": "127b374df6ddc79734a7337f69bd4501128405ed6c76ad95a069929f3361bed0",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_001.jpg": "94161cd6b93e2b0b4cb19dd22a1077839156cda2d5771ae2adcf04aa3da9ace2",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_007.jpg": "ebb17654b1bb99cbaf15a69610e708a87154ca7ef4009479b917170a5397f219",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_010.jpg": "33c1afb3edd753a8f4a8986d3dcd1fced32a552f4c3ee50fa682676d86695d58",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_045.jpg": "ed2711f233fc3003631d7bc1c495804321573d74e1b459cecda4649d2c0f17ab",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_046.jpg": "2d887387d49b887304d236379d8ae028f7faf5dfe87b24ef989345890c019d85",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_059.jpg": "1f2c981af2203ce72f14339ea3616752f230162e8e21674e1cae78021c9e8eaf",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_061.jpg": "2616a023158dd6bf0fe100394b71ee7fd7f18f44612830c954f9ea88477d0613",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_062.jpg": "5184d10fe1236d5c7bb336e3cbc35f3a0f077cc8ffe8b1836f51f385c5ad46ac",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_063.jpg": "c322da89902b0542ec840afa405d30f9b83bbe169b114ead334a8fc22d6aa660",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_064.jpg": "8d56b9ea4e157a93d1093c5f7648c8defeacff8ec16eed0b491cb969078f10b9",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_069.jpg": "fad83b7d22e12babe9c97c969adb6d0b30431c759e6bb1ac7aea09b197f6a867",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_070.jpg": "0919fc21f24c41a6ee1fb070004c1c97864d3b187483900aa5fc893787141ad4",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_072.jpg": "e4681c33ac685c4f9d27b51798009b40871a8fd0a9d7ab04cbd0c561b85085fa",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_074.jpg": "5e5b40d4cc9248224902dd840f545ec8e383627b9ca5417de3c21b8dedf786cc",
+    "research/outputs/per_image_failure_v1/results/cases/cashew_A_093.jpg": "30167e686810d3d70e247aaf91c1fda1c7be10abc441c1a5999bfd2b12cb685e"
+  },
+  "viewed_files": [
+    "atlas/capsules_A_1.jpg",
+    "atlas/capsules_A_2.jpg",
+    "atlas/capsules_A_3.jpg",
+    "atlas/capsules_A_4.jpg",
+    "atlas/cashew_A_1.jpg",
+    "atlas/cashew_A_2.jpg",
+    "atlas/cashew_A_3.jpg",
+    "atlas/cashew_A_4.jpg",
+    "cases/capsules_A_008.jpg",
+    "cases/capsules_A_038.jpg",
+    "cases/capsules_A_040.jpg",
+    "cases/capsules_A_065.jpg",
+    "cases/capsules_A_086.jpg",
+    "cases/capsules_A_087.jpg",
+    "cases/capsules_A_093.jpg",
+    "cases/cashew_A_001.jpg",
+    "cases/cashew_A_007.jpg",
+    "cases/cashew_A_010.jpg",
+    "cases/cashew_A_045.jpg",
+    "cases/cashew_A_046.jpg",
+    "cases/cashew_A_059.jpg",
+    "cases/cashew_A_061.jpg",
+    "cases/cashew_A_062.jpg",
+    "cases/cashew_A_063.jpg",
+    "cases/cashew_A_064.jpg",
+    "cases/cashew_A_069.jpg",
+    "cases/cashew_A_070.jpg",
+    "cases/cashew_A_072.jpg",
+    "cases/cashew_A_074.jpg",
+    "cases/cashew_A_093.jpg"
+  ],
+  "records": [
+    {
+      "id": "capsules/Data/Images/Anomaly/000.JPG",
+      "key": "capsules_A_000",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上部斜置胶囊表面",
+      "visible_rgb_appearance_zh": "GT标出一处小圆斑；atlas尺度下颜色/材质细节无法可靠确认。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed均在该小区域附近形成亮黄热斑；还有胶囊端点/反光附近的弱响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 837,
+        "gt_fraction_of_full_image": 0.000558,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.16534318327903746,
+          0.16593033075332642,
+          0.17039238214492797
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.01223853876193362,
+          0.005185970763365411,
+          0.03227560480435687
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "011",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/004.JPG",
+      "key": "capsules_A_004",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "上半部偏右、斜置胶囊中段",
+      "visible_rgb_appearance_zh": "GT为很小的局部表面点状区域，细节被缩略尺度及红轮廓影响。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed局部亮黄热斑贴近GT；与多数物体的紫色/暗橙底响应有区别。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1187,
+        "gt_fraction_of_full_image": 0.0007913333333333333,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.178512305021286,
+          0.18333908518155415,
+          0.16032942334810893
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.025407660504182167,
+          0.02259472519159314,
+          0.022212646007537834
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/006.JPG",
+      "key": "capsules_A_006",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "画面中央略偏左、斜置胶囊表面",
+      "visible_rgb_appearance_zh": "局部浅色/环状小区域可见，不能仅凭atlas确定物理缺陷类型。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed在GT邻近有集中亮黄响应，周围其他胶囊仍有较弱条状响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2357,
+        "gt_fraction_of_full_image": 0.0015713333333333334,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.16662909388542174,
+          0.17938233216603597,
+          0.17116709550221762
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.013524449368317898,
+          0.018637972176074963,
+          0.033050318161646525
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/008.JPG",
+      "key": "capsules_A_008",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": "cases/capsules_A_008.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "上部中央偏右的近竖直胶囊下半部",
+      "visible_rgb_appearance_zh": "detail中可见浅绿/浅白小环状斑，区别于更靠下的强白反光；不命名为气泡等物理原因。",
+      "visual_scale": "small_local",
+      "visual_contrast": "moderate_in_detail",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三个seed的明亮热斑均靠近环状斑；seed1虽FN，视觉上该热区仍存在。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 911,
+        "gt_fraction_of_full_image": 0.0006073333333333333,
+        "official_alarm_pattern_seed012": "101",
+        "official_failure_count": 1,
+        "official_scores_seed012": [
+          0.16016508936882018,
+          0.15901033679644266,
+          0.15498729944229125
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.007060444851716335,
+          -0.0017340231935183414,
+          0.01687052210172016
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          31,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "001",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "011",
+          "official": "101"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/010.JPG",
+      "key": "capsules_A_010",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "中央横斜胶囊左端附近",
+      "visible_rgb_appearance_zh": "GT覆盖一个局部表面区域；atlas不能可靠区分凹点、污点或反光。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT附近有橙黄响应，同时其左侧邻近非GT胶囊区域也很亮。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2647,
+        "gt_fraction_of_full_image": 0.0017646666666666668,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.1821580410003662,
+          0.19001232782999675,
+          0.17302273710568747
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.029053396483262356,
+          0.02926796784003574,
+          0.03490595976511637
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/012.JPG",
+      "key": "capsules_A_012",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "中央斜置胶囊的一处表面斑",
+      "visible_rgb_appearance_zh": "GT区域很局部，RGB细节在atlas中不够明确。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed在该处均有集中黄橙斑，其他胶囊边缘也有分散响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1987,
+        "gt_fraction_of_full_image": 0.0013246666666666667,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.15990546345710754,
+          0.1703816513220469,
+          0.15550103187561035
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.0068008189400037,
+          0.009637291332085907,
+          0.01738425453503925
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "101",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/018.JPG",
+      "key": "capsules_A_018",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "上半部偏右横置胶囊中段",
+      "visible_rgb_appearance_zh": "局部浅色区域由GT圈出，atlas不足以确认其材质变化。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT近旁亮斑存在，但左侧相邻位置还有另一条明显亮响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 3847,
+        "gt_fraction_of_full_image": 0.0025646666666666665,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.21966291864713033,
+          0.20171581109364828,
+          0.19711728096008302
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.06655827413002649,
+          0.04097145110368727,
+          0.059000503619511924
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          3,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/024.JPG",
+      "key": "capsules_A_024",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_1.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "下半部偏右的斜置胶囊中段",
+      "visible_rgb_appearance_zh": "一个小局部表面斑由GT标出，细节未知。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT邻近亮黄响应稳定；中部竖直胶囊的条带也有明显响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1016,
+        "gt_fraction_of_full_image": 0.0006773333333333333,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.21931029756863912,
+          0.22706223527590433,
+          0.2117191712061564
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.06620565305153528,
+          0.06631787528594332,
+          0.07360239386558531
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          2,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/028.JPG",
+      "key": "capsules_A_028",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左中部近竖直胶囊中段",
+      "visible_rgb_appearance_zh": "GT圈出小型浅色表面区域，atlas不能可靠判定具体损伤。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed均有相对突出的圆形热斑靠近GT。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2235,
+        "gt_fraction_of_full_image": 0.00149,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.18583115935325623,
+          0.18962918917338054,
+          0.17531685034434
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.03272651483615238,
+          0.02888482918341953,
+          0.0372000730037689
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/035.JPG",
+      "key": "capsules_A_035",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "最上方左侧斜置胶囊",
+      "visible_rgb_appearance_zh": "标注极小的点状区域；未提供detail，atlas中只能看到很小的点。",
+      "visual_scale": "tiny_point",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed该点附近有小型暖色热区；图像仍有多处非GT条状响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 160,
+        "gt_fraction_of_full_image": 0.00010666666666666667,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.1556950072447459,
+          0.16935591300328573,
+          0.16475714246431986
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.0025903627276420427,
+          0.008611553013324724,
+          0.02664036512374876
+        ],
+        "query_normal_scores_below_seed012": [
+          31,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "101",
+          "independent_max": "101",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/037.JPG",
+      "key": "capsules_A_037",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上偏中横置胶囊中段",
+      "visible_rgb_appearance_zh": "极小点状GT区域；atlas中无法排除红轮廓对可见性的影响。",
+      "visual_scale": "tiny_point",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT处有集中黄色小斑，同时右侧胶囊端部也有亮响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 193,
+        "gt_fraction_of_full_image": 0.00012866666666666666,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.16066091458002726,
+          0.1720751961072286,
+          0.16952723662058514
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.00755627006292342,
+          0.011330836117267595,
+          0.03141045928001404
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "101",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/038.JPG",
+      "key": "capsules_A_038",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": "cases/capsules_A_038.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上角横斜胶囊的右端附近",
+      "visible_rgb_appearance_zh": "detail清楚可见绿色表面上的极小黑点；局部对比明确，不能称为不可见低对比。",
+      "visual_scale": "tiny_point",
+      "visual_contrast": "clear_dark_point_in_detail",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三个seed该黑点邻近均有亮黄响应，包括FN的seed0；热斑范围明显大于黑点。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 118,
+        "gt_fraction_of_full_image": 7.866666666666666e-05,
+        "official_alarm_pattern_seed012": "011",
+        "official_failure_count": 1,
+        "official_scores_seed012": [
+          0.13903287251790364,
+          0.17870670358339946,
+          0.16202213962872822
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          -0.014071771999200205,
+          0.017962343593438457,
+          0.023905362288157123
+        ],
+        "query_normal_scores_below_seed012": [
+          26,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          1,
+          1,
+          1
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "011",
+          "independent_max": "001",
+          "independent_mean": "011",
+          "joint_mean": "111",
+          "official": "011"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/040.JPG",
+      "key": "capsules_A_040",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": "cases/capsules_A_040.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "右上部横置胶囊中段偏右",
+      "visible_rgb_appearance_zh": "detail可见深绿/暗色小点，与透明绿色及褐色反射带相混，较038弱。",
+      "visual_scale": "tiny_point",
+      "visual_contrast": "low_to_moderate_in_detail",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT附近为橙色宽斑，seed1稍亮；中央其他胶囊有更显眼暖色响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 138,
+        "gt_fraction_of_full_image": 9.2e-05,
+        "official_alarm_pattern_seed012": "011",
+        "official_failure_count": 1,
+        "official_scores_seed012": [
+          0.13892860412597657,
+          0.16240036487579346,
+          0.1511922081311544
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          -0.01417604039112727,
+          0.0016560048858324516,
+          0.013075430790583292
+        ],
+        "query_normal_scores_below_seed012": [
+          26,
+          31,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "011",
+          "joint_mean": "011",
+          "official": "011"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/051.JPG",
+      "key": "capsules_A_051",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "上半部偏右的横置胶囊端部",
+      "visible_rgb_appearance_zh": "可见明显暗色开口/轮廓缺失样区域；具体破损机制未知。",
+      "visual_scale": "local_object_part",
+      "visual_contrast": "clear_shape_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed均有大而亮的黄白热区靠近GT部位。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 6683,
+        "gt_fraction_of_full_image": 0.004455333333333334,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.27798394362131756,
+          0.2692890286445618,
+          0.2811554769674937
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.12487929910421372,
+          0.10854466865460077,
+          0.14303869962692262
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          8,
+          8,
+          8
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/052.JPG",
+      "key": "capsules_A_052",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "上半部中央斜置胶囊右端",
+      "visible_rgb_appearance_zh": "可见较大暗色缺失/开口样轮廓，与邻近完整胶囊不同。",
+      "visual_scale": "local_object_part",
+      "visual_contrast": "clear_shape_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed在GT与邻近区域形成明显大范围黄白响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 13557,
+        "gt_fraction_of_full_image": 0.009038,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.33057324488957723,
+          0.338901694615682,
+          0.31715704401334127
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.1774686003724734,
+          0.17815733462572098,
+          0.17904026667277018
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          15,
+          15,
+          15
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/055.JPG",
+      "key": "capsules_A_055",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_2.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "下半部中左近竖直胶囊末端",
+      "visible_rgb_appearance_zh": "可见末端暗色分离/缺口样区域，物理类型未确认。",
+      "visual_scale": "local_object_part",
+      "visual_contrast": "clear_shape_difference",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT处黄白响应最显眼之一；同排其他竖直胶囊也有较宽暖色带。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 8151,
+        "gt_fraction_of_full_image": 0.005434,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.34991613229115803,
+          0.4115851640701294,
+          0.3735636512438456
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.1968114877740542,
+          0.2508408040801684,
+          0.2354468739032745
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          15,
+          14,
+          15
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/060.JPG",
+      "key": "capsules_A_060",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "上半部中央横置胶囊右端",
+      "visible_rgb_appearance_zh": "端部可见暗色开口/部分轮廓缺失样结构。",
+      "visual_scale": "local_object_part",
+      "visual_contrast": "clear_shape_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "GT邻近形成稳定黄白热区。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 10504,
+        "gt_fraction_of_full_image": 0.007002666666666667,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.280856325229009,
+          0.2702042678991953,
+          0.28639267683029174
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.12775168071190515,
+          0.10945990790923432,
+          0.14827589948972064
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          13,
+          13,
+          13
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/061.JPG",
+      "key": "capsules_A_061",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上角斜置胶囊下端",
+      "visible_rgb_appearance_zh": "可见端部不规则暗部与形态变化。",
+      "visual_scale": "local_object_part",
+      "visual_contrast": "clear_shape_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed左上GT附近均有显著大亮斑。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 10271,
+        "gt_fraction_of_full_image": 0.006847333333333334,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2890363653500875,
+          0.28897607723871865,
+          0.2989968597888947
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.13593172083298363,
+          0.12823171724875765,
+          0.16088008244832358
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          15,
+          14,
+          15
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/062.JPG",
+      "key": "capsules_A_062",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上角横置胶囊下侧及端部",
+      "visible_rgb_appearance_zh": "可见轮廓不完整及暗色外露区域；不细分破损类型。",
+      "visual_scale": "local_object_part",
+      "visual_contrast": "clear_shape_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "GT附近持续强黄橙响应，明显大于多数普通胶囊响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 13529,
+        "gt_fraction_of_full_image": 0.009019333333333334,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.252888951698939,
+          0.2608742356300354,
+          0.25397905707359314
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.09978430718183515,
+          0.10012987564007442,
+          0.11586227973302204
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          14,
+          13,
+          13
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/065.JPG",
+      "key": "capsules_A_065",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": "cases/capsules_A_065.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "下排偏左横置胶囊，GT覆盖大部分单颗物体",
+      "visible_rgb_appearance_zh": "detail中该胶囊有宽亮白反光和较宽的外形；和邻近胶囊的形状/反光不同，但缺陷语义不能确定，不强行称为破裂。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "unknown_semantic_vs_reflection",
+      "response_relation_to_gt": "partial_near_gt",
+      "response_observation_zh": "GT内有一个稳定亮点及沿反光带的暖响应，但并未整个GT都强；三seed图案相近，判定001。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 21299,
+        "gt_fraction_of_full_image": 0.014199333333333333,
+        "official_alarm_pattern_seed012": "001",
+        "official_failure_count": 2,
+        "official_scores_seed012": [
+          0.14534202615420025,
+          0.1534937798976898,
+          0.14540364543596904
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          -0.007762618362903595,
+          -0.007250580092271197,
+          0.0072868680953979414
+        ],
+        "query_normal_scores_below_seed012": [
+          29,
+          29,
+          31
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          5,
+          5,
+          5
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "000",
+          "independent_mean": "011",
+          "joint_mean": "001",
+          "official": "001"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/068.JPG",
+      "key": "capsules_A_068",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上角较宽短的单颗胶囊",
+      "visible_rgb_appearance_zh": "单颗胶囊呈较圆短/不规则反光外观，GT覆盖大部分物体。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "clear_shape_or_reflection_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "该颗胶囊附近明显黄橙响应，周围也有较广弱响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 25095,
+        "gt_fraction_of_full_image": 0.01673,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.19851036469141642,
+          0.19577393134435017,
+          0.20895537734031677
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.045405720174312575,
+          0.035029571354389166,
+          0.07083859999974568
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          12,
+          14,
+          13
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/071.JPG",
+      "key": "capsules_A_071",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上区域单颗较宽胶囊",
+      "visible_rgb_appearance_zh": "较圆宽外形与大片反光可见，具体缺陷类型未知。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "clear_shape_or_reflection_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "GT物体内部与附近出现稳定亮黄区域。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 24670,
+        "gt_fraction_of_full_image": 0.016446666666666665,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.19320717056592304,
+          0.19916544357935587,
+          0.1955588738123576
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.0401025260488192,
+          0.03842108358939486,
+          0.0574420964717865
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          13,
+          12,
+          12
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/075.JPG",
+      "key": "capsules_A_075",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "右下角短圆胶囊",
+      "visible_rgb_appearance_zh": "该颗胶囊较短圆且表面高亮不均，GT几乎覆盖物体。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "clear_shape_or_reflection_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "右下GT处有集中亮黄热区。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 24146,
+        "gt_fraction_of_full_image": 0.016097333333333335,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.212336403131485,
+          0.22300610144933064,
+          0.21587374011675517
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.05923175861438115,
+          0.062261741459369635,
+          0.07775696277618407
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          11,
+          9,
+          12
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/077.JPG",
+      "key": "capsules_A_077",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_3.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "右上角斜置短宽胶囊",
+      "visible_rgb_appearance_zh": "较宽短的外形及不均匀反光可见。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "clear_shape_or_reflection_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed该胶囊附近橙黄热区稳定，其他物体边缘有弱响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 24082,
+        "gt_fraction_of_full_image": 0.016054666666666665,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.1902567207813263,
+          0.1817859411239624,
+          0.19858097235361735
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.037152076264222456,
+          0.021041581134001397,
+          0.06046419501304626
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          6,
+          8,
+          7
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/078.JPG",
+      "key": "capsules_A_078",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左中部近竖直椭圆胶囊",
+      "visible_rgb_appearance_zh": "单颗物体较宽，内部呈浅色不规则反光；GT覆盖整颗，细分类型未知。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "clear_shape_or_reflection_difference",
+      "response_relation_to_gt": "rim_and_background_competition",
+      "response_observation_zh": "三seedGT内部较暗，轮廓周围较亮；大片物体间背景也呈紫橙响应。111报警不能解释为精确覆盖缺陷。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 26786,
+        "gt_fraction_of_full_image": 0.017857333333333333,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.19417207638422648,
+          0.20631815592447916,
+          0.17768242359161376
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.04106743186712264,
+          0.04557379593451816,
+          0.03956564625104267
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          7,
+          8,
+          9
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "110",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/081.JPG",
+      "key": "capsules_A_081",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上角斜置胶囊",
+      "visible_rgb_appearance_zh": "单颗胶囊较宽短、内部反光不规则；GT为整颗。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "clear_shape_or_reflection_difference",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT附近亮黄局部存在，但沿上排其他胶囊也有宽暖色带。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 23119,
+        "gt_fraction_of_full_image": 0.015412666666666667,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2209185798962911,
+          0.23835051854451497,
+          0.2110409478346507
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.06781393537918726,
+          0.07760615855455397,
+          0.0729241704940796
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          5,
+          5,
+          6
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/084.JPG",
+      "key": "capsules_A_084",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上角短圆胶囊",
+      "visible_rgb_appearance_zh": "明显宽圆形态和不均匀反光，GT覆盖整颗。",
+      "visual_scale": "whole_single_capsule",
+      "visual_contrast": "clear_shape_or_reflection_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "左上物体强黄白响应，三seed稳定。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 24121,
+        "gt_fraction_of_full_image": 0.016080666666666667,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.3556924323240916,
+          0.34804938435554506,
+          0.3550571362177531
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.20258778780698775,
+          0.18730502436558405,
+          0.216940358877182
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          15,
+          15,
+          15
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/086.JPG",
+      "key": "capsules_A_086",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": "cases/capsules_A_086.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左上横斜胶囊表面的一条窄痕",
+      "visible_rgb_appearance_zh": "detail可见细白划痕/条带，与原有强镜面反光交叉；具体损伤类型不作确认。",
+      "visual_scale": "thin_local_trace",
+      "visual_contrast": "low_to_moderate_against_reflections",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "窄痕附近有稳定橙黄热区；GT红线较粗，不能把红线本身算作热响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 999,
+        "gt_fraction_of_full_image": 0.000666,
+        "official_alarm_pattern_seed012": "001",
+        "official_failure_count": 2,
+        "official_scores_seed012": [
+          0.1446769376595815,
+          0.14366687337557474,
+          0.13965079585711163
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          -0.008427706857522338,
+          -0.017077486614386267,
+          0.0015340185165405307
+        ],
+        "query_normal_scores_below_seed012": [
+          29,
+          26,
+          30
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "011",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "011",
+          "official": "001"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/087.JPG",
+      "key": "capsules_A_087",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": "cases/capsules_A_087.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "中央偏上横置胶囊的数条细痕",
+      "visible_rgb_appearance_zh": "detail可见几条细白竖向痕迹，位于亮反射带上方/附近。",
+      "visual_scale": "thin_local_trace",
+      "visual_contrast": "low_to_moderate_against_reflections",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "细痕周围有宽的橙黄斑，seed1较亮；邻近其它反射位置也有响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 527,
+        "gt_fraction_of_full_image": 0.0003513333333333333,
+        "official_alarm_pattern_seed012": "001",
+        "official_failure_count": 2,
+        "official_scores_seed012": [
+          0.13445444504419962,
+          0.1592801034450531,
+          0.13843077818552654
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          -0.018650199472904222,
+          -0.0014642565449078937,
+          0.00031400084495544767
+        ],
+        "query_normal_scores_below_seed012": [
+          20,
+          31,
+          30
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          4,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "011",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "011",
+          "official": "001"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/093.JPG",
+      "key": "capsules_A_093",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": "cases/capsules_A_093.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左中横置胶囊右端附近，另有左下胶囊小标注",
+      "visible_rgb_appearance_zh": "detail可见主要胶囊上的细白纵痕；下方小标注在RGB中不够清楚。",
+      "visual_scale": "thin_local_trace",
+      "visual_contrast": "low_to_moderate_against_reflections",
+      "response_relation_to_gt": "partial_near_gt",
+      "response_observation_zh": "主要细痕附近三seed均有亮窄热区；下方小GT没有同样显眼的热区。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 965,
+        "gt_fraction_of_full_image": 0.0006433333333333333,
+        "official_alarm_pattern_seed012": "001",
+        "official_failure_count": 2,
+        "official_scores_seed012": [
+          0.15092743635177613,
+          0.14274632334709167,
+          0.15425894061724346
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          -0.0021772081653277098,
+          -0.017998036642869336,
+          0.016142163276672367
+        ],
+        "query_normal_scores_below_seed012": [
+          31,
+          26,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          4,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "001"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/095.JPG",
+      "key": "capsules_A_095",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左下横斜胶囊右端附近",
+      "visible_rgb_appearance_zh": "GT为细窄条带，atlas中与白反光叠加，具体痕迹未知。",
+      "visual_scale": "thin_local_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed在该处有显眼窄暖色热区。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1235,
+        "gt_fraction_of_full_image": 0.0008233333333333334,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.1698176125685374,
+          0.18040176431337993,
+          0.1769006848335266
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.016712968051433547,
+          0.01965740432341892,
+          0.038783907492955516
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          5,
+          5,
+          5
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/096.JPG",
+      "key": "capsules_A_096",
+      "class_name": "capsules",
+      "atlas_file": "atlas/capsules_A_4.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "左中偏上横置胶囊中段",
+      "visible_rgb_appearance_zh": "GT为窄竖条/细痕，atlas不足以确认纹理细节。",
+      "visual_scale": "thin_local_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed均有明显窄黄白热区贴近GT，周边物体有较弱条带。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1610,
+        "gt_fraction_of_full_image": 0.0010733333333333333,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.1877989113330841,
+          0.2015483597914378,
+          0.173045285542806
+        ],
+        "official_thresholds_seed012": [
+          0.15310464451710384,
+          0.160744359989961,
+          0.1381167773405711
+        ],
+        "official_margins_seed012": [
+          0.03469426681598026,
+          0.04080399980147678,
+          0.03492850820223489
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/001.JPG",
+      "key": "cashew_A_001",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_001.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果下缘偏左的一小块表面区域",
+      "visible_rgb_appearance_zh": "detail可见贴近阴影边缘的褐色斑/粗糙点，局部并非完全不可见。",
+      "visual_scale": "small_local",
+      "visual_contrast": "moderate_in_detail",
+      "response_relation_to_gt": "near_gt_offset",
+      "response_observation_zh": "三seed均有较宽暖色带靠近GT，但亮带中心偏上/右，不精确填满红轮廓；仍全部FN。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1690,
+        "gt_fraction_of_full_image": 0.0011280022212966818,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.1800242304801941,
+          0.1568218618631363,
+          0.1968880832195282
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.0018627518415451072,
+          -0.04240336239337922,
+          -0.00206867516040804
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          27,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          4,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "000",
+          "independent_mean": "000",
+          "joint_mean": "000",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/007.JPG",
+      "key": "cashew_A_007",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_007.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果下缘偏左表面",
+      "visible_rgb_appearance_zh": "detail可见圆形褐色斑，与浅色表面有对比。",
+      "visual_scale": "small_local",
+      "visual_contrast": "moderate_in_detail",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed有靠近斑点的暖色区域，seed1/2更亮，仍都低于阈值。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1079,
+        "gt_fraction_of_full_image": 0.0007201860335971123,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.16430394649505614,
+          0.19555715918540956,
+          0.19759265184402466
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.017583035826683052,
+          -0.0036680650711059526,
+          -0.001364106535911569
+        ],
+        "query_normal_scores_below_seed012": [
+          31,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "011",
+          "independent_max": "000",
+          "independent_mean": "011",
+          "joint_mean": "011",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/010.JPG",
+      "key": "cashew_A_010",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_010.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果上方内凹口下方",
+      "visible_rgb_appearance_zh": "detail可见浅褐、低对比的小块表面变化。",
+      "visual_scale": "small_local",
+      "visual_contrast": "low_in_detail",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed该处均有局部暖色响应，seed1更亮；非GT右侧也有局部响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2238,
+        "gt_fraction_of_full_image": 0.0014937686220485055,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.16485062837600709,
+          0.17640765011310577,
+          0.14447806477546693
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.017036353945732108,
+          -0.022817574143409736,
+          -0.0544786936044693
+        ],
+        "query_normal_scores_below_seed012": [
+          31,
+          32,
+          25
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "000",
+          "independent_mean": "010",
+          "joint_mean": "000",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/018.JPG",
+      "key": "cashew_A_018",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左侧外缘与右上端两处",
+      "visible_rgb_appearance_zh": "atlas可见边缘小缺口/不规则轮廓，具体细节受GT线影响。",
+      "visual_scale": "small_local_multi",
+      "visual_contrast": "moderate_shape_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "两处GT近旁均有亮黄热区。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 4696,
+        "gt_fraction_of_full_image": 0.003134377769946283,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2615781545639038,
+          0.2846173822879791,
+          0.23653169274330138
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.07969117224216463,
+          0.0853921580314636,
+          0.03757493436336515
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          9,
+          9,
+          8
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/020.JPG",
+      "key": "cashew_A_020",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果右下侧外缘",
+      "visible_rgb_appearance_zh": "可见小暗色缺口样区域，细分类型未确认。",
+      "visual_scale": "small_local",
+      "visual_contrast": "clear_dark_or_edge_difference",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "右下GT近旁集中黄白响应，三seed均显眼。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1875,
+        "gt_fraction_of_full_image": 0.0012514817543972062,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2660629957914352,
+          0.33912600576877594,
+          0.2594261735677719
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.08417601346969603,
+          0.13990078151226043,
+          0.06046941518783569
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          4,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/022.JPG",
+      "key": "cashew_A_022",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左上端靠内侧边缘",
+      "visible_rgb_appearance_zh": "GT处边缘有小型不规则/浅色变化，atlas不能充分确认材质。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed左上GT附近均有集中亮黄斑。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 5925,
+        "gt_fraction_of_full_image": 0.003954682343895172,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2115871399641037,
+          0.21961550712585448,
+          0.20222936272621156
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.0297001576423645,
+          0.02039028286933897,
+          0.0032726043462753263
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          7,
+          7,
+          6
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "110",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/023.JPG",
+      "key": "cashew_A_023",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果上方内凹口右侧边缘",
+      "visible_rgb_appearance_zh": "GT圈出浅色小区域，atlas下可见细节有限。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_but_stronger_elsewhere",
+      "response_observation_zh": "GT处有暖响应，但三seed最显眼黄白斑位于腰果下左表面非GT处；111不等于热点完全定位正确。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 4242,
+        "gt_fraction_of_full_image": 0.0028313523211482396,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.22887981235980986,
+          0.22000273764133454,
+          0.2281747043132782
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.04699283003807067,
+          0.020777513384819035,
+          0.029217945933341954
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          1,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/028.JPG",
+      "key": "cashew_A_028",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_1.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果右上端外缘",
+      "visible_rgb_appearance_zh": "GT对应一个小暗色点/缺口，在边缘可见。",
+      "visual_scale": "small_local",
+      "visual_contrast": "moderate_in_atlas",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed右上端均有明显亮热区。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1054,
+        "gt_fraction_of_full_image": 0.0007034996102051495,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.25718494355678556,
+          0.25680833458900454,
+          0.2628156661987305
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.07529796123504637,
+          0.05758311033248903,
+          0.06385890781879425
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/030.JPG",
+      "key": "cashew_A_030",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果右上部多个小斑",
+      "visible_rgb_appearance_zh": "atlas可见深色点状痕迹，与浅色物体对比明确。",
+      "visual_scale": "small_local_multi",
+      "visual_contrast": "clear_dark_points",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "右上多处GT邻近形成较大黄白响应，另有内部暖斑。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1950,
+        "gt_fraction_of_full_image": 0.0013015410245730945,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.3240426599979401,
+          0.36149696111679075,
+          0.3099793404340744
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.14215567767620088,
+          0.16227173686027524,
+          0.11102258205413815
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          7,
+          7,
+          7
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/036.JPG",
+      "key": "cashew_A_036",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左上偏中一块表面区域",
+      "visible_rgb_appearance_zh": "GT围住较宽浅色区域；atlas中表面纹理变化不易独立判定。",
+      "visual_scale": "local_patch",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed该区域强黄白响应，明显大于周围底响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 14623,
+        "gt_fraction_of_full_image": 0.009760222770426851,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.3326086223125458,
+          0.3622520059347153,
+          0.2913189917802811
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.1507216399908066,
+          0.16302678167819978,
+          0.09236223340034486
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          10,
+          10,
+          10
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/041.JPG",
+      "key": "cashew_A_041",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果中心表面",
+      "visible_rgb_appearance_zh": "GT围住较小不规则斑块；atlas对具体颜色/材质不够清楚。",
+      "visual_scale": "small_local",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "中心GT附近三seed均有集中黄白响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 6810,
+        "gt_fraction_of_full_image": 0.004545381731970654,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.3155201613903046,
+          0.3305901825428009,
+          0.3169102817773819
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.1336331790685654,
+          0.13136495828628542,
+          0.11795352339744566
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          9,
+          9,
+          9
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/043.JPG",
+      "key": "cashew_A_043",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果下部偏左一个极小点",
+      "visible_rgb_appearance_zh": "atlas可辨一个深色点，GT虽小但局部对比可见。",
+      "visual_scale": "tiny_point",
+      "visual_contrast": "clear_dark_point_in_atlas",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "小点附近有亮黄热斑，同时上右部有另一显眼非GT响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 579,
+        "gt_fraction_of_full_image": 0.00038645756575785733,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2747895777225494,
+          0.24872604310512542,
+          0.2548099547624588
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.09290259540081022,
+          0.04950081884860991,
+          0.05585319638252259
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          4,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/045.JPG",
+      "key": "cashew_A_045",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_045.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左侧内一点的窄长表面区域",
+      "visible_rgb_appearance_zh": "detail可见很浅的纵向凹痕/擦痕样变化，与正常纹理接近，类型未知。",
+      "visual_scale": "thin_small_trace",
+      "visual_contrast": "low_in_detail",
+      "response_relation_to_gt": "near_gt_offset",
+      "response_observation_zh": "GT右侧有宽橙色斑，红轮廓内并非热斑最亮处；三seed响应都不突出。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 955,
+        "gt_fraction_of_full_image": 0.000637421373572977,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.14929449260234834,
+          0.17413215339183807,
+          0.1480482190847397
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.032592489719390855,
+          -0.025093070864677436,
+          -0.05090853929519654
+        ],
+        "query_normal_scores_below_seed012": [
+          25,
+          32,
+          26
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "000",
+          "independent_mean": "000",
+          "joint_mean": "000",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/046.JPG",
+      "key": "cashew_A_046",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_046.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左下侧浅斑与右侧极小暗点",
+      "visible_rgb_appearance_zh": "detail可见左侧低对比斑块，右侧另有小深色点；两部分外观不同。",
+      "visual_scale": "small_local_multi",
+      "visual_contrast": "mixed_low_patch_clear_point",
+      "response_relation_to_gt": "partial_near_gt",
+      "response_observation_zh": "左侧GT附近有明显暖斑，右侧小GT没有同等鲜明局部峰；三seed相似。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2887,
+        "gt_fraction_of_full_image": 0.0019269481733038584,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.17745504677295684,
+          0.1693968504667282,
+          0.1865489214658737
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.004431935548782351,
+          -0.02982837378978731,
+          -0.012407836914062526
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          30,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          5,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "001",
+          "independent_max": "100",
+          "independent_mean": "100",
+          "joint_mean": "000",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/059.JPG",
+      "key": "cashew_A_059",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_059.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果右上外缘的一小片表面",
+      "visible_rgb_appearance_zh": "detail可见浅色片状/剥落样痕迹；仅描述外观，不确认加工成因。",
+      "visual_scale": "small_local",
+      "visual_contrast": "moderate_in_detail",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed均有明显黄橙热区靠近GT，略向其右下扩展；该处可见却三次FN。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1009,
+        "gt_fraction_of_full_image": 0.0006734640480996167,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.1736709624528885,
+          0.15422602891921997,
+          0.17498943507671355
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.008216019868850705,
+          -0.044999195337295544,
+          -0.023967323303222682
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          27,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "100",
+          "independent_max": "000",
+          "independent_mean": "100",
+          "joint_mean": "110",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/061.JPG",
+      "key": "cashew_A_061",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_2.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_061.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果中下部两点及右上内部一点",
+      "visible_rgb_appearance_zh": "detail中三处细小深色点/凹点可见，局部对比存在。",
+      "visual_scale": "tiny_points_multi",
+      "visual_contrast": "clear_dark_points_in_detail",
+      "response_relation_to_gt": "weak_or_offset_partial",
+      "response_observation_zh": "三seed为较宽、偏移的弱橙斑；有些GT邻近有响应，但未形成各点一一对应的集中亮峰。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 444,
+        "gt_fraction_of_full_image": 0.00029635087944125844,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.1614694595336914,
+          0.1541649341583252,
+          0.15586798191070556
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.020417522788047787,
+          -0.04506029009819032,
+          -0.04308877646923068
+        ],
+        "query_normal_scores_below_seed012": [
+          30,
+          27,
+          28
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          3,
+          3
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "000",
+          "independent_mean": "100",
+          "joint_mean": "100",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/062.JPG",
+      "key": "cashew_A_062",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_062.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左上内侧与右上内侧两个小点",
+      "visible_rgb_appearance_zh": "detail可见两个小深色凹点，右点较清楚；左点更细。",
+      "visual_scale": "tiny_points_multi",
+      "visual_contrast": "clear_dark_points_in_detail",
+      "response_relation_to_gt": "partial_near_gt",
+      "response_observation_zh": "右侧点近旁有暖色峰，左侧更亮斑偏向GT外侧；其它表面也有竞争热斑。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 312,
+        "gt_fraction_of_full_image": 0.00020824656393169514,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.1761378288269043,
+          0.15443142652511596,
+          0.1595092236995697
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.005749153494834902,
+          -0.04479379773139955,
+          -0.03944753468036652
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          27,
+          29
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          3,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "100",
+          "independent_mean": "100",
+          "joint_mean": "100",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/063.JPG",
+      "key": "cashew_A_063",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_063.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果中心偏下单个极小点",
+      "visible_rgb_appearance_zh": "detail清楚可见深褐/黑色小点或小凹口；不能归类为低对比不可见。",
+      "visual_scale": "tiny_point",
+      "visual_contrast": "clear_dark_point_in_detail",
+      "response_relation_to_gt": "weak_diffuse_offset",
+      "response_observation_zh": "三个seed均为较弱、宽且偏向点上方的暖响应；GT点本身没有鲜明黄色峰，红轮廓不能算模型响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 126,
+        "gt_fraction_of_full_image": 8.409957389549227e-05,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.1242527574300766,
+          0.12210186719894409,
+          0.12144317626953124
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.05763422489166259,
+          -0.07712335705757142,
+          -0.07751358211040499
+        ],
+        "query_normal_scores_below_seed012": [
+          9,
+          7,
+          5
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          1,
+          0,
+          0
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "000",
+          "independent_mean": "000",
+          "joint_mean": "000",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/064.JPG",
+      "key": "cashew_A_064",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_064.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左部偏中与左下两个极小点",
+      "visible_rgb_appearance_zh": "detail可见两个小褐色点，均可与浅色表面区分。",
+      "visual_scale": "tiny_points_multi",
+      "visual_contrast": "clear_dark_points_in_detail",
+      "response_relation_to_gt": "weak_diffuse_with_remote_peak",
+      "response_observation_zh": "GT附近响应弱/偏移；全图左上背景另有非常显眼热斑，不能只看GT crop推断图像分数来源。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 256,
+        "gt_fraction_of_full_image": 0.00017086897553369857,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.17580389082431794,
+          0.16018931567668915,
+          0.150507190823555
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.006083091497421256,
+          -0.03903590857982636,
+          -0.048449567556381246
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          27,
+          28
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          0,
+          0
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "100",
+          "independent_max": "100",
+          "independent_mean": "110",
+          "joint_mean": "110",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/069.JPG",
+      "key": "cashew_A_069",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_069.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果中下偏左与上右内部两个极小点",
+      "visible_rgb_appearance_zh": "detail可见小褐色点/凹口；左下点较清晰，上右更细小。",
+      "visual_scale": "tiny_points_multi",
+      "visual_contrast": "moderate_to_clear_in_detail",
+      "response_relation_to_gt": "weak_diffuse_offset",
+      "response_observation_zh": "三seedGT附近只有弱宽暖斑，局部峰偏移；其他表面区域可更暖，缺陷不突出。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 220,
+        "gt_fraction_of_full_image": 0.00014684052584927222,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.15023232698440553,
+          0.11994247734546662,
+          0.13609559535980226
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.031654655337333665,
+          -0.07928274691104889,
+          -0.06286116302013398
+        ],
+        "query_normal_scores_below_seed012": [
+          26,
+          7,
+          21
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          2,
+          1
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "000",
+          "independent_max": "000",
+          "independent_mean": "000",
+          "joint_mean": "000",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/070.JPG",
+      "key": "cashew_A_070",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_070.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果右下表面单个极小点",
+      "visible_rgb_appearance_zh": "detail可见清楚的小深褐点/凹口，与浅色表面有对比。",
+      "visual_scale": "tiny_point",
+      "visual_contrast": "clear_dark_point_in_detail",
+      "response_relation_to_gt": "weak_near_gt_stronger_elsewhere",
+      "response_observation_zh": "GT邻近为弱、向右上偏移的暖斑；全图右上端非GT处明显更亮，下面背景也有响应。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 179,
+        "gt_fraction_of_full_image": 0.0001194747914864533,
+        "official_alarm_pattern_seed012": "000",
+        "official_failure_count": 3,
+        "official_scores_seed012": [
+          0.17304194569587708,
+          0.1773996412754059,
+          0.16617121994495393
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.008845036625862113,
+          -0.02182558298110962,
+          -0.0327855384349823
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          31
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          2,
+          0,
+          0
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "110",
+          "independent_max": "100",
+          "independent_mean": "100",
+          "joint_mean": "110",
+          "official": "000"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/072.JPG",
+      "key": "cashew_A_072",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_072.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果中下部三处极小点",
+      "visible_rgb_appearance_zh": "detail可见三个清楚深色小点/凹口，三点分散。",
+      "visual_scale": "tiny_points_multi",
+      "visual_contrast": "clear_dark_points_in_detail",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "三点邻近均有暖色峰，seed0/1更亮；左侧非GT边缘也有显眼亮斑。seed2点附近响应仍可见但较弱。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 445,
+        "gt_fraction_of_full_image": 0.00029701833637693696,
+        "official_alarm_pattern_seed012": "110",
+        "official_failure_count": 1,
+        "official_scores_seed012": [
+          0.22144795656204225,
+          0.2285735070705414,
+          0.18494583666324615
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.039560974240303054,
+          0.029348282814025878,
+          -0.014010921716690078
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          2,
+          2
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "110",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "110"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/074.JPG",
+      "key": "cashew_A_074",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_074.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左中、中央偏下和右上内部三处小点",
+      "visible_rgb_appearance_zh": "detail可见三处细小暗点；GT外仍有普通纹理，不能把所有纹理认作缺陷。",
+      "visual_scale": "tiny_points_multi",
+      "visual_contrast": "clear_dark_points_in_detail",
+      "response_relation_to_gt": "offset_and_competing_response",
+      "response_observation_zh": "右侧一条宽橙色热带较显眼且偏离精确GT点，其余GT点响应较弱；seed1更亮但并非三点精确定位。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 413,
+        "gt_fraction_of_full_image": 0.0002756597144352246,
+        "official_alarm_pattern_seed012": "010",
+        "official_failure_count": 2,
+        "official_scores_seed012": [
+          0.1805536061525345,
+          0.20356605648994447,
+          0.18155764639377595
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          -0.001333376169204703,
+          0.0043408322334289595,
+          -0.017399111986160287
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          1,
+          1,
+          0
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "110",
+          "independent_max": "110",
+          "independent_mean": "110",
+          "joint_mean": "110",
+          "official": "010"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/079.JPG",
+      "key": "cashew_A_079",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_3.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果下半部斜横向细长痕迹",
+      "visible_rgb_appearance_zh": "atlas中GT圈住一条细长线，未经放大不能独立判定真实划痕对比。",
+      "visual_scale": "thin_extended_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed沿该线及右端有强黄白热区。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2236,
+        "gt_fraction_of_full_image": 0.0014924337081771485,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.3167789429426193,
+          0.2938147634267807,
+          0.3172546118497849
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.13489196062088013,
+          0.09458953917026519,
+          0.11829785346984864
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          10,
+          9,
+          9
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/083.JPG",
+      "key": "cashew_A_083",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 1,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果中央偏上多条短线状区域",
+      "visible_rgb_appearance_zh": "GT为短线状/不规则细痕，atlas细节不够清楚。",
+      "visual_scale": "thin_local_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT附近有亮黄响应，右部及下部非GT表面也有显眼暖斑。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 4682,
+        "gt_fraction_of_full_image": 0.003125033372846784,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2522361010313034,
+          0.2613272875547409,
+          0.24797554910182953
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.0703491187095642,
+          0.062102063298225374,
+          0.0490187907218933
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          4,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/084.JPG",
+      "key": "cashew_A_084",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 2,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果右下表面斜向细长线",
+      "visible_rgb_appearance_zh": "atlas可见GT标出的斜线，但红线影响对真实对比的判断。",
+      "visual_scale": "thin_extended_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "沿线附近有暖色响应，上方凹口附近也有较亮非GT小斑。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2212,
+        "gt_fraction_of_full_image": 0.001476414741720864,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.23199316561222078,
+          0.23153797090053557,
+          0.22578397989273072
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.05010618329048158,
+          0.03231274664402006,
+          0.026827221512794486
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          5,
+          5,
+          5
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/085.JPG",
+      "key": "cashew_A_085",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 3,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果下半部近横向细长线",
+      "visible_rgb_appearance_zh": "GT为细线；atlas无法可靠判断底层痕迹是否低对比。",
+      "visual_scale": "thin_extended_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt",
+      "response_observation_zh": "三seed有近横向黄橙亮带，与GT相邻。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 1598,
+        "gt_fraction_of_full_image": 0.001066596183214259,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2445136457681656,
+          0.21100876331329346,
+          0.23747649788856506
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.0626266634464264,
+          0.011783539056777953,
+          0.03851973950862883
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          7,
+          7,
+          9
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/089.JPG",
+      "key": "cashew_A_089",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 4,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果中央偏右不规则短条区域",
+      "visible_rgb_appearance_zh": "GT圈出局部细条/片状区域，atlas对物理类型判断不足。",
+      "visual_scale": "thin_local_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "near_gt_with_competition",
+      "response_observation_zh": "GT附近有亮黄条状响应，同时上方内凹边缘有额外暖斑。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 6034,
+        "gt_fraction_of_full_image": 0.00402743514988413,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.21700459718704224,
+          0.23076237440109254,
+          0.21934742033481597
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.03511761486530304,
+          0.03153715014457703,
+          0.020390661954879735
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          6,
+          5,
+          6
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/092.JPG",
+      "key": "cashew_A_092",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 5,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左中纵向长痕，另有下缘小段",
+      "visible_rgb_appearance_zh": "GT主体为长条，RGB底层纹理对比在atlas中未知。",
+      "visual_scale": "thin_extended_trace",
+      "visual_contrast": "unknown_at_atlas_resolution",
+      "response_relation_to_gt": "partial_near_gt",
+      "response_observation_zh": "主体长痕附近亮黄响应明显；下缘小段的响应较弱且红线可能主导可见性。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 6883,
+        "gt_fraction_of_full_image": 0.004594106088275185,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.23442292511463164,
+          0.23484821617603302,
+          0.26207459568977354
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.05253594279289245,
+          0.03562299191951751,
+          0.0631178373098373
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          9,
+          10,
+          8
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/093.JPG",
+      "key": "cashew_A_093",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 6,
+      "atlas_reviewed": true,
+      "detail_file": "cases/cashew_A_093.jpg",
+      "detail_reviewed": true,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "腰果左中纵向分叉细痕",
+      "visible_rgb_appearance_zh": "detail显示低对比细浅色划痕样纹理，不作物理成因判断。",
+      "visual_scale": "thin_extended_trace",
+      "visual_contrast": "low_in_detail",
+      "response_relation_to_gt": "partial_near_gt",
+      "response_observation_zh": "上半条附近有稳定亮暖色带，下半分叉GT处热响应较弱；三个seed图案类似，seed1仅阈值下方。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 2511,
+        "gt_fraction_of_full_image": 0.0016759843654887386,
+        "official_alarm_pattern_seed012": "101",
+        "official_failure_count": 1,
+        "official_scores_seed012": [
+          0.20695637166500092,
+          0.19822702407836915,
+          0.19916342794895173
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.025069389343261722,
+          -0.0009982001781463634,
+          0.00020666956901549405
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          4,
+          4,
+          4
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "100",
+          "independent_max": "110",
+          "independent_mean": "110",
+          "joint_mean": "110",
+          "official": "101"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/096.JPG",
+      "key": "cashew_A_096",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 7,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "物体大范围，包括前方附加/重叠的腰果部分",
+      "visible_rgb_appearance_zh": "可见两个形体重叠或异常组合样结构，GT覆盖很大范围；不把物体数当人工标签。",
+      "visual_scale": "large_object_configuration",
+      "visual_contrast": "clear_shape_configuration",
+      "response_relation_to_gt": "broad_near_gt",
+      "response_observation_zh": "中间接触/轮廓附近和下部有大片亮响应，图像111。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 333751,
+        "gt_fraction_of_full_image": 0.2227644197396384,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.2951183617115021,
+          0.3024693429470062,
+          0.29667544960975645
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.11323137938976288,
+          0.10324411869049072,
+          0.09771869122982021
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          10,
+          10,
+          10
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/097.JPG",
+      "key": "cashew_A_097",
+      "class_name": "cashew",
+      "atlas_file": "atlas/cashew_A_4.jpg",
+      "atlas_row_one_based": 8,
+      "atlas_reviewed": true,
+      "detail_file": null,
+      "detail_reviewed": false,
+      "observation_type": "AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION",
+      "location_is_gt_guided": true,
+      "gt_region_in_full_image_zh": "两个上下相接/重叠形体的大范围区域",
+      "visible_rgb_appearance_zh": "上下两个腰果样形体明显重叠，GT覆盖整个配置的大部分。",
+      "visual_scale": "large_object_configuration",
+      "visual_contrast": "clear_shape_configuration",
+      "response_relation_to_gt": "broad_near_gt",
+      "response_observation_zh": "连接边缘与下方轮廓有极亮黄白响应，三seed稳定。",
+      "semantic_defect_type": "UNCONFIRMED; appearance description only",
+      "frozen_numerical_context": {
+        "gt_pixels": 406113,
+        "gt_fraction_of_full_image": 0.27106293851920676,
+        "official_alarm_pattern_seed012": "111",
+        "official_failure_count": 0,
+        "official_scores_seed012": [
+          0.380167031288147,
+          0.4017454028129578,
+          0.38561572730541227
+        ],
+        "official_thresholds_seed012": [
+          0.1818869823217392,
+          0.1992252242565155,
+          0.19895675837993623
+        ],
+        "official_margins_seed012": [
+          0.1982800489664078,
+          0.20252017855644228,
+          0.18665896892547604
+        ],
+        "query_normal_scores_below_seed012": [
+          32,
+          32,
+          32
+        ],
+        "official_topk_gt_intersection_cells_seed012": [
+          10,
+          10,
+          10
+        ],
+        "all_five_arm_alarm_patterns": {
+          "bnm": "111",
+          "independent_max": "111",
+          "independent_mean": "111",
+          "joint_mean": "111",
+          "official": "111"
+        }
+      },
+      "limitation": "Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling."
+    }
+  ],
+  "summary_with_counterevidence": [
+    {
+      "finding_zh": "不能把共同持续漏检统一描述为低对比：cashew063/069的极小深色点在detail中可见，但三seed局部响应弱、宽或偏移。",
+      "ids": [
+        "cashew_A_063",
+        "cashew_A_069"
+      ],
+      "counterexample_zh": "cashew045的浅痕确实低对比；四张共同持续漏检不是单一视觉类型。"
+    },
+    {
+      "finding_zh": "近GT有明显热区与整图FN可以共存：cashew059的浅色片状痕迹、capsules038的小黑点、capsules008的浅色小环，漏检seed仍有近GT暖色峰。",
+      "ids": [
+        "cashew_A_059",
+        "capsules_A_038",
+        "capsules_A_008"
+      ],
+      "counterexample_zh": "cashew063/070存在弱/偏移响应，不能把所有FN归因于阈值或读出稀释。"
+    },
+    {
+      "finding_zh": "单纯扩大图像热点响应不保证更贴近缺陷：cashew074有明显偏移热带，cashew070上端及cashew064背景的热区比小点更显眼。",
+      "ids": [
+        "cashew_A_074",
+        "cashew_A_070",
+        "cashew_A_064"
+      ],
+      "counterexample_zh": "这些为目视相对显眼程度，未在此新算峰值来源；不能据此断言哪个位置决定全部图像分数。"
+    },
+    {
+      "finding_zh": "成功报警同样需要定位对照：cashew023的显眼亮斑位于下左非GT，capsules078有广泛背景和GT轮廓外响应。",
+      "ids": [
+        "cashew_A_023",
+        "capsules_A_078"
+      ],
+      "counterexample_zh": "两例也有GT邻近响应；不能反向说模型完全没有缺陷信息。"
+    },
+    {
+      "finding_zh": "漏检不全是小点：capsules065的GT覆盖大部分单颗胶囊，面积约1.420%整图；视觉上主要是外形/反光差异，具体缺陷语义unknown。",
+      "ids": [
+        "capsules_A_065"
+      ],
+      "counterexample_zh": "该对象的物理损伤无法从所给RGB可靠确认，不能据外观否认原GT或改标签。"
+    },
+    {
+      "finding_zh": "保留小缺陷成功对照：capsules035/037、cashew043等GT很小仍111，cashew028与059都在右上边缘但报警表现不同。",
+      "ids": [
+        "capsules_A_035",
+        "capsules_A_037",
+        "cashew_A_043",
+        "cashew_A_028",
+        "cashew_A_059"
+      ],
+      "counterexample_zh": "这些不是面积/亮度严格匹配的对照，不能单凭目视排除尺寸、纹理或参考组效应。"
+    }
+  ],
+  "visual_contrast_counts": {
+    "unknown_at_atlas_resolution": 22,
+    "moderate_in_detail": 4,
+    "clear_dark_point_in_detail": 3,
+    "low_to_moderate_in_detail": 1,
+    "clear_shape_difference": 6,
+    "unknown_semantic_vs_reflection": 1,
+    "clear_shape_or_reflection_difference": 7,
+    "low_to_moderate_against_reflections": 3,
+    "low_in_detail": 3,
+    "moderate_shape_difference": 1,
+    "clear_dark_or_edge_difference": 1,
+    "moderate_in_atlas": 1,
+    "clear_dark_points": 1,
+    "clear_dark_point_in_atlas": 1,
+    "mixed_low_patch_clear_point": 1,
+    "clear_dark_points_in_detail": 5,
+    "moderate_to_clear_in_detail": 1,
+    "clear_shape_configuration": 2
+  },
+  "response_relation_counts": {
+    "near_gt": 34,
+    "near_gt_with_competition": 12,
+    "partial_near_gt": 6,
+    "rim_and_background_competition": 1,
+    "near_gt_offset": 2,
+    "near_gt_but_stronger_elsewhere": 1,
+    "weak_or_offset_partial": 1,
+    "weak_diffuse_offset": 2,
+    "weak_diffuse_with_remote_peak": 1,
+    "weak_near_gt_stronger_elsewhere": 1,
+    "offset_and_competing_response": 1,
+    "broad_near_gt": 2
+  },
+  "limits": [
+    "AI visual impressions, not independent human annotations or revised GT.",
+    "Historical development images already exposed; observations do not validate a new method.",
+    "Atlas resize and JPEG, plus GT contours and RGB blending, limit tiny-defect assessment. Unknown is retained where appearance is not resolvable.",
+    "No population prevalence, causal mechanism, threshold tuning, or normal-image conclusion follows from this anomaly-only review; normal review is handled separately."
+  ],
+  "verification": {
+    "all_64_anomaly_cases_present_once": true,
+    "all_8_pages_and_22_available_details_recorded": true,
+    "input_hashes_unchanged": true,
+    "note_source_sha256": "ba404e3a39e1bc457b08763322127d0cef0c1d8c323a4fa682ecfe8c3bd33e82",
+    "note_source": "import hashlib\nimport json\nfrom collections import Counter\nfrom pathlib import Path\n\nROOT=Path('/Users/kaigeliang/course/y3/cv/project/per-image-failure-audit')\nBASE=ROOT/'research/outputs/per_image_failure_v1'\nRESULTS=BASE/'results'\ncases=json.loads((RESULTS/'cases.json').read_text())\ncases=[r for r in cases if r['label']==1]\nscores={r['id']:r for r in json.loads((BASE/'independent_scores.json').read_text())['per_image']}\n\n# Each observation below was entered after viewing the corresponding atlas page.\n# All 22 available official-ever-FN detail cards were also viewed, without new images.\n# Tuple: key, GT-region location, RGB observation, visible spatial scale,\n#        visual contrast, model-response relation, model-response observation.\nnotes=[\n('capsules_A_000','左上部斜置胶囊表面','GT标出一处小圆斑；atlas尺度下颜色/材质细节无法可靠确认。','small_local','unknown_at_atlas_resolution','near_gt','三seed均在该小区域附近形成亮黄热斑；还有胶囊端点/反光附近的弱响应。'),\n('capsules_A_004','上半部偏右、斜置胶囊中段','GT为很小的局部表面点状区域，细节被缩略尺度及红轮廓影响。','small_local','unknown_at_atlas_resolution','near_gt','三seed局部亮黄热斑贴近GT；与多数物体的紫色/暗橙底响应有区别。'),\n('capsules_A_006','画面中央略偏左、斜置胶囊表面','局部浅色/环状小区域可见，不能仅凭atlas确定物理缺陷类型。','small_local','unknown_at_atlas_resolution','near_gt','三seed在GT邻近有集中亮黄响应，周围其他胶囊仍有较弱条状响应。'),\n('capsules_A_008','上部中央偏右的近竖直胶囊下半部','detail中可见浅绿/浅白小环状斑，区别于更靠下的强白反光；不命名为气泡等物理原因。','small_local','moderate_in_detail','near_gt','三个seed的明亮热斑均靠近环状斑；seed1虽FN，视觉上该热区仍存在。'),\n('capsules_A_010','中央横斜胶囊左端附近','GT覆盖一个局部表面区域；atlas不能可靠区分凹点、污点或反光。','small_local','unknown_at_atlas_resolution','near_gt_with_competition','GT附近有橙黄响应，同时其左侧邻近非GT胶囊区域也很亮。'),\n('capsules_A_012','中央斜置胶囊的一处表面斑','GT区域很局部，RGB细节在atlas中不够明确。','small_local','unknown_at_atlas_resolution','near_gt','三seed在该处均有集中黄橙斑，其他胶囊边缘也有分散响应。'),\n('capsules_A_018','上半部偏右横置胶囊中段','局部浅色区域由GT圈出，atlas不足以确认其材质变化。','small_local','unknown_at_atlas_resolution','near_gt_with_competition','GT近旁亮斑存在，但左侧相邻位置还有另一条明显亮响应。'),\n('capsules_A_024','下半部偏右的斜置胶囊中段','一个小局部表面斑由GT标出，细节未知。','small_local','unknown_at_atlas_resolution','near_gt_with_competition','GT邻近亮黄响应稳定；中部竖直胶囊的条带也有明显响应。'),\n('capsules_A_028','左中部近竖直胶囊中段','GT圈出小型浅色表面区域，atlas不能可靠判定具体损伤。','small_local','unknown_at_atlas_resolution','near_gt','三seed均有相对突出的圆形热斑靠近GT。'),\n('capsules_A_035','最上方左侧斜置胶囊','标注极小的点状区域；未提供detail，atlas中只能看到很小的点。','tiny_point','unknown_at_atlas_resolution','near_gt','三seed该点附近有小型暖色热区；图像仍有多处非GT条状响应。'),\n('capsules_A_037','左上偏中横置胶囊中段','极小点状GT区域；atlas中无法排除红轮廓对可见性的影响。','tiny_point','unknown_at_atlas_resolution','near_gt_with_competition','GT处有集中黄色小斑，同时右侧胶囊端部也有亮响应。'),\n('capsules_A_038','左上角横斜胶囊的右端附近','detail清楚可见绿色表面上的极小黑点；局部对比明确，不能称为不可见低对比。','tiny_point','clear_dark_point_in_detail','near_gt','三个seed该黑点邻近均有亮黄响应，包括FN的seed0；热斑范围明显大于黑点。'),\n('capsules_A_040','右上部横置胶囊中段偏右','detail可见深绿/暗色小点，与透明绿色及褐色反射带相混，较038弱。','tiny_point','low_to_moderate_in_detail','near_gt_with_competition','GT附近为橙色宽斑，seed1稍亮；中央其他胶囊有更显眼暖色响应。'),\n('capsules_A_051','上半部偏右的横置胶囊端部','可见明显暗色开口/轮廓缺失样区域；具体破损机制未知。','local_object_part','clear_shape_difference','near_gt','三seed均有大而亮的黄白热区靠近GT部位。'),\n('capsules_A_052','上半部中央斜置胶囊右端','可见较大暗色缺失/开口样轮廓，与邻近完整胶囊不同。','local_object_part','clear_shape_difference','near_gt','三seed在GT与邻近区域形成明显大范围黄白响应。'),\n('capsules_A_055','下半部中左近竖直胶囊末端','可见末端暗色分离/缺口样区域，物理类型未确认。','local_object_part','clear_shape_difference','near_gt_with_competition','GT处黄白响应最显眼之一；同排其他竖直胶囊也有较宽暖色带。'),\n('capsules_A_060','上半部中央横置胶囊右端','端部可见暗色开口/部分轮廓缺失样结构。','local_object_part','clear_shape_difference','near_gt','GT邻近形成稳定黄白热区。'),\n('capsules_A_061','左上角斜置胶囊下端','可见端部不规则暗部与形态变化。','local_object_part','clear_shape_difference','near_gt','三seed左上GT附近均有显著大亮斑。'),\n('capsules_A_062','左上角横置胶囊下侧及端部','可见轮廓不完整及暗色外露区域；不细分破损类型。','local_object_part','clear_shape_difference','near_gt','GT附近持续强黄橙响应，明显大于多数普通胶囊响应。'),\n('capsules_A_065','下排偏左横置胶囊，GT覆盖大部分单颗物体','detail中该胶囊有宽亮白反光和较宽的外形；和邻近胶囊的形状/反光不同，但缺陷语义不能确定，不强行称为破裂。','whole_single_capsule','unknown_semantic_vs_reflection','partial_near_gt','GT内有一个稳定亮点及沿反光带的暖响应，但并未整个GT都强；三seed图案相近，判定001。'),\n('capsules_A_068','左上角较宽短的单颗胶囊','单颗胶囊呈较圆短/不规则反光外观，GT覆盖大部分物体。','whole_single_capsule','clear_shape_or_reflection_difference','near_gt','该颗胶囊附近明显黄橙响应，周围也有较广弱响应。'),\n('capsules_A_071','左上区域单颗较宽胶囊','较圆宽外形与大片反光可见，具体缺陷类型未知。','whole_single_capsule','clear_shape_or_reflection_difference','near_gt','GT物体内部与附近出现稳定亮黄区域。'),\n('capsules_A_075','右下角短圆胶囊','该颗胶囊较短圆且表面高亮不均，GT几乎覆盖物体。','whole_single_capsule','clear_shape_or_reflection_difference','near_gt','右下GT处有集中亮黄热区。'),\n('capsules_A_077','右上角斜置短宽胶囊','较宽短的外形及不均匀反光可见。','whole_single_capsule','clear_shape_or_reflection_difference','near_gt','三seed该胶囊附近橙黄热区稳定，其他物体边缘有弱响应。'),\n('capsules_A_078','左中部近竖直椭圆胶囊','单颗物体较宽，内部呈浅色不规则反光；GT覆盖整颗，细分类型未知。','whole_single_capsule','clear_shape_or_reflection_difference','rim_and_background_competition','三seedGT内部较暗，轮廓周围较亮；大片物体间背景也呈紫橙响应。111报警不能解释为精确覆盖缺陷。'),\n('capsules_A_081','左上角斜置胶囊','单颗胶囊较宽短、内部反光不规则；GT为整颗。','whole_single_capsule','clear_shape_or_reflection_difference','near_gt_with_competition','GT附近亮黄局部存在，但沿上排其他胶囊也有宽暖色带。'),\n('capsules_A_084','左上角短圆胶囊','明显宽圆形态和不均匀反光，GT覆盖整颗。','whole_single_capsule','clear_shape_or_reflection_difference','near_gt','左上物体强黄白响应，三seed稳定。'),\n('capsules_A_086','左上横斜胶囊表面的一条窄痕','detail可见细白划痕/条带，与原有强镜面反光交叉；具体损伤类型不作确认。','thin_local_trace','low_to_moderate_against_reflections','near_gt','窄痕附近有稳定橙黄热区；GT红线较粗，不能把红线本身算作热响应。'),\n('capsules_A_087','中央偏上横置胶囊的数条细痕','detail可见几条细白竖向痕迹，位于亮反射带上方/附近。','thin_local_trace','low_to_moderate_against_reflections','near_gt','细痕周围有宽的橙黄斑，seed1较亮；邻近其它反射位置也有响应。'),\n('capsules_A_093','左中横置胶囊右端附近，另有左下胶囊小标注','detail可见主要胶囊上的细白纵痕；下方小标注在RGB中不够清楚。','thin_local_trace','low_to_moderate_against_reflections','partial_near_gt','主要细痕附近三seed均有亮窄热区；下方小GT没有同样显眼的热区。'),\n('capsules_A_095','左下横斜胶囊右端附近','GT为细窄条带，atlas中与白反光叠加，具体痕迹未知。','thin_local_trace','unknown_at_atlas_resolution','near_gt','三seed在该处有显眼窄暖色热区。'),\n('capsules_A_096','左中偏上横置胶囊中段','GT为窄竖条/细痕，atlas不足以确认纹理细节。','thin_local_trace','unknown_at_atlas_resolution','near_gt','三seed均有明显窄黄白热区贴近GT，周边物体有较弱条带。'),\n\n('cashew_A_001','腰果下缘偏左的一小块表面区域','detail可见贴近阴影边缘的褐色斑/粗糙点，局部并非完全不可见。','small_local','moderate_in_detail','near_gt_offset','三seed均有较宽暖色带靠近GT，但亮带中心偏上/右，不精确填满红轮廓；仍全部FN。'),\n('cashew_A_007','腰果下缘偏左表面','detail可见圆形褐色斑，与浅色表面有对比。','small_local','moderate_in_detail','near_gt','三seed有靠近斑点的暖色区域，seed1/2更亮，仍都低于阈值。'),\n('cashew_A_010','腰果上方内凹口下方','detail可见浅褐、低对比的小块表面变化。','small_local','low_in_detail','near_gt','三seed该处均有局部暖色响应，seed1更亮；非GT右侧也有局部响应。'),\n('cashew_A_018','腰果左侧外缘与右上端两处','atlas可见边缘小缺口/不规则轮廓，具体细节受GT线影响。','small_local_multi','moderate_shape_difference','near_gt','两处GT近旁均有亮黄热区。'),\n('cashew_A_020','腰果右下侧外缘','可见小暗色缺口样区域，细分类型未确认。','small_local','clear_dark_or_edge_difference','near_gt','右下GT近旁集中黄白响应，三seed均显眼。'),\n('cashew_A_022','腰果左上端靠内侧边缘','GT处边缘有小型不规则/浅色变化，atlas不能充分确认材质。','small_local','unknown_at_atlas_resolution','near_gt','三seed左上GT附近均有集中亮黄斑。'),\n('cashew_A_023','腰果上方内凹口右侧边缘','GT圈出浅色小区域，atlas下可见细节有限。','small_local','unknown_at_atlas_resolution','near_gt_but_stronger_elsewhere','GT处有暖响应，但三seed最显眼黄白斑位于腰果下左表面非GT处；111不等于热点完全定位正确。'),\n('cashew_A_028','腰果右上端外缘','GT对应一个小暗色点/缺口，在边缘可见。','small_local','moderate_in_atlas','near_gt','三seed右上端均有明显亮热区。'),\n('cashew_A_030','腰果右上部多个小斑','atlas可见深色点状痕迹，与浅色物体对比明确。','small_local_multi','clear_dark_points','near_gt','右上多处GT邻近形成较大黄白响应，另有内部暖斑。'),\n('cashew_A_036','腰果左上偏中一块表面区域','GT围住较宽浅色区域；atlas中表面纹理变化不易独立判定。','local_patch','unknown_at_atlas_resolution','near_gt','三seed该区域强黄白响应，明显大于周围底响应。'),\n('cashew_A_041','腰果中心表面','GT围住较小不规则斑块；atlas对具体颜色/材质不够清楚。','small_local','unknown_at_atlas_resolution','near_gt','中心GT附近三seed均有集中黄白响应。'),\n('cashew_A_043','腰果下部偏左一个极小点','atlas可辨一个深色点，GT虽小但局部对比可见。','tiny_point','clear_dark_point_in_atlas','near_gt_with_competition','小点附近有亮黄热斑，同时上右部有另一显眼非GT响应。'),\n('cashew_A_045','腰果左侧内一点的窄长表面区域','detail可见很浅的纵向凹痕/擦痕样变化，与正常纹理接近，类型未知。','thin_small_trace','low_in_detail','near_gt_offset','GT右侧有宽橙色斑，红轮廓内并非热斑最亮处；三seed响应都不突出。'),\n('cashew_A_046','腰果左下侧浅斑与右侧极小暗点','detail可见左侧低对比斑块，右侧另有小深色点；两部分外观不同。','small_local_multi','mixed_low_patch_clear_point','partial_near_gt','左侧GT附近有明显暖斑，右侧小GT没有同等鲜明局部峰；三seed相似。'),\n('cashew_A_059','腰果右上外缘的一小片表面','detail可见浅色片状/剥落样痕迹；仅描述外观，不确认加工成因。','small_local','moderate_in_detail','near_gt','三seed均有明显黄橙热区靠近GT，略向其右下扩展；该处可见却三次FN。'),\n('cashew_A_061','腰果中下部两点及右上内部一点','detail中三处细小深色点/凹点可见，局部对比存在。','tiny_points_multi','clear_dark_points_in_detail','weak_or_offset_partial','三seed为较宽、偏移的弱橙斑；有些GT邻近有响应，但未形成各点一一对应的集中亮峰。'),\n('cashew_A_062','腰果左上内侧与右上内侧两个小点','detail可见两个小深色凹点，右点较清楚；左点更细。','tiny_points_multi','clear_dark_points_in_detail','partial_near_gt','右侧点近旁有暖色峰，左侧更亮斑偏向GT外侧；其它表面也有竞争热斑。'),\n('cashew_A_063','腰果中心偏下单个极小点','detail清楚可见深褐/黑色小点或小凹口；不能归类为低对比不可见。','tiny_point','clear_dark_point_in_detail','weak_diffuse_offset','三个seed均为较弱、宽且偏向点上方的暖响应；GT点本身没有鲜明黄色峰，红轮廓不能算模型响应。'),\n('cashew_A_064','腰果左部偏中与左下两个极小点','detail可见两个小褐色点，均可与浅色表面区分。','tiny_points_multi','clear_dark_points_in_detail','weak_diffuse_with_remote_peak','GT附近响应弱/偏移；全图左上背景另有非常显眼热斑，不能只看GT crop推断图像分数来源。'),\n('cashew_A_069','腰果中下偏左与上右内部两个极小点','detail可见小褐色点/凹口；左下点较清晰，上右更细小。','tiny_points_multi','moderate_to_clear_in_detail','weak_diffuse_offset','三seedGT附近只有弱宽暖斑，局部峰偏移；其他表面区域可更暖，缺陷不突出。'),\n('cashew_A_070','腰果右下表面单个极小点','detail可见清楚的小深褐点/凹口，与浅色表面有对比。','tiny_point','clear_dark_point_in_detail','weak_near_gt_stronger_elsewhere','GT邻近为弱、向右上偏移的暖斑；全图右上端非GT处明显更亮，下面背景也有响应。'),\n('cashew_A_072','腰果中下部三处极小点','detail可见三个清楚深色小点/凹口，三点分散。','tiny_points_multi','clear_dark_points_in_detail','near_gt_with_competition','三点邻近均有暖色峰，seed0/1更亮；左侧非GT边缘也有显眼亮斑。seed2点附近响应仍可见但较弱。'),\n('cashew_A_074','腰果左中、中央偏下和右上内部三处小点','detail可见三处细小暗点；GT外仍有普通纹理，不能把所有纹理认作缺陷。','tiny_points_multi','clear_dark_points_in_detail','offset_and_competing_response','右侧一条宽橙色热带较显眼且偏离精确GT点，其余GT点响应较弱；seed1更亮但并非三点精确定位。'),\n('cashew_A_079','腰果下半部斜横向细长痕迹','atlas中GT圈住一条细长线，未经放大不能独立判定真实划痕对比。','thin_extended_trace','unknown_at_atlas_resolution','near_gt','三seed沿该线及右端有强黄白热区。'),\n('cashew_A_083','腰果中央偏上多条短线状区域','GT为短线状/不规则细痕，atlas细节不够清楚。','thin_local_trace','unknown_at_atlas_resolution','near_gt_with_competition','GT附近有亮黄响应，右部及下部非GT表面也有显眼暖斑。'),\n('cashew_A_084','腰果右下表面斜向细长线','atlas可见GT标出的斜线，但红线影响对真实对比的判断。','thin_extended_trace','unknown_at_atlas_resolution','near_gt_with_competition','沿线附近有暖色响应，上方凹口附近也有较亮非GT小斑。'),\n('cashew_A_085','腰果下半部近横向细长线','GT为细线；atlas无法可靠判断底层痕迹是否低对比。','thin_extended_trace','unknown_at_atlas_resolution','near_gt','三seed有近横向黄橙亮带，与GT相邻。'),\n('cashew_A_089','腰果中央偏右不规则短条区域','GT圈出局部细条/片状区域，atlas对物理类型判断不足。','thin_local_trace','unknown_at_atlas_resolution','near_gt_with_competition','GT附近有亮黄条状响应，同时上方内凹边缘有额外暖斑。'),\n('cashew_A_092','腰果左中纵向长痕，另有下缘小段','GT主体为长条，RGB底层纹理对比在atlas中未知。','thin_extended_trace','unknown_at_atlas_resolution','partial_near_gt','主体长痕附近亮黄响应明显；下缘小段的响应较弱且红线可能主导可见性。'),\n('cashew_A_093','腰果左中纵向分叉细痕','detail显示低对比细浅色划痕样纹理，不作物理成因判断。','thin_extended_trace','low_in_detail','partial_near_gt','上半条附近有稳定亮暖色带，下半分叉GT处热响应较弱；三个seed图案类似，seed1仅阈值下方。'),\n('cashew_A_096','物体大范围，包括前方附加/重叠的腰果部分','可见两个形体重叠或异常组合样结构，GT覆盖很大范围；不把物体数当人工标签。','large_object_configuration','clear_shape_configuration','broad_near_gt','中间接触/轮廓附近和下部有大片亮响应，图像111。'),\n('cashew_A_097','两个上下相接/重叠形体的大范围区域','上下两个腰果样形体明显重叠，GT覆盖整个配置的大部分。','large_object_configuration','clear_shape_configuration','broad_near_gt','连接边缘与下方轮廓有极亮黄白响应，三seed稳定。'),\n]\nnote_index={r[0]:r for r in notes}\nassert len(notes)==len(note_index)==64\nassert set(note_index)=={r['key'] for r in cases}\n\nviewed=sorted({r['atlas_file'] for r in cases}|{r['detail_file'] for r in cases if r['detail_file']})\nassert len([r for r in viewed if r.startswith('atlas/')])==8\nassert len([r for r in viewed if r.startswith('cases/')])==22\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ninput_paths=[RESULTS/'cases.json',BASE/'independent_scores.json',ROOT/'scripts/research/analyze_image_failures.py']+[RESULTS/r for r in viewed]\ninput_hashes={str(p.relative_to(ROOT)):sha(p) for p in input_paths}\nrecords=[]\nfor c in cases:\n    k,region,appearance,size,contrast,relation,response=note_index[c['key']]\n    v=scores[c['id']]['arms']['official']\n    records.append({\n        'id':c['id'],'key':k,'class_name':c['class_name'],'atlas_file':c['atlas_file'],\n        'atlas_row_one_based':c['atlas_row'],'atlas_reviewed':True,\n        'detail_file':c['detail_file'],'detail_reviewed':bool(c['detail_file']),\n        'observation_type':'AI_VISUAL_OBSERVATION_NOT_HUMAN_ANNOTATION',\n        'location_is_gt_guided':True,'gt_region_in_full_image_zh':region,\n        'visible_rgb_appearance_zh':appearance,'visual_scale':size,'visual_contrast':contrast,\n        'response_relation_to_gt':relation,'response_observation_zh':response,\n        'semantic_defect_type':'UNCONFIRMED; appearance description only',\n        'frozen_numerical_context':{'gt_pixels':c['gt_pixels'],'gt_fraction_of_full_image':c['gt_fraction'],\n           'official_alarm_pattern_seed012':c['alarm_pattern'],'official_failure_count':c['failures'],\n           'official_scores_seed012':v['scores'],'official_thresholds_seed012':v['thresholds'],\n           'official_margins_seed012':v['margins'],\n           'query_normal_scores_below_seed012':c['normal_scores_below'],\n           'official_topk_gt_intersection_cells_seed012':c['topk_gt_intersections'],\n           'all_five_arm_alarm_patterns':c['methods_alarm_pattern']},\n        'limitation':'Only supplied rendered atlas/detail, not native RGB or standalone heatmap; local colors mix RGB and heatmap, GT contours added. No causal attribution or defect relabeling.'})\n\nsummary=[\n {'finding_zh':'不能把共同持续漏检统一描述为低对比：cashew063/069的极小深色点在detail中可见，但三seed局部响应弱、宽或偏移。',\n  'ids':['cashew_A_063','cashew_A_069'],'counterexample_zh':'cashew045的浅痕确实低对比；四张共同持续漏检不是单一视觉类型。'},\n {'finding_zh':'近GT有明显热区与整图FN可以共存：cashew059的浅色片状痕迹、capsules038的小黑点、capsules008的浅色小环，漏检seed仍有近GT暖色峰。',\n  'ids':['cashew_A_059','capsules_A_038','capsules_A_008'],'counterexample_zh':'cashew063/070存在弱/偏移响应，不能把所有FN归因于阈值或读出稀释。'},\n {'finding_zh':'单纯扩大图像热点响应不保证更贴近缺陷：cashew074有明显偏移热带，cashew070上端及cashew064背景的热区比小点更显眼。',\n  'ids':['cashew_A_074','cashew_A_070','cashew_A_064'],'counterexample_zh':'这些为目视相对显眼程度，未在此新算峰值来源；不能据此断言哪个位置决定全部图像分数。'},\n {'finding_zh':'成功报警同样需要定位对照：cashew023的显眼亮斑位于下左非GT，capsules078有广泛背景和GT轮廓外响应。',\n  'ids':['cashew_A_023','capsules_A_078'],'counterexample_zh':'两例也有GT邻近响应；不能反向说模型完全没有缺陷信息。'},\n {'finding_zh':'漏检不全是小点：capsules065的GT覆盖大部分单颗胶囊，面积约1.420%整图；视觉上主要是外形/反光差异，具体缺陷语义unknown。',\n  'ids':['capsules_A_065'],'counterexample_zh':'该对象的物理损伤无法从所给RGB可靠确认，不能据外观否认原GT或改标签。'},\n {'finding_zh':'保留小缺陷成功对照：capsules035/037、cashew043等GT很小仍111，cashew028与059都在右上边缘但报警表现不同。',\n  'ids':['capsules_A_035','capsules_A_037','cashew_A_043','cashew_A_028','cashew_A_059'],\n  'counterexample_zh':'这些不是面积/亮度严格匹配的对照，不能单凭目视排除尺寸、纹理或参考组效应。'}]\nreview={\n 'schema':'visual_anomaly_review_v1','status':'COMPLETE_AI_VISUAL_REVIEW',\n 'scope':{'unique_anomaly_sources':64,'capsules':32,'cashew':32,'atlas_pages_viewed':8,\n    'official_ever_fn_detail_cards_viewed':22,'rendered_files_actually_viewed':30,\n    'reviewed_seeds':[0,1,2],'reviewed_heatmap_arm':'official',\n    'other_arm_information':'alarm patterns from existing numerical evidence only; their maps not visually reviewed here',\n    'human_review':False,'blinded_review':False,'GT_guided_review':True,\n    'new_encoder_forwards':0,'gpu_used':False,'new_native_rgb_decodes':0,'new_gt_mask_decodes':0,\n    'rendered_jpegs_decoded_for_view':True,'threshold_changes':False,'new_method_or_hyperparameter_selection':False},\n 'display_contract':{\n    'input_and_heatmaps_have_red_GT_contours':True,\n    'detail_left_tile_has_unmarked_RGB':True,\n    'model_overlay_formula':'uint8(0.35*RGB + 0.65*INFERNO(map/vmax)); GT contour drawn afterwards',\n    'color_range':'Fixed per class from saved calibration thresholds, same across its query images and three seeds; capsules header vmax0.2411, cashew0.2988. Not a shared cross-class scale.',\n    'interpretation':'Yellow/white/orange neighborhoods, not red contour strokes, were used for response descriptions. Brightness also mixes original RGB; descriptions are qualitative, not recomputed pixel peaks.',\n    'crop_selection':'All detail crops are GT-selected post-hoc for anomaly diagnosis, not autonomous detector proposals.',\n    'location':'Text locations refer to the full input image unless the note explicitly says detail.'},\n 'input_sha256':input_hashes,'viewed_files':viewed,\n 'records':records,'summary_with_counterevidence':summary,\n 'visual_contrast_counts':dict(Counter(r['visual_contrast'] for r in records)),\n 'response_relation_counts':dict(Counter(r['response_relation_to_gt'] for r in records)),\n 'limits':['AI visual impressions, not independent human annotations or revised GT.',\n   'Historical development images already exposed; observations do not validate a new method.',\n   'Atlas resize and JPEG, plus GT contours and RGB blending, limit tiny-defect assessment. Unknown is retained where appearance is not resolvable.',\n   'No population prevalence, causal mechanism, threshold tuning, or normal-image conclusion follows from this anomaly-only review; normal review is handled separately.']}\nassert {str(p.relative_to(ROOT)):sha(p) for p in input_paths}==input_hashes\nreview['verification']={'all_64_anomaly_cases_present_once':True,'all_8_pages_and_22_available_details_recorded':True,\n    'input_hashes_unchanged':True,'note_source_sha256':sha(Path(__file__)),\n    'note_source':Path(__file__).read_text()}\nout=BASE/'visual_anomaly_review.json'\nassert not out.exists()\nout.write_text(json.dumps(review,ensure_ascii=False,indent=2,allow_nan=False)+'\\n')\nprint(json.dumps({'file':str(out),'sha256':sha(out),'records':len(records),'viewed_files':len(viewed),\n    'gt_fraction_065':next(c['gt_fraction'] for c in cases if c['key']=='capsules_A_065')},ensure_ascii=False))\n"
+  }
+}
