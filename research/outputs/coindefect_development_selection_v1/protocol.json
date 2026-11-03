@@ -1,0 +1,28 @@
+{
+  "bad_defect_type_counts": {
+    "7_partially_erased": 35,
+    "Building_partially_erased": 16,
+    "Different_pressures": 139,
+    "Star_partially_erased": 14
+  },
+  "dataset": "CoinDefect6k manufacturing defects",
+  "expected_role_counts": {
+    "test/bad": 204,
+    "test/good": 260,
+    "train/good": 1038
+  },
+  "pre_model_gate": "All archive bytes and selected individual payloads must pass integrity checks; inspect duplicate file hashes and decoded pixel hashes across all assigned roles before model work. Require a separate frozen materialization/overlap protocol; investigate acquisition-group and near-duplicate leakage. Do not claim physical independence from distinct paths.",
+  "publisher_md5": "f410e4bb200e8eefe7c0256778f3930",
+  "ranking_domain": "coindefect-dev-v1-normal",
+  "schema": "coindefect-development-selection-v1",
+  "scope": "This is selection and metadata only. Public test images are development queries; no independent confirmation. No actual image decoding or model execution, and no assertion about pixel masks.",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "selection": "Hash-rank train/good archive paths without inspecting image contents; first 12 normal images allocate disjoint groups of four to three reference seeds; next 32 normal-fit; next 32 normal-calibration. All 260 test/good and 204 test/bad images are development queries. Remainder train/good unused by this roster. Any count, filename encoding or path-role mismatch stops without inference; do not silently adjust.",
+  "selector_sha256": "b9c9cf461c20cb63b0a7e2848c642bf20a2e8a87912dea196fa1d93387a1cddb",
+  "source": "https://zenodo.org/records/18773634",
+  "status": "FROZEN_BEFORE_INVENTORY"
+}

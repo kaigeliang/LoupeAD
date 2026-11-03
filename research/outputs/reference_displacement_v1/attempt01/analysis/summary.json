@@ -1,0 +1,68 @@
+{
+  "classes_with_fn_improvement": 0,
+  "gates": {
+    "auroc_vs_identity": false,
+    "fn_vs_full8": true,
+    "fn_vs_identity": false,
+    "fn_vs_shifted": false,
+    "fn_vs_switch": true,
+    "fn_vs_tta": false,
+    "fp_vs_full8": true,
+    "fp_vs_identity": true,
+    "fp_vs_shifted": true,
+    "fp_vs_switch": true,
+    "fp_vs_tta": true,
+    "grid_ap_vs_identity": false,
+    "grid_ap_vs_shifted": true,
+    "grid_ap_vs_switch": true,
+    "two_classes_fn_improve": false
+  },
+  "grid_ap": {
+    "displacement": 0.5394906473283166,
+    "displacement_only": 0.0642138583259439,
+    "identity_1nn": 0.555628873249913,
+    "shuffled_displacement": 0.5386293475515848,
+    "source_switch": 0.534149535500028
+  },
+  "identity_replay_max_abs_error": 0.0,
+  "identity_replay_rows": 672,
+  "mean_metrics": {
+    "displacement": {
+      "fn_per_48": 16.0,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.8958333333333331
+    },
+    "displacement_only": {
+      "fn_per_48": 47.666666666666664,
+      "fp_per_48": 0.6666666666666666,
+      "macro_auroc": 0.6108217592592593
+    },
+    "full8_1nn": {
+      "fn_per_48": 16.333333333333332,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9085648148148149
+    },
+    "identity_1nn": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 4.333333333333333,
+      "macro_auroc": 0.902199074074074
+    },
+    "shuffled_displacement": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 3.6666666666666665,
+      "macro_auroc": 0.8946759259259259
+    },
+    "source_switch": {
+      "fn_per_48": 17.0,
+      "fp_per_48": 3.3333333333333335,
+      "macro_auroc": 0.8906250000000001
+    },
+    "tta_four": {
+      "fn_per_48": 13.666666666666666,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9236111111111108
+    }
+  },
+  "scope": "Exposed development data, seeds share images; No registration of physical coordinates has been established. GT-grid AP is not pixel AP/AUPRO. Single deterministic shifted-direction control is not a randomization test. No independent confirmation.",
+  "status": "SCREEN_CRITERIA_NOT_MET"
+}

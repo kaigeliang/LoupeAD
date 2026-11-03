@@ -1,0 +1,30 @@
+{
+  "analyzer_sha256": "01dc024aba8a2519969c2cfe91449c8f49851ebf94b453c1633465f7fb3084ad",
+  "budget": "Reuse 5787 saved original-view map files, 0 model forwards and 0 updates, 45 fitted normal prior maps and 32022 scalar scores; CPU <=1800 sec. Original 9076 forwards and TTA query cost 4x not free.",
+  "candidate": "For each class/seed deterministically split the 20 existing normal calibration maps into 10 fit and 10 threshold maps. At each fixed 32x32 cell estimate normal 90th percentile from valid PCA-kept fit maps; if fewer than 5 valid maps, use global pooled 90th percentile. For raw nonnegative query patch distance d and local q, use max(0.5*d,d-q) inside original keep mask, top1% full-grid image score. This guarantees per-cell retained value between 0.5*d and d, not recall or pixel-region guarantees.",
+  "controls": "Same split: original single-view, four-view score mean, uncapped max(d-q,0), capped pooled global q, and fixed random spatial permutation of the local q with identical values. Each threshold = max of same 10 held-out normal scores, strict >. Keep original baseline localization map for every joint component score.",
+  "data_boundary": "Previously sealed 15-class MVTec 1629 historical development queries and 20 normal cal images/class, K4/three old seeds. Metadata includes labels and mask paths but score construction does not use them or read GT mask files. Only post-seal use labels and saved components; no VisA reserved or new images. The dataset is prior exposed, not independent confirmation.",
+  "input_sha256": {
+    "research/outputs/mvtec_rotation_expanded_v1/selection.json": "1ff652fb9335194f40cf57dad128a8377e29f170fa89ea32145991cd83b83b50",
+    "scripts/p1/common.py": "dcc526a38ab97f612eaeff8fa181e75ba21368982bc7ad4fd183ec5b86899104"
+  },
+  "localization": "Candidate changes image score only; original baseline single-view localization map retained. Reuse prior post-seal 8-connected small-component pixel hit and pixel thresholds (based on all 20 prior normal maps) and combine with new image alarm. This is a joint detection measure, not pixel AP/AUPRO or a claim that map improves.",
+  "mechanism": "Stable high normal distances at fixed positions may be nuisance; per-position normal tail estimates permit subtraction, while cap limits absolute attenuation. Per-position normal modeling is established; cap is a specific falsifiable safeguard, no newness established. Potential object motion, unstable masks, q uncertainty and defect overlap with normal spatial pattern can invalidate.",
+  "old_root": "/data/disk1/home/kgliang033/runs/luna_mvtec_rotation_expanded_v1_20261027/source/runs/expanded01",
+  "old_sha256": {
+    "analysis/components.json": "0578092142a6cc84f2dac0a3e560f035e46885c0c0fd6c633313530f2347173d",
+    "completion.json": "6f9d81bd056ace9995a948044ef1bdca17b9af32085d6e34a0dcc3eaaa9ea8d5",
+    "map_manifest.json": "115025e4e730c8a2a1f36a295d13da51333b152b3294ba2b0637f15e68900ec6",
+    "scores.json": "6a518d767428f4b2447e150c4fc53fc63640a171afce171cc7b9522d3493ddd3",
+    "scoring_seal.json": "24f280c730a55bcc5ddf5a5a914545b8f6ec02521e72a16f864923d78781c978"
+  },
+  "qualification": "candidate macro FPR delta <= -0.005; macro recall delta >= -0.01; macro AUROC delta >= -0.005; macro small-component joint hit delta >= -0.02 with >=10 classes (else inconclusive); no class recall loss >0.10; candidate FPR vs spatial shuffle <= -0.002 and recall vs shuffle >= -0.01; >=2 of 3 seeds have lower macro FPR than baseline. These are predeclared development continuation criteria, no causal/novelty/confirmation claim.",
+  "question": "Do capped per-position normal-tail corrections reduce fixed-threshold false alarms while preserving recall and joint small-component detection, beyond equal-budget global and spatially permuted controls?",
+  "related_work": "PaDiM and PNI already condition on image position; EfficientAD uses normal score quantiles; recent normal-tail suppression and SPARC position-based correction overlap broadly. This method acts on a single existing score map with per-token capped subtraction, whereas SPARC applies normal-subspace projection to features and normal-tail suppression addresses RGB-3D fusion; no exhaustive novelty or equivalence claim. https://arxiv.org/abs/2608.18585 ; https://openaccess.thecvf.com/content/ICCV2023/papers/Bae_PNI__Industrial_Anomaly_Detection_using_Position_and_Neighborhood_Information_ICCV_2023_paper.pdf ; https://www.mdpi.com/2313-433X/12/10/466",
+  "runner_sha256": "2330f56c9e2d55e4c6a815eead40417134f34770806480b92e07e39f78d58c8b",
+  "score_tolerance": 1e-06,
+  "selection_path": "research/outputs/mvtec_rotation_expanded_v1/selection.json",
+  "status": "FROZEN_READY_TO_RUN",
+  "stop": "Abort on input SHA, map hash, 32x32 grid, role, nonfinite, score-reconstruction or budget mismatch; no automatic retry or gate adjustment.",
+  "wall_seconds_cap": 1800
+}

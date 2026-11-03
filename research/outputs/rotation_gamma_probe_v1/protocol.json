@@ -1,0 +1,19 @@
+{
+  "budget": "32 normal image decodes, CPU only, no model forwards/training.",
+  "classes": [
+    "pcb1",
+    "macaroni1",
+    "capsules",
+    "cashew"
+  ],
+  "gate": "Same as linear probe: for each class and each transformed view max newly saturated fraction <=0.01; fixed +/-0.1 8x8 local synthetic edits have >=7 valid samples and average absolute contrast retention >=0.85 for each sign. Failure stops this operator; no threshold relaxation.",
+  "images": "Same fixed 8 SHA-ranked normal-fit images per class from rotation-bright-probe-v1; SHA verified. No anomalies, GT masks or confirmation.",
+  "limits": "Normal pixel safety diagnostic only, does not prove performance, real defect preservation or relighting.",
+  "motivation": "The earlier fixed +/-5% and +/-10% linear gains failed the normal-only saturation gate. Keep that failure unchanged; test a single monotone gamma operator that preserves exact 0 and 1 and avoids hard clipping. Gamma changes contrast as well as brightness and cannot represent physical light-angle changes.",
+  "normal_fit_sha256": "2ff4e7dd37c9d4c797080459c5be5b4f0c76c89ceb92a3645281586685dae95e",
+  "operator": "Float RGB 0..1 after same bicubic resize and 14-grid top-left crop; pixelwise x**gamma for gamma=0.9,1.0,1.1. No gain clipping and no quantization. One fixed pair, no sweep.",
+  "prior_linear_result_sha256": "d3689acd52c315dc2746c6022100fb5928d804fff364f58bfdc8dcbe28bda682",
+  "runner_sha256": "de3a6c612e3963e1fac9d8d7a08493e95449a41d473735e8b3d4739c1c0c5a56",
+  "schema": "rotation-gamma-probe-v1",
+  "status": "FROZEN_BEFORE_GAMMA_PROBE"
+}
