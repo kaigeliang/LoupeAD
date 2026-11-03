@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 缺陷共存证据干扰 | 六类24原生缺陷+24正常合成背景，360CPU forward；主要远端干预0/24大幅下降、0局部hit丢失，联合门槛NO_GO；独立审核通过 | [唯一入口](defect_composition_v1/README.md) |
 | 缺陷独立光照校正 Stage A | 24已暴露正常背景、2304配对干预完成；块排除未胜Huber/trimmed，STOP；独立CPU复算通过，非真实few-shot或检测性能 | [唯一入口](photometric_contamination_v1/README.md) |
 | 缺陷可观测性 Stage 0 | 36条件解析/数值核验通过；当前准则等价经典 PS 信息，NO_GO_AS_DISTINCT_CRITERION。998个M²AD逻辑样本元数据已审计，数值标定/实物身份未确认；真实实验NOT_RUN | [首轮检查](defect_observability_v1/README.md) |
 | 强基线残余错误、后处理、校准及跨层对应 | cashew/pcb1新160来源/9臂/852前向：deep→mid的AP较mean−0.0047pp、concat−0.1305pp，两CI跨零；同0.1%误报small命中81/177 vs mean113/concat98，523,089项独立复算PASS。停止该非对称配方，保留简单平均低误报定位线索，不替换baseline；此前区域估权等结果完整保留 | [诊断、协议与独立审核](residual_failure_audit_v1/README.md) |

@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-文档更新：2026-10-29。本轮完成缺陷独立光照校正CPU资格实验并按冻结门槛停止。此前2026-10-27已按用户修订的共享效率标准完成MVTec补测与基线收尾；原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-29。本轮完成缺陷共存证据干扰的CPU必要性筛查，按冻结联合门槛NO_GO；此前按用户修订的共享效率标准完成MVTec补测与基线收尾，原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
@@ -10,6 +10,7 @@ Luna 滚动研究Goal（2026-10-27）：Goal目标是持续自主探索并验证
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 缺陷共存证据干扰 / 本线程，独立agent复核 | COMPLETE / VERIFIED / NO_GO：360CPU forward，24原生异常主干预下降≥10%为0例、local-hit丢失0；合成encoder gap1.83%低于5%门槛，独立审核通过 | [唯一入口](research/outputs/defect_composition_v1/README.md)；[Draft PR #34](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/34)待审、未合并。停止本版本，不训练/扩矩阵；单模型小型development诊断，非方法收益或CVPR新颖性证明 |
 | 缺陷独立光照校正 / 本线程，独立agent复核 | COMPLETE / VERIFIED / STOP：六类24正常背景、2304配对干预；trimmed10方向响应99.9887%，block98.5172%，0/24背景达额外优势门槛；独立复算通过 | [唯一入口](research/outputs/photometric_contamination_v1/README.md)；[Draft PR #33](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/33)待审、未合并。按冻结门槛停止，不训练/扩矩阵；真实few-shot、DINO、真实缺陷未运行。干净CPU CI 170 passed、7 skipped；人工验收另计 |
 | 缺陷可观测性 Stage 0 / 本线程，数学与数据分别复核 | COMPLETE / NO_GO_AS_DISTINCT_CRITERION；真实验证 NOT_RUN | [唯一入口](research/outputs/defect_observability_v1/README.md)：36条件支持当前准则与经典 PS 信息等价；M²AD 998逻辑样本元数据已审计，物理实物身份和数值标定UNVERIFIED；160项CPU测试通过/7跳过，零真实图像/GT/GPU；分支 `research/defect-observability`，冻结源码 `6ba25a3`；[PR #32](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/32)为Draft待审、未合并；当前具体准则停止，不扩大训练 |
 | 深层对应与中层细节核验 / 本线程，独立复核 | COMPLETE / NO_ADDITIONAL_VALUE_ESTABLISHED：cf73f3d冻结9臂/852前向，523,089项独立复算PASS；AP较mean−0.0047pp/concat−0.1305pp，两CI跨零；同FP候选仍少small命中，GPU已释放 | [唯一入口](research/outputs/residual_failure_audit_v1/README.md#深层对应与中层细节核验)；停止本非对称配方，不追加层/权重搜索；保留简单平均低误报定位增益作为次要研究线索；两类development，不替换baseline |
