@@ -89,6 +89,8 @@ A实际查看22张原始渲染卡片，覆盖候选全部13次变化、rawdual�
 - [参考局部密度](../reference_density_screen_v1/README.md)是标量密度扣除；[Δ-Memory](../delta_memory_pilot_v1/README.md)在层间残差空间匹配；本轮不减邻域标量、不将不同层向量直接相减、不改变encoder上下文。
 - [C2PR](../closed_peak_rescue_v1/README.md)依赖局部闭峰，已因新增正常FP停止。本轮不恢复其半径或阈值扫描；不使用局部峰形。
 
+任务[PR #45](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/45)已推送、待人工合并决定；本轮结果不自动合入dev/main。
+
 ## 复现与冻结
 
 [机器协议](protocol.json)绑定原输入、求解器和评价源码。先运行合成退化/KKT及独立SLSQP对照，再由B预审。正式预测一次性写新目录；全部504地图、分数和阈值seal成功后才允许评价标签/GT。

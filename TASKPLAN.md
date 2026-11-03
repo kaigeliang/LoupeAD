@@ -7,7 +7,7 @@
 | 项目 | 当前状态 |
 |---|---|
 | A / B | A提出候选、实现/执行及22图AI目视；B独立预审、独立审计实现与结果复核 |
-| 分支 / 冻结 | `research/coupled-normal-simplex`，独立`project/coupled-normal-simplex`；科学冻结`b4a8ad7`，base dev `3c1c40f` |
+| 分支 / 冻结 | `research/coupled-normal-simplex`，独立`project/coupled-normal-simplex`；科学冻结`b4a8ad7`，base dev `3c1c40f`；[PR #45](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/45)已推送、未合并 |
 | 配方 / 范围 | K4同来源每图一对近邻顶点，双层共享凸组合残差max补检；128历史开发query（64正常/64异常）×3参考、cal20不参与拟合；0新增encoder/训练/图，不读182余集 |
 | 实际结果 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：官方FN51/FP4，rawdual42/4，候选39/5；候选12次救回只有6次GT格支持，另6次非GT；新增Normal303/s1误报 |
 | 机制 / 空间 | 相对rawdual新增4GT救回、丢4GT救回，GT净增0；另增3非GT救回。6非GT含3纯背景、2物体非GT（1邻近GT）、1边界混合。独立/错配simplex37/5，未建立共享约束收益 |
