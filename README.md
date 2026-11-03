@@ -10,7 +10,7 @@
 | 每轮做了什么、结果和复现 | [实验结果索引](research/outputs/README.md)；每轮先读一个入口，附件按需查 |
 | 课程必须交什么 | [课程要求](docs/COURSE_REQUIREMENTS.md) |
 
-Agent 接手先读 [AGENTS](AGENTS.md)；成员分工、Git 与数据交接见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。按用途查文档见 [文档目录](docs/README.md)，范围变更及历史恢复见 [DECISIONS](docs/DECISIONS.md)。
+Agent 接手先读 [AGENTS](AGENTS.md)；当前采用**A主Agent统筹/技术审批＋B执行/复核＋用户关键人工审批**；权限、Git与交接见[TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)，B启动使用[B prompt](docs/AGENT_B_PROMPT.md)。按用途查文档见 [文档目录](docs/README.md)，范围变更及历史恢复见 [DECISIONS](docs/DECISIONS.md)。
 
 [研究目录](research/README.md)说明各文件夹的用途；`research/course/`、`scripts/course/` 和 `tests/` 保存协议、实现与检查；`research/outputs/` 按实验版本保存结果。`docs/` 的日常资料与历史附件已在目录分组；复现依赖保留原路径，旧设计和执行说明不代表当前待办。`research/archive/` 仅供追溯。
 

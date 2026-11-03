@@ -6,7 +6,8 @@
 |---|---|
 | 课程要求、评分指标和最终交付 | [COURSE_REQUIREMENTS](COURSE_REQUIREMENTS.md) |
 | 课程交付到 CVPR 的路线、研究问题与继续/停止条件 | [研究路线](RESEARCH_SCOPE.md) |
-| 成员分工、数据预算、Git 和交接 | [TEAM_WORKFLOW](TEAM_WORKFLOW.md) |
+| A/B Agent职责、人工审批、任务卡与交接 | [TEAM_WORKFLOW](TEAM_WORKFLOW.md) |
+| B Agent启动与交付格式 | [B prompt](AGENT_B_PROMPT.md) |
 | 范围变更与历史恢复 | [DECISIONS](DECISIONS.md) |
 | 十二类 P3 共同设置与冻结条件 | [共同协议](P3_VISA12_COMPARISON_PROTOCOL.md) |
 | 参考稳定性/小缺陷的研究依据 | [研究综述](P3_REFERENCE_SMALL_DEFECTS_REVIEW.md)；后续裁块证据从实验索引进入 |

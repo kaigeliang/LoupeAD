@@ -1,5 +1,30 @@
 # 当前状态与待办
 
+## A/B协作当前任务与人工审批
+
+2026-11-03用户要求采用A/B双Agent＋人工审批。A=本聊天主Agent（技术审批/集成），B=用户使用[B prompt](docs/AGENT_B_PROMPT.md)启动的执行/复核Agent，用户=关键人工决策者。权限矩阵见[TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)；以下当前安排优先于旧日期的人类成员分工。B尚未启动，本次不自动运行实验或合并历史PR。
+
+| 项目 | AB-001：协作结构改造与接手复核 |
+|---|---|
+| 目标 / 非目标 | 建立A技术审批、B执行/复核、用户关键审批与可直接复制的B提示词；不改方法、不运行新实验、不搬迁/改写证据、不配置GitHub强制门禁 |
+| A / B | A实现规则与入口，维护当前任务卡；B只读审查A的规则、权限冲突和接手路线，给出PASS或CHANGES_REQUESTED；B不替A写公共文档 |
+| base与分支 | `origin/dev`核对为`d2e45b0d6a3f134485abb6eb0478766e2cfa5a96`；A分支`docs/ab-human-workflow`，worktree `project/ab-agent-workflow`；B先核A交接的最新head，只读不必建分支，需改动时另开worktree |
+| A可写范围 | `AGENTS.md`、`TASKPLAN.md`、`README.md`、`docs/{TEAM_WORKFLOW,AGENT_B_PROMPT,README,DECISIONS}.md`；其余只读 |
+| B具体交付 | 检查角色与作者/复核分离、技术/人工授权区分、已授权不重复问、文件归属与旧依赖处理；交付问题位置、严重性、依据、建议及PASS/CHANGES_REQUESTED，不生成重复审批文档 |
+| 预算 / 停止 | 本地文档/只读检查、必要CPU资料验证，0模型forward、0训练、0新GT读取、无新GPU任务；给出复核交接即停止，不自动重审全部实验 |
+| 验收 | 旧A/B人类角色在活动规则中被替换；任务/审批状态单一来源；链接、diff、资料检查通过；B复核与人工合并各自留状态 |
+| 人工授权依据 | 用户本轮“把项目结构换成AB双Agent协同+人工审批…你作为A主agent和审批，把B prompt和需要人工审批的部分发给我”；覆盖规则修改、提示词交付和接手准备，不等于批准新实验/研究PR批量合入 |
+| A技术决定 | `APPROVED`：B可开展上述只读复核；A自己的规则改动是SELF_CHECK，独立复核须等待B，不自称双Agent验收完成 |
+| A本地验证 | `git diff --check`、95处修改文档链接核验、`validate_course_review.py`均PASS；后者核验27个来源hash、46份归档与29项空间CPU检查。此独立worktree缺少可选未跟踪报告/代码缓存，不声称检查了那些文件；模型forward=0，未动受保护文件 |
+| B交付状态 | `NOT_STARTED`：提示词已备，等待用户交给B；没有虚构已运行的B会话 |
+| 当前人工门槛 | `H-AB-001 / PENDING`：规则PR的具体head经B复核和必要检查后，由用户批准合入dev；新模式本身已由用户要求，不重复请求选择模式 |
+| 下一动作 | A交付具体PR/head、B提示词与人工清单；B只读复核；A汇总后执行用户覆盖该版本的合并决定 |
+
+当前科学证据交接只读锚点：双层补检在`research/two-layer-disjoint-validation`的`09de83a7df8135600dac252bce1f68c69c261c3b`，[PR #42](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/42)依赖#41，尚未合入本base。结果入口为该commit的`research/outputs/two_layer_disjoint_v1/README.md`；182历史暴露余集，FN102→94、FP7→7，7次GT格支持、1次背景峰/边界非GT救回。不要因当前dev未包含这些结果而重跑，也不将规则PR与研究PR捆绑审批。A/B未来任务均须另写具体任务卡。
+
+人工审批队列当前只有`H-AB-001`；新研究/扩预算、确认集用途、对外发布、破坏性证据处置仅是将来触发条件，尚无具体方案，不伪造待批准实验。既有明确授权在原范围内有效；此处没有授予无限试验预算。
+
+
 文档更新：2026-10-27。本轮按用户修订的共享效率标准完成MVTec补测与基线收尾；原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
