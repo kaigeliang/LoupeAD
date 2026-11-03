@@ -1,0 +1,116 @@
+{
+  "status": "MODEL_VISUALLY_REVIEWED_6_PANELS_12_MATCHES",
+  "receipt_sha256": "2452e7fe9567b42b5fd9616154a605fe771d6f19d199e581ac7218dcf1913363",
+  "half_gt_coverage_persistent_images": 85,
+  "persistent_images": 183,
+  "panels": {
+    "macaroni1": "e0e6e98323fbd1a1f41745dba4499d4f9d3fc3a4f53c5a197b9581aca06b73b2",
+    "macaroni2": "3025815cb5c3c6ddd16bb13896e67d038ad7f61b789e7ae68644a76c2aa1b45a",
+    "pcb1": "550f07a5edb1d92dc8f263a520feaacdc66b924b9bf46bc6afcf2bd54dfaa28e",
+    "pcb2": "737c33e5b88deb087b3a82d8790a75ac36dfbbe3250204d2d6fe642869cbc155",
+    "pcb3": "4a4337668fd57d76a30dada31ef97d2a155760fc06af0bdd85a29e3bda599771",
+    "pcb4": "4dd94879c8be19159bdf09430918e8a865424fdf007b922318ddc17a60c0cc55"
+  },
+  "review": [
+    {
+      "image": "macaroni1/Data/Images/Anomaly/013.JPG",
+      "label": 1,
+      "observation": "Chipped/rim GT token maps to another normal tube-rim region; local yellow/brown appearance similar, whole geometry differs.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": true
+    },
+    {
+      "image": "macaroni1/Data/Images/Normal/0174.JPG",
+      "label": 0,
+      "observation": "Highest raw normal token lies in green/shadowed gap between pasta pieces.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": false
+    },
+    {
+      "image": "macaroni2/Data/Images/Anomaly/054.JPG",
+      "label": 1,
+      "observation": "Edge defect token maps to normal pasta rim at a different pose; low-resolution local edge is visually similar.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": true
+    },
+    {
+      "image": "macaroni2/Data/Images/Normal/0011.JPG",
+      "label": 0,
+      "observation": "Highest raw normal token lies at bottom background boundary; black crop padding is display-only.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": false
+    },
+    {
+      "image": "pcb1/Data/Images/Anomaly/036.JPG",
+      "label": 1,
+      "observation": "Bright GT region around solder contact maps to a normal solder contact; not an obvious different-part match. No physical glare cause inferred.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": true
+    },
+    {
+      "image": "pcb1/Data/Images/Normal/0694.JPG",
+      "label": 0,
+      "observation": "Highest raw normal token lies on dark mark outside the board near pins and matches board corner region.",
+      "historical_seed17_alert": true,
+      "historical_empty_threshold_map": false
+    },
+    {
+      "image": "pcb2/Data/Images/Anomaly/040.JPG",
+      "label": 1,
+      "observation": "Missing central IC exposes blue board; query token matches blue board near a different component/pin region in reference.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": true
+    },
+    {
+      "image": "pcb2/Data/Images/Normal/0011.JPG",
+      "label": 0,
+      "observation": "Highest raw normal token lies on dark background mark beside board.",
+      "historical_seed17_alert": true,
+      "historical_empty_threshold_map": false
+    },
+    {
+      "image": "pcb3/Data/Images/Anomaly/043.JPG",
+      "label": 1,
+      "observation": "Missing protruding components expose green background; token matches ordinary background near opposite pin side of normal board.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": true
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0215.JPG",
+      "label": 0,
+      "observation": "Highest raw normal token lies near gap/edge between protruding clear and dark components.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": false
+    },
+    {
+      "image": "pcb4/Data/Images/Anomaly/012.JPG",
+      "label": 1,
+      "observation": "GT at metal connector tab maps to corresponding normal connector region with local appearance/shape difference.",
+      "historical_seed17_alert": false,
+      "historical_empty_threshold_map": true
+    },
+    {
+      "image": "pcb4/Data/Images/Normal/0957.JPG",
+      "label": 0,
+      "observation": "Highest raw normal token lies on board upper edge/background boundary.",
+      "historical_seed17_alert": true,
+      "historical_empty_threshold_map": false
+    }
+  ],
+  "limits": [
+    "Model visual review, not independent human semantic annotation.",
+    "Six cases selected for high GT occupancy, not representative prevalence or causal intervention.",
+    "GT occupancy is not amount of anomalous material; absence can expose ordinary background.",
+    "Token rectangles are not exclusive receptive fields.",
+    "Normal raw maximum selection is extreme by construction; only3/6 are historical image-level false alarms.",
+    "No new score, foreground filter, registration, training or encoder run."
+  ],
+  "prior": {
+    "url": "https://arxiv.org/html/2406.00625v1",
+    "date": "2024-06-02",
+    "read_scope": "abstract/introduction and sectionsIII-E/F",
+    "finding": "SAM-LAD already matches query/reference object masks and scores matched/unmatched query objects; generic object matching or logical missing-part detection is not a new proposal.",
+    "open_question": "Whether proposal support excludes missing regions requires implementation/mask-support verification; not established by equations or our AD matches.",
+    "not_done": "No SAM-LAD code, segmentation or author-method reproduction."
+  }
+}

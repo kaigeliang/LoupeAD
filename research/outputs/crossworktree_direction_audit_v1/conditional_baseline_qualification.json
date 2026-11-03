@@ -1,0 +1,46 @@
+{
+  "status": "BASELINE_INTERFACE_VERIFIED_NOT_RUN",
+  "official_repository": "https://github.com/boschresearch/MultiADS",
+  "commit": "90e4ebfb0104117ae21e1c51ca0c46c0b2a90dda",
+  "read_scope": [
+    "README.md full",
+    "test_multi_defect.py selected inference and checkpoint lines",
+    "train.py selected data and loss lines",
+    "GitHub recursive tree and releases API"
+  ],
+  "observations": {
+    "type_channels": "test_multi_defect.py:582-612 selects product defect text features, computes channel logits, bilinear interpolation, softmax over channels and sums layer probabilities",
+    "checkpoint": "lines 504-505 require trainable_linearlayer checkpoint",
+    "supervision": "train.py:168-169 and 212-213 use source type masks and binary masks; not normal-only training",
+    "weights": "No checkpoint files in recursive repository tree and no GitHub releases; README provides local checkpoint paths but no download link. Does not establish absence elsewhere."
+  },
+  "decision": {
+    "plain_requested_type_channel_selection": "PRIOR_COVERED_NOT_A_NEW_METHOD",
+    "mixed_defect_conditional_robustness": "HYPOTHESIS_ONLY",
+    "next_gate": "Check official DAPO successor and available pretrained checkpoint provenance before spending on baseline training. Any diagnostic must compare fixed all-type channel selection, target-vs-normal logits, and normal-image costs; softmax denominator effects alone are not a novel method."
+  },
+  "training_or_inference_run": false,
+  "original_course_evaluation": "unchanged",
+  "dapo_successor": {
+    "paper": "https://arxiv.org/html/2512.09446v1",
+    "read_scope": [
+      "sections 4.5,5.2,6.1-6.2,11.6-11.7; tables 11,14 text",
+      "official readme and selected test_multi_defect.py, learnable_prompt.py lines"
+    ],
+    "prior": "Section 11.6 Eq11 already uses independent sigmoid(defect logit minus normal logit) for image-level multilabel classification and reports high type false positives. Not evidence of causal coexistence interference.",
+    "source_supervision": "Section 5.2 says MVTec-AD test set used for fine tuning. Target VisA is cross-dataset; not normal-only supervision.",
+    "code_commit": "290411d7374cc2182ad3491b826131af1ff73224",
+    "weight_author_link": "https://github.com/boschresearch/defect-aware-prompt-optimization/issues/2",
+    "weight_confirmation": "Issue4 maintainer states same checkpoint used across datasets",
+    "hf_revision": "7dbf61f57150a0c055854c61bd85d028298a01fd",
+    "weight_file": "epoch_1.pth",
+    "weight_size": 13750098,
+    "weight_sha256": "0f55c002deccb18083a2b1fde4fb6b42c319d144e9034c9b3d271e43814207b8",
+    "download_and_hash": "VERIFIED",
+    "cpu_load": "torch.load weights_only=True succeeded; prompt_learner 18 entries, linear_adapter 8, visual_prompt 1",
+    "compatibility": "AST signature binding including actual positional argument fails: missing token_depth; learnable_token_length also not passed. Official multi-type test call line278 and constructor line6 disagree. No full forward attempted.",
+    "vocabulary": "test_multi_defect.py lines247-250 use different VisA names and omit leak. Do not silently equate these with raw extended masks.",
+    "next_action": "Resolve constructor/checkpoint dimensions and explicit vocabulary mapping before freezing inference-only diagnostic. Preserve official outputs vs adapted evaluation distinction.",
+    "method_status": "NO_METHOD_GO"
+  }
+}

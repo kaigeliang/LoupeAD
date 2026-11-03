@@ -1,0 +1,146 @@
+{
+  "schema": "mixed_patch_content_v1_closeout",
+  "utc": "2026-10-30T03:27:31.530427+00:00",
+  "status": "DIAGNOSIS_COMPLETE_CONTENT_DOMINANCE_NOT_IDENTIFIED",
+  "source_commit": "432cfb963027c3a115a037950bc5a04089116e58",
+  "preflight_commit": "5cb681d4b94578dfa930f4afcdac7e9b8ad10408",
+  "source_denominator": 9,
+  "counts": {
+    "source_images": 9,
+    "available_images": 5,
+    "sites": 8,
+    "two_site_images": 3,
+    "one_site_images": 2,
+    "no_site_images": 4,
+    "expected_views": 33
+  },
+  "primary_metric": "fixed_r0_margin",
+  "classifications": {
+    "fixed_r0_margin": {
+      "source_images": 9,
+      "two_site_eligible_images": 3,
+      "available_sites": 8,
+      "image_classes": {
+        "MIXED": 3,
+        "INCONCLUSIVE": 6
+      },
+      "site_classes": {
+        "MIXED": 5,
+        "D_SOURCE_PREFERENCE": 3
+      }
+    },
+    "target_similarity": {
+      "source_images": 9,
+      "two_site_eligible_images": 3,
+      "available_sites": 8,
+      "image_classes": {
+        "MIXED": 3,
+        "INCONCLUSIVE": 6
+      },
+      "site_classes": {
+        "MIXED": 8
+      }
+    },
+    "dynamic_nontarget_margin": {
+      "source_images": 9,
+      "two_site_eligible_images": 3,
+      "available_sites": 8,
+      "image_classes": {
+        "MIXED": 3,
+        "INCONCLUSIVE": 6
+      },
+      "site_classes": {
+        "MIXED": 6,
+        "D_SOURCE_PREFERENCE": 2
+      }
+    }
+  },
+  "actual_execution": {
+    "producer_forwards": 33,
+    "auditor_forwards": 33,
+    "total_forwards": 66,
+    "training_updates": 0,
+    "threshold_fits": 0,
+    "production_seconds": 11.750210757018067,
+    "audit_seconds": 9.910058264969848,
+    "production_peak_allocated_bytes": 218779136,
+    "audit_peak_allocated_bytes": 266115584,
+    "shared_execution": true,
+    "all_audited_maximum_absolute_errors": {
+      "geometry": 0,
+      "stage_a": 0,
+      "edit": 0,
+      "fresh_feature": 0,
+      "matching_distance": 0,
+      "matching_scalar": 0,
+      "original_feature": 0,
+      "original_distance": 0,
+      "producer_parity": 0
+    }
+  },
+  "scientific_claims": {
+    "source_preference": "No original image passed the frozen two-site stable preference rule.",
+    "unavailable": "All six INCONCLUSIVE image classifications have insufficient sites: four zero-site and two one-site cases.",
+    "relative_not_absolute": "All eight target_similarity site classifications are MIXED despite three directional primary margin classifications.",
+    "nn_identity": "Five of eight NN edit sites changed the nearest-neighbor identity across four of five editable images. All five new nearest-neighbor distances were lower. This is not a detector efficacy result.",
+    "scope": "GT-selected exposed capsules/seed17 development with synthetic local edits; original outside context retained.",
+    "cvpr": "No distinct CVPR-level method contribution established.",
+    "candidate": "Paired response remains a weak necessary-premise-check candidate; no new qualification experiment or performance matrix run."
+  },
+  "review": {
+    "engineering": "Same-AI independent source, full RGB reconstruction, 33 fresh re-encodings, and matching replay; not human scientific validation.",
+    "claims": "A separate agent independently recomputed all24 contrasts and27 image records from saved CSVs; counts and example verified.",
+    "limitations": [
+      "GT defines mechanism interventions; never deployableinference, reference selection or threshold tuning.",
+      "N excludes projectedGT support but is not certified semantically normal.",
+      "D includes bilinear footprint, not puredefect pixels.",
+      "OutsideRGB fixed does not remove transformer context; only conditional local intervention preference, never globalcontent dominance.",
+      "Reciprocal equal pixelenergy does not equate perceptual realism; no natural clean counterpart.",
+      "All9 are GT-selected exposeddevelopment; no cleanholdout, significance, newdetector performance, or CVPRGO.",
+      "Priornegative methods and the three failedGT-free signals stay stopped."
+    ]
+  },
+  "retention": {
+    "server_run": "/data/disk1/home/kgliang033/runs/mixed_patch_content_v1_20261030",
+    "raw_npz_files": 33,
+    "raw_npz_hashes_verified": true,
+    "prior_caches_sources_failures": "Retained unchanged",
+    "own_local_temporary_duplicates_removed": 4,
+    "own_remote_temporary_duplicates_removed": 9,
+    "local_temporary_directory_removed": true,
+    "remote_temporary_directory_removed": true
+  },
+  "protected": {
+    "report_and_writing_diff_from_start": "EMPTY",
+    "report_updated": false,
+    "overleaf_updated": false,
+    "submission_made": false
+  },
+  "evidence_sha256": {
+    "candidate_screening.json": "6ce0f67c787d0d57c596904adb7a5b57d7e814f0c8ba8a4dd4c85dd9f5858f4e",
+    "independent_evaluation_completion.json": "53bd2e76294d5d9e94e17fb3ecfb525168b44c910d809077653985dd00554eb8",
+    "production_completion.json": "2b2797e2411bcec6891fcf5a6d95e7689ac94c192ff8ee5e59f22194cf8cfcbb",
+    "production.log": "0bc5eb4951de14e744d2ec381ee4073d8e2d2e1323aa63ea101a8079ecce30d3",
+    "retention_and_cleanup.json": "a2ee436d57ec71a71c07de6033e16e733931d32782899b000a4ea2808a26d5d3",
+    "run_launcher.py": "17aa1cf65ffd88841d21ca79ddf605205fd7c316105e71b300d8161e137896e1",
+    "independent_evaluation.log": "6b8e9530d7d67e89a2a40621116643272077011b7e71e139a4eaa0e0d7929d07",
+    "protocol.json": "a9b34aadfee9437016120b1afadfa8d07a474efa5318a136902666a7b0f4f656",
+    "launch.json": "70aacc422579e540229467c0fff002f1b06f6a3c639bb9a34f48e29ad89fbcd3",
+    "novelty_sources.json": "c5cca9d6182e7f58c3bc10adb702c5e354e04daad6dd3b37c3c72d2fd518846d",
+    "completion.json": "3feca744fbd6a6cb64bf9ea14c30e7cb7f8fef5192436b667f87266000ca6ee2",
+    "independent_evaluation/summary.json": "644ce7ac2bb792b616f205a3ee906d397811825e870a4e63f986b16cd0f04dc5",
+    "independent_evaluation/audit.json": "b8a780cbf41005537982a1988087c7d929bc36d91c6170009748a97f7c9e94ba",
+    "independent_evaluation/view_metrics.csv": "089820aa929f3473a341fbfd1712d120988b6b9ec3139dc0e5dc1f63e96f4433",
+    "independent_evaluation/image_classifications.csv": "e7e57207ffc364a96876a9d086cd1c35f91d3213d377a1748883041596c7e899",
+    "independent_evaluation/site_contrasts.csv": "9b944617e58224115ba658421be95adc30823b903220cb009a15af0b8b47f082",
+    "production/patch_bundle.json": "28a6cbdb218a3ef6b0059a6b972d942973031e3ac3ccba827ab910865de5cb8f",
+    "production/input_hashes.json": "47af45fe5869b3c47a3bd2127732bf54b6f6861bba91575603448dbca54000a1",
+    "preflight/geometry.json": "4ad6e18ab7f02477f208f8f4d90c04e016d9cd63818021d6721207de821c16eb",
+    "preflight/contact_sheet_03.png": "efc034a46331f2d03c72e57272629ad667684660d4cbe5d82dd1c8090efb04c9",
+    "preflight/contact_sheet_02.png": "59faaef201e3d7cea63d182f145b79c18a7ff3a044b7110aae98acb017257756",
+    "preflight/contact_sheet_01.png": "446f8e1b5170d77361e01f0560d6243a99532a8e04d56122c569b818954e60eb",
+    "preflight/original_contact_sheet.png": "941b76c2710e71d8e54c45b6a12ca4f5e4fd7f3a3291303e0392b765457c2de0",
+    "preflight/original_case_geometry.json": "ebfb04edff037d10a5b136cf6b1e454944dcf58f35d2d89c8d24a0a85a3400d5",
+    "preflight/preflight.json": "e96341fad5310da6ba4f15eb0044514cb967cbd8c24c608bef483649e26b7ccb"
+  }
+}

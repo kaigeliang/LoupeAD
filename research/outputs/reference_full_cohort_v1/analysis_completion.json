@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "stages": [
+    {
+      "stage": "identity",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/source/scripts/research/intervene_reference_identity.py",
+        "--bundle",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/reconstructed/case_bundle.json",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/analysis_protocol.json",
+        "--out",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/identity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 136.24520215101074,
+      "log_sha256": "6ab10c462e23ed9e2997c463f693d20793324da5c8f97d8106ac3106668ef809"
+    },
+    {
+      "stage": "cohort",
+      "command": [
+        "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/source/scripts/research/summarize_reference_cohort.py",
+        "--bundle",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/reconstructed/case_bundle.json",
+        "--protocol",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/analysis_protocol.json",
+        "--results",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/identity",
+        "--prior-bundle",
+        "/data/disk1/home/kgliang033/runs/reference_expansion_attribution_v1_20261029/reconstructed/case_bundle.json",
+        "--out",
+        "/data/disk1/home/kgliang033/runs/reference_full_cohort_v1_20261030/cohort"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.433119395980611,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "model_forwards": 0,
+  "training_updates": 0
+}

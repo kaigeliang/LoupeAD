@@ -1,0 +1,33 @@
+{
+  "status": "FROZEN_NOT_RUN",
+  "base_protocol_sha256": "6b7523716483272f896eb35919c13d69a31b1d1864d180aac59ea40ea63cc353",
+  "reference_qualification_sha256": "1bcd62d003880b73eb80c4a3464c54b6f7ad7e7193e3c72f1793a14574b064ee",
+  "reference_live_audit_sha256": "9c69195bf53668a81fda6113c653f72aed5f3b639b74ff49154c7378df784ddc",
+  "encoding_receipt_sha256": "126492d24b3519fc9e1e0e29fb8201c4c54ab9c2b73135cac177f364a03370ca",
+  "cohort": "All1202 cached queries,600A602N;183persistentFN primary diagnosis, all600A also reported.",
+  "references": "Original K4 seed17,24 distinct normal images across6classes,8 rotations each. No test image used as reference. All views hash verified.",
+  "matching": "Float32 unit q and reference v. Exact all32768-token nearest cosine reference per query token; no PCA foreground mask, no smoothing. Deterministic bank order from qualification, first maximum breaks ties. Save matched index and signed q-v; verify ||q-v||^2=2d within2e-6.",
+  "arms": [
+    "query_unit_vector",
+    "matched_reference_unit_vector",
+    "signed_residual_vector",
+    "cosine_distance_scalar"
+  ],
+  "training": "Leave macaroni1+2 out together and leave pcb1..4 out together, exactly2source/target partitions per arm. Same class/image weighting, ridge=.01 and source-only standardization as frozen transfer protocol. Target GT evaluation only. No sweep; learned scalar with nonpositive slope reported without flipping.",
+  "metrics": "Same held-category token AUROC/AP and top10 image score, GTmax versus all target normals max; report all600 and183FN separately. No thresholds fitted.",
+  "screen_gate": {
+    "scope": "Follow-up eligibility only, not method novelty or CVPR GO",
+    "localization": "On persistentFN: signed residual mean per-image tokenAP exceeds every control by>=.05 in at least4/6classes; no class loses>.02 versus query-only.",
+    "normal_separation": "GTmax cost<=10% at least20/183 and at least10 more than each control in total, with nonzero cases in at least3classes."
+  },
+  "stop": "If gate fails, stop fixed signed-linear residual recipe; no tuning/sign flip/class exclusion. All outcomes and controls retained.",
+  "budget": {
+    "encoder_forwards": 0,
+    "gpu_matching_seconds": 600,
+    "max_allocated_bytes": 4294967296,
+    "max_residual_output_bytes": 2200000000,
+    "cpu_fit_seconds": 900,
+    "threads": 6
+  },
+  "boundary": "Auxiliary-supervised diagnosis, not normal-only overall. No new information claim over joint(q,v); normal-reference direction-aware metrics have precedent. Any positive requires prior and independent-data checks before method GO."
+}

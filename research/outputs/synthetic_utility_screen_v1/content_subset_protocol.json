@@ -1,0 +1,128 @@
+{
+  "status": "FROZEN_BEFORE_IMAGE_DOWNLOAD",
+  "revision": "36ae5cd6f868c81c960b29ffc2e753b30d03901a",
+  "rule": "one per category minimum sha256(content17|source|output); no score or visual selection",
+  "purpose": "image-mask decoding and model visual qualification, not efficacy evaluation or representative prevalence",
+  "cases": [
+    {
+      "object": "bottle",
+      "defect": "general",
+      "defect_synonym": "Chipped Sealing Surface: The smooth, circular top rim of the bottle is interrupted by a jagged, concave depression where a shard of glass has broken away, exposing sharp edges.",
+      "img_path": "bottle/test/general/general_0170.png",
+      "base_img_path": "bottle/train/good/117.png",
+      "full_prompt": "This is an intact bottle image. Please generate a damaged bottle image based on this image. The description of the damaged bottle is as follows: Chipped Sealing Surface: The smooth, circular top rim of the bottle is interrupted by a jagged, concave depression where a shard of glass has broken away, exposing sharp edges."
+    },
+    {
+      "object": "cable",
+      "defect": "general",
+      "defect_synonym": "Please generate an image showing messy, untwisted wire strands based on this image. Frayed Strands: The individual copper filaments within a conductor are no longer tightly bundled but are splayed outward, bent, or disorderly, resembling a messy brush.",
+      "img_path": "cable/test/general/general_0285.png",
+      "base_img_path": "cable/train/good/172.png",
+      "full_prompt": "This is an intact cable image. Please generate a damaged cable image based on this image. The description of the damaged cable is as follows: Please generate an image showing messy, untwisted wire strands based on this image. Frayed Strands: The individual copper filaments within a conductor are no longer tightly bundled but are splayed outward, bent, or disorderly, resembling a messy brush."
+    },
+    {
+      "object": "capsule",
+      "defect": "general",
+      "defect_synonym": "Dented Surface: The smooth, rounded curvature of the capsule is interrupted by a sunken, concave dimple where the shell has been pressed inward without breaking.",
+      "img_path": "capsule/test/general/general_0291.png",
+      "base_img_path": "capsule/train/good/182.png",
+      "full_prompt": "This is an intact capsule image. Please generate a damaged capsule image based on this image. The description of the damaged capsule is as follows: Dented Surface: The smooth, rounded curvature of the capsule is interrupted by a sunken, concave dimple where the shell has been pressed inward without breaking."
+    },
+    {
+      "object": "carpet",
+      "defect": "general",
+      "defect_synonym": "Burn Mark: A small, circular area features blackened, melted, or singed fibers with a central crater, indicating damage from a heat source like a cigarette or ember.",
+      "img_path": "carpet/test/general/general_0262.png",
+      "base_img_path": "carpet/train/good/120.png",
+      "full_prompt": "This is an intact carpet image. Please generate a damaged carpet image based on this image. The description of the damaged carpet is as follows: Burn Mark: A small, circular area features blackened, melted, or singed fibers with a central crater, indicating damage from a heat source like a cigarette or ember."
+    },
+    {
+      "object": "grid",
+      "defect": "general",
+      "defect_synonym": "Bent Strand: A single metal bar within the diamond pattern is twisted or pushed out of alignment, disrupting the uniform geometric repetition.",
+      "img_path": "grid/test/general/general_0160.png",
+      "base_img_path": "grid/train/good/061.png",
+      "full_prompt": "This is an intact grid image. Please generate a damaged grid image based on this image. The description of the damaged grid is as follows: Bent Strand: A single metal bar within the diamond pattern is twisted or pushed out of alignment, disrupting the uniform geometric repetition."
+    },
+    {
+      "object": "hazelnut",
+      "defect": "general",
+      "defect_synonym": "Insect Bore Hole: A perfectly round, small dark hole penetrates the shell wall, indicating where a weevil or pest has drilled into or out of the nut.",
+      "img_path": "hazelnut/test/general/general_0461.png",
+      "base_img_path": "hazelnut/train/good/120.png",
+      "full_prompt": "This is an intact hazelnut image. Please generate a damaged hazelnut image based on this image. The description of the damaged hazelnut is as follows: Insect Bore Hole: A perfectly round, small dark hole penetrates the shell wall, indicating where a weevil or pest has drilled into or out of the nut."
+    },
+    {
+      "object": "leather",
+      "defect": "general",
+      "defect_synonym": "Cigarette Burn: A small, circular crater features blackened, hardened edges and a shriveled center, destroying the grain texture at the point of contact.",
+      "img_path": "leather/test/general/general_0093.png",
+      "base_img_path": "leather/train/good/188.png",
+      "full_prompt": "This is an intact leather image. Please generate a damaged leather image based on this image. The description of the damaged leather is as follows: Cigarette Burn: A small, circular crater features blackened, hardened edges and a shriveled center, destroying the grain texture at the point of contact."
+    },
+    {
+      "object": "metal_nut",
+      "defect": "general",
+      "defect_synonym": "Burred Edge: The rim of the central hole or the outer perimeter features sharp, raised metal slivers or rough irregularities left by poor machining.",
+      "img_path": "metal_nut/test/general/general_0434.png",
+      "base_img_path": "metal_nut/train/good/030.png",
+      "full_prompt": "This is an intact metal_nut image. Please generate a damaged metal_nut image based on this image. The description of the damaged metal_nut is as follows: Burred Edge: The rim of the central hole or the outer perimeter features sharp, raised metal slivers or rough irregularities left by poor machining."
+    },
+    {
+      "object": "pill",
+      "defect": "general",
+      "defect_synonym": "Pitted Surface: Small, crater-like pinholes punctuate the smooth face of the pill, distinct from the intentional red speckles, suggesting air pockets or manufacturing defects.",
+      "img_path": "pill/test/general/general_0307.png",
+      "base_img_path": "pill/train/good/218.png",
+      "full_prompt": "This is an intact pill image. Please generate a damaged pill image based on this image. The description of the damaged pill is as follows: Pitted Surface: Small, crater-like pinholes punctuate the smooth face of the pill, distinct from the intentional red speckles, suggesting air pockets or manufacturing defects."
+    },
+    {
+      "object": "screw",
+      "defect": "general",
+      "defect_synonym": "Blunted Tip: The sharp, needle-like point at the bottom of the screw is snapped off or flattened into a dull stump, preventing it from piercing wood effectively.",
+      "img_path": "screw/test/general/general_0242.png",
+      "base_img_path": "screw/train/good/089.png",
+      "full_prompt": "This is an intact screw image. Please generate a damaged screw image based on this image. The description of the damaged screw is as follows: Blunted Tip: The sharp, needle-like point at the bottom of the screw is snapped off or flattened into a dull stump, preventing it from piercing wood effectively."
+    },
+    {
+      "object": "tile",
+      "defect": "general",
+      "defect_synonym": "Crazing: A network of very fine, spiderweb-like fissures covers the glazed surface, visible only under direct light, indicating tension or failure in the surface coating.",
+      "img_path": "tile/test/general/general_0364.png",
+      "base_img_path": "tile/train/good/019.png",
+      "full_prompt": "This is an intact tile image. Please generate a damaged tile image based on this image. The description of the damaged tile is as follows: Crazing: A network of very fine, spiderweb-like fissures covers the glazed surface, visible only under direct light, indicating tension or failure in the surface coating."
+    },
+    {
+      "object": "toothbrush",
+      "defect": "general",
+      "defect_synonym": "Discolored Bristles: The pristine white and blue bristles have turned a yellowish or dull grey color, losing their brightness due to the accumulation of plaque, toothpaste residue, or aging.",
+      "img_path": "toothbrush/test/general/general_0045.png",
+      "base_img_path": "toothbrush/train/good/031.png",
+      "full_prompt": "This is an intact toothbrush image. Please generate a damaged toothbrush image based on this image. The description of the damaged toothbrush is as follows: Discolored Bristles: The pristine white and blue bristles have turned a yellowish or dull grey color, losing their brightness due to the accumulation of plaque, toothpaste residue, or aging."
+    },
+    {
+      "object": "transistor",
+      "defect": "general",
+      "defect_synonym": "Cracked Epoxy Case: The black plastic body features a visible hairline fracture or deep split running across its surface, potentially exposing the internal silicon die.",
+      "img_path": "transistor/test/general/general_0400.png",
+      "base_img_path": "transistor/train/good/188.png",
+      "full_prompt": "This is an intact transistor image. Please generate a damaged transistor image based on this image. The description of the damaged transistor is as follows: Cracked Epoxy Case: The black plastic body features a visible hairline fracture or deep split running across its surface, potentially exposing the internal silicon die."
+    },
+    {
+      "object": "wood",
+      "defect": "general",
+      "defect_synonym": "Splintered Surface: The surface fibers are raised and peeling away in jagged, needle-like strips, destroying the smooth finish and creating a rough, hazardous texture.",
+      "img_path": "wood/test/general/general_0237.png",
+      "base_img_path": "wood/train/good/078.png",
+      "full_prompt": "This is an intact wood image. Please generate a damaged wood image based on this image. The description of the damaged wood is as follows: Splintered Surface: The surface fibers are raised and peeling away in jagged, needle-like strips, destroying the smooth finish and creating a rough, hazardous texture."
+    },
+    {
+      "object": "zipper",
+      "defect": "general",
+      "defect_synonym": "Kinked or Misaligned Teeth: The smooth, straight line of the center zipper chain looks crooked, bent, or has a distinct 'hump,' preventing the slider from moving past that point.",
+      "img_path": "zipper/test/general/general_0005.png",
+      "base_img_path": "zipper/train/good/011.png",
+      "full_prompt": "This is an intact zipper image. Please generate a damaged zipper image based on this image. The description of the damaged zipper is as follows: Kinked or Misaligned Teeth: The smooth, straight line of the center zipper chain looks crooked, bent, or has a distinct 'hump,' preventing the slider from moving past that point."
+    }
+  ]
+}

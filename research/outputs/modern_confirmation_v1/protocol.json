@@ -1,0 +1,170 @@
+{
+  "status": "FROZEN_BEFORE_NEW_PAIRED_OUTCOMES",
+  "date": "2026-11-02",
+  "authorization": "User authorizes bounded experiments after protocol freeze; all supporting and contradicting outcomes enter manuscript.",
+  "primary_question": "Does reference growth K1 to K4 in AnomalyDINO change the conclusion about regional improvement when success is any-hit versus coverage >0.5, at the existing normal-calibrated operating rule?",
+  "primary_cached": {
+    "dataset": "MVTec AD",
+    "classes": "all 15",
+    "track": "common448",
+    "pairs": [
+      [
+        "ad_common448_k1_s17",
+        "ad_common448_k4_s17"
+      ],
+      [
+        "ad_common448_k1_s29",
+        "ad_common448_k4_s29"
+      ],
+      [
+        "ad_common448_k1_s43",
+        "ad_common448_k4_s43"
+      ]
+    ],
+    "cohort": "all 1725 archived test originals; previously evaluated, retrospective only"
+  },
+  "secondary_cached": {
+    "pairs": [
+      [
+        "ad_common448_k1_s17",
+        "ad_common448_k2_s17"
+      ],
+      [
+        "ad_common448_k2_s17",
+        "ad_common448_k4_s17"
+      ],
+      [
+        "ad_common448_k4_s17",
+        "ad_common448_k8_s17"
+      ],
+      [
+        "ad_common448_k1_s29",
+        "ad_common448_k2_s29"
+      ],
+      [
+        "ad_common448_k2_s29",
+        "ad_common448_k4_s29"
+      ],
+      [
+        "ad_common448_k4_s29",
+        "ad_common448_k8_s29"
+      ],
+      [
+        "ad_common448_k1_s43",
+        "ad_common448_k2_s43"
+      ],
+      [
+        "ad_common448_k2_s43",
+        "ad_common448_k4_s43"
+      ],
+      [
+        "ad_common448_k4_s43",
+        "ad_common448_k8_s43"
+      ],
+      [
+        "ad_native_ad448_k1_s17",
+        "ad_native_ad448_k2_s17"
+      ],
+      [
+        "ad_native_ad448_k2_s17",
+        "ad_native_ad448_k4_s17"
+      ],
+      [
+        "ad_native_ad448_k4_s17",
+        "ad_native_ad448_k8_s17"
+      ],
+      [
+        "ad_native_ad448_k1_s29",
+        "ad_native_ad448_k2_s29"
+      ],
+      [
+        "ad_native_ad448_k2_s29",
+        "ad_native_ad448_k4_s29"
+      ],
+      [
+        "ad_native_ad448_k4_s29",
+        "ad_native_ad448_k8_s29"
+      ],
+      [
+        "ad_native_ad448_k1_s43",
+        "ad_native_ad448_k2_s43"
+      ],
+      [
+        "ad_native_ad448_k2_s43",
+        "ad_native_ad448_k4_s43"
+      ],
+      [
+        "ad_native_ad448_k4_s43",
+        "ad_native_ad448_k8_s43"
+      ],
+      [
+        "ac_common448",
+        "ac_native_ac518"
+      ]
+    ],
+    "scope": "All 19 comparisons, no outcome selection; AC geometry change is a separate family-specific operation, not reference growth."
+  },
+  "metrics": {
+    "regions": "original eight-connected GT identities and archived original-resolution coverage; preserve same-image/region alignment",
+    "success": [
+      "coverage > 0",
+      "coverage > 0.5"
+    ],
+    "reporting": [
+      "always-output",
+      "image-gated"
+    ],
+    "image": [
+      "AUROC",
+      "recall",
+      "FPR",
+      "all four normal/anomaly transition counts"
+    ],
+    "localization": [
+      "pixel_AP",
+      "AUPRO_0.05",
+      "all four original-region transition counts"
+    ],
+    "normal_budget": "Use archived per-method thresholds without fitting or equal-FPR claim",
+    "criterion_discordance": "strict opposite signs of net region success changes; zero is neutral, not reversal",
+    "uncertainty": "Descriptive complete matrix; no significance from counting seeds or regions as independent samples."
+  },
+  "independent_confirmation": {
+    "dataset": "MPDD official all categories; no category replacement based on availability or outcome",
+    "source": "https://github.com/stepanje/MPDD",
+    "status": "DATA_QUALIFICATION_REQUIRED",
+    "eligibility": [
+      "Author-authorized public data source and masks available",
+      "No prior project prediction, tuning or raw-sample exposure identified; record search scope, not proof of universal nonexposure",
+      "Official train normals separated from complete official test/validation cohort",
+      "Hash manifest frozen before inference; check train/test exact RGB duplicate leakage and exclude entire source duplicate groups before calibration; halt if ambiguity",
+      "No test mask decoding until prediction seal; metadata-only qualification allowed"
+    ],
+    "primary": "AnomalyDINO common448 agnostic K1 to K4; seeds0/1/2; nested references",
+    "normal_budget": "First20 lexicographic train normal IDs for calibration; remaining pool SHA256(seed|class|path) sorted, first4 references, first1 nested; no fit/training",
+    "implementation": "Frozen DINOv2 ViT-S/14, 448 square, ImageNet normalization, patch tokens L2; exact nearest-reference cosine distance, no foreground masking, official dists2map; top1percent image score; no augmentation; explicitly controlled adaptation, not full official-default reproduction",
+    "calibration": "strict > maximum of20 normal image scores and separately maximum of20 map maxima; frozen before anomalous GT access",
+    "evaluation": "same any-hit/>0.5 original regions and image gate; complete dataset, report every class/seed and normal FP cost",
+    "limits": "Independent of current project selection only if eligibility passes; no claim of backbone pretraining-data independence",
+    "budget": {
+      "training_steps": 0,
+      "query_forward_cap": 3000,
+      "reference_forward_cap": 100,
+      "gpu_wall_minutes": 60,
+      "gpu_allocated_GiB": 8,
+      "cpu_evaluation_minutes": 30
+    },
+    "stop": [
+      "Source unavailable or requires personal form: do not fabricate identity or substitute dataset; retain blocked receipt",
+      "Any source/manifest/normal parity failure stops inference",
+      "One smoke on normal data only; once passed run exactly the frozen cohort; no outcome-based extensions",
+      "No fallback model, class selection, threshold or criterion sweep"
+    ]
+  },
+  "publication": "Write modern null/contradictory results and any independent-data failure explicitly; do not relabel MVTec as independent confirmation.",
+  "input_sha256": {
+    "report/audit_cached_alignment.py": "9a2633ee9e62222a742fd0f6ae8ae501fccdb3f222420fb0af139ea21375547c",
+    "research/outputs/course_p1p2_mvtec_ad_v1/metrics_by_class.json": "575f13993ab1037b7265fb4e95ece8d3cd79a92fb59aae8381727d15959deae3",
+    "scripts/mvtec_ad/evaluate.py": "2235b28d41b1361f7f32c39dfc38aa649f93afbd067ebae3e6a0fee359dc36b6"
+  }
+}

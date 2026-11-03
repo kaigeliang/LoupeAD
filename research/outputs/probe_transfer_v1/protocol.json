@@ -1,0 +1,82 @@
+{
+  "version": "probe_transfer_v1",
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "pipe_fryum"
+  ],
+  "selection_salt": "probe-transfer-20261028-v1",
+  "fit_per_class": 8,
+  "screen_per_class": 16,
+  "reference_seed": 17,
+  "reference_k": 4,
+  "rotations": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "parity_per_class": 2,
+  "probes": [
+    [
+      "line",
+      8
+    ],
+    [
+      "line",
+      16
+    ],
+    [
+      "chroma",
+      8
+    ],
+    [
+      "chroma",
+      16
+    ]
+  ],
+  "challenges": [
+    [
+      "shift",
+      0.5
+    ],
+    [
+      "shift",
+      1.0
+    ],
+    [
+      "flip",
+      0.5
+    ],
+    [
+      "flip",
+      1.0
+    ]
+  ],
+  "ridge_lambda_mean_loss": 0.1,
+  "bootstrap_seed": 20261028,
+  "bootstrap_replicates": 10000,
+  "min_fit_complete": 6,
+  "min_screen_complete": 12,
+  "energy_min": 1e-06,
+  "iqr_min": 1e-06,
+  "sham_tolerance": 1e-06,
+  "parity_tolerance": 2e-05,
+  "forward_planned": 3400,
+  "forward_hard_cap": 4000,
+  "wall_seconds": 1800,
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "source_manifest_sha256": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+  "metrics_sha256": "53c2d4869b0f02a927b880a3006284d78281accb6813b2848a623efe513a3f22",
+  "primary": "class-macro, image-equal MAE(simple)-MAE(simple+probe), two held-out-operator directions averaged",
+  "decision": "95% image-cluster percentile CI: lower>0 supports fixed-ridge predictive improvement; upper<=0 unsupported; otherwise inconclusive. Invalid engineering/support precedes inference. No per-class or secondary conjunctive gate.",
+  "replacement": "NOT_ASSESSED; no real anomalies, GT, threshold tuning, or baseline change",
+  "support": "Complete source image has four original-mask anchors and nonzero canonical energy in all eight edits at every anchor. Exclude entire incomplete source, never replace. At least 6 fit and 12 screen per class, target scale IQR>1e-6.",
+  "scope": "Development screening conditional on selected classes, fixed fit sources and reference bank. Shift and flip are related local rearrangements; not general cross-family/real-defect/causal evidence."
+}

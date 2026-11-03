@@ -1,0 +1,27 @@
+{
+  "status": "FROZEN_BEFORE_RUN",
+  "categories": [
+    "bottle",
+    "cable",
+    "capsule",
+    "carpet",
+    "grid",
+    "hazelnut",
+    "leather",
+    "metal_nut",
+    "pill",
+    "screw",
+    "tile",
+    "toothbrush",
+    "transistor",
+    "wood",
+    "zipper"
+  ],
+  "resize": "RGB512 bilinear",
+  "control": "rotation2deg scale.98 center256 plus translation8,-6; INTER_LINEAR REFLECT101",
+  "registration": "ECC affine identity init, grayscale,100 iterations eps1e-6 gauss5; no retries",
+  "metric": "central448 square RGB MSE before/after; four interior points mean transform error",
+  "gate": "at least12/15 known normal transformations error<=1px and MSE reduction>=80%; qualification only",
+  "budget": "30 CPU ECC fits, zero encoder/GPU",
+  "real_defect_protection": "NOT_ESTABLISHED; no synthetic mask used as trusted GT; no method GO from residual reduction"
+}

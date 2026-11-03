@@ -1,0 +1,32 @@
+{
+  "status": "CONTENT_QUALIFIED_METHOD_NOT_ESTABLISHED",
+  "claim_type": "OUR_OBSERVATION",
+  "rgb_count": 40,
+  "independent_specimens": 4,
+  "download_bytes": 55264509,
+  "visual_review": "Model visually inspected all three hash-verified panels; not human annotation.",
+  "observations": [
+    "scratch_1_001 diagonal fine line is faint under I01 and clearer under several other lights.",
+    "scratch_1_000 crop has weak fine-line evidence; no independent visibility labels assigned.",
+    "Both normal specimens show substantial illumination-dependent highlights and edge contrast."
+  ],
+  "limitations": [
+    "Same view is not proof of subpixel registration.",
+    "Normal and anomalous specimens are not before/after physical pairs.",
+    "Two anomalous objects cannot establish generalization.",
+    "GT crop used for display only; detectable ignored.",
+    "No new model inference, training, quantitative signal comparison or VisA transfer."
+  ],
+  "decision": "Do not promote generic multi-light fusion or privileged teacher as a novel direction. Data qualifies only for a separately frozen diagnostic.",
+  "next_gate": "Define and freeze a response statistic distinct from ordinary intensity/variance/local-contrast baselines before measuring; require normal controls and eventual single-RGB VisA transfer. If no distinct hypothesis survives precedent, change direction without training.",
+  "sources": [
+    {
+      "url": "https://experts.mcmaster.ca/scholarly-works/4007816",
+      "scope": "Institutional abstract and metadata; appearance plus PS geometry consistency already studied; no full-method verification."
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.04573",
+      "scope": "Current abstract confirms multi-light feature fusion and teacher-student regression; not single-RGB transfer evidence."
+    }
+  ]
+}

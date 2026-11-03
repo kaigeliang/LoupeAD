@@ -1,0 +1,155 @@
+{
+  "status": "FROZEN_BEFORE_NEW_MVTEC_CALIBRATION_REPLAY",
+  "scope": "Retrospective CPU-only replay of same complete 22 modern pairs; no training/inference/new predictor or threshold selection",
+  "pairs": [
+    [
+      "ad_common448_k1_s17",
+      "ad_common448_k4_s17"
+    ],
+    [
+      "ad_common448_k1_s29",
+      "ad_common448_k4_s29"
+    ],
+    [
+      "ad_common448_k1_s43",
+      "ad_common448_k4_s43"
+    ],
+    [
+      "ad_common448_k1_s17",
+      "ad_common448_k2_s17"
+    ],
+    [
+      "ad_common448_k2_s17",
+      "ad_common448_k4_s17"
+    ],
+    [
+      "ad_common448_k4_s17",
+      "ad_common448_k8_s17"
+    ],
+    [
+      "ad_common448_k1_s29",
+      "ad_common448_k2_s29"
+    ],
+    [
+      "ad_common448_k2_s29",
+      "ad_common448_k4_s29"
+    ],
+    [
+      "ad_common448_k4_s29",
+      "ad_common448_k8_s29"
+    ],
+    [
+      "ad_common448_k1_s43",
+      "ad_common448_k2_s43"
+    ],
+    [
+      "ad_common448_k2_s43",
+      "ad_common448_k4_s43"
+    ],
+    [
+      "ad_common448_k4_s43",
+      "ad_common448_k8_s43"
+    ],
+    [
+      "ad_native_ad448_k1_s17",
+      "ad_native_ad448_k2_s17"
+    ],
+    [
+      "ad_native_ad448_k2_s17",
+      "ad_native_ad448_k4_s17"
+    ],
+    [
+      "ad_native_ad448_k4_s17",
+      "ad_native_ad448_k8_s17"
+    ],
+    [
+      "ad_native_ad448_k1_s29",
+      "ad_native_ad448_k2_s29"
+    ],
+    [
+      "ad_native_ad448_k2_s29",
+      "ad_native_ad448_k4_s29"
+    ],
+    [
+      "ad_native_ad448_k4_s29",
+      "ad_native_ad448_k8_s29"
+    ],
+    [
+      "ad_native_ad448_k1_s43",
+      "ad_native_ad448_k2_s43"
+    ],
+    [
+      "ad_native_ad448_k2_s43",
+      "ad_native_ad448_k4_s43"
+    ],
+    [
+      "ad_native_ad448_k4_s43",
+      "ad_native_ad448_k8_s43"
+    ],
+    [
+      "ac_common448",
+      "ac_native_ac518"
+    ]
+  ],
+  "configurations": [
+    "ac_common448",
+    "ac_native_ac518",
+    "ad_common448_k1_s17",
+    "ad_common448_k1_s29",
+    "ad_common448_k1_s43",
+    "ad_common448_k2_s17",
+    "ad_common448_k2_s29",
+    "ad_common448_k2_s43",
+    "ad_common448_k4_s17",
+    "ad_common448_k4_s29",
+    "ad_common448_k4_s43",
+    "ad_common448_k8_s17",
+    "ad_common448_k8_s29",
+    "ad_common448_k8_s43",
+    "ad_native_ad448_k1_s17",
+    "ad_native_ad448_k1_s29",
+    "ad_native_ad448_k1_s43",
+    "ad_native_ad448_k2_s17",
+    "ad_native_ad448_k2_s29",
+    "ad_native_ad448_k2_s43",
+    "ad_native_ad448_k4_s17",
+    "ad_native_ad448_k4_s29",
+    "ad_native_ad448_k4_s43",
+    "ad_native_ad448_k8_s17",
+    "ad_native_ad448_k8_s29",
+    "ad_native_ad448_k8_s43"
+  ],
+  "classes": [
+    "bottle",
+    "cable",
+    "capsule",
+    "carpet",
+    "grid",
+    "hazelnut",
+    "leather",
+    "metal_nut",
+    "pill",
+    "screw",
+    "tile",
+    "toothbrush",
+    "transistor",
+    "wood",
+    "zipper"
+  ],
+  "calibration": "Same 20 archived normals; nominal maximum and 20 paired leave-one-out maxima. n=19 maxima are sensitivity diagnostics, not an independent replication or test-driven threshold choice.",
+  "read_only_root": "/data/disk1/home/kgliang033/projects/aiaa3201-mvtec-ad-baselines",
+  "metrics": [
+    "original 8-connected any-hit and >0.5, always/gated",
+    "normal head alarms",
+    "normal positive pixel fraction, positive-map images, gated positive pixel fraction"
+  ],
+  "verify": [
+    "all compact/detail/map/metadata/GT hashes against archived lineage",
+    "reproduce all nominal original-region and image decisions",
+    "same calibration identities across each pair"
+  ],
+  "report": "all 22 pairs x15 classes, all20 omissions; nominal flips persistent under every omission, net ranges, sign changes, normal spatial costs; overlapping rows not independent",
+  "missing_policy": "Record missing asset and do not regenerate; no class/result cherry-picking",
+  "new_model_forwards": 0,
+  "training_steps": 0
+}

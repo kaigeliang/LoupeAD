@@ -1,0 +1,51 @@
+{
+  "class_deltas": {
+    "capsules": {
+      "auroc_mlp_minus_base": -0.17129629629629628,
+      "fn_mlp_minus_base": 7.999999999999999,
+      "fp_mlp_minus_base": -1.0,
+      "grid_ap_mlp_minus_base": -0.21050061820054797
+    },
+    "cashew": {
+      "auroc_mlp_minus_base": -0.08796296296296302,
+      "fn_mlp_minus_base": 6.333333333333334,
+      "fp_mlp_minus_base": 0.0,
+      "grid_ap_mlp_minus_base": -0.27560325660678703
+    },
+    "macaroni1": {
+      "auroc_mlp_minus_base": -0.14583333333333326,
+      "fn_mlp_minus_base": 2.0,
+      "fp_mlp_minus_base": -0.33333333333333337,
+      "grid_ap_mlp_minus_base": -0.1704603723356132
+    },
+    "pcb1": {
+      "auroc_mlp_minus_base": -0.44212962962962976,
+      "fn_mlp_minus_base": 9.0,
+      "fp_mlp_minus_base": -1.0,
+      "grid_ap_mlp_minus_base": 0.007473270752918488
+    }
+  },
+  "macro_auroc": {
+    "baseline": 0.9085648148148149,
+    "linear": 0.5821759259259259,
+    "paste_mlp": 0.6967592592592592,
+    "rotation_control": 0.9236111111111108,
+    "shuffled_mlp": 0.5619212962962964
+  },
+  "mean_fn_per_48": {
+    "baseline": 16.333333333333332,
+    "linear": 40.666666666666664,
+    "paste_mlp": 41.666666666666664,
+    "rotation_control": 13.666666666666666,
+    "shuffled_mlp": 43.0
+  },
+  "mean_fp_per_48": {
+    "baseline": 3.0,
+    "linear": 2.6666666666666665,
+    "paste_mlp": 0.6666666666666666,
+    "rotation_control": 3.0,
+    "shuffled_mlp": 2.0
+  },
+  "scope": "Development-only, three training seeds are paired with reference-seed baselines but query images repeat. Pixel paste is synthetic supervision. Saved GT grids and old baseline reused; grid AP is not pixel AP or AUPRO. Checkpoints/thresholds fixed before real anomaly labels; adaptive development search remains.",
+  "status": "SCREEN_CRITERIA_NOT_MET"
+}

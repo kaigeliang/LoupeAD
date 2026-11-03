@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/runs/missing_support_v1_20261101/probe_missing_support.py", line 37, in <module>
+    image=case['image'];category=image.split('/')[0];f=feature(image);q=norm(f)
+                                                       ^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/runs/missing_support_v1_20261101/probe_missing_support.py", line 27, in feature
+    assert meta['image']==image and meta['angle']==angle and sha(path)==meta['array_sha256']
+                                                             ^^^^^^^^^
+  File "/data/disk1/home/kgliang033/runs/missing_support_v1_20261101/probe_missing_support.py", line 18, in sha
+    def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+                                     ^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1/features/common448/fbc38056c587326f37b7.npz'

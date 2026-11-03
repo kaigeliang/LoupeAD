@@ -1,0 +1,118 @@
+{
+  "status": "BATCH_SIDE_MATCH_DOES_NOT_ESTABLISH_CONTROLLED_PAIR",
+  "selection_sha256": "40d00dee53536021aced7769c3d113e14345fd4e37ea083d8ff3b1be5db42e99",
+  "panels": {
+    "0": "941f4cc3d69a152f5defb42281fa1c33229b5f2771740e1d463d07b066769249",
+    "1": "f18d4f470d1b9f1255fab6db8229fab8f395db4632f29481d9375d3d6359ae9c"
+  },
+  "source_receipt": [
+    {
+      "image": "images/train/5802_t_100.jpg",
+      "sha256": "12d889f179f1cf42238880af04efcfb3fa8c94cbb86a76efb390d2b7773852e6"
+    },
+    {
+      "image": "images/train/5802_t_012.jpg",
+      "sha256": "e4092e94cea6be6e0879fdb126340b28079eee47463b95ae34d34ce98d3e56e8"
+    },
+    {
+      "image": "images/train/6089_t_027.jpg",
+      "sha256": "183310621aea99659917481830476e5419c4b0dbb6579a710d0065f9fad7c675"
+    },
+    {
+      "image": "images/train/6089_t_039.jpg",
+      "sha256": "fd05e8ff7ffbab62754de833d61b4e57362e6719e2dfd914e740f788914a301f"
+    },
+    {
+      "image": "images/train/5801_b_055.jpg",
+      "sha256": "714f1c032f1980069adf9d40517c8f983f887ba9ebe44f580afc08f552333178"
+    },
+    {
+      "image": "images/train/5801_b_057.jpg",
+      "sha256": "47f41ffe7ac91396910caee3706f540eaefb709549db7c35e032cc347d76cb2e"
+    },
+    {
+      "image": "images/train/6089_t_027.jpg",
+      "sha256": "183310621aea99659917481830476e5419c4b0dbb6579a710d0065f9fad7c675"
+    },
+    {
+      "image": "images/train/6089_t_034.jpg",
+      "sha256": "725f286db9dcb59efde2463fe71da6d8f86b2f903b95e55ee855e90dd60a6b9a"
+    },
+    {
+      "image": "images/train/5802_t_100.jpg",
+      "sha256": "12d889f179f1cf42238880af04efcfb3fa8c94cbb86a76efb390d2b7773852e6"
+    },
+    {
+      "image": "images/train/5802_t_146.jpg",
+      "sha256": "61871666aadd6f3d91c9f6a6c4a2b7b3f3436257af79c580069d5b6c9617b86f"
+    },
+    {
+      "image": "images/train/5818_b_041.jpg",
+      "sha256": "5ef0b143e9ae73bd1dd48cd940616e5b881476b8500ac09855a193e4ff784ae6"
+    },
+    {
+      "image": "images/train/5818_b_007.jpg",
+      "sha256": "2ccfc75cddf54a821413312d9c06727fd4b2388e96610cc6dd0ae0e381751175"
+    },
+    {
+      "image": "images/train/5802_t_100.jpg",
+      "sha256": "12d889f179f1cf42238880af04efcfb3fa8c94cbb86a76efb390d2b7773852e6"
+    },
+    {
+      "image": "images/train/5802_t_193.jpg",
+      "sha256": "c6c5fe42422dc6cd022356eeac4227a94c8fcebc3ad942ea3c87df94da71ffa8"
+    },
+    {
+      "image": "images/train/5806_b_018.jpg",
+      "sha256": "445506bb0be99e2a4449f1eb21ace556187f1133b809210afaf903b50ebf359c"
+    },
+    {
+      "image": "images/train/5806_b_020.jpg",
+      "sha256": "9c0339e66db681166d8fac29ca1369db8bc7beefcf6cbaf87254cea81b1162b4"
+    }
+  ],
+  "reviews": [
+    {
+      "type": 0,
+      "eligible_anomaly_count": 88,
+      "observation": "Normal multi-slot circular pad vs anomaly pad edge notch: layout differs."
+    },
+    {
+      "type": 1,
+      "eligible_anomaly_count": 55,
+      "observation": "Normal thin angular trace vs multiple dark cavities in copper region: layout differs."
+    },
+    {
+      "type": 2,
+      "eligible_anomaly_count": 16,
+      "observation": "Normal annular pad vs scratch on broad copper area: layout differs."
+    },
+    {
+      "type": 3,
+      "eligible_anomaly_count": 14,
+      "observation": "Normal angular trace vs small residual near annular pad: layout differs."
+    },
+    {
+      "type": 4,
+      "eligible_anomaly_count": 210,
+      "observation": "Both multi-slot circular pad layouts; orientation/crop differs; closest visible layout match, not same physical instance established."
+    },
+    {
+      "type": 5,
+      "eligible_anomaly_count": 129,
+      "observation": "Normal annular pad vs stain on parallel routed traces: layout differs."
+    },
+    {
+      "type": 6,
+      "eligible_anomaly_count": 1,
+      "observation": "Normal multi-slot circular pad vs conductive bridge across gap: layout differs."
+    },
+    {
+      "type": 7,
+      "eligible_anomaly_count": 3,
+      "observation": "Normal broad pad edge vs discontinuity on annular pad: layout differs."
+    }
+  ],
+  "scope": "Same assistant visual qualification; all boxes displayed for diagnostic only. Eight hash-selected examples, not random population estimate. No physical measurement, causal pairing or method benefit.",
+  "decision": "Do not treat batch-side matching as counterfactual pairing. Generic normal-edge discrimination remains hypothesis, no CVPR candidate GO. Any subsequent matching must use only normal-supported structure and compare ordinary retrieval; no pixel-GT template selection."
+}

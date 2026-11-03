@@ -1,0 +1,38 @@
+{
+  "status": "SAVED_ARRAY_RANK_AUC_AND_BASELINE_PARITY_PASS",
+  "checks": 7419,
+  "max_auc_absolute_error": 4.285460875053104e-14,
+  "result_sha256": "ec6770d315e58472a8b59484fe16d202a9fe0a8eccf59a3893f3be2f089e2388",
+  "descriptor_smoke": {
+    "status": "PASS",
+    "sites": 6,
+    "seed": 17,
+    "reference": "numpy direct reflected neighborhoods float64 SVD",
+    "max_spectrum_error": 1.4249415869471704e-07,
+    "data": "synthetic random only"
+  },
+  "limits": [
+    "Real-image Gram matrices not independently reconstructed; synthetic direct float64 SVD validated6sites including corners.",
+    "All1202 nearest-distance,index andGT arrays exactly equal previous angle0 retrieval.",
+    "Normal deciles are approximate conditioning; no claim all neighborhood relations lack information.",
+    "No image/pixel detector improvement or held-out FPR evaluation."
+  ],
+  "prior": {
+    "url": "https://arxiv.org/html/2609.13282v1",
+    "read_scope": "abstract,sections3.1-3.3 text",
+    "finding": "Local centered normalized feature frames and relation-based geometric scoring already studied. This probe is not GaugeDefect reproduction or novel relation-method proof."
+  },
+  "frozen_commit": "fe63144",
+  "execution": {
+    "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+    "preflight_other_pid": 1165478,
+    "owner": "user",
+    "other_process": "uvicorn",
+    "used_mib": 518,
+    "utilization_percent": 0,
+    "remote_result_sha256": "ec6770d315e58472a8b59484fe16d202a9fe0a8eccf59a3893f3be2f089e2388",
+    "postflight": "Runner SSH exited0; pgrep no runner; only preexisting PID1165478 on GPU.",
+    "timing_scope": "gpu_seconds_shared measures synchronized query processing; reference descriptor construction outside per-query timer. Wall includes reference preparation."
+  },
+  "decision": "STOP fixed spectrum mismatch. No sign, neighborhood or eigenvalue sweep."
+}

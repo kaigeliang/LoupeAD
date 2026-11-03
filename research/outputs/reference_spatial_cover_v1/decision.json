@@ -1,0 +1,52 @@
+{
+  "status": "NO_ADDED_VALUE_ESTABLISHED",
+  "mechanism": "Some defect GT hits disappear under cross-position reference union, but normal coverage benefit dominates the proposed positive gap signal.",
+  "aggregates": [
+    {
+      "k": 4,
+      "normal_records": 310,
+      "abnormal_records": 400,
+      "new_normal_alarms": 57,
+      "restored_abnormal_alarms": 57,
+      "restored_with_gt_hit": 17,
+      "gt_joint": 9,
+      "normal_map_joint": 6
+    },
+    {
+      "k": 8,
+      "normal_records": 310,
+      "abnormal_records": 400,
+      "new_normal_alarms": 141,
+      "restored_abnormal_alarms": 69,
+      "restored_with_gt_hit": 22,
+      "gt_joint": 15,
+      "normal_map_joint": 12
+    }
+  ],
+  "auc_conditions_worse": 8,
+  "auc_conditions_total": 8,
+  "gap_auc_range": [
+    0.18560000000000001,
+    0.3165
+  ],
+  "group_count_recheck": "PASS",
+  "no_sign_flip_or_test_tuning": true,
+  "limits": [
+    "710 image-seed records, 510 unique images; repeated candle seeds are not independent",
+    "Same inherited thresholds: diagnostic only, not calibrated performance",
+    "GT any-hit is not complete localization or content causality",
+    "Same-agent independent implementation, not external human review"
+  ],
+  "decision": "Stop this fixed coherence/gap candidate. Generic constrained reference retrieval is occupied prior art; no CVPR method GO.",
+  "literature": [
+    {
+      "url": "https://arxiv.org/abs/2308.06748",
+      "version": "v1, 2023-08-13",
+      "read_scope": "abstract only",
+      "claim": "CPR first selects global reference images then searches geometrically similar patch locations; generic reference/position constraints are not new."
+    }
+  ],
+  "new_forwards": 0,
+  "training": 0,
+  "threshold_fits": 0
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "crosslayer-correspondence-validation-v1",
+  "status": "FROZEN",
+  "run_root": "/data/disk1/home/kgliang033/runs/crosslayer_matching_v1_20261029",
+  "cohort_file": "cohort.json",
+  "cohort_sha256": "fc8165883367b4e3f423c3efa70efdcfc003f0667471a201104492aad9a1bf49",
+  "source_root": "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source",
+  "raw_root": "/data/disk1/home/kgliang033/runs/crosslayer_matching_v1_20261029/data/visa/raw",
+  "old_cache": "/data/disk1/home/kgliang033/runs/probe_local_view_fusion_v1_20261028/rebuild01",
+  "old_cache_manifest": "/data/disk1/home/kgliang033/runs/probe_local_view_fusion_v1_20261028/rebuild01/manifest.json",
+  "helper_sources": {
+    "calibration": {
+      "path": "/data/disk1/home/kgliang033/runs/capsules_calibration_v1_20261029/source/run_capsules_calibration.py",
+      "sha256": "d04ad15b83430f2e6f81da109944ffebd1667a70d38cf87f791b6c20ae122f53"
+    },
+    "postprocess": {
+      "path": "/data/disk1/home/kgliang033/runs/postprocess_factorial_v1_20261029/source/run_postprocess_factorial.py",
+      "sha256": "1cdbd4f5b46daca29227ce3e29356e4de13abd0de5386581fe3c35f19bba4f92"
+    },
+    "fusion": {
+      "path": "/data/disk1/home/kgliang033/runs/probe_local_view_fusion_v1_20261028/source/scripts/research/run_local_view_fusion.py",
+      "sha256": "efcfda10d8ec1372ad53ad94cd20d4bbf7f98d319c52f415dd949eb9e84a8631"
+    },
+    "metrics": {
+      "path": "/data/disk1/home/kgliang033/runs/probe_local_view_fusion_v1_20261028/source/research/course/metrics.py",
+      "sha256": "df29bf41201763d13f33488f5e8682554206cf449a8e1ad04d1b45238980e5bd"
+    }
+  },
+  "bound_files": {
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/research/outputs/p1_cpu_prep/selection_manifest.json": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/research/outputs/p1_cpu_prep/prepared_files.json": "d61226a0f21f9c18536a2ab01700be944b6dabc3345c5757a57395bc9deccd06",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/research/outputs/p1_cpu_prep/asset_pins.json": "847a968335a118ac7f38788367466f20979f35ae838912c0189c569c3d2285b0",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/research/p1/configs/rotation_diagnostic.json": "1e4e9cc82b302cd6c140f4a88ddc2b183079c877a072c0fd9f359d7f72b1425a",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/scripts/p1/run_rotref_minimal.py": "8bf8ec05acc95aff65fed195032fd4ec6e591b4055814751f750b44591aea2fe",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/scripts/p1/common.py": "dcc526a38ab97f612eaeff8fa181e75ba21368982bc7ad4fd183ec5b86899104",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/scripts/p1/trace_core.py": "bd71c9497fd3db758fdd4d7c2e4a7f8ca70aa603696a8ad802b98a3b0cfd7bfe",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/runs/attempt01/view_scores.json": "b730f82822d94ac117678bbe07d2fae0d511b7b1a1cb03dfc8506ec252cfe270",
+    "/data/disk1/home/kgliang033/runs/probe_local_view_fusion_v1_20261028/rebuild01/manifest.json": "f972a4b9f0f2e86e4175e388c5f155c84eb1ec0f872338474b05aa1bb7f8136d",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/weights/dinov2_vits14_pretrain.pth": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "preflight_receipt": "/data/disk1/home/kgliang033/runs/crosslayer_matching_v1_20261029/preflight01/receipt.json",
+  "classes": [
+    "cashew",
+    "pcb1"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "layers": [
+    6,
+    12
+  ],
+  "arms": [
+    "deep_hard",
+    "deep_soft05",
+    "deep_soft08",
+    "mid_hard",
+    "independent_mean",
+    "concat",
+    "deep_to_mid",
+    "mid_to_deep",
+    "shuffled"
+  ],
+  "candidate": "deep_to_mid",
+  "sentinel_ids": [
+    "cashew/Data/Images/Normal/144.JPG",
+    "cashew/Data/Images/Normal/161.JPG",
+    "pcb1/Data/Images/Normal/0616.JPG",
+    "pcb1/Data/Images/Normal/0622.JPG"
+  ],
+  "alpha": 0.001,
+  "oracle_alphas": {
+    "oracle_00025": 0.00025,
+    "oracle_001": 0.001
+  },
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261029,
+  "bootstrap_bins": 8192,
+  "bootstrap_check_draws": 64,
+  "histogram_bins": [
+    65536,
+    131072
+  ],
+  "bootstrap_arms": [
+    "deep_to_mid",
+    "independent_mean",
+    "concat"
+  ],
+  "resources": {
+    "forward_cap": 1000,
+    "planned_forwards": 852,
+    "source_view_forwards": 640,
+    "reference_rotation_forwards": 192,
+    "sentinel_forwards": 16,
+    "api_parity_forwards": 4,
+    "gpu_seconds": 1800,
+    "gpu_bytes": 12884901888,
+    "cpu_threads": 2,
+    "preflight_seconds": 600,
+    "prepare_seconds": 1200,
+    "evaluate_seconds": 3600,
+    "audit_seconds": 3600,
+    "production_seconds": 6600
+  },
+  "runner_sha256": "8a16229a7eb7581d65029414d3e3aaea17d988c5728f5e7af510324c92edf549",
+  "evaluator_sha256": "e1b7bb24de18b45ba4cdf228905554e3867dfb017ea345bed1b6bdb60331d3ee",
+  "hypothesis": "With fixed few-shot normal references and no training, using the last-layer nearest normal token as a shared correspondence for middle-layer checking adds localization evidence beyond independent layer score averaging and normalized feature concatenation.",
+  "cohort_scope": "Two development mechanism classes chosen from previously observed residual errors. Each class uses16 normal-fit+16 normal-calibration images from official-train course calibration pool and24 normal+24 anomalous official-test query images, disjoint from184 prior-series source identities by ID/file/recorded-decoded hashes. Fixed K4 reference selections reuse24 distinct historical normal sources. All classes have prior P1/P2 development exposure; no globally unseen confirmation or near-duplicate/acquisition-group independence is claimed.",
+  "representations": "Frozen DINOv2 ViT-S/14, same448 preprocessing and reference rotations at0:45:315. Extract block6 and block12 (1-based), apply the original model final LayerNorm independently to each block output, remove CLS/register tokens using actual architecture, then L2-normalize patch vectors. Standard final-layer extraction must match the unmodified API. No attention/path/weight/normalizer changes, training, dimensional projection, layer scan or new backbone. Encoder outputs and normalized feature caches remain FP32; promotion to FP64 occurs for matching, not an encoder precision change.",
+  "views": "Same four frozen query views as previous local-view pipeline, each inverted to the same original grid. Every per-view distance/concat/cross-layer primitive is retained in FP64. Compute layer-unit scaling and arm fusion in FP64, average four inversely-aligned grids in FP64, apply the common grid keep for hard-support arms, then cast the arm grid once tofloat32. References encoded once per distinct source×8rotations then gathered in fixed perseed ordering. Two layers returned together count as one image encoder forward; old single-layer cache does not supply an unobserved middle layer.",
+  "bank_order": "Perclass/perseed reference list order from cohort, rotation ascending0:45:315, all normal-reference patches in row-major order, without reference keep filtering (same support as the old frozen producer); every mid/deep token keeps the same index. All methods use identical paired normal token identities. A tie uses smallest canonical bank index. Keep source/rotation/patch identities for audits.",
+  "scale_rule": "For each class and reference seed and each layer separately, compute independent nearest-neighbor cosine distance on all raw grid positions and all4views of each of16fit images; take the mean per image and median over16image means, giving sD and sM. Nonfinite or <=1e-12 scale stops. These are only fixed layer units, shared by all methods; no perarm fitted weights or query-dependent normalization. Seal fit source IDs, perimage means, sD/sM and bank hashes before calibration/query primitive construction.",
+  "formula": {
+    "distance": "dL(i,j)=||fL_query(i)-fL_bank(j)||²/2 on the saved FP32 L2-normalized feature vectors. Matching uses FP64 squared norms, dot products and distances, with clamp_min(normq+normb-2dot,0)/2; argmin selection and cross-layer residual gather also use FP64. For ideal unit vectors this equals1-dot. Stored FP32 norms are not silently assumed exactly1.",
+    "argmin": "jD=argmin_j dD(i,j), jM=argmin_j dM(i,j), jC=argmin_j 0.5*(dD(i,j)/sD+dM(i,j)/sM).",
+    "deep_hard": "min_j dD/sD",
+    "mid_hard": "min_j dM/sM",
+    "independent_mean": "0.5*(dD(i,jD)/sD+dM(i,jM)/sM)",
+    "concat": "min_j 0.5*(dD(i,j)/sD+dM(i,j)/sM); exactly equivalent to concatenating unit deep/sqrt(sD) and unit mid/sqrt(sM) with common factor, then joint squared-Euclidean NN. Do not separately renormalize concatenated query/bank vectors asymmetrically.",
+    "deep_to_mid": "0.5*(dD(i,jD)/sD+dM(i,jD)/sM)",
+    "mid_to_deep": "0.5*(dD(i,jM)/sD+dM(i,jM)/sM)",
+    "shuffled": "0.5*(dD(i,jD)/sD+dM(i,perm(jD))/sM); perm is a fixed cyclic shift of middle-bank indices, offset=1+int(SHA256(crosslayer-sham-v1|class|seed)[:16],16)%(N-1), with no fixed points.",
+    "deep_soft05": "Raw deep score grid, then native smoothing, then factor0.5 at nearest-projected deep keep=0 and1 otherwise.",
+    "deep_soft08": "Same as deep_soft05 with factor0.8."
+  },
+  "maps": "All seven hard-support arms use identical last-layer query keep applied on the fused grid before native bilinear align_corners=False and Gaussian sigma4. The two soft arms preserve prior soft-mask convention: render/smooth raw fused deep grid, then multiply in float64 by native nearest-projected keep factors and cast oncefloat32. Keep is a fixed PCA/foreground proxy from the old pipeline, not GT foreground; no candidate-specific mask. No additional smoothing or clipping except the frozen numerical distance guard.",
+  "budget_fairness": "Every arm has identical24-reference source union, same16fit/16cal sources per class and same4view query encoding. All layer-combination arms share sD/sM; deep-only scale fitting changes units without changing ranking or ideal calibrated operating points. Its necessary computation/memory can be lower and must be reported rather than charging every arm full combined cache cost. Reference budget, normal fitting, threshold calibration, bank bytes and layer-specific matching FLOPs/wall time are disclosed separately. No extra source/model information is given to candidate versus mean/concat.",
+  "calibration": "For each class/seed/arm, choose smallest nonnegative float32 tau giving equal-image normal FPmean<=0.001 over exactly16cal native maps with strict score>tau. Retain achieved FP per image, average/max, predecessor infeasibility and slack. Seal thresholds and all fit scales before any new query GT decoding or metrics. Query RGB/features may be computed without GT; fitting sees only role=fit and threshold selection only role=cal.",
+  "image_gate": "Use a single class/seed image gate shared identically by all9arms: compute the official top1% masked-grid score of deep_hard on exactly16newcal normals, set threshold to their maximum and strict score>threshold. Save6image_gates.json entries before GT evaluation. It is an empirical maximum rule with no5% or sample-out FPR guarantee. The gate only supports joint-localization diagnostics; no candidate-specific image-classifier gain or baseline replacement is claimed. Every candidate reuses the same deep_hard query score for this gate.",
+  "primary": "Two co-primary Pixel AP differences: deep_to_mid minus independent_mean, and deep_to_mid minus concat. Compute Pixel AP separately per class/seed then equal-weight macro across2classes and3seeds. Claim of added value beyond both requires support for both predeclared contrasts; do not pick the more favorable control after evaluation.",
+  "secondary": "Report all9arms, candidate versus mid-only/deep hard/soft controls, reverse and shuffled correspondences. Positive middle-layer/simple-fusion gains remain useful even when candidate-specific increment fails. Correspondence-specific credit additionally requires interpretable advantage over reverse/shuffled, with normal FP costs included; raising scores by a stronger matching constraint alone is not mechanism support.",
+  "operating_metrics": "At each normal-only calibrated threshold report per-source normal FPmean/max, anomaly-image-equal GTpixel recall, all-component coverage and small-component hits. Small is GT connected-component area*(448/min(nativeH,nativeW))²<=196; hit is >=10%component coverage. Preserve component identity and all gained/lost events; three seed observations of the same source/component are not independent samples. Report fixed-image-gate joint hits separately. Zero small components yields NOT_APPLICABLE, never source replacement.",
+  "oracle_scope": "Two predeclared query-normal meanFP caps0.00025/0.001 are diagnostic only, use all24query-normal sources perclass to both select and assess threshold, and disclose attained FP/slack/max. This is extra query-normal information beyond32normal fit/cal and cannot choose deployable threshold or rescue failed AP comparisons. Discrete caps imply approximately matched average cost, not exact equality or single-image tail guarantee.",
+  "uncertainty": "2000 paired source bootstrap draws stratified by class and normal/anomaly role, maintaining24N/24A perclass and sharing each source multiplicity across3seeds and all arms. Compute perclass/seed pooled-histogram AP then equal macro. Intervals condition on fixed fit/cal/reference and known source case mix; unknown acquisition groups and development method selection are not covered. Both co-primary positive claims are an intersection-union claim, not selecting either success; no posthoc endpoint switching. Report class/seed differences and all96leave-one-source-out macro differences as influence diagnostics, not a zero-regression gate.",
+  "numeric_rules": "Fullquery metrics use65536 and131072bins plus fixed lexical-image-first2N/first2A exact subset perclass. Absolute discrepancy>0.001 flags metric numerical uncertainty. Co-primary bootstrap uses8192-bin source histograms, with first64identical draws recomputed at131072 and E=max(abs(fullsampleDelta8192-fullsampleDelta131072),max64 pairedDelta discrepancies). E is empirical sensitivity, not a rigorous bound on all CI tails. Points from131072,95%intervals from2000coarse draws, flags/E disclosed. No adaptive bin/draw/parameter expansion after results.",
+  "normal_stability": "Report per-image normal fit distances and scales, per-source calibration FP contributions and normal tails. Do not remove outliers, refit after query outcomes or run extra query-scored fit variants. Any source influence/LOO result is diagnostic and cannot determine which images enter final scores.",
+  "research_decision": "Two conditional positive lower95%AP bounds exceeding their empirical numeric E with no main numeric flag support candidate increment beyond both mean and concat, limited to thisdevelopmentcohort. Positive point estimates with intervals crossing0 remain unconfirmed research leads, not proof of no potential. One supported contrast is reported at that scope; cannot claim beyond both. Simple middle-layer/fusion gain without asymmetric candidate gain is retained as practicalP3 evidence but not candidate-mechanism novelty. No universal1pp, all-class/all-metric-positive or zero-small-regression research gate. Mechanism specificity and general efficacy are separate from engineering integrity.",
+  "replacement_decision": "Not established by this two-class historically exposed small validation even if AP improves. Separately summarize actual normal-only FP/recall/coverage tails, component regressions, perclass/source stability and memory/matching cost. Retain current baseline pending separately authorized broader frozen validation. Oracle-only improvements cannot establish replacement.",
+  "stopping": "Run one reviewed/frozen160source9arm3seed matrix. Stop and preserve failures on identity/geometry/leakage/nonfinite/numerical parity/resource or forward ledger breach. Do not replace sources after seeing GT/metrics, scan layers/weights/quantiles/threshold caps, train adapters, addclasses or use remainingforward headroom for scientific variants. If candidate has no additional value beyond mean/concat, conclude thisfixedrecipe lacks demonstrated increment; do not declare all cross-layer methods impossible. The1000 cap counts every new image encoder forward includingreferences/checks/failed reservations; expected852. The exclusive run-root encoder claim prevents automatic restart even if a failed run leaves unused headroom; do not silently reset the ledger or start a fresh rebuild directory. No automatic restart after exhausted cap.",
+  "canonical_identity_preflight": "Hash actual bytes and independently decode RGB for all184historical plus160new sources; canonical=SHA256(str(np.asarray(PIL RGB).shape).encode()+RGB.tobytes()). Match metadata bytes/dimensions and reject canonical duplicates across old/new and newroles. Do not compare unknown legacy decoded-hash convention as if identical. Reference reuse is explicit. Verify48newGTfiles by encoded bytes only before sealing; no GTpixels/areas.",
+  "exact_subset_ids": {
+    "cashew": [
+      "cashew/Data/Images/Normal/006.JPG",
+      "cashew/Data/Images/Normal/050.JPG",
+      "cashew/Data/Images/Anomaly/000.JPG",
+      "cashew/Data/Images/Anomaly/005.JPG"
+    ],
+    "pcb1": [
+      "pcb1/Data/Images/Normal/0013.JPG",
+      "pcb1/Data/Images/Normal/0016.JPG",
+      "pcb1/Data/Images/Anomaly/004.JPG",
+      "pcb1/Data/Images/Anomaly/007.JPG"
+    ]
+  },
+  "matching_precision": "FP64 matching is prespecified because nearly tied deep neighbors can have very different middle residuals: the old2e-5 minimum-distance parity alone cannot validate a cross-layer candidate. Save selected deep/mid/concat indices and FP64 cross-layer primitives for independent recomputation; preserve canonical bank order and smallest-index exact tie rule. Legacy deep-map/API parity remains a separate bounded compatibility check, not a certification of all cross-layer scores.",
+  "encoder_run_guard": "Create run_root/encoder_claim.json with exclusive-create before the first encoder call. Its protocol/source hash and target output are recorded. A second rebuild directory cannot reset the budget or bypass this one-production claim. Any failed run retains claim, ledger and outputs; no automatic new-directory rerun. Forward reservations are fsynced before every image encode, including standard-API checks, so partial/failed attempts remain counted.",
+  "audit_contract": {
+    "new_encoder_forwards": 0,
+    "matching_scope": "Deterministic8tokens per source/view/seed; complete canonical bank for every selected token; saved FP32 features converted to float64; independent scipy cdist squared Euclidean/2 for layers, weighted joint objective and all cross residuals",
+    "token_rule": "np.linspace(0,n_tokens-1,8,dtype=int), no outcome selection",
+    "distance_absolute_tolerance": 2e-12,
+    "argmin_rule": "Exact canonical lowest row for ties. Do not waive cross-residual or index disagreement solely because minimum distances are close. Report nearest/second nearest gaps.",
+    "all_cache_checks": "All feature/map/bank bytes, source identity/role/geometry, fit units/seals, all primitive shape/finite/domain/algebra invariants",
+    "native_scope": "All normal calibration certificates and LOO; all query native maps, independent GT components, full and per-source histograms, observations, paired summaries and primary2000coarse/64fine AP bootstrap arithmetic",
+    "shared_implementation": "Rendering uses torch/scipy primitives; no independent encoder rerun; producer fixed4image exact sort bound and inspected, not independently repeated",
+    "independent_source": "scripts/research/audit_crosslayer_matching.py is sealed at independent audit launch; no scientific thresholds or source selection may change"
+  }
+}

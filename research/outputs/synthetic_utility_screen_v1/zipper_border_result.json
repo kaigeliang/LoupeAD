@@ -1,0 +1,24 @@
+{
+  "status": "BORDER_PROXY_DIAGNOSIS_ONLY",
+  "script_sha256": "dde1a9d64c5251e8c428b5b4877b7d00be167e97fa32bac4f1e2a7eee786d1cb",
+  "inputs": {
+    "source": "5643967688467d0d811a0fd954bbc42e16a1d4a9b2c8cca5cc99191d60870355",
+    "images": "0d24a942d9f9e67081cddb164a44f428a582737b5c0a129bdb8f227c8dd9da7b",
+    "masks": "a4df52d42e8b20cb38eaf0ccafbba7dcb80212d33e75ed4b283ea92f5ba8a4d1"
+  },
+  "size": [
+    1024,
+    1024
+  ],
+  "mask_pixels": 45809,
+  "changed_white_margin_pixels": 41535,
+  "mask_and_changed_margin": 27411,
+  "central_mask_pixels": 29179,
+  "central_mask_and_changed_margin": 14143,
+  "limits": [
+    "Fixed RGB>240 boundary-connected white proxy, not semantic annotation.",
+    "Resize only, no registration or source inference.",
+    "Does not classify silhouette changes as benign or prove downstream label damage.",
+    "One previously viewed development case, not prevalence or method effectiveness."
+  ]
+}

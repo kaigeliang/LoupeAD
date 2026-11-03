@@ -1,0 +1,59 @@
+{
+  "schema": "residual-failure-audit-v1",
+  "purpose": "Exploratory CPU diagnosis of remaining errors, not a new detector or independent confirmation",
+  "source": "research/outputs/local_view_fusion_v1/run",
+  "baselines": [
+    "map_mean",
+    "global_cov"
+  ],
+  "classes": [
+    "capsules",
+    "cashew",
+    "macaroni1",
+    "pcb1"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "scope": "96 historically exposed source images, 3 reference seeds. No new encoder, GPU, raw GT decode, fitting, threshold tuning or parameter search. Existing cluster distance reuses historical fitted clusters.",
+  "failure_partition": "Count FP/FN per class/seed; sources wrong in all3 or some seeds; all12 frozen arms wrong in each seed; all12 x3 wrong. For small components, partition total into map-unhit, map-hit but image-rejected, and joint-hit. Counts do not recover per-component identities or characterize large defects. Split FN into no-small-GT, small-GT-with-zero-hit, and small-GT-with-at-least-one-hit. All-menu failures mean only this finite menu, not a backbone information limit.",
+  "review_ranking": {
+    "primary_budget": 0.25,
+    "descriptive_budgets": [
+      0.1,
+      0.5
+    ],
+    "quota": "floor(24*budget) within each class, mixed normal/anomaly query pool, no label-stratified selection",
+    "signals": {
+      "margin_single": "ascending abs(score-threshold)/max(normal-fit IQR,1e-12), independently for each seed; no extra bank",
+      "margin_three": "ascending mean of absolute normalized margins over3seeds; equal3bank information control",
+      "reference_std": "descending sample std (ddof1) of (score-normal-fit median)/max(normal-fit IQR,1e-12) over3seeds",
+      "reference_disagreement": "descending p*(1-p), p=fraction of3seeds predicting anomaly; ties use hash only",
+      "centroid_distance": "descending original-feature mean nearest-cluster squared distance; same across arms/seeds, reused normal-fit clusters",
+      "random_expectation": "exact expected captured errors = quota/24 * all errors; no Monte Carlo"
+    },
+    "ties": "ascending SHA256(source image path UTF8), including duplicate risk values; no label-based tie breaking",
+    "metrics": "selected FN/FP/error event counts, captured-error fraction, retained error/retained decisions, selected normal/anomaly counts, perclass/seed details. Three-seed events repeated on same96sources. Review only flags cases: captured errors are not corrected errors, no assumption of perfect human review. Also report remaining errors/original batch size. No confidence intervals are claimed in this descriptive diagnostic.",
+    "inference": "descriptive only, no p-values/significance or confirmation claim, no winner chosen for automatic deployment. Query composition is balanced and historically selected; this is batch ranking rather than online calibrated risk. Fixed25percent must be reported even if10/50percent looks better.",
+    "cost": "3-reference-bank signals are not free K4 methods. Report union reference count from available provenance separately; query encoder reuse does not remove bank search/storage/reference costs. centroid signal inherits normal-fit cost."
+  },
+  "calibration_sensitivity": "For each class/seed/baseline recompute image max threshold for all16 leave-one-normal-cal subsets; retain fixed scores and pixel thresholds; list decision transitions, FN rescues and FP additions. Original16cal decisions remain baseline. Max-omission is labeled favorable endpoint, not representative LOO performance or a candidate. Group all three seed records by the same removed source; no synthetic simultaneous per-seed worst-case removal. Ties at the maximum leave threshold unchanged. Assert no alarms are removed.",
+  "integrity": "Bind exact source scores, decisions, metrics, cache audit and score seal hashes before running. Unique keys, role counts/disjointness, source score/threshold parity and aggregate metrics must pass. Verify inputs unchanged after analysis; fresh output only. Independent implementation reviews counts and selections.",
+  "stop": "After one complete diagnostic matrix and independent review, no GPU or automatic method expansion. Missing/corrupt evidence stops affected analysis. Research opportunity and baseline replacement separate; no universal gain cutoff. Existing verdicts stay unchanged.",
+  "resource_cap": {
+    "model_forwards": 0,
+    "gpu": false,
+    "cpu_seconds": 120
+  },
+  "input_sha256": {
+    "scores.json": "7235a615bd6eafc174ccb87f33036b6af7349c3508d08c7669ea6fdc38c08d48",
+    "decisions.json": "411062126bbc87b41b36d0d2642f631dc157745c35aba09aed6a532b61fbd764",
+    "metrics.json": "b6939deb97208f4e048057779c4332e4e727e3439adde7eb2531d92b0056a00d",
+    "cache_audit.json": "139171163906e0718bbd9918311d30956d607fe50895ccc07a31c95fad09f861",
+    "score_seal.json": "83cee12639a901252542f5b1d4815044aa8bd71f37516b3842098e20a6352832",
+    "cache_manifest.json": "f972a4b9f0f2e86e4175e388c5f155c84eb1ec0f872338474b05aa1bb7f8136d",
+    "delivery_manifest.json": "b67998da41d8628dc7f706116a12995881eb2eb02a7c10a5f169021198751718"
+  }
+}

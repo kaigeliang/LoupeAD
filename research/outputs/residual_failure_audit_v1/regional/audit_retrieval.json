@@ -1,0 +1,68 @@
+{
+  "auditor_sha256": "f998aa0a3b711a8b2826f4de48ff36d3f95134fc64a904d74cd2c88a27b70f1b",
+  "checks": {
+    "baseline_parity": 144,
+    "cache_arrays": 56,
+    "cal_loo": 144,
+    "compared_fields": 92769,
+    "components": 1728,
+    "fit_loo": 48,
+    "histogram_groups": 24,
+    "max_numeric_error": 4.440892098500626e-16,
+    "normal_profiles": 528,
+    "observations": 1728,
+    "q99_certificates": 162,
+    "scales": 6,
+    "summaries": 24,
+    "threshold_certificates": 216
+  },
+  "cpu_threads": 2,
+  "elapsed_seconds": 205.51420171104837,
+  "full_audit_status": "PASS",
+  "gpu_used": false,
+  "limitations": [
+    "Shares torch/scipy renderer primitives; independent fitting certificates/control flow/SAUF components/histogram integration.",
+    "65k/131k histograms reconstructed; producer exact-subset sorting provenance-bound and flag-checked, not repeated.",
+    "Exposed development and query-normal oracles do not establish unseen-source efficacy or deployability."
+  ],
+  "local_frozen_artifacts_matched_to_full_audit": [
+    "evaluate01/component_identity.json",
+    "evaluate01/components.json",
+    "evaluate01/global_scaling.json",
+    "evaluate01/metrics.json",
+    "evaluate01/numeric.json",
+    "evaluate01/observations.json",
+    "evaluate01/oracle_thresholds.json",
+    "evaluate01/paired.json",
+    "evaluate01/receipt.json",
+    "evaluate01/summary.json",
+    "prepare01/baseline_parity.json",
+    "prepare01/cal_loo.json",
+    "prepare01/fit_loo.json",
+    "prepare01/normal_profiles.json",
+    "prepare01/scales.json",
+    "prepare01/seal.json",
+    "prepare01/thresholds.json",
+    "source/design.json",
+    "source/protocol.json",
+    "source/run_regional_normal_scale.py"
+  ],
+  "local_sha256": {
+    "audit01.json": "3c7615ce125c375cbfc8919cdf3ecdb6a292cd02134bd032925b0c3f698f9d80",
+    "audit01.log": "4827debcd152d121e9a54493bce817da3e716babfb8d30cfc0d52334392849bc"
+  },
+  "model_forwards": 0,
+  "preserved_historical_receipts": {
+    "audit_transfer.json": "8be25c6728746530110b2e6d08634c1d6a58724545dc294f914e4cdfda825216",
+    "final_review.json": "32fbc5cad34eb668f0ffc1739c15f5a0999942388eeb18ab4fcfe356e1400dc3"
+  },
+  "relationship": "Completes the receipt/log transfer item recorded by the historical audit_transfer.json and final_review.json. Those records remain byte-identical and describe the state at their original timestamps.",
+  "remote_reported_sha256": {
+    "audit01.json": "3c7615ce125c375cbfc8919cdf3ecdb6a292cd02134bd032925b0c3f698f9d80",
+    "audit01.log": "4827debcd152d121e9a54493bce817da3e716babfb8d30cfc0d52334392849bc"
+  },
+  "remote_run": "/data/disk1/home/kgliang033/runs/regional_normal_scale_v1_20261029",
+  "retrieved_at": "2026-10-29T05:37:31.962426+00:00",
+  "scope": "Read and hash-verify the existing completed native audit only; no experiment, encoder, metric recomputation, credential change or authentication workaround.",
+  "status": "AUDIT_RECEIPT_RETRIEVED_HASH_VERIFIED"
+}

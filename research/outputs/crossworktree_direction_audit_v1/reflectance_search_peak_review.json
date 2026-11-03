@@ -1,0 +1,135 @@
+{
+  "status": "SELECTED_NORMAL_SEARCH_PEAKS_VISUALLY_REVIEWED_NO_CAUSAL_OR_METHOD_GO",
+  "source_sha256": "3bdf939ddadd56d3be350ed4f992dfccf07b3fc52500833877ed937fb28dfb56",
+  "selection": "Top3 normal images by added reflectance exceedances when expanding original mapped ROI to all saved ROIs, same-reference comparator membership maintained; ties lexical image ID. Selection uses exposed anomaly GT/peaks, diagnosis only.",
+  "selected": [
+    {
+      "image": "pcb3/Data/Images/Normal/0320.JPG",
+      "added_target_exceedances": 9,
+      "record": {
+        "image": "pcb3/Data/Images/Normal/0320.JPG",
+        "peaks": {
+          "rgb": 0.36405009031295776,
+          "reflectance": 0.32846003770828247,
+          "product": 0.0683649331331253,
+          "mean": 0.26752015948295593
+        },
+        "late_product": 0.11957590639189775,
+        "late_mean": 0.3462550640106201,
+        "peak_xy": [
+          [
+            319,
+            274
+          ],
+          [
+            370,
+            276
+          ]
+        ],
+        "peak_distance": 51.03920062069938,
+        "product_colocation_ratio": 0.5717283288580415,
+        "roi_source": "pcb3/Data/Images/Anomaly/048.JPG"
+      }
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0804.JPG",
+      "added_target_exceedances": 8,
+      "record": {
+        "image": "pcb3/Data/Images/Normal/0804.JPG",
+        "peaks": {
+          "rgb": 0.48385196924209595,
+          "reflectance": 0.31744909286499023,
+          "product": 0.07800479233264923,
+          "mean": 0.31989598274230957
+        },
+        "late_product": 0.15359836871684251,
+        "late_mean": 0.4006505310535431,
+        "peak_xy": [
+          [
+            326,
+            278
+          ],
+          [
+            380,
+            274
+          ]
+        ],
+        "peak_distance": 54.147945482723536,
+        "product_colocation_ratio": 0.5078490936088683,
+        "roi_source": "pcb3/Data/Images/Anomaly/048.JPG"
+      }
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0518.JPG",
+      "added_target_exceedances": 7,
+      "record": {
+        "image": "pcb3/Data/Images/Normal/0518.JPG",
+        "peaks": {
+          "rgb": 0.1832675039768219,
+          "reflectance": 0.29204538464546204,
+          "product": 0.028308764100074768,
+          "mean": 0.17418962717056274
+        },
+        "late_product": 0.053522428691924695,
+        "late_mean": 0.23765644431114197,
+        "peak_xy": [
+          [
+            308,
+            283
+          ],
+          [
+            344,
+            275
+          ]
+        ],
+        "peak_distance": 36.87817782917155,
+        "product_colocation_ratio": 0.52891404205553,
+        "roi_source": "pcb3/Data/Images/Anomaly/048.JPG"
+      }
+    }
+  ],
+  "render_receipt": {
+    "sources": [
+      {
+        "image": "pcb3/Data/Images/Normal/0320.JPG",
+        "sha256": "cb9c7fd3a28ad2ed1aa1dc7d63d58c6fca53bab842416361f8ec13d0770696b0",
+        "peak_xy448": [
+          370,
+          276
+        ]
+      },
+      {
+        "image": "pcb3/Data/Images/Normal/0804.JPG",
+        "sha256": "1fac9027e589fdaa2db1242000e5254220758da0cbd2cb2aec3b590465c944fc",
+        "peak_xy448": [
+          380,
+          274
+        ]
+      },
+      {
+        "image": "pcb3/Data/Images/Normal/0518.JPG",
+        "sha256": "85b06a351dec7ef0d9232ec15491d925561fe4cdc14d1d222152549fe7170bda",
+        "peak_xy448": [
+          344,
+          275
+        ]
+      }
+    ],
+    "panel_sha256": "2c664e564dc69b67c1d840fe34a16c5407687553e982b8df46e71b73c04f3817",
+    "reflectance_sha256": "b7f30a61445a35c0130aaae30caabc3e91a9094b32a403202a56bae851be8043",
+    "description": "RGB resized bilinear448, saved R, crop +/-56 around saved reflectance residual peak; R shown clipped0to1 without per-image contrast normalization; no aligned reference shown; diagnostic selected cases only"
+  },
+  "panel": "cache/reflectance_search_peak_review/panel.png",
+  "visual_observations": [
+    "All3 maximal saved reflectance residual peaks arise from mapped ROI sourced from Anomaly048.",
+    "0320 and0804 marked peak lies adjacent to lower/right black rounded component boundary on green background;0518 lies on black component body.",
+    "Saved decomposition renders the black component much brighter than RGB. This is appearance change, not verified physical reflectance."
+  ],
+  "limitations": [
+    "No aligned reference or residual map shown in this panel; cannot assign cause to decomposition, reflection, warping, or blur leakage.",
+    "Three posthoc hardest normals do not establish population prevalence.",
+    "No proposal to veto the component/background: genuine missing component defects require preserving this evidence.",
+    "No new model forward; previous component-only checkpoint results are not full PIAD results."
+  ],
+  "decision": "Preserve local separation signal and search-cost failure. Need aligned-reference residual attribution before claiming a new physical mechanism."
+}

@@ -1,0 +1,37 @@
+\section{Introduction}
+\label{sec:introduction}
+% Literature evidence: W-MVT-01, W-VISA-01, W-ADINO-01 in writing_20261020.
+Industrial visual inspection must identify defective products and locate
+their defects. Scratches, contamination, and missing components vary
+substantially even within one category. MVTec AD and VisA provide
+normal training images and image/pixel annotations for evaluating
+systems in this setting~\cite{mvtec,visa}. Few-shot inspection further
+restricts normal references: AnomalyDINO compares query patches with
+a small reference memory using frozen features~\cite{anomalydino}.
+However, a small reference bank does not imply that the complete
+system accessed only those images. Calibration and adaptation must
+be counted separately.
+
+High ranking scores can coexist with missed defects or false alarms under nuisance changes. We therefore measure operating decisions alongside localization and cost~\cite{mvtecad2}. Transferred AnomalyCLIP prompts provide a complementary auxiliary-supervised comparison~\cite{anomalyclip}.
+
+We investigate three questions: how classical, reconstruction,
+visual-retrieval, and text-guided pipelines compare under explicit
+budgets; how reference selection and category composition change
+results; and whether local views recover defects without adding false
+alarms under illumination and translation changes. We complete a
+12-category VisA baseline matrix with four shot budgets and three
+reference seeds, separating common from native preprocessing.
+Four-shot common AnomalyDINO reaches 91.62\% image AUROC, but still
+misses 29.08\% of anomalies at the calibrated operating points.
+
+Our Part 3 contribution is a controlled investigation of original-image
+crop fusion, a matched low-detail control, and boundary-dependent
+whole-image fallback. The old-six development study shows useful
+local-view information, but does not establish that restored detail
+causes the detection gain or that the modified system is reliable.
+It is not twelve-category confirmation. We report the failed acceptance
+conditions and localization losses together with favorable metrics.
+The contribution is an auditable comparison and a tested improvement
+hypothesis, rather than a claim of a new universally superior detector.
+
+Later diagnostics examine common misses and auxiliary-supervised transfer. We retain their partial positives while distinguishing threshold cost, localization evidence, and unresolved source confounding. These analyses explain the stopping decisions; they do not turn development-set observations into independent confirmation.
