@@ -1,0 +1,109 @@
+{
+  "analysis_type": "post-hoc development audit; screen choices and data were previously exposed",
+  "bootstrap": "10000 percentile replicates, seed 2601027; resample image IDs with replacement within each class and binary label, retaining all 3 seed decisions jointly. Treat per-arm bootstraps as marginal descriptive intervals conditional on observed thresholds and selected models; not adjusted for adaptive screen selection or a significance test.",
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 2601027,
+  "classes": [
+    "pcb1",
+    "macaroni1",
+    "capsules",
+    "cashew"
+  ],
+  "decision": "No new candidate, no altered prior stop gate, no post-hoc fusion deployment, no GO/NO_GO based on bootstrap. Use findings only to direct evidence collection, not to select methods or exploit confirmation data.",
+  "images": "4 classes, 12 normal and 12 anomaly development query images each; 3 reference seeds reuse each image. Existing 32 calibration normals per class produce each arm max-score threshold. Only saved scores, labels metadata; no image, mask or confirmation access.",
+  "input_sha256": {
+    "research/outputs/depth_screen_v1/attempt01/scores.json": "095ee2eafa39a8d7501ccb8e15c139109d64ef82074abd701095f76b6842e509",
+    "research/outputs/global_descriptor_screen_v1/attempt01/scores.json": "2745909d2eb6195305a219aa45f0ee65516576e745800c93533ad47edfb6c0ad",
+    "research/outputs/local_contrast_screen_v1/attempt01/scores.json": "f316d351013b1d1d8de6524e3c3d83011b6007beac892fa872e3a7d4637ad89b",
+    "research/outputs/neighborhood_pair_screen_v1/attempt01/scores.json": "5a4998fa0bc84b224e1aa122a7f94b41986760e16871f9b96010abbfcbc85aad",
+    "research/outputs/p1_cpu_prep/selection_manifest.json": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
+    "research/outputs/query_rotation_screen_v1/attempt01/scores.json": "445943deb74816d6a738dca71f0542ee9e7b6796db950415850c543fba7bdc3f",
+    "research/outputs/reference_density_screen_v1/attempt01/scores.json": "88a775fbbb16492fac74b0455cd263d164db0a35d2937db73083421a51b5aa47",
+    "research/outputs/refmask_screen_v1/attempt01/scores.json": "4c010446e50b04a82dba1e9ba5971a288e633dae1ddcbc12052f0ca6e9fa80e6",
+    "research/outputs/selfmatch_screen_v1/attempt01/scores.json": "dc19c36b72b89979da643fd5d53747fd4be2fdbfe7061a49daefd35f493422a4",
+    "research/outputs/source_consensus_screen_v1/attempt01/scores.json": "3216943cc64e634239971b39b4f23de32fc3cded106e8c28d731fe60cf8c3bb1",
+    "research/outputs/spatial_reference_screen_v1/attempt01/scores.json": "8c51a9133a63572c0e612c6701af5d5ee69a111a6bda8105b01485f1fc5885be"
+  },
+  "procedure": "Use K4 primary arm and exact baseline in each prior fixed screen. For CLS use the already-defined diagnostic OR with patch baseline, not a standalone classifier. Threshold each original arm at its own max of 32 normal calibration scores and strict >. Count paired rescue/loss and new/removed FP averaged over seeds. Post-hoc union OR uses all ten binary outputs, including CLS OR; no joint FPR guarantee. Compute proportion of 3-seed persistent baseline FN rescued by any arm/seed and by union in all three seeds.",
+  "question": "How much do fixed previously evaluated mechanisms overlap in their actual baseline misses, and what is the false-positive tradeoff of their post-hoc union?",
+  "reference_seeds": [
+    17,
+    29,
+    43
+  ],
+  "schema": "crossscreen-error-audit-v1",
+  "screens": [
+    {
+      "baseline_arm": "L12",
+      "candidate_arm": "L6",
+      "combine_with_base_or": false,
+      "id": "depth6",
+      "scores": "research/outputs/depth_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "full",
+      "candidate_arm": "pca_mask",
+      "combine_with_base_or": false,
+      "id": "reference_pca",
+      "scores": "research/outputs/refmask_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "global_1nn",
+      "candidate_arm": "source_median",
+      "combine_with_base_or": false,
+      "id": "source_consensus",
+      "scores": "research/outputs/source_consensus_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "global_1nn",
+      "candidate_arm": "local_ring",
+      "combine_with_base_or": false,
+      "id": "local_ring",
+      "scores": "research/outputs/local_contrast_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "global_1nn",
+      "candidate_arm": "max_nonlocal",
+      "combine_with_base_or": false,
+      "id": "self_nonlocal_max",
+      "scores": "research/outputs/selfmatch_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "rotation_full",
+      "candidate_arm": "spatial",
+      "combine_with_base_or": false,
+      "id": "spatial_reference",
+      "scores": "research/outputs/spatial_reference_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "global_1nn",
+      "candidate_arm": "paired",
+      "combine_with_base_or": false,
+      "id": "neighborhood_pair",
+      "scores": "research/outputs/neighborhood_pair_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "global_1nn",
+      "candidate_arm": "ldknn",
+      "combine_with_base_or": false,
+      "id": "reference_density",
+      "scores": "research/outputs/reference_density_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "global_1nn",
+      "candidate_arm": "aligned_mean",
+      "combine_with_base_or": false,
+      "id": "query_aligned_rotation",
+      "scores": "research/outputs/query_rotation_screen_v1/attempt01/scores.json"
+    },
+    {
+      "baseline_arm": "patch_top1",
+      "candidate_arm": "cls_1nn",
+      "combine_with_base_or": true,
+      "id": "cls_or_baseline",
+      "scores": "research/outputs/global_descriptor_screen_v1/attempt01/scores.json"
+    }
+  ],
+  "script_sha256": "ca6a8f5527ebacc2b5932c2fba69c34ed8c3bd5a90e6de79ebdaa6e8532cb493",
+  "status": "FROZEN_POSTHOC_ANALYSIS"
+}

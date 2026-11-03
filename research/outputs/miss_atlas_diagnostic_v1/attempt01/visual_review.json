@@ -1,0 +1,89 @@
+{
+  "status": "AGENT_VISUAL_REVIEW_COMPLETE",
+  "reviewer": "Codex agent, not independent human reviewer",
+  "cases_reviewed": 12,
+  "reviewed": [
+    {
+      "group": "unrescued",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/053.JPG",
+      "observation": "GT标示主体上的小片浅色区域；原图放大后边界较不明显。粗网格最高响应靠近标注位置，但图像级仍漏检。"
+    },
+    {
+      "group": "unrescued",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/054.JPG",
+      "observation": "GT标示主体边缘附近的小片浅色区域；局部外观变化较弱。网格热图在该侧有热点，但以本图独立色标显示。"
+    },
+    {
+      "group": "unrescued",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/056.JPG",
+      "observation": "GT标示靠主体外缘的小片区域；放大图中可见浅色纹理变化。热图高响应位于该侧，不能由此断定精确覆盖。"
+    },
+    {
+      "group": "unrescued",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/066.JPG",
+      "observation": "GT标示两个细小褐色点，近主体边缘；热图有多个分散热点。"
+    },
+    {
+      "group": "unrescued",
+      "class": "macaroni1",
+      "image": "macaroni1/Data/Images/Anomaly/007.JPG",
+      "observation": "GT标示左下物体内缘的缺口状区域；热图在该物体附近有较宽热点，但其他区域也响应。"
+    },
+    {
+      "group": "unrescued",
+      "class": "macaroni1",
+      "image": "macaroni1/Data/Images/Anomaly/012.JPG",
+      "observation": "GT标示左下物体内缘的缺口状区域；热图多个物体均有响应，粗网格AP低。"
+    },
+    {
+      "group": "detected_control",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/091.JPG",
+      "observation": "对照为主体表面细长浅色线；热图线段附近呈连续高响应。"
+    },
+    {
+      "group": "detected_control",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/030.JPG",
+      "observation": "对照含两个明显深色点及一个更小点；热图高响应主要在较深色点附近。"
+    },
+    {
+      "group": "detected_control",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/084.JPG",
+      "observation": "对照为主体表面细长浅色线，热图该线附近有较强响应。"
+    },
+    {
+      "group": "detected_control",
+      "class": "cashew",
+      "image": "cashew/Data/Images/Anomaly/034.JPG",
+      "observation": "对照为主体表面一处较明显斑块，热图该区域附近高响应。"
+    },
+    {
+      "group": "detected_control",
+      "class": "macaroni1",
+      "image": "macaroni1/Data/Images/Anomaly/057.JPG",
+      "observation": "对照标示左下物体表面小浅色点，热图该处附近高响应。"
+    },
+    {
+      "group": "detected_control",
+      "class": "macaroni1",
+      "image": "macaroni1/Data/Images/Anomaly/082.JPG",
+      "observation": "对照标示左下物体表面细线，热图显示该物体附近响应。"
+    }
+  ],
+  "method": "Viewed both frozen 6-row atlases and supplementary GT-guided native-resolution zooms after first viewing; images have per-image color scales. No sample choice, algorithm fitting or threshold changes during review.",
+  "limitations": "Small outcome-selected development sample and GT-guided crops; subjective observations only. No normal false-positive examples, independent data, causal or detection claims. Zoom uses native source bbox+100 pixels, post-hoc display choice.",
+  "atlas_sha256": {
+    "detected_control": "d3203398219c1f61cd4d2b59d2cbd040899fdda1279d09a2c2168e60c5ce2647",
+    "unrescued": "7531a4b4910defc76dc25c341fb6695cfd1cc3f33ec6e59754733290479a04c2"
+  },
+  "supplementary_zoom_sha256": {
+    "unrescued": "c5d293c9a62579d16b3f15c65ea9a3e3cfb79392040a9c02d5ebf15db28d07e4",
+    "detected_control": "51e06120f0422aca46e9787d497d664c7700cd106055f2225cf7ea8a96710686"
+  }
+}

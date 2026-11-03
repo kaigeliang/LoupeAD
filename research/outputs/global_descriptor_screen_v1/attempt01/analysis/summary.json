@@ -1,0 +1,52 @@
+{
+  "baseline_score_max_abs": 0.0,
+  "baseline_score_parity_rows": 672,
+  "cls_mean_new_fp_per_48": 1.3333333333333333,
+  "cls_mean_rescued_fn_per_48": 2.333333333333333,
+  "meanpatch_mean_new_fp_per_48": 3.3333333333333335,
+  "meanpatch_mean_rescued_fn_per_48": 1.3333333333333333,
+  "per_class": {
+    "capsules": {
+      "cls_1nn": {
+        "mean_new_fp": 0.0,
+        "mean_rescued_fn": 0.0
+      },
+      "meanpatch_1nn": {
+        "mean_new_fp": 0.0,
+        "mean_rescued_fn": 0.0
+      }
+    },
+    "cashew": {
+      "cls_1nn": {
+        "mean_new_fp": 0.0,
+        "mean_rescued_fn": 0.0
+      },
+      "meanpatch_1nn": {
+        "mean_new_fp": 2.3333333333333335,
+        "mean_rescued_fn": 0.0
+      }
+    },
+    "macaroni1": {
+      "cls_1nn": {
+        "mean_new_fp": 0.3333333333333333,
+        "mean_rescued_fn": 1.0
+      },
+      "meanpatch_1nn": {
+        "mean_new_fp": 0.0,
+        "mean_rescued_fn": 0.3333333333333333
+      }
+    },
+    "pcb1": {
+      "cls_1nn": {
+        "mean_new_fp": 1.0,
+        "mean_rescued_fn": 1.3333333333333333
+      },
+      "meanpatch_1nn": {
+        "mean_new_fp": 1.0,
+        "mean_rescued_fn": 1.0
+      }
+    }
+  },
+  "scope": "Development only, same 48 anomaly and 48 normal query images repeated across 3 reference seeds. OR is diagnostic and combines two separately calibrated thresholds, so it has no established joint FPR guarantee. CLS/mean descriptors are image-level, no localization evidence.",
+  "status": "SCREEN_CRITERIA_NOT_MET"
+}

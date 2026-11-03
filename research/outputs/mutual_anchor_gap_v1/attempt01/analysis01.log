@@ -1,0 +1,60 @@
+{
+  "baseline_max_abs_error": 0.0,
+  "baseline_replay_rows": 672,
+  "classes_with_fn_improvement": 2,
+  "gates": {
+    "auroc_vs_global": true,
+    "fn_gain_vs_global": false,
+    "fn_gain_vs_shuffle": false,
+    "fn_vs_binary": true,
+    "fn_vs_tta": false,
+    "fp_vs_binary": true,
+    "fp_vs_global": true,
+    "fp_vs_shuffle": true,
+    "fp_vs_tta": true,
+    "grid_ap_vs_global": true,
+    "grid_ap_vs_shuffle": true,
+    "two_classes_fn_improve": true
+  },
+  "grid_ap": {
+    "gap_only": 0.4820562120945902,
+    "global_1nn": 0.5817661540291761,
+    "mutual_binary": 0.5772852553423743,
+    "mutual_gap": 0.5829864688954856,
+    "shuffled_gap": 0.5735791156422925
+  },
+  "mean_metrics": {
+    "gap_only": {
+      "fn_per_48": 20.0,
+      "fp_per_48": 2.6666666666666665,
+      "macro_auroc": 0.875
+    },
+    "global_1nn": {
+      "fn_per_48": 16.333333333333332,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9085648148148149
+    },
+    "mutual_binary": {
+      "fn_per_48": 16.333333333333332,
+      "fp_per_48": 2.6666666666666665,
+      "macro_auroc": 0.9149305555555558
+    },
+    "mutual_gap": {
+      "fn_per_48": 16.666666666666668,
+      "fp_per_48": 3.3333333333333335,
+      "macro_auroc": 0.9091435185185186
+    },
+    "shuffled_gap": {
+      "fn_per_48": 16.333333333333332,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9160879629629631
+    },
+    "tta_four": {
+      "fn_per_48": 13.666666666666666,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9236111111111108
+    }
+  },
+  "scope": "Development-only, exposed prior samples. 3 seeds share images. Grid-cell AP is not pixel AP/AUPRO or small-defect protection. Half-grid gap shuffle is one deterministic control; no independent confirmation.",
+  "status": "SCREEN_CRITERIA_NOT_MET"
+}
