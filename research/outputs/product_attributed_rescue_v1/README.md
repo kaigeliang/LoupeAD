@@ -55,20 +55,23 @@
 - A：CPU250 passed / 7 skipped；7候选行为检查；B独立审计器37自测及全合成504记录/3456决策交叉核验。
 - B：独立116,676 checks、5,311,022数值比较通过；全部5,289,984地图格、129,604,608支持像素、2016次全bank FP64最近邻复算。地图/阈值/统计差0，cached gradient score差最大3.59e−7。审计106.70秒、0新encoder/VJP。[独立回执](audit_receipt.json)、[预检](auditor_preflight.json)、[B最终复核及8张关键卡AI目视](final_review.json)。B没有重做1008次主VJP，梯度数值资格来自四图有限差分；不把地图复算说成独立梯度复现。
 - 实际成功版本208 forward＋1012 backward；加原失败40 forward＋4 backward，累计**248 forward＋1016 backward＝1264操作≤1280**。0训练、0新样本。成功预测558.67秒，peak allocated 1,173,922,304 bytes（约1.09GiB），原特征parity最大1.79e−7。
-- 上述耗时包含原始梯度保存/压缩、读取与hash，是共享设备完整研究运行耗时，不是公平的端到端速度基准。GPU在运行结束后释放。每图的原始梯度/大数组在远端run保留，不入Git。
+- 上述耗时包含梯度绝对质量图保存/压缩、读取与hash，是共享设备完整研究运行耗时，不是公平的端到端速度基准。GPU在运行结束后释放。每图的梯度绝对质量图（绝对值后按通道求和，非完整有符号梯度）/大数组在远端run保留，不入Git。
 
 ## 版本与复现
 
 原数值版本commit `75fc9a8f47db62cde94840b4767b3a5389b662d6`；实际L2数值修订`57a27d8`。依赖未合并[PR45](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/45)固定df7bc80；本轮[PR46](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/46)不自动合并dev/main。
 
-在具有协议所指原始RGB、封存BNM缓存和原DINO资产的环境，使用协议指定Python执行：
+在具有协议所指原始RGB、封存BNM缓存、原DINO资产及原STOP运行目录的环境，使用协议指定Python执行。审计器要求协议与生产/评价源码同目录；先创建新的source bundle，原字节复制协议：
 
 ```sh
 python scripts/research/product_attributed_rescue.py --selftest
 python scripts/research/audit_product_attribution.py --selftest
-python scripts/research/product_attributed_rescue.py --protocol research/outputs/product_attributed_rescue_v1/protocol_l2.json --output NEW_RESULTS_DIRECTORY
-python scripts/research/evaluate_product_attribution.py --protocol research/outputs/product_attributed_rescue_v1/protocol_l2.json --run NEW_RESULTS_DIRECTORY
-python scripts/research/audit_product_attribution.py --protocol research/outputs/product_attributed_rescue_v1/protocol_l2.json --run NEW_RESULTS_DIRECTORY --output NEW_AUDIT_DIRECTORY
+mkdir NEW_SOURCE_DIRECTORY
+cp scripts/research/product_attributed_rescue.py scripts/research/evaluate_product_attribution.py scripts/research/audit_product_attribution.py NEW_SOURCE_DIRECTORY/
+cp research/outputs/product_attributed_rescue_v1/protocol_l2.json NEW_SOURCE_DIRECTORY/protocol.json
+python NEW_SOURCE_DIRECTORY/product_attributed_rescue.py --protocol NEW_SOURCE_DIRECTORY/protocol.json --output NEW_RESULTS_DIRECTORY
+python NEW_SOURCE_DIRECTORY/evaluate_product_attribution.py --protocol NEW_SOURCE_DIRECTORY/protocol.json --run NEW_RESULTS_DIRECTORY
+python NEW_SOURCE_DIRECTORY/audit_product_attribution.py --protocol NEW_SOURCE_DIRECTORY/protocol.json --run NEW_RESULTS_DIRECTORY --output NEW_AUDIT_DIRECTORY
 ```
 
-原失败源码另保留于logs/original_qualification；原protocol只能配原hash的源码，不能搭当前修订源码伪装重放。实际远端run为`/data/disk1/home/kgliang033/runs/product_attributed_rescue_l2_v1_20261103`，原失败为`product_attributed_rescue_v1_20261103`；source、results/maps、results/gradients、独立audit均保留。一次性绘图/机制分析的执行源码冻结于analysis_source，读取封存结果，不参与方法选择。完整日志与结果保留，不改报告、不扩确认、不再扫参。
+原失败源码另保留于logs/original_qualification；原protocol只能配原hash的源码，不能搭当前修订源码伪装重放。实际远端run为`/data/disk1/home/kgliang033/runs/product_attributed_rescue_l2_v1_20261103`，原失败为`product_attributed_rescue_v1_20261103`；source、results/maps、results/gradients、独立audit均保留。一次性绘图/机制分析及B数值复核源冻结于analysis_source，读取封存结果，不参与方法选择。完整日志与结果保留，不改报告、不扩确认、不再扫参。
