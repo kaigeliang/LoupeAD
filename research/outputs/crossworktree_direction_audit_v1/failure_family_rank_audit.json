@@ -1,0 +1,1291 @@
+{
+  "status": "COMPLETE_DIAGNOSTIC_NOT_THRESHOLD_SELECTION",
+  "input_sha256": {
+    "extended_failure_details.json": "88fb919beca63bb12570952a4f0340a2226ed395f653cbecd6f4e122914d2f08",
+    "extended_defect_type_join.json": "55cdb35f856750eb2a92a72d6bcfae469755e68c1b97d86c1c3d7ca69eee9939"
+  },
+  "rank_rechecks": 3600,
+  "max_error": 0.0,
+  "anomalies": 600,
+  "normals": 602,
+  "single_type_n": 511,
+  "mixed_type_n": 89,
+  "groups": {
+    "bent": {
+      "n": 48,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 17,
+        "ae_common448": 17,
+        "ac_common448": 11,
+        "ad_common448_k4_s17": 37,
+        "ad_common448_k4_s29": 37,
+        "ad_common448_k4_s43": 31
+      },
+      "oracle_any_config_coverage": 42,
+      "all_six_hard": 6,
+      "hard_cases": [
+        {
+          "image": "pcb3/Data/Images/Anomaly/002.JPG",
+          "category": "pcb3",
+          "types": [
+            "bent"
+          ],
+          "costs": {
+            "template_common448": 0.3465346534653465,
+            "ae_common448": 0.6039603960396039,
+            "ac_common448": 0.5148514851485149,
+            "ad_common448_k4_s17": 0.7128712871287128,
+            "ad_common448_k4_s29": 0.7425742574257426,
+            "ad_common448_k4_s43": 0.7227722772277227
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/004.JPG",
+          "category": "pcb1",
+          "types": [
+            "bent"
+          ],
+          "costs": {
+            "template_common448": 0.15,
+            "ae_common448": 0.59,
+            "ac_common448": 0.31,
+            "ad_common448_k4_s17": 0.28,
+            "ad_common448_k4_s29": 0.32,
+            "ad_common448_k4_s43": 0.45
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/005.JPG",
+          "category": "pcb2",
+          "types": [
+            "bent"
+          ],
+          "costs": {
+            "template_common448": 0.48,
+            "ae_common448": 0.4,
+            "ac_common448": 0.46,
+            "ad_common448_k4_s17": 0.33,
+            "ad_common448_k4_s29": 0.14,
+            "ad_common448_k4_s43": 0.21
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/000.JPG",
+          "category": "pcb1",
+          "types": [
+            "bent"
+          ],
+          "costs": {
+            "template_common448": 0.13,
+            "ae_common448": 0.53,
+            "ac_common448": 0.7,
+            "ad_common448_k4_s17": 0.25,
+            "ad_common448_k4_s29": 0.21,
+            "ad_common448_k4_s43": 0.17
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/002.JPG",
+          "category": "pcb1",
+          "types": [
+            "bent"
+          ],
+          "costs": {
+            "template_common448": 0.15,
+            "ae_common448": 0.35,
+            "ac_common448": 0.86,
+            "ad_common448_k4_s17": 0.15,
+            "ad_common448_k4_s29": 0.16,
+            "ad_common448_k4_s43": 0.13
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/014.JPG",
+          "category": "pcb3",
+          "types": [
+            "bent"
+          ],
+          "costs": {
+            "template_common448": 0.32673267326732675,
+            "ae_common448": 0.1188118811881188,
+            "ac_common448": 0.8910891089108911,
+            "ad_common448_k4_s17": 0.21782178217821782,
+            "ad_common448_k4_s29": 0.48514851485148514,
+            "ad_common448_k4_s43": 0.3564356435643564
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        }
+      ]
+    },
+    "broken": {
+      "n": 9,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 0,
+        "ae_common448": 1,
+        "ac_common448": 6,
+        "ad_common448_k4_s17": 7,
+        "ad_common448_k4_s29": 7,
+        "ad_common448_k4_s43": 7
+      },
+      "oracle_any_config_coverage": 9,
+      "all_six_hard": 0,
+      "hard_cases": []
+    },
+    "burnt": {
+      "n": 3,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 3,
+        "ae_common448": 3,
+        "ac_common448": 2,
+        "ad_common448_k4_s17": 3,
+        "ad_common448_k4_s29": 3,
+        "ad_common448_k4_s43": 3
+      },
+      "oracle_any_config_coverage": 3,
+      "all_six_hard": 0,
+      "hard_cases": []
+    },
+    "chip": {
+      "n": 42,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 3,
+        "ae_common448": 15,
+        "ac_common448": 11,
+        "ad_common448_k4_s17": 3,
+        "ad_common448_k4_s29": 7,
+        "ad_common448_k4_s43": 4
+      },
+      "oracle_any_config_coverage": 24,
+      "all_six_hard": 18,
+      "hard_cases": [
+        {
+          "image": "macaroni2/Data/Images/Anomaly/058.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.6,
+            "ae_common448": 0.38,
+            "ac_common448": 0.34,
+            "ad_common448_k4_s17": 0.63,
+            "ad_common448_k4_s29": 0.35,
+            "ad_common448_k4_s43": 0.57
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/069.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.33,
+            "ae_common448": 0.75,
+            "ac_common448": 0.66,
+            "ad_common448_k4_s17": 0.61,
+            "ad_common448_k4_s29": 0.56,
+            "ad_common448_k4_s43": 0.82
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/068.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.9,
+            "ae_common448": 0.81,
+            "ac_common448": 0.27,
+            "ad_common448_k4_s17": 0.57,
+            "ad_common448_k4_s29": 0.32,
+            "ad_common448_k4_s43": 0.49
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/017.JPG",
+          "category": "macaroni1",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.55,
+            "ae_common448": 0.26,
+            "ac_common448": 0.58,
+            "ad_common448_k4_s17": 0.76,
+            "ad_common448_k4_s29": 0.81,
+            "ad_common448_k4_s43": 0.99
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/000.JPG",
+          "category": "macaroni1",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.57,
+            "ae_common448": 0.23,
+            "ac_common448": 0.67,
+            "ad_common448_k4_s17": 0.54,
+            "ad_common448_k4_s29": 0.5,
+            "ad_common448_k4_s43": 0.36
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/051.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.61,
+            "ae_common448": 0.34,
+            "ac_common448": 0.88,
+            "ad_common448_k4_s17": 0.23,
+            "ad_common448_k4_s29": 0.26,
+            "ad_common448_k4_s43": 0.43
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/064.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.91,
+            "ae_common448": 0.28,
+            "ac_common448": 0.23,
+            "ad_common448_k4_s17": 0.57,
+            "ad_common448_k4_s29": 0.24,
+            "ad_common448_k4_s43": 0.49
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/059.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.91,
+            "ae_common448": 0.27,
+            "ac_common448": 0.22,
+            "ad_common448_k4_s17": 0.69,
+            "ad_common448_k4_s29": 0.3,
+            "ad_common448_k4_s43": 0.62
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/001.JPG",
+          "category": "macaroni1",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.35,
+            "ae_common448": 0.21,
+            "ac_common448": 0.22,
+            "ad_common448_k4_s17": 0.33,
+            "ad_common448_k4_s29": 0.26,
+            "ad_common448_k4_s43": 0.34
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/016.JPG",
+          "category": "macaroni1",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.47,
+            "ae_common448": 0.63,
+            "ac_common448": 0.18,
+            "ad_common448_k4_s17": 0.52,
+            "ad_common448_k4_s29": 0.25,
+            "ad_common448_k4_s43": 0.36
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/050.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.97,
+            "ae_common448": 0.28,
+            "ac_common448": 0.23,
+            "ad_common448_k4_s17": 0.81,
+            "ad_common448_k4_s29": 0.18,
+            "ad_common448_k4_s43": 0.79
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/019.JPG",
+          "category": "macaroni1",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.53,
+            "ae_common448": 0.18,
+            "ac_common448": 0.23,
+            "ad_common448_k4_s17": 0.17,
+            "ad_common448_k4_s29": 0.32,
+            "ad_common448_k4_s43": 0.16
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/048.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 1.0,
+            "ae_common448": 0.16,
+            "ac_common448": 0.41,
+            "ad_common448_k4_s17": 0.56,
+            "ad_common448_k4_s29": 0.28,
+            "ad_common448_k4_s43": 0.43
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/053.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.71,
+            "ae_common448": 0.15,
+            "ac_common448": 0.52,
+            "ad_common448_k4_s17": 0.3,
+            "ad_common448_k4_s29": 0.22,
+            "ad_common448_k4_s43": 0.3
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/045.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.7,
+            "ae_common448": 0.35,
+            "ac_common448": 0.68,
+            "ad_common448_k4_s17": 0.57,
+            "ad_common448_k4_s29": 0.67,
+            "ad_common448_k4_s43": 0.13
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/063.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.45,
+            "ae_common448": 0.43,
+            "ac_common448": 0.81,
+            "ad_common448_k4_s17": 0.36,
+            "ad_common448_k4_s29": 0.57,
+            "ad_common448_k4_s43": 0.13
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/003.JPG",
+          "category": "macaroni1",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.75,
+            "ae_common448": 0.12,
+            "ac_common448": 0.14,
+            "ad_common448_k4_s17": 0.14,
+            "ad_common448_k4_s29": 0.45,
+            "ad_common448_k4_s43": 0.14
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/047.JPG",
+          "category": "macaroni2",
+          "types": [
+            "chip"
+          ],
+          "costs": {
+            "template_common448": 0.59,
+            "ae_common448": 0.66,
+            "ac_common448": 0.35,
+            "ad_common448_k4_s17": 0.33,
+            "ad_common448_k4_s29": 0.22,
+            "ad_common448_k4_s43": 0.11
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": false,
+          "all_six_no_gt_hit_original_threshold": true
+        }
+      ]
+    },
+    "crack": {
+      "n": 23,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 2,
+        "ae_common448": 3,
+        "ac_common448": 12,
+        "ad_common448_k4_s17": 14,
+        "ad_common448_k4_s29": 13,
+        "ad_common448_k4_s43": 13
+      },
+      "oracle_any_config_coverage": 19,
+      "all_six_hard": 4,
+      "hard_cases": [
+        {
+          "image": "macaroni2/Data/Images/Anomaly/073.JPG",
+          "category": "macaroni2",
+          "types": [
+            "crack"
+          ],
+          "costs": {
+            "template_common448": 0.8,
+            "ae_common448": 0.51,
+            "ac_common448": 0.66,
+            "ad_common448_k4_s17": 0.28,
+            "ad_common448_k4_s29": 0.22,
+            "ad_common448_k4_s43": 0.7
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/083.JPG",
+          "category": "macaroni1",
+          "types": [
+            "crack"
+          ],
+          "costs": {
+            "template_common448": 0.43,
+            "ae_common448": 0.2,
+            "ac_common448": 0.28,
+            "ad_common448_k4_s17": 0.13,
+            "ad_common448_k4_s29": 0.23,
+            "ad_common448_k4_s43": 0.14
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/080.JPG",
+          "category": "macaroni2",
+          "types": [
+            "crack"
+          ],
+          "costs": {
+            "template_common448": 0.35,
+            "ae_common448": 0.95,
+            "ac_common448": 0.13,
+            "ad_common448_k4_s17": 0.18,
+            "ad_common448_k4_s29": 0.14,
+            "ad_common448_k4_s43": 0.36
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": false,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/075.JPG",
+          "category": "macaroni1",
+          "types": [
+            "crack"
+          ],
+          "costs": {
+            "template_common448": 0.66,
+            "ae_common448": 0.2,
+            "ac_common448": 0.27,
+            "ad_common448_k4_s17": 0.13,
+            "ad_common448_k4_s29": 0.11,
+            "ad_common448_k4_s43": 0.24
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        }
+      ]
+    },
+    "damage": {
+      "n": 10,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 6,
+        "ae_common448": 10,
+        "ac_common448": 8,
+        "ad_common448_k4_s17": 10,
+        "ad_common448_k4_s29": 9,
+        "ad_common448_k4_s43": 10
+      },
+      "oracle_any_config_coverage": 10,
+      "all_six_hard": 0,
+      "hard_cases": []
+    },
+    "dirt": {
+      "n": 1,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 1,
+        "ae_common448": 1,
+        "ac_common448": 1,
+        "ad_common448_k4_s17": 1,
+        "ad_common448_k4_s29": 1,
+        "ad_common448_k4_s43": 1
+      },
+      "oracle_any_config_coverage": 1,
+      "all_six_hard": 0,
+      "hard_cases": []
+    },
+    "extra": {
+      "n": 13,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 10,
+        "ae_common448": 11,
+        "ac_common448": 6,
+        "ad_common448_k4_s17": 13,
+        "ad_common448_k4_s29": 13,
+        "ad_common448_k4_s43": 13
+      },
+      "oracle_any_config_coverage": 13,
+      "all_six_hard": 0,
+      "hard_cases": []
+    },
+    "melt": {
+      "n": 134,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 49,
+        "ae_common448": 26,
+        "ac_common448": 53,
+        "ad_common448_k4_s17": 89,
+        "ad_common448_k4_s29": 89,
+        "ad_common448_k4_s43": 85
+      },
+      "oracle_any_config_coverage": 118,
+      "all_six_hard": 16,
+      "hard_cases": [
+        {
+          "image": "pcb2/Data/Images/Anomaly/031.JPG",
+          "category": "pcb2",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.35,
+            "ae_common448": 0.69,
+            "ac_common448": 1.0,
+            "ad_common448_k4_s17": 0.43,
+            "ad_common448_k4_s29": 0.29,
+            "ad_common448_k4_s43": 0.66
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/025.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.27,
+            "ae_common448": 0.59,
+            "ac_common448": 0.41,
+            "ad_common448_k4_s17": 0.5,
+            "ad_common448_k4_s29": 0.54,
+            "ad_common448_k4_s43": 0.65
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/066.JPG",
+          "category": "pcb2",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.44,
+            "ae_common448": 0.94,
+            "ac_common448": 0.93,
+            "ad_common448_k4_s17": 0.19,
+            "ad_common448_k4_s29": 0.29,
+            "ad_common448_k4_s43": 0.49
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/067.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.16,
+            "ae_common448": 0.19,
+            "ac_common448": 0.31,
+            "ad_common448_k4_s17": 0.25,
+            "ad_common448_k4_s29": 0.19,
+            "ad_common448_k4_s43": 0.21
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/033.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.17,
+            "ae_common448": 0.73,
+            "ac_common448": 0.15,
+            "ad_common448_k4_s17": 0.25,
+            "ad_common448_k4_s29": 0.25,
+            "ad_common448_k4_s43": 0.42
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/075.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.15,
+            "ae_common448": 0.27,
+            "ac_common448": 0.4,
+            "ad_common448_k4_s17": 0.27,
+            "ad_common448_k4_s29": 0.41,
+            "ad_common448_k4_s43": 0.28
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/083.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.32,
+            "ae_common448": 0.24,
+            "ac_common448": 0.23,
+            "ad_common448_k4_s17": 0.15,
+            "ad_common448_k4_s29": 0.14,
+            "ad_common448_k4_s43": 0.24
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/017.JPG",
+          "category": "pcb2",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.14,
+            "ae_common448": 0.29,
+            "ac_common448": 0.23,
+            "ad_common448_k4_s17": 0.27,
+            "ad_common448_k4_s29": 0.2,
+            "ad_common448_k4_s43": 0.24
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/035.JPG",
+          "category": "pcb2",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.14,
+            "ae_common448": 0.85,
+            "ac_common448": 0.88,
+            "ad_common448_k4_s17": 0.43,
+            "ad_common448_k4_s29": 0.32,
+            "ad_common448_k4_s43": 0.59
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/030.JPG",
+          "category": "pcb3",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.900990099009901,
+            "ae_common448": 0.27722772277227725,
+            "ac_common448": 0.13861386138613863,
+            "ad_common448_k4_s17": 0.5148514851485149,
+            "ad_common448_k4_s29": 0.31683168316831684,
+            "ad_common448_k4_s43": 0.32673267326732675
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/036.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.29,
+            "ae_common448": 0.25,
+            "ac_common448": 0.15,
+            "ad_common448_k4_s17": 0.28,
+            "ad_common448_k4_s29": 0.36,
+            "ad_common448_k4_s43": 0.13
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/039.JPG",
+          "category": "pcb3",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.6633663366336634,
+            "ae_common448": 0.9405940594059405,
+            "ac_common448": 0.2376237623762376,
+            "ad_common448_k4_s17": 0.38613861386138615,
+            "ad_common448_k4_s29": 0.12871287128712872,
+            "ad_common448_k4_s43": 0.18811881188118812
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/062.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.15,
+            "ae_common448": 0.16,
+            "ac_common448": 0.14,
+            "ad_common448_k4_s17": 0.16,
+            "ad_common448_k4_s29": 0.16,
+            "ad_common448_k4_s43": 0.12
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/060.JPG",
+          "category": "pcb1",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.23,
+            "ae_common448": 0.84,
+            "ac_common448": 0.11,
+            "ad_common448_k4_s17": 0.23,
+            "ad_common448_k4_s29": 0.33,
+            "ad_common448_k4_s43": 0.17
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/038.JPG",
+          "category": "pcb2",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.11,
+            "ae_common448": 0.64,
+            "ac_common448": 0.86,
+            "ad_common448_k4_s17": 0.66,
+            "ad_common448_k4_s29": 0.8,
+            "ad_common448_k4_s43": 0.87
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/037.JPG",
+          "category": "pcb3",
+          "types": [
+            "melt"
+          ],
+          "costs": {
+            "template_common448": 0.5742574257425742,
+            "ae_common448": 0.6237623762376238,
+            "ac_common448": 0.6732673267326733,
+            "ad_common448_k4_s17": 0.10891089108910891,
+            "ad_common448_k4_s29": 0.45544554455445546,
+            "ad_common448_k4_s43": 0.1188118811881188
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        }
+      ]
+    },
+    "missing": {
+      "n": 70,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 45,
+        "ae_common448": 34,
+        "ac_common448": 23,
+        "ad_common448_k4_s17": 41,
+        "ad_common448_k4_s29": 40,
+        "ad_common448_k4_s43": 40
+      },
+      "oracle_any_config_coverage": 60,
+      "all_six_hard": 10,
+      "hard_cases": [
+        {
+          "image": "pcb2/Data/Images/Anomaly/051.JPG",
+          "category": "pcb2",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.4,
+            "ae_common448": 0.69,
+            "ac_common448": 0.6,
+            "ad_common448_k4_s17": 0.43,
+            "ad_common448_k4_s29": 0.55,
+            "ad_common448_k4_s43": 0.51
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/045.JPG",
+          "category": "pcb2",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.42,
+            "ae_common448": 0.53,
+            "ac_common448": 0.3,
+            "ad_common448_k4_s17": 0.39,
+            "ad_common448_k4_s29": 0.55,
+            "ad_common448_k4_s43": 0.4
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/050.JPG",
+          "category": "pcb3",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.6831683168316832,
+            "ae_common448": 0.18811881188118812,
+            "ac_common448": 0.8910891089108911,
+            "ad_common448_k4_s17": 0.5148514851485149,
+            "ad_common448_k4_s29": 0.49504950495049505,
+            "ad_common448_k4_s43": 0.4158415841584158
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/057.JPG",
+          "category": "pcb1",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.26,
+            "ae_common448": 0.22,
+            "ac_common448": 0.47,
+            "ad_common448_k4_s17": 0.2,
+            "ad_common448_k4_s29": 0.25,
+            "ad_common448_k4_s43": 0.17
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/058.JPG",
+          "category": "pcb1",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.16,
+            "ae_common448": 0.42,
+            "ac_common448": 0.44,
+            "ad_common448_k4_s17": 0.43,
+            "ad_common448_k4_s29": 0.58,
+            "ad_common448_k4_s43": 0.27
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb1/Data/Images/Anomaly/047.JPG",
+          "category": "pcb1",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.17,
+            "ae_common448": 0.73,
+            "ac_common448": 0.82,
+            "ad_common448_k4_s17": 0.16,
+            "ad_common448_k4_s29": 0.45,
+            "ad_common448_k4_s43": 0.13
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/042.JPG",
+          "category": "pcb3",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.9603960396039604,
+            "ae_common448": 0.2079207920792079,
+            "ac_common448": 0.6336633663366337,
+            "ad_common448_k4_s17": 0.16831683168316833,
+            "ad_common448_k4_s29": 0.18811881188118812,
+            "ad_common448_k4_s43": 0.12871287128712872
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/050.JPG",
+          "category": "pcb2",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.14,
+            "ae_common448": 0.94,
+            "ac_common448": 0.29,
+            "ad_common448_k4_s17": 0.12,
+            "ad_common448_k4_s29": 0.27,
+            "ad_common448_k4_s43": 0.28
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "pcb2/Data/Images/Anomaly/049.JPG",
+          "category": "pcb2",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.44,
+            "ae_common448": 0.32,
+            "ac_common448": 0.93,
+            "ad_common448_k4_s17": 0.15,
+            "ad_common448_k4_s29": 0.11,
+            "ad_common448_k4_s43": 0.32
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "pcb3/Data/Images/Anomaly/040.JPG",
+          "category": "pcb3",
+          "types": [
+            "missing"
+          ],
+          "costs": {
+            "template_common448": 0.6534653465346535,
+            "ae_common448": 0.5742574257425742,
+            "ac_common448": 0.9702970297029703,
+            "ad_common448_k4_s17": 0.18811881188118812,
+            "ad_common448_k4_s29": 0.10891089108910891,
+            "ad_common448_k4_s43": 0.1485148514851485
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        }
+      ]
+    },
+    "scratch": {
+      "n": 84,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 25,
+        "ae_common448": 27,
+        "ac_common448": 23,
+        "ad_common448_k4_s17": 66,
+        "ad_common448_k4_s29": 65,
+        "ad_common448_k4_s43": 68
+      },
+      "oracle_any_config_coverage": 81,
+      "all_six_hard": 3,
+      "hard_cases": [
+        {
+          "image": "pcb3/Data/Images/Anomaly/091.JPG",
+          "category": "pcb3",
+          "types": [
+            "scratch"
+          ],
+          "costs": {
+            "template_common448": 0.24752475247524752,
+            "ae_common448": 0.5445544554455446,
+            "ac_common448": 0.900990099009901,
+            "ad_common448_k4_s17": 0.18811881188118812,
+            "ad_common448_k4_s29": 0.43564356435643564,
+            "ad_common448_k4_s43": 0.32673267326732675
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/086.JPG",
+          "category": "macaroni2",
+          "types": [
+            "scratch"
+          ],
+          "costs": {
+            "template_common448": 0.58,
+            "ae_common448": 0.59,
+            "ac_common448": 0.62,
+            "ad_common448_k4_s17": 0.18,
+            "ad_common448_k4_s29": 0.22,
+            "ad_common448_k4_s43": 0.53
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/099.JPG",
+          "category": "macaroni2",
+          "types": [
+            "scratch"
+          ],
+          "costs": {
+            "template_common448": 0.52,
+            "ae_common448": 0.38,
+            "ac_common448": 0.2,
+            "ad_common448_k4_s17": 0.51,
+            "ad_common448_k4_s29": 0.52,
+            "ad_common448_k4_s43": 0.16
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": true
+        }
+      ]
+    },
+    "spot": {
+      "n": 72,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 15,
+        "ae_common448": 19,
+        "ac_common448": 53,
+        "ad_common448_k4_s17": 43,
+        "ad_common448_k4_s29": 37,
+        "ad_common448_k4_s43": 35
+      },
+      "oracle_any_config_coverage": 69,
+      "all_six_hard": 3,
+      "hard_cases": [
+        {
+          "image": "macaroni1/Data/Images/Anomaly/024.JPG",
+          "category": "macaroni1",
+          "types": [
+            "spot"
+          ],
+          "costs": {
+            "template_common448": 0.14,
+            "ae_common448": 0.36,
+            "ac_common448": 0.38,
+            "ad_common448_k4_s17": 0.18,
+            "ad_common448_k4_s29": 0.39,
+            "ad_common448_k4_s43": 0.14
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni2/Data/Images/Anomaly/014.JPG",
+          "category": "macaroni2",
+          "types": [
+            "spot"
+          ],
+          "costs": {
+            "template_common448": 0.4,
+            "ae_common448": 0.25,
+            "ac_common448": 0.18,
+            "ad_common448_k4_s17": 0.13,
+            "ad_common448_k4_s29": 0.19,
+            "ad_common448_k4_s43": 0.13
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        },
+        {
+          "image": "macaroni1/Data/Images/Anomaly/059.JPG",
+          "category": "macaroni1",
+          "types": [
+            "spot"
+          ],
+          "costs": {
+            "template_common448": 0.75,
+            "ae_common448": 0.4,
+            "ac_common448": 0.32,
+            "ad_common448_k4_s17": 0.13,
+            "ad_common448_k4_s29": 0.19,
+            "ad_common448_k4_s43": 0.11
+          },
+          "all_six_cost_gt10pct": true,
+          "all_six_noalert": true,
+          "all_six_no_gt_hit_original_threshold": false
+        }
+      ]
+    },
+    "wrong_place": {
+      "n": 2,
+      "coverage_at_normal_cost_le10pct": {
+        "template_common448": 1,
+        "ae_common448": 2,
+        "ac_common448": 1,
+        "ad_common448_k4_s17": 2,
+        "ad_common448_k4_s29": 2,
+        "ad_common448_k4_s43": 2
+      },
+      "oracle_any_config_coverage": 2,
+      "all_six_hard": 0,
+      "hard_cases": []
+    }
+  },
+  "limits": [
+    "Fixed10percent empirical normal rank diagnostic, not deployment FPR or normal-only threshold calibration.",
+    "Best per-image configuration is an oracle; not an implementable ensemble.",
+    "Sixconfigs include3ADreference seeds, not6independent architectures.",
+    "NoGT-hit uses original pixel threshold, not any new pixel mask threshold.",
+    "All data development; no novel-method inference or claim of absent representation evidence."
+  ]
+}

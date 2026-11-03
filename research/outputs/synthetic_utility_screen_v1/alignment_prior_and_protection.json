@@ -1,0 +1,27 @@
+{
+  "status": "PRIOR_AND_REAL_DEFECT_PROTECTION_BOUNDARY_VERIFIED",
+  "prior": {
+    "url": "https://ijcai.org/proceedings/2025/162",
+    "doi": "10.24963/ijcai.2025/162",
+    "read_scope": "Official auto-extracted text introduction, sections3.1-3.3 and4.2; formulas not decoded, figures and numerical tables not visually checked; PDF access still failed",
+    "findings": [
+      "Dual image/mask denoising branches with same noise and alignment regularization.",
+      "Generative denoising feedback supervises downstream segmentation predictions.",
+      "Real image-mask pairs finetune generator; real masks condition generation; real+synthetic train segmentation."
+    ],
+    "boundary": "Not directly equivalent to source-normal plus black-box edited-image posthoc mask repair without target anomaly labels. Difference in setting alone is not novelty."
+  },
+  "real_defect_case": {
+    "image": "zipper/test/fabric_border/000.png",
+    "mask": "zipper/ground_truth/fabric_border/000_mask.png",
+    "hashes": {
+      "image": "f28ec21a1c190f6184dbf119c51eeceb889e199b8ec519708fda9a2887b8b4ac",
+      "mask": "b61810123a44aca7389822884569d438de300211a9b18ea0c8c823329843b195"
+    },
+    "selection": "Lexicographic first fabric_border example, after observing synthetic border issue; development illustration, no prevalence estimate.",
+    "visual_observation": "Fraying/protruding fabric at both lateral silhouette boundaries; supplied GT covers these edge defects.",
+    "limit": "Does not measure any registration algorithm removing defects, or overlap of the earlier paired white-margin XOR rule; no matching pre-defect normal exists for this case."
+  },
+  "decision": "Reject unconditional boundary removal as a justified fix. Global rigid nuisance versus local defect deformation remains an untested, non-novel-by-itself hypothesis. Need controlled normal transformations and real defect protection before any method claim.",
+  "new_training": false
+}

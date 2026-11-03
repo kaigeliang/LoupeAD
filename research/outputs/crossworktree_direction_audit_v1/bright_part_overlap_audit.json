@@ -1,0 +1,30 @@
+{
+  "status": "SEMANTIC_CORRESPONDENCE_QUALIFICATION_FAILED",
+  "counts": {
+    "all_anomalies": 100,
+    "same_reference": 6,
+    "area_eligible": 6,
+    "positive_gt_overlap": 1,
+    "visually_verified_same_component_pairs": 0
+  },
+  "visual_review": {
+    "status": "MODEL_VISUALLY_REVIEWED",
+    "image": "pcb3/Data/Images/Anomaly/053.JPG",
+    "observation": "Normal0363 has dark/transparent rounded components at right and header pins left. Anomaly053 has rounded components left and missing header pins right, approximately180degree opposite pose. Transported yellow normal-alarm ROI lands by missing header pin GT at right, not dark rounded component.",
+    "numerics": {
+      "area_retained": 1.0,
+      "gt_intersection_pixels": 26,
+      "roundtrip_error": 7.105427357601002e-15
+    },
+    "interpretation": "Same reference identity, successful ECC,100percent area retention and near-zero algebraic roundtrip do not establish semantic correspondence. The only positive candidate is rejected."
+  },
+  "audit": "Reaggregated100 records,6 eligibility checks and1 selection; source/protocol/panel hashes verified. Mask resampling not independently rebuilt.",
+  "impact": [
+    "Stop this fixed overlap route without enlarging ROI, relaxing reference identity or selecting a new favorable transformation.",
+    "This disproves semantic validity of this pair, not absence of suitable public examples in general.",
+    "Historical local-ROI numeric results remain unchanged; interpretations that assume physical-part correspondence require separate validation.",
+    "This geometry comes from template ECC; it is not an observation of AnomalyDINO feature matching or proof of its failure cause."
+  ],
+  "next": "Return to candidate screening; treat ambiguous geometric alignment as a known baseline limitation until a distinct mechanism and strong simple alignment controls are established. No new method GO.",
+  "compute": "CPU only100 masks; selected1RGB; zero encoder/GPU."
+}

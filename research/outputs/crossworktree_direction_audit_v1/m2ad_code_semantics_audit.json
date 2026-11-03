@@ -1,0 +1,157 @@
+{
+  "status": "CODE_AND_METADATA_AUDITED_NOT_METHOD_GO",
+  "official_commit": "a606aa0e1614f23dad70da26430dd66095192141",
+  "source_files": {
+    "data/ad_dataset.py": "ab3cbdfbbc06a4b8aceeb1279fe50651e0a34db075ef2eb6f708b5095ab5a99a",
+    "data/gen_metadata/m2ad.py": "b89633c4137530360eef59c09703dbe539b7c7e1f99f526f366b09bc981947ab",
+    "configs/__base__/cfg_dataset_default.py": "c02fc1c961c674b18e4d309f15105e9c62baf6cdcc0c230e4adf512cd3c5b997",
+    "trainer/_base_trainer.py": "f19448cf290dae6342427b02d8d1385b7c9c4038330f5b6ffb8e6bbb3cad28c1"
+  },
+  "code_observations": {
+    "mask": "data/ad_dataset.py:104 thresholds source mask >0 before transforms; default bilinear resize then trainer/_base_trainer.py:326 thresholds tensor >0.5.",
+    "invariant": "data/ad_dataset.py:50 excludes detectable False at test; Synergy retains all.",
+    "labels": "image_anomaly is derived from shared view mask existence/nonempty; detectable is separate per-image annotation. Do not equate image_anomaly with illumination-specific visibility."
+  },
+  "test_label_counts": [
+    {
+      "object_anomaly": 0,
+      "image_anomaly": 0,
+      "detectable": "",
+      "count": 24000
+    },
+    {
+      "object_anomaly": 1,
+      "image_anomaly": 0,
+      "detectable": "",
+      "count": 9080
+    },
+    {
+      "object_anomaly": 1,
+      "image_anomaly": 1,
+      "detectable": "False",
+      "count": 2945
+    },
+    {
+      "object_anomaly": 1,
+      "image_anomaly": 1,
+      "detectable": "True",
+      "count": 47855
+    }
+  ],
+  "fixed_specimen_view_groups": 8388,
+  "illumination_detectability_flip_groups": 1396,
+  "flip_examples": [
+    {
+      "key": [
+        "Bird",
+        1,
+        "scratch_1_000",
+        "060"
+      ],
+      "detectable": {
+        "01": false,
+        "02": true,
+        "03": false,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true
+      }
+    },
+    {
+      "key": [
+        "Bird",
+        1,
+        "scratch_1_000",
+        "090"
+      ],
+      "detectable": {
+        "01": false,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true
+      }
+    },
+    {
+      "key": [
+        "Bird",
+        1,
+        "scratch_1_000",
+        "270"
+      ],
+      "detectable": {
+        "01": true,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": false,
+        "06": false,
+        "07": false,
+        "08": true,
+        "09": true,
+        "10": true
+      }
+    },
+    {
+      "key": [
+        "Bird",
+        1,
+        "scratch_1_001",
+        "060"
+      ],
+      "detectable": {
+        "01": true,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": false,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true
+      }
+    },
+    {
+      "key": [
+        "Bird",
+        1,
+        "scratch_1_001",
+        "120"
+      ],
+      "detectable": {
+        "01": false,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": false,
+        "08": false,
+        "09": true,
+        "10": true
+      }
+    }
+  ],
+  "candidate_boundary": {
+    "hypothesis": "Can normal-only correction preserve illumination-dependent defect evidence rather than treating all normal variation directions as disposable?",
+    "status": "HYPOTHESIS_ONLY",
+    "prior": "SPARC arXiv2608.18585v1 sections3.1 and3.4 explicitly covers per-cell projection and does not guarantee anomaly preservation; generic nuisance projection is not novel.",
+    "control_requirement": "Use same normal RGB budget for raw distance, chromaticity/normalization, full projection and any selective correction. Fit without anomalous labels. Test single-query outputs on VisA; M2AD is auxiliary mechanism evidence only.",
+    "next_gate": "Before correction design, quantify normal-only within-specimen lighting variation versus between-specimen variation on disjoint normal identities. Do not count repeated captures as additional independent specimens.",
+    "unverified_prior_lead": "DOI10.1049/ipr2.70493 publisher inaccessible; secondary abstract only, no verified method-level novelty decision."
+  },
+  "independent_set_count_check": {
+    "mixed": 1396,
+    "with_detectability_annotation": 5080
+  }
+}

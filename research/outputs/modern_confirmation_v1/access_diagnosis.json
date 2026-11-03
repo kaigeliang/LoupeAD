@@ -1,0 +1,160 @@
+{
+  "status": "ROOT_CAUSE_VERIFIED_COOKIE_SESSION_LOSS",
+  "date": "2026-11-02",
+  "cause": "Previous urllib requests followed redirects without HTTPCookieProcessor. SharePoint sets anonymous-link cookies on the initial sharing response; these were not returned to the redirected OneDrive request.",
+  "local_factorial": {
+    "without_cookie_jar": [
+      {
+        "ua": "Python-urllib/3.14",
+        "status": 403,
+        "final": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx",
+        "redirects": [
+          {
+            "status": 302,
+            "from": "https://vutbr-my.sharepoint.com/:f:/g/personal/xjezek16_vutbr_cz/EhHS_ufVigxDo3MC6Lweau0BVMuoCmhMZj6ddamiQ7-FnA",
+            "to": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx"
+          }
+        ],
+        "headers": {
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-SharePointHealthScore": "0",
+          "SPRequestGuid": "73d34aa2-0042-9000-e01b-ed8366200b93",
+          "X-Cache": "CONFIG_NOCACHE",
+          "X-MSEdge-Ref": "Ref A: EC97DF285D5F435CA02F5B309DD3F922 Ref B: TYO601100910023 Ref C: 2026-11-02T06:55:09Z"
+        },
+        "title": null,
+        "body_if_error": "403 FORBIDDEN"
+      },
+      {
+        "ua": "Mozilla/5.0",
+        "status": 200,
+        "final": "https://login.microsoftonline.com:443/c63ce729-ca17-4e52-aa2d-96b79489a542/oauth2/authorize",
+        "redirects": [
+          {
+            "status": 302,
+            "from": "https://vutbr-my.sharepoint.com/:f:/g/personal/xjezek16_vutbr_cz/EhHS_ufVigxDo3MC6Lweau0BVMuoCmhMZj6ddamiQ7-FnA",
+            "to": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx"
+          },
+          {
+            "status": 302,
+            "from": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx",
+            "to": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/Authenticate.aspx"
+          },
+          {
+            "status": 302,
+            "from": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/Authenticate.aspx",
+            "to": "https://vutbr-my.sharepoint.com/_forms/default.aspx"
+          },
+          {
+            "status": 302,
+            "from": "https://vutbr-my.sharepoint.com/_forms/default.aspx",
+            "to": "https://login.microsoftonline.com:443/c63ce729-ca17-4e52-aa2d-96b79489a542/oauth2/authorize"
+          }
+        ],
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "title": "Sign in to your account",
+        "body_if_error": null
+      }
+    ],
+    "with_cookie_jar": [
+      {
+        "ua": "Python-urllib/3.14",
+        "cookie_count": 2,
+        "status": 200,
+        "final": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx",
+        "redirects": [
+          {
+            "status": 302,
+            "from": "https://vutbr-my.sharepoint.com/:f:/g/personal/xjezek16_vutbr_cz/EhHS_ufVigxDo3MC6Lweau0BVMuoCmhMZj6ddamiQ7-FnA",
+            "to": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx"
+          }
+        ],
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8",
+          "X-SharePointHealthScore": "3",
+          "SPRequestGuid": "7dd34aa2-c00c-9000-e01b-e1a6d78f557c",
+          "X-Cache": "CONFIG_NOCACHE",
+          "X-MSEdge-Ref": "Ref A: 1094C286E06B4B28A19C7C614FAF63DF Ref B: TYO601100905060 Ref C: 2026-11-02T06:55:49Z"
+        },
+        "title": "\r\n\tOneDrive\r\n",
+        "body_if_error": null
+      },
+      {
+        "ua": "Mozilla/5.0",
+        "cookie_count": 2,
+        "status": 200,
+        "final": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx",
+        "redirects": [
+          {
+            "status": 302,
+            "from": "https://vutbr-my.sharepoint.com/:f:/g/personal/xjezek16_vutbr_cz/EhHS_ufVigxDo3MC6Lweau0BVMuoCmhMZj6ddamiQ7-FnA",
+            "to": "https://vutbr-my.sharepoint.com/personal/xjezek16_vutbr_cz/_layouts/15/onedrive.aspx"
+          }
+        ],
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8",
+          "X-SharePointHealthScore": "1",
+          "SPRequestGuid": "7ed34aa2-6001-9000-e01b-e802fd3faabb",
+          "X-Cache": "CONFIG_NOCACHE",
+          "X-MSEdge-Ref": "Ref A: 6E2A1BA8795D4E9BA976C6C1D087D99B Ref B: TYO601100915062 Ref C: 2026-11-02T06:55:53Z"
+        },
+        "title": "\r\n\tOneDrive\r\n",
+        "body_if_error": null
+      }
+    ]
+  },
+  "server_replication": {
+    "host": "kliang-server",
+    "without_cookie_jar": {
+      "Python-urllib/3.14": "403 FORBIDDEN at onedrive.aspx",
+      "Mozilla/5.0": "200 Sign in to your account after Authenticate.aspx"
+    },
+    "with_cookie_jar": {
+      "Python-urllib/3.14": "200 OneDrive, two cookies",
+      "Mozilla/5.0": "200 OneDrive, two cookies"
+    }
+  },
+  "anonymous_access_verified": true,
+  "shared_folder": "/personal/xjezek16_vutbr_cz/Documents/MPDD",
+  "folder_api_status": 200,
+  "classes": [
+    "bracket_black",
+    "bracket_brown",
+    "bracket_white",
+    "metal_plate",
+    "connector",
+    "tubes"
+  ],
+  "fix": "urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))",
+  "not_used": [
+    "No login",
+    "No credentials",
+    "No permission changes",
+    "No VPN/proxy configuration changes"
+  ],
+  "limits": [
+    "Folder access is restored; full dataset integrity and split qualification not completed.",
+    "This diagnoses the observed client failure; it does not assert the author never changes permissions."
+  ],
+  "prior_receipt_preserved_sha256": "9c5250fc1c5ded8ea6f3b063d5bc4a2b5257503465f00a5b462eebc600b62a0a",
+  "file_probe": {
+    "host": "kliang-server",
+    "folder": "bracket_black/train/good",
+    "listed_files": 289,
+    "file": "000.png",
+    "metadata_bytes": 1145415,
+    "status": 200,
+    "bytes_read": 64,
+    "png_magic_verified": true,
+    "method": "Same cookie session; SharePoint GetFileByServerRelativeUrl/$value; no image decoding"
+  },
+  "direct_path_probe": {
+    "host": "local",
+    "outcome": "read timeout at25seconds; no HTTP403 response",
+    "followup": "server REST file endpoint succeeds"
+  },
+  "reusable_client": "scripts/research/mpdd_source.py",
+  "client_sha256": "b6a848d9ce08f98bfa139e6c8e8263cf82513fd40a146a0de4de490a96423721"
+}

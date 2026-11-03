@@ -1,0 +1,1036 @@
+{
+  "schema": "paired-response-fallback-data-qualification-v1",
+  "created_at_utc": "2026-10-30T05:34:06.979909+00:00",
+  "status": "AUDIT_COMPLETE_NO_ELIGIBLE_DATA_VERIFIED",
+  "candidate_id": "same_entity_defect_change_crossed_with_acquisition_nuisance",
+  "claim_type": "OUR_HYPOTHESIS",
+  "scientific_status": "CONDITIONAL_CANDIDATE_NOT_VALIDATED",
+  "cvpr_status": "NO_GO_NOT_ESTABLISHED",
+  "novelty_status": "UNKNOWN_REQUIRES_DISTINCTION_FROM_REAL_ROBUSTNESS_AND_CONTRASTIVE_DATASETS",
+  "purpose": "Assess whether currently inspectable data can identify real defect change separately from benign acquisition variation without GT-dependent score selection.",
+  "scope": {
+    "gpu_runs": 0,
+    "model_forwards": 0,
+    "large_dataset_downloads": 0,
+    "images_downloaded_or_decoded": 0,
+    "hdf5_archives_downloaded": 0,
+    "external_requests_or_contacts": 0,
+    "course_role": "Part 3 supplementary mechanism study only; VisA and required few-shot image/pixel baselines remain primary.",
+    "status_semantics": "UNKNOWN means no proof in the bounded sources inspected; missing published fields do not prove missing original acquisition records."
+  },
+  "necessary_qualification": [
+    {
+      "id": "Q1",
+      "requirement": "Traceable same real physical entity imaged in both normal and defective states, with a validated state-pair mapping."
+    },
+    {
+      "id": "Q2",
+      "requirement": "Nuisance conditions crossed with both states for that entity, with capture-condition metadata."
+    },
+    {
+      "id": "Q3",
+      "requirement": "Normal sham/repeat captures with entity identity and ordering, to measure repositioning/time/handling effects without a defect intervention."
+    },
+    {
+      "id": "Q4",
+      "requirement": "Entity-disjoint split and image/pixel ground truth reserved for evaluation; target fitting and threshold selection use normal data only."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "VisA current local manifest",
+      "version": "visa12-manifest-v1",
+      "source_path": "research/course/visa12_v1/manifest.json",
+      "sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+      "bytes": 6597642,
+      "sample_count": 10821,
+      "all_sample_fields": [
+        "class_name",
+        "exposure",
+        "image",
+        "image_audit",
+        "label",
+        "mask",
+        "mask_audit",
+        "official_split",
+        "prior_role",
+        "role",
+        "sample_id"
+      ],
+      "sample_id_is_sha256_image_path_prefix_count": 10821,
+      "unique_sample_ids": 10821,
+      "observations": [
+        {
+          "type": "CODE_OBSERVATION",
+          "verification": "VERIFIED",
+          "claim": "All 10821 sample IDs equal SHA256(image path)[:20]; these are file identities, not verified physical-object identities."
+        },
+        {
+          "type": "CODE_OBSERVATION",
+          "verification": "VERIFIED",
+          "claim": "No entity/state-pair/nuisance/repeat/sham metadata is exposed in any current manifest sample."
+        }
+      ],
+      "qualification": {
+        "Q1": "UNKNOWN",
+        "Q2": "UNKNOWN",
+        "Q3": "UNKNOWN",
+        "Q4": "PARTIAL_IMAGE_AND_PIXEL_LABELS_AVAILABLE_ENTITY_DISJOINTNESS_UNKNOWN"
+      },
+      "can_construct_qualified_cohort_from_inspected_interface": false,
+      "underlying_acquisition_records": "UNKNOWN_NOT_AUDITED",
+      "decision": "CURRENT_MANIFEST_INSUFFICIENT"
+    },
+    {
+      "name": "RobustAD",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_ids": [
+        "robust_info",
+        "robust_readme",
+        "robust_metadata_0",
+        "robust_metadata_1",
+        "robust_metadata_2",
+        "robust_metadata_3",
+        "robust_metadata_4",
+        "robust_metadata_5",
+        "robust_metadata_6",
+        "robust_metadata_7",
+        "robust_metadata_8",
+        "robust_metadata_9",
+        "robust_metadata_10",
+        "robust_metadata_11",
+        "robust_metadata_12",
+        "robust_metadata_13",
+        "robust_metadata_14",
+        "robust_metadata_15",
+        "robust_metadata_16",
+        "robust_metadata_17",
+        "robust_metadata_18",
+        "robust_metadata_19",
+        "robust_metadata_20",
+        "robust_metadata_21",
+        "robust_metadata_22"
+      ],
+      "inventory": {
+        "repository_files": 5379,
+        "jsonl_files_fully_parsed": 22,
+        "jsonl_image_rows": 4372,
+        "additional_json_files": 1,
+        "additional_json_is_counted_separately": true,
+        "observed_keys": [
+          "file_name",
+          "label",
+          "mask"
+        ]
+      },
+      "observations": [
+        {
+          "type": "CODE_OBSERVATION",
+          "verification": "VERIFIED",
+          "claim": "All 22 JSONL files and the additional PiledBags training JSON expose only file_name, label and optional mask; no explicit entity or state-pair mapping appears in these inspected metadata files."
+        },
+        {
+          "type": "CODE_OBSERVATION",
+          "verification": "VERIFIED",
+          "claim": "Condition labels such as lighting, rotation, position, scale and background are present in directories or filenames. Numeric filename suffixes are not assumed to identify the same object across conditions or anomaly states."
+        },
+        {
+          "type": "AUTHOR_RESULT",
+          "verification": "VERIFIED",
+          "claim": "The dataset card describes real controlled domain shifts. PCB and metal parts support classification/localization; piled packets support classification only."
+        }
+      ],
+      "qualification": {
+        "Q1": "UNKNOWN",
+        "Q2": "PARTIAL_CONDITION_LABELS_VERIFIED_SAME_ENTITY_CROSSING_UNKNOWN",
+        "Q3": "UNKNOWN",
+        "Q4": "PARTIAL_MASKS_FOR_PCB_AND_METAL_PARTS_ONLY_ENTITY_DISJOINTNESS_UNKNOWN"
+      },
+      "can_construct_qualified_cohort_from_inspected_interface": false,
+      "underlying_acquisition_records": "UNKNOWN",
+      "decision": "PUBLIC_METADATA_INSUFFICIENT_FOR_IDENTITY_BASED_FACTORIAL_DESIGN",
+      "per_file_audit": [
+        {
+          "source_id": "robust_metadata_0",
+          "path": "MetalParts/metal_parts_data_dir_test0/metadata.jsonl",
+          "rows": 171,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 51
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_None_None_75.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_1",
+          "path": "MetalParts/metal_parts_data_dir_test1/metadata.jsonl",
+          "rows": 200,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 80
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_Lighting_Ambient_Light_Var_250.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_2",
+          "path": "MetalParts/metal_parts_data_dir_test2/metadata.jsonl",
+          "rows": 200,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 80
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_Position_+5%_to_-5%_28.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_3",
+          "path": "MetalParts/metal_parts_data_dir_test3/metadata.jsonl",
+          "rows": 200,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 80
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_Rotation_+5_deg_and_-5_deg_38.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_4",
+          "path": "MetalParts/metal_parts_data_dir_test4/metadata.jsonl",
+          "rows": 200,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 80
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_Scale_+5%_to_-5%_7.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_5",
+          "path": "MetalParts/metal_parts_data_dir_test5/metadata.jsonl",
+          "rows": 100,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 60,
+            "1": 40
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_Background_Background_1_57.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_6",
+          "path": "MetalParts/metal_parts_data_dir_test6/metadata.jsonl",
+          "rows": 100,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 60,
+            "1": 40
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_Background_Background_2_65.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_7",
+          "path": "MetalParts/metal_parts_data_dir_train/metadata.jsonl",
+          "rows": 231,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 180,
+            "1": 51
+          },
+          "first_row": {
+            "file_name": "normal/Live_Normal_None_None_156.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_8",
+          "path": "PCB/pcb_data_dir_test0/metadata.jsonl",
+          "rows": 195,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 75
+          },
+          "first_row": {
+            "file_name": "normal/Test_PCB_resized_None_None_Normal_Set2_222.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_9",
+          "path": "PCB/pcb_data_dir_test1/metadata.jsonl",
+          "rows": 210,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 90
+          },
+          "first_row": {
+            "file_name": "normal/Test_PCB_Lighting_Morning_Normal_35.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_10",
+          "path": "PCB/pcb_data_dir_test2/metadata.jsonl",
+          "rows": 180,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 60
+          },
+          "first_row": {
+            "file_name": "normal/Test_PCB_White Balancing_Evening + AWB_Normal_25.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_11",
+          "path": "PCB/pcb_data_dir_test3/metadata.jsonl",
+          "rows": 140,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 80,
+            "1": 60
+          },
+          "first_row": {
+            "file_name": "normal/Test_PCB_Rotation_-5%_Normal_10.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_12",
+          "path": "PCB/pcb_data_dir_test4/metadata.jsonl",
+          "rows": 140,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 80,
+            "1": 60
+          },
+          "first_row": {
+            "file_name": "normal/Test_PCB_Position_-10%_Normal_26.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_13",
+          "path": "PCB/pcb_data_dir_test5/metadata.jsonl",
+          "rows": 140,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 80,
+            "1": 60
+          },
+          "first_row": {
+            "file_name": "normal/Test_PCB_Shadow_Object Alternate Location_Normal_2.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_14",
+          "path": "PCB/pcb_data_dir_train/metadata.jsonl",
+          "rows": 255,
+          "fields": [
+            "file_name",
+            "label",
+            "mask"
+          ],
+          "label_counts": {
+            "0": 180,
+            "1": 75
+          },
+          "first_row": {
+            "file_name": "normal/Train_PCB_resized_None_None_Normal_Set1_36.jpg",
+            "label": 0,
+            "mask": null
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_15",
+          "path": "PiledBags/piled_bags_data_dir_test0/metadata.jsonl",
+          "rows": 195,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 75
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Test_None_None_Normal_111.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_16",
+          "path": "PiledBags/piled_bags_data_dir_test1/metadata.jsonl",
+          "rows": 210,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 90
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Test_Lighting_Morning_Normal_21.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_17",
+          "path": "PiledBags/piled_bags_data_dir_test2/metadata.jsonl",
+          "rows": 420,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 240,
+            "1": 180
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Test_Background_Background 1_Normal_11.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_18",
+          "path": "PiledBags/piled_bags_data_dir_test3/metadata.jsonl",
+          "rows": 210,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 90
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Test_Position & Rotation_-3%_Normal_3.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_19",
+          "path": "PiledBags/piled_bags_data_dir_test4/metadata.jsonl",
+          "rows": 210,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 90
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Test_Scale_15% to -15%_Normal_50.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_20",
+          "path": "PiledBags/piled_bags_data_dir_test5/metadata.jsonl",
+          "rows": 210,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 120,
+            "1": 90
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Test_Shadow_Alternate Light Position_Normal_79.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_21",
+          "path": "PiledBags/piled_bags_data_dir_train/metadata.jsonl",
+          "rows": 255,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 180,
+            "1": 75
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Train_None_None_Normal_50.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": true
+        },
+        {
+          "source_id": "robust_metadata_22",
+          "path": "PiledBags/piled_bags_data_dir_train/train_metadata.json",
+          "rows": 255,
+          "fields": [
+            "file_name",
+            "label"
+          ],
+          "label_counts": {
+            "0": 180,
+            "1": 75
+          },
+          "first_row": {
+            "file_name": "normal/Piled Bags_Live_Train_None_None_Normal_50.jpg",
+            "label": 0
+          },
+          "is_primary_jsonl": false
+        }
+      ]
+    },
+    {
+      "name": "Eyecandies",
+      "version": "adacefe264cb538c08ccb714dacf33f293e0ad93",
+      "source_ids": [
+        "eye_download",
+        "eye_index"
+      ],
+      "observations": [
+        {
+          "type": "AUTHOR_RESULT",
+          "verification": "VERIFIED",
+          "claim": "Synthetic rendered objects; each sample has image_0 through image_5 under six specified lighting conditions, plus depth, normals and pose."
+        },
+        {
+          "type": "AUTHOR_RESULT",
+          "verification": "VERIFIED",
+          "claim": "The format explicitly includes obj_params geometry/shading YAML and anomaly metadata for train/val/test_public; the Public column means availability in test_private, not availability everywhere. obj_params and labels are excluded only from the private test release."
+        },
+        {
+          "type": "CODE_OBSERVATION",
+          "verification": "UNVERIFIED",
+          "claim": "No per-sample obj_params files or archive contents were opened. Same latent object rendered with defect off/on, independent repeat seeds and a mapping between such states remain UNKNOWN."
+        }
+      ],
+      "qualification": {
+        "Q1": "NOT_MET_REAL_PHYSICAL_CAPTURE_REQUIREMENT_SYNTHETIC_DATA",
+        "Q2": "PARTIAL_SAME_RENDERED_SAMPLE_SIX_LIGHTS_VERIFIED_DEFECT_STATE_CROSSING_UNKNOWN",
+        "Q3": "UNKNOWN",
+        "Q4": "PARTIAL_PUBLIC_TEST_MASKS_AVAILABLE_LATENT_ENTITY_DISJOINTNESS_UNKNOWN"
+      },
+      "can_construct_qualified_cohort_from_inspected_interface": false,
+      "synthetic_only_eligibility": "UNKNOWN_FOR_DEFECT_ON_OFF_FACTORIAL_PAIRS; ordinary six-light analysis is documented but is not this new direction.",
+      "decision": "REAL_CAPTURE_REQUIREMENT_NOT_MET_SYNTHETIC_COUNTERFACTUAL_MAPPING_UNKNOWN"
+    },
+    {
+      "name": "ReinAD",
+      "version": "cfdff64a23f293bf0d32fc53ac1898c470da5bfb",
+      "implementation_version": "4eb5bffe07366dde96b92614202f5b0d01ee7108",
+      "source_ids": [
+        "reinad_info",
+        "reinad_readme",
+        "reinad_train",
+        "reinad_test"
+      ],
+      "inventory": {
+        "repository_files": 58,
+        "hdf5_files": 56,
+        "non_hdf5_files": [
+          ".gitattributes",
+          "README.md"
+        ]
+      },
+      "observations": [
+        {
+          "type": "AUTHOR_RESULT",
+          "verification": "VERIFIED",
+          "claim": "Published HDF5 layout documents root attrs split/category, Images Normal/Anomaly chunks and Masks anomaly chunks; it does not document a physical entity, nuisance, repeated capture or before/after association field."
+        },
+        {
+          "type": "CODE_OBSERVATION",
+          "verification": "VERIFIED",
+          "claim": "Inspected official train/test loaders return image, label, mask and class_name, loading separate Normal and Anomaly directories. They do not expose a same-object state-pair key."
+        },
+        {
+          "type": "CODE_OBSERVATION",
+          "verification": "UNVERIFIED",
+          "claim": "HDF5 contents were not opened; extra stored attributes and any original acquisition linkage are UNKNOWN. Matching normal/anomaly chunk indices cannot be interpreted as physical identity."
+        }
+      ],
+      "qualification": {
+        "Q1": "UNKNOWN",
+        "Q2": "UNKNOWN",
+        "Q3": "UNKNOWN",
+        "Q4": "PARTIAL_CLASS_SPLITS_AND_MASKS_DOCUMENTED_ENTITY_DISJOINTNESS_UNKNOWN"
+      },
+      "can_construct_qualified_cohort_from_inspected_interface": false,
+      "underlying_acquisition_records": "UNKNOWN",
+      "decision": "DOCUMENTED_PUBLIC_SCHEMA_INSUFFICIENT"
+    }
+  ],
+  "decision": {
+    "verified_eligible_datasets": 0,
+    "datasets_screened": 4,
+    "meaning": "No inspected interface currently provides all required evidence. This is not proof that no suitable captures or unpublished metadata exist.",
+    "run_new_causal_experiment": false,
+    "promote_new_method_or_cvpr_claim": false,
+    "avoid_substitution": [
+      "Do not treat random normal references as the pre-defect state of a test object.",
+      "Do not invent entity identity from numeric filename suffixes.",
+      "Do not use pasted GT regions to manufacture physical counterfactual pairs.",
+      "Do not rename six-light robustness or another frozen-feature score as a new method."
+    ]
+  },
+  "exact_data_gap": {
+    "needed_manifest_fields": [
+      "entity_id",
+      "capture_id",
+      "state_id",
+      "pre_defect_capture_id",
+      "defect_intervention_id",
+      "nuisance_condition",
+      "repeat_id",
+      "sham_intervention_id",
+      "capture_order_or_timestamp",
+      "split",
+      "image_path",
+      "evaluation_mask_path"
+    ],
+    "qualification_gate": "At least one reproducible set of entity-linked normal/defective states under matched nuisance conditions plus normal-only sham repeats; validate identity and split provenance before any model run.",
+    "next_action_if_metadata_becomes_available": "Run only the identity/completeness and repeat-control audit first. Actual new physical capture or authorship contact was not performed."
+  },
+  "source_records": [
+    {
+      "id": "robust_info",
+      "url": "https://huggingface.co/api/datasets/AmazonScience/RobustAD",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_REPOSITORY_METADATA",
+      "read_depth": "Complete repository metadata and path inventory; no image files opened",
+      "locator": "Hugging Face API sha and siblings",
+      "sha256": "72b73945e49caac203819505f84e8680cc70e801f0229051a8d65d58235a427c",
+      "bytes": 555016
+    },
+    {
+      "id": "robust_readme",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/README.md",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_DATASET_CARD",
+      "read_depth": "Dataset description and full documented loader schema",
+      "locator": "About the Dataset; How to Use",
+      "sha256": "0a7a8b5f5be1824c56c116d151690b1e9f4c82bb483fcc2334906de7e919298e",
+      "bytes": 4374
+    },
+    {
+      "id": "reinad_info",
+      "url": "https://huggingface.co/api/datasets/Tocmac/ReinAD",
+      "version": "cfdff64a23f293bf0d32fc53ac1898c470da5bfb",
+      "source_type": "AUTHOR_REPOSITORY_METADATA",
+      "read_depth": "Complete repository metadata and path inventory; no HDF5 downloaded",
+      "locator": "Hugging Face API sha and siblings",
+      "sha256": "09970aa932edb8a860b701cfa153b9b45e8897c33e84f2198ba3aee745b9fd9d",
+      "bytes": 3252
+    },
+    {
+      "id": "reinad_readme",
+      "url": "https://huggingface.co/datasets/Tocmac/ReinAD/resolve/cfdff64a23f293bf0d32fc53ac1898c470da5bfb/README.md",
+      "version": "cfdff64a23f293bf0d32fc53ac1898c470da5bfb",
+      "source_type": "AUTHOR_DATASET_CARD",
+      "read_depth": "Complete published HDF5 layout description",
+      "locator": "attrs, Images and Masks layout",
+      "sha256": "076bfc2ce75e1a2a4d803f355df103a512fcde1708e8a74332097396da054a63",
+      "bytes": 1380
+    },
+    {
+      "id": "eye_download",
+      "url": "https://raw.githubusercontent.com/eyecan-ai/eyecandies/adacefe264cb538c08ccb714dacf33f293e0ad93/docs/download.md",
+      "version": "adacefe264cb538c08ccb714dacf33f293e0ad93",
+      "source_type": "AUTHOR_FORMAT_DOCUMENTATION",
+      "read_depth": "Read all FORMAT section and public/private footnote; no archive opened",
+      "locator": "docs/download.md lines 33-69",
+      "sha256": "a177aa01adb11b922b967ed13e1835872e49f5ea06dd21089b5d30c1c47f7ea1",
+      "bytes": 10402
+    },
+    {
+      "id": "eye_index",
+      "url": "https://raw.githubusercontent.com/eyecan-ai/eyecandies/adacefe264cb538c08ccb714dacf33f293e0ad93/docs/index.md",
+      "version": "adacefe264cb538c08ccb714dacf33f293e0ad93",
+      "source_type": "AUTHOR_PROJECT_DOCUMENTATION",
+      "read_depth": "Introduction and illumination explanation; no experiment reproduction",
+      "locator": "docs/index.md introduction and Six Lighting Conditions",
+      "sha256": "4fee3f6839743c52217045ecd1cab31b32530d800fc17361065302a670fa3423",
+      "bytes": 11110
+    },
+    {
+      "id": "reinad_train",
+      "url": "https://raw.githubusercontent.com/MUI2234/ReinAD/4eb5bffe07366dde96b92614202f5b0d01ee7108/datasets/ReinADtrain.py",
+      "version": "4eb5bffe07366dde96b92614202f5b0d01ee7108",
+      "source_type": "AUTHOR_IMPLEMENTATION",
+      "read_depth": "Dataset __getitem__ and _load_data interface; code not executed",
+      "locator": "datasets/ReinADtrain.py lines 72-110",
+      "sha256": "ff27a0f4d20c03cf7fe675f222381f34e84276dc5e6faf4c12f6a6c2402bce12",
+      "bytes": 6262
+    },
+    {
+      "id": "reinad_test",
+      "url": "https://raw.githubusercontent.com/MUI2234/ReinAD/4eb5bffe07366dde96b92614202f5b0d01ee7108/datasets/ReinADtest.py",
+      "version": "4eb5bffe07366dde96b92614202f5b0d01ee7108",
+      "source_type": "AUTHOR_IMPLEMENTATION",
+      "read_depth": "SELFDATA __getitem__ and _load_data interface; code not executed",
+      "locator": "datasets/ReinADtest.py lines 72-111",
+      "sha256": "c3e75f34f41fc8d0a72edb25a441f18fcea1ad26e360785bc3eff559e16f621d",
+      "bytes": 11688
+    },
+    {
+      "id": "robust_metadata_0",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_test0/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "dee9c7b7124056fe7da9275f23e57f6cb8814f98db475cb9f4a53a6292afe6b4",
+      "bytes": 17689
+    },
+    {
+      "id": "robust_metadata_1",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_test1/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "510ec83b6b355417695bf33b76120991137ca75d2acdeea6c474c764d043f6b9",
+      "bytes": 27238
+    },
+    {
+      "id": "robust_metadata_2",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_test2/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "2d9cfe43e7d9e8e3a1471cfdb32ff3c3d483885b6e739597066c2ec4f7153123",
+      "bytes": 25187
+    },
+    {
+      "id": "robust_metadata_3",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_test3/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "ec56c80e49d3f5e5b9e0d5de447c79aabebd270c2a43bc792d6f724b57b7d3f4",
+      "bytes": 27156
+    },
+    {
+      "id": "robust_metadata_4",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_test4/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "0dfc58bd2c57a6a1362bc02d660e106aba63a21e1a74455ae0efa94e37e4e9ee",
+      "bytes": 24360
+    },
+    {
+      "id": "robust_metadata_5",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_test5/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "544df6a47422dc49a0ad21e5fb209e882b748b78a558239c37056943d0be69ad",
+      "bytes": 13132
+    },
+    {
+      "id": "robust_metadata_6",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_test6/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "603356e6772dae490bf4c1f8eb1ee2c97d65f86bd03ed91e3a3ee9ec816069c2",
+      "bytes": 13124
+    },
+    {
+      "id": "robust_metadata_7",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/MetalParts/metal_parts_data_dir_train/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "7d587bc34e31e29d2fae95f7486d024d5e20b8477ab24048a33f2e5d387e65f1",
+      "bytes": 22487
+    },
+    {
+      "id": "robust_metadata_8",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PCB/pcb_data_dir_test0/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "e180d553062899f5df7f4d703e6df6c2c704391964764aeacc9a528322fe0601",
+      "bytes": 23347
+    },
+    {
+      "id": "robust_metadata_9",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PCB/pcb_data_dir_test1/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "7d809eb2826f10c38572cd07eef52ac7a682b185d28bb237debd2f82eb2e45d8",
+      "bytes": 26141
+    },
+    {
+      "id": "robust_metadata_10",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PCB/pcb_data_dir_test2/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "f849eb7d8c6de1bee55561ea98a9072ab0f8e40a6b7cb96af105669db57abb21",
+      "bytes": 23905
+    },
+    {
+      "id": "robust_metadata_11",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PCB/pcb_data_dir_test3/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "ab6a6234e6cbec5911646e478d68bf4eab84447408823a831f012d858d54a20c",
+      "bytes": 16394
+    },
+    {
+      "id": "robust_metadata_12",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PCB/pcb_data_dir_test4/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "0d1d9fb74f985f8094e40b74d664e3f5de6430dd1bd179c782209e9a33575694",
+      "bytes": 16594
+    },
+    {
+      "id": "robust_metadata_13",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PCB/pcb_data_dir_test5/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "b651fcfe81752feaec621a53d41ed4d067aa00eb106ffbcefd9554d0b1aadf52",
+      "bytes": 20447
+    },
+    {
+      "id": "robust_metadata_14",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PCB/pcb_data_dir_train/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "244491445aa55810c6b6b5f646034a557f647701a705bddcdb0b2cf17e87926a",
+      "bytes": 29371
+    },
+    {
+      "id": "robust_metadata_15",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_test0/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "d658a84a40a979806dc854a7a397a2102e50cf405750086fc129c38611391cc1",
+      "bytes": 16009
+    },
+    {
+      "id": "robust_metadata_16",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_test1/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "89a2934fa2ef7c511ff2f0cf43a67d317c2ead45789262f4f965dbfac798e033",
+      "bytes": 18820
+    },
+    {
+      "id": "robust_metadata_17",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_test2/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "c90c04a34904260e11335ddc229194a6efe1ee598791d2e9a93ad644549c3a81",
+      "bytes": 39904
+    },
+    {
+      "id": "robust_metadata_18",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_test3/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "7cb89eb705c2f5467f4c8eb4d848b4cd872bcbb4153785e8729efff7bdfc2271",
+      "bytes": 20268
+    },
+    {
+      "id": "robust_metadata_19",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_test4/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "173078b5e00236e0f3d9195316cc3639cfe2ff65484515f89342bb0ee1f2de5b",
+      "bytes": 18973
+    },
+    {
+      "id": "robust_metadata_20",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_test5/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "2191abf15e87ae5994d9fd345fb308ac0c6319eda9641f7277beaafe5564bcfc",
+      "bytes": 21906
+    },
+    {
+      "id": "robust_metadata_21",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_train/metadata.jsonl",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "65ac3fdcde4dcbea37672c32c126450020e1c662a417f226c88e3233ab397c8d",
+      "bytes": 21191
+    },
+    {
+      "id": "robust_metadata_22",
+      "url": "https://huggingface.co/datasets/AmazonScience/RobustAD/resolve/82c642b2d18be60f2dab104f8dd4dea1f4ccfacb/PiledBags/piled_bags_data_dir_train/train_metadata.json",
+      "version": "82c642b2d18be60f2dab104f8dd4dea1f4ccfacb",
+      "source_type": "AUTHOR_RELEASED_PER_IMAGE_METADATA",
+      "read_depth": "Every row parsed; complete union of keys and label counts inspected",
+      "locator": "Entire JSONL or JSON images list",
+      "sha256": "0c525a65772d59ced0988a2a5e9fe7f35668064b5f3ee0a152d5e7bc939aaf50",
+      "bytes": 27076
+    }
+  ],
+  "access_limitations": [
+    "GitHub connector fetch returned Unknown tool; official public raw/API endpoints used for small documentation and repository metadata.",
+    "Hugging Face connector returned repository descriptions but not the requested deeper structure; official Hugging Face metadata/API and small released metadata files used.",
+    "CVF direct paper fetch returned HTTP 403; no unverified full-text reading claimed.",
+    "Eyecandies archives and ReinAD HDF5 payloads were outside the no-large-download scope."
+  ],
+  "verification": {
+    "all_local_manifest_rows_parsed": true,
+    "local_sample_id_path_hash_check_passed": true,
+    "all_robustad_released_json_jsonl_metadata_paths_from_current_tree_read": true,
+    "source_sha256_recorded_for_all_downloaded_small_files": true,
+    "raw_large_images_and_model_files_untouched": true,
+    "json_round_trip": "PASS"
+  }
+}

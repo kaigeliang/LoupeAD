@@ -1,0 +1,9 @@
+{
+  "status": "FROZEN_NUMERICAL_RECOVERY_BEFORE_RERUN",
+  "original_script_sha256": "07a9ec523f907049ee8cd464e0af6fcf4a409932a1b4ccd01c145136ac001807",
+  "corrected_script_sha256": "1b8f543ff0dc6ef2a82c96ba92c407b24d6f08814dfcbc120b5334765081ac55",
+  "reason": "Original GPU GEMM selected cosine dot differed from double elementwise by1.0143e-6; norm identity2.0713e-6 exceeded2e-6 gate.",
+  "change": "Recompute selected cosine dot by float32 elementwise multiply/sum; argmax search and all fitting/evaluation unchanged. Keep2e-6 check. Recovery matching cap300seconds.",
+  "preservation": "Original script,11 partial arrays and failed log stay untouched; new output signed_residual_transfer_accurate_dot_20261102; zero encoder forwards.",
+  "boundary": "Numerical implementation recovery, not method tuning or relaxed scientific gate."
+}

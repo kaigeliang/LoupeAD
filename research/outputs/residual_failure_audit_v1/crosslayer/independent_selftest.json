@@ -1,0 +1,45 @@
+{
+  "aggregate_integration": {
+    "compared_fields": 33716,
+    "fixture": "Synthetic 2class x 24N/24A x 3seed x 9arm x 3mode, unequal component counts, random finite observations; producer summary/paired compared with independent audit recomputation.",
+    "maximum_numeric_error": 1.1102230246251565e-16,
+    "paired_rows": 72,
+    "status": "PASS",
+    "summary_rows": 81
+  },
+  "ap_integration": {
+    "actual_toy_bins": [
+      64,
+      128
+    ],
+    "coarse_draws": 2000,
+    "compared_fields": 7430,
+    "contrasts": 2,
+    "fine_draws": 64,
+    "fixture": "Synthetic 48source histograms in each class/seed/arm. Production AP aggregation compared against independent AP arithmetic extracted by AST from pinned prior auditor helper, avoiding unavailable local torch dependency.",
+    "leave_one_source_out": 96,
+    "maximum_numeric_error": 1.3877787807814457e-16,
+    "status": "PASS"
+  },
+  "auditor_sha256": "6a11e3758185ed8d91116e815ab1a53fd9d54f84502348b7c7d5efc979975e95",
+  "boundaries": [
+    "No encoder, GT pixels or production outcomes used.",
+    "Remote full-size native rendering and production input audit remain pending.",
+    "Synthetic fixture filenames use production bin names, but actual toy arrays had 64/128 bins; full 8192/131072 checks are reserved for runtime audit."
+  ],
+  "gpu_used": false,
+  "math": {
+    "auditor_sha256": "6a11e3758185ed8d91116e815ab1a53fd9d54f84502348b7c7d5efc979975e95",
+    "bootstrap_draws": 2000,
+    "checks": 940,
+    "gpu_used": false,
+    "max_numeric_error": 1.7763568394002505e-15,
+    "model_forwards": 0,
+    "random_formula_cases": 32,
+    "status": "INDEPENDENT_MATH_SELFTEST_PASS"
+  },
+  "new_model_forwards": 0,
+  "pinned_independent_helper_sha256": "808cc260ca5221486c8f53a7f3ae894cc8bf2d6bbb2e93905bd2a6bb57137cd4",
+  "production_evaluator_sha256": "e1b7bb24de18b45ba4cdf228905554e3867dfb017ea345bed1b6bdb60331d3ee",
+  "status": "INDEPENDENT_AUDITOR_SYNTHETIC_SELFTEST_PASS"
+}

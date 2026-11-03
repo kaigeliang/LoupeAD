@@ -1,0 +1,22 @@
+{
+  "status": "VISUALLY_REVIEWED_NORMAL_STRESS_CONTROLS",
+  "images": 200,
+  "crops": 400,
+  "panels_seen": 4,
+  "empty_foreground": 0,
+  "observations": [
+    "Normal macaroni surfaces have small dark marks and bright specks; selected positive extrema often lie on tube rims or ridges.",
+    "Normal dark-speck examples include macaroni1/0394 and macaroni2/0168,0320,0657; visual examples not annotation-error claims.",
+    "Color mask is a heuristic, not verified surface correspondence."
+  ],
+  "followup": "spot_contrast_overlap.json",
+  "finding": "Dark defect negative-response overlap1/0/8 of100; bright defect positive-response overlap36/56/82 of100. Simple contrast therefore retains useful evidence for dark examples but does not resolve bright examples under this diagnostic.",
+  "limits": [
+    "GT extrema allowed outside the foreground used for normal maxima: asymmetric descriptive comparison,not detector performance.",
+    "For white defect041,uneroded color mask covers only8.49% GT; normal-derived color exclusion is unsafe as defect support mask.",
+    "No sigma/color retuning,model fitting or GPU.",
+    "Existing brightness/frequency recipes remain stopped; no novelty from this control."
+  ],
+  "decision": "Do not proceed with a single local-contrast or foreground-color recipe. Need a distinct hypothesis explaining bright defect versus normal highlight without erasing defect support.",
+  "renderer_preserved": "/data/disk1/home/kgliang033/runs/april_gan_qualification_20261102/render_spot_normals.py"
+}

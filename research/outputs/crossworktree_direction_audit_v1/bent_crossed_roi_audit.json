@@ -1,0 +1,35 @@
+{
+  "status": "AUDIT_PASS_CONTROL_COVERAGE_INSUFFICIENT",
+  "rank_checks": 324,
+  "max_rank_error": 0.0,
+  "controlled_donor_histogram": {
+    "0": 20,
+    "1": 9,
+    "2": 16,
+    "3": 2,
+    "4": 1
+  },
+  "hash_checks": "script/protocol match",
+  "base_replay": "all original rows exactly equal,original349scores parity0",
+  "decision": "No target has5eligible controlled donors; prespecified minimum20complete targets cannot be evaluated. This is a data/control-coverage failure, not negative spatial specificity or detector efficacy. Preserve prior38/46local evidence; no relaxation or posthoc success subset.",
+  "prior_audit": [
+    {
+      "title": "Distribution-free false-alarm calibration and chance-corrected spatial evaluation for industrial anomaly detection",
+      "url": "https://arxiv.org/html/2608.15090v1",
+      "read_scope": "Abstract,3.5 and5.2 text",
+      "finding": "Paired/crossed spatial test already proposed; overlapping masks and recurring locations limit specificity; not causal mechanism or segmentation completeness. Our test uses transported GT ROI ranks and area/nonoverlap restrictions, not a reproduction of its alarm-overlap statistic."
+    },
+    {
+      "title": "PaDiM",
+      "url": "https://arxiv.org/abs/2011.08785",
+      "read_scope": "Primary abstract and indexed original PDF method excerpt",
+      "finding": "Per-position Gaussian normal patch modeling is established, so generic spatial normalization is not a new direction."
+    }
+  ],
+  "local_overlap": {
+    "spatial_null_protocol_sha256": "d7f05f325e76f3c0125fed5813f1b6cdf70f848343662e2c26ff76e30e2071e8",
+    "spatial_readout_recheck_sha256": "e50ff374eccf40064dcdf7e5b7e71eba0b25780bcbab5ce6be458747bf513bd4",
+    "boundary": "Prior spatialz experiment used candle DINO maps, not this PCB RGB template; no false claim of exact algorithm/data equivalence, but changing score source alone does not establish novelty."
+  },
+  "limits": "Saved rank/control-count audit; no independent full ROI warp rerun or permutation inference."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "SAVED_ROWS_AND_PROTOCOL_AUDIT_PASS",
+  "result_sha256": "7b78bc232f8516526afb061f0e380f1d962076d063e87e14314a0a9f27fe47a1",
+  "checks": 2593,
+  "max_error": 5.551115123125783e-17,
+  "counts": {
+    "same_family": {
+      "image_cost_le10": 300,
+      "gt_cost_le10": 202
+    },
+    "cross_family": {
+      "image_cost_le10": 93,
+      "gt_cost_le10": 17
+    }
+  },
+  "diagnostic_gate_passed": true,
+  "method_go": false,
+  "limitations": [
+    "No independent ridge refit or encoder rerun",
+    "Fold-normal retrospective ranks, not held-out deployment FPR",
+    "No defect-type or morphology matching"
+  ]
+}

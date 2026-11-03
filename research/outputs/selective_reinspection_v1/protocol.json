@@ -1,0 +1,198 @@
+{
+  "version": "selective-reinspection-v1",
+  "status_at_freeze": "NOT_RUN",
+  "scope": "one CPU retrospective screen; old-six exposed development, no independent confirmation",
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "conditions": [
+    "clean",
+    "dim_070",
+    "bright_130",
+    "shift_12_m8"
+  ],
+  "base": "AD_P",
+  "second": "Amulti",
+  "normal_budget": {
+    "reference": 4,
+    "fit": 50,
+    "threshold": 50,
+    "total_unique_per_seed": 104
+  },
+  "primary_fraction": 0.25,
+  "diagnostic_fractions": [
+    0.1,
+    0.5
+  ],
+  "candidate": "discrepancy",
+  "comparators": [
+    "none",
+    "full",
+    "margin",
+    "random"
+  ],
+  "random_repeats": 100,
+  "random_salt": "reinspection-v1-random",
+  "tie_salt": "reinspection-v1-tie",
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 2026102802,
+  "route": {
+    "unit": "known class, fixed reference seed and condition batch",
+    "quota": "floor(fraction*N), deterministic ties by hashed image ID",
+    "candidate": "z_fit(post-render ad_map_max)-z_fit(original-grid AD top1% image score); descending signed readout discrepancy; no claim that this is a semantic global/local contrast",
+    "margin": "-abs(z_fit(AD_P)-z_fit(fit-only rank49 AD_P threshold))",
+    "fit": "per class/seed clean fit50 only; median and IQR floor 1e-12",
+    "random": "independent hashed image priorities per replicate, shared conditions/seeds; same quota",
+    "calibration": "apply same batch quota to threshold50; mix selected z_fit(Amulti) else z_fit(AD_P); choose rank49, strict >; no per-condition test threshold",
+    "deployment": "batched and composition-dependent, no exchangeability or distribution-free guarantee; no online per-image claim"
+  },
+  "oracle": {
+    "scope": "optimistic fixed OLD branch-decision switch envelope only; NOT a bound on recalibrated policies",
+    "recall": "route only anomaly base-FN second-TP, at most quota, no new FP; separate objective",
+    "small_joint": "route only images with positive change of image-NG times small_hits; sort gain, at most quota; separate objective",
+    "labels": "only exposed-development evaluation, never deployable router or calibration",
+    "not_promotable": true
+  },
+  "metrics": [
+    "recall",
+    "fpr",
+    "small_image_recall",
+    "joint_small_hit_rate",
+    "joint_image_hit_rate",
+    "route_fraction",
+    "new_FN",
+    "new_FP",
+    "rescued_FN",
+    "small_hit_count_decrease_images"
+  ],
+  "gates": {
+    "min_class_anomalies": 50,
+    "min_class_normals": 30,
+    "min_class_small_images": 10,
+    "min_pooled_baseFN_secondTP": 20,
+    "min_oracle_macro_recall_gain": 0.03,
+    "min_recall_gain_vs_base": 0.02,
+    "min_recall_gain_vs_random": 0.02,
+    "min_joint_small_gain_vs_base": 0.02,
+    "min_joint_small_gain_vs_random": 0.02,
+    "min_supporting_classes": 4,
+    "min_supporting_seeds": 2,
+    "max_clean_macro_fpr": 0.1,
+    "max_clean_class_fpr": 0.2,
+    "max_fpr_excess_vs_base": 0.02,
+    "max_fpr_excess_vs_control": 0.02,
+    "min_margin_noninferiority": -0.01,
+    "min_condition_recall_delta": -0.01,
+    "min_condition_small_joint_delta": -0.01,
+    "min_class_recall_delta": -0.05,
+    "ci": "8 co-primary clean contrasts, simultaneous 95% via Bonferroni individual 99.375% intervals; positive lower CI for base/random gains, lower CI > -1pp for margin noninferiority",
+    "stop_order": [
+      "engineering -> INVALID_STOP",
+      "endpoint support insufficient -> INCONCLUSIVE_STOP",
+      "fixed-branch oracle opportunity insufficient -> NO_FIXED_BRANCH_OPPORTUNITY_STOP",
+      "any FPR/recall/small-defect protection fails -> TRADEOFF_STOP",
+      "benefit or conditional CI insufficient -> NO_ROUTING_VALUE_ESTABLISHED_STOP",
+      "all pass -> ELIGIBLE_FOR_INDEPENDENT_CONFIRMATION_ONLY"
+    ],
+    "opportunity_count": "clean unique (class,image) baseFN_secondTP in at least one reference seed; repeated seeds do not multiply support",
+    "direction_support_endpoint": "clean recall candidate vs none, positive class mean across fixed seeds and positive seed mean across classes"
+  },
+  "rationale": {
+    "quota": "25% is a bounded quarter-batch second pass; 10/50 cannot rescue primary",
+    "effect": "2pp = about 12 of 600 anomalies before macro weighting; excludes tiny gains relative to observed 5.67pp full-scale gain; 3pp oracle headroom exceeds target",
+    "risk": "2pp descriptive FPR excess tolerance because class normal counts30-100 cannot support tight guarantees; not clinical/production guarantee",
+    "protection": "-1pp macro and -5pp class limits restrict recall sacrifice; 1pp margin noninferiority tolerance; count-level losses always disclosed"
+  },
+  "resource": {
+    "new_encoder_forwards": 0,
+    "gpu_hours": 0,
+    "training_updates": 0,
+    "cpu_evaluation_seconds_cap": 1800,
+    "max_scientific_evaluations": 1,
+    "enforcement": "POSIX SIGALRM per prepare/evaluate stage at1800s; evaluation end check; timeout is RESOURCE_LIMIT_STOP, no second scientific run"
+  },
+  "next_experiment_authorized": false,
+  "input_sha256": {
+    "research/outputs/course_p3_af_v1/scores.json.gz": "1a4613d28a30e0057ca2e1de5415027f624badfca5c004e6baadd67d317597dc",
+    "research/outputs/course_p3_af_v1/components.csv.gz": "60f57a8aaa2deec78ea71f8453ebf9b4689395caef8d49cd1c5abb52527c4bc5",
+    "research/outputs/course_p3_af_v1/normal_fits.json": "31b8b67eeafc1d468c8ba5172895ca46057b4502c6740f7c7f40a0d91bd6215a",
+    "research/outputs/course_p3_af_v1/thresholds.json": "51cafe9ff569e5a8cfad5534bba0086b8f397597c012b183e2945b7001f1a727",
+    "research/outputs/course_p3_af_v1/per_class.csv": "72012b253c489f75fa4c4cece89b4ea11c8956f0f21e48b7a2d4384934715e38",
+    "research/outputs/course_p3_af_v1/execution_protocol.json": "317e36052f0f5bfb9d28e7d53126c70b9ad0c67ae1d4cb67f8bdcabcdfef0fe7",
+    "research/outputs/course_p3_af_v1/artifact_manifest.json": "bcdca16b9179559b264f17a4bfc7183a50f3a0c6c83e1291dcf9d72a0b155115",
+    "research/outputs/course_p1p2/manifest.json": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "research/outputs/p3_design_20261022/normal_split_design.json": "3cb5226d7b6fa34399321db79227a7b6242d3f2c2604c07c8f27f685b5313198"
+  },
+  "bootstrap": {
+    "unit": "original test image within class and three strata: normal / anomaly with small component / anomaly without small component; shared across three fixed reference seeds and all policies; fixed stratum sizes",
+    "scope": "primary clean only; stress comparisons are point-estimate protection gates, not independent confirmatory tests",
+    "conditional_on": "frozen routes, fit50, calibration50, 100 random policies, six development classes, three reference banks; do not reroute bootstrap duplicate images",
+    "source_groups": "unknown; no acquisition-group or independent population guarantee"
+  },
+  "primary_contrasts": [
+    {
+      "metric": "recall",
+      "comparator": "none",
+      "minimum_point_gain": 0.02,
+      "lower_ci_above": 0.0
+    },
+    {
+      "metric": "recall",
+      "comparator": "random_25",
+      "minimum_point_gain": 0.02,
+      "lower_ci_above": 0.0
+    },
+    {
+      "metric": "joint_small_hit_rate",
+      "comparator": "none",
+      "minimum_point_gain": 0.02,
+      "lower_ci_above": 0.0
+    },
+    {
+      "metric": "joint_small_hit_rate",
+      "comparator": "random_25",
+      "minimum_point_gain": 0.02,
+      "lower_ci_above": 0.0
+    },
+    {
+      "metric": "recall",
+      "comparator": "margin_25",
+      "minimum_point_gain": null,
+      "lower_ci_above": -0.01
+    },
+    {
+      "metric": "joint_small_hit_rate",
+      "comparator": "margin_25",
+      "minimum_point_gain": null,
+      "lower_ci_above": -0.01
+    },
+    {
+      "metric": "small_image_recall",
+      "comparator": "none",
+      "minimum_point_gain": null,
+      "lower_ci_above": -0.01
+    },
+    {
+      "metric": "small_image_recall",
+      "comparator": "margin_25",
+      "minimum_point_gain": null,
+      "lower_ci_above": -0.01
+    }
+  ],
+  "historical_components": "small_hits and gt_any_hit are map-only under frozen pixel thresholds, independently multiply by new routed image decision; no per-component identity",
+  "diagnostics": {
+    "attribution": "save selected/unselected newFN and rescue, base-at-final-threshold counterfactual; second-branch rescue versus that same-threshold base, not versus old threshold alone",
+    "timing": "no new timing; report route count, cannot equate query fraction to overall compute fraction",
+    "decision_limits": "all actual policy results retained even if fixed-old-decision oracle gate stops; no impossibility claim about other policies"
+  }
+}

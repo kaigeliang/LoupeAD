@@ -1,0 +1,27 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_NO_METHOD_GO",
+  "summary_sha256": "733c959ccc04553b5ad8c84c4ac23b66f05e68ace8e6ca739d24faea56ab3417",
+  "local_diagnosis_sha256": "a7f554b21d76bad6b20464d35142712a47bdcaa84be6aa0ecd63a0c099d41102",
+  "findings": [
+    "All-single-reference image misses: K4 1/400, K8 0/400; this is not a widespread residual image cohort.",
+    "At least one single reference alarms on 254/310 and 303/310 normals under inherited tau4/tau8; no recall gain claim.",
+    "Local persistent misses: K4 51 records/41 unique images, K8 28/20. None has best-reference GTpeak above 95% of comparator normal whole-map maxima.",
+    "Best normal map alarm cost range K4 10%-100%, median54%; K8 22%-100%, median94.1667%. Conservative unmatched-area descriptive bound only.",
+    "Cashew063 K4: best image normal cost30%, union50%, GT-map cost44%; topwithinimage percentile99.9985%, one GT-support token retained.",
+    "No completely empty kept GT support in persistent local cohort; this does not exclude partial filtering or spatial smoothing effects."
+  ],
+  "interpretation": "Evidence of score overlap and image/local output mismatch. Neither pure threshold-only repair nor absent backbone defect information established.",
+  "decision": "Stop all-reference invisibility as a supported general image-failure premise. Do not promote threshold lowering, max-reference scoring, or GT-local oracle as a method. Change direction only after a new legal observable and strong controls are identified.",
+  "novelty": [
+    {
+      "url": "https://arxiv.org/abs/2610.00236",
+      "version": "v1",
+      "read_scope": "abstract",
+      "finding": "Few-shot normal-only threshold certification and finite-support limitations already studied; generic recalibration is not a new contribution."
+    }
+  ],
+  "course": "Public VisA; frozen backbone and existing reference budgets. Diagnostic does not replace required 1/2/4/8 shot x 3 seed image/pixel evaluation or Part3 improvement.",
+  "new_forwards": 0,
+  "training": 0,
+  "threshold_fits": 0
+}
