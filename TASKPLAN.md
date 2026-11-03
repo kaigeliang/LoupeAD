@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-## AB-002：全部PR集成与分支清理
+## AB-002：全部PR集成与分支清理（已完成）
 
 2026-11-03用户明确授权：“你现在先把我们所有的pr merge一下然后把分支都清理了吧”。这是本轮人工批准，覆盖当前17个open PR（#26、#28–43）的必要冲突/CI修复、按依赖合入dev和可恢复分支清理；不新增模型实验，不升级科学结论，不包含对外提交或覆盖未提交工作。
 
@@ -10,11 +10,13 @@
 | 工程起点 | dev=`d2e45b0`；17个原PR head先登记，独有提交/失效detached HEAD先建立远端archive tags并核SHA；只保留main/dev及尚有进行中修改的分支 |
 | 工作区 | A在独立`project/pr-merge-integration`完成集成；原工作区、未提交报告、terra-next-experiments修改、ignored缓存/运行产物均保留，不使用force清理 |
 | 关键修复 | #26导航冲突；CI的no-Torch边界测试独立进程；#35完整新report版本的55文件固定hash校验，旧保护回执与report bytes不改，7个拒绝/完整性测试通过；CI取所有分支测试并集 |
-| B审查 | AB-001规则PASS；#35实际修复PASS；发现6个非PR独有枝头与4个无命名引用的detached HEAD，清理前归档；不能删除dirty/ignored数据 |
-| A技术状态 | 本地依赖整合完成，正在运行最终CPU检查/核对冻结blob；最新head经检查后串行合并 |
+| B审查 | 最终工程PASS：17个PR历史和5,490个原路径保留，科学源码/结果blob未变；CI包含原27个pytest路径与19个Python命令；独有提交/失效HEAD已有远端恢复标签 |
+| A技术状态 | COMPLETE_VERIFIED：原17个PR已串行合入dev=`b5dff66`，GitHub检查通过；整合树与B复核候选一致。本地CPU 250 passed / 7 skipped；仅新增整合文件diff-check PASS，继承的冻结CSV/日志空白保持 |
 | 人工门槛 | `H-AB-001 / APPROVED`及本轮批量合并/归档清理由上述用户指令覆盖，无需重复批准；main没有待合并PR，保持当前稳定里程碑 |
 | 预算 / 停止 | 0模型forward、0训练、0新GT读取；只运行必要CPU工程检查与证据hash审计；合并/分支清理核验后停止 |
-| 交付入口 | [AB规则](docs/TEAM_WORKFLOW.md)、[B启动提示词](docs/AGENT_B_PROMPT.md)；机器审查/归档/最终回执将接入本任务同一入口 |
+| 交付入口 | [机器回执及证据哈希](research/archive/pr_merge_20261103/receipt.json)、[B独立复核](research/archive/pr_merge_20261103/b_review.json)、[恢复标签](research/archive/pr_merge_20261103/archive_tags.json)；[AB规则](docs/TEAM_WORKFLOW.md)、[B启动提示词](docs/AGENT_B_PROMPT.md) |
+| 分支清理 | 原任务分支本地31/远端30已删除，38个远端恢复标签核SHA；7个缺失目录登记已prune；保留main/dev和有未提交修改的research/terra-phase-response。非PR独有提交仅归档，不冒充已合并 |
+| 文件保护 / 下一步 | 28个工作区仅detach，目录/ignored缓存不删，287个未提交文件hash核验不变。最新dev在project/pr-merge-integration；原主目录保留d2e45b0及旧报告。A/B等待新任务，本轮不自动重启研究 |
 
 最新研究结论：双层补检在182历史暴露余集上FN102→94、FP7不变，7次GT格支持、1次背景峰/边界非GT救回。所有旧NO_GO、未运行阶段和确认资格限制保持；完成结果从[唯一结果索引](research/outputs/README.md)进入。此次合并不是新科学验收或新实验许可。
 
