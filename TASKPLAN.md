@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+2026-11-02：BNM及四强对照小试已完成并独立核验，COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED；当前固定配方不晋级。独立分支 `research/bnm-pilot`，[PR #36](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/36)待集成；冻结实现e0d1c6a、来源名单9dd1c55。两类K4、三组参考、128测试原图＋40正常demo校准；364前向、504官方重放零误差，匹配/指标独立核验PASS，GPU已释放。BNM Image AUROC95.30%，官方96.18%，独立平均97.12%；正常图已纳入评价，保留全部得失。唯一入口：[BNM小试](research/outputs/bnm_pilot_v1/README.md)。不调参、不扩矩阵；旧停止实验不重启。
+
+用户追问后的来源核验与事后诊断已完成：官方96.18%确为本轮受控实现结果，非论文总表。零新增encoder；全排序对和384条保存地图显示capsules主要损于中层max，cashew主要损于共同token约束造成的跨图排序；空间诊断不支持把cashew统一解释为“转离缺陷”。新脚本/回执接入同一[BNM入口](research/outputs/bnm_pilot_v1/README.md#用户追问后的事后诊断官方来源与排序损失)，原停止结论及封存产物保持。
+
 2026-11-02 MPDD独立确认与机制分析完成：六类458测试/508原区域，643次前向、零训练，预测先seal后GT；三seed充分覆盖净+30/+40/+47。校准删一揭示局部退步敏感性但总体净增稳健；旧地图预测信号未通过跨类门槛。首读[完整结果](research/outputs/modern_confirmation_v1/README.md#完成结果mpdd与机制分析)。不继续在MPDD筛特征，不据局部例子宣称新方法。
 
 2026-11-02 MPDD访问根因已更正：之前urllib未保留分享重定向Cookie，导致403；使用CookieJar后Mac/服务器均匿名200并列出六类。作者链接可用，访问阻塞解除；全量数据资格与独立确认仍待执行。见[访问诊断](research/outputs/modern_confirmation_v1/access_diagnosis.json)，历史失败回执保留。

@@ -7,6 +7,10 @@ research/outputs/course_p1p2_mvtec_ad_v1/**/*.json -text
 # Keep hash-bound locality CSV records byte-identical (csv.writer CRLF).
 research/outputs/locality_intervention_v1/*.csv -text whitespace=cr-at-eol
 
+# Preserve BNM sealed artifact bytes, including csv.writer CRLF records.
+research/outputs/bnm_pilot_v1/**/*.csv -text whitespace=cr-at-eol
+research/outputs/bnm_pilot_v1/**/*.json -text
+
 # Full-cohort evidence hashes bind csv.writer CRLF bytes.
 research/outputs/reference_full_cohort_v1/**/*.csv -text whitespace=cr-at-eol
 
