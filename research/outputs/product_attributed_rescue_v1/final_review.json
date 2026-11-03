@@ -1,0 +1,234 @@
+{
+  "status": "B_REVIEW_PASS_FIXED_RECIPE_NO_GO",
+  "auditor_sha256": "83450eefafc621b1da79d4b37eee1e3fe78d1feaa96fe7dcee4343a5baba1ada",
+  "audit_receipt_sha256": "5430eaa6b07fd5a110bb99d7d73182ccc61f7d27423f6ba6b900b43dde78e03e",
+  "audit": {
+    "checks": 116676,
+    "numeric_comparisons": 5311022,
+    "elapsed_seconds": 106.69933834392577,
+    "new_encoder_forwards": 0,
+    "new_VJP": 0
+  },
+  "result": [
+    {
+      "FN": 51,
+      "FP": 4,
+      "GT_supported_rescues": 0,
+      "arm": "official",
+      "new_FP": 0,
+      "non_GT_rescues": 0,
+      "rescued_FN": 0
+    },
+    {
+      "FN": 42,
+      "FP": 4,
+      "GT_supported_rescues": 6,
+      "arm": "raw_two_layer",
+      "new_FP": 0,
+      "non_GT_rescues": 3,
+      "rescued_FN": 9
+    },
+    {
+      "FN": 42,
+      "FP": 4,
+      "GT_supported_rescues": 6,
+      "arm": "raw_top2",
+      "new_FP": 0,
+      "non_GT_rescues": 3,
+      "rescued_FN": 9
+    },
+    {
+      "FN": 46,
+      "FP": 4,
+      "GT_supported_rescues": 5,
+      "arm": "location_full",
+      "new_FP": 0,
+      "non_GT_rescues": 0,
+      "rescued_FN": 5
+    },
+    {
+      "FN": 43,
+      "FP": 8,
+      "GT_supported_rescues": 7,
+      "arm": "location_top2",
+      "new_FP": 4,
+      "non_GT_rescues": 1,
+      "rescued_FN": 8
+    },
+    {
+      "FN": 48,
+      "FP": 7,
+      "GT_supported_rescues": 3,
+      "arm": "product_gradient",
+      "new_FP": 3,
+      "non_GT_rescues": 0,
+      "rescued_FN": 3
+    },
+    {
+      "FN": 44,
+      "FP": 11,
+      "GT_supported_rescues": 2,
+      "arm": "shifted_gradient",
+      "new_FP": 7,
+      "non_GT_rescues": 5,
+      "rescued_FN": 7
+    },
+    {
+      "FN": 43,
+      "FP": 5,
+      "GT_supported_rescues": 5,
+      "arm": "gradient_magnitude",
+      "new_FP": 1,
+      "non_GT_rescues": 3,
+      "rescued_FN": 8
+    },
+    {
+      "FN": 46,
+      "FP": 4,
+      "GT_supported_rescues": 5,
+      "arm": "location_old_threshold",
+      "new_FP": 0,
+      "non_GT_rescues": 0,
+      "rescued_FN": 5
+    }
+  ],
+  "paired_GT": {
+    "new": [
+      [
+        "capsules/Data/Images/Anomaly/008.JPG",
+        1
+      ],
+      [
+        "capsules/Data/Images/Anomaly/087.JPG",
+        1
+      ],
+      [
+        "cashew/Data/Images/Anomaly/010.JPG",
+        0
+      ]
+    ],
+    "lost": [
+      [
+        "capsules/Data/Images/Anomaly/038.JPG",
+        0
+      ],
+      [
+        "cashew/Data/Images/Anomaly/007.JPG",
+        1
+      ],
+      [
+        "cashew/Data/Images/Anomaly/007.JPG",
+        2
+      ],
+      [
+        "cashew/Data/Images/Anomaly/010.JPG",
+        1
+      ],
+      [
+        "cashew/Data/Images/Anomaly/059.JPG",
+        0
+      ],
+      [
+        "cashew/Data/Images/Anomaly/059.JPG",
+        2
+      ]
+    ],
+    "retained": []
+  },
+  "visual_reviews": [
+    {
+      "id": "capsules/Data/Images/Anomaly/008.JPG",
+      "seed": 1,
+      "label": 1,
+      "file": "acb805abac9e099f.jpg",
+      "sha256": "217b1b0672ed2c627ba02c140d30bcffd3380fdc5e37ff4a814d7dfe4328a552",
+      "review": "Candidate cell is in the same upper-middle capsule region as the small green GT overlay. Exact positive GT overlap is established by the array audit; the overlay is annotation, not a model contour. Defect subtype is not inferred.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/038.JPG",
+      "seed": 0,
+      "label": 1,
+      "file": "d0a6699a413e96b3.jpg",
+      "sha256": "a63045c73dbb623624e32f9b5d4458cf81cb1419d3951358d194dea21769a293",
+      "review": "The candidate retains a response at the upper-left capsule end near GT, but it falls below its calibrated threshold. This is an original GT-supported rescue lost by the candidate.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/087.JPG",
+      "seed": 1,
+      "label": 1,
+      "file": "1959fff5bc951895.jpg",
+      "sha256": "279ee3bb03fb1717912730fb62e0010c7bc35b6791e1d1fd531ef9336b7155a2",
+      "review": "Candidate cell is on the central capsule near the small bright mark and GT overlay. This is a newly detected source-seed relative to rawdual; annotation-assisted visual check, not blind recognition.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    },
+    {
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "seed": 1,
+      "label": 0,
+      "file": "fba213dad2363dda.jpg",
+      "sha256": "f4d24cbe698774039a2fe2c21e23b55c9e5f1f8b783b43fa2ff541b3188eeb9a",
+      "review": "The candidate highlight is at the right boundary of a vertical capsule in the lower-left group, rather than the earlier upper-background dark point. Normal-image false alarm; estimated-product sensitivity does not establish a defect.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    },
+    {
+      "id": "capsules/Data/Images/Normal/525.JPG",
+      "seed": 1,
+      "label": 0,
+      "file": "045f51c3a166e236.jpg",
+      "sha256": "b59e3d72a400ece8bbc1ee99d7a82e5593830987c67ae3cfecbd2502f8ee166f",
+      "review": "The candidate highlight lies on/near the surface boundary of a lower-left capsule. The normal image still receives a false alarm despite high product sensitivity.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    },
+    {
+      "id": "capsules/Data/Images/Normal/525.JPG",
+      "seed": 2,
+      "label": 0,
+      "file": "63e98f5e450973de.jpg",
+      "sha256": "9147b0ce2d71b80e9ef57fa4ed9c0027295c023f9928451f56f504969e247350",
+      "review": "Same normal source and similar lower-left capsule surface/boundary highlight as seed1; a repeated source, not a second independent image.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/010.JPG",
+      "seed": 0,
+      "label": 1,
+      "file": "b57fa52a248fdae1.jpg",
+      "sha256": "d38b51d53d0a8ee51b25419734b6252713da2b792b53e4e4a394d433fa54653a",
+      "review": "Candidate response is near the central inner indentation/GT-marked small low-contrast area. Exact positive overlap is supported by audited arrays; no claim of full defect coverage.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/064.JPG",
+      "seed": 0,
+      "label": 1,
+      "file": "201b93c89b205178.jpg",
+      "sha256": "83f4167a8a21def97b3f20c8e3f7d6f65bce49ceb3dd56427f2ea32452001e1b",
+      "review": "The raw hotspot is the small bright speck at the far-left background edge. Candidate weighting suppresses this background response below its own threshold, while GT-marked points on the cashew remain undetected. Suppressing a wrong rescue is not detecting the actual defect.",
+      "evidence": "AI direct view of saved card; not human annotation"
+    }
+  ],
+  "posthoc_summary_check": {
+    "groups": 18,
+    "all_counts_unique_source_counts_and_alpha_sham_quantiles_from_CSV_exact": true,
+    "independent_GT_reprojection": false,
+    "independent_samples": false
+  },
+  "conclusion": "The fixed product-gradient ratio fails both the no-new-FP and additional-GT-rescue gate. It suppresses known background responses but leaves product-surface normal hotspots and loses six existing GT-supported rescues while adding three different ones.",
+  "interpretive_limits": [
+    "This does not prove the original features or all gradient-based methods inseparable; it rejects the tested top2 sensitivity ratio and calibration recipe on this historically exposed two-class development cohort.",
+    "High normal and GT alpha within estimated support are descriptive repeated-token/seed observations, not an independent statistical separation test or causal proof.",
+    "Qualification passes validate local finite differences on four fixed normal sources; main saved absolute gradient mass is not independently redifferentiated.",
+    "Estimated RGB support is not semantic object ground truth; green GT annotation and model heatmaps were kept conceptually separate.",
+    "GT-supported means at least one above-threshold cell has positive projected GT overlap, not necessarily precise localization of all defect pixels.",
+    "All four location_top2 new normal false alarms occur in capsules seed0, where threshold falls from 0.25506018798284336 to 0.15911764916087334; this comparison includes calibration-tail effects, not only a spatial selector."
+  ],
+  "input_sha256": {
+    "results/evaluation/per_image.csv": "e2a71b7be5ba1f337c511b86f81514c7400bb12292aabcd888993cdffc66add9",
+    "results/evaluation/cards/manifest.json": "ec517b9a4391f3ec6e69234eb4db8e3299c78e2db65c45198c79c27bf8fed6cf",
+    "results/evaluation/mechanism_diagnosis.json": "49ff7aa3d0e9946a4c923a4d47ad0180f3e78b0619a3e9a11138651982caadf9",
+    "results/evaluation/mechanism_tokens.csv": "786872877a53a1497c23295a8113bd12bab44da5682035a79a8c10cebaf297c4",
+    "results/evaluation/summary.json": "8009f8ecec3a855276c9e1bc5a8820d05b2be283b929e7222aa0b75f04963e92"
+  }
+}

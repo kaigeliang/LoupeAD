@@ -1,13 +1,20 @@
 # 当前状态与待办
 
-## AB-004：产品像素敏感性补检（数值资格修订后执行）
+## AB-004：产品像素敏感性补检（完成、固定配方停止）
 
-用户2026-11-03授权：“分析为什么正常热点区分不开，再想真正不同的新方法，先小规模验证，正常图一起评估”。本轮无需重复请示。
+用户2026-11-03授权分析正常热点、提出真正不同的新方法并小规模验证，正常图一起评估。本轮已完成，科学NO_GO；下一动作仅复核/人工决定，不重启搜索。
 
-- A实现与执行；B baseline_audit独立预审/复核，仅两Agent。新分支research/product-attributed-rescue，worktree project/product-attributed-rescue；依赖未合并PR45固定df7bc8074bdbb3c6a854f680d9226fa11e67cf1e，旧证据保持。
-- 方法/控制/预算/门槛：[唯一入口](research/outputs/product_attributed_rescue_v1/README.md)及同目录protocol.json。168 cal/query原图、128历史开发query含64正常，3参考seed；K4 RGB估计支持，输入梯度补检，不新增图/训练/确认集。
-- 上限1280 forward/VJP操作、1小时、24GB；计划208forward+1012backward，原RMS方向资格2/8通过而停止（44操作保留）；一次L2单位方向数值修订由B通过，候选/阈值/5%门不变，累计1264≤1280；修订失败不再调尺度。
-- A技术APPROVED，B预审PASS_PRELAUNCH（pre_review.json）；任务push/实验由本次用户指令覆盖，dev/main合并仍PENDING，本轮不合并。
+| 项目 | 当前状态 |
+|---|---|
+| A / B | A设计/实现/执行并AI目视19卡；B独立预审、全量数值审计及关键卡复核 |
+| 分支 / 依赖 | research/product-attributed-rescue，project/product-attributed-rescue；依赖未合并PR45 df7bc80；[PR46](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/46)待审、未合并 |
+| 冻结 / 修订 | 原75fc9a8的RMS方向资格STOP保留；57a27d8仅将数值差分方向改单位L2，检测公式/阈值不变；B预审通过，修订资格8/8通过 |
+| 范围 / 成本 | K4 RGB支持、raw top2输入梯度；128历史开发query含64正常＋40cal×3ref；累计248F+1016B=1264≤1280，零训练/新图/182余集访问 |
+| 结果 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：候选FN48/FP7/GT救回3；官方51/4，raw42/4/GT6，简单full位置46/4/GT5；候选新增3GT、丢原6GT、去3背景救回、新增3正常FP |
+| 机制 | 正常产品热点也高梯度归因；真正边界缺陷可能落在F外；top2截断改变cal尾阈值。不能由这轮失败推出特征原则上不可分 |
+| 验证 | CPU250pass7skip+7行为、独立auditor37自测；B116676项/5311022数值核验、2016全bank NN、统计差0；运行GPU已释放 |
+| 交付入口 | [完整结果、逐图归因、原失败与复现](research/outputs/product_attributed_rescue_v1/README.md)；大梯度数组远端保留 |
+| 审批 / 下一步 | A技术APPROVED、科学NO_GO；本次用户指令覆盖小试与任务push。停止本配方不调参/扩确认；dev/main合并仍须单独人工决定 |
 
 ## AB-003：双层共享正常组合解释小试（完成、固定配方停止）
 
