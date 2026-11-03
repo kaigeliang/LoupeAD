@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 跨分支结果与门槛回顾审核 | 127个结果/准备目录、94阶段解释；保留工程收益、机制线索与真实伤害，区分INVALID/NOT_RUN；不是127次实验或新确认 | [全量台账与结论](results_audit_v1/README.md) |
 | 按需多尺度复检 | TRADEOFF_STOP：固定分支有oracle机会，候选未优于简单路由且误报/类别保护失败；序列化恢复与独立复算PASS | [本轮协议与结果](selective_reinspection_v1/README.md) |
 | DINO patch投影盲区补偿 | COMPLETE / SCREEN_CRITERIA_NOT_MET：零空间204维数学通过；271新前向后TTA＋null AUROC 90.22% vs 92.36%，总错误未减少；停止固定方案 | [核查入口](patch_nullspace_audit_v1/README.md) |
 | 匹配参考源色度残差 | 6/19门槛失败；参考源中心与全局中心288决策一致、网格AP略低 | [结果入口](anchor_chroma_residual_v1/README.md) |
