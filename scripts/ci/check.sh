@@ -12,6 +12,7 @@ python -m pytest -q -p no:cacheprovider scripts/research/test_analyze_pixel_supp
 # Isolate the no-Torch boundary suite from optional GPU-test imports.
 python -m pytest -q -p no:cacheprovider scripts/research/test_export_context_normal_features.py
 python -m pytest -q -p no:cacheprovider tests/test_defect_identifiability.py tests/test_m2ad_metadata.py
+python -m pytest -q -p no:cacheprovider tests/test_photometric_contamination.py
 python scripts/research/validate_course_review.py
 python scripts/research/analyze_rank_errors.py --self-test
 python scripts/research/audit_rank_errors.py --self-test
