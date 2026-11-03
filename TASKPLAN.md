@@ -8,7 +8,7 @@
 |---|---|
 | 目标 / 非目标 | 建立A技术审批、B执行/复核、用户关键审批与可直接复制的B提示词；不改方法、不运行新实验、不搬迁/改写证据、不配置GitHub强制门禁 |
 | A / B | A实现规则与入口，维护当前任务卡；B只读审查A的规则、权限冲突和接手路线，给出PASS或CHANGES_REQUESTED；B不替A写公共文档 |
-| base与分支 | `origin/dev`核对为`d2e45b0d6a3f134485abb6eb0478766e2cfa5a96`；A分支`docs/ab-human-workflow`，worktree `project/ab-agent-workflow`；B先核A交接的最新head，只读不必建分支，需改动时另开worktree |
+| base与分支 | `origin/dev`核对为`d2e45b0d6a3f134485abb6eb0478766e2cfa5a96`；A分支`docs/ab-human-workflow` / [PR #43](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/43)，worktree `project/ab-agent-workflow`；B先核A交接的最新head，只读不必建分支，需改动时另开worktree |
 | A可写范围 | `AGENTS.md`、`TASKPLAN.md`、`README.md`、`docs/{TEAM_WORKFLOW,AGENT_B_PROMPT,README,DECISIONS}.md`；其余只读 |
 | B具体交付 | 检查角色与作者/复核分离、技术/人工授权区分、已授权不重复问、文件归属与旧依赖处理；交付问题位置、严重性、依据、建议及PASS/CHANGES_REQUESTED，不生成重复审批文档 |
 | 预算 / 停止 | 本地文档/只读检查、必要CPU资料验证，0模型forward、0训练、0新GT读取、无新GPU任务；给出复核交接即停止，不自动重审全部实验 |
@@ -17,7 +17,7 @@
 | A技术决定 | `APPROVED`：B可开展上述只读复核；A自己的规则改动是SELF_CHECK，独立复核须等待B，不自称双Agent验收完成 |
 | A本地验证 | `git diff --check`、95处修改文档链接核验、`validate_course_review.py`均PASS；后者核验27个来源hash、46份归档与29项空间CPU检查。此独立worktree缺少可选未跟踪报告/代码缓存，不声称检查了那些文件；模型forward=0，未动受保护文件 |
 | B交付状态 | `NOT_STARTED`：提示词已备，等待用户交给B；没有虚构已运行的B会话 |
-| 当前人工门槛 | `H-AB-001 / PENDING`：规则PR的具体head经B复核和必要检查后，由用户批准合入dev；新模式本身已由用户要求，不重复请求选择模式 |
+| 当前人工门槛 | `H-AB-001 / PENDING`：[规则PR #43](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/43)的具体head经B复核和必要检查后，由用户批准合入dev；新模式本身已由用户要求，不重复请求选择模式 |
 | 下一动作 | A交付具体PR/head、B提示词与人工清单；B只读复核；A汇总后执行用户覆盖该版本的合并决定 |
 
 当前科学证据交接只读锚点：双层补检在`research/two-layer-disjoint-validation`的`09de83a7df8135600dac252bce1f68c69c261c3b`，[PR #42](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/42)依赖#41，尚未合入本base。结果入口为该commit的`research/outputs/two_layer_disjoint_v1/README.md`；182历史暴露余集，FN102→94、FP7→7，7次GT格支持、1次背景峰/边界非GT救回。不要因当前dev未包含这些结果而重跑，也不将规则PR与研究PR捆绑审批。A/B未来任务均须另写具体任务卡。
