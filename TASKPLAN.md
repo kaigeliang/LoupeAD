@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+2026-11-02：Δ-Memory设置九臂小试COMPLETE_VERIFIED / SMALL_POINT_GAIN_UNCONFIRMED。冻结558276f，仍在`research/delta-memory` / [PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)（依赖#36，未合并）。严格K参考方差平衡+晚融合AUROC96.3216%，原版96.2728%，仅+0.0488pp；正常FP同为4/192，FN47→46（救3、丢2）。五项99%区间均跨零；同设定Q96.3379%、双层平均96.8913%，原始双层平均97.1191%。28,944预测/21,148指标检查PASS，216像素敏感度检查无flag；CPU-only751秒、零新encoder。旧版96份受保护文件保持，结束本轮固定矩阵，不追加测试驱动调参。唯一入口：[设置小试结果与复现](research/outputs/delta_memory_settings_v1/README.md)。
+
+2026-11-02：Δ-Memory五臂小试COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED，固定配方不晋级。独立分支`research/delta-memory`，[PR #37](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/37)依赖#36、未合并；科学冻结`870421a`。Δ融合Image AUROC96.27%，官方96.18%，独立平均97.12%，Q对照96.13%；四个调整后区间均跨零。正常FP同官方4/192，FN51→47；对独立平均少11FP但多16FN。零新encoder/训练，4032token匹配和7325统计检查通过；纯Δ对照1项像素AP数值flag保留披露。唯一入口：[结果、边界与复现](research/outputs/delta_memory_pilot_v1/README.md)。不扫参、不扩矩阵，旧BNM停止结论保持。
+
 2026-11-02：BNM及四强对照小试已完成并独立核验，COMPLETE_VERIFIED / NO_GAIN_ESTABLISHED；当前固定配方不晋级。独立分支 `research/bnm-pilot`，[PR #36](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/36)待集成；冻结实现e0d1c6a、来源名单9dd1c55。两类K4、三组参考、128测试原图＋40正常demo校准；364前向、504官方重放零误差，匹配/指标独立核验PASS，GPU已释放。BNM Image AUROC95.30%，官方96.18%，独立平均97.12%；正常图已纳入评价，保留全部得失。唯一入口：[BNM小试](research/outputs/bnm_pilot_v1/README.md)。不调参、不扩矩阵；旧停止实验不重启。
 
 用户追问后的来源核验与事后诊断已完成：官方96.18%确为本轮受控实现结果，非论文总表。零新增encoder；全排序对和384条保存地图显示capsules主要损于中层max，cashew主要损于共同token约束造成的跨图排序；空间诊断不支持把cashew统一解释为“转离缺陷”。新脚本/回执接入同一[BNM入口](research/outputs/bnm_pilot_v1/README.md#用户追问后的事后诊断官方来源与排序损失)，原停止结论及封存产物保持。
