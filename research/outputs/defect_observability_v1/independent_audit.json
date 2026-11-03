@@ -1,0 +1,322 @@
+{
+  "all36_saved_matrices_and_ranks_verified": true,
+  "audit_script_retention": "One-off script outside repository; removed after audit. Method and all aggregate checks retained here.",
+  "audit_script_sha256": "eee661fea9b76f5c02a68d68037b6b5d0707fa84e52ea8516f08b06a788f201d",
+  "checks_by_group": {
+    "analytic_full_nuisance": 24,
+    "identity": 1,
+    "information_eigenvalues": 36,
+    "information_matrix": 36,
+    "metadata_complete_stack": 998,
+    "metadata_counts": 5,
+    "metadata_hash": 8,
+    "metadata_limits": 1,
+    "metadata_row_identity": 119760,
+    "nuisance_gram_eigenvalues": 36,
+    "provenance": 9,
+    "ps_schur_matrix": 36,
+    "rank": 252,
+    "saved_pass_flags": 36,
+    "summary": 3,
+    "summary_error": 2
+  },
+  "created_at_utc": "2026-10-29T09:16:43.008940+00:00",
+  "failure_notes": [
+    "Initial metadata parser assumed numeric-only specimen directories and failed before writing a receipt on Bird/NG/scratch_1_000/A000_I01.png. Fixed before the frozen commit; recorded in conversation tool transcript only, no standalone initial log. This audit checks final frozen source and receipt, not the unavailable original runtime file."
+  ],
+  "failures": [],
+  "frozen_commit": "6ba25a387eb13f64b595fcb4746dde0edb13a8dc",
+  "inputs": {
+    "research/outputs/defect_observability_v1/data_audit.json": "5496506eb9032109a13f75e5d84db100a1267788df4b43b6f8aa66dcee633336",
+    "research/outputs/defect_observability_v1/run/cases.csv": "16dc4dbb54f5e8148b4f20b080751647c752a847855ec7c38958d003e4af4e95",
+    "research/outputs/defect_observability_v1/run/cases.json": "7c8d2ebcbf93c774e620a3d5fae10560278a57d42b7ad7addb22897922be6161",
+    "research/outputs/defect_observability_v1/run/protocol.json": "6182195d8e6ced400b15c81048894c6a8e83115be806540420b1a7933ccf9e5c",
+    "research/outputs/defect_observability_v1/run/provenance.json": "1e80945ba6e1fcc204a0cd82bf66533b1c92302f4764ddd1643d6d06598107fd",
+    "research/outputs/defect_observability_v1/run/summary.json": "6a416e0e4e9f2df9c80784e0271c68f9332672524f68311cf1b7470e35205b1b"
+  },
+  "likelihood_assumption": "Fisher interpretation requires local additive Gaussian noise with fixed parameter-independent supplied covariance C. Without this likelihood assumption the checked matrix is GLS curvature. Context-calibration covariance is supplied, not estimated or validated.",
+  "limitations": [
+    "Same-AI separate implementation is not independent human scientific review or independent data collection.",
+    "Producer joint-design rank uses an unwhitened finite-threshold matrix while nuisance rank uses whitening. Agreement was independently verified only on these fixed36 variants, not extrapolated to arbitrary ill-conditioned covariance or near-singular designs.",
+    "Audit validates saved structural matrix/rank outputs and finite-difference summary aggregation; it does not independently rerun the108 finite-difference calculations.",
+    "Numerical equivalence verifies the stated local model, not universal real-defect observability, detection benefits, novelty of a modified criterion, or physical light visibility.",
+    "Metadata checks use cached source bytes; no fresh remote revalidation, physical specimen verification, image archive verification, or numerical calibration verification."
+  ],
+  "maximum_absolute_errors": {
+    "information_eigenvalues": 4.156117088965837e-12,
+    "information_matrix": 3.069544618483633e-12,
+    "nuisance_gram_eigenvalues": 9.094947017729282e-12,
+    "ps_schur_matrix": 1.8189894035458565e-12,
+    "summary_error": 0.0
+  },
+  "method": {
+    "coordinates": "Deterministic tangent basis reconstructed solely to compare saved matrix entries; GLS derivation is independent.",
+    "information": "Independent direct GLS weighted normal equations: B^T C^-1 B - (A^T C^-1 B)^T solve(A^T C^-1 A, A^T C^-1 B) for calibrated cases. For free per-light gain/offset, prove nuisance spans all observations and use exact zero2x2 information. No producer imports, projector construction, Cartesian PS Fisher transform or producer pseudoinverse.",
+    "metadata": "Cached pinned API/tree/ZIP and expanded JSON digests checked; logical identities, category counts, all998 complete stacks and11976 light groups independently enumerated. image_anomaly/detectable values not inspected; no image/mask bytes accessed.",
+    "ranks": "Complete-pivot Gaussian elimination on nuisance and joint designs. Both original and Cholesky-whitened designs checked on all36 fixed variants; shape rank = joint rank - nuisance rank."
+  },
+  "producer_imported": false,
+  "rank_results": [
+    {
+      "case_id": "regular2",
+      "mode": "context_calibrated",
+      "nuisance_rank": 1,
+      "shape_rank": 1,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular2",
+      "mode": "context_calibrated",
+      "nuisance_rank": 2,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular2",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 2,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular2",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 2,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular2",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 2,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular2",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 2,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular3",
+      "mode": "context_calibrated",
+      "nuisance_rank": 1,
+      "shape_rank": 2,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular3",
+      "mode": "context_calibrated",
+      "nuisance_rank": 2,
+      "shape_rank": 1,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular3",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular3",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular3",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular3",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular4",
+      "mode": "context_calibrated",
+      "nuisance_rank": 1,
+      "shape_rank": 2,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular4",
+      "mode": "context_calibrated",
+      "nuisance_rank": 2,
+      "shape_rank": 2,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular4",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular4",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "regular4",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "regular4",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "degenerate3",
+      "mode": "context_calibrated",
+      "nuisance_rank": 1,
+      "shape_rank": 1,
+      "shared_offset": false
+    },
+    {
+      "case_id": "degenerate3",
+      "mode": "context_calibrated",
+      "nuisance_rank": 2,
+      "shape_rank": 1,
+      "shared_offset": true
+    },
+    {
+      "case_id": "degenerate3",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "degenerate3",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "degenerate3",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "degenerate3",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "tilted3",
+      "mode": "context_calibrated",
+      "nuisance_rank": 1,
+      "shape_rank": 2,
+      "shared_offset": false
+    },
+    {
+      "case_id": "tilted3",
+      "mode": "context_calibrated",
+      "nuisance_rank": 2,
+      "shape_rank": 1,
+      "shared_offset": true
+    },
+    {
+      "case_id": "tilted3",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "tilted3",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "tilted3",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "tilted3",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 3,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "tilted4",
+      "mode": "context_calibrated",
+      "nuisance_rank": 1,
+      "shape_rank": 2,
+      "shared_offset": false
+    },
+    {
+      "case_id": "tilted4",
+      "mode": "context_calibrated",
+      "nuisance_rank": 2,
+      "shape_rank": 2,
+      "shared_offset": true
+    },
+    {
+      "case_id": "tilted4",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "tilted4",
+      "mode": "full_per_light_gain",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": true
+    },
+    {
+      "case_id": "tilted4",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": false
+    },
+    {
+      "case_id": "tilted4",
+      "mode": "full_per_light_offset",
+      "nuisance_rank": 4,
+      "shape_rank": 0,
+      "shared_offset": true
+    }
+  ],
+  "reviewer_kind": "INDEPENDENT_IMPLEMENTATION_BY_SEPARATE_AI_AGENT_NOT_HUMAN_REVIEW",
+  "status": "PASS",
+  "tolerances": {
+    "matrix_atol": 1e-08,
+    "matrix_rtol": 1e-09,
+    "rank_pivot_atol": 1e-12,
+    "rank_pivot_rtol_times_spectral_norm": 1e-10
+  },
+  "total_checks": 121243
+}
