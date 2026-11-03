@@ -70,3 +70,6 @@ research/outputs/defect_type_diagnosis_v1/*.csv -text whitespace=cr-at-eol
 research/outputs/photometric_contamination_v1/run/metrics.csv -text whitespace=cr-at-eol
 # Retain pytest's original failure formatting as evidence, including line tails.
 research/outputs/photometric_contamination_v1/validation/initial_environment_ci.log -text whitespace=-blank-at-eol
+
+# Preserve original failure/success logs bound by the PR integration receipt.
+research/archive/pr_merge_20261103/*.log -text whitespace=-blank-at-eol,-blank-at-eof
