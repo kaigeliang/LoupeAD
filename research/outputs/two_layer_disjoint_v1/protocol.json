@@ -1,0 +1,61 @@
+{
+  "status": "FROZEN",
+  "name": "Frozen raw two-layer rescue on pilot-disjoint VisA remainder",
+  "scope": "COHORT_DISJOINT_HISTORICALLY_EXPOSED_VALIDATION; all182 remaining official-test sources, not pristine confirmation",
+  "classes": [
+    "capsules",
+    "cashew"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_run": "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102",
+  "parent_sha256": {
+    "protocol.json": "b8a9952ef1d55e2a6442d60e78936771c9d1c1c2f1e3c3a2ee3554514acfe7ad",
+    "cohort.json": "3ad6883fafed5e5cd44b7c68dd4eda85019f275e489dbf35e6ea6fdd40238927",
+    "prediction_seal.json": "ba8915f9878895ddbf2cf42d4beaa149db99107edd47b59d3961ebbe31fbb112",
+    "predictions/manifest.json": "15a820b75ae9738f427a8d4a61ad77ef8423a5fdcdac6df0a765dca9a76cae63",
+    "feature_manifest.json": "c93c0641bcad81f2a6308a93da28f5ccc93484669fc0780d82b0a0683239740d",
+    "bank_manifest.json": "b1ec1458503b4fed6a288e8689776172a3e50c78f68fcd50f5f4ce2289a3c55a"
+  },
+  "threshold_path": "/data/disk1/home/kgliang033/runs/closed_peak_rescue_v1_20261103/results/evaluation/thresholds.json",
+  "threshold_sha256": "4e421d683d7aa06ed197c46e067e21799294e264048a808d53242cd0c9712ad0",
+  "script_sha256": "beeba85a125149c5ab6e7791a70521ec370f08b55467282c81910108d5610052",
+  "evaluator_sha256": "c628d0eebda27dda6c0e9a5955de24dade5f2ffdb5ccf7e0d52f39b67e07cbff",
+  "exposure_review_sha256": "8f23cf43c7ab81d305d5c5ca0fca8420d2046aa8609910cf6edcd36e5cbaa6db",
+  "expected_counts": {
+    "capsules/normal": 28,
+    "capsules/anomaly": 68,
+    "cashew/normal": 18,
+    "cashew/anomaly": 68
+  },
+  "user_choice": "Explicitly selected pilot-disjoint remainder with historical exposure disclosed on 2026-11-03",
+  "selection": "All official test entries in two classes minus all old168 cal/query IDs; no performance-based selection, exact content overlap forbidden",
+  "arms": [
+    "official",
+    "raw_two_layer_rescue"
+  ],
+  "formula": "official original full-grid top1%; rescue=max sqrt(D*max(2*independent_mean-D,0)); original official_alarm OR rescue_score>original raw_two_layer max20 threshold",
+  "rounding": "Preserve old FP32 (dd+dm)*0.5 then store FP64 and reconstruct middle as2mean-deep; no new direct-mid formula",
+  "calibration": "No new fit/cal images, refit or thresholds. Original six numeric q95/max20 values reused byte-bound. K4 original reference banks reused",
+  "backbone": "dinov2_vits14 frozen exact parent weights/assets; normalized layers[5,11], short-edge448, original prepare_image and PCA keep seed0",
+  "forward_cap": 190,
+  "planned_forwards": 186,
+  "gpu_seconds": 1800,
+  "gpu_bytes": 8589934592,
+  "GPU_UUID": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "parity_tolerance": 2e-05,
+  "parity": "First two original cal IDs sorted per class, fresh features/map vs parent, no alarm changes allowed; fouranchors excluded from evaluation",
+  "primary_metric": "new_FP=0 and rescued_FN>0 across546 paired judgments, plus no lost TP (OR structural property)",
+  "harm_metrics_and_epsilon": "Zero addedFP overall and perclass/seed; original dense pixel maps unchanged; disclose actual rescue location",
+  "unit": "182 unique sources with all3 reference seeds kept together, 136anomaly/46normal; no repeatseed independence claim",
+  "uncertainty": "2000 paired original-ID stratified class/label bootstrap seed20261103, descriptive conditional on fixedcal/references; zero empirical FP bootstrap not population guarantee",
+  "background_rule": "After sealed predictions, evaluate ALL cells with rescue>tau. GT-grid-supported if any firing cell overlaps native GT area projection; otherwise require RGB visual review of all firing cells to classify background-only/object-nonGT/mixed/ambiguous. Argmax outsideGT alone never implies background-only. Report native-center-in-GT and maxGT-overlap rescue score too. No semantic object mask is assumed from PCA keep.",
+  "geometry": "GT native binary>0, INTER_AREA to official display grid (not ViT receptive field); dense officialmap unmodified; visualization no fit",
+  "decision": "If any newFP or no rescue: FAIL_NO_GO. If binarypass but nonGT/background rescues present: report separated evidence, never claim all rescued defects localized. Historically exposed result never promoted to pristine confirmation. No sweep/cohort edits after results.",
+  "output_root": "/data/disk1/home/kgliang033/runs/two_layer_disjoint_v1_20261103/results",
+  "training_updates": 0,
+  "audit_NN_contract": "Per class concatenate sorted new-query kept tokens, take32 linspace positions; same tokens across3seeds; FP64 full-bank each layer, tolerance2e-5. No GT/score-based audit sampling."
+}

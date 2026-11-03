@@ -1,5 +1,7 @@
 # 当前状态与待办
 
+2026-11-03：简单双层补检互斥余集验证COMPLETE_VERIFIED / PASS_BINARY_COUNTS_ONLY。182历史已暴露图（136异常/46正常）×3参考、原K4/阈值不变；官方FN102/FP7→补检FN94/FP7，8次救回涉及6图，全部cashew。7次/5图有GT格支持；044/s0为背景峰/边界混合格且无GT支持，单列。186forward、1309秒；33,397独立检查与8/8变化图AI目视完成；审计面积容差实现问题已修正，首轮失败完整保留、科学输出不改。独立`research/two-layer-disjoint-validation` / [PR #42](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/42)依赖#41，已推送未合并；[唯一入口](research/outputs/two_layer_disjoint_v1/README.md)。保留简单候选/对照，不称未见confirmation或原创方法已成立，本轮不追加调参。
+
 2026-11-03：用户授权针对局部缺陷/正常热点问题做新方法小试。独立`research/closed-peak-rescue` / [PR #41](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/41)依赖#40、已推送未合并，C2PR双层闭合峰＋normal-max20补检，原官方报警与像素图保留；128历史开发图×3参考、cal20，零新forward/NN。冻结6dc8895；实际C2PR FN43/FP7对官方51/4，新增3正常FP，NO_GO_FIXED_RECIPE。原始双层简单对照FN42/FP4，但3次救回由非GT背景峰支持；仅development线索。121,403项独立检查通过、数值差0；[唯一入口](research/outputs/closed_peak_rescue_v1/README.md)。
 
 2026-11-03：已有失败逐图分析COMPLETE_VERIFIED：128 query（64正常/64异常）×3参考＋40cal正常＋24参考原图；官方51次FN对应22张、4次FP对应2张。56,199项独立检查通过，AI目视覆盖完整，零新encoder/训练/NN。问题锁定局部缺陷与正常热点混淆及报警读出，尚无新方法有效性主张。独立`research/per-image-failure-audit`继承#39；结果commit `ff82835`，先前两次HTTP408后本轮已补推并核对远端`a79584e`；[PR #40](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/40)依赖#39、未合并；[唯一结果入口](research/outputs/per_image_failure_v1/README.md)。
