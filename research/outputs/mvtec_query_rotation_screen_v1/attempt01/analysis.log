@@ -1,0 +1,71 @@
+{
+  "status": "SCREEN_QUALIFIED_FOR_FURTHER_STUDY",
+  "class_deltas": {
+    "cable": {
+      "auroc": -0.006944444444444309,
+      "ap": -0.006642431642431723,
+      "fp": 0.0,
+      "fn": -0.3333333333333335
+    },
+    "metal_nut": {
+      "auroc": 0.0,
+      "ap": 0.0,
+      "fp": 0.0,
+      "fn": -1.0
+    },
+    "tile": {
+      "auroc": 0.009259259259259411,
+      "ap": 0.008241758241758323,
+      "fp": 0.0,
+      "fn": 0.0
+    },
+    "zipper": {
+      "auroc": 0.011574074074074181,
+      "ap": 0.0064446718858484076,
+      "fp": 0.33333333333333326,
+      "fn": -0.6666666666666667
+    }
+  },
+  "paired_transitions_per_class": {
+    "cable": {
+      "rescued_fn": 0.6666666666666666,
+      "lost_tp": 0.3333333333333333,
+      "new_fp": 0.0,
+      "removed_fp": 0.0
+    },
+    "metal_nut": {
+      "rescued_fn": 1.0,
+      "lost_tp": 0.0,
+      "new_fp": 0.0,
+      "removed_fp": 0.0
+    },
+    "tile": {
+      "rescued_fn": 0.0,
+      "lost_tp": 0.0,
+      "new_fp": 0.0,
+      "removed_fp": 0.0
+    },
+    "zipper": {
+      "rescued_fn": 0.6666666666666666,
+      "lost_tp": 0.0,
+      "new_fp": 0.6666666666666666,
+      "removed_fp": 0.3333333333333333
+    }
+  },
+  "mean_fp_per_48": {
+    "single": 1.0,
+    "score_mean": 1.3333333333333333,
+    "aligned_mean": 1.3333333333333333
+  },
+  "mean_fn_per_48": {
+    "single": 7.0,
+    "score_mean": 5.0,
+    "aligned_mean": 5.333333333333333
+  },
+  "macro_auroc": {
+    "single": 0.9739583333333334,
+    "score_mean": 0.9774305555555555,
+    "aligned_mean": 0.9774305555555555
+  },
+  "scope": "MVTec historical-exposure development only; four classes selected by fixed metadata hash, 12 normals and 12 anomalies per class; 3 seeds reuse images. 20-normal max threshold. No pixel/localization evidence, independent confirmation, or significance claim."
+}

@@ -1,8 +1,10 @@
 # 当前状态与待办
 
-文档更新：2026-10-27。本轮按用户修订的共享效率标准完成MVTec补测与基线收尾；原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
+文档更新：2026-10-28。本轮按用户修订的共享效率标准完成MVTec补测与基线收尾；原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
+
+Luna 滚动研究Goal（2026-10-27）：Goal目标是持续自主探索并验证报告范围内的异常检测/定位改进方向，完成强基线、必要负控制、完整模块消融、多seed及有资格的确认验证；单一候选诊断只是筛查阶段。每轮保留少量机制不同、证据可追溯的候选，先冻结小预算、可解释的最小辨别实验；支持则扩展完整验收，失败/信息不足只停止该候选，归档后提出下一条有依据路线。队列耗尽时从现有失败及原论文/官方实现继续构造候选，不做开放式文献盘点、无信息调参或简单恢复已停止路线。全部搜索样本登记为development；不得反复查看确认数据或降低门槛。只有所有预设研究闭环达到验收才可结束Goal；短期阻塞、候选耗尽或单轮NO_GO不等于Goal完成。
 
 ## 当前工作
 
@@ -19,6 +21,10 @@
 | Capsules 新来源固定模型确认 / 本线程，独立复核 | COMPLETE / INCONCLUSIVE：16新来源、72固定状态，578新增/3978累计；跨算子−0.0105%，CI跨0；零重拟合 | [唯一入口](research/outputs/probe_confirmation_v1/README.md)；研究增量未确认，baseline替换未评估；不启动阶段B；18432预测及原始编辑独立复算通过，GPU已释放 |
 | 探针分组交叉拟合 / 本线程，独立复核 | COMPLETE：0新encoder；独立复算82944预测通过；主同算子+0.0808%、跨算子−0.5555%，仅探索线索 | [唯一入口](research/outputs/probe_refit_v1/README.md)；开发重分析，旧INCONCLUSIVE保留，baseline替换未评估 |
 | 局部探针跨算子预测 / 本线程，独立agent复核 | COMPLETE / INCONCLUSIVE：3400前向、96来源完成、GPU已释放；独立协议/数值/措辞复核通过，MAE改善点估计0.618%但CI跨0 | [唯一入口](research/outputs/probe_transfer_v1/README.md)；[PR #31](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/31)待合入dev；原INCONCLUSIVE保留；设置CPU审核发现fit来源敏感、同算子增益仍小，优先重设计拟合稳定性；baseline替换未评估，不自动GPU扩展 |
+| 既有结果与门槛审核 / 本线程，独立代理复核 | COMPLETE_RETROSPECTIVE_AUDIT：127目录/94阶段记录；六张历史class表7818行、15642项检查；零新模型/GPU | [唯一审核入口](research/outputs/results_audit_v1/README.md)：收益、机制、替换资格及INVALID/NOT_RUN分开；原STOP不改。分支 `research/results-audit`，独立解释/回放逻辑审核通过；[PR #30](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/30)已创建待审，不自动启动新实验或改报告 |
+| 按需多尺度复检 / 本线程，独立复核 | COMPLETE / TRADEOFF_STOP；原序列化故障已从保存数组恢复 | [唯一入口](research/outputs/selective_reinspection_v1/README.md)：25%固定复检有oracle机会，但候选clean Recall仅+0.44pp，bright/shift误报和单类保护失败；22130项独立审核PASS，CPU CI154 passed/7 skipped，服务器21文件hash一致；零新GPU，不晋级；[PR #29](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/29)已创建待审，未合并；分支 `research/selective-reinspection` |
+| Terra 盲区补偿核查 / 当前聊天 | COMPLETE / SCREEN_CRITERIA_NOT_MET：数学审计、223正常图诊断、271新前向全网格筛查及独立保存结果复算完成；TTA＋null AUROC 90.22% vs TTA 92.36%，总错误无改善，停止该固定方案 | 独立分支 `research/terra-nullspace-audit`；[Draft PR #28](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/28) 待复核；[唯一入口](research/outputs/patch_nullspace_audit_v1/README.md)，仅kliang-server；保留首次模型加载前失败与全部负结果，不调参/扩类 |
+| Luna 连续实验探索 / 独立任务 | ACTIVE：用户明确扩展为滚动研究目标，按候选级停止、Goal级持续；当前五臂 `rotref-minimal-v1.2` 旋转参考筛查已完成（600 forwards/164.86秒/96距离parity）；候选效果/机制未建立，不能据此结束广义Goal。v1.1及CPU-capacity失败均保留为阶段记录。此前 `PhotoMaxCal-v1` 保留 `STOPPED_PARITY_FAIL / CANDIDATE_EFFECT_NOT_EVALUATED`，该候选失败不关闭Goal。研究搜索仅属development，不因单轮NO_GO结束，不使用确认数据选择方案。 | 独立分支 `research/luna-experiment-loop`；[旋转首轮证据](research/outputs/rotref_minimal_v1/README.md)已归档；[第6层与第12层固定筛查](research/outputs/depth_screen_v1/README.md)完成并未达冻结晋级条件；独立算术复核通过，停止该固定候选；[参考 token PCA筛选与等容量随机对照](research/outputs/refmask_screen_v1/README.md)完成且未达冻结晋级条件，已复核并停止该固定候选；[K4参考文件分组与等容量打乱对照](research/outputs/source_consensus_screen_v1/README.md)完成且未达冻结晋级条件，独立算术复核通过；停止该固定候选。[固定K4基线工作点事后审计](research/outputs/source_consensus_screen_v1/README.md)显示跨seed持续漏检；[随机秩校准简单对照](research/outputs/randomized_calibration_screen_v1/README.md)完成且未达冻结筛查线，精确有理数审核通过；停止固定对照。[持续漏检网格事后检查](research/outputs/source_consensus_screen_v1/README.md)支持检查图内信号；[局部环形对比与打乱对照](research/outputs/local_contrast_screen_v1/README.md)完成且未达冻结筛查线，指标和144组异常网格独立复核通过；停止该固定候选。[同图非局部匹配及等候选数随机对照](research/outputs/selfmatch_screen_v1/README.md)完成且未达冻结筛查线，属于逐图transductive；算术及候选mask/融合不变量复核通过，停止该固定候选。[开发GT与非GT最近邻位置事后检查](research/outputs/rotref_minimal_v1/README.md)引出[位置约束与等候选数随机对照](research/outputs/spatial_reference_screen_v1/README.md)完成且未达冻结筛查线；两种全库与144组异常候选不变量复核通过，停止该固定候选。[CLS与均值全图描述符互补性](research/outputs/global_descriptor_screen_v1/README.md)完成图像级筛查且未达冻结条件，独立算术和门槛复核通过；停止固定候选。[特征邻域配对与局部均值、错配对照](research/outputs/neighborhood_pair_screen_v1/README.md)完成固定筛查且未达晋级条件，算术/门槛复核通过；停止固定候选。[LDKNN式参考密度与置换对照](research/outputs/reference_density_screen_v1/README.md)完成固定开发筛查且未达资格线，独立算术及门槛复核通过；停止固定候选。[输入亮度归一化正常像素探针](research/outputs/exposure_input_probe_v1/README.md)未通过冻结资格线，0模型前向并经独立算术复核，停止固定组合；非真实缺陷性能评价。[查询旋转对齐均值与分数均值对照](research/outputs/query_rotation_screen_v1/README.md)完成开发筛查且未达固定资格线；算术、门槛、top-k不变量复核通过，停止固定网格平均候选。[十轮已封存开发筛查配对错误审计](research/outputs/crossscreen_error_audit_v1/README.md)完成：共同基线的15张持续漏检中6张未被任何候选任何seed救回；事后并集的误报代价、选择偏差和条件bootstrap局限已记录，不改变原停止决定。[官方register骨干替换](research/outputs/register_backbone_screen_v1/README.md)固定开发筛查未达资格线，原基线mask/GT网格逐格及算术门槛复核通过；停止固定替换，不作register因果结论。[持续漏检配对图谱与历史确认资格核对](research/outputs/miss_atlas_diagnostic_v1/README.md)完成；2066预留ID全部在十二类历史test清单有解码哈希、462在V2推理test清单，不能宣称项目级独立确认。本分支仍不得用预留图作开发选择。用户另授权仅在kliang-server/kgliang033按需创建隔离环境并下载官方、许可允许的依赖/权重，优先复用现有环境，不修改共享系统、不绕过受限权重许可；研究取向依用户最新指令：找到有意义且稳定的小改进→理解为何有效→强简单对照和消融→验证适用边界与代价；允许基于已有框架的有依据小增量，新版本须保留旧停止结论、预注册主指标与允许代价，不以小涨分直接宣称CVPR成功。[独立normal-fit的多尺度scan读出](research/outputs/scan_readout_screen_v1/README.md)完成，固定scan减少误报但额外漏检，未达资格线；积分图复核及1056地图哈希通过。保留高成本四视图分数平均作为未来强对照而非独立成功。[合成特征噪声判别头](research/outputs/noise_head_screen_v1/README.md)首轮因cuBLAS确定性环境缺失在88次编码、0次更新后停止；合成算子验证配置可行但候选效果未评价，不自动重跑。[MVTec四视图分数均值](research/outputs/mvtec_query_rotation_screen_v1/README.md)在4个哈希选取且历史暴露类别的固定图像级筛查达后续研究线；平均FN−2/48、FP+0.33/48，条件区间含0、3处近邻索引不一致。需不改公式的更充分开发评价、定位和成本/视图消融及另行确认资格，不等于方法成功。此前误将末两层 attention 干预的 NO_GO 等同于中间层检索比较，现予纠正。停止只作用于候选；继续保留少量机制不同的依据充分候选，逐轮做最小可辨别筛查；有支持再冻结完整比较/消融/多seed/适当确认，没有则记负结果并继续找新机制。仅用 kliang-server/kgliang033；不改 main/dev、报告或 Overleaf。已有 [Draft PR #26](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/26) 后续同步本分支里程碑。 |
 | kliang-server 旧产物清理 / 本线程 | COMPLETE：原 CV 清理 208,923 文件 / 282.07 GiB；后续 AIAA4220 与 When to Step In 清理 101,697 文件 / 62.59 GiB；保留记录及归档核验通过 | [PR #24](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/24)清理记录归档；[原 CV 回执](research/archive/20261026-server-cleanup/receipt.json)、[另两项目回执](research/archive/20261026-server-cleanup/other_projects.json)。两轮记录均保存在服务器与 Mac；2026-10-26 最终可用空间快照 361.46 GiB（非当前测量）。旧权重/数组已退役，重算需重新取得或生成，历史结论不变 |
 | DINOv2/DINOv3真实小缺陷对照 / 本线程 | PARTIAL / V3_BLOCKED：V2对照完成；本线程已确认原申请被拒，未取得已授权V3权重，V3未运行 | [唯一入口](research/outputs/backbone_real_defects_v1/README.md)；[PR #23](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/23)仅归档V2对照和冻结准备代码。2026-10-27服务器811份V2产物哈希核验通过，无V3目录/回执。本轮未重新查询HF申请；无V2/V3配对指标或V3收益结论，合并不触发后续实验 |
 | 局部信息路径 / 本任务 | COMPLETE / ENGINEERING_PASS / LATE2_NO_GO；[PR #22](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/22)负结果归档；本轮保存向量复算通过，非人工科学验收 | [唯一入口](research/outputs/locality_intervention_v1/README.md)：392次前向已完成、GPU已释放；远处稳定性0/4组通过、局部合成保留10/10组通过；第二公式复算通过，停止当前候选，不扩参/训练 |
@@ -77,3 +83,73 @@ PR #9–#13及旧基线/裁块/文档任务的十个历史分支已于2026-10-24
 已完成实验及负结果只查[结果索引](research/outputs/README.md)，每轮一个首读入口。PR #1/#2 的合入依据见[审查记录](research/archive/pr12_merge_review.json)，#3 见[数据核验](research/course/visa12_v1/review_receipt.json)。
 
 PR #4/#5 的详细交接原文见[本次 Git 恢复记录](research/archive/20261023-doc-navigation/structure_recovery.json)中的 `TASKPLAN.md`；D050 原授权与最终检查点见[此前恢复记录](research/archive/20261023-doc-navigation/convergence_recovery.json)。历史授权不自动适用于新实验。
+
+2026-10-27 扩展里程碑：[MVTec 15类四视角评价](research/outputs/mvtec_rotation_expanded_v1/README.md)达到预注册开发门槛，宏召回 +0.02030、FPR −0.00744，三个种子均正；two-view召回增益接近，transistor下降0.08333，四视角需四次查询前向。小组件联合命中不等于定位图改进。已暴露MVTec并非独立确认；距离核对有2处索引差异。继续验证方法机制、强对照、成本与可用确认数据资格，Goal保持ACTIVE。
+
+2026-10-27 CPU事后审计：[四视角与两视角直接配对](research/outputs/mvtec_rotation_paired_audit_v1/README.md)显示宏召回差+0.00124、FPR差−0.00554，两个条件区间均跨0，三个seed仅一个召回差为正；transistor −0.20。确认数据候选MVTec AD 2的来源及官方定位评价边界已初核，资格及项目曝光仍待审，不作独立确认。未运行GPU，原开发门槛不变。
+
+2026-10-27 CPU方向对照：[封存分数的六种两视角组合](research/outputs/mvtec_direction_pair_audit_v1/README.md)完成事后诊断与原注册对照复核；非0°组合仍需原图编码生成PCA掩码，至少三次查询前向，且后选五组不能用于确认或选优。AD 2限于接入准备、有限目录名称检查不能证明未曝光，确认资格仍未完成。
+
+2026-10-27 新参考复现：[冻结的三组全新互不重叠参考](research/outputs/mvtec_rotation_newrefs_v1/README.md)完成；四视角宏召回差+0.00949，低于预设+0.01，DEVELOPMENT_GATE_NOT_MET，seed差−0.00513/+0.01862/+0.01498；两视角FPR相对单视角+0.01109。独立算术复核通过，距差校验2个索引不同，固定TTA不作稳定候选且不改过去结果。旋转TTA有直接先例，不构成新方法贡献；保留为强基线，继续新机制和合格确认数据资格工作。
+
+2026-10-27 判别头工程修订：[v2真实正常特征确定性复现及固定主筛查](research/outputs/noise_head_engineering_v2/README.md)完成；原v1失败保留，四头双次400步模型及Adam状态一致；主MLP FN 16.33→22.00/48、pcb1额外FN 4、网格AP差−0.03944，未达原冻结门槛。独立算术与哈希复核通过；停止固定版本，不改噪声/步数挽救，整体Goal继续。
+
+2026-10-27 噪声头机制诊断：[正常特征长度干预](research/outputs/noise_head_radial_diagnostic_v1/README.md)完成，原正常评分1536组逐一重建；主MLP平均logit变化Gaussian +5.729、长度匹配 +5.294、纯径向 −0.227，单纯长度上升不能解释该人工扰动响应，不证明真实缺陷机制。停止结论不变；GLASS已研究受约束特征空间合成，后续明确差异与负控制，不以简单硬噪声声称创新。
+
+2026-10-27 条件残差融合：[正常拟合的K4/噪声头关系与简单融合、错配对照](research/outputs/conditional_score_residual_v1/README.md)按事前固定16/16拆分执行；候选FP/FN=6.67/13.00，错配=5.33/13.00，直接均值=3.33/12.67，每48张，未达预设错配保护；5376个分数与96组指标独立复核，停止固定候选。仅图像开发筛查，不改变旧判定；继续寻找有直接先例差异且可验证的新机制。
+
+2026-10-27 反向覆盖筛查：[跨参考一致性筛选的反向覆盖](research/outputs/reference_coverage_screen_v1/README.md)以271编码完成；候选FP/FN=2.00/45.67，原K4为3.00/16.33（每48正常/异常），未过预设门槛；随机同容量FN=46.67。48参考筛选与672距离文件独立复核，固定候选停止。仅开发图像级、不作定位或新颖性结论；继续机制不同的新候选。
+
+2026-10-27 跨深度锚点筛查：[v1导入错误后的独立工程修订](research/outputs/cross_depth_anchor_engineering_v1_1/README.md)完成，候选FP/FN=3.00/22.67、L12原基线3.00/16.33，粗网格AP差−0.12966，不满足冻结条件；错配和联合匹配对照保留，候选停止。672图及864网格AP独立复算通过，无像素/小缺陷或独立确认结论；继续寻找机制不同的增量。
+
+2026-10-27 位置尾部有上限扣除：[MVTec 15类封存网格筛查](research/outputs/spatial_capped_normal_tail_v1/README.md)完成；候选相对同10正常阈值基线宏FPR −0.00719、召回+0.00911，但相对打乱位置FPR +0.00541（预设要求≤−0.002），SCREEN_CRITERIA_NOT_MET；同期相对打乱召回+0.01688，存在权衡。联合小组件差−0.00231且cap相对无上限无改善；5787网格独立复算通过。固定版本停止，数据已曝光且原定位图不变，不作独立确认或新颖结论。
+
+2026-10-27 相位合成复核与新开发数据接入：[等数量token对照](research/outputs/phase_equal_window_v1/README.md)按先前结果事后设计并事前冻结，三个seed均未达固定门槛，停止该固定候选；同一正常图不构成独立验证。CoinDefect制造缺陷数据仅用于未来开发；两次获取均因截断停止，没有完整MD5验证，部分文件及失败记录保留。[缺失尾部传输诊断](research/outputs/coindefect_tail_probe_v1/result.json)已成功，单次响应不能验证完整压缩包；新[有界续传](research/outputs/coindefect_resume_v1/README.md)已启动，只有完整下载通过发布者校验后才能执行预备的[中心目录元数据审计](research/outputs/coindefect_archive_inventory_v1/protocol.json)。确认数据不参与开发选择，整体Goal保持ACTIVE。
+
+2026-10-27 数据准备续进：新源[开发角色](research/outputs/coindefect_development_selection_v1/README.md)、[540图物化与完全重复门槛](research/outputs/coindefect_development_materialization_v1/README.md)和[四臂图像级强基线](research/outputs/coindefect_baseline_v1/README.md)均已冻结并通过合成数据测试，均未接触真实图像。必须依次取得完整发布者校验、无危险的元数据清单和重复审计通过回执才能执行基线；物理对象/近重复及确认资格仍待核。
+
+2026-10-27 预执行来源复核：原CoinDefect基线v1.0尚未运行，发现其预检未强制独立对应原ZIP与冻结角色；保留v1.0，新增[540成员独立审计](research/outputs/coindefect_materialization_audit_v1/README.md)和[强制审计的基线v1.1](research/outputs/coindefect_baseline_v1_1/README.md)。合成端到端测试通过，真实数据仍未读取；有完整校验且审计通过后才可运行v1.1。
+
+2026-10-27 主线继续：按用户最新直接指令，CoinDefect有界续传仅作后台支线，不作为现有数据筛查前置。已冻结并在kliang-server/kgliang033启动[锚点条件四方向局部残差筛查](research/outputs/anchor_edge_screen_v1/README.md)：沿用中心1NN锚点、候选四方向差分、参考邻域错配/单独残差/局部均值/四视角对照，固定600前向、无训练、3 seed及误报漏报与粗网格AP门槛；预检通过。远端 `/data/disk1/home/kgliang033/runs/luna_anchor_edge_screen_v1_20261027`，外层PID 1198173，日志 `logs/attempt01.log`。PID为启动时刻快照，实际状态以后续核验为准。PNI/N-pad已研究邻域信息，本候选新颖性待核；失败仅停止固定候选，Goal持续。
+
+2026-10-27 锚点方向残差结果：600前向完成，候选FP/FN 2.67/18.67 对K4的3.00/16.33，粗网格AP 0.54591 对0.58177，未达固定门槛；672基线精确重放、36数值核验和独立算术/图公式审核通过。停止固定版本。用户要求的旋转×亮度组合作为下一固定开发候选，先只用正常图做幅度与饱和检查；简单TTA作为基线不宣称创新。CoinDefect续传因临时DNS失败停于207/565，失败回执保留，主线不等待。
+
+2026-10-27 用户指定组合TTA：线性亮度增益±5%与±10%在正常图新增饱和门槛未通过，原结果保留；单一gamma 0.9/1/1.1在相同正常图门槛通过，gamma同时改变亮度与对比，非物理调整照明方向。已冻结并启动[四臂比较](research/outputs/rotation_gamma_tta_v1/README.md)：原图、四旋转、三gamma、4×3组合，共用12视图；224开发/校准图×12加376参考，3064前向，按各臂相同32正常图分别校准，报告成对图像AUROC/AP与FP/FN和成本，不宣称定位或新颖性。kliang-server隔离目录 `/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027`，外层PID 1199349，评分日志 `logs/attempt01.log`；运行时状态须实时核验。CoinDefect先前DNS失败已归档；DNS恢复后采用新冻结v2从207已核分段继续，外层PID 1199602，仍非已验证数据，不影响主实验。
+
+2026-10-27 旋转×gamma四臂完成：[结果](research/outputs/rotation_gamma_tta_v1/README.md)与[配对数据](research/outputs/rotation_gamma_tta_v1/attempt01/analysis/paired.json)已归档。组合相对四旋转FP/FN均3.00/13.67每48，288个图像/seed决策无变化；macro image AUROC +0.002894、AP +0.001646，查询前向12对4，固定FN改善门槛未过，停止此固定组合。144次距离检查最大差1.163e-6、1次索引不同；672原图及672旋转分数逐一精确重放，独立评分算术通过。图像级开发筛查，无定位或独立确认结论。继续其他有依据的候选，Goal ACTIVE。
+
+CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执保留，完整发布者校验尚不存在，主线不受影响。
+
+2026-10-27 视角交互CPU筛查：[固定交互与错配/单因素/简单融合](research/outputs/rotation_gamma_interaction_v1/README.md)基于已封存12视角分数，0新前向。候选FP/FN 3.67/15.67，对16校准纯旋转3.67/13.00；AUROC 0.90278对0.92361，7/13固定门槛失败。672矩阵、6720分数和120指标独立复算通过，停止固定候选；不改权重或后选单因素结果。继续机制不同的候选；Goal ACTIVE。
+
+2026-10-27 跨视角参考来源筛查：[固定方案](research/outputs/rotation_source_consistency_v1/README.md)在原K4中心检索后，比较四个逆旋转位置的最近参考文件ID一致性；对照半网格错位、原图、四视角分数均值、对齐均值与纯来源不一致。与先前单视角的每参考距离中位数失败不同；与VisionAD、SCoNE相关，新颖性未建立。预检通过并在kliang-server/kgliang033运行，外层PID 1201282，隔离根 `/data/disk1/home/kgliang033/runs/luna_rotation_source_consistency_v1_20261027`，日志 `logs/attempt01.log`；1272前向、无训练、四类已曝光开发数据、三seed，固定误报漏报及网格AP门槛。PID为启动时快照，运行状态以后续核验为准；不使用确认数据。
+
+2026-10-27 跨旋转来源筛查结果：[固定筛查](research/outputs/rotation_source_consistency_v1/README.md)完成1272前向，候选FP/FN 3.33/18.33，对K4的3.00/16.33及四旋转3.00/13.67；粗网格AP 0.54977，对K4的0.58177及错位对照0.56670，7/10门槛失败。三个基线各672分数精确重放，48次距离/索引检查与144来源网格独立算术通过；停止该固定版本，不调权重。CoinDefect有界v3从271核对分段继续，启动PID 1201673，实际状态须实时核验。Goal保持ACTIVE，继续不同有依据机制。
+
+2026-10-27 条件双向锚点筛查：按用户要求继续现有VisA/MVTec开发主线，冻结[查询→正常锚点→查询前景的反向竞争差额](research/outputs/mutual_anchor_gap_v1/README.md)，比较原K4、半网格错位、二值互近邻及既有四旋转，固定600前向、零训练、三seed与图像/粗网格门槛。FUN-AD及已有循环一致性研究构成相关先例，本方案的新颖性未建立。kliang-server隔离根 `/data/disk1/home/kgliang033/runs/luna_mutual_anchor_gap_v1_20261027`，启动外层PID 1203652，日志 `logs/attempt01.log`；实时状态以核验为准，结果须等待封存和独立审计。CoinDefect作为后台开发准备，不阻塞主线且尚未运行模型。
+
+2026-10-27 双向锚点结果：[固定筛查](research/outputs/mutual_anchor_gap_v1/README.md)完成600前向，候选FP/FN 3.33/16.67，对K4 3.00/16.33、错位3.00/16.33、四旋转3.00/13.67；粗网格AP 0.58299对K4 0.58177，3/12门槛失败。672基线精确重放、24距离检查无索引分歧、72指标和144网格独立算术审核通过；停止固定版本，不调权重。继续探索其他机制，Goal ACTIVE。
+
+2026-10-27 像素纹理互补筛查：[LBP正常参考与四旋转固定融合](research/outputs/lbp_complement_screen_v1/README.md)CPU完成，0新模型前向；候选FP/FN 2.00/19.67，同16校准四旋转6.67/11.33，32校准四旋转3.00/13.67，LBP单路0/46.67，6/11门槛失败。24距离网格、3360分数、72组指标和11门槛独立算术审核通过；不覆盖原历史、不调权重，停止固定候选。已曝光开发样本，仅图像级，继续机制不同的候选；Goal ACTIVE。
+
+2026-10-27 像素粘贴监督筛查：冻结并启动[正常图前景局部复制粘贴、DINO固定特征分类头](research/outputs/pixel_paste_head_v1/README.md)，与此前特征高斯噪声头不同；比较线性、半数配对标签交换、K4及四旋转，合成监督有CutPaste/DRAEM先例，不声称新颖。固定480前向、14400次头部更新，GT标签在评分封存后读取。kliang-server隔离目录 `/data/disk1/home/kgliang033/runs/luna_pixel_paste_head_v1_20261027`，启动外层PID 1205054，日志 `logs/attempt01.log`；PID仅为启动快照，实时状态须核验。实际效果等待封存、分析及独立审计。
+
+2026-10-27 像素粘贴监督结果：[固定筛查](research/outputs/pixel_paste_head_v1/README.md)完成480前向、14400次更新；主MLP FP/FN 0.67/41.67，对K4 3.00/16.33、四旋转3.00/13.67，线性2.67/40.67、标签交换MLP 2.00/43.00；四类中三类粗网格AP下降，未达预设门槛。128正常图粘贴像素独立重建、864图、36模型哈希、60指标和432粗网格AP审计通过；未独立重训练，固定候选停止。继续其他机制，Goal ACTIVE。
+
+2026-10-27 锚点gamma方向机制筛查：冻结[v1.2协议](research/outputs/anchor_gamma_direction_v1/protocol_v1_2.json)并在kliang-server/kgliang033启动，外层PID 1205952、隔离根 `/data/disk1/home/kgliang033/runs/luna_anchor_gamma_direction_v1_2_20261027`、日志 `logs/attempt01.log`。候选在原始K4最近邻锚点选定后用该参考token配对gamma方向扣除半量投影能量；同预算原K4、全局方向、半网格错位方向和top-8局部正常散布rank-1 PCA，以及full8/四视角强对照。NFAD有空间选择抑制，SPARC有逐位置子空间，IDEAL已有最近邻局部PCA和部分残差投影；只检验指定锚点干预方向与正常散布/错位是否不同，不作新颖性结论。v1.1预检因缺文件在0前向停止并保留失败，v1.2在任何评分前按近先例加入PCA控制；365前向、0训练，17门槛、开发数据，运行状态以后续核验为准。
+
+2026-10-27 锚点gamma方向结果：[v1.2固定筛查](research/outputs/anchor_gamma_direction_v1/README.md)365前向完成；候选FP/FN 3.67/15.00，同预算identity 4.33/15.33、错位4.00/15.33、IDEAL启发局部PCA 2.67/15.33、四旋转3.00/13.67，粗网格AP 0.56090低于局部PCA 0.56215；5/17门槛失败。672 identity分数精确重放，12距离检查和84指标/144网格/17门槛独立算术通过；只为开发筛查，停止固定候选。v1.1预检失败和IDEAL/NFAD/SPARC先例纠偏保留；继续不同机制，Goal ACTIVE。
+
+2026-10-27 匹配参考像素干预筛查：[固定协议](research/outputs/matched_patch_intervention_v1/protocol.json)已冻结并在kliang-server/kgliang033启动，外层PID 1206508、隔离根 `/data/disk1/home/kgliang033/runs/luna_matched_patch_intervention_v1_20261027`、日志 `logs/attempt01.log`。每个查询K4最高分token使用匹配参考的同token 14×14像素替换并重新编码，测原锚点残差下降；比较同一参考的半网格错位替换、原top1%、最高token、full8、四查询旋转。参考替换、反事实及合成修复已有先例，具体候选是匹配源相对错位源的可证伪关联，不声明新颖或真实修复；固定1615前向、0训练、16门槛、无独立确认。实际状态以运行核验为准。
+
+2026-10-27 匹配块干预结果：[固定筛查](research/outputs/matched_patch_intervention_v1/README.md)完成1615前向，候选FP/FN 1.33/30.00，对identity K4 4.33/15.33、同源错位1.67/32.67、四旋转3.00/13.67；AUROC 0.85359对K4 0.90220及错位0.85417，8/16门槛失败。672基线精确重放，24像素修改重建、672位置记录和84指标独立算术通过；该固定版本停止，不调权重或块大小。继续其他机制，Goal ACTIVE。
+
+2026-10-27 同参考局部位移筛查：[固定筛查](research/outputs/reference_displacement_v1/README.md)完成271前向，候选FP/FN 3.00/16.00，对identity 4.33/15.33、错位3.67/15.33、四旋转3.00/13.67；粗网格AP 0.53949对identity 0.55563，6/15门槛失败。672基线精确重放，144关系网格、84指标及15门槛独立复算通过；固定版本停止。用户建议的正常局部干预响应反演作为下一优先候选，先做原图分组正常数据迁移门，Goal ACTIVE。
+
+2026-10-27 用户建议的正常干预响应反演已采纳并启动：[冻结协议](research/outputs/normal_response_inverse_v1/protocol.json)在正常图拟合局部输入→输出响应核，验证不同原图和不同编辑族的编辑位置反演；包含raw、Gaussian、matched filter和同列范数错位控制，分别检查特征漂移、固定参考锚点及重新检索距离变化。RISE、SPDL、PCU、PatchGuard及反卷积均有相关先例，不声明创新；原图按角色分开且字节/像素无重复，采集组独立性未知。kliang-server隔离根 `/data/disk1/home/kgliang033/runs/luna_normal_response_inverse_v1_20261027`，外层PID 1207617、日志 `logs/attempt01.log`；448前向、无训练、无异常图或GT读取。合成迁移门不等于真实缺陷定位或确认；实际状态以实时核验为准。
+
+2026-10-27 用户建议的正常干预反演门结果：[固定正常迁移筛查](research/outputs/normal_response_inverse_v1/README.md)完成448前向、零真实异常/GT读取，7/11门槛失败：固定锚点inverse/raw均99.22%，重检索均97.66%，未比直接最大值提升；四类中无类改善，部分9×9响应覆盖低于50%。重检索与固定响应中位cosine 0.98881，平均索引切换4.99%；12核、96次独立反演和384预测指标审核通过。固定版本停止，不在真实异常数据上试该配置；不能推论其他反演方法都无效。继续不同有证据机制，Goal ACTIVE。
+
+2026-10-27 参考源条件色度筛查：[固定协议](research/outputs/anchor_chroma_residual_v1/protocol.json)已在kliang-server/kgliang033启动，外层PID 1208207、隔离根 `/data/disk1/home/kgliang033/runs/luna_anchor_chroma_residual_v1_20261027`。以原K4匹配锚点为对应、每参考源前景中位色差为中心、局部Lab色度残差补充DINO；检验与全局中位中心、未中心、错位色度、亮度、原K4及四旋转对照，固定271前向、零训练和19门槛。色彩恒常性及低层/深层融合已有先例，差异仅为匹配源条件中位中心，不声明新颖或物理光照；实时状态以核验为准。Goal ACTIVE。
+
+2026-10-27 参考源条件色度结果：[固定筛查](research/outputs/anchor_chroma_residual_v1/README.md)271前向完成，候选FP/FN 3.67/15.00与全局中心相同、四旋转3.00/13.67；粗网格AP 0.557839低于全局中心0.557847，6/19门槛失败。288图/seed决策与全局中心相同；207/2688源组使用预设fallback。672基线精确重放，144网格、108指标、19门槛独立算术通过；固定版本停止，不扫颜色或系数。继续独立机制，Goal ACTIVE。

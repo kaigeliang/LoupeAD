@@ -1,0 +1,83 @@
+{
+  "classes_improved_fn": 1,
+  "gates": {
+    "ap_vs_rot16": false,
+    "auroc_vs_rot16": false,
+    "fn_gain_vs_rot16": false,
+    "fn_gain_vs_shuffle": false,
+    "fn_vs_avg12": false,
+    "fn_vs_max": true,
+    "fn_vs_rot32": false,
+    "fp_vs_avg12": true,
+    "fp_vs_max": true,
+    "fp_vs_rot16": true,
+    "fp_vs_rot32": true,
+    "fp_vs_shuffle": true,
+    "two_classes_fn_improve": false
+  },
+  "mean_metrics": {
+    "avg12": {
+      "fn_per_48": 13.0,
+      "fp_per_48": 3.6666666666666665,
+      "macro_auroc": 0.9265046296296297,
+      "macro_image_ap": 0.9256957128304846
+    },
+    "brightness": {
+      "fn_per_48": 15.333333333333334,
+      "fp_per_48": 4.333333333333333,
+      "macro_auroc": 0.9068287037037038,
+      "macro_image_ap": 0.909071647873731
+    },
+    "brightness_dispersion": {
+      "fn_per_48": 13.333333333333334,
+      "fp_per_48": 2.6666666666666665,
+      "macro_auroc": 0.9149305555555557,
+      "macro_image_ap": 0.9218222040090588
+    },
+    "interaction_add": {
+      "fn_per_48": 15.666666666666666,
+      "fp_per_48": 3.6666666666666665,
+      "macro_auroc": 0.9027777777777777,
+      "macro_image_ap": 0.9088180009442265
+    },
+    "interaction_only": {
+      "fn_per_48": 42.0,
+      "fp_per_48": 2.6666666666666665,
+      "macro_auroc": 0.6012731481481483,
+      "macro_image_ap": 0.6346964190421488
+    },
+    "interaction_shuffle": {
+      "fn_per_48": 13.333333333333334,
+      "fp_per_48": 4.333333333333333,
+      "macro_auroc": 0.9068287037037036,
+      "macro_image_ap": 0.9156822321650755
+    },
+    "rotation": {
+      "fn_per_48": 13.0,
+      "fp_per_48": 3.6666666666666665,
+      "macro_auroc": 0.9236111111111108,
+      "macro_image_ap": 0.9240499145701029
+    },
+    "rotation_dispersion": {
+      "fn_per_48": 12.0,
+      "fp_per_48": 4.333333333333333,
+      "macro_auroc": 0.90625,
+      "macro_image_ap": 0.9129188224434333
+    },
+    "rotation_full32": {
+      "fn_per_48": 13.666666666666666,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.9236111111111108,
+      "macro_image_ap": 0.9240499145701029
+    },
+    "simple_max": {
+      "fn_per_48": 15.0,
+      "fp_per_48": 3.0,
+      "macro_auroc": 0.8987268518518517,
+      "macro_image_ap": 0.907441110482717
+    }
+  },
+  "previous_rotation32_metric_max_abs": 0.0,
+  "scope": "Exploratory, adaptive post-TTA development screen; same 96 exposed queries reused in all seeds; 16 calibration normals yield coarse thresholds, not FPR guarantee. Gamma is digital tonal change, no physical lighting intervention. Prior augmentation-consistency work exists; no established novelty, localization, method effectiveness or independent confirmation.",
+  "status": "INTERACTION_SCREEN_CRITERIA_NOT_MET"
+}

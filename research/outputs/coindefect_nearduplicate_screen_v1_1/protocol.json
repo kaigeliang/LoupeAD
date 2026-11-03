@@ -1,0 +1,13 @@
+{
+  "algorithm": "PIL grayscale LANCZOS resize to 9x8; 64-bit horizontal difference hash. Flag if Hamming <=3 and aligned 64x64 grayscale mean absolute difference <=1.5/255, equivalently absolute-byte sum <=6144. Thresholds fixed in advance, not learned from these images. Record all pairs and counts, not only top examples.",
+  "gate": "If any image-similarity flag appears, hold baseline pending review of all flagged pairs and a separately frozen resolution decision; do not auto-remove or resample. If no flag, the screen allows progression but does not establish absence of near-duplicates or physical item independence. Timestamp counts alone are descriptive.",
+  "max_dhash_hamming": 3,
+  "max_grayscale_abs_sum": 6144,
+  "purpose": "Conservative cross-role image-similarity and filename timing flags after exact byte/RGB overlap audit, before model scoring. The screen is not a same-object classifier or a certificate of no leakage.",
+  "revision": "v1.0 never ran on real images. Metadata inspection revealed actual filenames use a space between date and time, though publisher example used underscore. Accept either separator for descriptive timestamps only. No selection, similarity threshold, pair coverage or stop rule changes.",
+  "schema": "coindefect-nearduplicate-screen-v1.1",
+  "screen_sha256": "901bd09b24373fd99d9f37e5b84b47f7a3a43af7558faff9eb4c7fc56f64246d",
+  "selection": "All 540 preselected development images. Compare pairs only when their assigned roles differ: train versus query, query good versus bad, and distinct train roles. No outcome labels, defect type or model score enter fingerprints or thresholds.",
+  "status": "TIMESTAMP_FORMAT_REPAIR_AFTER_METADATA_ONLY_INVENTORY",
+  "timestamp": "Parse CAMn-YYYYMMDD_HHMMSSmmm or CAMn-YYYYMMDD HHMMSSmmm; count same-camera cross-role pairs within one second; descriptive only."
+}
