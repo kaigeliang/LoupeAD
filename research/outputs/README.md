@@ -43,7 +43,7 @@
 | DINOv2 第6层检索筛查 | 开发集固定候选未达晋级条件；与末层基线分数 parity 及独立算术复核通过，无确认或完整定位结论 | [结果入口](depth_screen_v1/README.md) |
 | RotRef rotation-reference stage 1 | 4类 development 五臂筛查完成；mean A0/A1 image AUROC/AP近零且类别异质；rotated-match关联不证明因果；无完整pixel/localization或确认评估，机制/方法未建立 | [结果入口](rotref_minimal_v1/README.md) |
 | PhotoMaxCal-v1 normal-only阈值候选 | STOPPED_PARITY_FAIL：clean E_mean parity最大误差4.28e-6，超过冻结1e-6；候选效果未评估，未读测试结果/GT | [结果入口](photomaxcal_v1/README.md) |
-| 经典 MVTec AD P1/P2 | 用户批准共享效率的closeout已完成并合入dev；原独占NOT_RUN历史保留，非人工验收或提交 | [已合入PR #27](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/27) |
+| 经典 MVTec AD P1/P2 | 15类435组、58,725预测完成数值审核及30例模型视觉检查；共享效率195组/4,680计时通过，修订标准下基线收尾完成；原独占NOT_RUN保留，人工验收/提交另计 | [结果与收尾入口](course_p1p2_mvtec_ad_v1/README.md) |
 | 正常H/L×检索容量与同特征评分对照 | 原12臂21,600行/216组、6头对照129,600行/1,296组及独立审核完成；固定评分适配未消除正常排序残差，未建立检测收益或研究GO | [研究路线§5.2.3](../../docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口) |
 | 64图局部响应与命中保护 | 12描述/3,456固定方向AUC及88例图册完成；pixel-supported减少163次FP、新增188次FN（100次small），NO_GO；已报告像素命中不变 | [研究路线§5.2.5](../../docs/RESEARCH_SCOPE.md#525-局部高响应与已命中小缺陷保护) |
 | ContextNormal四臂预测评价 | COMPLETE / NO_GO：46080决策与59826匹配记录；三新臂均等于HF，0减少FP、0新增小缺陷FN。407 FP中仅48可进入支持判断，无观察满足全部witness支持；bootstrap差值区间[0,0]，机制未建立 | [研究路线§5.2.6](../../docs/RESEARCH_SCOPE.md#526-新候选用正常对应区域验证报警) |

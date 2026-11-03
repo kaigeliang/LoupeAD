@@ -1,0 +1,93 @@
+{
+  "schema": "mvtec-shared-closeout-v1",
+  "date": "2026-10-27",
+  "status": "BASELINE_CLOSEOUT_VERIFIED_UNDER_SHARED_EFFICIENCY_AMENDMENT",
+  "full_closeout_complete": true,
+  "acceptance_contract": "User-amended shared efficiency, not the original isolated-only contract.",
+  "authorization": "改成共享效率评价，仅用kgliangserver，把MVTec剩下的补测和收尾做完，保留原来的记录。",
+  "host": "kliang-server",
+  "original_isolated_efficiency": "NOT_RUN_OPTIONAL_UNDER_AMENDMENT",
+  "original_closeout_receipt_sha256": "a455ea330e9684d340a2771ea76ae501a80e1c554f58fe0c6f187681ebdab77a",
+  "numerical_audit_reused_unchanged": {
+    "status": "PASS",
+    "image_groups": 435,
+    "prediction_records": 58725,
+    "test_prediction_records": 50025,
+    "calibration_prediction_records": 8700,
+    "image_metric_max_abs_error": 4.440892098500626e-16,
+    "aggregation_max_abs_error": 5.551115123125783e-16,
+    "pixel_oracle_groups": 21,
+    "pixel_map_instances": 168,
+    "unique_pixel_images": 24,
+    "pixel_max_abs_error": 6.01266899416808e-05,
+    "pixel_tolerance": 0.001,
+    "fp_fn_configuration_records": 9382,
+    "unique_test_images_with_any_error": 1242
+  },
+  "model_visual_review_reused_unchanged": {
+    "distinct_images": 30,
+    "classes": 15,
+    "configurations": 7,
+    "FP": 8,
+    "FN": 22,
+    "status": "MODEL_VISUAL_REVIEW_COMPLETE",
+    "human_review": false
+  },
+  "shared_efficiency": {
+    "status": "PASS_SHARED_EFFICIENCY_AUDIT",
+    "measurement_mode": "shared",
+    "isolated": false,
+    "class_configurations": 195,
+    "configurations": 13,
+    "measured_queries": 4680,
+    "warmup_queries": 390,
+    "model_forwards": 7890,
+    "elapsed_seconds": 1202.9759437409812,
+    "max_score_abs_error": 0,
+    "max_map_abs_error": 0,
+    "measured_mask_disagreements": 0,
+    "resource_snapshots": 583,
+    "other_processes": {
+      "1100978": "/home/user/dhgj-hvac/.venv/bin/python",
+      "1155416": "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+      "1160106": "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python"
+    },
+    "observed_gpu_utilization_percent": {
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 17.248713550600343
+    },
+    "frozen_score_and_map_file_audit": {
+      "status": "PASS",
+      "unique_prediction_pairs": 1560,
+      "repeated_score_rows": 4680,
+      "freeze_sha256": "a927de8e59fed1616782834c7146373aea267beff7be1aa09ab2126807674bac",
+      "max_repeat_score_spread": 0.0
+    },
+    "limits": "Seed17 only, eight fixed IDs/class, three repeated passes. Pooled p95 reflects image/class mix and shared load. Repetition SD is descriptive, not an independent confidence interval. Model load/bank build excluded from e2e and reported separately. No isolated claim."
+  },
+  "original_protected_files_unchanged": 51,
+  "human_review": false,
+  "course_or_paper_submitted": false,
+  "limits": "Baseline engineering/numerical/model-visual closeout under the explicit shared amendment. Not human scientific acceptance or novel-method validation. Original isolated receipt remains false/NOT_RUN as historical evidence; original model outputs/thresholds/accuracy unchanged. Shared costs are descriptive under observed concurrency, not isolated acceleration comparisons.",
+  "evidence_sha256": {
+    "shared_efficiency/benchmark_ad_common448.json.gz": "af2f11c2d5ad611cf5441ec0fe99c009eef934970687470889b01ee1d0ed1f69",
+    "shared_efficiency/summary.csv": "3ca976f62cbee452fef45549837f03b3bc67c7ba4350767684045cf38937448f",
+    "shared_efficiency/resources.jsonl.gz": "17a9b260ce488f7fd83399b2cd20a6a2413574b508b00954c27fb5f607c25dc6",
+    "shared_efficiency/audit.json": "3a5c2d15abadeb65ba35a0a6622e5db89c3f2874edc161f2e86770aba40c9757",
+    "shared_efficiency/benchmark_ae_common448.json.gz": "d82f2938a4e96ca4d858abfc5de5885665e4a99bbfa01d49cdc8f1268a862a55",
+    "shared_efficiency/remote_manifest.json": "fcd36249ae0c05e5a71ba00e42152662ab96b029d6a97a3b91d7effe7eec49d7",
+    "shared_efficiency/run.log": "9c12ea2ca5fd1fda8e0daee6e18ca47ac1b7357c8ef3adfb984e62dc17228bf5",
+    "shared_efficiency/benchmark_ac_common448.json.gz": "ee61dd38c620c8979645ba03e7fe270511d1551ff45c26e358268126bf1e930e",
+    "shared_efficiency/evidence_manifest.json": "2ec1972779e3e221787b7c6a0f0cc855178c95e6c545859276597ecffea0247b",
+    "shared_efficiency/benchmark_ad_native_ad448.json.gz": "a280d6d910e39cbba738778e6cc22997d50eac71b741fae7b123fa9b25a70ed9",
+    "shared_efficiency/protocol.json": "367712aa6733f2475976069dee6ca89c47cbbceaa7a9fe909deb32af534d4d92",
+    "shared_efficiency/benchmark_template_noalign_common448.json.gz": "47361186b54a59c9b609375d2f7d726f6d666273a56a71f36ff562785dec002c",
+    "shared_efficiency/per_class.csv": "c481b01fc355a15169667d8f8654167f012b12ac03c44281359fcc015e5be154",
+    "shared_efficiency/launch.json": "a90bf1bc7cedf93e184891006df2082fb21bd752b71280e01b9145149bfea43a",
+    "shared_efficiency/benchmark_ac_native_ac518.json.gz": "464d2c55c0feeb1d59d1f2538b36a62e2d3a406bbb2bec444095133239b3f09c",
+    "shared_efficiency/preflight.json": "c7935dc96af335e3133f3cb9edafdb2166d0e89093408c357624e0c3ad608cf6",
+    "shared_efficiency/benchmark_template_common448.json.gz": "a81b610bd7c73af6df9928fa17e3357574898e45083d83959cb903ecfd726087",
+    "shared_efficiency/execution.json": "650b49c99f401244ee132b25c62fc53a2772ad7ce08775547fad86ab9a93e103"
+  }
+}
