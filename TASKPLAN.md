@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-03：用户授权渐进判定可行性小试，独立`research/progressive-decision`继承#38证据；32历史开发图、两类seed0，候选与五对照；cached screen零新encoder，官方拆分profile预计26forward，上限32。先核区间/判定与真实耗时空间，无自动扫参。入口：[渐进判定](research/outputs/progressive_decision_v1/README.md)。
+2026-11-03：渐进判定小试COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。冻结728124e，32历史开发图、两类seed0，候选19/32早退、与官方零判定差异（FP0/FN3）；但检索48.28ms对完整GPU3.04ms、upper-only24.49ms。8图端到端投影118.67对78.74ms（0.6635×，非实测），两速度门失败。26新forward，独立6,609检查通过，GPU释放，停止固定配方。独立`research/progressive-decision` / [PR #39](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/39)依赖#38、未合并；入口：[结果与复现](research/outputs/progressive_decision_v1/README.md)。
 
 2026-11-03：固定正常上下文正式FP64修正重跑COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。冻结e8aef34，2,068forward、504预测及两项独立审计通过，六组joint差0。候选AUROC72.12%、PixelAP2.86%、FP31/FN103，对official96.18%/46.84%/FP4/FN51；四保护线全失败。共享延迟621对170ms，耗时约为官方3.65倍。停止本配方，原失败/诊断保留，正常图完整评价。唯一入口：[修正及结果](research/outputs/normal_context_v1/README.md)。
 

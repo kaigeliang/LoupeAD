@@ -8,7 +8,10 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 python -m pytest -q -p no:cacheprovider \
   tests/test_mvtec_ad_contract.py tests/test_ea_calibration.py tests/test_mvtec_shared_efficiency.py \
   scripts/research/test_extract_rank_error_maps.py
-python -m pytest -q -p no:cacheprovider scripts/research/test_analyze_pixel_supported_gate.py scripts/research/test_audit_context_normal.py scripts/research/test_context_normal_core.py scripts/research/test_context_normal_gpu.py scripts/research/test_context_normal_parallel.py scripts/research/test_context_normal_predict.py scripts/research/test_evaluate_context_normal.py scripts/research/test_export_context_normal_features.py scripts/research/test_extract_local_responses.py scripts/research/test_run_context_normal.py scripts/research/test_run_context_normal_export.py
+python -m pytest -q -p no:cacheprovider scripts/research/test_analyze_pixel_supported_gate.py scripts/research/test_audit_context_normal.py scripts/research/test_context_normal_core.py scripts/research/test_context_normal_gpu.py scripts/research/test_context_normal_parallel.py scripts/research/test_context_normal_predict.py scripts/research/test_evaluate_context_normal.py scripts/research/test_extract_local_responses.py scripts/research/test_run_context_normal.py scripts/research/test_run_context_normal_export.py
+# This boundary suite asserts that CPU helpers do not import Torch. Run it in
+# a fresh interpreter even when optional GPU tests can import installed Torch.
+python -m pytest -q -p no:cacheprovider scripts/research/test_export_context_normal_features.py
 python scripts/research/validate_course_review.py
 python scripts/research/analyze_rank_errors.py --self-test
 python scripts/research/audit_rank_errors.py --self-test
@@ -20,6 +23,7 @@ python scripts/research/evaluate_delta_settings.py --selftest
 python scripts/research/audit_delta_settings.py --selftest
 python scripts/research/evaluate_normal_context.py --selftest
 python scripts/research/audit_normal_context.py --selftest
+python scripts/research/audit_progressive_decision.py --selftest
 review_dir=$(mktemp -d)
 trap 'rm -f "$review_dir/audit.json"; rmdir "$review_dir"' EXIT
 python scripts/research/audit_rank_errors.py \

@@ -1,6 +1,54 @@
 # 渐进判定可行性
 
-本轮用户授权：在固定正常上下文 NO_GO 后，验证“判定确定即可停止”的新方向。当前 PLANNED；不是已有提速或原创性结论。不重启旧方法，不更改旧结果。
+本轮用户授权：在固定正常上下文 NO_GO 后，验证“判定确定即可停止”的新方向。冻结 `728124e6215ed096f9b678287683a77f7f76d435`；**COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。两阶段运行及独立结果审计完成，固定配方没有速度收益，不扩展或扫参。旧方法及结果保持。
+
+## 实测结果
+
+32张历史开发图（16正常、16异常），每臂3遍，共576次检索计时；额外审计/预热调用不进入计时。所有守约臂与官方判定一致，正常误报0/16、异常漏检3/16。仅返回二分类，未宣称精确分数、AUROC或热图保持。
+
+| 策略 | 平均检索与判定 ms | P95 ms | 提前停止/32 | 判定不一致 | FP / FN |
+|---|---:|---:|---:|---:|---:|
+| 完整batched GPU | 3.045 | 4.371 | 0 | 0 | 0 / 3 |
+| 原CPU FAISS | 972.511 | 1887.771 | 0 | 0 | 0 / 3 |
+| 单组近似，无保护 | 23.573 | 32.071 | 32 | 1 | 0 / 2 |
+| 仅上界早退＋回退 | 24.493 | 31.576 | 17 | 0 | 0 / 3 |
+| 等patch预算轮转 | 41.348 | 81.833 | 19 | 0 | 0 / 3 |
+| 候选：区间引导调度 | 48.283 | 99.157 | 19 | 0 | 0 / 3 |
+
+候选虽然平均仅计算全搜索42.93%的距离对（含回退），检索判定耗时却为完整batched GPU的15.86倍，并比简单upper-only更慢。全部16正常图可提前停止，但候选正常图均值23.79ms，对完整GPU2.96ms；异常图72.77ms，对3.13ms。GPU调度、FP64界限和多组小矩阵计算的合计成本超过省下的距离计算；尚未对候选内部各子项单独profile，不能把差额定量归给某个算子。
+
+19个提前停止全部是官方判为正常的图：16真正常＋3原有漏检；13个官方报警全部回退。对这些报警，最后整图下界仅为阈值的1.2%–10.6%，无法从下界确定报警。引导调度相对upper-only只多提前停止2张，轮转也达到相同19张；未证明复杂优先级的价值。单组近似多检出1张异常，但违反判定保持契约，且仍慢于完整GPU，不能据此改选候选或宣称检测收益。
+
+## 官方流程耗时与可优化空间
+
+同A6000、2CPU线程、8张相同开发图×3遍，另2预热，共26forward。以下是逐组件同步的共享设备测量，非连续吞吐或独占测量：
+
+| 组件 | 平均 ms |
+|---|---:|
+| RGB解码 | 9.632 |
+| 输入预处理 | 33.297 |
+| DINO encoder | 13.267 |
+| PCA前景掩码 | 17.456 |
+| 完整GPU最近邻 | 3.304 |
+| 原生尺寸热图后处理 | 74.564 |
+| 分类流程观察总耗时 | 79.569 |
+| 含热图观察总耗时 | 154.221 |
+
+搜索仅占分类约4.15%；即使消除全部搜索，按本次拆分也只有约1.043倍空间，达不到预设1.2倍。官方原CPU FAISS在同8图的cached search约1167.6ms；GPU后端带来的红利与新算法分开，不能把候选相比CPU的优势当作渐进机制收益。
+
+按冻结公式，在相同8图上以profile公共开销加各臂cached整段判定时间：完整GPU **78.739ms**，upper-only **100.695ms**，轮转 **114.141ms**，候选 **118.674ms**。候选预测speedup **0.6635倍**，即耗时约1.51倍；这些是**投影估算，不是候选端到端实测**。未通过初筛，因此没有继续集成完整推理或扩展类别。
+
+一次性索引构建capsules0.712s、cashew0.269s，未计入稳态检索。screen中各臂共享驻留候选索引，peak字段不能解释为各方法独立显存对比。官方profile另有干净的model＋单类bank峰值。
+
+## 证据与运行成本
+
+原始结果：[screen.json](screen.json)、[profile.json](profile.json)、[pipeline状态](pipeline_status.json)；执行前独立复核：[pre_review.json](pre_review.json)。每步patch上下界、26份新profile地图/掩码、两类完整索引数组保存在协议指定服务器run；compact结果在本入口，原BNM大特征/库按父协议只读复用。
+
+[独立结果审计](audit/receipt.json)通过6,609项检查、1,235个数值比较，最大差2.274e−13；241步区间/134,266个patch区间均覆盖原官方距离，26份新profile地图/掩码/分数及forward ledger复核通过。2个bank完整半径直接重算最大差1.11e−16。零区间违规、零判定不一致和早退比例三项通过；≥1.2×速度与优于upper-only两项失败。结果核验通过不等于方法有效。
+
+两阶段进程总227.07秒（profile44.83秒，cached screen182.24秒）；screen内部记录178.98秒。新encoder共26次，远低于32上限；screen零新encoder、零GT mask解码、零模型训练。没有追加重跑。结束GPU快照1MiB/0%，自己的GPU进程均已结束。
+
+[同步核验](transfer_receipt.json)确认8份compact产物与服务器SHA一致、冻结生产源码未变。CPU合成区间86项、profile4项及审计器12项/4项拒绝通过；完整CPU检查141 passed、7 skipped及后续自检通过，见[cpu_checks.log](cpu_checks.log)。首次在已安装Torch的环境合并运行旧测试，6项CPU边界检查因其他测试预先导入Torch失败；保留[cpu_checks_initial.log](cpu_checks_initial.log)，仅把该边界测试拆到独立Python进程后通过，没有修改冻结实验源码或放宽断言。新审计器selftest接入轻量CI。
 
 ## 固定问题与预算
 
@@ -28,3 +76,5 @@ reference-only固定64组、10轮Kmeans、seed20261103、4096训练向量；全�
 ## 复现入口
 
 冻结参数见 `protocol.json`；代码 `scripts/research/progressive_decision.py`、`run_progressive_decision.py`、`profile_progressive_baseline.py`。服务器只读复用协议绑定的BNM输入，全部新输出进入独立run根；原始大数组/trace留服务器，compact回执和结果同步本入口。
+
+运行入口分别为 `profile_progressive_baseline.py --protocol <protocol.json> --run <protocol.run_root>` 与 `run_progressive_decision.py --protocol <protocol.json> --run <protocol.run_root>`；外层冻结运行记录 `pipeline.py` 使用1200秒剩余预算依次调用。原run不覆盖；重新复现需另存仅更换run_root的协议并保留其哈希。独立CPU核验：`audit_progressive_decision.py --run-root <run> --protocol <protocol.json> --output <新审计目录>`。前两模块的合成检查分别用 `--selftest` 和直接运行 `progressive_decision.py`，审计器亦支持 `--selftest`。
