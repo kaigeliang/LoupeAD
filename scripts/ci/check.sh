@@ -29,6 +29,8 @@ python scripts/research/audit_normal_context.py --selftest
 python scripts/research/audit_progressive_decision.py --selftest
 python scripts/research/analyze_image_failures.py --selftest
 python scripts/research/audit_image_failures.py --selftest
+python scripts/research/closed_peak_rescue.py selftest
+python scripts/research/audit_closed_peak_rescue.py --selftest
 review_dir=$(mktemp -d)
 trap 'rm -f "$review_dir/audit.json"; rmdir "$review_dir"' EXIT
 python scripts/research/audit_rank_errors.py \
