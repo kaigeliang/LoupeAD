@@ -4,6 +4,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 闭合峰补检小试 | C2PR NO_GO：FN51→43但FP4→7；简单双层对照FN42/FP4，仅开发线索，9次救回中3次由非GT背景峰支持；零新encoder/NN | [方法、对照与结果](closed_peak_rescue_v1/README.md) |
 | 失败逐图与正常对照 | COMPLETE：128 query＋40cal正常＋24参考；官方22张曾漏检、2张曾误报。区分局部证据未报警、正常热点混淆、阈值翻转与弱响应；零新模型调用 | [逐图浏览与结论](per_image_failure_v1/README.md) |
 | 渐进判定可行性 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：32图、零判定变化、19早退，但检索48.28ms对完整GPU3.04ms；正常图完整评价。26新forward、6,609独立检查通过；未满足速度门，停止固定配方 | [结果与复现](progressive_decision_v1/README.md) |
 | 固定正常上下文编码小试 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：FP64内部修正使六组重排差0，完整检测候选AUROC72.12%、PixelAP2.86%、FP31/FN103；官方96.18%/46.84%/FP4/FN51。四保护线全失败，延迟为官方3.65倍；保留数值诊断和方法负结果 | [修正、结果与复现](normal_context_v1/README.md) |

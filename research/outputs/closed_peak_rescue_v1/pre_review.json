@@ -1,0 +1,96 @@
+{
+  "schema": "closed-peak-rescue-prelaunch-method-review-v1",
+  "status": "PASS_PRELAUNCH_WITH_EXPLICIT_LIMITATIONS",
+  "reviewed_on": "2026-11-03",
+  "reviewer": "Independent AI mechanism/protocol reviewer",
+  "worktree_head_before_scientific_freeze": "a79584ea197c25260485bb0bf009985a9a458d61",
+  "script": {
+    "path": "scripts/research/closed_peak_rescue.py",
+    "sha256": "082f31e81e3ba86bc3b055b44d453bfc2d06225d1fc51fc8ee288c8b424c9954"
+  },
+  "protocol": {
+    "path": "research/outputs/closed_peak_rescue_v1/protocol.json",
+    "sha256": "c45b54d6263f9c0573377463d627f329fff76fcca68101546cc3397f49ddaa68",
+    "status": "FROZEN"
+  },
+  "readme": {
+    "path": "research/outputs/closed_peak_rescue_v1/README.md",
+    "sha256": "5d450c7a922c344abfbff1c5dc753904505591d8fc0133cb9b0d19e967856e42"
+  },
+  "review_scope": "Read-only scientific, arithmetic and execution-contract source review. Only this review receipt was written. No model, real prediction transform, nearest-neighbour call, or GT decoding was executed by this reviewer.",
+  "checks": [
+    {
+      "name": "frozen_source_and_parent_identity",
+      "status": "PASS",
+      "detail": "Protocol status is FROZEN; script SHA equals protocol pin. All eight locally available BNM parent metadata hashes and the prior spatial receipt hash match protocol. AST parses. Runtime bindings recheck protocol status, script and parent pins."
+    },
+    {
+      "name": "candidate_formula",
+      "status": "PASS",
+      "detail": "Recovered middle map is 2*independent_mean-deep in FP64 with -1e-12 negative guard. closed() uses the 5x5 perimeter after removing its inner3x3, exactly sixteen Chebyshev-radius2 locations; outer-grid padding inf rejects incomplete rings. Candidate is max over eligible keep centers of sqrt(closed_deep*closed_mid)."
+    },
+    {
+      "name": "normal_calibration_and_OR",
+      "status": "PASS",
+      "detail": "Each class/reference group uses exactly twenty label-normal calibration sources. Official q95 linear and all rescue max20 thresholds use strict >. Final alarm is official OR rescue; no baseline TP can be withdrawn, but added normal FP is not prevented."
+    },
+    {
+      "name": "GT_separation_and_witness",
+      "status": "PASS",
+      "detail": "predict reads only fixed saved maps/keep and identity metadata; all504 per-image statistics are saved and sealed. evaluate first computes thresholds from cal20, then reads inherited audited GT fractions only for witness diagnostics. No GT-dependent center selection or threshold selection observed."
+    },
+    {
+      "name": "controls_and_mechanism_status",
+      "status": "PASS",
+      "detail": "All five fixed rescue controls remain. Empirical rescue success is separate from mechanism_status; mechanism increment requires a nonempty set of zero-added-FP controls and strictly more rescued FN than every such control. Pairwise unique rescue sets are retained. These remain development descriptions, not causal or confirmatory evidence."
+    },
+    {
+      "name": "bootstrap_unit_and_zero_FP_boundary",
+      "status": "PASS",
+      "detail": "Stratified original-source resampling carries all three reference groups together; reinitializing the same RNG for each arm keeps the draws paired. Denominator192 matches each label's repeated judgments. The explicit caveat states that a zero-FP bootstrap [0,0] is not a population upper bound."
+    },
+    {
+      "name": "protected_outputs_and_cost",
+      "status": "PASS",
+      "detail": "No original dense map writes are present; output directories/files must be new. Source hashes are checked again at the end of predict. No encoder/NN imports or calls observed. CPU stage loops have time checks; the parent-reported outer combined timeout900 is operationally required to enforce the aggregate cap and was not independently executed here."
+    }
+  ],
+  "prior_direct_precedent": {
+    "worktree": "/Users/kaigeliang/course/y3/cv/project/luna-experiment-loop",
+    "head": "5a85e377fbbe95eb1133d3bf09b8d2c39121b219",
+    "scientific_freeze_commit": "949042c",
+    "protocol_path": "research/outputs/local_contrast_screen_v1/protocol.json",
+    "protocol_sha256": "764f305d5f64f09b878a0b3ff05d67c876154562dff383dea3e0a4f9633d44d1",
+    "README_path": "research/outputs/local_contrast_screen_v1/README.md",
+    "README_sha256": "2f979e9631b2f4cf7117bf5b91e5126be5853e72749aefa90466abcb878b966e",
+    "producer_path": "scripts/p1/run_local_contrast_screen.py",
+    "producer_sha256": "b42f61a144802c57a1ec914a9e0c1ff4818a11332b9633c6d702561d7af2fc30",
+    "old_formula": "max(deep distance - median(kept values in9x9 excluding central3x3),0); <8 valid neighbours fall back to whole-kept-grid median; full-grid top1% image readout replaces original readout.",
+    "old_result": "SCREEN_CRITERIA_NOT_MET. Local-ring minus shuffled image AUROC class means capsules -0.0046, cashew -0.0046; anomaly-grid AP versus raw1NN -0.0434 and -0.0327. Development cohort/budget differs from current pilot.",
+    "exact_differences": "Current operator uses outer16 maximum instead of large-ring median, two-layer same-location positive-contrast geometric mean, single maximum readout and separate strict max20 OR rescue. It is not algebraically identical, but belongs to the already-tested center-surround score-readout family.",
+    "legitimate_claim": "A different fixed, falsifiable project candidate/operator-and-rescue combination. No claim of a globally original local-contrast paradigm or already established benefit."
+  },
+  "limitations": [
+    "The input maps are already zero outside the original keep mask. The ring need not be kept; mask holes/boundaries can create apparent closed contrast. ring_kept/16 is recorded, and the ring is not certified normal context.",
+    "Positive closed contrast means the center exceeds the sixteen outer-ring scores. It need not exceed its eight immediate neighbours; a compact inner3x3 plateau can pass. Do not call it a strict8-neighbour local maximum.",
+    "deep_max and raw_two_layer use all kept centers; closed/tophat arms exclude two outer grid cells. These are explicit deployment controls rather than identical spatial-support ablations.",
+    "A5x5 white top-hat has an effective input dependence up to radius4 after erosion then dilation, while center eligibility remains radius2 and reflect padding is used. This is disclosed, not equal spatial support.",
+    "Half-grid middle-map rolling also moves mask and invalid-border zero values. It is a destructive relation control rather than a clean isolated causal test of spatial alignment.",
+    "All methods use the same fixed cal20 sources, but strict maximum thresholds do not guarantee test/population zero added FP; OR can increase FPR. Zero observed additional FP is a developmental feasibility result.",
+    "The empirical pass condition can be met by one repeated-reference rescue. Report unique image identities and groups and do not present the384 judgments as384 independent observations.",
+    "A rescue image may be triggered by a witness outside GT. Saved GT-fraction hits are post-seal spatial diagnostics, not proof of physical defect causation or a new segmentation improvement.",
+    "The candidate was motivated on exposed development images. No result from this pilot is independent confirmation, and no test-outcome radius/threshold/weight sweep is authorized by this review.",
+    "The code's joint_margin is explicitly not a course image score. This binary rescue screen does not by itself establish a new course ImageAUROC result."
+  ],
+  "unresolved_blockers": [],
+  "independent_execution": {
+    "source_AST_parse": true,
+    "real_data_computation": false,
+    "selftest_rerun_by_this_reviewer": false,
+    "note": "Root reported synthetic selftest9 PASS; this receipt does not mislabel that as an independently rerun test.",
+    "new_model_forwards": 0,
+    "new_NN_calls": 0,
+    "new_GT_decodes": 0,
+    "web_search": false
+  }
+}
