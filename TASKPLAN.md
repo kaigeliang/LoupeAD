@@ -1,5 +1,7 @@
 # 当前状态与待办
 
+2026-11-03：用户授权已有失败逐图分析（含全部正常对照）。独立`research/per-image-failure-audit`继承#39；覆盖最新同设定128图×3参考＋40cal正常，复用冻结预测/原图/GT，仅CPU事后诊断，零新encoder/训练/NN。入口：[逐图分析](research/outputs/per_image_failure_v1/README.md)。
+
 2026-11-03：渐进判定小试COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。冻结728124e，32历史开发图、两类seed0，候选19/32早退、与官方零判定差异（FP0/FN3）；但检索48.28ms对完整GPU3.04ms、upper-only24.49ms。8图端到端投影118.67对78.74ms（0.6635×，非实测），两速度门失败。26新forward，独立6,609检查通过，GPU释放，停止固定配方。独立`research/progressive-decision` / [PR #39](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/39)依赖#38、未合并；入口：[结果与复现](research/outputs/progressive_decision_v1/README.md)。
 
 2026-11-03：固定正常上下文正式FP64修正重跑COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。冻结e8aef34，2,068forward、504预测及两项独立审计通过，六组joint差0。候选AUROC72.12%、PixelAP2.86%、FP31/FN103，对official96.18%/46.84%/FP4/FN51；四保护线全失败。共享延迟621对170ms，耗时约为官方3.65倍。停止本配方，原失败/诊断保留，正常图完整评价。唯一入口：[修正及结果](research/outputs/normal_context_v1/README.md)。
