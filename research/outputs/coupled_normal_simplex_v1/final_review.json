@@ -1,0 +1,287 @@
+{
+  "arms": {
+    "coupled_simplex": {
+      "FN": 39,
+      "FP": 5,
+      "GT_supported_rescues": 6,
+      "new_FP": 1,
+      "non_GT_rescues": 6,
+      "rescued_FN": 12
+    },
+    "independent_simplex": {
+      "FN": 37,
+      "FP": 5,
+      "GT_supported_rescues": 9,
+      "new_FP": 1,
+      "non_GT_rescues": 5,
+      "rescued_FN": 14
+    },
+    "joint_nearest": {
+      "FN": 40,
+      "FP": 5,
+      "GT_supported_rescues": 8,
+      "new_FP": 1,
+      "non_GT_rescues": 3,
+      "rescued_FN": 11
+    },
+    "mismatched_simplex": {
+      "FN": 37,
+      "FP": 5,
+      "GT_supported_rescues": 7,
+      "new_FP": 1,
+      "non_GT_rescues": 7,
+      "rescued_FN": 14
+    },
+    "official": {
+      "FN": 51,
+      "FP": 4,
+      "GT_supported_rescues": 0,
+      "new_FP": 0,
+      "non_GT_rescues": 0,
+      "rescued_FN": 0
+    },
+    "raw_two_layer": {
+      "FN": 42,
+      "FP": 4,
+      "GT_supported_rescues": 6,
+      "new_FP": 0,
+      "non_GT_rescues": 3,
+      "rescued_FN": 9
+    }
+  },
+  "auditor_receipt_sha256": "4b683bb751fa9e663b6b29e66bb3e405e3edccb04f53873b63e58746f8e4ce69",
+  "auditor_sha256": "d09cd304d5f653b043692a9803efe3b7e80e3dec2661068268ccaaa0694990b5",
+  "auditor_summary": {
+    "FP64_full_source_NN_checks": 576,
+    "SLSQP_problems": 576,
+    "all_kept_tokens_reconstructed": 276324,
+    "all_simplex_KKT_problems": 1105296,
+    "checks": 101881,
+    "elapsed_seconds": 61.726346486015245,
+    "error_families": {
+      "exact_score_stat": {
+        "field": "capsules/Data/Images/Normal/000.JPG|0:inherited official",
+        "max_abs_error": 0.0,
+        "tolerance": 1e-12
+      },
+      "fp64_nn": {
+        "field": "capsules/Data/Images/Normal/000.JPG|0:FP64 source NN0",
+        "max_abs_error": 0.0,
+        "tolerance": 2e-05
+      },
+      "joint_nn": {
+        "field": "capsules/Data/Images/Normal/021.JPG|1:saved joint nearest",
+        "max_abs_error": 5.610950894532896e-07,
+        "tolerance": 2e-05
+      },
+      "kkt": {
+        "field": "cashew/Data/Images/Normal/011.JPG|0:deep:KKT",
+        "max_abs_error": 1.1102230246251565e-15,
+        "tolerance": 1.0001e-08
+      },
+      "reconstruction": {
+        "field": "cashew/Data/Images/Anomaly/064.JPG|1:all weights reconstruct",
+        "max_abs_error": 1.942890293094024e-16,
+        "tolerance": 1e-10
+      },
+      "slsqp": {
+        "field": "cashew/Data/Images/Anomaly/001.JPG|0:SLSQP43",
+        "max_abs_error": 2.4744095661333176e-14,
+        "tolerance": 2e-08
+      },
+      "weights": {
+        "field": "capsules/Data/Images/Anomaly/024.JPG|0:deep:sum1",
+        "max_abs_error": 4.440892098500626e-16,
+        "tolerance": 1e-08
+      }
+    },
+    "numeric_comparisons": 5809888
+  },
+  "conclusion": [
+    "The frozen candidate violates the zero-added-normal-FP primary gate: FP4 to5.",
+    "Candidate rescued12 baseline FN but only6 have any GT-intersecting suprathreshold grid cell; rawdual rescued9 with6 GT-supported.",
+    "Relative to rawdual, four GT-supported rescues are gained and four lost, plus three added non-GT rescues and one new normal FP.",
+    "Non-GT candidate rescues comprise three background-only decisions of cashew064, one object non-GT070, one GT-adjacent but nonintersecting001, and one mixed boundary072. These six must not all be called background.",
+    "Independent simplex (9GT-supported) and fixed mismatched simplex (7) exceed coupled simplex (6) as observed counts; the shared-weight mechanism is not supported by this screen.",
+    "Stop this fixed recipe without further cutoff, reference, weight or normalization searches. No untouched confirmation or segmentation improvement claim."
+  ],
+  "engineering_integrity": "PASS",
+  "independent_visual_review": {
+    "actual_original_cards_viewed": 7,
+    "cards": [
+      {
+        "B_review": "AGREE_AT_COARSE_VISUAL_RESOLUTION",
+        "classification": "NORMAL_BACKGROUND_NEAR_BOUNDARY_FP",
+        "file": "cards/fba213dad2363dda.jpg",
+        "id": "capsules/Data/Images/Normal/303.JPG",
+        "observation": "唯一新增正常FP；热点在上方胶囊附近的背景暗点/边缘邻域，不能把正常标签改成污染。",
+        "seed": 1,
+        "sha256": "4a5f740172fb946cef9bc6903b8378d4fa2f81e82839b119e8cf6520b867df33"
+      },
+      {
+        "B_review": "AGREE_AT_COARSE_VISUAL_RESOLUTION",
+        "classification": "BACKGROUND_ONLY",
+        "file": "cards/201b93c89b205178.jpg",
+        "id": "cashew/Data/Images/Anomaly/064.JPG",
+        "observation": "全部触发格在图像左缘、远离腰果的背景小亮物；真正GT位于腰果上。",
+        "seed": 0,
+        "sha256": "9d6fac8b6cd212f8ca08b6f39a650b4299a785b96333cb5431f81fbc53a13a2b"
+      },
+      {
+        "B_review": "AGREE_AT_COARSE_VISUAL_RESOLUTION",
+        "classification": "BACKGROUND_ONLY",
+        "file": "cards/399dda66ab24930c.jpg",
+        "id": "cashew/Data/Images/Anomaly/064.JPG",
+        "observation": "唯一触发格仍在图像左缘背景小亮物，无GT支持。",
+        "seed": 1,
+        "sha256": "1ac2aa0a680edb8e216bad71c4d01a912f1eaee5b7b084ca7fe5a67a14ff97c7"
+      },
+      {
+        "B_review": "AGREE_AT_COARSE_VISUAL_RESOLUTION",
+        "classification": "OBJECT_NON_GT",
+        "file": "cards/4503bb2db9180995.jpg",
+        "id": "cashew/Data/Images/Anomaly/070.JPG",
+        "observation": "触发于腰果右上端非GT表面区域；GT在右下，不是背景-only。",
+        "seed": 1,
+        "sha256": "1042fca41fde3269380fc1738efaf10261a708ca766c4eed67e8d4a5246c59fb"
+      },
+      {
+        "B_review": "AGREE_AT_COARSE_VISUAL_RESOLUTION",
+        "classification": "OBJECT_NON_GT_GT_ADJACENT",
+        "file": "cards/7ae440a7ee01544c.jpg",
+        "id": "cashew/Data/Images/Anomaly/001.JPG",
+        "observation": "触发格在腰果底部、与GT相邻但不相交；不称纯背景，也不以邻近替代实际GT支持。",
+        "seed": 2,
+        "sha256": "fb3df783d6a23e1e3437502e1c61c1fc6f2377e770f19ef3c00812885b011eba"
+      },
+      {
+        "B_review": "AGREE_AT_COARSE_VISUAL_RESOLUTION",
+        "classification": "BACKGROUND_ONLY",
+        "file": "cards/13f2e030d78905ee.jpg",
+        "id": "cashew/Data/Images/Anomaly/064.JPG",
+        "observation": "两触发格仍在图像左缘背景小亮物，与腰果GT不相交。",
+        "seed": 2,
+        "sha256": "0dbebd259cf323c5d90c1c2d27bed9e0213539a72cbebabd6eb400b9b6d5d168"
+      },
+      {
+        "B_review": "AGREE_AT_COARSE_VISUAL_RESOLUTION",
+        "classification": "MIXED_NON_GT",
+        "file": "cards/cc7c2892d802f479.jpg",
+        "id": "cashew/Data/Images/Anomaly/072.JPG",
+        "observation": "两个触发格跨腰果左侧边界/邻近背景，GT小点在其他位置；不是严格背景-only。",
+        "seed": 2,
+        "sha256": "54dc03dea82075d540ad744806a971025eb40f9ff1058cadff6b893de6db2773"
+      }
+    ],
+    "of_total": 22,
+    "scope": "AI visual inspection of rendered RGB/GT/score overlays; not formal human annotation, segmentation or causal identification."
+  },
+  "input_sha256": {
+    "audit/receipt.json": "4b683bb751fa9e663b6b29e66bb3e405e3edccb04f53873b63e58746f8e4ce69",
+    "audit/samples.json": "806506463534da7092f621634ec84293b612b0e7a0f1bfd8f43a9969b9c4c368",
+    "protocol.json": "f32394d889d70be748b266dd8a465b6916d53234be1a7822e810e2eda623734d",
+    "results/evaluation/per_image.csv": "8f8781292f0c4cccaafed871690b33382021842d427c057043887a8ac726690b",
+    "results/evaluation/receipt.json": "0f730b356b88c12a6122f9783a94fb8eb6d7b73b100f81fabd1b28eb5de02313",
+    "results/evaluation/summary.json": "87231ad6b88013000eb48fbbb911d174725c0604337a488479ea297df40b24d5",
+    "results/prediction_seal.json": "40a6b66c4421241d29ab284b788618ba3d23171f8dead57d4edc3e4c64d9c9e3",
+    "results/predictions.json": "10a66dc6a312738c4accaf093d3253f262f7f1c8b6ef567b876ce27800377b4b",
+    "results/thresholds.json": "f1789b668d30ba6af883ccdf1e2f8ffe0042a670d23a25758506d371d75e2fef",
+    "visual_review.json": "fb050f3a8592d17d3e2eb32314646ea37a5bf5331c018b4d976108243a5573d2"
+  },
+  "limitations": [
+    "This final review rehashed available local compact outputs/cards and recounted CSV decisions; it did not rerun remote whole-array checks, whose source-bound independent receipt is preserved.",
+    "Read-only inspection; no new model forwards, GT mask decoding, threshold refitting, new samples or git merge.",
+    "README was still PREPARED at first review read; A is preparing final outcome text and must replace that current-status line before closeout."
+  ],
+  "paired_candidate_vs_raw": {
+    "added": [
+      {
+        "GT_supported": true,
+        "id": "capsules/Data/Images/Anomaly/008.JPG",
+        "label": 1,
+        "seed": 1
+      },
+      {
+        "GT_supported": true,
+        "id": "capsules/Data/Images/Anomaly/087.JPG",
+        "label": 1,
+        "seed": 1
+      },
+      {
+        "GT_supported": true,
+        "id": "capsules/Data/Images/Anomaly/093.JPG",
+        "label": 1,
+        "seed": 0
+      },
+      {
+        "GT_supported": false,
+        "id": "capsules/Data/Images/Normal/303.JPG",
+        "label": 0,
+        "seed": 1
+      },
+      {
+        "GT_supported": false,
+        "id": "cashew/Data/Images/Anomaly/001.JPG",
+        "label": 1,
+        "seed": 2
+      },
+      {
+        "GT_supported": true,
+        "id": "cashew/Data/Images/Anomaly/046.JPG",
+        "label": 1,
+        "seed": 2
+      },
+      {
+        "GT_supported": false,
+        "id": "cashew/Data/Images/Anomaly/070.JPG",
+        "label": 1,
+        "seed": 1
+      },
+      {
+        "GT_supported": false,
+        "id": "cashew/Data/Images/Anomaly/072.JPG",
+        "label": 1,
+        "seed": 2
+      }
+    ],
+    "added_GT_supported": 4,
+    "added_non_GT": 3,
+    "added_normal_FP": 1,
+    "lost": [
+      {
+        "GT_supported": true,
+        "id": "cashew/Data/Images/Anomaly/007.JPG",
+        "label": 1,
+        "seed": 1
+      },
+      {
+        "GT_supported": true,
+        "id": "cashew/Data/Images/Anomaly/010.JPG",
+        "label": 1,
+        "seed": 1
+      },
+      {
+        "GT_supported": true,
+        "id": "cashew/Data/Images/Anomaly/059.JPG",
+        "label": 1,
+        "seed": 0
+      },
+      {
+        "GT_supported": true,
+        "id": "cashew/Data/Images/Anomaly/059.JPG",
+        "label": 1,
+        "seed": 2
+      }
+    ],
+    "lost_GT_supported": 4
+  },
+  "review_checks": 2413,
+  "reviewer": "B independent review",
+  "scientific_decision": "NO_GO_FIXED_RECIPE",
+  "source_identity": {
+    "evaluator_sha256": "3165a8f15e50e53ce4b3237782ae542ef182a6ef6101197df990342a9c8c2a7f",
+    "runner_sha256": "e18c8923a1c2068d7109322b7605c2fe30f6b3a1f7796d3e10bebd72a1b13f43"
+  },
+  "status": "PASS_EVIDENCE_REVIEW_NO_GO_FIXED_RECIPE",
+  "task": "AB-003"
+}

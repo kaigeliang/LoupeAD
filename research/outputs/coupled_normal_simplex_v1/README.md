@@ -1,6 +1,57 @@
 # 双层共享正常组合解释：固定小试
 
-状态：PREPARED，尚未运行真实预测。用户已授权针对缺陷证据与正常热点提出新方法并做包含正常图的小规模验证；A实现/执行，B独立预审和结果复算。唯一候选为 **Coupled Normal Simplex Rescue**。这是项目内新配方，不宣称全球原创或已有效。
+状态：**COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。固定小试已完成，新增正常FP且未增加GT支持救回，候选停止。用户已授权针对缺陷证据与正常热点提出新方法并做包含正常图的小规模验证；A实现/执行，B独立预审和结果复算。唯一候选为 **Coupled Normal Simplex Rescue**。这是项目内新配方，不宣称全球原创或已有效。
+
+## 实际结果与停止结论
+
+冻结实现`b4a8ad72724bb44b05975abb6abd2980ba95951d`；128历史开发原图（64正常/64异常）×3参考，共384 query判断，加40校准原图×3参考共504条预测。以下次数不是独立图像数，均在各臂事先规定的cal20工作点。
+
+| 固定臂 | FN / 192 | FP / 192 | 救回官方FN | 新增正常FP | 救回中有GT格支持 | 无GT支持救回 |
+|---|---:|---:|---:|---:|---:|---:|
+| 官方 | 51 | 4 | 0 | 0 | — | — |
+| 简单双层raw_two_layer | 42 | 4 | 9 | 0 | 6 | 3 |
+| joint-nearest | 40 | 5 | 11 | 1 | 8 | 3 |
+| 独立simplex | 37 | 5 | 14 | 1 | 9 | 5 |
+| **共享simplex候选** | **39** | **5** | **12** | **1** | **6** | **6** |
+| 固定跨层错配simplex | 37 | 5 | 14 | 1 | 7 | 7 |
+
+**主门失败，停止固定配方。** 候选有12次救回（10个异常原图），但新增1次正常FP：`capsules Normal303 / seed1`，分数0.278685高于该组门槛0.252066。图册显示热点在上方胶囊邻近背景暗点/边缘区域。全部64正常原图/192判断均评价；原有4次FP均保留，新增一次不因原图在另一个seed已经误报而被抹掉。不调整正常标签或剔除难例。
+
+候选相对rawdual新增4次GT支持救回：capsules008/s1、087/s1、093/s0及cashew046/s2；同时丢掉rawdual原有的4次GT支持救回：cashew007/s1、010/s1、059/s0/s2。GT支持净增0，净多3次检出来自另外3个非GT位置。共享约束也没有胜过同顶点的独立重构，错配对照没有更差的二分类计数；不能把normal reconstruction或共享权重解释成已学会可靠区分热点。
+
+全部6次无GT救回已实际目视检查，**不把它们统称为纯背景**：
+
+| 图像 / seed | AI空间分类 | 具体观察 |
+|---|---|---|
+| cashew064 / 0,1,2 | BACKGROUND_ONLY（3次） | 左侧图像边缘的小亮物远离产品，全部触发格无GT支持；rawdual已有同类反例 |
+| cashew070 / 1 | OBJECT_NON_GT | 产品右上端非GT表面热点，GT在另一位置 |
+| cashew001 / 2 | OBJECT_NON_GT_GT_ADJACENT | 底部GT邻近格触发，但实际未相交；不以邻近替代GT支持 |
+| cashew072 / 2 | MIXED_NON_GT | 触发格跨产品左边界/邻近背景，与GT小点分离 |
+
+A实际查看22张原始渲染卡片，覆盖候选全部13次变化、rawdual全部救回，以及每类/seed最接近门槛的正常控制。见[目视回执及逐图说明](visual_review.json)；它是AI审图，不是正式人工标注或因果归因。正常图的全量数值评价不等于本轮重新目视了全部64张正常图。候选12次救回仅6次GT支持，原dense像素图不改，没有新增分割收益。
+
+逐类/seed的`FN / FP`：
+
+| 类别 / seed | 官方 | rawdual | 候选 |
+|---|---:|---:|---:|
+| capsules / 0 | 6 / 1 | 5 / 1 | 4 / 1 |
+| capsules / 1 | 5 / 1 | 5 / 1 | 3 / 2 |
+| capsules / 2 | 0 / 2 | 0 / 2 | 0 / 2 |
+| cashew / 0 | 13 / 0 | 11 / 0 | 12 / 0 |
+| cashew / 1 | 13 / 0 | 10 / 0 | 11 / 0 |
+| cashew / 2 | 14 / 0 | 11 / 0 | 9 / 0 |
+
+候选召回率73.44%→79.69%（+6.25pp），正常FPR2.08%→2.60%（+0.52pp）。按原图保留三seed的描述性bootstrap，召回增量95%区间[+2.60,+10.42]pp，新增FPR区间[0,+1.56]pp；这既不能挽救零新增FP门失败，也不能把非GT救回当有效缺陷定位。没有扩到182余集，没有追加配方、层数、归一化或门槛搜索。
+
+证据：[全部2304条臂/图判断](results/evaluation/per_image.csv)、[汇总和分组](results/evaluation/summary.json)、[全部变化及触发格](results/evaluation/changes.json)、[封存阈值](results/thresholds.json)、[预测seal](results/prediction_seal.json)、[图卡清单](results/evaluation/cards/manifest.json)、[独立数值复核](audit/receipt.json)、[B最终结果与7关键图复核](final_review.json)。
+
+## 实际验证与成本
+
+- 预测504条全部成功，先封存所有地图/分数/阈值后才评价标签及既有GT。0新encoder forward、0训练、0新增图。推理总160.10秒（含读取、哈希和写出）；共享GPU重检索12.41秒、CPU重构111.15秒；PyTorch峰值allocated204,430,848 bytes（约195MiB）。包含校准及全部对照共同计算，不能当单方法端到端时延。[预测日志](logs/prediction.log)、[GPU结束快照](logs/gpu_after.csv)。
+- B独立审计器不import producer/evaluator：101,881项检查、5,809,888数值比较；全部276,324 kept token直接向量重构、1,105,296 KKT问题，以及576次FP64全来源近邻检查/576次独立SLSQP求解通过。重构最大差1.94e−16、SLSQP最大差2.47e−14、分数/阈值/统计差0，耗时61.73秒。它验证数值与证据完整性，不把工程PASS变成方法有效。
+- 本地完整CPU检查250通过/7跳过，主求解器48组独立优化器合成对照通过；B审计器55项自测通过、3类错误权重被拒绝，仓外完整合成评价互核78,471项通过。见[自测回执](auditor_selfcheck.json)、[CPU日志](logs/cpu_checks.log)、[启动前B复核](pre_review.json)。
+- 首次SSH启动传输超时，已保留[原记录](logs/launch_transport_failure.log)；核验无launch/status/results并确认上传hash后，唯一启动PID1683863。没有失败预测后根据结果重试；正式预测/评价/独立审计均一次通过。空的本地launcher日志副本已移除，服务器原日志保留。
+- 完整特征、顶点索引/权重及504地图保留在`/data/disk1/home/kgliang033/runs/coupled_normal_simplex_v1_20261103`。旧BNM/C2PR/余集结果、冻结阈值及报告无修改。
 
 ## 单一假设与方法
 
