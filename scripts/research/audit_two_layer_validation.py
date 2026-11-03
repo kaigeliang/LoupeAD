@@ -186,6 +186,11 @@ def positive_grid_overlap(mask, shape):
             - s[yh[:, None], xl] + s[yl[:, None], xl]) > 0
 
 
+def aggregate_area_tolerance(support_count):
+    """Triangle bound for a sum of independently checked cell areas."""
+    return AREA_TOL * max(1, int(support_count))
+
+
 def bootstrap(rows, samples, draws=2000):
     """Sample source indices, retaining all three reference-seed judgments."""
     effects = {q['id']: [0, 0] for q in samples}
@@ -411,7 +416,10 @@ def audit(protocol, run, output, seconds):
     spatial_lookup = {(r['id'], r['seed']): r for r in spatial}
     a.check(len(spatial) == len(spatial_lookup), 'unique spatial evidence')
     from PIL import Image
+    import cv2
     rows, gt_decodes, area_max, changed_keys = [], 0, 0.0, set()
+    max_cell_area_error = 0.0
+    support_cells_checked = 0
     for q in samples:
         if q['label']:
             with Image.open(data / q['mask']) as im:
@@ -433,6 +441,15 @@ def audit(protocol, run, output, seconds):
             frac = fractional_grid_area(native, joint.shape)
             support = positive_grid_overlap(native, joint.shape)
             frac[~support] = 0.0
+            # Reproduce the stored finite-precision geometry, while separately
+            # checking every cell against independent native integration/support.
+            replay_fraction = cv2.resize(native.astype(np.float64),
+                                         (joint.shape[1], joint.shape[0]), interpolation=cv2.INTER_AREA)
+            cell_error = float(np.max(np.abs(replay_fraction - frac)))
+            max_cell_area_error = max(max_cell_area_error, cell_error)
+            a.check(cell_error <= AREA_TOL, 'every cell independent native area agreement')
+            a.check(np.array_equal(replay_fraction > 0, support), 'every grid cell positive-GT support exact')
+            support_cells_checked += joint.size
             gy, gx = divmod(witness, joint.shape[1])
             py = (2 * gy + 1) * native.shape[0] // (2 * joint.shape[0])
             px = (2 * gx + 1) * native.shape[1] // (2 * joint.shape[1])
@@ -449,12 +466,18 @@ def audit(protocol, run, output, seconds):
                 joint_margin=max(official - base_tau, maximum - tau))
             sr = saved[q['id'], seed]
             a.check(set(sr) == set(result), 'per-image schema')
+            a.equal(float(sr['active_gt_area_cells']), float(replay_fraction[active].sum()),
+                    'saved area sum exactly matches finite-precision geometry', 0.)
+            a.equal(float(sr['witness_gt_fraction']), float(replay_fraction.flat[witness]),
+                    'saved witness area exactly matches finite-precision geometry', 0.)
             for key, value in result.items():
                 actual = csv_value(sr[key], value)
                 tol = AREA_TOL if key in ('active_gt_area_cells', 'witness_gt_fraction') else SCALAR_TOL
+                if key == 'active_gt_area_cells':
+                    tol = aggregate_area_tolerance(touched)
                 if key in ('official_threshold', 'rescue_threshold', 'official_score', 'rescue_score'):
                     tol = 0.
-                if tol == AREA_TOL:
+                if key in ('active_gt_area_cells', 'witness_gt_fraction'):
                     area_max = max(area_max, abs(actual - value))
                 a.equal(actual, value, 'all per-image values:' + key, tol)
             a.check(not base or result['candidate_alarm'], 'OR cannot lose TP')
@@ -462,9 +485,14 @@ def audit(protocol, run, output, seconds):
             if result['changed']:
                 changed_keys.add((q['id'], seed))
                 detail = spatial_lookup[q['id'], seed]
+                a.equal(detail['active_gt_area_cells'], float(replay_fraction[active].sum()),
+                        'spatial area sum exact finite-precision replay', 0.)
+                a.equal(detail['active_GT_fractions'], replay_fraction[active].tolist(),
+                        'all saved active cell areas exact finite-precision replay', 0.)
                 for key, value in result.items():
                     a.equal(detail[key], value, 'spatial shared values:' + key,
-                            AREA_TOL if key in ('active_gt_area_cells', 'witness_gt_fraction') else SCALAR_TOL)
+                            aggregate_area_tolerance(touched) if key == 'active_gt_area_cells' else
+                            AREA_TOL if key == 'witness_gt_fraction' else SCALAR_TOL)
                 for key, value in dict(grid_hw=list(joint.shape), active_indices=np.flatnonzero(active).tolist(),
                     active_GT_fractions=frac[active].tolist(), active_deep=z['deep'][active].tolist(),
                     active_middle=(2 * z['independent_mean'] - z['deep'])[active].tolist(), native_GT_pixels=int(native.sum()),
@@ -503,6 +531,10 @@ def audit(protocol, run, output, seconds):
         prediction_seal_sha256=seal_digest, evaluator_receipt_sha256=sha(evaluation / 'receipt.json'),
         checks=a.checks, numeric_comparisons=a.numeric, max_scalar_error=a.max_scalar_error,
         max_area_disagreement=area_max, area_tolerance=AREA_TOL, NN_max_error=nn_max, NN_tolerance=NN_TOL,
+        max_per_cell_area_error=max_cell_area_error, positive_support_cells_checked=support_cells_checked,
+        positive_support_flips=0, area_sum_tolerance='1e-6 times max(1, GT-supported active cells), by triangle inequality',
+        saved_area_replay='All saved sums/witnesses and changed-case fractions exactly match cv2 INTER_AREA replay; every grid cell independently checked against native integral and integer positive support',
+        prior_audit_failure='Initial auditor incorrectly applied per-cell 1e-6 bound to summed areas; original failure and diagnostic preserved in sibling audit directory',
         NN_sample_tokens_per_class=32, NN_layer_distances=384, NN_samples=nn_samples,
         anchors=4, anchor_grids=12, anchor_max_grid_error=anchor_max, forward_count=186,
         query_sources=182, prediction_rows=546, independently_decoded_native_masks=gt_decodes,
@@ -532,6 +564,10 @@ def selftest():
     gt = np.array([[False, True, False]])
     a.check(not gt.flat[witness] and (gt & (joint > .3)).any(), 'non-GT peak does not imply no GT support')
     a.check(not (peak > peak), 'strict threshold tie')
+    a.equal(aggregate_area_tolerance(0), 1e-6, 'empty area sum bound')
+    a.equal(aggregate_area_tolerance(4), 4e-6, 'sum error propagates per cell')
+    a.check(4 * 4e-7 > AREA_TOL and 4 * 4e-7 <= aggregate_area_tolerance(4),
+            'valid accumulated cell roundoff exceeds single-cell bound')
     for h, w, gh, gw in [(5, 7, 3, 4), (6, 8, 2, 4), (2, 3, 4, 5)]:
         mask = np.zeros((h, w), bool); mask[0, 0] = True; mask[-1, -1] = True
         area = fractional_grid_area(mask, (gh, gw))
