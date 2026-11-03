@@ -1,0 +1,61 @@
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/attention.py:29: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/data/disk1/home/kgliang033/projects/aiaa3201/third_party/dinov2/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+BANK candle 17 new_forwards_so_far 32 seconds 6
+BANK candle 29 new_forwards_so_far 64 seconds 9
+BANK candle 43 new_forwards_so_far 96 seconds 12
+BANK capsules 17 new_forwards_so_far 128 seconds 15
+BANK capsules 29 new_forwards_so_far 160 seconds 18
+BANK capsules 43 new_forwards_so_far 192 seconds 21
+BANK cashew 17 new_forwards_so_far 224 seconds 23
+BANK cashew 29 new_forwards_so_far 256 seconds 26
+BANK cashew 43 new_forwards_so_far 288 seconds 29
+BANK chewinggum 17 new_forwards_so_far 320 seconds 32
+BANK chewinggum 29 new_forwards_so_far 352 seconds 34
+BANK chewinggum 43 new_forwards_so_far 384 seconds 37
+BANK fryum 17 new_forwards_so_far 416 seconds 40
+BANK fryum 29 new_forwards_so_far 440 seconds 42
+BANK fryum 43 new_forwards_so_far 472 seconds 44
+BANK pipe_fryum 17 new_forwards_so_far 504 seconds 47
+BANK pipe_fryum 29 new_forwards_so_far 536 seconds 50
+BANK pipe_fryum 43 new_forwards_so_far 568 seconds 52
+DINO capsules 200 seconds 75
+DINO cashew 250 seconds 81
+DINO chewinggum 350 seconds 92
+DINO chewinggum 400 seconds 97
+DINO pipe_fryum 550 seconds 114
+text_layer False
+text_layer True
+Initializing class-specific contexts
+single_para torch.Size([4, 768])
+single_para torch.Size([4, 768])
+single_para torch.Size([4, 768])
+single_para torch.Size([4, 768])
+single_para torch.Size([4, 768])
+single_para torch.Size([4, 768])
+single_para torch.Size([4, 768])
+single_para torch.Size([4, 768])
+embedding_pos torch.Size([1, 77, 768])
+tokenized_prompts shape torch.Size([1, 1, 77]) torch.Size([1, 1, 77])
+AC candle 103 seconds 146
+AC capsules 206 seconds 160
+AC cashew 309 seconds 174
+AC chewinggum 412 seconds 189
+AC fryum 515 seconds 203
+AC pipe_fryum 618 seconds 216
+Traceback (most recent call last):
+  File "/data/disk1/home/kgliang033/runs/photomaxcal_v1_inputs/produce.py", line 246, in <module>
+    main(**{k.replace('-','_'):v for k,v in vars(p.parse_args()).items()})
+  File "/data/disk1/home/kgliang033/runs/photomaxcal_v1_inputs/produce.py", line 227, in main
+    assert len(parity_rows)==18
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

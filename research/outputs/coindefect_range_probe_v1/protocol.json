@@ -1,0 +1,12 @@
+{
+  "purpose": "Diagnose whether a single bounded 1 MiB HTTP range can be retrieved reliably; this is a manually initiated network probe, not an automatic retry of the failed full download.",
+  "source": "https://zenodo.org/api/records/18773634/files/dataset_public_manufacturing_defects.zip/content",
+  "expected_complete_size": 591808561,
+  "range": "bytes=0-1048575",
+  "expected_status": 206,
+  "expected_content_range": "bytes 0-1048575/591808561",
+  "max_wall_seconds": 90,
+  "expected_bytes": 1048576,
+  "checks": "Record status, Content-Range, length, local SHA256, elapsed time; compare to first MiB of preserved earlier partial. Do not list, extract, decode, evaluate, or treat this as a verified archive.",
+  "network": "Only kliang-server as kgliang033, one request and no automatic retry. Preserve partial probe on error."
+}

@@ -1,0 +1,47 @@
+{
+  "version": "probe_refit_v1",
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "pipe_fryum"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "outer_salt": "probe-refit-v1-outer",
+  "inner_salt": "probe-refit-v1-inner",
+  "shuffle_salt": "probe-transfer-20261028-v1",
+  "lambda_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "fixed_lambda": 0.1,
+  "drop_control_indices": [
+    3,
+    4,
+    6,
+    26
+  ],
+  "strengths": [
+    0.5,
+    1.0
+  ],
+  "ridge_fit_cap": 4320,
+  "encoder_forward_cap": 0,
+  "wall_seconds": 600,
+  "original_manifest_sha256": "ed54ad53424883cb7679157280d47233e10490860ed2f37f8062ade5dc57c4b4",
+  "original_inference_commit": "12669d220f09c9aa82191939ff7e97758a6ad2ab",
+  "primary": "dedup_nested: same-operator class-macro relative MAE improvement from simple to probe; average losses over repeats/operators/rows within source, then images within class",
+  "status_scope": "known-outcome development reanalysis; not independent confirmation",
+  "exploration_flag": "Primary mean>1e-10 and >=2/3 split effects>1e-10 => EXPLORATORY_SIGNAL_FOR_CONFIRMATION; else any class mean>1e-10 and >=2/3 positive => CLASS_SPECIFIC_EXPLORATORY_SIGNAL; else NO_CONSISTENT_EXPLORATORY_SIGNAL. Descriptive heuristic, not significance or automatic GPU authorization.",
+  "replacement": "NOT_ASSESSED",
+  "relative_numerical_positive_tolerance": 1e-10,
+  "original_artifacts_manifest_sha256": "a13f69d40fb299d73fb8eabc589aeb2e665074c8635405ae4f206a87c9e56a67"
+}
