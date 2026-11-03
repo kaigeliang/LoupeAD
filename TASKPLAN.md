@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-2026-11-03：已有失败逐图分析COMPLETE_VERIFIED：128 query（64正常/64异常）×3参考＋40cal正常＋24参考原图；官方51次FN对应22张、4次FP对应2张。56,199项独立检查通过，AI目视覆盖完整，零新encoder/训练/NN。问题锁定局部缺陷与正常热点混淆及报警读出，尚无新方法有效性主张。独立`research/per-image-failure-audit`继承#39，未合并；[唯一结果入口](research/outputs/per_image_failure_v1/README.md)。
+2026-11-03：已有失败逐图分析COMPLETE_VERIFIED：128 query（64正常/64异常）×3参考＋40cal正常＋24参考原图；官方51次FN对应22张、4次FP对应2张。56,199项独立检查通过，AI目视覆盖完整，零新encoder/训练/NN。问题锁定局部缺陷与正常热点混淆及报警读出，尚无新方法有效性主张。独立`research/per-image-failure-audit`继承#39；本地结果commit `ff82835`。两次结果推送均HTTP408，远端仍冻结`a5f4217`，结果尚未推送、未建新PR、未合并；[唯一结果入口](research/outputs/per_image_failure_v1/README.md)。
 
 2026-11-03：渐进判定小试COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。冻结728124e，32历史开发图、两类seed0，候选19/32早退、与官方零判定差异（FP0/FN3）；但检索48.28ms对完整GPU3.04ms、upper-only24.49ms。8图端到端投影118.67对78.74ms（0.6635×，非实测），两速度门失败。26新forward，独立6,609检查通过，GPU释放，停止固定配方。独立`research/progressive-decision` / [PR #39](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/39)依赖#38、未合并；入口：[结果与复现](research/outputs/progressive_decision_v1/README.md)。
 
