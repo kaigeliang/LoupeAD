@@ -14,6 +14,7 @@ python -m pytest -q -p no:cacheprovider scripts/research/test_export_context_nor
 python -m pytest -q -p no:cacheprovider tests/test_defect_identifiability.py tests/test_m2ad_metadata.py
 python -m pytest -q -p no:cacheprovider tests/test_photometric_contamination.py
 python -m pytest -q -p no:cacheprovider tests/test_defect_composition.py
+python -m pytest -q -p no:cacheprovider scripts/research/test_report_version_identity.py
 python scripts/research/validate_course_review.py
 python scripts/research/analyze_rank_errors.py --self-test
 python scripts/research/audit_rank_errors.py --self-test

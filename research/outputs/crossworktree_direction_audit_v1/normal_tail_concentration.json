@@ -1,0 +1,2111 @@
+{
+  "status": "SMALL_CALIBRATION_TAIL_REMOVAL_NOT_GENERAL_EXPLANATION",
+  "source_sha256": {
+    "april_metric_result.json": "5c3fa9cd3788f301a16476560a7293f368627836a651ba42acf9901508c3e37c",
+    "april_transfer_result.json": "778961eaf4c6c7a2753fbcb108c1769e007a1d505fa90ee0802eaa24a89535d9",
+    "cross_image_tail_screen.json": "19146465c6f35668bc34cc30ebe3803b4e11ea548c100ecadd60167957115be1"
+  },
+  "scope": "Posthoc counterfactual lower bound on fixed saved scores, not actual data removal, recalibration, or method evaluation.",
+  "formula": "For n normal scores and b scores strictly below defect peak x, removing m scores at-or-above x permits x>threshold only if min(n-m,ceil(9*(n-m+1)/10)) <= b, with n-m>0. Highest-score removal is most favourable among subsets of size m.",
+  "audit": {
+    "cases": 208,
+    "count_formula_equals_direct_sorted_truncation": true,
+    "original_calibration_counts_verified": true
+  },
+  "groups": [
+    {
+      "arm": "raw_nn",
+      "category": "all",
+      "peak_noalert_cases": 87,
+      "participating_normals": 315,
+      "overlap_pairs": 1985,
+      "top5_normal_share_of_pairs": 0.04937027707808564,
+      "oracle_remove_min_median_max": [
+        1,
+        13,
+        67
+      ],
+      "requires_more_than_five": 63,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "raw_nn",
+      "category": "macaroni1",
+      "peak_noalert_cases": 21,
+      "participating_normals": 49,
+      "overlap_pairs": 309,
+      "top5_normal_share_of_pairs": 0.28802588996763756,
+      "oracle_remove_min_median_max": [
+        1,
+        4,
+        38
+      ],
+      "requires_more_than_five": 9,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "raw_nn",
+      "category": "macaroni2",
+      "peak_noalert_cases": 16,
+      "participating_normals": 75,
+      "overlap_pairs": 528,
+      "top5_normal_share_of_pairs": 0.13446969696969696,
+      "oracle_remove_min_median_max": [
+        8,
+        29.0,
+        57
+      ],
+      "requires_more_than_five": 16,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "raw_nn",
+      "category": "pcb1",
+      "peak_noalert_cases": 12,
+      "participating_normals": 35,
+      "overlap_pairs": 192,
+      "top5_normal_share_of_pairs": 0.2760416666666667,
+      "oracle_remove_min_median_max": [
+        3,
+        6.5,
+        24
+      ],
+      "requires_more_than_five": 7,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "raw_nn",
+      "category": "pcb2",
+      "peak_noalert_cases": 14,
+      "participating_normals": 68,
+      "overlap_pairs": 319,
+      "top5_normal_share_of_pairs": 0.1786833855799373,
+      "oracle_remove_min_median_max": [
+        1,
+        14.0,
+        55
+      ],
+      "requires_more_than_five": 13,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "raw_nn",
+      "category": "pcb3",
+      "peak_noalert_cases": 23,
+      "participating_normals": 80,
+      "overlap_pairs": 629,
+      "top5_normal_share_of_pairs": 0.15421303656597773,
+      "oracle_remove_min_median_max": [
+        1,
+        14,
+        67
+      ],
+      "requires_more_than_five": 18,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "raw_nn",
+      "category": "pcb4",
+      "peak_noalert_cases": 1,
+      "participating_normals": 8,
+      "overlap_pairs": 8,
+      "top5_normal_share_of_pairs": 0.625,
+      "oracle_remove_min_median_max": [
+        1,
+        1,
+        1
+      ],
+      "requires_more_than_five": 0,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "april_learned",
+      "category": "all",
+      "peak_noalert_cases": 121,
+      "participating_normals": 374,
+      "overlap_pairs": 2767,
+      "top5_normal_share_of_pairs": 0.049512106975063246,
+      "oracle_remove_min_median_max": [
+        1,
+        13,
+        72
+      ],
+      "requires_more_than_five": 93,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "april_learned",
+      "category": "macaroni1",
+      "peak_noalert_cases": 20,
+      "participating_normals": 67,
+      "overlap_pairs": 445,
+      "top5_normal_share_of_pairs": 0.19325842696629214,
+      "oracle_remove_min_median_max": [
+        1,
+        9.5,
+        54
+      ],
+      "requires_more_than_five": 16,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "april_learned",
+      "category": "macaroni2",
+      "peak_noalert_cases": 32,
+      "participating_normals": 80,
+      "overlap_pairs": 990,
+      "top5_normal_share_of_pairs": 0.1383838383838384,
+      "oracle_remove_min_median_max": [
+        4,
+        23.5,
+        67
+      ],
+      "requires_more_than_five": 31,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "april_learned",
+      "category": "pcb1",
+      "peak_noalert_cases": 12,
+      "participating_normals": 68,
+      "overlap_pairs": 251,
+      "top5_normal_share_of_pairs": 0.199203187250996,
+      "oracle_remove_min_median_max": [
+        1,
+        11.5,
+        54
+      ],
+      "requires_more_than_five": 9,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "april_learned",
+      "category": "pcb2",
+      "peak_noalert_cases": 27,
+      "participating_normals": 42,
+      "overlap_pairs": 428,
+      "top5_normal_share_of_pairs": 0.2780373831775701,
+      "oracle_remove_min_median_max": [
+        1,
+        8,
+        28
+      ],
+      "requires_more_than_five": 15,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "april_learned",
+      "category": "pcb3",
+      "peak_noalert_cases": 23,
+      "participating_normals": 84,
+      "overlap_pairs": 552,
+      "top5_normal_share_of_pairs": 0.17391304347826086,
+      "oracle_remove_min_median_max": [
+        1,
+        18,
+        72
+      ],
+      "requires_more_than_five": 19,
+      "no_nonempty_solution": 0
+    },
+    {
+      "arm": "april_learned",
+      "category": "pcb4",
+      "peak_noalert_cases": 7,
+      "participating_normals": 33,
+      "overlap_pairs": 101,
+      "top5_normal_share_of_pairs": 0.31683168316831684,
+      "oracle_remove_min_median_max": [
+        1,
+        3,
+        21
+      ],
+      "requires_more_than_five": 3,
+      "no_nonempty_solution": 0
+    }
+  ],
+  "rows": [
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/091.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 21,
+      "minimum_oracle_removals": 16,
+      "minimum_fraction": 0.2
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/097.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 22,
+      "minimum_oracle_removals": 17,
+      "minimum_fraction": 0.2125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/008.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/072.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/005.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/037.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/033.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/017.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/083.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/085.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.1375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/010.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/002.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 31,
+      "minimum_oracle_removals": 27,
+      "minimum_fraction": 0.3375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/049.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 20,
+      "minimum_oracle_removals": 15,
+      "minimum_fraction": 0.1875
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/035.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/022.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/034.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/028.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/001.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 22,
+      "minimum_oracle_removals": 17,
+      "minimum_fraction": 0.2125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/015.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 41,
+      "minimum_oracle_removals": 38,
+      "minimum_fraction": 0.475
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/012.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni1/Data/Images/Anomaly/007.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/095.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 22,
+      "minimum_oracle_removals": 17,
+      "minimum_fraction": 0.2125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/051.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 58,
+      "minimum_oracle_removals": 57,
+      "minimum_fraction": 0.7125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/077.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 27,
+      "minimum_oracle_removals": 23,
+      "minimum_fraction": 0.2875
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/087.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 53,
+      "minimum_oracle_removals": 51,
+      "minimum_fraction": 0.6375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/033.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 28,
+      "minimum_oracle_removals": 24,
+      "minimum_fraction": 0.3
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/006.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.1375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/080.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 51,
+      "minimum_oracle_removals": 49,
+      "minimum_fraction": 0.6125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/083.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 37,
+      "minimum_oracle_removals": 34,
+      "minimum_fraction": 0.425
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/071.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 29,
+      "minimum_oracle_removals": 25,
+      "minimum_fraction": 0.3125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/055.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 37,
+      "minimum_oracle_removals": 34,
+      "minimum_fraction": 0.425
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/079.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 15,
+      "minimum_oracle_removals": 9,
+      "minimum_fraction": 0.1125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/005.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 37,
+      "minimum_oracle_removals": 34,
+      "minimum_fraction": 0.425
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/094.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 34,
+      "minimum_oracle_removals": 30,
+      "minimum_fraction": 0.375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/098.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 32,
+      "minimum_oracle_removals": 28,
+      "minimum_fraction": 0.35
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/096.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 37,
+      "minimum_oracle_removals": 34,
+      "minimum_fraction": 0.425
+    },
+    {
+      "arm": "raw_nn",
+      "image": "macaroni2/Data/Images/Anomaly/072.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/083.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.2625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/045.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.075
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/003.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/082.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 28,
+      "minimum_oracle_removals": 24,
+      "minimum_fraction": 0.3
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/019.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 28,
+      "minimum_oracle_removals": 24,
+      "minimum_fraction": 0.3
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/005.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/044.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/087.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/002.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/011.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/086.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 18,
+      "minimum_oracle_removals": 13,
+      "minimum_fraction": 0.1625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb1/Data/Images/Anomaly/097.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.1375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/066.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/063.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 56,
+      "minimum_oracle_removals": 55,
+      "minimum_fraction": 0.6875
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/022.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 28,
+      "minimum_oracle_removals": 24,
+      "minimum_fraction": 0.3
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/065.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 20,
+      "minimum_oracle_removals": 15,
+      "minimum_fraction": 0.1875
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/051.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 44,
+      "minimum_oracle_removals": 41,
+      "minimum_fraction": 0.5125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/054.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 18,
+      "minimum_oracle_removals": 13,
+      "minimum_fraction": 0.1625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/069.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 23,
+      "minimum_oracle_removals": 18,
+      "minimum_fraction": 0.225
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/049.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 23,
+      "minimum_oracle_removals": 18,
+      "minimum_fraction": 0.225
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/072.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/070.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 24,
+      "minimum_oracle_removals": 19,
+      "minimum_fraction": 0.2375
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/042.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/077.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 16,
+      "minimum_oracle_removals": 10,
+      "minimum_fraction": 0.125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/017.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb2/Data/Images/Anomaly/000.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 18,
+      "minimum_oracle_removals": 13,
+      "minimum_fraction": 0.1625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/057.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.13580246913580246
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/023.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.06172839506172839
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/072.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 41,
+      "minimum_oracle_removals": 38,
+      "minimum_fraction": 0.475
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/098.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 67,
+      "minimum_oracle_removals": 67,
+      "minimum_fraction": 0.8271604938271605
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/002.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.012345679012345678
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/014.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.09876543209876543
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/050.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 56,
+      "minimum_oracle_removals": 55,
+      "minimum_fraction": 0.6790123456790124
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/062.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.08641975308641975
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/035.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 2,
+      "minimum_fraction": 0.024691358024691357
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/046.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 37,
+      "minimum_oracle_removals": 34,
+      "minimum_fraction": 0.41975308641975306
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/073.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 19,
+      "minimum_oracle_removals": 14,
+      "minimum_fraction": 0.1728395061728395
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/091.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/051.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 45,
+      "minimum_oracle_removals": 42,
+      "minimum_fraction": 0.5185185185185185
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/063.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 18,
+      "minimum_oracle_removals": 12,
+      "minimum_fraction": 0.14814814814814814
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/075.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 2,
+      "minimum_fraction": 0.024691358024691357
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/032.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 38,
+      "minimum_oracle_removals": 35,
+      "minimum_fraction": 0.43209876543209874
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/021.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 40,
+      "minimum_oracle_removals": 37,
+      "minimum_fraction": 0.4567901234567901
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/048.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 40,
+      "minimum_oracle_removals": 37,
+      "minimum_fraction": 0.4567901234567901
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/060.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 35,
+      "minimum_oracle_removals": 31,
+      "minimum_fraction": 0.38271604938271603
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/078.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 15,
+      "minimum_oracle_removals": 9,
+      "minimum_fraction": 0.1111111111111111
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/061.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/080.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 35,
+      "minimum_oracle_removals": 31,
+      "minimum_fraction": 0.38271604938271603
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb3/Data/Images/Anomaly/022.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 37,
+      "minimum_oracle_removals": 34,
+      "minimum_fraction": 0.41975308641975306
+    },
+    {
+      "arm": "raw_nn",
+      "image": "pcb4/Data/Images/Anomaly/023.JPG",
+      "category": "pcb4",
+      "calibration_n": 81,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.012345679012345678
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/053.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.075
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/069.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 18,
+      "minimum_oracle_removals": 13,
+      "minimum_fraction": 0.1625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/030.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/084.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 16,
+      "minimum_oracle_removals": 10,
+      "minimum_fraction": 0.125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/072.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/037.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 38,
+      "minimum_oracle_removals": 35,
+      "minimum_fraction": 0.4375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/017.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 52,
+      "minimum_oracle_removals": 50,
+      "minimum_fraction": 0.625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/055.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 32,
+      "minimum_oracle_removals": 28,
+      "minimum_fraction": 0.35
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/085.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 38,
+      "minimum_oracle_removals": 35,
+      "minimum_fraction": 0.4375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/021.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/049.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 15,
+      "minimum_oracle_removals": 9,
+      "minimum_fraction": 0.1125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/096.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 55,
+      "minimum_oracle_removals": 54,
+      "minimum_fraction": 0.675
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/035.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.075
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/088.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 32,
+      "minimum_oracle_removals": 28,
+      "minimum_fraction": 0.35
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/034.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/080.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.2625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/078.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 25,
+      "minimum_oracle_removals": 20,
+      "minimum_fraction": 0.25
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/048.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/095.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni1/Data/Images/Anomaly/013.JPG",
+      "category": "macaroni1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/095.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 41,
+      "minimum_oracle_removals": 38,
+      "minimum_fraction": 0.475
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/044.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 40,
+      "minimum_oracle_removals": 37,
+      "minimum_fraction": 0.4625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/012.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 53,
+      "minimum_oracle_removals": 51,
+      "minimum_fraction": 0.6375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/091.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.1375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/031.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 33,
+      "minimum_oracle_removals": 29,
+      "minimum_fraction": 0.3625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/016.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/015.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 67,
+      "minimum_oracle_removals": 67,
+      "minimum_fraction": 0.8375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/047.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/025.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 36,
+      "minimum_oracle_removals": 33,
+      "minimum_fraction": 0.4125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/022.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/020.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 23,
+      "minimum_oracle_removals": 18,
+      "minimum_fraction": 0.225
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/050.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.1375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/061.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/083.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 64,
+      "minimum_oracle_removals": 64,
+      "minimum_fraction": 0.8
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/068.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 57,
+      "minimum_oracle_removals": 56,
+      "minimum_fraction": 0.7
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/093.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.1375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/071.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 27,
+      "minimum_oracle_removals": 23,
+      "minimum_fraction": 0.2875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/009.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 32,
+      "minimum_oracle_removals": 28,
+      "minimum_fraction": 0.35
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/013.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.075
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/019.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 31,
+      "minimum_oracle_removals": 27,
+      "minimum_fraction": 0.3375
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/049.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 18,
+      "minimum_oracle_removals": 13,
+      "minimum_fraction": 0.1625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/063.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 40,
+      "minimum_oracle_removals": 37,
+      "minimum_fraction": 0.4625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/005.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/094.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.2625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/010.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 58,
+      "minimum_oracle_removals": 57,
+      "minimum_fraction": 0.7125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/043.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.2625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/007.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.075
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/090.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 43,
+      "minimum_oracle_removals": 40,
+      "minimum_fraction": 0.5
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/089.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 54,
+      "minimum_oracle_removals": 53,
+      "minimum_fraction": 0.6625
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/024.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 27,
+      "minimum_oracle_removals": 23,
+      "minimum_fraction": 0.2875
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/017.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 29,
+      "minimum_oracle_removals": 25,
+      "minimum_fraction": 0.3125
+    },
+    {
+      "arm": "april_learned",
+      "image": "macaroni2/Data/Images/Anomaly/004.JPG",
+      "category": "macaroni2",
+      "calibration_n": 80,
+      "at_or_above_gt": 28,
+      "minimum_oracle_removals": 24,
+      "minimum_fraction": 0.3
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/092.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.075
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/028.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 55,
+      "minimum_oracle_removals": 54,
+      "minimum_fraction": 0.675
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/054.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/032.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/040.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 25,
+      "minimum_oracle_removals": 20,
+      "minimum_fraction": 0.25
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/037.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/012.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 20,
+      "minimum_oracle_removals": 15,
+      "minimum_fraction": 0.1875
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/087.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 22,
+      "minimum_oracle_removals": 17,
+      "minimum_fraction": 0.2125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/041.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 22,
+      "minimum_oracle_removals": 17,
+      "minimum_fraction": 0.2125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/059.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/068.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.075
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb1/Data/Images/Anomaly/013.JPG",
+      "category": "pcb1",
+      "calibration_n": 80,
+      "at_or_above_gt": 43,
+      "minimum_oracle_removals": 40,
+      "minimum_fraction": 0.5
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/030.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/008.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 15,
+      "minimum_oracle_removals": 9,
+      "minimum_fraction": 0.1125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/026.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/089.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.0875
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/007.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/066.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 22,
+      "minimum_oracle_removals": 17,
+      "minimum_fraction": 0.2125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/063.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 22,
+      "minimum_oracle_removals": 17,
+      "minimum_fraction": 0.2125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/018.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.1
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/090.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 29,
+      "minimum_oracle_removals": 25,
+      "minimum_fraction": 0.3125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/022.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/013.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 15,
+      "minimum_oracle_removals": 9,
+      "minimum_fraction": 0.1125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/067.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/085.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.2625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/065.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 21,
+      "minimum_oracle_removals": 16,
+      "minimum_fraction": 0.2
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/095.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/037.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/093.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/003.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.2625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/031.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/073.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.0125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/072.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 19,
+      "minimum_oracle_removals": 14,
+      "minimum_fraction": 0.175
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/004.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/077.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 32,
+      "minimum_oracle_removals": 28,
+      "minimum_fraction": 0.35
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/080.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 16,
+      "minimum_oracle_removals": 10,
+      "minimum_fraction": 0.125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/044.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.0625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/062.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 10,
+      "minimum_oracle_removals": 4,
+      "minimum_fraction": 0.05
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb2/Data/Images/Anomaly/071.JPG",
+      "category": "pcb2",
+      "calibration_n": 80,
+      "at_or_above_gt": 24,
+      "minimum_oracle_removals": 19,
+      "minimum_fraction": 0.2375
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/036.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 23,
+      "minimum_oracle_removals": 18,
+      "minimum_fraction": 0.2222222222222222
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/010.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 15,
+      "minimum_oracle_removals": 9,
+      "minimum_fraction": 0.1125
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/020.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 23,
+      "minimum_oracle_removals": 18,
+      "minimum_fraction": 0.2222222222222222
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/062.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 32,
+      "minimum_oracle_removals": 28,
+      "minimum_fraction": 0.345679012345679
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/039.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 13,
+      "minimum_oracle_removals": 7,
+      "minimum_fraction": 0.08641975308641975
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/074.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 24,
+      "minimum_oracle_removals": 19,
+      "minimum_fraction": 0.2345679012345679
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/029.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 25,
+      "minimum_oracle_removals": 20,
+      "minimum_fraction": 0.25
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/018.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.06172839506172839
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/090.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 30,
+      "minimum_oracle_removals": 26,
+      "minimum_fraction": 0.32098765432098764
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/008.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 46,
+      "minimum_oracle_removals": 44,
+      "minimum_fraction": 0.55
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/012.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 11,
+      "minimum_oracle_removals": 5,
+      "minimum_fraction": 0.06172839506172839
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/073.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 23,
+      "minimum_oracle_removals": 18,
+      "minimum_fraction": 0.2222222222222222
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/085.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 46,
+      "minimum_oracle_removals": 44,
+      "minimum_fraction": 0.5432098765432098
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/077.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 25,
+      "minimum_oracle_removals": 20,
+      "minimum_fraction": 0.25
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/084.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 72,
+      "minimum_oracle_removals": 72,
+      "minimum_fraction": 0.8888888888888888
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/033.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.2625
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/026.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.012345679012345678
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/013.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 14,
+      "minimum_oracle_removals": 8,
+      "minimum_fraction": 0.09876543209876543
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/070.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 12,
+      "minimum_oracle_removals": 6,
+      "minimum_fraction": 0.07407407407407407
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/009.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.012345679012345678
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/061.JPG",
+      "category": "pcb3",
+      "calibration_n": 80,
+      "at_or_above_gt": 25,
+      "minimum_oracle_removals": 20,
+      "minimum_fraction": 0.25
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/031.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 24,
+      "minimum_oracle_removals": 19,
+      "minimum_fraction": 0.2345679012345679
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb3/Data/Images/Anomaly/076.JPG",
+      "category": "pcb3",
+      "calibration_n": 81,
+      "at_or_above_gt": 16,
+      "minimum_oracle_removals": 10,
+      "minimum_fraction": 0.12345679012345678
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb4/Data/Images/Anomaly/009.JPG",
+      "category": "pcb4",
+      "calibration_n": 81,
+      "at_or_above_gt": 8,
+      "minimum_oracle_removals": 1,
+      "minimum_fraction": 0.012345679012345678
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb4/Data/Images/Anomaly/084.JPG",
+      "category": "pcb4",
+      "calibration_n": 81,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 2,
+      "minimum_fraction": 0.024691358024691357
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb4/Data/Images/Anomaly/081.JPG",
+      "category": "pcb4",
+      "calibration_n": 81,
+      "at_or_above_gt": 17,
+      "minimum_oracle_removals": 11,
+      "minimum_fraction": 0.13580246913580246
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb4/Data/Images/Anomaly/058.JPG",
+      "category": "pcb4",
+      "calibration_n": 81,
+      "at_or_above_gt": 23,
+      "minimum_oracle_removals": 18,
+      "minimum_fraction": 0.2222222222222222
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb4/Data/Images/Anomaly/042.JPG",
+      "category": "pcb4",
+      "calibration_n": 81,
+      "at_or_above_gt": 26,
+      "minimum_oracle_removals": 21,
+      "minimum_fraction": 0.25925925925925924
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb4/Data/Images/Anomaly/047.JPG",
+      "category": "pcb4",
+      "calibration_n": 80,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 3,
+      "minimum_fraction": 0.0375
+    },
+    {
+      "arm": "april_learned",
+      "image": "pcb4/Data/Images/Anomaly/052.JPG",
+      "category": "pcb4",
+      "calibration_n": 81,
+      "at_or_above_gt": 9,
+      "minimum_oracle_removals": 2,
+      "minimum_fraction": 0.024691358024691357
+    }
+  ],
+  "limits": [
+    "Uses target GT to define diagnostic peak and hindsight removals; cannot deploy or select a normal subset this way.",
+    "Count mass does not identify physical cause, contamination, annotation error, or capture groups.",
+    "Five chosen as descriptive small-count marker after results, not preregistered hypothesis test.",
+    "Pair concentration is nested by score order and fold eligibility, not independent statistical evidence.",
+    "Macro-all top5 spans categories with separate thresholds; class-specific groups are the relevant comparison.",
+    "Does not establish that no normal subpopulation or nuisance explains the tail.",
+    "No new predictions,actual thresholds,GPU,training,or deleted data."
+  ],
+  "decision": "Do not pursue trimming a handful of hard calibration normals as the proposed repair. A new mechanism must explain broader labeled-normal score overlap while preserving defects; no new-methodGO."
+}

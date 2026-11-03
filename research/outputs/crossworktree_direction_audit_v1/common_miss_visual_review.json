@@ -1,0 +1,63 @@
+{
+  "status": "MODEL_VISUALLY_REVIEWED_NOT_METHOD_GO",
+  "selection": "All9 common misses whose oracle normal-alarm cost >10percent, plus first baseline normal path per represented class; outcome-selected development audit",
+  "source_receipt": {
+    "paths": [
+      "candle/Data/Images/Anomaly/000.JPG",
+      "candle/Data/Images/Anomaly/031.JPG",
+      "capsules/Data/Images/Anomaly/029.JPG",
+      "chewinggum/Data/Images/Anomaly/032.JPG",
+      "chewinggum/Data/Images/Anomaly/033.JPG",
+      "chewinggum/Data/Images/Anomaly/037.JPG",
+      "candle/Data/Images/Anomaly/037.JPG",
+      "candle/Data/Images/Anomaly/039.JPG",
+      "candle/Data/Images/Anomaly/062.JPG",
+      "candle/Data/Images/Normal/0011.JPG",
+      "capsules/Data/Images/Normal/011.JPG",
+      "chewinggum/Data/Images/Normal/006.JPG"
+    ],
+    "hashes": {
+      "candle/Data/Images/Anomaly/037.JPG": "2bfbfcfee08cda4d6cba1381101de93ed918128c55a5ee2da3c2214e2be1bffe",
+      "candle/Data/Images/Anomaly/031.JPG": "2f7c1bc64e4f849d1d884b8a77c80dfee6d277424b99637a5e31d6f45ecd88cd",
+      "candle/Data/Images/Anomaly/039.JPG": "12a9a69f4a3e8ec4712c8e600caf54acc28b8dce79928a0eab994dc18a8f48ae",
+      "candle/Data/Images/Anomaly/062.JPG": "888cc1ea92637bf0e46d2ee3f31d7e89fa874012123538b8bb6f2fd8303c106e",
+      "candle/Data/Images/Anomaly/000.JPG": "c004dbc05698f01cf415e07d2a8cf8fef48aa19516eece6600e13f92f1f788b7",
+      "candle/Data/Images/Normal/0011.JPG": "26da76bd9dbc5212bb4ae59a394aeb51a624ee42a67a318671fe02cdcb52443f",
+      "candle/Data/Masks/Anomaly/037.png": "e6093ee052038fc045441694c68f37e258ed71596545d21d2c85f31b638345f3",
+      "candle/Data/Masks/Anomaly/000.png": "fa8fcb5600dfc492fabf989aa7accfd9adc35a198df8bc70ba9d1d715e965004",
+      "candle/Data/Masks/Anomaly/062.png": "8497bdd5442ad8b13920e86d1adb3d90f8d72747b38f5090edce84f4f09b9d7a",
+      "candle/Data/Masks/Anomaly/031.png": "a318c2ea6aa43b7c4041b3bde599745cc5688332d2e35b4de75945fda5f9f29e",
+      "candle/Data/Masks/Anomaly/039.png": "7fd0a433c390aa4d36a519b2e12e5c86e97cf9faea66c938c456b8f23b0ce535",
+      "capsules/Data/Images/Anomaly/029.JPG": "588533c0f13ff59f2f955428527de165373afcebf11b164b004f984ea1bd845d",
+      "capsules/Data/Images/Normal/011.JPG": "f5bbabfeef8e263ea8bbb99fef0c3cd9837558022b493f8b7eb4bd28c455123f",
+      "capsules/Data/Masks/Anomaly/029.png": "b1f0bf8f173cd5b431bf62a1f53c4a85a666915e5f925eca96133e0a7b03ded9",
+      "chewinggum/Data/Images/Anomaly/032.JPG": "e2d478026faeb2436c97d55adf37db0a96ddafcca630ff1af604e3557946b691",
+      "chewinggum/Data/Images/Anomaly/037.JPG": "fe73199d499805fe9e3a0848b6a883b7af314fb944f64b87a342b30dfac9e926",
+      "chewinggum/Data/Images/Anomaly/033.JPG": "9c0b8e16d180e75546c9adc9615ae010850ed22e8e0af6057c85f7b653c20ea7",
+      "chewinggum/Data/Images/Normal/006.JPG": "0744bba52b948a7f30051e1633bb2b1e1e88e11c56c8c24acd5fac347a165172",
+      "chewinggum/Data/Masks/Anomaly/032.png": "51b7733ff808730000ee736dcc2c3bfe23d12d72784651b2c95f8024d1f7316c",
+      "chewinggum/Data/Masks/Anomaly/033.png": "8480d93029cb50fb4e35ccd2ae974959ea158662c77c7c41d590203d5ee8d143",
+      "chewinggum/Data/Masks/Anomaly/037.png": "8253dd5fb64f3794763d35e816e989d06767cfd852e901405060e8dd16f0de2f"
+    }
+  },
+  "mask_rendering": "Original nonzero semantic mask values mapped to255 for display. Initial raw-value mask thumbnails were near-black and replaced before interpretation; source masks unchanged.",
+  "observations": {
+    "candle/000": "Four candles remain present; annotated defect lies near upper-left candle wick, not a missing whole candle.",
+    "candle/031": "GT near lower-left wick, slender curved region.",
+    "candle/037": "GT near lower-right wick, small region.",
+    "candle/039": "GT near lower-left wick, elongated region.",
+    "candle/062": "GT near lower-right wick; extra-type metadata does not mean extra whole candle.",
+    "chewinggum/032": "GT at multiple corners plus narrow left-side region; mixed missing/scratch metadata.",
+    "chewinggum/033": "GT small bottom-corner regions.",
+    "chewinggum/037": "GT lower-left corner.",
+    "capsules/029": "GT one small local region among many capsules; bubble metadata, cannot infer3D geometry from thumbnail."
+  },
+  "interpretation": "Observed common weakness includes fine part/contour changes. Whole-object counting does not explain this selected set. Not evidence of one shared causal mechanism or a new method.",
+  "limitations": [
+    "Only3 normal exemplars, insufficient characterization of normal variability.",
+    "GT assisted visualization is diagnostic only; GT must not guide inference region selection.",
+    "No human gold, geometric alignment audit or physical cause verification.",
+    "Do not restart withdrawn semantic annotation or reverse-coverage experiment."
+  ],
+  "next_evidence_needed": "Normal-only structural correspondences and variation must be characterized before proposing part/contour detector; compare existing registration/shape methods and distinguish absent evidence from lowcontrast."
+}

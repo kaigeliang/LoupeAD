@@ -1,0 +1,142 @@
+{
+  "status": "NO_OBSERVED_QUANTIZATION_TABLE_SHIFT_IN_AVAILABLE_SIX_CATEGORY_ROOT",
+  "source_root": "/data/disk1/home/kgliang033/projects/aiaa3201-member-b-baselines/data/visa12/raw",
+  "remote_receipt": "/data/disk1/home/kgliang033/runs/visa_jpeg_header_audit_20261102.json",
+  "local_receipt": "cache/jpeg_header_audit/remote_headers.json",
+  "receipt_sha256": "e4e930b046819e724575215f8c857779ba3ef97a4c35a3aee4575fc5d8600283",
+  "images": 6616,
+  "summary": {
+    "macaroni1": {
+      "Normal": {
+        "n": 1000,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 1000
+        },
+        "sizes": {
+          "(1500, 1000)": 1000
+        }
+      },
+      "Anomaly": {
+        "n": 100,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 100
+        },
+        "sizes": {
+          "(1500, 1000)": 100
+        }
+      }
+    },
+    "macaroni2": {
+      "Normal": {
+        "n": 1000,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 1000
+        },
+        "sizes": {
+          "(1500, 1000)": 1000
+        }
+      },
+      "Anomaly": {
+        "n": 100,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 100
+        },
+        "sizes": {
+          "(1500, 1000)": 100
+        }
+      }
+    },
+    "pcb1": {
+      "Normal": {
+        "n": 1004,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 1004
+        },
+        "sizes": {
+          "(1404, 1070)": 1004
+        }
+      },
+      "Anomaly": {
+        "n": 100,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 100
+        },
+        "sizes": {
+          "(1404, 1070)": 100
+        }
+      }
+    },
+    "pcb2": {
+      "Normal": {
+        "n": 1001,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 1001
+        },
+        "sizes": {
+          "(1404, 1070)": 1001
+        }
+      },
+      "Anomaly": {
+        "n": 100,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 100
+        },
+        "sizes": {
+          "(1404, 1070)": 100
+        }
+      }
+    },
+    "pcb3": {
+      "Normal": {
+        "n": 1006,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 1006
+        },
+        "sizes": {
+          "(1562, 960)": 1006
+        }
+      },
+      "Anomaly": {
+        "n": 100,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 100
+        },
+        "sizes": {
+          "(1562, 960)": 100
+        }
+      }
+    },
+    "pcb4": {
+      "Normal": {
+        "n": 1005,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 1005
+        },
+        "sizes": {
+          "(1358, 1104)": 1005
+        }
+      },
+      "Anomaly": {
+        "n": 100,
+        "qt_counts": {
+          "2670630d69c8ec98e4043046a2a1ea1ff2e460b42b21715f3a7b0f3b798e30bc": 100
+        },
+        "sizes": {
+          "(1358, 1104)": 100
+        }
+      }
+    }
+  },
+  "scope": "Six available categories macaroni1/2 and pcb1/2/3/4 only. PIL Image.open header inspection without pixel decoding/model inference. All enumerated image paths unique. Does not certify the root as original official split, exclude identical decoded-content duplicates, or cover original six categories. File bytes not individually hashed.",
+  "conclusion": "No per-image stored JPEG quantization-table variation observed here. This rejects using table differences as the explaining variable in this cohort, not spatial compression artifact effects, earlier recompression history or compression robustness in general. No established link to actual model FP/FN.",
+  "prior": {
+    "url": "https://just.ustc.edu.cn/cn/article/doi/10.52396/JUSTC-2022-0165?viewType=HTML",
+    "title": "Robustness benchmark for unsupervised anomaly detection models",
+    "read_scope": "Publisher abstract only; MVTec-C and feature alignment module for corruption drift. No reproduction."
+  },
+  "decision": "Do not launch generic synthetic compression sweep or frequency branch as a new method. Require real FP/FN association and distinctive defect-preserving mechanism first.",
+  "resources": {
+    "model_forwards": 0,
+    "gpu": false
+  }
+}

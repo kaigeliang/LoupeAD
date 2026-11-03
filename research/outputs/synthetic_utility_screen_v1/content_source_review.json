@@ -1,0 +1,22 @@
+{
+  "status": "SOURCE_COMPARISON_COMPLETE_SUPERVISION_UNQUALIFIED",
+  "review_scope": "All15 source/generated/mask triplets visually inspected by model in three panels; no independent human labels.",
+  "source_identity": "15 copied source files match existing official MVTec course manifest SHA; published generator input file hashes unavailable.",
+  "code_evidence": {
+    "commit": "b27ae7b0af8d0b0cffc30471b938d119e3e29370",
+    "path": "src/change_detection/binarize_heatmaps.py",
+    "lines": "359-371",
+    "finding": "threshold heatmap, binary_mask=(heatmap>thresh).astype(uint8)*255, save PNG; high response white, not inverse in this code path.",
+    "limit": "Current code is not a production receipt for the released masks. No author code executed."
+  },
+  "observations": {
+    "wood_toothbrush": "Source comparisons show broad texture/bristle changes; broad masks cannot be rejected solely by area.",
+    "metal_nut_pill": "Distributed surface appearance changes are visible; exact defect extent remains uncertain.",
+    "carpet_hazelnut_leather_grid": "Visible introduced local defect roughly co-located with mask; not pixel-accuracy verification.",
+    "zipper": "Object silhouette/border placement differs between source and generated image; mask includes a right-side stripe. Nuisance geometric editing is a candidate explanation, not quantified defect error.",
+    "transistor": "Local exposed interior and crack versus broad casing mask; exact correspondence needs pixel review."
+  },
+  "decision": "Do not invert masks or label all broad masks wrong. Do not train as trusted pixel GT yet. Potential study would distinguish intended defect edits from collateral image changes, requiring baseline novelty checks and source-aligned evidence, not merely change detection.",
+  "next": "Quantify fixed-subset geometric/photometric changes and inspect producer registration/mask construction; establish whether nuisance signal is independently identifiable without target defect GT.",
+  "training_run": false
+}

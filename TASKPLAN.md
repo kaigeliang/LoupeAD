@@ -1,5 +1,17 @@
 # 当前状态与待办
 
+2026-11-02 MPDD独立确认与机制分析完成：六类458测试/508原区域，643次前向、零训练，预测先seal后GT；三seed充分覆盖净+30/+40/+47。校准删一揭示局部退步敏感性但总体净增稳健；旧地图预测信号未通过跨类门槛。首读[完整结果](research/outputs/modern_confirmation_v1/README.md#完成结果mpdd与机制分析)。不继续在MPDD筛特征，不据局部例子宣称新方法。
+
+2026-11-02 MPDD访问根因已更正：之前urllib未保留分享重定向Cookie，导致403；使用CookieJar后Mac/服务器均匿名200并列出六类。作者链接可用，访问阻塞解除；全量数据资格与独立确认仍待执行。见[访问诊断](research/outputs/modern_confirmation_v1/access_diagnosis.json)，历史失败回执保留。
+
+2026-11-02 现代对照已按冻结协议实际执行：22组配对、390份现代类配置detail核验；AD主检验3seed与18次检验均双标准净改善，AC几何对照any-hit+12/>50%−40。已将反证写进研究稿；独立MPDD确认因作者链接两端403且无合格副本而未运行，非实验负结果。首读[现代对照与确认入口](research/outputs/modern_confirmation_v1/README.md)。用户已授权必要实验；数据门未过，不启动无效GPU任务。
+
+2026-11-02 缓存补证与英文研究稿完成：600原GT哈希/7200组件记录核验；61/75丢失命中可解析身份且非单像素。MVTec15类1725图1888原区域的既有配准对照复算，always-output any-hit净+11而>50%覆盖净−5；另一家族案例，非JOINT独立确认。首读[报告入口](report/README.md)及8页研究稿；E1/E2/E3均有进展但未全部通过。只读CPU/旧缓存，无训练或新推理，旧STOP保留。
+
+2026-11-02 新版课程PDF核查完成：5页，arXiv/AE/AC/额外鲁棒性可选，六类及5困难例；指定seeds0/1/2与排序前20正常demo校准，旧冻结结果尚未按此对齐，agnostic本身已符合。见[课程约束](docs/COURSE_REQUIREMENTS.md)。用户要求加入CVPR三项证据补强，已在[研究稿§7](report/STORY.md#7-三项证据补强包已开始缓存补证)列E1设计认识/E2泛化范围/E3区域与门控语义；现已获用户授权先做缓存补证，首轮7200异常组件关联与4320正常零GT核验通过；149条小图漏报中仅73条/31原图丢失既有小区域命中。E1部分、E2未通过、E3语义已收窄；首次MVTec分类SSH曾超时，现已恢复并完成第二轮核查。见[研究稿§8](report/STORY.md#8-缓存补证首轮结果2026-11-02部分完成)，不训练/新推理。
+
+2026-11-02 分析故事定向核查完成：AUPIMO正式版及IAP/PL/PCT/像素评价论文共5篇相关正文已核读；逐图、区域成功、negative flips均非新概念。主线收窄为具体操作的证据/决策归因；补入英文摘要、引言与CVPR缺口。仅复核11520既有决策，未运行新指标、训练、推理或新实验。首读[报告入口](report/README.md)，其中STORY与PRIOR_ART分别为叙事和先例依据。已有STOP保持，当前仍无CVPR投稿强度确认。
+
 文档更新：2026-10-29。本轮完成缺陷共存证据干扰的CPU必要性筛查，按冻结联合门槛NO_GO；此前按用户修订的共享效率标准完成MVTec补测与基线收尾，原独占方案/NOT_RUN和全部历史负结果保留。DINOv3对照仍未运行；课程/论文提交及人工验收另计。分工见 [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md)。
 
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
@@ -10,6 +22,7 @@ Luna 滚动研究Goal（2026-10-27）：Goal目标是持续自主探索并验证
 
 | 工作 / 负责人 | 已记录状态 | 下一步与唯一入口 |
 |---|---|---|
+| 真实FP/FN问题表与参考身份控制 / 本线程 | MPDD_COMPLETE / PREDICTOR_NO_ADDED_VALUE：主实验与机制补证完成，不继续新模块筛选 | [研究路线§3.5](docs/RESEARCH_SCOPE.md#35-下一项验证及退出条件)；用户已授权冻结MPDD独立确认推理；不训练，不扩展候选。[Draft PR #35](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/35)，分支`research/failure-led-agenda` |
 | 缺陷共存证据干扰 / 本线程，独立agent复核 | COMPLETE / VERIFIED / NO_GO：360CPU forward，24原生异常主干预下降≥10%为0例、local-hit丢失0；合成encoder gap1.83%低于5%门槛，独立审核通过 | [唯一入口](research/outputs/defect_composition_v1/README.md)；[Draft PR #34](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/34)待审、未合并。停止本版本，不训练/扩矩阵；单模型小型development诊断，非方法收益或CVPR新颖性证明 |
 | 缺陷独立光照校正 / 本线程，独立agent复核 | COMPLETE / VERIFIED / STOP：六类24正常背景、2304配对干预；trimmed10方向响应99.9887%，block98.5172%，0/24背景达额外优势门槛；独立复算通过 | [唯一入口](research/outputs/photometric_contamination_v1/README.md)；[Draft PR #33](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/33)待审、未合并。按冻结门槛停止，不训练/扩矩阵；真实few-shot、DINO、真实缺陷未运行。干净CPU CI 170 passed、7 skipped；人工验收另计 |
 | 缺陷可观测性 Stage 0 / 本线程，数学与数据分别复核 | COMPLETE / NO_GO_AS_DISTINCT_CRITERION；真实验证 NOT_RUN | [唯一入口](research/outputs/defect_observability_v1/README.md)：36条件支持当前准则与经典 PS 信息等价；M²AD 998逻辑样本元数据已审计，物理实物身份和数值标定UNVERIFIED；160项CPU测试通过/7跳过，零真实图像/GT/GPU；分支 `research/defect-observability`，冻结源码 `6ba25a3`；[PR #32](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/32)为Draft待审、未合并；当前具体准则停止，不扩大训练 |
@@ -43,7 +56,7 @@ Luna 滚动研究Goal（2026-10-27）：Goal目标是持续自主探索并验证
 | 十二类 P3 / A，B 复核 | 共同协议和数据审计已合入；来源/近重复组资格、候选和执行条件未冻结 | [共同协议](docs/P3_VISA12_COMPARISON_PROTOCOL.md)：接入[数据审计](research/course/visa12_v1/README.md)，完成候选及消融取舍；R/L/BNET 不因文档合入获得运行授权，BNET 仍为 DISCUSSION_ONLY / NOT_RUN |
 | 课程到 CVPR 可行性 / A统筹，后续B复核 | COMPLETE_VERIFIED：原12臂21600行/216校准组；同特征6头129600行/1296校准组，独立CPU审核PASS。两项解释检查有结果，研究GO未建立 | [研究路线§5.2.3](docs/RESEARCH_SCOPE.md#523-同特征强简单对照与两个研究关口)。新增[64图局部诊断§5.2.5](docs/RESEARCH_SCOPE.md#525-局部高响应与已命中小缺陷保护)已完成并独立核验，pixel-supported同样NO_GO；[真实错误桥接§5.2.4](docs/RESEARCH_SCOPE.md#524-排序与真实错误及小缺陷保护)已完成：同库Hi/Lo存在双向错误变化；top-only五门槛全失败。异常/shift仅为旧development回放，无独立确认；不自动扩参。冻结source2ba857a及独立服务器run根`/data/disk1/home/kgliang033/runs/cvpr_feature_method_controls_normal_v1_20261024`保留；历史PID见启动回执，不据旧PID操作。不自动扩参或重跑 |
 | MVTec AD 2 / B，A 复核 | PREPARATION_PLANNED | 按[接入清单](docs/TEAM_WORKFLOW.md#4-mvtec-ad-2接入准备)完成来源、manifest、loader 和正常图 CPU 检查；正式评价和官方提交未运行 |
-| 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 本线程保留该副本；本次补充QA与研究结果通过PR交接给写作，不冒充已整合或正式提交 |
+| 课程论文初稿 / 既有写作任务 | 独立 `aiaa3201-paper-draft` 已有8页正文+1页参考文献编译初稿及未提交修改 | 原dirty副本保持；本分支 report/ 已整合现有QA、负结果及失败分析，附主张边界与研究故事；未正式提交 |
 | Demo / 外部提交 / A+B | PENDING | 本地论文写作之外，Demo、Overleaf 同步及 Canvas/arXiv 提交另行安排；交付要求见[课程要求](docs/COURSE_REQUIREMENTS.md) |
 
 原六类已用于开发；新增类中的 pcb1/macaroni1 有历史 pilot，不能将新增六类整体称为未见 holdout。基线旧流水线已结束；保护冻结源码/输出，不争用服务器资源，不重启 RHPM/RDR/DPM 等已停止版本。

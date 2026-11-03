@@ -1,0 +1,11 @@
+{
+ "status":"FROZEN_BEFORE_GROUPED_RESULT_READ",
+ "source_revision":"4ad35331f61152df1c5676bf91d8fe583cc3db61",
+ "question":"Are author residual misses associated with co-occurring nuisance after descriptive camera/container and residual-size stratification?",
+ "primary":"RGB AnomalyDINO masked, selected before this grouped analysis; all other 11 RGB configurations retained",
+ "groups":"residual-only versus residual+nuisance; clean and nuisance-only as unchanged controls",
+ "size":"Largest residual_content COCO annotation area divided by image area. Not union mask area. Fixed bins <=1%, (1%,5%], (5%,20%], >20%.",
+ "strata":"Six original scenes crossed with the four fixed size bins; report every stratum including single-group and empty cells",
+ "summary":"Raw recall by group, plus difference co-occurring minus residual-only standardized over shared-support cells with weights proportional to total cases per cell; publish covered group counts",
+ "limits":["Observational association, not nuisance intervention or causal identification","Author validation-selected runs/thresholds and unknown reference budget","Physical instances may repeat across views","No sign reversal, favorable cell selection, new model, fitting or threshold changes"]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "RESIDUAL_GUIDANCE_PRIORS_AND_SUPERVISION_BOUNDARY_VERIFIED",
+  "date": "2026-11-02",
+  "nagl": {
+    "paper": "https://arxiv.org/html/2510.00495v1",
+    "version": "v1 2025-10-01",
+    "read_scope": "Abstract, introduction, task section3.1, equations8-12, section3.7, Appendix A defect-type paragraph. No figure visual review or performance reproduction.",
+    "finding": "Normal and abnormal references guide separate scores; RM/AFL maps residual proxies into query-specific anomaly proxies. Target abnormal references required. Appendix A explicitly distinguishes same-type MVTec support from potentially different-type VisA support.",
+    "code_url": "https://github.com/JasonKyng/NAGL",
+    "commit": "5466edf5f099364addd5c84ab30dc7ced653d4f4",
+    "file_sha256": {
+      "utils/detection.py": "e8d62af8bd07f49ed5bce89fbc27d3462f4a54e2ffb969c4f0dc2e65a54a31c6",
+      "utils/post_eval_process.py": "c4886d826b86c9d0e9a968ad95bc35883fa95223f6b06f687d0c05940ef4e2f8",
+      "test.py": "1ea4d15ead419a6bd26dd3f040f81cf6f9ff003847a27c5a3721ca251da0321b",
+      "README.md": "4fbd7317d6865581345062802beec36da89c113b82b3f0db767e50ea88104904"
+    },
+    "observations": [
+      {
+        "location": "utils/detection.py:16-21,74-100",
+        "finding": "Normal references from train/good; when a_shot>0 abnormal references chosen from target test/type and their masks loaded. Normal-query type chooses random abnormal type, abnormal-query type selects same folder."
+      },
+      {
+        "location": "utils/detection.py:106-135; utils/post_eval_process.py:43-70",
+        "finding": "Query loop enumerates all files in test/type; evaluator enumerates matching test images with no reference-exclusion argument in inspected path. Selected abnormal references reside in that enumerated directory."
+      }
+    ],
+    "limits": [
+      "No live dataset/checkpoint run; actual published score impact unknown.",
+      "Folder-based type routing is additional information; actual VisA single anomaly folder does not imply fine-grained defect-type routing.",
+      "Do not infer paper fraud or measured metric inflation from code observations."
+    ]
+  },
+  "hnq_gad": {
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Hunting_Normality_from_Query_Sample_via_Residual_Learning_for_Generalist_CVPR_2026_paper.html",
+    "read_scope": "Official CVF abstract only; PDF fetch403, code not located/inspected",
+    "finding": "Already repurposes residuals as guidance to learn query-related normality proxies from support rather than directly classifying residual distributions.",
+    "boundary": "Generic residual-guided normality is covered; exact architecture, supervision and implementation not independently verified."
+  },
+  "decision": "Do not promote generic dual normal/abnormal guidance or residual-guided query proxies as new. NAGL is not a matched normal-reference-only comparator: target abnormal examples, masks, folder routing and support/query overlap must be disclosed or controlled. No new model experiment justified solely by different supervision budget.",
+  "goal": "ACTIVE; no method GO",
+  "new_forwards": 0
+}

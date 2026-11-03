@@ -1,0 +1,22 @@
+{
+  "status": "PROVENANCE_VERIFIED_PHYSICAL_VISIBILITY_NOT_ESTABLISHED",
+  "date": "2026-11-02",
+  "source": "https://arxiv.org/html/2505.10996v1",
+  "read_scope": "Section 3.1 item 3 Detectability Assessment; Section 3.2 item 2",
+  "author_method": {
+    "annotations": "manually annotated and cross-verified",
+    "detectability_filter": "Mask R-CNN with ResNeXt101; three mutually exclusive subsets used to train detection architectures",
+    "exclusion": "IoU < 0.3 or prediction confidence < 0.5"
+  },
+  "interpretation": {
+    "verified": "Paper defines detectable subset through model-annotation agreement. Official-code filter and metadata counts remain historical observations.",
+    "not_established": [
+      "Independent human physical-visibility labels",
+      "Physical disappearance inferred from detectable True/False transitions",
+      "Exact mapping of all released flags to original detector outputs",
+      "Training/evaluation cross-fit assignment beyond paper description"
+    ]
+  },
+  "decision": "Do not use detectable as independent physical visibility ground truth or as evidence of causal disappearance. Existing normal transfer and algebraic equivalence results unchanged. No new method GO.",
+  "next_gate": "Establish a defect-preservation measurement independent of this detector-derived flag before a new illumination mechanism experiment; otherwise reject this evidence path."
+}

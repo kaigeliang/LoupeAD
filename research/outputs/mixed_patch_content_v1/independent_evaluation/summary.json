@@ -1,0 +1,100 @@
+{
+  "status": "COMPLETE",
+  "utc": "2026-10-30T03:13:48.482983+00:00",
+  "protocol_sha256": "a9b34aadfee9437016120b1afadfa8d07a474efa5318a136902666a7b0f4f656",
+  "auditor_source_sha256": "533185038902eaa63d1f20cfa3c8d23f328c45d8e1930cb7326db4d22fda4120",
+  "producer_bundle_sha256": "28a6cbdb218a3ef6b0059a6b972d942973031e3ac3ccba827ab910865de5cb8f",
+  "counts": {
+    "source_images": 9,
+    "available_images": 5,
+    "sites": 8,
+    "two_site_images": 3,
+    "one_site_images": 2,
+    "no_site_images": 4,
+    "expected_views": 33
+  },
+  "primary_metric": "fixed_r0_margin",
+  "metrics": [
+    "fixed_r0_margin",
+    "target_similarity",
+    "dynamic_nontarget_margin"
+  ],
+  "classifications": {
+    "fixed_r0_margin": {
+      "source_images": 9,
+      "two_site_eligible_images": 3,
+      "available_sites": 8,
+      "image_classes": {
+        "MIXED": 3,
+        "INCONCLUSIVE": 6
+      },
+      "site_classes": {
+        "MIXED": 5,
+        "D_SOURCE_PREFERENCE": 3
+      }
+    },
+    "target_similarity": {
+      "source_images": 9,
+      "two_site_eligible_images": 3,
+      "available_sites": 8,
+      "image_classes": {
+        "MIXED": 3,
+        "INCONCLUSIVE": 6
+      },
+      "site_classes": {
+        "MIXED": 8
+      }
+    },
+    "dynamic_nontarget_margin": {
+      "source_images": 9,
+      "two_site_eligible_images": 3,
+      "available_sites": 8,
+      "image_classes": {
+        "MIXED": 3,
+        "INCONCLUSIVE": 6
+      },
+      "site_classes": {
+        "MIXED": 6,
+        "D_SOURCE_PREFERENCE": 2
+      }
+    }
+  },
+  "model_forwards": 33,
+  "training_updates": 0,
+  "threshold_fits": 0,
+  "dataset_role": "GT_selected_exposed_development",
+  "direction_deadband": 2e-05,
+  "visual_flags_before_execution": [
+    {
+      "image": "capsules/Data/Images/Anomaly/038.JPG",
+      "site": 2,
+      "flag": "foreground_background_seam",
+      "effect": "Retain numericresults, but naturaldefect-content attribution remains artifactconfounded."
+    },
+    {
+      "images": [
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG"
+      ],
+      "flag": "D_truncated_at_patch_boundary",
+      "effect": "Edits affect onlythefixedpatch partofdefect; no wholedefect repairclaim."
+    }
+  ],
+  "metrics_input": "SHA-bound saved features independently verified by a complete fresh encoder replay",
+  "limitations": [
+    "GT defines mechanism interventions; never deployableinference, reference selection or threshold tuning.",
+    "N excludes projectedGT support but is not certified semantically normal.",
+    "D includes bilinear footprint, not puredefect pixels.",
+    "OutsideRGB fixed does not remove transformer context; only conditional local intervention preference, never globalcontent dominance.",
+    "Reciprocal equal pixelenergy does not equate perceptual realism; no natural clean counterpart.",
+    "All9 are GT-selected exposeddevelopment; no cleanholdout, significance, newdetector performance, or CVPRGO.",
+    "Priornegative methods and the three failedGT-free signals stay stopped."
+  ],
+  "repeated_unit": "original image; sites are controls, not iid samples",
+  "output_sha256": {
+    "view_metrics.csv": "089820aa929f3473a341fbfd1712d120988b6b9ec3139dc0e5dc1f63e96f4433",
+    "site_contrasts.csv": "9b944617e58224115ba658421be95adc30823b903220cb009a15af0b8b47f082",
+    "image_classifications.csv": "e7e57207ffc364a96876a9d086cd1c35f91d3213d377a1748883041596c7e899"
+  }
+}
