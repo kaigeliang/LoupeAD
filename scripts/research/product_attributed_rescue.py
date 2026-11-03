@@ -195,7 +195,9 @@ def predict(protocol, output):
             for region_name,region in [('product',mask),('background',~mask)]:
                 d=grgb.sign()*torch.tensor(region,device='cuda')[None,None]
                 require(float((d*d).sum())>0,'nonzero qualification direction')
-                d=d/torch.sqrt((d*d).mean())
+                # Numerical-check scale only; candidate gradient mass is unchanged.
+                norm=torch.linalg.vector_norm(d) if p.get('qualification_direction_norm')=='L2' else torch.sqrt((d*d).mean())
+                d=d/norm
                 expected=float((grgb*d).sum()); require(np.isfinite(expected),'finite AD'); fd=[]
                 for eps in p['qualification_eps']:
                     vals=[]

@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-## AB-004：产品像素敏感性补检（准备与预审）
+## AB-004：产品像素敏感性补检（数值资格修订后执行）
 
 用户2026-11-03授权：“分析为什么正常热点区分不开，再想真正不同的新方法，先小规模验证，正常图一起评估”。本轮无需重复请示。
 
 - A实现与执行；B baseline_audit独立预审/复核，仅两Agent。新分支research/product-attributed-rescue，worktree project/product-attributed-rescue；依赖未合并PR45固定df7bc8074bdbb3c6a854f680d9226fa11e67cf1e，旧证据保持。
 - 方法/控制/预算/门槛：[唯一入口](research/outputs/product_attributed_rescue_v1/README.md)及同目录protocol.json。168 cal/query原图、128历史开发query含64正常，3参考seed；K4 RGB估计支持，输入梯度补检，不新增图/训练/确认集。
-- 上限1280 forward/VJP操作、1小时、24GB；计划208forward+1012backward，先四正常query数值资格，再504record全评测；资格或科学门失败固定停止，不扫参。
+- 上限1280 forward/VJP操作、1小时、24GB；计划208forward+1012backward，原RMS方向资格2/8通过而停止（44操作保留）；一次L2单位方向数值修订由B通过，候选/阈值/5%门不变，累计1264≤1280；修订失败不再调尺度。
 - A技术APPROVED，B预审PASS_PRELAUNCH（pre_review.json）；任务push/实验由本次用户指令覆盖，dev/main合并仍PENDING，本轮不合并。
 
 ## AB-003：双层共享正常组合解释小试（完成、固定配方停止）
