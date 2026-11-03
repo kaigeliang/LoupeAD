@@ -1,5 +1,26 @@
 # 当前状态与待办
 
+## AB-002：全部PR集成与分支清理
+
+2026-11-03用户明确授权：“你现在先把我们所有的pr merge一下然后把分支都清理了吧”。这是本轮人工批准，覆盖当前17个open PR（#26、#28–43）的必要冲突/CI修复、按依赖合入dev和可恢复分支清理；不新增模型实验，不升级科学结论，不包含对外提交或覆盖未提交工作。
+
+| 项目 | 当前安排 |
+|---|---|
+| A / B | A主Agent负责冲突协调、技术验收、推送/合并与清理；B（baseline_audit）只读独立复核规则、版本校验和清理风险 |
+| 工程起点 | dev=`d2e45b0`；17个原PR head先登记，独有提交/失效detached HEAD先建立远端archive tags并核SHA；只保留main/dev及尚有进行中修改的分支 |
+| 工作区 | A在独立`project/pr-merge-integration`完成集成；原工作区、未提交报告、terra-next-experiments修改、ignored缓存/运行产物均保留，不使用force清理 |
+| 关键修复 | #26导航冲突；CI的no-Torch边界测试独立进程；#35完整新report版本的55文件固定hash校验，旧保护回执与report bytes不改，7个拒绝/完整性测试通过；CI取所有分支测试并集 |
+| B审查 | AB-001规则PASS；#35实际修复PASS；发现6个非PR独有枝头与4个无命名引用的detached HEAD，清理前归档；不能删除dirty/ignored数据 |
+| A技术状态 | 本地依赖整合完成，正在运行最终CPU检查/核对冻结blob；最新head经检查后串行合并 |
+| 人工门槛 | `H-AB-001 / APPROVED`及本轮批量合并/归档清理由上述用户指令覆盖，无需重复批准；main没有待合并PR，保持当前稳定里程碑 |
+| 预算 / 停止 | 0模型forward、0训练、0新GT读取；只运行必要CPU工程检查与证据hash审计；合并/分支清理核验后停止 |
+| 交付入口 | [AB规则](docs/TEAM_WORKFLOW.md)、[B启动提示词](docs/AGENT_B_PROMPT.md)；机器审查/归档/最终回执将接入本任务同一入口 |
+
+最新研究结论：双层补检在182历史暴露余集上FN102→94、FP7不变，7次GT格支持、1次背景峰/边界非GT救回。所有旧NO_GO、未运行阶段和确认资格限制保持；完成结果从[唯一结果索引](research/outputs/README.md)进入。此次合并不是新科学验收或新实验许可。
+
+<details>
+<summary>合入前任务记录（历史状态，不是当前执行队列；分支与PR现状以上方和最终回执为准）</summary>
+
 2026-11-03：简单双层补检互斥余集验证COMPLETE_VERIFIED / PASS_BINARY_COUNTS_ONLY。182历史已暴露图（136异常/46正常）×3参考、原K4/阈值不变；官方FN102/FP7→补检FN94/FP7，8次救回涉及6图，全部cashew。7次/5图有GT格支持；044/s0为背景峰/边界混合格且无GT支持，单列。186forward、1309秒；33,397独立检查与8/8变化图AI目视完成；审计面积容差实现问题已修正，首轮失败完整保留、科学输出不改。独立`research/two-layer-disjoint-validation` / [PR #42](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/42)依赖#41，已推送未合并；[唯一入口](research/outputs/two_layer_disjoint_v1/README.md)。保留简单候选/对照，不称未见confirmation或原创方法已成立，本轮不追加调参。
 
 2026-11-03：用户授权针对局部缺陷/正常热点问题做新方法小试。独立`research/closed-peak-rescue` / [PR #41](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/41)依赖#40、已推送未合并，C2PR双层闭合峰＋normal-max20补检，原官方报警与像素图保留；128历史开发图×3参考、cal20，零新forward/NN。冻结6dc8895；实际C2PR FN43/FP7对官方51/4，新增3正常FP，NO_GO_FIXED_RECIPE。原始双层简单对照FN42/FP4，但3次救回由非GT背景峰支持；仅development线索。121,403项独立检查通过、数值差0；[唯一入口](research/outputs/closed_peak_rescue_v1/README.md)。
@@ -189,3 +210,5 @@ CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执�
 2026-10-27 参考源条件色度筛查：[固定协议](research/outputs/anchor_chroma_residual_v1/protocol.json)已在kliang-server/kgliang033启动，外层PID 1208207、隔离根 `/data/disk1/home/kgliang033/runs/luna_anchor_chroma_residual_v1_20261027`。以原K4匹配锚点为对应、每参考源前景中位色差为中心、局部Lab色度残差补充DINO；检验与全局中位中心、未中心、错位色度、亮度、原K4及四旋转对照，固定271前向、零训练和19门槛。色彩恒常性及低层/深层融合已有先例，差异仅为匹配源条件中位中心，不声明新颖或物理光照；实时状态以核验为准。Goal ACTIVE。
 
 2026-10-27 参考源条件色度结果：[固定筛查](research/outputs/anchor_chroma_residual_v1/README.md)271前向完成，候选FP/FN 3.67/15.00与全局中心相同、四旋转3.00/13.67；粗网格AP 0.557839低于全局中心0.557847，6/19门槛失败。288图/seed决策与全局中心相同；207/2688源组使用预设fallback。672基线精确重放，144网格、108指标、19门槛独立算术通过；固定版本停止，不扫颜色或系数。继续独立机制，Goal ACTIVE。
+
+</details>
