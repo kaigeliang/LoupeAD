@@ -1,0 +1,17 @@
+# Nearest-reference source consistency across query rotations
+
+The fixed candidate uses four inverse-aligned query rotations and the unchanged K4 reference bank. At each query patch it measures whether the nearest reference **file** is consistent across views, then multiplies the original patch distance by one plus the source-discordance fraction. A fixed spatially misaligned source control preserves each view's source-ID marginal while disrupting per-position cross-view association. Controls include original K4, simple aligned-map averaging, four-view score averaging, and discordance alone. This is not a calibrated identity of physical objects.
+
+| Closest evidence | Existing operation | Narrow distinction to test |
+|---|---|---|
+| [VisionAD](https://arxiv.org/abs/2504.11895), [official code](https://github.com/Qiqigeww/VisionAD) | Support and query augmentation plus patch retrieval | Use nearest **source identity consistency** across aligned query views rather than score averaging alone |
+| [SCoNE](https://ojs.aaai.org/index.php/AAAI/article/view/38643) | Cross-view consistent neighborhoods for multi-view anomaly detection | Measure K4 reference-file identity at each image patch under generated rotations; same conceptual family, novelty unproven |
+| Our [source consensus screen](../source_consensus_screen_v1/README.md) | Median per-reference distances within a single query view; failed | Compare each query patch's nearest-reference file **across** four query views; old failure is not reinterpreted |
+
+No learned weights or anomaly training labels are used. This fixed development screen is adaptive to extensive prior work on the same data and cannot establish independent confirmation, full localization or novelty.
+
+## Attempt 01: SCREEN_CRITERIA_NOT_MET
+
+The fixed screen completed 1,272 forwards in 211.92 s on the shared RTX A6000, with no training. Candidate mean FP/FN were **3.33/18.33 per 48** compared with **3.00/16.33** for original K4 and **3.00/13.67** for four-view score averaging. The misaligned-source control had **3.67/17.33**. Candidate macro image AUROC was 0.89641 compared with 0.90856 for original and 0.92361 for four-view averaging. Candidate mean anomaly grid AP was 0.54977 versus 0.58177 original and 0.56670 misaligned. Source discordance alone had 0.00 FP and 48.00 FN at its normal-calibrated threshold, with image AUROC 0.49392. Seven of ten frozen gates failed; no class had fewer total FN than original across the three reference seeds. Stop this fixed version; do not tune the weighting or threshold to these outcomes.
+
+All 672 scores for each of original, aligned-grid mean and four-view score mean replayed the earlier run exactly. Forty-eight sampled FAISS/GPU checks had maximum absolute distance error 1.133e-6 and zero index disagreements. Independent saved-data audit recomputed 4,032 scores' 72 metric groups, 144 source-ID grid formulas and anomaly grid-AP groups, and ten gates. Nine copied output files matched remote SHA-256. The audit did not re-encode images, independently reconstruct the nearest-neighbor indices on all queries, recompute masks or GT occupancy; source identities can still be unstable at near ties. The fixed spatial misalignment is one control and can alter alignment with foreground, not a randomization distribution. This is a coarse-grid, image-level development screen on repeatedly exposed images, not pixel AP/AUPRO, a validated physical-identity mechanism, or independent confirmation.

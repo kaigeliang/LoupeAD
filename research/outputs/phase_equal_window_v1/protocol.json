@@ -1,0 +1,27 @@
+{
+  "analysis_sha256": "5ccba3d187c51cd938a7c9af0620da237fb1af404f350d34549ace65c10cbf83",
+  "budget": "568 forwards, GPU0 kliang-server kgliang033 shared allowed, 900 s cap, no automatic retry. No training, anomalous images, GT masks, or confirmation.",
+  "classes": [
+    "capsules",
+    "cashew",
+    "macaroni1",
+    "pcb1"
+  ],
+  "intervention": "Identical earlier run. For each shift construct a fixed two-by-two grid window anchored at floor((y+shift)/14)-1, floor((x+shift)/14)-1. It always contains four patches and includes every patch touched by the synthetic support. Save all four distances for clean and synthetic. 7-pixel case has the affected patch in lower right; 0 and 14 cover four cells. Record pre-shift changed-pixel and outside-support checks.",
+  "limitations": "This fixes compared token count only. Patch content, defect alignment, positional embedding, nearby context, background and saturation can change; seeds share the same images. Not a method or real defect effectiveness, no independent confirmation, cannot assess sensitivity and specificity. The equal window is itself selected after inspecting old results.",
+  "normal_fit_sha256": "2ff4e7dd37c9d4c797080459c5be5b4f0c76c89ceb92a3645281586685dae95e",
+  "prepared_files_sha256": "d61226a0f21f9c18536a2ab01700be944b6dabc3345c5757a57395bc9deccd06",
+  "previous_raw_sha256": "399f9a49ff77f9baf89e7c9d66c8daa052faf09924fa155ef70be8d55e482289",
+  "primary_metric": "Per image/seed/shift synthetic minus clean arithmetic mean distance over those exact four query grid tokens. Compute class mean over eight images. For each class and seed require shift 7 minus shift 0 > 0.005 AND shift 7 minus shift 14 > 0.005. DESCRIPTIVE_SUPPORT requires at least three of four classes satisfying both in at least two seeds, else NO_SUPPORT.",
+  "provenance": "Adaptively designed after phase_mechanism_v1 results showed unequal one-versus-four support tokens. Same 32 normal-fit images, same 47 references, 3 seeds, same synthetic perturbation and original PCA foreground selection; no new held-out evidence.",
+  "runner_sha256": "96078ea5d630a387b8153600ccf019209bdb59ff476c9dc4093e1db053d7060a",
+  "schema": "phase-equal-window-v1",
+  "secondary": "Report each shift and max(synthetic window)-max(clean window); mean of pairwise token deltas cross-checks aggregate mean. Match 576 old support scores within 2e-5 and all 32 locations exactly; 12 GPU/FAISS checks <=2e-5.",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "selection_sha256": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
+  "status": "FROZEN_BEFORE_FOLLOWUP_SCORES"
+}
