@@ -4,6 +4,12 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 强基线残余错误、后处理、校准及跨层对应 | cashew/pcb1新160来源/9臂/852前向：deep→mid的AP较mean−0.0047pp、concat−0.1305pp，两CI跨零；同0.1%误报small命中81/177 vs mean113/concat98，523,089项独立复算PASS。停止该非对称配方，保留简单平均低误报定位线索，不替换baseline；此前区域估权等结果完整保留 | [诊断、协议与独立审核](residual_failure_audit_v1/README.md) |
+| 局部四视图融合 | 1272次新前向/12臂；PixelAP较热图均值+0.0633pp但CI跨0，略低于全局加权；位置对照未支持局部增量，独立CPU复算通过，研究UNCERTAIN、不替换baseline | [结果、冻结协议与审核](local_view_fusion_v1/README.md) |
+| 响应标定与稳健读出 | CPU 2×2×3臂完整回放；主simple读出修正约10%，probe额外收益未建立；raw_huber简单读出约14%修复但强参考增量小；独立全量复算通过 | [结果与冻结协议](probe_calibration_v1/README.md) |
+| Capsules新来源确认 | 16新来源/72固定模型，578新增/3978累计前向；跨算子−0.0105%且CI跨0，同算子+0.9251%亦未确认；CPU方向诊断发现跨算子劣于zero参考，原INCONCLUSIVE保持，baseline替换未评估 | [结果与冻结合同](probe_confirmation_v1/README.md) |
+| 探针分组交叉拟合 | 0新encoder；96已暴露来源的nested分组CV及独立复算通过；同算子宏平均+0.0808%、跨算子−0.5555%；类别异质，探索标记非有效性确认，baseline替换未评估 | [结果与冻结合同](probe_refit_v1/README.md) |
+| 局部探针跨算子预测 | 3400前向、96来源、独立CPU重建通过；主MAE改善0.618%但95%CI跨0，INCONCLUSIVE；位置特异性未建立、baseline替换未评估 | [结果与冻结入口](probe_transfer_v1/README.md) |
 | 跨分支结果与门槛回顾审核 | 127个结果/准备目录、94阶段解释；保留工程收益、机制线索与真实伤害，区分INVALID/NOT_RUN；不是127次实验或新确认 | [全量台账与结论](results_audit_v1/README.md) |
 | 按需多尺度复检 | TRADEOFF_STOP：固定分支有oracle机会，候选未优于简单路由且误报/类别保护失败；序列化恢复与独立复算PASS | [本轮协议与结果](selective_reinspection_v1/README.md) |
 | DINO patch投影盲区补偿 | COMPLETE / SCREEN_CRITERIA_NOT_MET：零空间204维数学通过；271新前向后TTA＋null AUROC 90.22% vs 92.36%，总错误未减少；停止固定方案 | [核查入口](patch_nullspace_audit_v1/README.md) |

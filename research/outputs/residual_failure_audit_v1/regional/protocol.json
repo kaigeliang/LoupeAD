@@ -1,0 +1,52 @@
+{
+  "schema": "regional-normal-scale-v1",
+  "status": "FROZEN",
+  "design_sha256": "6a6214ffd7eaf52bcf18d2c8a55b33608bb96585da9d59dc49b4b316af54f4cb",
+  "parent_run": "/data/disk1/home/kgliang033/runs/capsules_calibration_v1_20261029",
+  "parent_inputs": {
+    "prepare01/seal.json": "2a9f460dfe774fc269f480606633139786538489bf20d56f3c8b6826116dd5f8",
+    "prepare01/thresholds.json": "d317bafeb58bb2457935a5321a1350cf2643434b1d970ce0904af0068c09c896",
+    "evaluate01/receipt.json": "712278335c46d371601f05b7bdcebe8aefd78ea8a319d1fe215c088ef01e1407",
+    "evaluate01/observations.json": "01fe5a64cb5a0d10e8720dbc7ffc213ee79c8bd97ecaa75b0e2d0c25eb0af393",
+    "evaluate01/components.json": "17078648d507cac185aa2b05f9ba625af6514f1e5472c5c144123e0317ce0cf9",
+    "source/run_capsules_calibration.py": "d04ad15b83430f2e6f81da109944ffebd1667a70d38cf87f791b6c20ae122f53",
+    "source/protocol.json": "5200f6ca6e79095e51d7abcc61296a3483ef08e69d991d41a7660681552375b2",
+    "source/diagnosis.json": "e6df92bda2b7c3d375fedf2a0a91d2cfb65f6a1dee60ca47dfd4be231e4a467c"
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "arms": [
+    "mask16",
+    "raw16",
+    "soft_half16",
+    "region2_16",
+    "shifted_region2_16",
+    "mask32",
+    "raw32",
+    "soft_half32"
+  ],
+  "alpha": 0.001,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261029,
+  "resources": {
+    "prepare_seconds": 600,
+    "evaluate_seconds": 1200,
+    "production_seconds": 1800,
+    "audit_seconds": 1200,
+    "cpu_threads": 2,
+    "model_forwards": 0,
+    "gpu": false
+  },
+  "implementation_notes": [
+    "Design recipe unchanged. Exact normal q99 implemented by equal-image CDF .99 certificate, not histogram approximation or pixel pooling.",
+    "Global scaling diagnostic uses fixed factor2 (exact power-of-two) on raw maps; no candidate tuning, detect overflow/underflow/ties and metric/decision changes.",
+    "First2normal/first2anomaly numerical subset follows historical manifest order, record IDs. Numeric uncertainty is separate from scientific gain.",
+    "8systems x3seeds,3modes(eachnormalcal + querynormal matched old/new masked anchors). Historical masked maxq999 is anchor only. No new GT-selected choices."
+  ],
+  "runner_sha256": "6f94344a4e73c95d950ee6c40e7f187971dd3058d755b3482065b379130debcd",
+  "preflight_sha256": "283b183193cff1ecaece0a0fa7d5d4440fa936c6a519c09b90c0a35b6e97a2dd",
+  "preflight_reference": "Preflight provenance retained; production independently revalidates arrays/RGB/reference/parent identities in setup. Preflight script remains remote preflight_source/preflight.py."
+}

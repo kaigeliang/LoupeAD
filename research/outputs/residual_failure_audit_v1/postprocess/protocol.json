@@ -1,0 +1,56 @@
+{
+  "schema": "postprocess-factorial-v1",
+  "status": "FROZEN",
+  "old_run": "/data/disk1/home/kgliang033/runs/probe_local_view_fusion_v1_20261028",
+  "upstream_source": "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source",
+  "classes": [
+    "capsules",
+    "cashew",
+    "macaroni1",
+    "pcb1"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "old_inputs": {
+    "rebuild01/manifest.json": "f972a4b9f0f2e86e4175e388c5f155c84eb1ec0f872338474b05aa1bb7f8136d",
+    "score01/scores.json": "7235a615bd6eafc174ccb87f33036b6af7349c3508d08c7669ea6fdc38c08d48",
+    "score01/seal.json": "83cee12639a901252542f5b1d4815044aa8bd71f37516b3842098e20a6352832",
+    "evaluate01/metrics.json": "b6939deb97208f4e048057779c4332e4e727e3439adde7eb2531d92b0056a00d",
+    "evaluate01/decisions.json": "411062126bbc87b41b36d0d2642f631dc157745c35aba09aed6a532b61fbd764",
+    "source/scripts/research/run_local_view_fusion.py": "efcfda10d8ec1372ad53ad94cd20d4bbf7f98d319c52f415dd949eb9e84a8631",
+    "source/research/course/metrics.py": "df29bf41201763d13f33488f5e8682554206cf449a8e1ad04d1b45238980e5bd"
+  },
+  "upstream_inputs": {
+    "research/outputs/p1_cpu_prep/selection_manifest.json": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
+    "research/outputs/p1_cpu_prep/prepared_files.json": "d61226a0f21f9c18536a2ab01700be944b6dabc3345c5757a57395bc9deccd06"
+  },
+  "arms": [
+    "mask_s4",
+    "mask_s0",
+    "raw_s4",
+    "raw_s0"
+  ],
+  "baseline": "mask_s4",
+  "geometry": "raw views float64 mean, keep zeroing when masked, float32 grid, torch CPU bilinear align_corners=False to original shape, Gaussian sigma4 pixels reflect/truncate4 or sigma0 identity. Same reference and original query keep. Image score from float64 pre-cast grid, floor top1percent over full grid. No clipping/tuning; sigma has no effect on image score.",
+  "normal_budget": "Same historical47 references across3seeds (K4 per seed),64fit retained provenance but unused,64cal used (16perclass),96exposedqueries(48normal48anomaly). Not independent confirmation; not purely4normal-data method.",
+  "calibration": "prepare without GT decode: each arm pixel threshold=max of per-cal-map .999 quantile; image threshold=max16normal image scores; strict>. Save all1920 scalar rows and48 thresholds before evaluating GT. GT bytes may be hashed in preflight only.",
+  "evaluation": "Two pixel operating points: frozen old mask_s4 pixel threshold versus arm-specific normal recalibration. PixelAP/AUPRO depend only on maps and appear identically across threshold modes. Primary joint fixes old map_mean image gate; secondary full_joint uses arm-specific image scores/normal tau. sigma0/4 share exact image outputs. Report both gains AND losses keyed by original image+8connected GT component ID; small area*(448/minHW)^2<=196; coverage>=.1. Report component mean/peak/coverage; hit change alone is not information recovery. Component rates report both class/seed macro and pooled counts over234 repeated component judgments, not234independentGTs.",
+  "normal_fp_area": "Per-normal-query pixel false-positive fraction; macro mean acrossimages,class,seed; preserve each image value and max. No implicit size-weighted pooling, no deployment prevalence claim.",
+  "metrics": "Native class-pooled PixelAP/AUROC/AUPRO05/.30; original frozen histogram kernel65536/131072, exact first2normal+first2anomaly subset eachclass/seed/arm. Error>.001 marks numerical uncertainty and withholds directional claim for affected metrics; no adaptive parameter/arm changes. All12baseline metric groups replay <=1e-12, score andq999 exact.",
+  "monotonicity": "Nonnegative raw maps with same sigma >= masked maps at every native pixel; therefore same-old-threshold gains and normal FP area nondecrease are expected, not net-benefit evidence. Recalibrated contrasts separately assess costs.",
+  "interpretation": "Descriptive development factorial with class/seed paired deltas, no significance or generic efficacy. Opportunity requires calibrated localization improvements discussed alongside normalFP costs; source-level component transitions are evidence not three independent trials. No fixed1pp research-value bar, no posthoc winner promotion, baseline replacement NOT_ESTABLISHED regardless of exploratory numerical rank. Increased normalFP alone is a tradeoff, not automatic researchNO_GO. Pixel numeric sensitivity is permetric; exact component counts remain valid.",
+  "prior_evidence": "Samecohort historical grid maskaudit3/48partial,0/48fullymasked; no presumption mask explains majority78unhit events. Wholecomponent/new-to-hit comparison not only failures.",
+  "stop": "One fixed4arm factorial and independent numerical audit only. NoGPU/encoder/training, weightsearch, sigma/threshold sweep orautomaticfollow-up. Integrity/parity/nonfinite/timefail preserve failure and stop affectedstage. Numericaluncertainty is not scientificNO_GAIN.",
+  "resources": {
+    "cpu_threads": 2,
+    "prepare_seconds": 600,
+    "evaluate_seconds": 2400,
+    "audit_seconds": 1200,
+    "model_forwards": 0,
+    "gpu": false
+  },
+  "runner_sha256": "1cdbd4f5b46daca29227ce3e29356e4de13abd0de5386581fe3c35f19bba4f92"
+}
