@@ -1,0 +1,26 @@
+{
+  "arms": {
+    "mixture": "per query choose rank31 with independent probability 13/20 and rank32 with probability 7/20; evaluate exact expected decisions, not a realized deployment",
+    "rank31": "strict score > second-largest calibration score; aggressive deterministic comparator",
+    "rank32": "strict score > maximum of 32 normal calibration scores; frozen baseline"
+  },
+  "calibration_logic": "Under continuous exchangeability, strict exceedance at rank32 is 1/33 and at rank31 is 2/33; (7/20)*(1/33)+(13/20)*(2/33)=1/20. This derivation is our arithmetic using the exchangeable-uniform-rank argument in Gibbs, Cherian and Candes, arXiv:2305.12616v4, section 2.1. Ties with strict > can lower rates. Exchangeability and group independence are unverified; marginal guarantees do not imply conditional guarantees.",
+  "compute": "CPU only, zero encoder forwards, one fixed evaluation; output probabilities and class/seed metrics; report expected FP/FN counts and calibration ties.",
+  "data_scope": "Existing sealed K4 global_1nn scores from source_consensus_screen_v1: 4 previously exposed classes, 32 normal calibrators/class/seed, 12 normal + 12 anomaly development queries/class, seeds 17/29/43. Same query images repeat across seeds. No new image, model forward, mask, training, or confirmation data.",
+  "failure": "Stop on input identity/count/hash mismatch; do not use confirmation or rerun with adjusted probability or cutoffs.",
+  "freeze_date": "2026-10-27",
+  "inputs": {
+    "scores": "research/outputs/source_consensus_screen_v1/attempt01/scores.json",
+    "selection": "research/outputs/p1_cpu_prep/selection_manifest.json"
+  },
+  "limitations": "Expected fractions are expectation over an independent hypothetical threshold coin; an actual deployment makes binary decisions, and randomness may be operationally unsuitable. Query image scores and ranking are unchanged; patch localization and joint detection/localization are not evaluated. Ties are recorded. Candidate and thresholds were motivated after seeing development baseline, so no confirmatory inference.",
+  "motivation": "Post-hoc K4 development audit found 15/48 anomalous query images missed across all 3 reference seeds. Fixed alpha=.05 normal threshold with 32 calibrators is the maximum. This is a data-driven follow-up, not a blind confirmatory test.",
+  "qualification": "Exploratory screen qualifies only if expected FN reduction summed across 48 development anomalies (average over 3 seeds) is >=2 images, expected FP increase across 48 development normals <=1 image, and expected FP increase <=1 per 12 normals in each class. These are pragmatic screening rules, not power calculations or deployment/independent validity guarantees. Rank31 and rank32 are explicitly reported; no threshold or probability sweep.",
+  "question": "Does the analytically expected random-rank operating point recover enough development anomalies relative to observed normal false positives to merit further calibration research?",
+  "runner_sha256": "d6f6f8a47a472ea9f6c57f066755414ff65bcc56144475cea837949e08449d41",
+  "schema": "randomized-calibration-screen-v1",
+  "scores_sha256": "3216943cc64e634239971b39b4f23de32fc3cded106e8c28d731fe60cf8c3bb1",
+  "selection_sha256": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
+  "source_reference": "https://arxiv.org/html/2305.12616v4#S2.SS1",
+  "status": "FROZEN_READY_TO_RUN"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "SCALAR_AUDIT_PASS_FULL_COHORT_QUALIFICATION_INCOMPLETE",
+  "rank_checks": 184,
+  "max_rank_error": 0.0,
+  "original_score_parity_max": 0.0,
+  "hash_checks": "script/protocol match",
+  "incomplete": [
+    {
+      "image": "pcb1/Data/Images/Anomaly/000.JPG",
+      "normal_n": 6,
+      "reason": "fewer than10 same-reference normal controls"
+    },
+    {
+      "image": "pcb1/Data/Images/Anomaly/001.JPG",
+      "normal_n": 6,
+      "reason": "fewer than10 same-reference normal controls"
+    }
+  ],
+  "complete_cohort_changes": {
+    "shifted": {
+      "local_wins": 23,
+      "local_losses": 0
+    },
+    "global_max": {
+      "local_wins": 17,
+      "local_losses": 3
+    },
+    "whole_score": {
+      "local_wins": 21,
+      "local_losses": 2
+    }
+  },
+  "decision": "Frozen all48complete gate fails because2cases have6same-reference normalcontrols. Preserve38/46local positive diagnostic; do not call methodGO or erase2cases.",
+  "interpretation": "pcb3/002 and014 have local cost0/43 despite wholecost12/43 and11/43. Raw template evidence exists; no need for additional directed feature established by these cases. GT-free spatial evidence selection remains unresolved and not novel in general.",
+  "limits": "Saved scalar ranks, completeness and budget checks only; no independent full map replay; no anomaly-free ROI selector or deployment calibration."
+}

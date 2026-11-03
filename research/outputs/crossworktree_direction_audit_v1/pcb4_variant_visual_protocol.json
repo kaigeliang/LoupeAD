@@ -1,0 +1,193 @@
+{
+  "status": "VISUAL_ASSOCIATION_HYPOTHESIS_NOT_CAUSAL",
+  "category": "pcb4",
+  "reference_records": [
+    {
+      "category": "pcb4",
+      "image": "pcb4/Data/Images/Normal/0761.JPG",
+      "image_sha256": "5a7512a4667fb0a3f0925f55fcb167f997e4f192e1c0f647767711ac633bed0a"
+    },
+    {
+      "category": "pcb4",
+      "image": "pcb4/Data/Images/Normal/0643.JPG",
+      "image_sha256": "b3af0cb7a8dfbc944ad6b65abc04212d454cc43ba357eb357e32eaf7f7b0adf4"
+    },
+    {
+      "category": "pcb4",
+      "image": "pcb4/Data/Images/Normal/0428.JPG",
+      "image_sha256": "1d29d7f61f0673bef0e03c36cef72b98897e667fe9d418201fdece8467556822"
+    },
+    {
+      "category": "pcb4",
+      "image": "pcb4/Data/Images/Normal/0646.JPG",
+      "image_sha256": "3754c2598f67a1d2f12ce618300e26fe7b81bcf66e836b94d29a3bfb2ba62b0f"
+    }
+  ],
+  "reference_hashes_verified": 4,
+  "panel": "cache/normal_peak_review/references/pcb4_reference_panel.png",
+  "panel_sha256": "9483e55ac313cf1119c68d22ebae2092c6c7aaa2d9a89b521a7bf22026920f96",
+  "observations": [
+    "Prior high-score Normal/0952.JPG and Normal/0923.JPG show FC-75 print near peak",
+    "None of four fixed references visibly show FC-75; Normal/0428.JPG shows HW-168"
+  ],
+  "limitations": [
+    "Different board version is a visual hypothesis, not verified manufacturing metadata",
+    "No causal proof that print creates the peak",
+    "Other components, pose and reflections may co-vary",
+    "Generic normal-variation suppression and reference coverage are not new"
+  ],
+  "next_normal_only_check": {
+    "status": "FROZEN_BEFORE_VIEWING_SELECTED_COHORT",
+    "source_sha256": "5c3fa9cd3788f301a16476560a7293f368627836a651ba42acf9901508c3e37c",
+    "pool_n": 101,
+    "rule": "sort raw_nn pcb4 normal by maximum minus own-fold threshold, tie image; lowest and highest 10; retain prior exposed cases and flag them",
+    "annotation": "FC-75 visible / absent / unreadable; image identity only during panel review; no score shown; no samples replaced",
+    "gate": "Descriptive association only. If motif is not enriched among high group, stop this motif hypothesis. Even enrichment is not causal or method gain; no threshold tuning or target anomaly label use.",
+    "prior_exposed": [
+      "pcb4/Data/Images/Normal/0952.JPG",
+      "pcb4/Data/Images/Normal/0923.JPG"
+    ],
+    "selection": [
+      {
+        "image": "pcb4/Data/Images/Normal/0739.JPG",
+        "image_sha256": "4c61d9fa79ee3d490f7fca2904fb3d7c225b3726ba17985511b9896f41598447",
+        "group": "low",
+        "maximum": 0.8660521507263184,
+        "threshold": 1.5347564220428467
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0520.JPG",
+        "image_sha256": "f7064f37210ac3ca2c75f108474e96807a7dc8d5f74f988bf4a489f402a1826f",
+        "group": "low",
+        "maximum": 0.8963198661804199,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0484.JPG",
+        "image_sha256": "45586b11137ad74712cac9fe407740c1dac014e48e67f3ccc97a63b4ff71dcc5",
+        "group": "low",
+        "maximum": 0.9207203984260559,
+        "threshold": 1.5347564220428467
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0784.JPG",
+        "image_sha256": "541097c5bbf0708c78d9968294a31d9283a7d968d3a839ade6c89c93f398a4c8",
+        "group": "low",
+        "maximum": 0.9199970364570618,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0024.JPG",
+        "image_sha256": "6a4eee461cab17ff79ec7aa12c5febed45363cd2cbaff81350304bc18055c326",
+        "group": "low",
+        "maximum": 0.9226765036582947,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0621.JPG",
+        "image_sha256": "23c558a38fb0942f8c9c6c33f0c846536c55abb301a0c1cf34fbf4a3a228bfb4",
+        "group": "low",
+        "maximum": 0.9518866539001465,
+        "threshold": 1.5347564220428467
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0940.JPG",
+        "image_sha256": "c9de1b4e19c267b7831e0b12f4b65447a8e8fac56fdeae4e84ba558fdce7702f",
+        "group": "low",
+        "maximum": 0.957636833190918,
+        "threshold": 1.5347564220428467
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0657.JPG",
+        "image_sha256": "febc88c1f6491849dd0d6152c9ea339a148af1ea35479be5662937ba6e80b22a",
+        "group": "low",
+        "maximum": 0.9490354061126709,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0796.JPG",
+        "image_sha256": "4b35ecc555f0078ec63d4f21e3735e611b102c2ac0487136cd0c1054c70c7e20",
+        "group": "low",
+        "maximum": 0.9732456207275391,
+        "threshold": 1.5347564220428467
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0804.JPG",
+        "image_sha256": "b88304e4dec3f977828c6b79aeddea717b97903b91dfed50b28a00266890010f",
+        "group": "low",
+        "maximum": 0.9599733948707581,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0974.JPG",
+        "image_sha256": "8026d523461bbbd1f8980d9cf77a6b5b96b0c50558442cac8a8b53d06f211ec0",
+        "group": "high",
+        "maximum": 1.5347564220428467,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0013.JPG",
+        "image_sha256": "90eb97218809e48ab63bd1d08bee5fa524cc8b385cfe1a5b5702d29c82d156ba",
+        "group": "high",
+        "maximum": 1.5607035160064697,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0990.JPG",
+        "image_sha256": "6645d30d7063683f04832d512ee758589fc65becfc650cc24ebb8cc26cbf9695",
+        "group": "high",
+        "maximum": 1.6291762590408325,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/1001.JPG",
+        "image_sha256": "ac1795837c23e7211f508cee3ed6f573a66c0d77481161cc9639d7469c9324ff",
+        "group": "high",
+        "maximum": 1.6419100761413574,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0688.JPG",
+        "image_sha256": "a53db3b3344af5a28b790f8a4d3b02cfdba826ccc96caafaa4e26eb245f75089",
+        "group": "high",
+        "maximum": 1.5203053951263428,
+        "threshold": 1.382094383239746
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0016.JPG",
+        "image_sha256": "73318ae154fd193f29fd1cc066dfff36c74ecd33e8745be32a6df15051356db1",
+        "group": "high",
+        "maximum": 1.6791422367095947,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0977.JPG",
+        "image_sha256": "a29ff038bf8a504b58ae78bbf20e4030a2c014f3c3347e9490f3884201306c92",
+        "group": "high",
+        "maximum": 1.7823944091796875,
+        "threshold": 1.5203053951263428
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0957.JPG",
+        "image_sha256": "b73f5bb76a3397cc0f94d029fcd7b378a310f0d5da0bca2202460c56e98ef10c",
+        "group": "high",
+        "maximum": 1.6773195266723633,
+        "threshold": 1.382094383239746
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0923.JPG",
+        "image_sha256": "8c874ff9497c160d6d5aa0f99305aee33cb01274a5b98c2176a4c4ada346c3ca",
+        "group": "high",
+        "maximum": 1.8612546920776367,
+        "threshold": 1.5347564220428467
+      },
+      {
+        "image": "pcb4/Data/Images/Normal/0952.JPG",
+        "image_sha256": "d8475dab6ca2a55890f1c802b2ee16966bba777b4edadb5f90925514905a8c51",
+        "group": "high",
+        "maximum": 1.7145205736160278,
+        "threshold": 1.382094383239746
+      }
+    ]
+  }
+}

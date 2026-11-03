@@ -1,0 +1,130 @@
+{
+  "status": "ALIGNED_REFERENCE_REPLAY_PASS",
+  "detail_sha256": "c6f6559ad5dcc1a14acdbda8a71432b1d448109d15221a0b04432960f7284ee1",
+  "reflection_sha256": "b7f30a61445a35c0130aaae30caabc3e91a9094b32a403202a56bae851be8043",
+  "panel_sha256": "19d2b31dbdc19c8391684869591aaef8e6cf7b694dcfb8b71f5bb02b0cf2d557",
+  "rows": [
+    {
+      "image": "pcb3/Data/Images/Normal/0320.JPG",
+      "reference": "pcb3/Data/Images/Normal/0926.JPG",
+      "warp": [
+        [
+          0.9996216297149658,
+          -0.027506263926625252,
+          5.034348011016846
+        ],
+        [
+          0.027506263926625252,
+          0.9996216297149658,
+          -4.370975017547607
+        ]
+      ],
+      "peak_xy": [
+        370,
+        276
+      ],
+      "reflectance_peak": 0.32846003770828247,
+      "saved_peak_error": 0.0,
+      "rgb_smoothed_at_Rpeak": 0.19937416911125183,
+      "rgb_abs_at_Rpeak": 0.19310151040554047,
+      "reflectance_abs_at_peak": 0.3845537602901459,
+      "query_rgb": [
+        0.13725490868091583,
+        0.47058823704719543,
+        0.22745098173618317
+      ],
+      "aligned_ref_rgb": [
+        0.09289215505123138,
+        0.0889705941081047,
+        0.07412683963775635
+      ],
+      "source_sha256": {
+        "pcb3/Data/Images/Normal/0320.JPG": "cb9c7fd3a28ad2ed1aa1dc7d63d58c6fca53bab842416361f8ec13d0770696b0",
+        "pcb3/Data/Images/Normal/0926.JPG": "c82391b01913e3db767928a8a6eac52d8b997b889df49c663b023b01cf01ae70"
+      }
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0804.JPG",
+      "reference": "pcb3/Data/Images/Normal/0926.JPG",
+      "warp": [
+        [
+          0.998523473739624,
+          -0.054321516305208206,
+          5.840610027313232
+        ],
+        [
+          0.054321516305208206,
+          0.998523473739624,
+          -13.006866455078125
+        ]
+      ],
+      "peak_xy": [
+        380,
+        274
+      ],
+      "reflectance_peak": 0.31744909286499023,
+      "saved_peak_error": 0.0,
+      "rgb_smoothed_at_Rpeak": 0.17615804076194763,
+      "rgb_abs_at_Rpeak": 0.19923661649227142,
+      "reflectance_abs_at_peak": 0.37567147612571716,
+      "query_rgb": [
+        0.14509804546833038,
+        0.4627451002597809,
+        0.21568627655506134
+      ],
+      "aligned_ref_rgb": [
+        0.08429458737373352,
+        0.07843136787414551,
+        0.06309360265731812
+      ],
+      "source_sha256": {
+        "pcb3/Data/Images/Normal/0804.JPG": "1fac9027e589fdaa2db1242000e5254220758da0cbd2cb2aec3b590465c944fc",
+        "pcb3/Data/Images/Normal/0926.JPG": "c82391b01913e3db767928a8a6eac52d8b997b889df49c663b023b01cf01ae70"
+      }
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0518.JPG",
+      "reference": "pcb3/Data/Images/Normal/0926.JPG",
+      "warp": [
+        [
+          0.9998819231987,
+          -0.01536561269313097,
+          1.9755792617797852
+        ],
+        [
+          0.01536561269313097,
+          0.9998819231987,
+          -5.263162136077881
+        ]
+      ],
+      "peak_xy": [
+        344,
+        275
+      ],
+      "reflectance_peak": 0.29204538464546204,
+      "saved_peak_error": 0.0,
+      "rgb_smoothed_at_Rpeak": 0.0560806468129158,
+      "rgb_abs_at_Rpeak": 0.04293300583958626,
+      "reflectance_abs_at_peak": 0.32320258021354675,
+      "query_rgb": [
+        0.027450980618596077,
+        0.027450980618596077,
+        0.019607843831181526
+      ],
+      "aligned_ref_rgb": [
+        0.0677696093916893,
+        0.0677696093916893,
+        0.0677696093916893
+      ],
+      "source_sha256": {
+        "pcb3/Data/Images/Normal/0518.JPG": "85b06a351dec7ef0d9232ec15491d925561fe4cdc14d1d222152549fe7170bda",
+        "pcb3/Data/Images/Normal/0926.JPG": "c82391b01913e3db767928a8a6eac52d8b997b889df49c663b023b01cf01ae70"
+      }
+    }
+  ],
+  "scope": "Same stored ECC warps; no fit. Three selected normals only,112px crops resized2x; fixed residual scale0-.5. Saved R used; no neural inference.",
+  "visual_review": "Viewed aligned_panel.png, 3rows x5columns. 0320/0804: query green background at residual peak versus aligned reference black rounded component, with visible boundary displacement. 0518: both peak locations on black component body; visual appearance differs after saved decomposition.",
+  "interpretation": "First two cases establish local geometric correspondence mismatch under saved global ECC; do not isolate whether board registration, relative part pose, perspective or shape variation caused it. Third case does not have the same object/background mismatch. Numeric R-vs-RGB residual increases are not proof of semantic damage or physical reflectance error because representation scale changes.",
+  "decision": "Reject uniform reflectance-cause explanation for these selected peaks. Need geometry/appearance-separated evidence and defect-preserving controls before a new method. No blanket component veto, new registration fit or model forward.",
+  "panel": "cache/reflectance_search_peak_review/aligned_panel.png"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "probe-transfer-settings-independent-review-v1",
+  "reviewer": "Codex independent reviewer /root/probe_protocol_review",
+  "status": "PASS_WITH_EXPLORATORY_LIMITATIONS",
+  "review_date": "2026-10-28",
+  "reviewed_script_sha256": "48efc17fbefe87f952e39a15ff8db1b3d5ad261dbf26e627cb66c7d9f37e7d7c",
+  "reviewed_results_sha256": "d916674fcd9ec3ff90bbdda2494bf0c7c89e400a32139cef51f01cc80d1b06f4",
+  "original_results_sha256": "025b9dd9bfea49edcbb956f8c5b6e7228bc1d01938e420588b85b55dfc87c94e",
+  "checks": {
+    "scalar_and_identity_comparisons": 329,
+    "max_abs_numerical_error": 1.5987211554602254e-14,
+    "input_hashes_checked": 105,
+    "input_hash_mismatches": 0,
+    "same_cross_training_models": 16,
+    "leave_one_fit_source_cases": 32,
+    "leave_one_fixed_ridge_solves": 128
+  },
+  "method": "Read-only independent reconstruction from saved compact measurements. Used NumPy SVD spectral ridge, not the producer normal-equation solver or imported producer code. Recomputed training/same/cross MAE, rank/effective-df summaries, all 32 leave-one-fit-source cases, class/source influence and energy medians. No encoder, raw-image access, hyperparameter choices or new bootstrap. Wrote only this review receipt.",
+  "aggregate_recomputed": {
+    "train": {
+      "simple_mae": 1.0440265834376112,
+      "probe_mae": 1.0014378221580784,
+      "delta": 0.042588761279532816,
+      "relative": 0.04079279393375507
+    },
+    "same_screen": {
+      "simple_mae": 1.4965352257286877,
+      "probe_mae": 1.4837836007645928,
+      "delta": 0.012751624964094876,
+      "relative": 0.008520764994279303
+    },
+    "cross_screen": {
+      "simple_mae": 2.1715184408689217,
+      "probe_mae": 2.158088590745804,
+      "delta": 0.013429850123117593,
+      "relative": 0.006184543437606594
+    }
+  },
+  "fit_sensitivity_recomputed": {
+    "candle": {
+      "overall_delta_min": -0.014909845027968202,
+      "overall_delta_max": 0.0277284000157125,
+      "negative_overall_count": 2
+    },
+    "capsules": {
+      "overall_delta_min": 0.002060467468711913,
+      "overall_delta_max": 0.039453042746149136,
+      "negative_overall_count": 0
+    },
+    "cashew": {
+      "overall_delta_min": -0.007440119397657652,
+      "overall_delta_max": 0.0321125964175587,
+      "negative_overall_count": 2
+    },
+    "pipe_fryum": {
+      "overall_delta_min": 0.0037410805122140844,
+      "overall_delta_max": 0.021464811950145546,
+      "negative_overall_count": 0
+    }
+  },
+  "interpretation": [
+    "Training MAE improves 4.0793%, same-operator unseen-source MAE 0.8521%, and cross-operator MAE 0.6185%. The current saved-data comparison does not show a large gain merely from removing operator holdout. These are descriptive comparisons; no significance test of the same-vs-cross gain difference was performed.",
+    "Training improvement with smaller held-out improvement is compatible with fit sensitivity, but does not uniquely prove overfitting or that lambda=.1 is too large/small.",
+    "Deleting one fit source changes the overall point-estimate sign in four of 32 one-class deletion cases. This establishes sensitivity to those deletions, not a confidence interval, sampling probability or independent replication.",
+    "Original IQR units are fixed during deletion sensitivity, while X standardization is recomputed on seven fit sources. Therefore this does not quantify full pipeline refitting uncertainty including scale estimation.",
+    "Numerical rank depends on tolerance. Effective ridge degrees of freedom is an algebraic smoothing diagnostic, not the number of independent source images or proof of adequate statistical power.",
+    "Energy ratios are ratios of pooled medians across fit/screen, positions and edit types/strengths. They establish a descriptive input-scale mismatch, not that energy mismatch caused prediction weakness or that energy matching would improve transfer.",
+    "The diagnostic plan is post hoc to the original results even though its four checks were declared before this diagnostic run. No confirmation, baseline-replacement or automatic next-experiment authorization follows.",
+    "Frozen original verdict remains INCONCLUSIVE; no primary endpoint or category weighting is changed."
+  ],
+  "blocking_findings": []
+}

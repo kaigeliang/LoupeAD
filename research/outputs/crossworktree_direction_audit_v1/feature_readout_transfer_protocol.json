@@ -1,0 +1,55 @@
+{
+  "status": "FROZEN_BEFORE_TRANSFER",
+  "base_protocol_sha256": "6b7523716483272f896eb35919c13d69a31b1d1864d180aac59ea40ea63cc353",
+  "encoding_receipt_sha256": "126492d24b3519fc9e1e0e29fb8201c4c54ab9c2b73135cac177f364a03370ca",
+  "groups": [
+    [
+      "macaroni1"
+    ],
+    [
+      "macaroni2"
+    ],
+    [
+      "pcb1"
+    ],
+    [
+      "pcb2"
+    ],
+    [
+      "pcb3"
+    ],
+    [
+      "pcb4"
+    ],
+    [
+      "macaroni1",
+      "macaroni2"
+    ],
+    [
+      "pcb1",
+      "pcb2",
+      "pcb3",
+      "pcb4"
+    ]
+  ],
+  "arms": [
+    "unit_local",
+    "unit_local_minus_image_mean"
+  ],
+  "source_weight": "Equal total weight per source class and per image; within anomaly image positive/negative tokens each half.",
+  "fit": "Ridge lambda .01 mean weighted loss, intercept and source-only weighted standardization; no target labels/statistics used in fit.",
+  "target": "Same token targets and image/GTmax readouts as base diagnostic. Target GT only evaluation; individual query mean allowed at scoring, no other target query access.",
+  "metrics": "Report per-image token AUROC/AP and same target class normal ranking costs for image top10 and GTmax; persistent misses separately. No fitted threshold or K-shot benefit claim.",
+  "budget": {
+    "max_gpu_forward": 0,
+    "max_seconds": 900,
+    "max_threads": 6
+  },
+  "interpretation": "Development transfer screen; no method GO from a linear probe. Family split tests related-product leakage but not all source confounding. Centering removes additive image mean only. No parameter sweep or post hoc excluded category.",
+  "prior": {
+    "url": "https://arxiv.org/html/2503.06661v1",
+    "version": "2025-03-09 v1",
+    "read_scope": "abstract, introduction, section3.1.1",
+    "finding": "AA-CLIP explicitly learns shared normal/anomaly patterns on labeled source data and transfers to unseen categories. Generic anomaly-aware auxiliary adaptation is prior art; no code reproduction."
+  }
+}

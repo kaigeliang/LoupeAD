@@ -1,0 +1,5 @@
+# Development roster materialization and overlap gate
+
+This workflow is frozen in advance but has **not** been run on CoinDefect6k. It requires the complete publisher-verified archive, safe metadata inventory and independently recomputable selection. It verifies the archive again before reading the 540 selected ZIP members, checks member CRC and dimensions, stores the original image bytes under path-hash filenames, and records both file and decoded RGB SHA-256. Any exact duplicate among selected images stops the gate, including within a role; no automatic dropping or resampling is permitted. Image-level testing and labels are development exposure. Pixel masks, near-duplicates and physical-item independence are not established.
+
+A synthetic end-to-end local fixture exercised all 540 generated image records: the unique case passed, and a duplicate image caused `DUPLICATES_PRESENT_STOP`. This checks the implementation on generated 4×4 images; it is not validation of the real dataset or of near-duplicate detection.

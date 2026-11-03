@@ -1,0 +1,75 @@
+{
+  "status": "EXISTING_PAIRED_ROWS_VERIFIED",
+  "date": "2026-11-02",
+  "new_experiments": false,
+  "rows": 11520,
+  "unique_images": 960,
+  "unique_new_small_miss_images": 58,
+  "source_sha256": {
+    "research/outputs/course_p3_joint_calibration_v1/evaluation01/receipt.json": "af6a3f23c3eac666d73f890fbaba955b3661d5c5873da2915a659488628fe376",
+    "research/outputs/course_p3_joint_calibration_v1/evaluation01/predictions.csv": "b0fe3482ac0fa966ade5090da4607ee1e36a22b6b27154f246a99b7ee2e748d1",
+    "research/outputs/course_p3_joint_calibration_v1/evaluation01/intervals.csv": "8d4c24abef3e05cb4ec43afec8be1861496bfbbb6946eeef6107e9a279e69a9e",
+    "scripts/joint_calibration/evaluate.py": "ffd09024dca49bd084ff70c60c0e89ab8b571892b594c1b28cf96ec27a46b38c"
+  },
+  "by_condition": [
+    {
+      "condition": "clean",
+      "normal_decisions": 1080,
+      "anomaly_decisions": 1800,
+      "fp_old": 40,
+      "fp_new": 42,
+      "new_small_image_misses": 38,
+      "lost_small_region_hits": 19,
+      "gained_small_region_hits": 37,
+      "old_small_region_hits": 2762,
+      "new_small_region_hits": 2780,
+      "net_small_region_hits": 18
+    },
+    {
+      "condition": "dim_070",
+      "normal_decisions": 1080,
+      "anomaly_decisions": 1800,
+      "fp_old": 32,
+      "fp_new": 35,
+      "new_small_image_misses": 40,
+      "lost_small_region_hits": 17,
+      "gained_small_region_hits": 35,
+      "old_small_region_hits": 2719,
+      "new_small_region_hits": 2737,
+      "net_small_region_hits": 18
+    },
+    {
+      "condition": "bright_130",
+      "normal_decisions": 1080,
+      "anomaly_decisions": 1800,
+      "fp_old": 90,
+      "fp_new": 72,
+      "new_small_image_misses": 39,
+      "lost_small_region_hits": 20,
+      "gained_small_region_hits": 79,
+      "old_small_region_hits": 2674,
+      "new_small_region_hits": 2733,
+      "net_small_region_hits": 59
+    },
+    {
+      "condition": "shift_12_m8",
+      "normal_decisions": 1080,
+      "anomaly_decisions": 1800,
+      "fp_old": 53,
+      "fp_new": 51,
+      "new_small_image_misses": 32,
+      "lost_small_region_hits": 19,
+      "gained_small_region_hits": 29,
+      "old_small_region_hits": 2798,
+      "new_small_region_hits": 2808,
+      "net_small_region_hits": 10
+    }
+  ],
+  "limitations": [
+    "Repeated seed/condition decisions, not independent images or regions.",
+    "small_hits is archived threshold-mask any-hit in GT connected components; not IoU-qualified recovery.",
+    "Image gating is an explicitly evaluated reporting convention, not proof an actual deployment discards maps.",
+    "Only existing CSV arithmetic and receipt hashes checked; no raw-map reevaluation or new metric performance measured.",
+    "Paired recall/FPR intervals versus EA203 in the original artifacts cross zero for every condition."
+  ]
+}
