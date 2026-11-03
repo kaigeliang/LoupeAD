@@ -1,11 +1,13 @@
 # 实验结果索引
 
+- [跨版本方法、失败与未完成证据图谱](research_evidence_map_v1/README.md)：AB-005只读综合；覆盖登记工作区168结果目录，保留阳性/固定负结果/不确定/资格未满足的区别，识别重复选题与尚未闭合的问题；本轮零新实验。
+
 - [现代检测器冻结矩阵与独立确认](modern_confirmation_v1/README.md)：22组历史配对及MPDD六类独立确认完成；扩库充分覆盖净增稳健，局部退步对校准敏感，预设风险信号未通过跨类门槛。
 
 - 当前写作入口：[课程收尾报告、先例核查与分析故事](../../report/README.md)。已有完整英文研究稿；600原GT及MVTec全15类既有配准对照补证完成，范围见报告入口。5篇相关正文核查及既有逐图决策复核完成；以受控操作解释组织主线，不将AUPIMO/区域指标/negative flips改名为新贡献；仅CPU缓存复核，无训练/新推理。
 
 - 一次性准入终审：[关闭结论](crossworktree_direction_audit_v1/FACTORIAL_ADMISSION.md)。标签交叉存在，机制控制及CVPR差异性未建立；无训练、不自动续题。
-- 研究收敛首读：[已有证据、失败原因与唯一候选](crossworktree_direction_audit_v1/RESEARCH_RESET.md)。有界资格门，尚无CVPR GO。
+- 历史研究收敛：[当时的证据、失败原因与候选](crossworktree_direction_audit_v1/RESEARCH_RESET.md)。该候选随后在准入阶段关闭；原选择依据保留，不是当前实验队列。
 - 同族迁移定向核查：[结论与证据](crossworktree_direction_audit_v1/SAME_FAMILY_CLOSEOUT.md)。共同困难例4/47联合命中，类型混杂未排除，不晋级CVPR方法方向。
 - 同族异类等预算迁移：[结果与复核](crossworktree_direction_audit_v1/same_family_transfer_audit.json)。诊断阳性6/6，非新方法GO；原停止路线保持。
 - 相位/小波提案先例：[资格记录](crossworktree_direction_audit_v1/frequency_phase_prior_qualification.json)。泛化创新表述不晋级，未做新性能实验。
