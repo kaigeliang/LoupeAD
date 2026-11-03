@@ -1,0 +1,40 @@
+{
+  "status": "PASS_MEDIANS_DECISIONS_AND_BOOTSTRAP_REPLAY",
+  "rows": 2404,
+  "bootstrap_max_absolute_error": 1.734723475976807e-18,
+  "counts": {
+    "raw_nn": {
+      "normal": {
+        "base": 62,
+        "center": 59
+      },
+      "all_anomaly": {
+        "base": 315,
+        "center": 308
+      },
+      "persistent": {
+        "base": 45,
+        "center": 43
+      }
+    },
+    "april_learned": {
+      "normal": {
+        "base": 57,
+        "center": 56
+      },
+      "all_anomaly": {
+        "base": 203,
+        "center": 205
+      },
+      "persistent": {
+        "base": 44,
+        "center": 44
+      }
+    }
+  },
+  "gate_pass": false,
+  "audit_script_sha256": "84c1bfea60761efa1d14111bcf7ed5651693b27644c55b9d7f2e7c4bcab6f94b",
+  "freeze_commit": "0adbf86",
+  "remote_root": "/data/disk1/home/kgliang033/runs/image_offset_probe_20261102",
+  "scope": "Sorted maps reproduce medians; strict ranks reproduce decisions; integer index resampling and manual percentile interpolation reproduce conditional bootstrap. Not independent feature inference or GT masks."
+}

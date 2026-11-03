@@ -1,0 +1,12 @@
+{
+  "stage": "LAUNCH_BEFORE_AUDITOR",
+  "status": "FAILED",
+  "attempt": 1,
+  "auditor_started": false,
+  "model_forwards": 0,
+  "gpu_computation": false,
+  "auditor_source_sha256": "7f0be887c551cc838aabed1c45371d831c1f1e25d7234714dbd7d0d827d1a904",
+  "error": "SyntaxError: unterminated string literal (detected at line 13)",
+  "reason": "Outer Python string expanded the intended log-newline escape into a literal newline inside remote quoted source.",
+  "fix": "Use bytes([10]) for the log separator; no auditor source, inputs, formulas or tolerance changes."
+}

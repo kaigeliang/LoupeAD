@@ -1,0 +1,142 @@
+{
+  "candidate": "delta_mean",
+  "contrasts": {
+    "delta_mean_minus_delta_only": {
+      "ci95": [
+        -0.006998697916666667,
+        0.020186360677083313
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.011067708333333334,
+        0.026859537760416757
+      ],
+      "exact_integer_positive_fraction": 0.7955,
+      "exact_zero_bootstrap_draws": 15,
+      "image_auroc_delta": 0.00634765625,
+      "image_fnr": {
+        "ci95": [
+          -0.026041666666666668,
+          0.046875
+        ],
+        "delta": 0.010416666666666666
+      },
+      "image_fpr": {
+        "ci95": [
+          -0.057291666666666664,
+          0.015625
+        ],
+        "delta": -0.020833333333333332
+      },
+      "positive_fraction_numeric_zero_bounds": [
+        0.7955,
+        0.803
+      ],
+      "reported_positive_fraction": 0.797
+    },
+    "delta_mean_minus_independent_mean": {
+      "ci95": [
+        -0.02425537109375,
+        0.00439453125
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.029624430338541667,
+        0.007975260416666666
+      ],
+      "exact_integer_positive_fraction": 0.099,
+      "exact_zero_bootstrap_draws": 4,
+      "image_auroc_delta": -0.008463541666666666,
+      "image_fnr": {
+        "ci95": [
+          0.041666666666666664,
+          0.13541666666666666
+        ],
+        "delta": 0.08333333333333333
+      },
+      "image_fpr": {
+        "ci95": [
+          -0.09895833333333333,
+          -0.020833333333333332
+        ],
+        "delta": -0.057291666666666664
+      },
+      "positive_fraction_numeric_zero_bounds": [
+        0.099,
+        0.101
+      ],
+      "reported_positive_fraction": 0.099
+    },
+    "delta_mean_minus_official": {
+      "ci95": [
+        -0.00325927734375,
+        0.005208333333333333
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.0048828125,
+        0.007161458333333333
+      ],
+      "exact_integer_positive_fraction": 0.6465,
+      "exact_zero_bootstrap_draws": 61,
+      "image_auroc_delta": 0.0009765625,
+      "image_fnr": {
+        "ci95": [
+          -0.046875,
+          0.0
+        ],
+        "delta": -0.020833333333333332
+      },
+      "image_fpr": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "positive_fraction_numeric_zero_bounds": [
+        0.6465,
+        0.677
+      ],
+      "reported_positive_fraction": 0.649
+    },
+    "delta_mean_minus_shuffled_delta_mean": {
+      "ci95": [
+        -0.001953125,
+        0.004886881510416645
+      ],
+      "ci98_75_bonferroni_four": [
+        -0.0030924479166666665,
+        0.006022135416666667
+      ],
+      "exact_integer_positive_fraction": 0.785,
+      "exact_zero_bootstrap_draws": 60,
+      "image_auroc_delta": 0.00146484375,
+      "image_fnr": {
+        "ci95": [
+          -0.010416666666666666,
+          0.026041666666666668
+        ],
+        "delta": 0.005208333333333333
+      },
+      "image_fpr": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "positive_fraction_numeric_zero_bounds": [
+        0.785,
+        0.815
+      ],
+      "reported_positive_fraction": 0.789
+    }
+  },
+  "controls": [
+    "official",
+    "independent_mean",
+    "delta_only",
+    "shuffled_delta_mean"
+  ],
+  "method": "direct source-index resampling; integer doubled-rank wins; explicit linear quantiles",
+  "repeats": 2000,
+  "rng_seed": 20261102
+}

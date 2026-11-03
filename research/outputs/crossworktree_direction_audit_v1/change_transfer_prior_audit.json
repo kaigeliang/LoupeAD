@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-02",
+  "status": "GENERIC_TRANSFER_NOVELTY_NOT_ESTABLISHED",
+  "experiment_run": false,
+  "sources": [
+    {
+      "url": "https://sakuradaken.net/pcd_dataset.html",
+      "scope": "official dataset description",
+      "finding": "100 real tsunami scene pairs, labels exclude illumination and photographing changes; archive not downloaded; not industrial defect pairs"
+    },
+    {
+      "url": "https://arxiv.org/abs/1810.09111",
+      "scope": "v3 abstract only",
+      "finding": "CosimNet contrastive metrics already address semantic changes versus viewpoint illumination nuisance"
+    },
+    {
+      "url": "https://arxiv.org/html/2603.13779v2",
+      "scope": "introduction and V-A Stage 0/1 text; tables/code not validated",
+      "finding": "AD-Copilot pretrains comparison encoder on CLEVR-Change/MagicBrush/Spot-the-diff then transfers comparison to industry; direct generic-transfer precedent, not identical frozen-DINO pixel method"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/WACV2024/html/He_Learning_Transferable_Representations_for_Image_Anomaly_Localization_Using_Dense_Pretraining_WACV_2024_paper.html",
+      "scope": "indexed official abstract; direct fetch 403",
+      "finding": "dense transferable anomaly representation prior; not proof of real temporal-pair transfer"
+    }
+  ],
+  "decision": "No training for generic comparison-transfer novelty claim. Continue search for identifiable mechanism beyond generic invariance/comparison, with public inputs and strong simple controls. No method GO."
+}

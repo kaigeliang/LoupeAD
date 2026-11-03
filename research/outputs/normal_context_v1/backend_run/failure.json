@@ -1,0 +1,7 @@
+{
+  "error": "AssertionError(('JOINT_PERMUTATION', 0.00021409988403320312))",
+  "policy": "Preserve partial outputs and original failure; no automatic encoder restart",
+  "stage": "infer",
+  "status": "FAILED",
+  "traceback": "Traceback (most recent call last):\n  File \"/data/disk1/home/kgliang033/runs/normal_context_v1_backend_20261102/source/run_normal_context_backend.py\", line 502, in main\n    {'prepare':prepare,'infer':infer,'benchmark':benchmark}[args.stage](args.protocol,args.run)\n  File \"/data/disk1/home/kgliang033/runs/normal_context_v1_backend_20261102/source/run_normal_context_backend.py\", line 346, in infer\n    assert error<=p['raw_feature_tolerance'],('JOINT_PERMUTATION',error)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('JOINT_PERMUTATION', 0.00021409988403320312)\n"
+}

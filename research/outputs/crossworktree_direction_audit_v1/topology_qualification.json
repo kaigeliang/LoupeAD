@@ -1,0 +1,41 @@
+{
+  "status": "HYPOTHESIS_NOT_SUPPORTED_YET_NO_METHOD_GO",
+  "hypothesis": "Input object topology may contain defect evidence lost by patch appearance matching. Distinct from topology of an existing anomaly map.",
+  "local_evidence": {
+    "source": "research/outputs/defect_type_diagnosis_v1/image_join.json",
+    "sha256": "7519298939faccd5ca025d81339d6e93f230790ae66e136aafc8cb5309cf355a",
+    "finding": "Existing holes metadata is semantic type, not a certified silhouette hole or 3D through-hole.",
+    "visual_scope": "MODEL_VISUALLY_REVIEWED montage, one cached anomaly cashew066 and six cached normals 002/006/009/012/022/026. Other requested anomaly paths absent in subset cache; no full-cohort visual claim.",
+    "visual_observation": "066 shows a small dark surface mark; this downsampled montage cannot establish through-hole or topology change. Normal cashews also show varying contours and texture.",
+    "image_sha256": "6e90a46e372269c6dfd9246bd8bb60ea55d9382178a90da6703156166c9e8529"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2606.28268v1",
+      "name": "TopoTTA",
+      "version": "v1 2026-06-26",
+      "read_scope": "abstract/introduction, selected top-K ablation and failure-behaviour passages; no full paper or code reproduction",
+      "author_claim": "Cubical persistence on anomaly maps supplies pseudo-labels for a test-time classifier; failure discussion requires upstream anomaly-localised structure.",
+      "implication": "Generic anomaly-map topology refinement already has direct prior art; input shape topology is a different claim, but distinction alone establishes no novelty."
+    },
+    {
+      "url": "https://www.jstage.jst.go.jp/article/jsmermd/2024/0/2024_1P2-R03/_article/-char/en",
+      "name": "Hole detection for industrial parts using inverse problem of persistent homology",
+      "read_scope": "publisher abstract only, restricted full paper not accessed",
+      "author_claim": "Industrial hole localisation from 3D point-cloud persistence.",
+      "implication": "Known topology principle; does not establish observable 3D holes from single VisA RGB."
+    }
+  ],
+  "decision": "Do not promote topology merely from the holes label or implement generic heatmap refinement. Input-topology mechanism remains unverified; any future test requires normal controls and simple grayscale/morphological controls before claiming complementary evidence.",
+  "resources": {
+    "new_model_forwards": 0,
+    "gpu": false,
+    "visual_montage_images": 7
+  },
+  "not_claimed": [
+    "No full cohort topology audit",
+    "No measured detection gain",
+    "No proof topology direction is impossible",
+    "No CVPR novelty established"
+  ]
+}

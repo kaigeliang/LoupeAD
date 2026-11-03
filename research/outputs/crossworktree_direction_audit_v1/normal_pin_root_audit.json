@@ -1,0 +1,43 @@
+{
+  "status": "NORMAL_EXTRACTION_FIXED_RECIPE_STOP",
+  "source_protocol_commit": "1f89853",
+  "hash_checks": "protocol/script match",
+  "rows_checked": 313,
+  "summary_recomputed": {
+    "pcb1": {
+      "test_normals": 100,
+      "test_count_qualified": 8,
+      "references": 4,
+      "references_count_qualified": 0
+    },
+    "pcb2": {
+      "test_normals": 100,
+      "test_count_qualified": 36,
+      "references": 4,
+      "references_count_qualified": 2
+    },
+    "pcb3": {
+      "test_normals": 101,
+      "test_count_qualified": 94,
+      "references": 4,
+      "references_count_qualified": 4
+    }
+  },
+  "max_outward_unit_error": 9.287137003877177e-08,
+  "max_root_side_distance_px": 1.522462001850748e-05,
+  "automatic_gate_pass": false,
+  "visual_gate_pass": false,
+  "visual_scope": "All12reference overlays viewed; no independent human root annotations.",
+  "visual_failures": [
+    "pcb1 references: repeated line boundaries generate7..10 roots for4physicalpins.",
+    "pcb2 references: similar duplicated roots,6..8 candidates; count pass does not establish correct one-root-per-pin.",
+    "pcb3/0915: largest blue connected region covers only right part of board; selected side corresponds to LED leads rather than left header. Other3reference panels select header but retain duplicate boundaries."
+  ],
+  "panel_sha256": {
+    "pcb1_references.png": "42dcea5e78ad1cc46dbca3b440d8fe814d32831de27497014ce66f1352a3e441",
+    "pcb3_references.png": "66d3b95482dabecd5bba0647eae6d449099805d7168cc4241cf17598c56eae77",
+    "pcb2_references.png": "75f427af9eaf27da6b659fe64cb918652ddcd8c3aa3a551f313bd4187062198b"
+  },
+  "limits": "Scalar/geometry audit and visual overlay review; no independent full pixel extraction replay; normal count qualification not detector performance.",
+  "decision": "Stop this fixed blue-board/LSD extraction recipe; no scale/cluster/angle threshold sweep. Do not run anomaly scoring. Signed attachment question remains unqualified, not disproven in general."
+}

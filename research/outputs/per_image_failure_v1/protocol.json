@@ -1,0 +1,40 @@
+{
+  "arms": [
+    "official",
+    "independent_mean",
+    "independent_max",
+    "joint_mean",
+    "bnm"
+  ],
+  "classes": [
+    "capsules",
+    "cashew"
+  ],
+  "counterfactual_contract": "Score/threshold cross substitutions and cal leave-one-out are descriptive diagnostics; retain original q95 and all outcomes. No deployment threshold chosen.",
+  "cpu_seconds": 1200,
+  "data_root": "/data/disk1/home/kgliang033/projects/aiaa3201/data/visa_course/raw",
+  "nearest_neighbor_calls": 0,
+  "new_encoder_forwards": 0,
+  "output_root": "/data/disk1/home/kgliang033/runs/per_image_failure_v1_20261103/results",
+  "parent_sha256": {
+    "analysis_maps/per_image.csv": "736d8bb9acd6e7d54d1e905cca59d1835bd8d6cbe550dbe03c1b8581ecaf3c21",
+    "analysis_maps/receipt.json": "8e03a0abb35db79fa72f527b168a333e5321539c88898b9f9e16ed5cdd0baa74",
+    "cohort.json": "3ad6883fafed5e5cd44b7c68dd4eda85019f275e489dbf35e6ea6fdd40238927",
+    "evaluation/per_image.csv": "ab6a24a5e8929c50cec382bb99facfa817a513e8f571eb999a49c8fdd79464ce",
+    "evaluation/receipt.json": "1059ad735c3440e52c46aaf2a9d65b5fe70630adcad10b0c2d67c87a6e84ca54",
+    "prediction_seal.json": "ba8915f9878895ddbf2cf42d4beaa149db99107edd47b59d3961ebbe31fbb112",
+    "predictions/manifest.json": "15a820b75ae9738f427a8d4a61ad77ef8423a5fdcdac6df0a765dca9a76cae63",
+    "protocol.json": "b8a9952ef1d55e2a6442d60e78936771c9d1c1c2f1e3c3a2ee3554514acfe7ad"
+  },
+  "scope": "All128 images from the latest matched K4 pilot, all3 reference groups; historical development, no new detector fitting or held-out confirmation.",
+  "script_sha256": "c3846014f617e1d31e87f9a6211460079c7f6a98eaee85b99f1d6a97957a63c2",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_run": "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102",
+  "spatial_contract": "Native official bilinear+sigma4 maps. GT INTER_AREA to display grid distinct from nearest-upsample foreground. Top1% full grid ties flat index.",
+  "status": "FROZEN",
+  "visual_contract": "All128 query images+40calibration normals; heatmap vmax=1.5*max(class cal20 thresholds), fixed across source/seed. Detail crops GT-selected only for retrospective anomalous illustrations; normal crops at seed0 peak."
+}

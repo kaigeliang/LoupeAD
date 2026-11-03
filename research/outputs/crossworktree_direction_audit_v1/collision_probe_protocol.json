@@ -1,0 +1,18 @@
+{
+  "status": "FROZEN_BEFORE_RUN",
+  "cohort": "existing1202 development; original5folds",
+  "matching": "same saved32768-token bank; no rotation merging",
+  "score": "log((query occupancy+1)/(mean training-normal occupancy+1)) indexed at each query nearest token",
+  "controls": [
+    "raw occupancy at matched token",
+    "saved raw cosine distance"
+  ],
+  "fit": "normal images outside query fold only, category-specific; no GT or abnormal fit",
+  "metrics": "per-image pixel AP; image max normal cost using same-fold normals; persistent misses separately",
+  "gate": "surprise median persistent pixel AP exceeds both controls by .05 in >=3 classes; no class loses >.02 to distance; persistent max-score normal-cost<=.1 count improves by >=10 over distance",
+  "budget": "1202 cache reads, zero forward/GPU; fixed single recipe",
+  "limits": "diagnostic not novel method; token occupancy not physical component count; no alarm/localization repair claim",
+  "base_protocol_sha256": "6b7523716483272f896eb35919c13d69a31b1d1864d180aac59ea40ea63cc353",
+  "matching_receipt_sha256": "454a98b362820628254487c95f394d507f3485418d71e9d03096908228727717",
+  "encoding_receipt_sha256": "126492d24b3519fc9e1e0e29fb8201c4c54ab9c2b73135cac177f364a03370ca"
+}

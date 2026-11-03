@@ -1,0 +1,7 @@
+{
+  "auditor_sha256": "bb27d8a126b7f9edc42336a9d53236228d457674d22b98c4aaa96653987e5a56",
+  "error": "all per-image values:active_gt_area_cells:numeric",
+  "new_encoder_forwards": 0,
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/data/disk1/home/kgliang033/runs/two_layer_disjoint_v1_20261103/audit_source/audit_two_layer_validation.py\", line 585, in <module>\n    audit(args.protocol, args.run, args.output, args.seconds)\n  File \"/data/disk1/home/kgliang033/runs/two_layer_disjoint_v1_20261103/audit_source/audit_two_layer_validation.py\", line 459, in audit\n    a.equal(actual, value, 'all per-image values:' + key, tol)\n  File \"/data/disk1/home/kgliang033/runs/two_layer_disjoint_v1_20261103/audit_source/audit_two_layer_validation.py\", line 87, in equal\n    self.check(math.isfinite(float(actual)) and math.isfinite(float(expected)) and error <= tol,\n  File \"/data/disk1/home/kgliang033/runs/two_layer_disjoint_v1_20261103/audit_source/audit_two_layer_validation.py\", line 64, in check\n    require(bool(condition), description)\n  File \"/data/disk1/home/kgliang033/runs/two_layer_disjoint_v1_20261103/audit_source/audit_two_layer_validation.py\", line 50, in require\n    raise AssertionError(description)\nAssertionError: all per-image values:active_gt_area_cells:numeric\n"
+}

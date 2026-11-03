@@ -1,0 +1,109 @@
+{
+  "status": "PUBLIC_ARCHIVE_DIRECTORY_VERIFIED_PAIR_IDENTITY_NOT_QUALIFIED",
+  "source": {
+    "paper": "https://arxiv.org/html/2503.04997v2",
+    "paper_read_scope": "sections3.1-3.2.5 and4.2 text; no figure inspection or reproduction",
+    "github": "https://github.com/p4ulk/isp-ad",
+    "commit": "cce20cdc3c6515821f8b19737b5ec2fbf76d2c46",
+    "concept_record": 14911042,
+    "resolved_version_record": 14911043,
+    "archive": "unsupervised.zip",
+    "archive_size": 425983226,
+    "author_archive_md5": "edfb54cb26629b53963fa08bec9e4a6b",
+    "full_archive_downloaded": false,
+    "full_archive_md5_verified": false
+  },
+  "author_evidence": [
+    {
+      "section": "3.2.5",
+      "finding": "Same defects may appear at different patch positions with varying ASM illumination; no explicit per-frame pairing provided in read text."
+    },
+    {
+      "section": "3.2.5",
+      "finding": "Manual abnormal-patch extraction introduces narrow masked borders in ASM; authors recommend cropping. This is an already disclosed artifact, not a new discovery."
+    },
+    {
+      "section": "4.2",
+      "finding": "Author supervised model selection uses available test set for validation; cannot copy this into independent confirmation protocol."
+    }
+  ],
+  "directory": {
+    "range_bytes": 2097152,
+    "start": 423886074,
+    "central_directory_offset": 424881497,
+    "central_directory_bytes": 1101707,
+    "entries": 9439,
+    "png_entries": 9377,
+    "counts": {
+      "unsupervised/ASM/ground_truth/area": 33,
+      "unsupervised/ASM/ground_truth/points": 41,
+      "unsupervised/ASM/test/area": 33,
+      "unsupervised/ASM/test/good": 1916,
+      "unsupervised/ASM/test/points": 41,
+      "unsupervised/ASM/train/good": 500,
+      "unsupervised/LSM_1/ground_truth/area": 49,
+      "unsupervised/LSM_1/ground_truth/points": 46,
+      "unsupervised/LSM_1/test/area": 49,
+      "unsupervised/LSM_1/test/good": 1470,
+      "unsupervised/LSM_1/test/points": 46,
+      "unsupervised/LSM_1/train/good": 3678,
+      "unsupervised/LSM_1/train/good_reduced": 500,
+      "unsupervised/LSM_2/ground_truth/area": 63,
+      "unsupervised/LSM_2/ground_truth/points": 33,
+      "unsupervised/LSM_2/test/area": 63,
+      "unsupervised/LSM_2/test/good": 382,
+      "unsupervised/LSM_2/test/points": 33,
+      "unsupervised/LSM_2/train/good": 401
+    },
+    "nonimage_paths": [
+      "unsupervised/changelog.txt",
+      "unsupervised/configs/ASM/DDAD/config.yaml",
+      "unsupervised/configs/ASM/Efficient_AD/config.yaml",
+      "unsupervised/configs/ASM/GLASS/run-isp.sh",
+      "unsupervised/configs/ASM/Uflow/config.yaml",
+      "unsupervised/configs/LSM_1/DDAD/config.yaml",
+      "unsupervised/configs/LSM_1/Efficient_AD/config.yaml",
+      "unsupervised/configs/LSM_1/GLASS/run-isp.sh",
+      "unsupervised/configs/LSM_1/Uflow/config.yaml",
+      "unsupervised/configs/LSM_2/DDAD/config.yaml",
+      "unsupervised/configs/LSM_2/Efficient_AD/config.yaml",
+      "unsupervised/configs/LSM_2/GLASS/run-isp.sh",
+      "unsupervised/configs/LSM_2/Uflow/config.yaml",
+      "unsupervised/license.txt"
+    ],
+    "independent_pair_manifest_found": false
+  },
+  "metadata_verified": [
+    {
+      "path": "unsupervised/changelog.txt",
+      "sha256": "eb437cc230479aee59dcf4c14cfbba9c9d4302bfd5dff15cb5e9d871d061a62b",
+      "crc32_verified": true,
+      "size": 65
+    },
+    {
+      "path": "unsupervised/license.txt",
+      "sha256": "2dbd80c809db248d8542154d7513ad09c7ed497ccb356b55e17c0288751a369c",
+      "crc32_verified": true,
+      "size": 579
+    }
+  ],
+  "code_observation": {
+    "path": "source/unsupervised/dataset/isp_ad.py",
+    "lines": "230-295",
+    "finding": "Constructs image paths and binary labels; sorts masks and verifies image-mask stem equality. Does not establish repeated physical-defect or cross-modality pairing."
+  },
+  "hashes": {
+    "zenodo_record.json": "45d5070ca7d7f3d9fd6b56b433c84c16fb738636301fdafe52fc4844724a254d",
+    "dataset_README.md": "649e82d82a497d2bea963858ac8e80d436d8bc5580a065f6754a3c44f7ca5d0c",
+    "zip_tail.bin": "5386e839215cd25d8e94cfd18df230e5c320ed1139cb07925743a5c42e451fd3",
+    "zip_manifest.json": "f46d81dd6f4b2210b3c958260672d7805bd6d84c04cbe5f6298b091fe6406073",
+    "range_receipt.json": "e2f94a0dc767dfbf54678edb7b1e25b36f74eb1622dd09282333c2db5be7dfde"
+  },
+  "decision": "Do not infer pair identity from matching integer filenames. Source remains auxiliary data only; no paired causal validation qualified. Do not revive stopped tiny-corner recipe or claim author-disclosed border artifact as novelty.",
+  "limits": [
+    "Only unsupervised archive directory audited; supervised HDF5 archives not inspected.",
+    "No PNG pixels or embedded metadata decoded; no claim all possible identity clues absent.",
+    "No same-object before/after defect evidence or normal repeat pair established.",
+    "No GPU/model run, no VisA improvement, no method GO."
+  ]
+}

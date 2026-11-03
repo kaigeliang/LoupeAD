@@ -1,0 +1,131 @@
+{
+  "repeats": 2000,
+  "rng_seed": 20261102,
+  "candidate": "normal_context",
+  "controls": [
+    "official",
+    "self_only",
+    "shuffled_value"
+  ],
+  "unit": "source image; class/label stratified; reference seeds paired",
+  "conditional_on": "fixed references, calibration, selected historical development cohort",
+  "multiple_comparison_family": "three predeclared normal_context image-AUROC contrasts",
+  "low_fpr_family": "separate family of the same three ROC-recall contrasts; no joint six-contrast FWER claim",
+  "low_fpr_definition": "recompute unique tied ROC endpoints at FPR<=.05 within each resampled class/seed; no interpolation; diagnostic only",
+  "fpr_fnr_intervals": "marginal 95%; same source bootstrap weights as AUROC; negative favors normal_context",
+  "interval_method": "percentile; marginal 95% and familywise Bonferroni 98.33333333333333%",
+  "familywise_interval_confidence": 0.9833333333333333,
+  "contrasts": {
+    "normal_context_minus_official": {
+      "image_auroc_delta": -0.24055989583333337,
+      "ci95": [
+        -0.32130126953125,
+        -0.16373291015624988
+      ],
+      "ci_familywise_bonferroni": [
+        -0.34130859375,
+        -0.14713541666666666
+      ],
+      "bootstrap_positive_fraction_descriptive": 0.0,
+      "image_fpr": {
+        "delta": 0.14062499999999997,
+        "ci95": [
+          0.06770833333333333,
+          0.21354166666666666
+        ]
+      },
+      "image_fnr": {
+        "delta": 0.27083333333333326,
+        "ci95": [
+          0.16145833333333331,
+          0.3906249999999999
+        ]
+      },
+      "image_recall_at_fpr_le_0_05": {
+        "delta": -0.6354166666666667,
+        "ci95": [
+          -0.7395833333333333,
+          -0.45312500000000006
+        ],
+        "ci_familywise_bonferroni": [
+          -0.7604166666666666,
+          -0.42009548611111086
+        ]
+      }
+    },
+    "normal_context_minus_self_only": {
+      "image_auroc_delta": 0.22705078125,
+      "ci95": [
+        0.10709635416666674,
+        0.3532104492187499
+      ],
+      "ci_familywise_bonferroni": [
+        0.06699354383680553,
+        0.37792968750000006
+      ],
+      "bootstrap_positive_fraction_descriptive": 1.0,
+      "image_fpr": {
+        "delta": 0.04166666666666666,
+        "ci95": [
+          -0.05742187500000001,
+          0.13541666666666666
+        ]
+      },
+      "image_fnr": {
+        "delta": -0.3489583333333335,
+        "ci95": [
+          -0.45833333333333326,
+          -0.2343750000000001
+        ]
+      },
+      "image_recall_at_fpr_le_0_05": {
+        "delta": 0.15625,
+        "ci95": [
+          0.041666666666666685,
+          0.3125
+        ],
+        "ci_familywise_bonferroni": [
+          0.020833333333333315,
+          0.34895833333333337
+        ]
+      }
+    },
+    "normal_context_minus_shuffled_value": {
+      "image_auroc_delta": 0.15266927083333337,
+      "ci95": [
+        0.04703776041666674,
+        0.26123453776041666
+      ],
+      "ci_familywise_bonferroni": [
+        0.029018825954861063,
+        0.28366021050347234
+      ],
+      "bootstrap_positive_fraction_descriptive": 0.9985,
+      "image_fpr": {
+        "delta": 0.07291666666666666,
+        "ci95": [
+          0.005208333333333343,
+          0.14062499999999997
+        ]
+      },
+      "image_fnr": {
+        "delta": -0.2343750000000001,
+        "ci95": [
+          -0.35416666666666674,
+          -0.11458333333333337
+        ]
+      },
+      "image_recall_at_fpr_le_0_05": {
+        "delta": 0.046875,
+        "ci95": [
+          -0.07291666666666666,
+          0.2083333333333333
+        ],
+        "ci_familywise_bonferroni": [
+          -0.10073784722222223,
+          0.24314236111111143
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "all_arm_formula_checks": 4536,
+  "auditor_sha256": "4bfec8288177a99bdf3a63dfca722d93ec308a8f971ab60c6530d92b5189f5e4",
+  "checks": 28944,
+  "elapsed_seconds": 7.289248919929378,
+  "fit_seal_sha256": "e25364246ee48b10b6bd11c13f4ecac045ecac97b69afe30c1039ef3500ac2e8",
+  "fit_sha256": "8ef432a6b7eb997265b14665072e8f1a3f1a82f22fe485a259ecb67ae21ef1b8",
+  "gt_masks_decoded": 0,
+  "input_metadata_sha256": {
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/bank_manifest.json": "b1ec1458503b4fed6a288e8689776172a3e50c78f68fcd50f5f4ce2289a3c55a",
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/cohort.json": "3ad6883fafed5e5cd44b7c68dd4eda85019f275e489dbf35e6ea6fdd40238927",
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/execution.json": "ec427efb027f95de6bd5d93bdebd7d4a6979929027d539e30450ba63459a962c",
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/feature_manifest.json": "c93c0641bcad81f2a6308a93da28f5ccc93484669fc0780d82b0a0683239740d",
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/parity.json": "998a324fad092e437c3509b4e7d78c633b3c4159080599ff78a57640a23854b9",
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/prediction_seal.json": "ba8915f9878895ddbf2cf42d4beaa149db99107edd47b59d3961ebbe31fbb112",
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/predictions/manifest.json": "15a820b75ae9738f427a8d4a61ad77ef8423a5fdcdac6df0a765dca9a76cae63",
+    "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/protocol.json": "b8a9952ef1d55e2a6442d60e78936771c9d1c1c2f1e3c3a2ee3554514acfe7ad",
+    "/data/disk1/home/kgliang033/runs/delta_memory_pilot_v1_20261102/prediction_seal.json": "00d0d31062d75e9b190c360057e1945ec9e12438dc3ac6c57abc0cae05b9fc1f",
+    "/data/disk1/home/kgliang033/runs/delta_memory_pilot_v1_20261102/predictions/manifest.json": "377cdce96f6eba91f3cd9e4f6e1a5505fd6936d3d1ee608b79ddbeff600f5a64",
+    "/data/disk1/home/kgliang033/runs/delta_memory_pilot_v1_20261102/protocol.json": "34806a0874bdca112e293bd6b4addbaa400adbbff5cda46eadf779a52d68a576",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/cohort.json": "3ad6883fafed5e5cd44b7c68dd4eda85019f275e489dbf35e6ea6fdd40238927",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/events.jsonl": "b5647976284cc8b0c2121b49e48f368b9711973e59d982ad381cdd1bee86ba10",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/fit.json": "8ef432a6b7eb997265b14665072e8f1a3f1a82f22fe485a259ecb67ae21ef1b8",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/fit_seal.json": "e25364246ee48b10b6bd11c13f4ecac045ecac97b69afe30c1039ef3500ac2e8",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/prediction_seal.json": "1fe2bd492edb68f94702f88ba92fb26f6b938ee0016a2bf5098ceeb7a61d7a86",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/predictions/manifest.json": "e76ba03a2b64980817f44eb2274b94dfeab7dc292bd427cc0d27ff13fa7697d1",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/protocol.json": "19888694a8e75125daf45f748f7f42b5be0ec8e1e814f7fd604d4c3f6354a36e",
+    "/data/disk1/home/kgliang033/runs/delta_memory_settings_v1_20261102/source/audit_delta_settings.py": "4bfec8288177a99bdf3a63dfca722d93ec308a8f971ab60c6530d92b5189f5e4",
+    "/data/disk1/home/kgliang033/runs/luna_rotation_gamma_tta_v1_20261027/source/third_party/AnomalyDINO/src/backbones.py": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540"
+  },
+  "limitations": [
+    "No new encoder, nearest-neighbor search, RGB or GT-mask decoding.",
+    "Reference masks execute only the original frozen mask method AST.",
+    "Compact mean-vector hashes are retained as provenance; independent numerical moment checks allow differing reduction order.",
+    "Image metric audit uses source-index resampling, independent of count/einsum implementation.",
+    "No independent recomputation of pixel metrics; early/late map equality is checked.",
+    "Seals/events document producer ordering; they are not externally trusted timestamps."
+  ],
+  "manifest_sha256": "e76ba03a2b64980817f44eb2274b94dfeab7dc292bd427cc0d27ff13fa7697d1",
+  "maximum_absolute_error": 5.551115123125783e-16,
+  "maximum_errors": {
+    "delta_balanced_late": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "delta_balanced_map": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "delta_late_v1": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "delta_mean_v1": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "delta_unit_map": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "independent_balanced_late": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "independent_mean": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "official": {
+      "grid": 0.0,
+      "score": 0.0
+    },
+    "shuffled_balanced_late": {
+      "grid": 0.0,
+      "score": 0.0
+    }
+  },
+  "new_encoder_forwards": 0,
+  "new_training_steps": 0,
+  "outputs": {
+    "reference_fit.json": "40a3e21b7b9880aa919276b71ef2a6fb4b96b0c81d44326944af1476b0fb8dd6"
+  },
+  "prediction_seal_sha256": "1fe2bd492edb68f94702f88ba92fb26f6b938ee0016a2bf5098ceeb7a61d7a86",
+  "protocol_sha256": "19888694a8e75125daf45f748f7f42b5be0ec8e1e814f7fd604d4c3f6354a36e",
+  "records": 504,
+  "reference_original_images": 24,
+  "scale_tolerance": 2e-10,
+  "stage": "predictions",
+  "status": "PASS_PREDICTIONS",
+  "tolerance": 2e-12,
+  "variance_recalculation": "equal-image centered sums, independent of saved second moments"
+}

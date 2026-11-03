@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "reviewer": "final_postprocess_review",
+  "date": "2026-10-29",
+  "input_sha256": {
+    "TASKPLAN.md": "ff334aa290821c6700e8ac48603935f1bcfe76abd368a628bcbad4660130e8de",
+    "research/outputs/README.md": "f7419f44efe168fa91d2e43036e2c2389dc24e5037656f32a04b505e86a59a92",
+    "research/outputs/residual_failure_audit_v1/README.md": "616dbbe7948188cad219e1ef2cc18b7005d97fdad327498e430bbbaae93e724d",
+    "research/outputs/residual_failure_audit_v1/calibration/audit01.json": "c98a4b8ee85614312de1457503d100ec5a14424e2481204cd6542b6400bfb9c4",
+    "research/outputs/residual_failure_audit_v1/calibration/audit01.log": "5f23605ec2551cd30cd386ea47cb2361c00c775b049be5f4fe4ea2d3fd9fc519",
+    "research/outputs/residual_failure_audit_v1/calibration/audit_selftest.json": "6967d7bf5e78bba4000c76cdb94ca51fa3ca41a0ed08e949a682bc4c8184747a",
+    "research/outputs/residual_failure_audit_v1/calibration/diagnosis.json": "e6df92bda2b7c3d375fedf2a0a91d2cfb65f6a1dee60ca47dfd4be231e4a467c",
+    "research/outputs/residual_failure_audit_v1/calibration/evaluate01/component_identity.json": "0a500dfc7f8e5ad74b9d0658483ad091c99635db7dd0dc763f21d8b016e139a9",
+    "research/outputs/residual_failure_audit_v1/calibration/evaluate01/components.json": "17078648d507cac185aa2b05f9ba625af6514f1e5472c5c144123e0317ce0cf9",
+    "research/outputs/residual_failure_audit_v1/calibration/evaluate01/observations.json": "01fe5a64cb5a0d10e8720dbc7ffc213ee79c8bd97ecaa75b0e2d0c25eb0af393",
+    "research/outputs/residual_failure_audit_v1/calibration/evaluate01/oracle_thresholds.json": "0ee7630cfe43aaf1fee28844e222c1d4c8d55656737b740a8a7ea13e2aa7e8f7",
+    "research/outputs/residual_failure_audit_v1/calibration/evaluate01/paired.json": "6cbb3cdb75598670a884dfc1d72f5bd1fb766fd0d87d32e13043e321df36179a",
+    "research/outputs/residual_failure_audit_v1/calibration/evaluate01/receipt.json": "712278335c46d371601f05b7bdcebe8aefd78ea8a319d1fe215c088ef01e1407",
+    "research/outputs/residual_failure_audit_v1/calibration/evaluate01/summary.json": "f8cc2a7b0b71034aad7ff1b25a2a5a3f6ab035ce5ea06b010cb3c26aec5f9233",
+    "research/outputs/residual_failure_audit_v1/calibration/interpretation.json": "18efe8c4331f5fbb7f9616640856b21f63b0a95477853e44e227494bd89753c7",
+    "research/outputs/residual_failure_audit_v1/calibration/launch.json": "a77f53116251f4ffd65b704701443da0b661fb7945fea8e4e60e87366f02a18a",
+    "research/outputs/residual_failure_audit_v1/calibration/pre_review.json": "ae5d93d1774cd5a6b0d1abf0d65aef597687d83b15256ef0c6a217a13fe8c88c",
+    "research/outputs/residual_failure_audit_v1/calibration/prepare01/loo.json": "2a0984de35eb6edd3b547f50bb0b746530fb4290b3633d8e263c48a19548e4ea",
+    "research/outputs/residual_failure_audit_v1/calibration/prepare01/normal_calibration.json": "c9cbba0561e464399b6d5dea8967d9f1c17b5c8dc5c17fde06762d3c4e9b6df3",
+    "research/outputs/residual_failure_audit_v1/calibration/prepare01/seal.json": "2a9f460dfe774fc269f480606633139786538489bf20d56f3c8b6826116dd5f8",
+    "research/outputs/residual_failure_audit_v1/calibration/prepare01/thresholds.json": "d317bafeb58bb2457935a5321a1350cf2643434b1d970ce0904af0068c09c896",
+    "research/outputs/residual_failure_audit_v1/calibration/protocol.json": "5200f6ca6e79095e51d7abcc61296a3483ef08e69d991d41a7660681552375b2",
+    "research/outputs/residual_failure_audit_v1/calibration/threshold_selftest.json": "59caa201b2b076a4138df33c29e85d27eb03166540101e1fffaceb8b0b4a961f",
+    "scripts/research/audit_capsules_calibration.py": "489daa029700e804cca1409a579d624f40a940a777470c75c5692a4d2b6ec231",
+    "scripts/research/run_capsules_calibration.py": "d04ad15b83430f2e6f81da109944ffebd1667a70d38cf87f791b6c20ae122f53"
+  },
+  "checks": {
+    "native_replay": "Separately bound audit01 PASS, 16635 comparisons with max error2.22e-16;108 threshold certificates,96cal and96LOO,432 observations,432 component records,6summaries and5paired contrasts.",
+    "interpretation_arithmetic": "All6 calibration concentration rows,18per-seed rows and24 oracle source deltas independently recomputed; input hashes pass.",
+    "cohort_and_weights": "15small components in5sources,45repeated seed judgments;12normal/12anomaly query sources. FP and GTpixel recall image-weighted; all-region coverage component-weighted.",
+    "positive_signal": "High-anchor raw GTpixel recall+2.787815pp;all3seed means positive,2/12anomaly sources improve,8decline,2tie. Sources078/049 are non-small.",
+    "negative_signal": "Equal-query-mean-FP raw has0new and13/3lost small events at old/new anchors; high-anchor maxnormalFP0.637667% vs masked0.305267%,allregion coverage lower.",
+    "calibration": "Old maxq999 implementation matches specification. New meanFP changes risk objective; allraw calibration FP budget remains on normal292/565. No outlier deletion deployed.",
+    "narrative": "FinalREADME,TASKPLAN,index reviewed; completed native audit phrasing and result navigation corrected. Researchvalue distinct from baseline replacement and scientificconfirmation.",
+    "ceiling": "Masked-new44/45 leaves only1 repeated small event of headroom; this does not negate other-metric research signals. Continued scalar-threshold expansion for small gains not supported by currentfixed comparisons."
+  },
+  "open_findings": [],
+  "limits": [
+    "Materialreview validates existing evidence and interpretation, not an additional experiment.",
+    "Samecalibration alpha does not mean same realizedquery FP. Oracle matches meanFP by construction on12querynormal sources, not singleimage maximum or externalgeneralization.",
+    "Candidate CIs conditional on fitted thresholds;5component-bearing sources are a small descriptive sample, no significancegate.",
+    "Singleclass selected after priorresults is exposeddevelopment; no deployment or CVPRmethodefficacy established.",
+    "Original fourarm verdict and frozennegative results remain unchanged.",
+    "Finalcommit,push,CI,andcourse submission are outside this review."
+  ],
+  "model_forwards": 0,
+  "gpu_used": false
+}

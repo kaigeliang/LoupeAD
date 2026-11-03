@@ -1,0 +1,2094 @@
+{
+  "status": "COMPLETE",
+  "prediction_seal_sha256": "e611941fbc0ce5bb10f9ec0a55df4844c9a2596880f765e21c6f2eefe6e493d7",
+  "qualification_sha256": "2dd59889494f12d0b33ce9908d50f9ae0355aaed895371f2554c7257a1ad980b",
+  "evaluation_code_sha256": "50d7217c091da7a63d1d44450a08ab98bcc4f9e62056c97e21dc6217fd2102d2",
+  "results": [
+    {
+      "class_name": "bracket_black",
+      "seed": 0,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.48936170212765956,
+          "normal_n": 32,
+          "anomaly_n": 47,
+          "false_positives": 7,
+          "true_positives": 10,
+          "fpr": 0.21875,
+          "recall": 0.2127659574468085,
+          "image_threshold": 0.34516459703445435,
+          "map_threshold": 0.438665509223938,
+          "pixel": {
+            "pixel_auroc": 0.9149311408914018,
+            "pixel_ap": 0.10053398670162378,
+            "aupro_005": 0.7062611052537161,
+            "aupro_030": 0.860002513557094,
+            "regions": 97,
+            "anomaly_pixels": 13882,
+            "normal_pixels": 15841734,
+            "histogram_bins": 65536,
+            "score_bin_width": 1.006252505752072e-05,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.0404522580750335e-06
+        },
+        "4": {
+          "image_auroc": 0.49135638297872336,
+          "normal_n": 32,
+          "anomaly_n": 47,
+          "false_positives": 3,
+          "true_positives": 3,
+          "fpr": 0.09375,
+          "recall": 0.06382978723404255,
+          "image_threshold": 0.3369969129562378,
+          "map_threshold": 0.3752635717391968,
+          "pixel": {
+            "pixel_auroc": 0.9259230841914966,
+            "pixel_ap": 0.09894492155233832,
+            "aupro_005": 0.7001499859341381,
+            "aupro_030": 0.8745166810735882,
+            "regions": 97,
+            "anomaly_pixels": 13882,
+            "normal_pixels": 15841734,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.973099210037286e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.7996572328898841e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 24,
+          "gain": 1,
+          "loss": 4,
+          "stable_failure": 70,
+          "net": -3
+        },
+        "always_half": {
+          "stable_success": 14,
+          "gain": 1,
+          "loss": 2,
+          "stable_failure": 82,
+          "net": -1
+        },
+        "gated_any": {
+          "stable_success": 9,
+          "gain": 0,
+          "loss": 13,
+          "stable_failure": 77,
+          "net": -13
+        },
+        "gated_half": {
+          "stable_success": 8,
+          "gain": 0,
+          "loss": 8,
+          "stable_failure": 83,
+          "net": -8
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 3,
+        "gain": 0,
+        "loss": 4,
+        "stable_failure": 25,
+        "net": -4
+      },
+      "anomaly_alerts": {
+        "stable_success": 3,
+        "gain": 0,
+        "loss": 7,
+        "stable_failure": 37,
+        "net": -7
+      }
+    },
+    {
+      "class_name": "bracket_black",
+      "seed": 1,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.48271276595744683,
+          "normal_n": 32,
+          "anomaly_n": 47,
+          "false_positives": 4,
+          "true_positives": 5,
+          "fpr": 0.125,
+          "recall": 0.10638297872340426,
+          "image_threshold": 0.37798571586608887,
+          "map_threshold": 0.40609046816825867,
+          "pixel": {
+            "pixel_auroc": 0.969642940955745,
+            "pixel_ap": 0.08033215504390824,
+            "aupro_005": 0.5834334798401064,
+            "aupro_030": 0.9098582132101551,
+            "regions": 97,
+            "anomaly_pixels": 13882,
+            "normal_pixels": 15841734,
+            "histogram_bins": 65536,
+            "score_bin_width": 9.541488098745316e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.6602942299603907e-06
+        },
+        "4": {
+          "image_auroc": 0.5724734042553191,
+          "normal_n": 32,
+          "anomaly_n": 47,
+          "false_positives": 4,
+          "true_positives": 5,
+          "fpr": 0.125,
+          "recall": 0.10638297872340426,
+          "image_threshold": 0.32117539644241333,
+          "map_threshold": 0.33109718561172485,
+          "pixel": {
+            "pixel_auroc": 0.944905714629546,
+            "pixel_ap": 0.10253312369209924,
+            "aupro_005": 0.7117688754071677,
+            "aupro_030": 0.8957729188570729,
+            "regions": 97,
+            "anomaly_pixels": 13882,
+            "normal_pixels": 15841734,
+            "histogram_bins": 65536,
+            "score_bin_width": 9.61552914583029e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 3.1963327963568933e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 24,
+          "gain": 24,
+          "loss": 0,
+          "stable_failure": 51,
+          "net": 24
+        },
+        "always_half": {
+          "stable_success": 12,
+          "gain": 19,
+          "loss": 0,
+          "stable_failure": 68,
+          "net": 19
+        },
+        "gated_any": {
+          "stable_success": 14,
+          "gain": 0,
+          "loss": 0,
+          "stable_failure": 85,
+          "net": 0
+        },
+        "gated_half": {
+          "stable_success": 12,
+          "gain": 2,
+          "loss": 0,
+          "stable_failure": 85,
+          "net": 2
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 3,
+        "gain": 1,
+        "loss": 1,
+        "stable_failure": 27,
+        "net": 0
+      },
+      "anomaly_alerts": {
+        "stable_success": 5,
+        "gain": 0,
+        "loss": 0,
+        "stable_failure": 42,
+        "net": 0
+      }
+    },
+    {
+      "class_name": "bracket_black",
+      "seed": 2,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.34441489361702127,
+          "normal_n": 32,
+          "anomaly_n": 47,
+          "false_positives": 3,
+          "true_positives": 0,
+          "fpr": 0.09375,
+          "recall": 0.0,
+          "image_threshold": 0.49700796604156494,
+          "map_threshold": 0.5114725828170776,
+          "pixel": {
+            "pixel_auroc": 0.9396185173373137,
+            "pixel_ap": 0.019383736615547698,
+            "aupro_005": 0.2475798842560068,
+            "aupro_030": 0.7794209169855716,
+            "regions": 97,
+            "anomaly_pixels": 13882,
+            "normal_pixels": 15841734,
+            "histogram_bins": 65536,
+            "score_bin_width": 9.49079804494778e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 2.733219684469823e-07
+        },
+        "4": {
+          "image_auroc": 0.48670212765957444,
+          "normal_n": 32,
+          "anomaly_n": 47,
+          "false_positives": 2,
+          "true_positives": 1,
+          "fpr": 0.0625,
+          "recall": 0.02127659574468085,
+          "image_threshold": 0.38986003398895264,
+          "map_threshold": 0.41904300451278687,
+          "pixel": {
+            "pixel_auroc": 0.9349444565378439,
+            "pixel_ap": 0.05154516407997513,
+            "aupro_005": 0.5431988270629076,
+            "aupro_030": 0.8620387960660563,
+            "regions": 97,
+            "anomaly_pixels": 13882,
+            "normal_pixels": 15841734,
+            "histogram_bins": 65536,
+            "score_bin_width": 9.493387728517967e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.0973657314089502e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 6,
+          "gain": 6,
+          "loss": 0,
+          "stable_failure": 87,
+          "net": 6
+        },
+        "always_half": {
+          "stable_success": 3,
+          "gain": 3,
+          "loss": 0,
+          "stable_failure": 93,
+          "net": 3
+        },
+        "gated_any": {
+          "stable_success": 0,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 95,
+          "net": 4
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 95,
+          "net": 4
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 2,
+        "gain": 0,
+        "loss": 1,
+        "stable_failure": 29,
+        "net": -1
+      },
+      "anomaly_alerts": {
+        "stable_success": 0,
+        "gain": 1,
+        "loss": 0,
+        "stable_failure": 46,
+        "net": 1
+      }
+    },
+    {
+      "class_name": "bracket_brown",
+      "seed": 0,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.650075414781297,
+          "normal_n": 26,
+          "anomaly_n": 51,
+          "false_positives": 2,
+          "true_positives": 19,
+          "fpr": 0.07692307692307693,
+          "recall": 0.37254901960784315,
+          "image_threshold": 0.3369036614894867,
+          "map_threshold": 0.3810443580150604,
+          "pixel": {
+            "pixel_auroc": 0.9396881865196418,
+            "pixel_ap": 0.041390453592366906,
+            "aupro_005": 0.41617273718932407,
+            "aupro_030": 0.8533099876070929,
+            "regions": 127,
+            "anomaly_pixels": 70643,
+            "normal_pixels": 15383565,
+            "histogram_bins": 65536,
+            "score_bin_width": 6.782437759328145e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.9254547362068664e-07
+        },
+        "4": {
+          "image_auroc": 0.7164404223227753,
+          "normal_n": 26,
+          "anomaly_n": 51,
+          "false_positives": 1,
+          "true_positives": 3,
+          "fpr": 0.038461538461538464,
+          "recall": 0.058823529411764705,
+          "image_threshold": 0.2531326115131378,
+          "map_threshold": 0.2929963171482086,
+          "pixel": {
+            "pixel_auroc": 0.9588783063473993,
+            "pixel_ap": 0.09646334121154189,
+            "aupro_005": 0.578438679982423,
+            "aupro_030": 0.8981081711392696,
+            "regions": 127,
+            "anomaly_pixels": 70643,
+            "normal_pixels": 15383565,
+            "histogram_bins": 65536,
+            "score_bin_width": 5.00995153124244e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.3639829790912383e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 1,
+          "gain": 5,
+          "loss": 8,
+          "stable_failure": 113,
+          "net": -3
+        },
+        "always_half": {
+          "stable_success": 0,
+          "gain": 1,
+          "loss": 1,
+          "stable_failure": 125,
+          "net": 0
+        },
+        "gated_any": {
+          "stable_success": 1,
+          "gain": 3,
+          "loss": 8,
+          "stable_failure": 115,
+          "net": -5
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 1,
+          "loss": 1,
+          "stable_failure": 125,
+          "net": 0
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 1,
+        "loss": 2,
+        "stable_failure": 23,
+        "net": -1
+      },
+      "anomaly_alerts": {
+        "stable_success": 1,
+        "gain": 2,
+        "loss": 18,
+        "stable_failure": 30,
+        "net": -16
+      }
+    },
+    {
+      "class_name": "bracket_brown",
+      "seed": 1,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.5120663650075414,
+          "normal_n": 26,
+          "anomaly_n": 51,
+          "false_positives": 1,
+          "true_positives": 1,
+          "fpr": 0.038461538461538464,
+          "recall": 0.0196078431372549,
+          "image_threshold": 0.49233612418174744,
+          "map_threshold": 0.5450354218482971,
+          "pixel": {
+            "pixel_auroc": 0.91205934940629,
+            "pixel_ap": 0.03313521156326251,
+            "aupro_005": 0.30298883176762376,
+            "aupro_030": 0.7959779571230282,
+            "regions": 127,
+            "anomaly_pixels": 70643,
+            "normal_pixels": 15383565,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.654893514704285e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 9.60877165959162e-08
+        },
+        "4": {
+          "image_auroc": 0.641025641025641,
+          "normal_n": 26,
+          "anomaly_n": 51,
+          "false_positives": 3,
+          "true_positives": 7,
+          "fpr": 0.11538461538461539,
+          "recall": 0.13725490196078433,
+          "image_threshold": 0.30434903502464294,
+          "map_threshold": 0.3433251976966858,
+          "pixel": {
+            "pixel_auroc": 0.9297133560755542,
+            "pixel_ap": 0.04071362139919708,
+            "aupro_005": 0.5112352437367867,
+            "aupro_030": 0.8796252452733271,
+            "regions": 127,
+            "anomaly_pixels": 70643,
+            "normal_pixels": 15383565,
+            "histogram_bins": 65536,
+            "score_bin_width": 6.197499104331322e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 3.0887619573150005e-07
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 0,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 123,
+          "net": 4
+        },
+        "always_half": {
+          "stable_success": 0,
+          "gain": 3,
+          "loss": 0,
+          "stable_failure": 124,
+          "net": 3
+        },
+        "gated_any": {
+          "stable_success": 0,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 123,
+          "net": 4
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 3,
+          "loss": 0,
+          "stable_failure": 124,
+          "net": 3
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 3,
+        "loss": 1,
+        "stable_failure": 22,
+        "net": 2
+      },
+      "anomaly_alerts": {
+        "stable_success": 0,
+        "gain": 7,
+        "loss": 1,
+        "stable_failure": 43,
+        "net": 6
+      }
+    },
+    {
+      "class_name": "bracket_brown",
+      "seed": 2,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.48868778280542985,
+          "normal_n": 26,
+          "anomaly_n": 51,
+          "false_positives": 1,
+          "true_positives": 3,
+          "fpr": 0.038461538461538464,
+          "recall": 0.058823529411764705,
+          "image_threshold": 0.44391992688179016,
+          "map_threshold": 0.4765147268772125,
+          "pixel": {
+            "pixel_auroc": 0.9294257492248227,
+            "pixel_ap": 0.03625470006344391,
+            "aupro_005": 0.33493012282626716,
+            "aupro_030": 0.8016667772073364,
+            "regions": 127,
+            "anomaly_pixels": 70643,
+            "normal_pixels": 15383565,
+            "histogram_bins": 65536,
+            "score_bin_width": 7.350186481895659e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 2.612544608426859e-08
+        },
+        "4": {
+          "image_auroc": 0.6749622926093514,
+          "normal_n": 26,
+          "anomaly_n": 51,
+          "false_positives": 3,
+          "true_positives": 17,
+          "fpr": 0.11538461538461539,
+          "recall": 0.3333333333333333,
+          "image_threshold": 0.2119358330965042,
+          "map_threshold": 0.2583567500114441,
+          "pixel": {
+            "pixel_auroc": 0.9422597630909817,
+            "pixel_ap": 0.07069365160109164,
+            "aupro_005": 0.5602182069173395,
+            "aupro_030": 0.8781782160379659,
+            "regions": 127,
+            "anomaly_pixels": 70643,
+            "normal_pixels": 15383565,
+            "histogram_bins": 65536,
+            "score_bin_width": 6.58301848179508e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.022513282808446e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 0,
+          "gain": 11,
+          "loss": 0,
+          "stable_failure": 116,
+          "net": 11
+        },
+        "always_half": {
+          "stable_success": 0,
+          "gain": 3,
+          "loss": 0,
+          "stable_failure": 124,
+          "net": 3
+        },
+        "gated_any": {
+          "stable_success": 0,
+          "gain": 10,
+          "loss": 0,
+          "stable_failure": 117,
+          "net": 10
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 3,
+          "loss": 0,
+          "stable_failure": 124,
+          "net": 3
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 3,
+        "loss": 1,
+        "stable_failure": 22,
+        "net": 2
+      },
+      "anomaly_alerts": {
+        "stable_success": 1,
+        "gain": 16,
+        "loss": 2,
+        "stable_failure": 32,
+        "net": 14
+      }
+    },
+    {
+      "class_name": "bracket_white",
+      "seed": 0,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.6722222222222223,
+          "normal_n": 30,
+          "anomaly_n": 30,
+          "false_positives": 4,
+          "true_positives": 8,
+          "fpr": 0.13333333333333333,
+          "recall": 0.26666666666666666,
+          "image_threshold": 0.3704853951931,
+          "map_threshold": 0.44557520747184753,
+          "pixel": {
+            "pixel_auroc": 0.9961937883161944,
+            "pixel_ap": 0.08101433569677335,
+            "aupro_005": 0.8816878557352194,
+            "aupro_030": 0.9768934137648577,
+            "regions": 101,
+            "anomaly_pixels": 3469,
+            "normal_pixels": 12038771,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.22746207760102e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 3.4254758833618393e-07
+        },
+        "4": {
+          "image_auroc": 0.8400000000000001,
+          "normal_n": 30,
+          "anomaly_n": 30,
+          "false_positives": 7,
+          "true_positives": 19,
+          "fpr": 0.23333333333333334,
+          "recall": 0.6333333333333333,
+          "image_threshold": 0.24104103446006775,
+          "map_threshold": 0.32649484276771545,
+          "pixel": {
+            "pixel_auroc": 0.9965504793359636,
+            "pixel_ap": 0.05597407215245212,
+            "aupro_005": 0.90063423176098,
+            "aupro_030": 0.9768181810742703,
+            "regions": 101,
+            "anomaly_pixels": 3469,
+            "normal_pixels": 12038771,
+            "histogram_bins": 65536,
+            "score_bin_width": 7.314871144829529e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 3.001855222173333e-07
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 12,
+          "gain": 7,
+          "loss": 2,
+          "stable_failure": 56,
+          "net": 5
+        },
+        "always_half": {
+          "stable_success": 9,
+          "gain": 4,
+          "loss": 2,
+          "stable_failure": 62,
+          "net": 2
+        },
+        "gated_any": {
+          "stable_success": 10,
+          "gain": 8,
+          "loss": 1,
+          "stable_failure": 58,
+          "net": 7
+        },
+        "gated_half": {
+          "stable_success": 9,
+          "gain": 4,
+          "loss": 2,
+          "stable_failure": 62,
+          "net": 2
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 2,
+        "gain": 5,
+        "loss": 2,
+        "stable_failure": 21,
+        "net": 3
+      },
+      "anomaly_alerts": {
+        "stable_success": 8,
+        "gain": 11,
+        "loss": 0,
+        "stable_failure": 11,
+        "net": 11
+      }
+    },
+    {
+      "class_name": "bracket_white",
+      "seed": 1,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.6244444444444445,
+          "normal_n": 30,
+          "anomaly_n": 30,
+          "false_positives": 0,
+          "true_positives": 0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "image_threshold": 0.45032405853271484,
+          "map_threshold": 0.49738648533821106,
+          "pixel": {
+            "pixel_auroc": 0.9926601771334873,
+            "pixel_ap": 0.08611009374534581,
+            "aupro_005": 0.7547609049675783,
+            "aupro_030": 0.9551707438767003,
+            "regions": 101,
+            "anomaly_pixels": 3469,
+            "normal_pixels": 12038771,
+            "histogram_bins": 65536,
+            "score_bin_width": 7.423857430044024e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.0636752227885515e-05
+        },
+        "4": {
+          "image_auroc": 0.9166666666666666,
+          "normal_n": 30,
+          "anomaly_n": 30,
+          "false_positives": 2,
+          "true_positives": 18,
+          "fpr": 0.06666666666666667,
+          "recall": 0.6,
+          "image_threshold": 0.25847184658050537,
+          "map_threshold": 0.3174660801887512,
+          "pixel": {
+            "pixel_auroc": 0.997058544088503,
+            "pixel_ap": 0.08248321443884243,
+            "aupro_005": 0.9008817262981067,
+            "aupro_030": 0.9814598210845376,
+            "regions": 101,
+            "anomaly_pixels": 3469,
+            "normal_pixels": 12038771,
+            "histogram_bins": 65536,
+            "score_bin_width": 7.18468759685557e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 8.134385140884381e-07
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 0,
+          "gain": 25,
+          "loss": 0,
+          "stable_failure": 52,
+          "net": 25
+        },
+        "always_half": {
+          "stable_success": 0,
+          "gain": 21,
+          "loss": 0,
+          "stable_failure": 56,
+          "net": 21
+        },
+        "gated_any": {
+          "stable_success": 0,
+          "gain": 20,
+          "loss": 0,
+          "stable_failure": 57,
+          "net": 20
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 17,
+          "loss": 0,
+          "stable_failure": 60,
+          "net": 17
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 2,
+        "loss": 0,
+        "stable_failure": 28,
+        "net": 2
+      },
+      "anomaly_alerts": {
+        "stable_success": 0,
+        "gain": 18,
+        "loss": 0,
+        "stable_failure": 12,
+        "net": 18
+      }
+    },
+    {
+      "class_name": "bracket_white",
+      "seed": 2,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.66,
+          "normal_n": 30,
+          "anomaly_n": 30,
+          "false_positives": 2,
+          "true_positives": 3,
+          "fpr": 0.06666666666666667,
+          "recall": 0.1,
+          "image_threshold": 0.42063647508621216,
+          "map_threshold": 0.4971848726272583,
+          "pixel": {
+            "pixel_auroc": 0.9940201902463375,
+            "pixel_ap": 0.047854609329946556,
+            "aupro_005": 0.835061879777826,
+            "aupro_030": 0.9688524709463969,
+            "regions": 101,
+            "anomaly_pixels": 3469,
+            "normal_pixels": 12038771,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.28790761279716e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.0812056832620875e-06
+        },
+        "4": {
+          "image_auroc": 0.7977777777777778,
+          "normal_n": 30,
+          "anomaly_n": 30,
+          "false_positives": 4,
+          "true_positives": 5,
+          "fpr": 0.13333333333333333,
+          "recall": 0.16666666666666666,
+          "image_threshold": 0.31124311685562134,
+          "map_threshold": 0.3644658625125885,
+          "pixel": {
+            "pixel_auroc": 0.9971802024641693,
+            "pixel_ap": 0.08758932168975869,
+            "aupro_005": 0.9149836122645528,
+            "aupro_030": 0.9811935476766933,
+            "regions": 101,
+            "anomaly_pixels": 3469,
+            "normal_pixels": 12038771,
+            "histogram_bins": 65536,
+            "score_bin_width": 7.2580774144808196e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.3634579487942222e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 3,
+          "gain": 16,
+          "loss": 0,
+          "stable_failure": 58,
+          "net": 16
+        },
+        "always_half": {
+          "stable_success": 3,
+          "gain": 12,
+          "loss": 0,
+          "stable_failure": 62,
+          "net": 12
+        },
+        "gated_any": {
+          "stable_success": 3,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 70,
+          "net": 4
+        },
+        "gated_half": {
+          "stable_success": 3,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 70,
+          "net": 4
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 4,
+        "loss": 2,
+        "stable_failure": 24,
+        "net": 2
+      },
+      "anomaly_alerts": {
+        "stable_success": 3,
+        "gain": 2,
+        "loss": 0,
+        "stable_failure": 25,
+        "net": 2
+      }
+    },
+    {
+      "class_name": "connector",
+      "seed": 0,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.6476190476190476,
+          "normal_n": 30,
+          "anomaly_n": 14,
+          "false_positives": 1,
+          "true_positives": 1,
+          "fpr": 0.03333333333333333,
+          "recall": 0.07142857142857142,
+          "image_threshold": 0.3482373356819153,
+          "map_threshold": 0.4102412462234497,
+          "pixel": {
+            "pixel_auroc": 0.9609959882970724,
+            "pixel_ap": 0.11053539506988451,
+            "aupro_005": 0.5133221898888107,
+            "aupro_030": 0.8689357495965648,
+            "regions": 14,
+            "anomaly_pixels": 48156,
+            "normal_pixels": 8782820,
+            "histogram_bins": 65536,
+            "score_bin_width": 6.633551737734571e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 8.653654058055071e-07
+        },
+        "4": {
+          "image_auroc": 0.8761904761904762,
+          "normal_n": 30,
+          "anomaly_n": 14,
+          "false_positives": 1,
+          "true_positives": 4,
+          "fpr": 0.03333333333333333,
+          "recall": 0.2857142857142857,
+          "image_threshold": 0.1975199580192566,
+          "map_threshold": 0.2616105079650879,
+          "pixel": {
+            "pixel_auroc": 0.9743588924474349,
+            "pixel_ap": 0.2900391208364299,
+            "aupro_005": 0.6772650143456458,
+            "aupro_030": 0.9120157692706954,
+            "regions": 14,
+            "anomaly_pixels": 48156,
+            "normal_pixels": 8782820,
+            "histogram_bins": 65536,
+            "score_bin_width": 5.464337999516297e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.5069842223854906e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 0,
+          "gain": 2,
+          "loss": 0,
+          "stable_failure": 12,
+          "net": 2
+        },
+        "always_half": {
+          "stable_success": 0,
+          "gain": 0,
+          "loss": 0,
+          "stable_failure": 14,
+          "net": 0
+        },
+        "gated_any": {
+          "stable_success": 0,
+          "gain": 1,
+          "loss": 0,
+          "stable_failure": 13,
+          "net": 1
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 0,
+          "loss": 0,
+          "stable_failure": 14,
+          "net": 0
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 1,
+        "loss": 1,
+        "stable_failure": 28,
+        "net": 0
+      },
+      "anomaly_alerts": {
+        "stable_success": 0,
+        "gain": 4,
+        "loss": 1,
+        "stable_failure": 9,
+        "net": 3
+      }
+    },
+    {
+      "class_name": "connector",
+      "seed": 1,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.8642857142857143,
+          "normal_n": 30,
+          "anomaly_n": 14,
+          "false_positives": 0,
+          "true_positives": 0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "image_threshold": 0.33694154024124146,
+          "map_threshold": 0.3928719162940979,
+          "pixel": {
+            "pixel_auroc": 0.9723666934347881,
+            "pixel_ap": 0.19228257821354733,
+            "aupro_005": 0.6661795064977177,
+            "aupro_030": 0.9044445866734634,
+            "regions": 14,
+            "anomaly_pixels": 48156,
+            "normal_pixels": 8782820,
+            "histogram_bins": 65536,
+            "score_bin_width": 5.9081956873799e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.54802080584715e-06
+        },
+        "4": {
+          "image_auroc": 0.8761904761904762,
+          "normal_n": 30,
+          "anomaly_n": 14,
+          "false_positives": 1,
+          "true_positives": 3,
+          "fpr": 0.03333333333333333,
+          "recall": 0.21428571428571427,
+          "image_threshold": 0.22116567194461823,
+          "map_threshold": 0.2599959671497345,
+          "pixel": {
+            "pixel_auroc": 0.9682283013438476,
+            "pixel_ap": 0.30622960284738615,
+            "aupro_005": 0.6723128656880143,
+            "aupro_030": 0.8923117606088364,
+            "regions": 14,
+            "anomaly_pixels": 48156,
+            "normal_pixels": 8782820,
+            "histogram_bins": 65536,
+            "score_bin_width": 5.317659845527799e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.42239346354345e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 0,
+          "gain": 3,
+          "loss": 0,
+          "stable_failure": 11,
+          "net": 3
+        },
+        "always_half": {
+          "stable_success": 0,
+          "gain": 1,
+          "loss": 0,
+          "stable_failure": 13,
+          "net": 1
+        },
+        "gated_any": {
+          "stable_success": 0,
+          "gain": 2,
+          "loss": 0,
+          "stable_failure": 12,
+          "net": 2
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 1,
+          "loss": 0,
+          "stable_failure": 13,
+          "net": 1
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 1,
+        "loss": 0,
+        "stable_failure": 29,
+        "net": 1
+      },
+      "anomaly_alerts": {
+        "stable_success": 0,
+        "gain": 3,
+        "loss": 0,
+        "stable_failure": 11,
+        "net": 3
+      }
+    },
+    {
+      "class_name": "connector",
+      "seed": 2,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.780952380952381,
+          "normal_n": 30,
+          "anomaly_n": 14,
+          "false_positives": 0,
+          "true_positives": 1,
+          "fpr": 0.0,
+          "recall": 0.07142857142857142,
+          "image_threshold": 0.3502758741378784,
+          "map_threshold": 0.40988314151763916,
+          "pixel": {
+            "pixel_auroc": 0.96632407642542,
+            "pixel_ap": 0.11339912041499046,
+            "aupro_005": 0.5133056222769679,
+            "aupro_030": 0.8846755608764764,
+            "regions": 14,
+            "anomaly_pixels": 48156,
+            "normal_pixels": 8782820,
+            "histogram_bins": 65536,
+            "score_bin_width": 6.018078289746993e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 1.1637413405291008e-06
+        },
+        "4": {
+          "image_auroc": 0.8571428571428571,
+          "normal_n": 30,
+          "anomaly_n": 14,
+          "false_positives": 1,
+          "true_positives": 3,
+          "fpr": 0.03333333333333333,
+          "recall": 0.21428571428571427,
+          "image_threshold": 0.21351779997348785,
+          "map_threshold": 0.28490957617759705,
+          "pixel": {
+            "pixel_auroc": 0.9803124571408708,
+            "pixel_ap": 0.2935552767863548,
+            "aupro_005": 0.7073790755797489,
+            "aupro_030": 0.9315614735110103,
+            "regions": 14,
+            "anomaly_pixels": 48156,
+            "normal_pixels": 8782820,
+            "histogram_bins": 65536,
+            "score_bin_width": 5.875241992371419e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.38838752558901e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 0,
+          "gain": 3,
+          "loss": 0,
+          "stable_failure": 11,
+          "net": 3
+        },
+        "always_half": {
+          "stable_success": 0,
+          "gain": 0,
+          "loss": 0,
+          "stable_failure": 14,
+          "net": 0
+        },
+        "gated_any": {
+          "stable_success": 0,
+          "gain": 1,
+          "loss": 0,
+          "stable_failure": 13,
+          "net": 1
+        },
+        "gated_half": {
+          "stable_success": 0,
+          "gain": 0,
+          "loss": 0,
+          "stable_failure": 14,
+          "net": 0
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 1,
+        "loss": 0,
+        "stable_failure": 29,
+        "net": 1
+      },
+      "anomaly_alerts": {
+        "stable_success": 0,
+        "gain": 3,
+        "loss": 1,
+        "stable_failure": 10,
+        "net": 2
+      }
+    },
+    {
+      "class_name": "metal_plate",
+      "seed": 0,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.9994582881906826,
+          "normal_n": 26,
+          "anomaly_n": 71,
+          "false_positives": 13,
+          "true_positives": 71,
+          "fpr": 0.5,
+          "recall": 1.0,
+          "image_threshold": 0.2868465483188629,
+          "map_threshold": 0.3588348925113678,
+          "pixel": {
+            "pixel_auroc": 0.968352570136502,
+            "pixel_ap": 0.8389053762105626,
+            "aupro_005": 0.7119188549399164,
+            "aupro_030": 0.9207821564483554,
+            "regions": 104,
+            "anomaly_pixels": 2298740,
+            "normal_pixels": 17169548,
+            "histogram_bins": 65536,
+            "score_bin_width": 1.1442499872638967e-05,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.337044388291744e-06
+        },
+        "4": {
+          "image_auroc": 1.0,
+          "normal_n": 26,
+          "anomaly_n": 71,
+          "false_positives": 1,
+          "true_positives": 71,
+          "fpr": 0.038461538461538464,
+          "recall": 1.0,
+          "image_threshold": 0.21594925224781036,
+          "map_threshold": 0.2895054817199707,
+          "pixel": {
+            "pixel_auroc": 0.9769119750654283,
+            "pixel_ap": 0.8901987864353571,
+            "aupro_005": 0.8093483415848862,
+            "aupro_030": 0.9402869894089354,
+            "regions": 104,
+            "anomaly_pixels": 2298740,
+            "normal_pixels": 17169548,
+            "histogram_bins": 65536,
+            "score_bin_width": 1.1440278866898234e-05,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.136040686386622e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 96,
+          "gain": 7,
+          "loss": 0,
+          "stable_failure": 6,
+          "net": 7
+        },
+        "always_half": {
+          "stable_success": 45,
+          "gain": 14,
+          "loss": 0,
+          "stable_failure": 50,
+          "net": 14
+        },
+        "gated_any": {
+          "stable_success": 96,
+          "gain": 7,
+          "loss": 0,
+          "stable_failure": 6,
+          "net": 7
+        },
+        "gated_half": {
+          "stable_success": 45,
+          "gain": 14,
+          "loss": 0,
+          "stable_failure": 50,
+          "net": 14
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 1,
+        "gain": 0,
+        "loss": 12,
+        "stable_failure": 13,
+        "net": -12
+      },
+      "anomaly_alerts": {
+        "stable_success": 71,
+        "gain": 0,
+        "loss": 0,
+        "stable_failure": 0,
+        "net": 0
+      }
+    },
+    {
+      "class_name": "metal_plate",
+      "seed": 1,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.9994582881906826,
+          "normal_n": 26,
+          "anomaly_n": 71,
+          "false_positives": 13,
+          "true_positives": 71,
+          "fpr": 0.5,
+          "recall": 1.0,
+          "image_threshold": 0.2868465483188629,
+          "map_threshold": 0.3588348925113678,
+          "pixel": {
+            "pixel_auroc": 0.968352570136502,
+            "pixel_ap": 0.8389053762105626,
+            "aupro_005": 0.7119188549399164,
+            "aupro_030": 0.9207821564483554,
+            "regions": 104,
+            "anomaly_pixels": 2298740,
+            "normal_pixels": 17169548,
+            "histogram_bins": 65536,
+            "score_bin_width": 1.1442499872638967e-05,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.337044388291744e-06
+        },
+        "4": {
+          "image_auroc": 0.9978331527627302,
+          "normal_n": 26,
+          "anomaly_n": 71,
+          "false_positives": 11,
+          "true_positives": 71,
+          "fpr": 0.4230769230769231,
+          "recall": 1.0,
+          "image_threshold": 0.23481926321983337,
+          "map_threshold": 0.32812973856925964,
+          "pixel": {
+            "pixel_auroc": 0.9659149366468225,
+            "pixel_ap": 0.8294818441232918,
+            "aupro_005": 0.7011113040496458,
+            "aupro_030": 0.9097882616760069,
+            "regions": 104,
+            "anomaly_pixels": 2298740,
+            "normal_pixels": 17169548,
+            "histogram_bins": 65536,
+            "score_bin_width": 1.1404842664668496e-05,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.8264268589504056e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 91,
+          "gain": 2,
+          "loss": 5,
+          "stable_failure": 11,
+          "net": -3
+        },
+        "always_half": {
+          "stable_success": 37,
+          "gain": 0,
+          "loss": 8,
+          "stable_failure": 64,
+          "net": -8
+        },
+        "gated_any": {
+          "stable_success": 91,
+          "gain": 2,
+          "loss": 5,
+          "stable_failure": 11,
+          "net": -3
+        },
+        "gated_half": {
+          "stable_success": 37,
+          "gain": 0,
+          "loss": 8,
+          "stable_failure": 64,
+          "net": -8
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 11,
+        "gain": 0,
+        "loss": 2,
+        "stable_failure": 13,
+        "net": -2
+      },
+      "anomaly_alerts": {
+        "stable_success": 71,
+        "gain": 0,
+        "loss": 0,
+        "stable_failure": 0,
+        "net": 0
+      }
+    },
+    {
+      "class_name": "metal_plate",
+      "seed": 2,
+      "metrics": {
+        "1": {
+          "image_auroc": 1.0,
+          "normal_n": 26,
+          "anomaly_n": 71,
+          "false_positives": 1,
+          "true_positives": 71,
+          "fpr": 0.038461538461538464,
+          "recall": 1.0,
+          "image_threshold": 0.319573312997818,
+          "map_threshold": 0.3815036118030548,
+          "pixel": {
+            "pixel_auroc": 0.9654331436215304,
+            "pixel_ap": 0.8388940620399585,
+            "aupro_005": 0.7440126082165005,
+            "aupro_030": 0.9117578979566262,
+            "regions": 104,
+            "anomaly_pixels": 2298740,
+            "normal_pixels": 17169548,
+            "histogram_bins": 65536,
+            "score_bin_width": 1.1346447396293843e-05,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.79267835873376e-06
+        },
+        "4": {
+          "image_auroc": 1.0,
+          "normal_n": 26,
+          "anomaly_n": 71,
+          "false_positives": 3,
+          "true_positives": 71,
+          "fpr": 0.11538461538461539,
+          "recall": 1.0,
+          "image_threshold": 0.21769535541534424,
+          "map_threshold": 0.28754475712776184,
+          "pixel": {
+            "pixel_auroc": 0.9722558182082057,
+            "pixel_ap": 0.8659355540860053,
+            "aupro_005": 0.783778367056453,
+            "aupro_030": 0.9303910323283275,
+            "regions": 104,
+            "anomaly_pixels": 2298740,
+            "normal_pixels": 17169548,
+            "histogram_bins": 65536,
+            "score_bin_width": 1.131323450199843e-05,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 4.684189803816352e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 87,
+          "gain": 15,
+          "loss": 0,
+          "stable_failure": 7,
+          "net": 15
+        },
+        "always_half": {
+          "stable_success": 28,
+          "gain": 24,
+          "loss": 0,
+          "stable_failure": 57,
+          "net": 24
+        },
+        "gated_any": {
+          "stable_success": 87,
+          "gain": 15,
+          "loss": 0,
+          "stable_failure": 7,
+          "net": 15
+        },
+        "gated_half": {
+          "stable_success": 28,
+          "gain": 24,
+          "loss": 0,
+          "stable_failure": 57,
+          "net": 24
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 0,
+        "gain": 3,
+        "loss": 1,
+        "stable_failure": 22,
+        "net": 2
+      },
+      "anomaly_alerts": {
+        "stable_success": 71,
+        "gain": 0,
+        "loss": 0,
+        "stable_failure": 0,
+        "net": 0
+      }
+    },
+    {
+      "class_name": "tubes",
+      "seed": 0,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.9044384057971014,
+          "normal_n": 32,
+          "anomaly_n": 69,
+          "false_positives": 3,
+          "true_positives": 54,
+          "fpr": 0.09375,
+          "recall": 0.782608695652174,
+          "image_threshold": 0.19482861459255219,
+          "map_threshold": 0.24641339480876923,
+          "pixel": {
+            "pixel_auroc": 0.9675505320946286,
+            "pixel_ap": 0.5940206649613854,
+            "aupro_005": 0.7336424444267137,
+            "aupro_030": 0.880512606246534,
+            "regions": 82,
+            "anomaly_pixels": 165105,
+            "normal_pixels": 20105999,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.922635368076826e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 5.957668486322731e-06
+        },
+        "4": {
+          "image_auroc": 0.9316123188405797,
+          "normal_n": 32,
+          "anomaly_n": 69,
+          "false_positives": 1,
+          "true_positives": 56,
+          "fpr": 0.03125,
+          "recall": 0.8115942028985508,
+          "image_threshold": 0.1595659852027893,
+          "map_threshold": 0.18953152000904083,
+          "pixel": {
+            "pixel_auroc": 0.9760669892789319,
+            "pixel_ap": 0.6142699300833614,
+            "aupro_005": 0.7627172288827475,
+            "aupro_030": 0.9041279405133357,
+            "regions": 82,
+            "anomaly_pixels": 165105,
+            "normal_pixels": 20105999,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.93407599834089e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 5.998287348707443e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 62,
+          "gain": 5,
+          "loss": 0,
+          "stable_failure": 15,
+          "net": 5
+        },
+        "always_half": {
+          "stable_success": 38,
+          "gain": 15,
+          "loss": 0,
+          "stable_failure": 29,
+          "net": 15
+        },
+        "gated_any": {
+          "stable_success": 59,
+          "gain": 2,
+          "loss": 0,
+          "stable_failure": 21,
+          "net": 2
+        },
+        "gated_half": {
+          "stable_success": 38,
+          "gain": 15,
+          "loss": 0,
+          "stable_failure": 29,
+          "net": 15
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 1,
+        "gain": 0,
+        "loss": 2,
+        "stable_failure": 29,
+        "net": -2
+      },
+      "anomaly_alerts": {
+        "stable_success": 54,
+        "gain": 2,
+        "loss": 0,
+        "stable_failure": 13,
+        "net": 2
+      }
+    },
+    {
+      "class_name": "tubes",
+      "seed": 1,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.9384057971014493,
+          "normal_n": 32,
+          "anomaly_n": 69,
+          "false_positives": 1,
+          "true_positives": 51,
+          "fpr": 0.03125,
+          "recall": 0.7391304347826086,
+          "image_threshold": 0.21326375007629395,
+          "map_threshold": 0.2780252695083618,
+          "pixel": {
+            "pixel_auroc": 0.9762487833211623,
+            "pixel_ap": 0.5835393741241018,
+            "aupro_005": 0.7395502456672306,
+            "aupro_030": 0.9054915662677764,
+            "regions": 82,
+            "anomaly_pixels": 165105,
+            "normal_pixels": 20105999,
+            "histogram_bins": 65536,
+            "score_bin_width": 9.228477956963192e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 5.969999450017305e-06
+        },
+        "4": {
+          "image_auroc": 0.9334239130434783,
+          "normal_n": 32,
+          "anomaly_n": 69,
+          "false_positives": 1,
+          "true_positives": 55,
+          "fpr": 0.03125,
+          "recall": 0.7971014492753623,
+          "image_threshold": 0.1751372367143631,
+          "map_threshold": 0.24964967370033264,
+          "pixel": {
+            "pixel_auroc": 0.9767411986279374,
+            "pixel_ap": 0.6029243894196733,
+            "aupro_005": 0.7566663156772798,
+            "aupro_030": 0.9074134188962806,
+            "regions": 82,
+            "anomaly_pixels": 165105,
+            "normal_pixels": 20105999,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.86197680181248e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 5.974531020580542e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 57,
+          "gain": 1,
+          "loss": 1,
+          "stable_failure": 23,
+          "net": 0
+        },
+        "always_half": {
+          "stable_success": 27,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 51,
+          "net": 4
+        },
+        "gated_any": {
+          "stable_success": 56,
+          "gain": 2,
+          "loss": 0,
+          "stable_failure": 24,
+          "net": 2
+        },
+        "gated_half": {
+          "stable_success": 27,
+          "gain": 4,
+          "loss": 0,
+          "stable_failure": 51,
+          "net": 4
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 1,
+        "gain": 0,
+        "loss": 0,
+        "stable_failure": 31,
+        "net": 0
+      },
+      "anomaly_alerts": {
+        "stable_success": 51,
+        "gain": 4,
+        "loss": 0,
+        "stable_failure": 14,
+        "net": 4
+      }
+    },
+    {
+      "class_name": "tubes",
+      "seed": 2,
+      "metrics": {
+        "1": {
+          "image_auroc": 0.9397644927536232,
+          "normal_n": 32,
+          "anomaly_n": 69,
+          "false_positives": 1,
+          "true_positives": 52,
+          "fpr": 0.03125,
+          "recall": 0.7536231884057971,
+          "image_threshold": 0.22409136593341827,
+          "map_threshold": 0.26975300908088684,
+          "pixel": {
+            "pixel_auroc": 0.9723243741494677,
+            "pixel_ap": 0.5797549368638294,
+            "aupro_005": 0.7162634999565617,
+            "aupro_030": 0.8925748376257155,
+            "regions": 82,
+            "anomaly_pixels": 165105,
+            "normal_pixels": 20105999,
+            "histogram_bins": 65536,
+            "score_bin_width": 9.245182119438938e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 5.811030035052234e-06
+        },
+        "4": {
+          "image_auroc": 0.9479166666666667,
+          "normal_n": 32,
+          "anomaly_n": 69,
+          "false_positives": 1,
+          "true_positives": 52,
+          "fpr": 0.03125,
+          "recall": 0.7536231884057971,
+          "image_threshold": 0.188582181930542,
+          "map_threshold": 0.23760028183460236,
+          "pixel": {
+            "pixel_auroc": 0.980758208563474,
+            "pixel_ap": 0.6244868385579578,
+            "aupro_005": 0.7724313965980164,
+            "aupro_030": 0.9221734575340864,
+            "regions": 82,
+            "anomaly_pixels": 165105,
+            "normal_pixels": 20105999,
+            "histogram_bins": 65536,
+            "score_bin_width": 8.997050102393978e-06,
+            "integration": "8-connected equal-region PRO; linearly interpolated FPR limits; normalized areas",
+            "metric_resolution": [
+              448,
+              448
+            ]
+          },
+          "histogram_sensitivity_max": 5.947569191588897e-06
+        }
+      },
+      "regions": {
+        "always_any": {
+          "stable_success": 61,
+          "gain": 1,
+          "loss": 0,
+          "stable_failure": 20,
+          "net": 1
+        },
+        "always_half": {
+          "stable_success": 33,
+          "gain": 5,
+          "loss": 0,
+          "stable_failure": 44,
+          "net": 5
+        },
+        "gated_any": {
+          "stable_success": 58,
+          "gain": 1,
+          "loss": 0,
+          "stable_failure": 23,
+          "net": 1
+        },
+        "gated_half": {
+          "stable_success": 33,
+          "gain": 5,
+          "loss": 0,
+          "stable_failure": 44,
+          "net": 5
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 1,
+        "gain": 0,
+        "loss": 0,
+        "stable_failure": 31,
+        "net": 0
+      },
+      "anomaly_alerts": {
+        "stable_success": 51,
+        "gain": 1,
+        "loss": 1,
+        "stable_failure": 16,
+        "net": 0
+      }
+    }
+  ],
+  "aggregate": {
+    "0": {
+      "regions": {
+        "always_any": {
+          "stable_success": 195,
+          "gain": 27,
+          "loss": 14,
+          "stable_failure": 272,
+          "net": 13
+        },
+        "always_half": {
+          "stable_success": 106,
+          "gain": 35,
+          "loss": 5,
+          "stable_failure": 362,
+          "net": 30
+        },
+        "gated_any": {
+          "stable_success": 175,
+          "gain": 21,
+          "loss": 22,
+          "stable_failure": 290,
+          "net": -1
+        },
+        "gated_half": {
+          "stable_success": 100,
+          "gain": 34,
+          "loss": 11,
+          "stable_failure": 363,
+          "net": 23
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 7,
+        "gain": 7,
+        "loss": 23,
+        "stable_failure": 139,
+        "net": -16
+      },
+      "anomaly_alerts": {
+        "stable_success": 137,
+        "gain": 19,
+        "loss": 26,
+        "stable_failure": 100,
+        "net": -7
+      },
+      "macro_metrics": {
+        "1": {
+          "image_auroc": 0.7271958467896683,
+          "fpr": 0.17601495726495728,
+          "recall": 0.45100315180034395
+        },
+        "4": {
+          "image_auroc": 0.8092666000554258,
+          "fpr": 0.0780982905982906,
+          "recall": 0.4755491897653295
+        }
+      }
+    },
+    "1": {
+      "regions": {
+        "always_any": {
+          "stable_success": 172,
+          "gain": 59,
+          "loss": 6,
+          "stable_failure": 271,
+          "net": 53
+        },
+        "always_half": {
+          "stable_success": 76,
+          "gain": 48,
+          "loss": 8,
+          "stable_failure": 376,
+          "net": 40
+        },
+        "gated_any": {
+          "stable_success": 161,
+          "gain": 30,
+          "loss": 5,
+          "stable_failure": 312,
+          "net": 25
+        },
+        "gated_half": {
+          "stable_success": 76,
+          "gain": 27,
+          "loss": 8,
+          "stable_failure": 397,
+          "net": 19
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 15,
+        "gain": 7,
+        "loss": 4,
+        "stable_failure": 150,
+        "net": 3
+      },
+      "anomaly_alerts": {
+        "stable_success": 127,
+        "gain": 32,
+        "loss": 1,
+        "stable_failure": 122,
+        "net": 31
+      },
+      "macro_metrics": {
+        "1": {
+          "image_auroc": 0.7368955624978799,
+          "fpr": 0.1157852564102564,
+          "recall": 0.31085354277387794
+        },
+        "4": {
+          "image_auroc": 0.822935542324052,
+          "fpr": 0.13245192307692308,
+          "recall": 0.4758375073742109
+        }
+      }
+    },
+    "2": {
+      "regions": {
+        "always_any": {
+          "stable_success": 157,
+          "gain": 52,
+          "loss": 0,
+          "stable_failure": 299,
+          "net": 52
+        },
+        "always_half": {
+          "stable_success": 67,
+          "gain": 47,
+          "loss": 0,
+          "stable_failure": 394,
+          "net": 47
+        },
+        "gated_any": {
+          "stable_success": 148,
+          "gain": 35,
+          "loss": 0,
+          "stable_failure": 325,
+          "net": 35
+        },
+        "gated_half": {
+          "stable_success": 64,
+          "gain": 40,
+          "loss": 0,
+          "stable_failure": 404,
+          "net": 40
+        }
+      },
+      "normal_alerts": {
+        "stable_success": 3,
+        "gain": 11,
+        "loss": 5,
+        "stable_failure": 157,
+        "net": 6
+      },
+      "anomaly_alerts": {
+        "stable_success": 126,
+        "gain": 23,
+        "loss": 4,
+        "stable_failure": 129,
+        "net": 19
+      },
+      "macro_metrics": {
+        "1": {
+          "image_auroc": 0.7023032583547426,
+          "fpr": 0.04476495726495727,
+          "recall": 0.3306458815410222
+        },
+        "4": {
+          "image_auroc": 0.7940836203093712,
+          "fpr": 0.08186431623931624,
+          "recall": 0.4148642497393653
+        }
+      }
+    }
+  },
+  "cpu_seconds": 76.7889697299106,
+  "interpretation": "Descriptive; seeds and regions are not independent statistical samples. Controlled adaptation, not official defaults."
+}

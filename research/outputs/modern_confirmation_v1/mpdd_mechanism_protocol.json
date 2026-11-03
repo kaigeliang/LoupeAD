@@ -1,0 +1,28 @@
+{
+  "status": "SUPPLEMENT_FROZEN_BEFORE_MPDD_PREDICTIONS_AND_GT_EVALUATION",
+  "scope": "User-authorized mechanism analysis after unchanged primary experiment; no new model forwards or fitted predictor; not part of original primary registration.",
+  "primary_protocol_sha256": "ef75cead5faab76d2cbe97e5b1376584e4f6aa2bd7cebdbbcdda19ae6cf2396b",
+  "questions": [
+    "How much operational change comes from response contraction versus normal-threshold relaxation?",
+    "Are apparent gains or losses sensitive to one normal calibration observation?",
+    "Does a pre-update, GT-free spatial concentration signal predict regional losses beyond a low-margin baseline?"
+  ],
+  "controls": {
+    "factorial": "Evaluate all four combinations of K1/K4 maps/scores and K1/K4 thresholds; original-region any-hit and strict >0.5, always and gated, all normal-image costs. Crossed cells are diagnostic, not equal-FPR method comparisons.",
+    "calibration_sensitivity": "20 paired leave-one-calibration-image-out maxima, same omitted identity for K1 and K4; no resampling sweep or threshold selection. Report gains/losses whose sign survives every omission, and complete net-change min/max. LOOs overlap and are not independent replications.",
+    "monotonicity": "Verify all stored K4 maps and image scores <= K1 within 2e-6; verify calibration thresholds nonincreasing. Failures invalidate the monotone mechanism interpretation, not silently clipped.",
+    "non_novel_identity": "Margin decomposition is a consistency check only. Threshold movement cannot explain AUROC changes. Do not call an inequality involving new GT-region response a prospective predictor."
+  },
+  "prediction": {
+    "unit": "Original image within class and seed; eligible anomalous images have at least one K1 always-output >0.5 successful original region; outcome is loss of any such region at K4. GT is used only to define evaluation eligibility/outcome.",
+    "candidate": "Old-map positive-excess concentration: sum of largest floor(0.01*N) values of max(m1-tmap1,0), divided by their total over all pixels. Larger concentration predicts risk. Zero total is undefined and explicitly counted, not assigned a convenient rank.",
+    "baseline": "Negative old maximum pixel margin -(max(m1)-tmap1); lower margin predicts risk. Also report negative old image score margin, without selecting the better baseline after results.",
+    "comparison": "Within each class-seed, AUROC candidate versus both baselines; report every eligible cell and every unestimable cell. Minimum 5 loss and 5 retained images for a stable-cell designation, never drop the remaining counts. Macro by class then seed, not pooled cross-class score scale. No fitting, feature combinations, cutoff sweep or seed selection.",
+    "support_gate": "Only preliminary support if candidate exceeds both baselines on class-macro AUROC for each of 3 seeds and at least 3 distinct classes have stable cells; otherwise no added predictive value established. This is descriptive, not significance or universal validity.",
+    "limitations": "A support result does not establish a safe update policy or equal-normal-FPR gain; no new method claim. Normal-only scalar shifts shared by a class cannot improve within-class risk ranking beyond the old margin and are not treated as a novel predictor."
+  },
+  "outputs": "Complete class/seed primary + factorial + LOO matrices; original-region outcomes; predictor discrimination and cohort counts; retain all counterevidence.",
+  "stop": "No added predictive value -> close this fixed signal, do not search new features on MPDD. No stable calibration effect -> do not propose calibration instability as the explanation.",
+  "new_forward_budget": 0,
+  "training_steps": 0
+}

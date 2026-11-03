@@ -1,0 +1,281 @@
+{
+  "schema": "two-layer-disjoint-ai-visual-review-v1",
+  "status": "COMPLETE_ALL_CHANGED_CARDS_VIEWED",
+  "reviewer": "mechanism_audit",
+  "created_utc": "2026-11-03T10:07:59.596842+00:00",
+  "evidence_type": "AI_VISUAL_REVIEW_NOT_HUMAN_ANNOTATION",
+  "source_spatial_path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/spatial.json",
+  "source_spatial_sha256": "67c0c8efde0e92e93f88ed7d43225f7413836cd39353996c20fbaf8754de5372",
+  "actually_viewed_cards": [
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_009_s0.jpg",
+      "sha256": "c9807bb502a12737ce151b440e18f764885eb1490d531b7c3fe7c88480893311",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    },
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_009_s1.jpg",
+      "sha256": "5a2f76679bbefceb841ee4b4900c0f0be9e2320f8a9d3b5598aa7a228b8a9c6b",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    },
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_009_s2.jpg",
+      "sha256": "43390f88221480ca2d0373b2dcae1fa17909d3633045c617a5544bbeb7131aa2",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    },
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_044_s0.jpg",
+      "sha256": "b0453c2935abbca9b55e3ef567103b798e2fd4c483719ff142745393a91fcc01",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    },
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_050_s2.jpg",
+      "sha256": "57ac61248f5209dbb45b4ed30d60115c21ab834de3925ca8d711dab583b7f0d0",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    },
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_060_s2.jpg",
+      "sha256": "4813bcbec15ad752a53989f441ffb10977682ee090e120cd37af04653f666dd9",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    },
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_076_s2.jpg",
+      "sha256": "c2e3df18229dbde1020941a02d43728441776085c46c50bc678e85627fe3d52c",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    },
+    {
+      "path": "/Users/kaigeliang/course/y3/cv/project/two-layer-disjoint-validation/research/outputs/two_layer_disjoint_v1/results/evaluation/cards/cashew_A_088_s0.jpg",
+      "sha256": "c9ac65111e6bc8424633073306652272750fd1c53f8773a713ed90b41b3b17af",
+      "actually_viewed": true,
+      "tool": "functions tools.view_image"
+    }
+  ],
+  "coverage": {
+    "expected_changed_cards": 8,
+    "actually_viewed_cards": 8,
+    "unique_sources": 6,
+    "normal_changed_cards": 0,
+    "anomaly_changed_cards": 8,
+    "class_changed_cards": {
+      "capsules": 0,
+      "cashew": 8
+    },
+    "all_firing_cells_inspected": 9,
+    "unique_IDs": [
+      "cashew/Data/Images/Anomaly/009.JPG",
+      "cashew/Data/Images/Anomaly/044.JPG",
+      "cashew/Data/Images/Anomaly/050.JPG",
+      "cashew/Data/Images/Anomaly/060.JPG",
+      "cashew/Data/Images/Anomaly/076.JPG",
+      "cashew/Data/Images/Anomaly/088.JPG"
+    ]
+  },
+  "definitions": {
+    "peak_location": "可见峰中心的粗语义/GT位置；精确中心GT内外另保留原数值元数据。boundary_or_unclear表示边缘、标记遮挡或阴影下不能稳判产品/背景。",
+    "all_firing_location": "检查全部青色显示格的可见覆盖范围；mixed包括一个格横跨产品与背景/暗边界，不代表有多个独立机制。它是显示格覆盖，不是token感受野或像素语义分割。",
+    "GT_support": "从封存后的spatial.json保留，独立于背景/产品的目视标签；GT外不等于背景。"
+  },
+  "summary": {
+    "numerical_GT_supported_cards": 7,
+    "numerical_no_GT_overlap_cards": 1,
+    "peak_location_counts": {
+      "boundary_or_unclear": 3,
+      "background": 1,
+      "object_non_gt": 2,
+      "gt_region": 2
+    },
+    "all_firing_location_counts": {
+      "mixed": 4,
+      "object_only": 4
+    },
+    "certain_background_peak_cases": [
+      "cashew/Data/Images/Anomaly/044.JPG|seed0"
+    ],
+    "certain_background_peak_with_GT_support_cases": [],
+    "GT_supported_but_peak_boundary_unclear_cases": [
+      "cashew/Data/Images/Anomaly/009.JPG|seed0",
+      "cashew/Data/Images/Anomaly/009.JPG|seed1",
+      "cashew/Data/Images/Anomaly/009.JPG|seed2"
+    ],
+    "background_only_all_firing_cases": [],
+    "interpretation": "7条有GT显示格相交支持，其中009三seed的峰中心在边界不确定；另4条触发格均在可见产品表面（050/076中心GT外，060/088中心GT内）。唯一无GT相交的044/s0峰在纹理背景，但触发格贴跨产品边缘，属于背景峰/混合格的非GT补检。不能把8次救回全部说成正确定位缺陷，也不应把唯一GT未交例直接叫纯背景格。"
+  },
+  "limitations": [
+    "全部标签为AI目视粗分类，未经人工注释或产品语义mask验证。",
+    "图册叠加标记、JPEG、下采样与阴影限制精确边界判断；009三个seed保守保留不确定。",
+    "检查了每张卡片的全图和已有放大图；未重新解码源RGB/GT、未生成新图或改变冻结评价。",
+    "显示格与GT相交只提供空间支持，不证明异常像素引起分数，也不等于ViT感受野。",
+    "热图用于同图辅助观察；未据颜色选阈值、删除样本、改变报警或推断跨图响应大小。",
+    "三个seed重复同一来源，8张卡片只有6个不同原图；卡片为所有新增报警，不代表全部测试图。",
+    "无新增正常FP卡片不代表本次目视复核覆盖了全部46正常源图；正常误报结果依赖数值评价。"
+  ],
+  "records": [
+    {
+      "id": "cashew/Data/Images/Anomaly/009.JPG",
+      "seed": 0,
+      "card": "results/evaluation/cards/cashew_A_009_s0.jpg",
+      "card_sha256": "c9807bb502a12737ce151b440e18f764885eb1490d531b7c3fe7c88480893311",
+      "peak_location": "boundary_or_unclear",
+      "all_firing_location": "mixed",
+      "notes": "右侧腰果外缘有细长红色GT轮廓。全图仅一个青色触发格，放大图显示它与GT下部相交，并贴跨金黄色/较暗的产品边缘与外侧黑色暗边区域。黄色峰中心紧邻红线和外缘，线标遮挡及阴影使精确产品/背景归属不够清楚，保守记边界不确定；不能凭中心GT外判为背景，也不能把这一格称为纯背景。三seed卡片分别实际查看，触发位置相同，显示得分和热图强度不同。",
+      "numerical_GT_support": {
+        "status": "GT_GRID_SUPPORTED",
+        "active_cells": 1,
+        "active_gt_cells": 1,
+        "witness_center_in_GT": false,
+        "witness_gt_fraction": 0.43379359829886693
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/009.JPG",
+      "seed": 1,
+      "card": "results/evaluation/cards/cashew_A_009_s1.jpg",
+      "card_sha256": "5a2f76679bbefceb841ee4b4900c0f0be9e2320f8a9d3b5598aa7a228b8a9c6b",
+      "peak_location": "boundary_or_unclear",
+      "all_firing_location": "mixed",
+      "notes": "右侧腰果外缘有细长红色GT轮廓。全图仅一个青色触发格，放大图显示它与GT下部相交，并贴跨金黄色/较暗的产品边缘与外侧黑色暗边区域。黄色峰中心紧邻红线和外缘，线标遮挡及阴影使精确产品/背景归属不够清楚，保守记边界不确定；不能凭中心GT外判为背景，也不能把这一格称为纯背景。三seed卡片分别实际查看，触发位置相同，显示得分和热图强度不同。",
+      "numerical_GT_support": {
+        "status": "GT_GRID_SUPPORTED",
+        "active_cells": 1,
+        "active_gt_cells": 1,
+        "witness_center_in_GT": false,
+        "witness_gt_fraction": 0.43379359829886693
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/009.JPG",
+      "seed": 2,
+      "card": "results/evaluation/cards/cashew_A_009_s2.jpg",
+      "card_sha256": "43390f88221480ca2d0373b2dcae1fa17909d3633045c617a5544bbeb7131aa2",
+      "peak_location": "boundary_or_unclear",
+      "all_firing_location": "mixed",
+      "notes": "右侧腰果外缘有细长红色GT轮廓。全图仅一个青色触发格，放大图显示它与GT下部相交，并贴跨金黄色/较暗的产品边缘与外侧黑色暗边区域。黄色峰中心紧邻红线和外缘，线标遮挡及阴影使精确产品/背景归属不够清楚，保守记边界不确定；不能凭中心GT外判为背景，也不能把这一格称为纯背景。三seed卡片分别实际查看，触发位置相同，显示得分和热图强度不同。",
+      "numerical_GT_support": {
+        "status": "GT_GRID_SUPPORTED",
+        "active_cells": 1,
+        "active_gt_cells": 1,
+        "witness_center_in_GT": false,
+        "witness_gt_fraction": 0.43379359829886693
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/044.JPG",
+      "seed": 0,
+      "card": "results/evaluation/cards/cashew_A_044_s0.jpg",
+      "card_sha256": "b0453c2935abbca9b55e3ef567103b798e2fd4c483719ff142745393a91fcc01",
+      "peak_location": "background",
+      "all_firing_location": "mixed",
+      "notes": "唯一触发格位于腰果左上端外缘旁，远离位于右下表面的红色GT。放大RGB中黄色峰中心落在左侧黑色纹理底面，右侧紧邻金黄色产品；青色格的右侧贴跨到产品外缘，故全部触发格的可见覆盖记为背景/产品混合。该例可描述为背景峰支持的非GT补检，但不足以叫纯背景触发格或断言背景是模型响应的因果来源。",
+      "numerical_GT_support": {
+        "status": "NO_GT_OVERLAP_REQUIRES_VISUAL",
+        "active_cells": 1,
+        "active_gt_cells": 0,
+        "witness_center_in_GT": false,
+        "witness_gt_fraction": 0.0
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/050.JPG",
+      "seed": 2,
+      "card": "results/evaluation/cards/cashew_A_050_s2.jpg",
+      "card_sha256": "57ac61248f5209dbb45b4ed30d60115c21ab834de3925ca8d711dab583b7f0d0",
+      "peak_location": "object_non_gt",
+      "all_firing_location": "object_only",
+      "notes": "腰果右下侧表面有两小块红色GT轮廓。唯一青色格位于其下方/之间的可见产品表面，上沿与左侧GT小块下部相交；黄色中心处于GT轮廓外。格子整体仍在金黄色产品范围，未见格子延伸到外部黑色背景。记录产品上GT外峰、部分GT格支持，不将中心未命中误写成无定位支持。",
+      "numerical_GT_support": {
+        "status": "GT_GRID_SUPPORTED",
+        "active_cells": 1,
+        "active_gt_cells": 1,
+        "witness_center_in_GT": false,
+        "witness_gt_fraction": 0.20572624032874326
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/060.JPG",
+      "seed": 2,
+      "card": "results/evaluation/cards/cashew_A_060_s2.jpg",
+      "card_sha256": "4813bcbec15ad752a53989f441ffb10977682ee090e120cd37af04653f666dd9",
+      "peak_location": "gt_region",
+      "all_firing_location": "object_only",
+      "notes": "右上部产品表面有一块浅色粗糙外观区域，被红色GT圈住。两个相邻青色触发格均位于产品表面，左格覆盖GT较多，右格与GT右侧少量相交；黄色峰中心位于左格的GT内。两格周围仍可见连续金黄色产品，未见触发格在外部背景。浅色纹理的物理成因未知。",
+      "numerical_GT_support": {
+        "status": "GT_GRID_SUPPORTED",
+        "active_cells": 2,
+        "active_gt_cells": 2,
+        "witness_center_in_GT": true,
+        "witness_gt_fraction": 0.8698618905230204
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/076.JPG",
+      "seed": 2,
+      "card": "results/evaluation/cards/cashew_A_076_s2.jpg",
+      "card_sha256": "c2e3df18229dbde1020941a02d43728441776085c46c50bc678e85627fe3d52c",
+      "peak_location": "object_non_gt",
+      "all_firing_location": "object_only",
+      "notes": "产品下缘上方有一处小型深浅相间区域及红色GT轮廓。唯一青色格与该GT右侧/下侧部分相交，黄色峰中心稍偏右，处于GT外的产品表面。放大图中青色格底边仍高于产品与黑色阴影的边缘，全部触发格可见范围在产品上，不按靠近边缘就归为背景。",
+      "numerical_GT_support": {
+        "status": "GT_GRID_SUPPORTED",
+        "active_cells": 1,
+        "active_gt_cells": 1,
+        "witness_center_in_GT": false,
+        "witness_gt_fraction": 0.2520317317736073
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/088.JPG",
+      "seed": 0,
+      "card": "results/evaluation/cards/cashew_A_088_s0.jpg",
+      "card_sha256": "c9ac65111e6bc8424633073306652272750fd1c53f8773a713ed90b41b3b17af",
+      "peak_location": "gt_region",
+      "all_firing_location": "object_only",
+      "notes": "腰果右侧表面可见细长红色GT轮廓，沿斜向展开。唯一青色格与轮廓中上段相交，黄色峰中心在GT内；触发格周围仍是产品表面，与右侧外部黑色背景有可见距离。该例为产品表面GT格支持，不能据热图证明模型识别了某种具体物理缺陷。",
+      "numerical_GT_support": {
+        "status": "GT_GRID_SUPPORTED",
+        "active_cells": 1,
+        "active_gt_cells": 1,
+        "witness_center_in_GT": true,
+        "witness_gt_fraction": 0.5171562976040179
+      },
+      "all_firing_cells_inspected": true,
+      "viewed_whole_card_and_available_argmax_crop": true,
+      "label": 1
+    }
+  ],
+  "operations": {
+    "model_forwards": 0,
+    "new_image_generation": 0,
+    "raw_GT_decodes": 0,
+    "frozen_evaluation_files_modified": 0,
+    "files_written": [
+      "visual_review.json"
+    ]
+  }
+}
