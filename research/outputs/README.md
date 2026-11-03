@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [双向局部内容转移：方法与验证设计](reciprocal_evidence_design_v1/README.md)：AB-007设计完成，DESIGN_ONLY / NOT_RUN；从正常热点与单向替换失败提出两方向内容交换假设，固定正常校准、来源排除、强对照与停止条件；零新实验，不是已验证结果或全球原创性结论。
+
 - [允许变化/验收规则资格审查](normality_spec_qualification_v1/README.md)：AB-006由A直接完成；LogicQA/Echo/SCAN构成直接先例，公开规则存在但当前VisA规格绑定未资格化，不将通用“增加规则/语义”立项；零新实验。
 
 - [跨版本方法、失败与未完成证据图谱](research_evidence_map_v1/README.md)：AB-005只读综合；覆盖登记工作区168结果目录，保留阳性/固定负结果/不确定/资格未满足的区别，识别重复选题与尚未闭合的问题；本轮零新实验。
