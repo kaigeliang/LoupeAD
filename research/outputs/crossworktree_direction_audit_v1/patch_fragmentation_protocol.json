@@ -1,0 +1,23 @@
+{
+  "status": "FROZEN_BEFORE_AGGREGATION",
+  "hypothesis": "At similar448 GT area within category, lower max-patch share is associated with existing common hard defects.",
+  "inputs": {
+    "failure_size_proxy_audit.json": "599c4b5ad8173117280de121ad519f18bb3cb8d02730705d3458f5ce2c682e7e",
+    "spatial_candidate_gap_result.json": "dd00326b12b57fb33a9023a85a703ee0008111c15b47a3b508443134ed36c022"
+  },
+  "cohort": "All600 anomalies in saved six-category1202 cohort; exposed development. Hard means existing all-six normal-cost>10pct, not image no-alert.",
+  "feature": "GT total=sum(gt_fraction); concentration=max(gt_fraction)/total; fragment score=-concentration. GT diagnostic only, not deployable signal.",
+  "control": "Within category, four area bins from all anomaly total GT quartiles, no normal-image ranking/threshold changes. Weighted equal bin AUROC for hard versus others; compare fragment score and negative total area.",
+  "gate": "Of five categories with both labels, >=4 must have mean within-bin fragment AUROC>=.60 and exceed negative-area AUROC by>=.02 to justify further phase-specific mechanism test. No alternative bins/sign sweep. If fail, stop this geometric proxy motivation; not all phase mechanisms.",
+  "limits": [
+    "GT fragmentation depends on shape and orientation as well as grid phase.",
+    "All-six hard combines architectures, not a DINO-only target.",
+    "No new FP/FN or actual translation response measured.",
+    "Area-conditioned descriptive bins do not fully match shape or size."
+  ],
+  "budget": {
+    "gpu": false,
+    "encoder_forwards": 0,
+    "cpu_seconds": 60
+  }
+}

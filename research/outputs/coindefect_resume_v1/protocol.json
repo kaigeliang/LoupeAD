@@ -1,0 +1,21 @@
+{
+  "chunk_bytes": 1048576,
+  "continuation": "Manually frozen new attempt: copy hash-checked previous completed/partial chunks, append separately verified missing tail to chunk 2, request remaining byte ranges at 256 KiB. If a range returns a positive but short response, resume at next missing byte, at most 4 such continuations per chunk. No retry for HTTP error, timeout, zero progress, response mismatch or checksum failure; stop and retain all output. Full MD5/size validates entire assembly.",
+  "expected_bytes": 591808561,
+  "fetcher_sha256": "12177ff9a8597b54fa38a4673bfaa0f846da33ade9686604eb0447fa59f09464",
+  "file_url": "https://zenodo.org/api/records/18773634/files/dataset_public_manufacturing_defects.zip/content",
+  "max_short_resumptions_per_chunk": 4,
+  "partial_sha256": {
+    "10": "cb6ff2138b67737f975b57cecab8dfe71854c28ce6c9241f7ea5617dcb7cfbdd",
+    "2": "7a239a75c2248208aea202bb1f3fe58364bbffb6d083e079d1879df4f6eb3121"
+  },
+  "previous_failure_sha256": "b2039b1d9ef9263406b10b97a65de573458f9d4975695f00f65847ab4fd7a4eb",
+  "publisher_md5": "f410e4bb200e8eefe7c0256778f3930",
+  "schema": "coindefect-resume-v1",
+  "scope": "Development-only archive, no listing, member read, extraction, decoding or evaluation. Preserve stopped attempts unchanged; only use after full publisher size and MD5 verification.",
+  "segment_bytes": 262144,
+  "segment_seconds_cap": 120,
+  "tail_sha256": "ce86e0f583b86591efc7d2ce4710442f2d302fbb9462c44f24a33a3cd26cb14d",
+  "wall_seconds_cap": 7200,
+  "workers": 4
+}

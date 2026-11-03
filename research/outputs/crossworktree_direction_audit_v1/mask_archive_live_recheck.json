@@ -1,0 +1,63 @@
+{
+  "status": "LIVE_ARCHIVE_READBACK_NOT_NEW_EXPERIMENT",
+  "host": "kliang-server",
+  "sources": [
+    {
+      "root": "/data/disk1/home/kgliang033/runs/postprocess_factorial_v1_20261029/evaluate01",
+      "summary_sha256": "0aa1d904e3c254e09e3e848310955ef081cd17db6a2dde629c70b825ed6af976",
+      "classes": [
+        "capsules",
+        "cashew",
+        "macaroni1",
+        "pcb1"
+      ],
+      "unique_query_images": 96,
+      "recalibrated_summary": {
+        "mask_s4": {
+          "pixel_ap": 0.3359149583544439,
+          "full_fpr": 0.13194444444444445,
+          "full_recall": 0.8194444444444445
+        },
+        "raw_s4": {
+          "pixel_ap": 0.31964371681955533,
+          "full_fpr": 0.0763888888888889,
+          "full_recall": 0.3541666666666666
+        }
+      }
+    },
+    {
+      "root": "/data/disk1/home/kgliang033/runs/adaptive_softmask_fresh_v1_20261029/evaluate01",
+      "summary_sha256": "49c2891264f75181d8fb3217342a2091bdbf79c6f5a850e4f936087877176625",
+      "classes": [
+        "capsules"
+      ],
+      "unique_query_images": 48,
+      "native_summary": {
+        "mask32": {
+          "pixel_ap": 0.3813840351764897,
+          "normal_fp_mean": 0.0006644444444444445,
+          "small_hits": 64
+        },
+        "soft05_32": {
+          "pixel_ap": 0.386213748783403,
+          "normal_fp_mean": 0.0006220092592592592,
+          "small_hits": 62
+        },
+        "raw32": {
+          "pixel_ap": 0.2638727627582688,
+          "normal_fp_mean": 0.00011982407407407409,
+          "small_hits": 36
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "Mask removal changes scores and calibration; reducedFPR and stronglyreducedrecall must be interpreted together.",
+    "Some soft masks trade small PixelAP changes against component hits; not an across-metric superiority claim.",
+    "Neither archive includes chewinggum; cannot infer its boundary-miss mechanism from these results.",
+    "Historical crop rebuild directory still exists, but directory existence does not certify exact savedkeep or pre-mask arrays.",
+    "Generic raw/softmask experiments already exist; do not rerun as new direction."
+  ],
+  "verification_limits": "Read live existing summaries and observation class/image identity sets; SHA measured on server. No independent map/metric rebuild this turn.",
+  "next": "If considering chewinggum masking causality, first locate exact pre-mask distances and masks for paired normal/anomaly inputs, otherwise keep causal claim unverified. Prior principle overlap does not eliminate a specifically supported distinct mechanism."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "EARLY_STOPPED_RUNTIME_CAPACITY_NOT_SCIENTIFIC_RESULT",
+  "date": "2026-10-27",
+  "host": "kliang-server",
+  "run_root": "/data/disk1/home/kgliang033/runs/luna_rotref_minimal_v1_20261027/",
+  "pid": 1130355,
+  "log": "logs/stage1.log",
+  "elapsed_observed_seconds": 178,
+  "reason": "The first implementation rebuilt/searches exact CPU FAISS banks for every query. Between progress snapshots, query metadata advanced only 2 rows in 30 seconds; this throughput could not complete 224 unique query/calibration images within the frozen 900-second run cap. The task-owned process was stopped early; this is a runtime implementation failure, not evidence for or against the rotation hypothesis.",
+  "partial_artifacts": {
+    "query_metadata_files": 5,
+    "trace_npz_files": 168,
+    "complete_scores": false,
+    "completion_receipt": false,
+    "interpreted_results": false
+  },
+  "resource_release": "After stop, GPU returned to 360 MiB used / 48,191 MiB free / 0% utilization.",
+  "next": "Optimize exact nearest-neighbor retrieval by caching banks and performing normalized-vector distance search on the authorized GPU; freeze a new runtime version and validate distance parity against FAISS before full scoring. Preserve this directory and do not resume it."
+}

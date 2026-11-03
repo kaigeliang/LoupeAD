@@ -1,0 +1,99 @@
+/data/disk1/home/kgliang033/runs/luna_noise_head_engineering_v2_20261027/source/third_party/dinov2/dinov2/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/data/disk1/home/kgliang033/runs/luna_noise_head_engineering_v2_20261027/source/third_party/dinov2/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/data/disk1/home/kgliang033/runs/luna_noise_head_engineering_v2_20261027/source/third_party/dinov2/dinov2/layers/attention.py:29: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/data/disk1/home/kgliang033/runs/luna_noise_head_engineering_v2_20261027/source/third_party/dinov2/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/data/disk1/home/kgliang033/runs/luna_noise_head_engineering_v2_20261027/source/third_party/dinov2/dinov2/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/data/disk1/home/kgliang033/runs/luna_noise_head_engineering_v2_20261027/source/third_party/dinov2/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+linear 0 400
+linear 1 800
+random_hidden 0 1200
+random_hidden 1 1600
+mlp 0 2000
+mlp 1 2400
+adaptor_mlp 0 2800
+adaptor_mlp 1 3200
+{
+  "status": "PASS",
+  "protocol_sha256": "b422064ac217a623170e9335e4c073cc247857d3aee6f18e30fd825c15e6b2f5",
+  "smoke_sha256": "a24154b2ead1dc6a5ad82c297d5c3e21c062b3cba23e845dc66dd7afd3f59906",
+  "environment": "CUBLAS_WORKSPACE_CONFIG=:4096:8 before torch import",
+  "normal_class": "pcb1",
+  "normal_images": 32,
+  "encoder_forwards": 32,
+  "optimizer_updates": 3200,
+  "fit_tokens": 15778,
+  "results": {
+    "linear": [
+      {
+        "tensor_and_adam_sha256": "f3da6b3e76cc01609b800f11531b7403a72afaf2dbe88c76416c1c9b3b26134b",
+        "first_last_loss": [
+          0.7215834856033325,
+          0.695061206817627
+        ]
+      },
+      {
+        "tensor_and_adam_sha256": "f3da6b3e76cc01609b800f11531b7403a72afaf2dbe88c76416c1c9b3b26134b",
+        "first_last_loss": [
+          0.7215834856033325,
+          0.695061206817627
+        ]
+      }
+    ],
+    "random_hidden": [
+      {
+        "tensor_and_adam_sha256": "77910ee0538d473ea1062986fee2718f0c0d13c1a134220335138a85644debe4",
+        "first_last_loss": [
+          0.711185872554779,
+          0.6588042974472046
+        ]
+      },
+      {
+        "tensor_and_adam_sha256": "77910ee0538d473ea1062986fee2718f0c0d13c1a134220335138a85644debe4",
+        "first_last_loss": [
+          0.711185872554779,
+          0.6588042974472046
+        ]
+      }
+    ],
+    "mlp": [
+      {
+        "tensor_and_adam_sha256": "2aed1d702371f46ac270a839f4b0d2a930ef4794f0a38e8020914675bd52a4eb",
+        "first_last_loss": [
+          0.711185872554779,
+          0.06462672352790833
+        ]
+      },
+      {
+        "tensor_and_adam_sha256": "2aed1d702371f46ac270a839f4b0d2a930ef4794f0a38e8020914675bd52a4eb",
+        "first_last_loss": [
+          0.711185872554779,
+          0.06462672352790833
+        ]
+      }
+    ],
+    "adaptor_mlp": [
+      {
+        "tensor_and_adam_sha256": "0dbd7ba969ff1ea46ffb036f45cde1d74e70410ff4749857790866d715c0f44e",
+        "first_last_loss": [
+          0.711185872554779,
+          0.043904826045036316
+        ]
+      },
+      {
+        "tensor_and_adam_sha256": "0dbd7ba969ff1ea46ffb036f45cde1d74e70410ff4749857790866d715c0f44e",
+        "first_last_loss": [
+          0.711185872554779,
+          0.043904826045036316
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 13.40036016103113,
+  "scope": "Two 400-step runs per actual head on one normal-fit class. Matching model and Adam tensor digests tests repeatability on this hardware; does not measure anomaly performance or all classes/seeds."
+}

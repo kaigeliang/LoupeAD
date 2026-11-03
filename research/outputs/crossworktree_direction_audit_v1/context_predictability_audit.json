@@ -1,0 +1,69 @@
+{
+  "audit_script_sha256": "bb5dc0261c5ea0d1bf8369ea46169c795116bb5358a1de1e7e073caf9c25bf96",
+  "freeze_commit": "fd84162",
+  "remote_root": "/data/disk1/home/kgliang033/runs/context_predictability_20261102",
+  "prior_audit": {
+    "url": "https://arxiv.org/html/2104.13897v2",
+    "scope": "Read abstract,introduction,sections3.1 and beginning3.2; no figures/code/independent reproduction",
+    "observation": "InTra excludes target patch before embedding and uses position-aware context attention for patch reconstruction. Generic context-prediction not novel."
+  },
+  "status": "PASS_SAVED_ERRORS_AND_EIGHT_CELL_REPLAY",
+  "max_absolute_error": 1.3308581667259567e-16,
+  "aggregate_cells": 154112,
+  "target_exclusion_checks": [
+    {
+      "image": "macaroni1/Data/Images/Normal/0797.JPG",
+      "cell": 0,
+      "error": 3.3745792618611326e-17,
+      "target_change_invariant": true
+    },
+    {
+      "image": "macaroni1/Data/Images/Normal/0797.JPG",
+      "cell": 27,
+      "error": 1.3308581667259567e-16,
+      "target_change_invariant": true
+    },
+    {
+      "image": "macaroni1/Data/Images/Normal/0797.JPG",
+      "cell": 36,
+      "error": 2.6020852139652106e-17,
+      "target_change_invariant": true
+    },
+    {
+      "image": "macaroni1/Data/Images/Normal/0797.JPG",
+      "cell": 63,
+      "error": 8.38901430960659e-18,
+      "target_change_invariant": true
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0215.JPG",
+      "cell": 0,
+      "error": 4.3395191953732315e-17,
+      "target_change_invariant": true
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0215.JPG",
+      "cell": 27,
+      "error": 8.326672684688674e-17,
+      "target_change_invariant": true
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0215.JPG",
+      "cell": 36,
+      "error": 5.551115123125783e-17,
+      "target_change_invariant": true
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0215.JPG",
+      "cell": 63,
+      "error": 2.9422536455825377e-17,
+      "target_change_invariant": true
+    }
+  ],
+  "macro_gains": {
+    "reference_mean": -0.06180583086796263,
+    "global_context": 0.0824237474675163
+  },
+  "gate_pass": false,
+  "scope": "Scalar aggregation and eight RGB-cell independent replay; not full independent image reconstruction. Target exclusion verified on resized grid, not native bilinear support."
+}

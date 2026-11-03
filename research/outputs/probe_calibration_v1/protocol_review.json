@@ -1,0 +1,45 @@
+{
+  "status": "PASS_READY_TO_FREEZE",
+  "reviewer": "independent AI agent probe_protocol_review",
+  "scope": "Read-only scientific contract/code/data-identity review plus synthetic CPU mathematical checks; no real-data fitting or GPU. Not human acceptance or independent efficacy confirmation.",
+  "reviewed_sha256": {
+    "research/outputs/probe_calibration_v1/protocol.md": "229497b3df2ddd8c50cb98973d027e19f60a67e2eab5b55031138cf426230592",
+    "research/outputs/probe_calibration_v1/protocol.json": "27fc81e07900889dc9bf244040ab79d93a28f590e30d692467614e99698d1da2",
+    "research/outputs/probe_calibration_v1/inputs.json": "36b4529e742cb1bce1f701c6f42608fbdca0abd79520be0ea40367a86f9da91e",
+    "research/diagnostics/probe_calibration.py": "f83cf68dc91a8abef2839634b61095e59ce981fbbedc41727763d32bb5cf3954",
+    "scripts/research/run_probe_calibration.py": "38d0f92fe7ca94b779c01bdf505d5ab579b45ebe9a2f8151f7075bf0fd12ab94",
+    "tests/test_probe_calibration.py": "c408451baa7c54588038d8aff21d8a5f223dbf5dc1349c415152bc447266d721"
+  },
+  "checks": {
+    "input_hashes": 53,
+    "inner_folds_validated": 36,
+    "asymmetric_summary_checks": 164,
+    "max_abs_error": 4.440892098500626e-16,
+    "synthetic_solver_checks": "PASS",
+    "huber_gradient_fd_maxerr": 2.7855787121389142e-11,
+    "degenerate_group_regression": "PASS: exact new test body independently executed"
+  },
+  "passed_review": [
+    "Training-only target mean-absolute scale and median-energy scale recomputed inside each inner fold; independent outer refit and frozen training-operator scales at inference.",
+    "All recipes select lambda on raw-unit source-equal MAE; no replay target enters fitting or lambda selection.",
+    "Standard Huber residual y/t-s*(b+z beta), unpenalized intercept, correct analytic gradient; zero-slope initialization adds no hidden ridge fit.",
+    "Old OOF/replay tensor axes and error-before-averaging estimands checked against explicit loops.",
+    "3744 charged readout fits plus48 reference estimates; zero encoder, attempt ledger before each estimate; wall timer and explicit stop.",
+    "Training median/weighted energy-only median are raw-MAE references."
+  ],
+  "limitations": [
+    "Source bootstrap summaries are post-hoc descriptive and conditional on fitted functions/design; they ignore fitting/repeated-development selection and are not fresh efficacy evidence.",
+    "Fixed lambda grids match computational tuning budgets; Huber loss has different scale from squared loss, so boundary selections must not be generalized to all robust fits.",
+    "5% and10% targets are planning targets, not proof/replacement gates.",
+    "Full pytest suite not run in reviewer local environment; independent synthetic checks used local NumPy/SciPy."
+  ],
+  "resolved_findings": [
+    {
+      "location": "research/diagnostics/probe_calibration.py:summarize model_group_gains",
+      "issue": "Direct 1-v[1]/v[0] division bypasses frozen denominator<=1e-12 undefined policy. Zero simple group MAE yields NaN/inf and allow_nan=False can abort final summary serialization.",
+      "required_fix": "Return None for denominator<=1e-12 in this descriptive per-group ratio and add a synthetic degenerate-group regression."
+    }
+  ],
+  "blocking_findings": [],
+  "followup_review": "Confirmed sole core change guards per-model-group denominator<=1e-12 with None; original core bytes reproduced by removing guard. Unchanged protocol/runner/inputs hashes verified. Added regression passed; complete remote pytest pending independent report."
+}

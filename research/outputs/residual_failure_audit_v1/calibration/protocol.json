@@ -1,0 +1,48 @@
+{
+  "schema": "capsules-calibration-v1",
+  "status": "FROZEN",
+  "parent_run": "/data/disk1/home/kgliang033/runs/postprocess_factorial_v1_20261029",
+  "parent_inputs": {
+    "prepare01/scores.json": "f7fbf2235c181c6800ff4d63f9f88ffb0c493a4d2dc24b7e0f12f9c7a6ff021a",
+    "prepare01/thresholds.json": "9aa58b77e76c8d20389c8e0cd5616d8504691509215b2321e11689b07aeea09d",
+    "prepare01/seal.json": "c9e3328e21f67de2efd423df3ba721fe9e6d3b6dd5408c2dd7d2a1747a7fa8c4",
+    "evaluate01/observations.json": "e2c5a82a7a7130397c797c85dad2b8bb3b6549ee548333a87d4b2e724e843bc1",
+    "evaluate01/receipt.json": "05f310736c85134ee9e98a2412bb0191eec1784c58c12f1bc12604c42bd71170",
+    "evaluate01/metrics.json": "7301626173d0b9a9573a36c5c12caf701a3ac091e5e94dd0b0177735d1eb8c81",
+    "audit01.json": "e4753e601c131339348f94b17d5d518f166b3b2318ddc3fae526b4f02926bccf",
+    "source/run_postprocess_factorial.py": "1cdbd4f5b46daca29227ce3e29356e4de13abd0de5386581fe3c35f19bba4f92",
+    "source/protocol.json": "6fe34dcc7719bac6ba31a5c8f7aebc1fbcedaeff48eb424ab2a5788d2602ce77"
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "maps": [
+    "mask_s4",
+    "raw_s4"
+  ],
+  "alpha": 0.001,
+  "runner_sha256": "d04ad15b83430f2e6f81da109944ffebd1667a70d38cf87f791b6c20ae122f53",
+  "diagnosis_sha256": "e6df92bda2b7c3d375fedf2a0a91d2cfb65f6a1dee60ca47dfd4be231e4a467c",
+  "hypothesis": "Existing max16(q999) implements its frozen rule correctly but is sensitive to high-tail normal images. Test if normal-only average-pixel-FP calibration converts raw-map ranking signal into useful component detection against equally recalibrated masked maps.",
+  "cohort": "capsules only, same16normal-cal +12normal-query +12anomaly-query; K4 three reference seeds unchanged. Historical exposed development; category selected after seeing previous results, not confirmation. 15small components in5source images,45repeated judgments; seeds not independent samples.",
+  "systems": "Fixed2x2: mask_s4/raw_s4 x old maxq999/new equal-image meanfp alpha=.001. No fitted map transform, new features, source removal, extra fitting data, score fusion, sigma or alpha grid. All original normal images retained including292/565.",
+  "calibration": "Compute each map at original geometry; strict float32 map>threshold. New threshold is smallest nonnegative float32 with (1/16)sum_i FPpixels_i/HW_i<=.001. Binary search ordered positive float32 bits, verify achieved cost and preceding float32 infeasibility. Equal image weight, not pooled pixels. Seal all12thresholds and normal profiles before query rendering/GT decode.",
+  "controls": "Primary raw-meanfp vs mask-meanfp. Also mask-meanfp vs mask-maxq999 and raw-meanfp vs mask-maxq999; retain raw-maxq999 negative control and exact previous observation parity. Threshold-only changes cannot improve AP/AUROC/AUPRO; previous ranking metrics remain contextual, source-bound.",
+  "uncertainty": "Fixed96 leave-one-normal-cal-source-out solves across2maps3seeds plus old-max LOO. Use only to diagnose instability, never choose/deletion-refit a deployed rule. Paired bootstrap5000 draws seed20261029:12normal-source means across3seeds;5component-bearing sources resampled with all theircomponents/allseeds for ratio hit difference. Conditional on calibrated thresholds, not calibration-generalization interval; no p-value/success significance gate.",
+  "matched_cost": "Same calibration alpha is not same realized query cost. Report everynormal image FP area,mean,max,paired source uncertainty. Separately fix two query-normal diagnostic anchors: realized masked-old FP and masked-new FP, perseed. Solve raw minimum float32 threshold at each anchor using only12normal-query maps; report feasible achievedFP,previousfloatFP,slack,all anomalycomponent gains/losses. These are transductive query-normal mechanism oracles, never exported/promoted as deployment thresholds, never feed candidate/calibration selection. Positive oracle alone means recoverable ranking headroom, not deployable gain.",
+  "outcomes": "AllGTpixel recall,all connected-region coverage,small coverage>=.1 and fixed original imagegate joint. No new image-level score/threshold; imageFP unchanged. Small area*(448/minHW)^2<=196. Main candidate cost/sensitivity pair and oracle mechanism judged separately; reportseed/source dispersion and gains/losses. All-region coverage is component-equal; allGTpixel recall is image-equal. Oracle same-cost is constructed on the same normal queries, no out-of-sample false-alarm guarantee.",
+  "decisions": "Research: directional component/GT benefit at observed no-higher meanFP against equally recalibrated mask is a descriptive opportunity; wider intervals/heterogeneity are uncertainty, not automatic no-value. If candidate raisesFP it is only a tradeoff. Oracle improvement alone indicates calibration-accessible headroom still requiring normal-only generalization. If only mask-new gains, credit simple calibration not rawmask removal. Baseline replacement NOT_ESTABLISHED by this posthoc oneclass pilot regardless of outcome; report mean and max image FP tails, regression costs and need for independent broader evidence.",
+  "stop": "Exactly one frozen matrix plus two predetermined mechanism anchors and independent numerical audit. Stop on hash/parity/nonfinite/threshold feasibility/time failure; preserve failure. No adaptive alpha/sigma/normal outlier removal/weight search, no new data/GPU or follow-up after result. Scientific negative/uncertain differs from engineering failure. No fixed1pp research gate.",
+  "resources": {
+    "cpu_threads": 2,
+    "prepare_seconds": 900,
+    "evaluate_seconds": 900,
+    "audit_seconds": 1200,
+    "model_forwards": 0,
+    "gpu": false
+  },
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261029
+}

@@ -1,0 +1,130 @@
+{
+  "status": "SAVED_ROW_SUPPLEMENT_VERIFIED",
+  "date": "2026-11-02",
+  "scope": "No inference, training, threshold search or raw-map metric evaluation.",
+  "inputs_sha256": {
+    "research/outputs/course_p3_af_v1/components.csv.gz": "60f57a8aaa2deec78ea71f8453ebf9b4689395caef8d49cd1c5abb52527c4bc5",
+    "research/outputs/course_p3_joint_calibration_v1/evaluation01/predictions.csv": "b0fe3482ac0fa966ade5090da4607ee1e36a22b6b27154f246a99b7ee2e748d1"
+  },
+  "component_schema": [
+    "class_name",
+    "seed",
+    "condition",
+    "arm",
+    "image",
+    "gt_any_hit",
+    "regions",
+    "hits",
+    "small_regions",
+    "small_hits",
+    "image_prediction",
+    "original_regions",
+    "fully_cropped",
+    "cropped_pixels"
+  ],
+  "matched_anomaly_rows": 7200,
+  "verified_zero_gt_normal_rows": 4320,
+  "by_condition": [
+    {
+      "condition": "clean",
+      "anomaly_denominator": 1800,
+      "normal_denominator": 1080,
+      "anomaly_alert_transitions": {
+        "00": 224,
+        "01": 57,
+        "10": 51,
+        "11": 1468
+      },
+      "normal_alert_transitions": {
+        "00": 1027,
+        "01": 13,
+        "10": 11,
+        "11": 29
+      },
+      "small_image_alert_losses": 38,
+      "small_image_alert_losses_without_prior_small_hit": 19,
+      "small_image_alert_losses_with_prior_small_hit": 19,
+      "always_output_small_hits_old_and_new": 2859,
+      "always_output_hit_changes": 0,
+      "image_nfr_all_images": 0.022222222222222223
+    },
+    {
+      "condition": "dim_070",
+      "anomaly_denominator": 1800,
+      "normal_denominator": 1080,
+      "anomaly_alert_transitions": {
+        "00": 237,
+        "01": 49,
+        "10": 54,
+        "11": 1460
+      },
+      "normal_alert_transitions": {
+        "00": 1036,
+        "01": 12,
+        "10": 9,
+        "11": 23
+      },
+      "small_image_alert_losses": 40,
+      "small_image_alert_losses_without_prior_small_hit": 23,
+      "small_image_alert_losses_with_prior_small_hit": 17,
+      "always_output_small_hits_old_and_new": 2823,
+      "always_output_hit_changes": 0,
+      "image_nfr_all_images": 0.022916666666666665
+    },
+    {
+      "condition": "bright_130",
+      "anomaly_denominator": 1800,
+      "normal_denominator": 1080,
+      "anomaly_alert_transitions": {
+        "00": 277,
+        "01": 67,
+        "10": 52,
+        "11": 1404
+      },
+      "normal_alert_transitions": {
+        "00": 971,
+        "01": 19,
+        "10": 37,
+        "11": 53
+      },
+      "small_image_alert_losses": 39,
+      "small_image_alert_losses_without_prior_small_hit": 20,
+      "small_image_alert_losses_with_prior_small_hit": 19,
+      "always_output_small_hits_old_and_new": 2827,
+      "always_output_hit_changes": 0,
+      "image_nfr_all_images": 0.024652777777777777
+    },
+    {
+      "condition": "shift_12_m8",
+      "anomaly_denominator": 1800,
+      "normal_denominator": 1080,
+      "anomaly_alert_transitions": {
+        "00": 197,
+        "01": 63,
+        "10": 46,
+        "11": 1494
+      },
+      "normal_alert_transitions": {
+        "00": 1008,
+        "01": 19,
+        "10": 21,
+        "11": 32
+      },
+      "small_image_alert_losses": 32,
+      "small_image_alert_losses_without_prior_small_hit": 14,
+      "small_image_alert_losses_with_prior_small_hit": 18,
+      "always_output_small_hits_old_and_new": 2879,
+      "always_output_hit_changes": 0,
+      "image_nfr_all_images": 0.022569444444444444
+    }
+  ],
+  "unique_images_with_small_alert_loss": 58,
+  "unique_images_with_lost_preexisting_small_hit": 31,
+  "interpretation": [
+    "Transition 10 means old alert, new no-alert; 01 means the reverse.",
+    "NFR is old-correct to new-incorrect divided by all image decisions; normal and anomaly transitions are both included.",
+    "Always-output equality follows from fixed maps and archived hit counts, not a newly measured AUPIMO score.",
+    "Component table contains per-image counts, not component IDs, areas, intersection pixels or IoU; these fields cannot reconstruct IAP, PL or AUPIMO.",
+    "No new independent cohort or method replication is established by this supplement."
+  ]
+}

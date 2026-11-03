@@ -1,0 +1,631 @@
+{
+  "status": "FROZEN_BEFORE_RECONSTRUCTION",
+  "scope": "2 fixed normal queries,3 reference seeds,24 distinct normal references,8 reference rotations; no anomalies or GT",
+  "max_forward": 194,
+  "max_seconds": 300,
+  "max_torch_allocated_bytes": 4294967296,
+  "reference_audit_sha256": "3a37b7a87561ca98d8a423658f8d5cead8c547cfe66a05b24d8a59a2800c0a3c",
+  "cases": [
+    {
+      "image": "pcb1/Data/Images/Normal/0705.JPG",
+      "configuration": "ad_common448_k4_s17",
+      "detail_sha256": "fbde461b9ec2403c047f836ec8cc9b997ac5be3087d0891c22c4d0b1c07b5103",
+      "bank_sha256": "8ddc45f64dbbc9437a684fcbbda69d00b4455d4170610a101fdd89a46f0dae2f",
+      "reference_angles": {
+        "pcb1/Data/Images/Normal/0596.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0463.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0887.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0124.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "prediction": {
+        "configuration": "ad_common448_k4_s17",
+        "class_name": "pcb1",
+        "image": "pcb1/Data/Images/Normal/0705.JPG",
+        "label": 0,
+        "score": 0.17557458877563475,
+        "threshold": 0.16913385987281798,
+        "prediction": 1,
+        "result": "FP",
+        "mask": null,
+        "gt_fraction": 0.0,
+        "map_threshold": 0.21457676589488983,
+        "thresholded_pixel_fraction": 0.0,
+        "operating_mask_pixel_fraction": 0.0,
+        "timing": {
+          "encoder_seconds": 0.012360936001641676,
+          "preprocess_seconds": 0.002526714000850916,
+          "mask_seconds": 0.017309966002358124,
+          "nn_reference_decomposed_seconds": 0.0022735670499969274,
+          "post_seconds": 0.011923407990252599,
+          "gpu_peak_bytes": 420772864,
+          "bank_bytes": 50331648,
+          "bank_items": 32768
+        },
+        "extra": {
+          "reference_ids": [
+            "pcb1/Data/Images/Normal/0596.JPG",
+            "pcb1/Data/Images/Normal/0463.JPG",
+            "pcb1/Data/Images/Normal/0887.JPG",
+            "pcb1/Data/Images/Normal/0124.JPG"
+          ],
+          "mask_kept_fraction": 0.375,
+          "cost_note": "reference-wise exact minima amortized over K/seeds; peak includes shared resident bank union; isolated benchmark required"
+        },
+        "prior_role": "development_query"
+      },
+      "input_hashes": {
+        "image": "pcb1/Data/Images/Normal/0705.JPG",
+        "role": "test",
+        "label": 0,
+        "mask": null,
+        "mask_sha256": null,
+        "meta_sha256": "71193d6fc88438a9e62ab450cb0bcdc5fa87ef2c9fd2c4dd7d129a89783d32ec",
+        "map_sha256": "15dba3ecabd046c29ee13a12f04dbbe7d31a99984aa4845330fbb61108769502"
+      },
+      "map_exists": false,
+      "meta_exists": true,
+      "verified_meta_sha256": "71193d6fc88438a9e62ab450cb0bcdc5fa87ef2c9fd2c4dd7d129a89783d32ec",
+      "thresholded_pixel_count_from_saved_fraction": 0
+    },
+    {
+      "image": "pcb1/Data/Images/Normal/0705.JPG",
+      "configuration": "ad_common448_k4_s29",
+      "detail_sha256": "eea1c97b141c2a5fae56e92e6095a6189d1adcea725de1bab817aa5b3f780cec",
+      "bank_sha256": "8ddc45f64dbbc9437a684fcbbda69d00b4455d4170610a101fdd89a46f0dae2f",
+      "reference_angles": {
+        "pcb1/Data/Images/Normal/0609.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0194.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0181.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0033.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "prediction": {
+        "configuration": "ad_common448_k4_s29",
+        "class_name": "pcb1",
+        "image": "pcb1/Data/Images/Normal/0705.JPG",
+        "label": 0,
+        "score": 0.16737591624259948,
+        "threshold": 0.16501319408416748,
+        "prediction": 1,
+        "result": "FP",
+        "mask": null,
+        "gt_fraction": 0.0,
+        "map_threshold": 0.19671598076820374,
+        "thresholded_pixel_fraction": 0.0,
+        "operating_mask_pixel_fraction": 0.0,
+        "timing": {
+          "encoder_seconds": 0.012360936001641676,
+          "preprocess_seconds": 0.002526714000850916,
+          "mask_seconds": 0.017309966002358124,
+          "nn_reference_decomposed_seconds": 0.002607798989629373,
+          "post_seconds": 0.012211613997351378,
+          "gpu_peak_bytes": 420772864,
+          "bank_bytes": 50331648,
+          "bank_items": 32768
+        },
+        "extra": {
+          "reference_ids": [
+            "pcb1/Data/Images/Normal/0609.JPG",
+            "pcb1/Data/Images/Normal/0194.JPG",
+            "pcb1/Data/Images/Normal/0181.JPG",
+            "pcb1/Data/Images/Normal/0033.JPG"
+          ],
+          "mask_kept_fraction": 0.375,
+          "cost_note": "reference-wise exact minima amortized over K/seeds; peak includes shared resident bank union; isolated benchmark required"
+        },
+        "prior_role": "development_query"
+      },
+      "input_hashes": {
+        "image": "pcb1/Data/Images/Normal/0705.JPG",
+        "role": "test",
+        "label": 0,
+        "mask": null,
+        "mask_sha256": null,
+        "meta_sha256": "85625ba86445a7d52236771c6c98baff57c6d49a02a27c6a36d62f63fbd27f37",
+        "map_sha256": "56065ab5da40f4fb8b90d9cdb0c53018dadd8b0c0bbdbad6cd5a6216b6f47b28"
+      },
+      "map_exists": false,
+      "meta_exists": true,
+      "verified_meta_sha256": "85625ba86445a7d52236771c6c98baff57c6d49a02a27c6a36d62f63fbd27f37",
+      "thresholded_pixel_count_from_saved_fraction": 0
+    },
+    {
+      "image": "pcb1/Data/Images/Normal/0705.JPG",
+      "configuration": "ad_common448_k4_s43",
+      "detail_sha256": "1db99001df2bb86a74c57dc94edf1dfa0307a09e59c11d90ce30758bcf7c5154",
+      "bank_sha256": "8ddc45f64dbbc9437a684fcbbda69d00b4455d4170610a101fdd89a46f0dae2f",
+      "reference_angles": {
+        "pcb1/Data/Images/Normal/0443.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0105.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0226.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb1/Data/Images/Normal/0607.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "prediction": {
+        "configuration": "ad_common448_k4_s43",
+        "class_name": "pcb1",
+        "image": "pcb1/Data/Images/Normal/0705.JPG",
+        "label": 0,
+        "score": 0.17836860418319703,
+        "threshold": 0.17784767150878905,
+        "prediction": 1,
+        "result": "FP",
+        "mask": null,
+        "gt_fraction": 0.0,
+        "map_threshold": 0.22495412826538086,
+        "thresholded_pixel_fraction": 0.0,
+        "operating_mask_pixel_fraction": 0.0,
+        "timing": {
+          "encoder_seconds": 0.012360936001641676,
+          "preprocess_seconds": 0.002526714000850916,
+          "mask_seconds": 0.017309966002358124,
+          "nn_reference_decomposed_seconds": 0.0022909579565748572,
+          "post_seconds": 0.010905194998485968,
+          "gpu_peak_bytes": 420772864,
+          "bank_bytes": 50331648,
+          "bank_items": 32768
+        },
+        "extra": {
+          "reference_ids": [
+            "pcb1/Data/Images/Normal/0443.JPG",
+            "pcb1/Data/Images/Normal/0105.JPG",
+            "pcb1/Data/Images/Normal/0226.JPG",
+            "pcb1/Data/Images/Normal/0607.JPG"
+          ],
+          "mask_kept_fraction": 0.375,
+          "cost_note": "reference-wise exact minima amortized over K/seeds; peak includes shared resident bank union; isolated benchmark required"
+        },
+        "prior_role": "development_query"
+      },
+      "input_hashes": {
+        "image": "pcb1/Data/Images/Normal/0705.JPG",
+        "role": "test",
+        "label": 0,
+        "mask": null,
+        "mask_sha256": null,
+        "meta_sha256": "eb042d3f752f6d81eb1f34b9b9aad95727595f9366e3d3eb8d088a1e659431a2",
+        "map_sha256": "8da0fc81dea616b26a8c241763ef42ade09a480a69b38c624392fa2dfdfd2686"
+      },
+      "map_exists": false,
+      "meta_exists": true,
+      "verified_meta_sha256": "eb042d3f752f6d81eb1f34b9b9aad95727595f9366e3d3eb8d088a1e659431a2",
+      "thresholded_pixel_count_from_saved_fraction": 0
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0363.JPG",
+      "configuration": "ad_common448_k4_s17",
+      "detail_sha256": "bcee952e10a896b82c1a235fb1563fe2355fac9af7fe21f9cce8aea51564e0d0",
+      "bank_sha256": "4c266ee3848b14a06d6edee80029939df09806eefc641380a6303f267dbffb0d",
+      "reference_angles": {
+        "pcb3/Data/Images/Normal/0877.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0926.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0105.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0915.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "prediction": {
+        "configuration": "ad_common448_k4_s17",
+        "class_name": "pcb3",
+        "image": "pcb3/Data/Images/Normal/0363.JPG",
+        "label": 0,
+        "score": 0.19835174083709717,
+        "threshold": 0.17418352365493775,
+        "prediction": 1,
+        "result": "FP",
+        "mask": null,
+        "gt_fraction": 0.0,
+        "map_threshold": 0.2017926126718521,
+        "thresholded_pixel_fraction": 0.0011260363520408164,
+        "operating_mask_pixel_fraction": 0.0011260363520408164,
+        "timing": {
+          "encoder_seconds": 0.012428686022758484,
+          "preprocess_seconds": 0.016425306006567553,
+          "mask_seconds": 0.018543746991781518,
+          "nn_reference_decomposed_seconds": 0.0022390299709513783,
+          "post_seconds": 0.011175409017596394,
+          "gpu_peak_bytes": 420772864,
+          "bank_bytes": 50331648,
+          "bank_items": 32768
+        },
+        "extra": {
+          "reference_ids": [
+            "pcb3/Data/Images/Normal/0877.JPG",
+            "pcb3/Data/Images/Normal/0926.JPG",
+            "pcb3/Data/Images/Normal/0105.JPG",
+            "pcb3/Data/Images/Normal/0915.JPG"
+          ],
+          "mask_kept_fraction": 0.3447265625,
+          "cost_note": "reference-wise exact minima amortized over K/seeds; peak includes shared resident bank union; isolated benchmark required"
+        },
+        "prior_role": null
+      },
+      "input_hashes": {
+        "image": "pcb3/Data/Images/Normal/0363.JPG",
+        "role": "test",
+        "label": 0,
+        "mask": null,
+        "mask_sha256": null,
+        "meta_sha256": "6a8411537de8b360403d88e872582df41a178a31fea7d23c47438e582718f60f",
+        "map_sha256": "1857613f9e59a42d3ff3ac7ab9bd086746a680f98e06f7e9ea98c6c08d0ffd2e"
+      },
+      "map_exists": false,
+      "meta_exists": true,
+      "verified_meta_sha256": "6a8411537de8b360403d88e872582df41a178a31fea7d23c47438e582718f60f",
+      "thresholded_pixel_count_from_saved_fraction": 226
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0363.JPG",
+      "configuration": "ad_common448_k4_s29",
+      "detail_sha256": "b1dbc6050f4bf103c0a35ef87dc786e17d87d0e507b2fa2cadb0ae9ac5dcdeb9",
+      "bank_sha256": "4c266ee3848b14a06d6edee80029939df09806eefc641380a6303f267dbffb0d",
+      "reference_angles": {
+        "pcb3/Data/Images/Normal/0580.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0217.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0638.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0353.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "prediction": {
+        "configuration": "ad_common448_k4_s29",
+        "class_name": "pcb3",
+        "image": "pcb3/Data/Images/Normal/0363.JPG",
+        "label": 0,
+        "score": 0.17693814039230346,
+        "threshold": 0.17358282804489136,
+        "prediction": 1,
+        "result": "FP",
+        "mask": null,
+        "gt_fraction": 0.0,
+        "map_threshold": 0.2047480046749115,
+        "thresholded_pixel_fraction": 0.0,
+        "operating_mask_pixel_fraction": 0.0,
+        "timing": {
+          "encoder_seconds": 0.012428686022758484,
+          "preprocess_seconds": 0.016425306006567553,
+          "mask_seconds": 0.018543746991781518,
+          "nn_reference_decomposed_seconds": 0.002489281032467261,
+          "post_seconds": 0.014350145997013897,
+          "gpu_peak_bytes": 420772864,
+          "bank_bytes": 50331648,
+          "bank_items": 32768
+        },
+        "extra": {
+          "reference_ids": [
+            "pcb3/Data/Images/Normal/0580.JPG",
+            "pcb3/Data/Images/Normal/0217.JPG",
+            "pcb3/Data/Images/Normal/0638.JPG",
+            "pcb3/Data/Images/Normal/0353.JPG"
+          ],
+          "mask_kept_fraction": 0.3447265625,
+          "cost_note": "reference-wise exact minima amortized over K/seeds; peak includes shared resident bank union; isolated benchmark required"
+        },
+        "prior_role": null
+      },
+      "input_hashes": {
+        "image": "pcb3/Data/Images/Normal/0363.JPG",
+        "role": "test",
+        "label": 0,
+        "mask": null,
+        "mask_sha256": null,
+        "meta_sha256": "633b2109c257997aee7deed8b8ccf0c1823fc1086292ed9ae3931baf07b2a1eb",
+        "map_sha256": "612ed650acb8a8431c34dd9508bf119815b0645a60d29a1a0e3684ccb1c22128"
+      },
+      "map_exists": false,
+      "meta_exists": true,
+      "verified_meta_sha256": "633b2109c257997aee7deed8b8ccf0c1823fc1086292ed9ae3931baf07b2a1eb",
+      "thresholded_pixel_count_from_saved_fraction": 0
+    },
+    {
+      "image": "pcb3/Data/Images/Normal/0363.JPG",
+      "configuration": "ad_common448_k4_s43",
+      "detail_sha256": "d2b7078c8c3db82830f4fdab771a57246746890f152da9e7f923f06f8cac82d2",
+      "bank_sha256": "4c266ee3848b14a06d6edee80029939df09806eefc641380a6303f267dbffb0d",
+      "reference_angles": {
+        "pcb3/Data/Images/Normal/0671.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0222.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0608.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "pcb3/Data/Images/Normal/0173.JPG": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ]
+      },
+      "prediction": {
+        "configuration": "ad_common448_k4_s43",
+        "class_name": "pcb3",
+        "image": "pcb3/Data/Images/Normal/0363.JPG",
+        "label": 0,
+        "score": 0.199790096282959,
+        "threshold": 0.18109138011932374,
+        "prediction": 1,
+        "result": "FP",
+        "mask": null,
+        "gt_fraction": 0.0,
+        "map_threshold": 0.20614926517009735,
+        "thresholded_pixel_fraction": 0.0,
+        "operating_mask_pixel_fraction": 0.0,
+        "timing": {
+          "encoder_seconds": 0.012428686022758484,
+          "preprocess_seconds": 0.016425306006567553,
+          "mask_seconds": 0.018543746991781518,
+          "nn_reference_decomposed_seconds": 0.002226857002824545,
+          "post_seconds": 0.012780921999365091,
+          "gpu_peak_bytes": 420772864,
+          "bank_bytes": 50331648,
+          "bank_items": 32768
+        },
+        "extra": {
+          "reference_ids": [
+            "pcb3/Data/Images/Normal/0671.JPG",
+            "pcb3/Data/Images/Normal/0222.JPG",
+            "pcb3/Data/Images/Normal/0608.JPG",
+            "pcb3/Data/Images/Normal/0173.JPG"
+          ],
+          "mask_kept_fraction": 0.3447265625,
+          "cost_note": "reference-wise exact minima amortized over K/seeds; peak includes shared resident bank union; isolated benchmark required"
+        },
+        "prior_role": null
+      },
+      "input_hashes": {
+        "image": "pcb3/Data/Images/Normal/0363.JPG",
+        "role": "test",
+        "label": 0,
+        "mask": null,
+        "mask_sha256": null,
+        "meta_sha256": "60224181fa524ad6a1c483e1a8deeeca41e7ca4598a2a5c5eea654c5ba886c8a",
+        "map_sha256": "a5286840325d04ad284fcbf19a76e48f06b253995bd8bbb107b288469fa6df46"
+      },
+      "map_exists": false,
+      "meta_exists": true,
+      "verified_meta_sha256": "60224181fa524ad6a1c483e1a8deeeca41e7ca4598a2a5c5eea654c5ba886c8a",
+      "thresholded_pixel_count_from_saved_fraction": 0
+    }
+  ],
+  "images": {
+    "pcb1/Data/Images/Normal/0033.JPG": "3e55aa52760d2666ca44cbfbb28cffbb41ce468b61efccbceae9a915d3dd124c",
+    "pcb1/Data/Images/Normal/0105.JPG": "5d6fc203a6c13772d2187dc259d46c2ddc28c54cd2a3f5331cb03e0e8f55774c",
+    "pcb1/Data/Images/Normal/0124.JPG": "61000f8089d6e87b1acef513435b8536cdeaf027b67b3a9d868a03f166277b8c",
+    "pcb1/Data/Images/Normal/0181.JPG": "7d4062b18bcb155d94bf6cdff5cead4cfc1c06d26d1f35e6cfeb4c0904b6b332",
+    "pcb1/Data/Images/Normal/0194.JPG": "0c545ceaa7dc971584aef258aaccb8ab79b0294119ac0abda5171e604635181d",
+    "pcb1/Data/Images/Normal/0226.JPG": "c7299bad465cc21d14cdd35338caf0375ba9991e0e9c04aca10d39c594278440",
+    "pcb1/Data/Images/Normal/0443.JPG": "6b13c8eda52fe892a5838ef9a1859d8bc89d3cd772cf5f8f88e7bb1679f2f0fd",
+    "pcb1/Data/Images/Normal/0463.JPG": "d9c975784b713c04e72c6c7f37e17af37bd1b7a62a4862d127c0258f31de740f",
+    "pcb1/Data/Images/Normal/0596.JPG": "bf5dd36f5d9e6e49064563bee885782cb0ed838cfba5981558282f8327aaa475",
+    "pcb1/Data/Images/Normal/0607.JPG": "97abab4bd660934557e78e70cdb14b315ebde2716f4c02aeded435e1f58415dc",
+    "pcb1/Data/Images/Normal/0609.JPG": "0a585de869cf07cd12b1c517d90d9db52a449694d87d0f0522aad58f4b4fd271",
+    "pcb1/Data/Images/Normal/0705.JPG": "72207fb8941a9b099cfa1e163d12900e11743696fb2e0eb45e256374af9345ea",
+    "pcb1/Data/Images/Normal/0887.JPG": "3b108c06550f2d30a98127afa3ba635d3b7b8fbd827af2d31ccd564c7d5b08d6",
+    "pcb3/Data/Images/Normal/0105.JPG": "e6210e7d982f501f61ebb812bfd8d84d282248f375dd9467e1e3088359cadf91",
+    "pcb3/Data/Images/Normal/0173.JPG": "71e25db108d9ccb769d0b711edd72baa670c75c945f0c70b68690c9a4dce6983",
+    "pcb3/Data/Images/Normal/0217.JPG": "8a85873b284a73547db7b334830acc82bfcd74e7e2872431344b07231a2f85d2",
+    "pcb3/Data/Images/Normal/0222.JPG": "ba880a8aef2d1d60c9028fe5c1e03a9a59b3fcffa0e490253338560b7ff4a7b6",
+    "pcb3/Data/Images/Normal/0353.JPG": "07a47b639874bdbada85e74f325ae3b434eb03d9a7256a8b5b64616cb2f8584b",
+    "pcb3/Data/Images/Normal/0363.JPG": "c9c4892947d3742ccc9af843b5b9938c309015fe79da961a6e24892e718c2b1f",
+    "pcb3/Data/Images/Normal/0580.JPG": "45996c8bf271e7af87d193d9af43e912757d05901c7760baaf440e3b9e081139",
+    "pcb3/Data/Images/Normal/0608.JPG": "c61f144ba057bf707492e900ae3fda1e778a5346d52d64abbd4b2aa5f5d46445",
+    "pcb3/Data/Images/Normal/0638.JPG": "5e903607ec5f70b8856222f00678f69e7bca08eefedfa716f0766cd6752901bc",
+    "pcb3/Data/Images/Normal/0671.JPG": "750d09268dd7af5a611d1adab30dd2893b2722c432d3e72f3ac989e65e716de5",
+    "pcb3/Data/Images/Normal/0877.JPG": "9a244e153142f15fc8ed0ea839c9e9d865293ea3a0cb3b2cb3a735e2160630fa",
+    "pcb3/Data/Images/Normal/0915.JPG": "4ef2fbad0bd0e5d8280bb2c25086f49e893e0acd9d159821bc65bee87104f8ac",
+    "pcb3/Data/Images/Normal/0926.JPG": "c82391b01913e3db767928a8a6eac52d8b997b889df49c663b023b01cf01ae70"
+  },
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "source_sha256": {
+    "scripts/p1/run_diagnostic.py": "cdc61604ff29ca8a41c5256546106aa6fdba8378572a8bb9266447dc0e45f028",
+    "research/course/visa12_baselines/models.py": "f59f67c22b2464051916660ef6aabcc11a12a6c2fcaf2d5f8d4888d558097359",
+    "third_party/AnomalyDINO/src/utils.py": "8762ee1e6333f07720766381c064e0235440001e9b1889bd8d399984948b729b",
+    "third_party/AnomalyDINO/src/backbones.py": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540"
+  },
+  "parity": "Each historical image score abs error<=2e-5; strict image decisions exact; pixel count exact; PCA keep fraction exact. Failure blocks interpreting reconstructed maps as historical failure localization.",
+  "arithmetic": "RGB448square PIL bilinear; rotate official; ImageNet norm; original frozen DINOv2S; float32 normalized cosine1NN perref; min over4refs; PCA threshold10 seed0; zero outside keep; float64top1percentfloor10; official dists2map sigma4.",
+  "execution": "Shared GPU0 after live process ownership/memory check per current AGENTS authorization; no training; new run only. No automatic retry on numerical failure.",
+  "interpretation": "Reconstruction diagnosis only; no method/novelty claim or threshold changes. Old missing arrays stay missing."
+}

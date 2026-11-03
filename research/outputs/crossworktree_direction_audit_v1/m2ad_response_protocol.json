@@ -1,0 +1,39 @@
+{
+  "status": "FROZEN_BEFORE_QUANTITATIVE_EXECUTION",
+  "purpose": "Diagnostic gate only: does centered illumination-response direction add evidence beyond intensity variation and strongest local contrast? Not novel method or single-RGB inference.",
+  "source_protocol": "m2ad_scratch_protocol.json",
+  "subjects": [
+    "000",
+    "003",
+    "scratch_1_000",
+    "scratch_1_001"
+  ],
+  "view": "090",
+  "lights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "resolution": 1024,
+  "gray": "RGB mean /255",
+  "maps": {
+    "variance": "population std across ten lights",
+    "contrast": "max over lights abs(gray - Gaussian(gray,sigma=3,reflect))",
+    "direction": "1-cosine between centered ten-light pixel vector and centered ten-light Gaussian sigma3 local-mean vector; zero score if either norm <1e-6"
+  },
+  "evaluation": "GT only after maps complete; AP per anomalous specimen; fraction of each normal image pixels >= anomalous GT median. No test threshold selection.",
+  "gate": "Direction must beat both controls AP on BOTH scratches AND have no greater average normal exceedance than both controls on BOTH scratches. Otherwise stop this response-statistic recipe; no sigma/norm tuning. Even pass means exploratory only.",
+  "limits": [
+    "Two anomalies and two normals already visually exposed development.",
+    "No before-after pairs.",
+    "No registration proof or deployment FPR.",
+    "No GPU/model/fit."
+  ]
+}

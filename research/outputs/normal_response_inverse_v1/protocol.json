@@ -1,0 +1,35 @@
+{
+  "analyzer_sha256": "940ca13e793466130944b886c738a22a9af5fe1c7c522670ed58fd1a13f98989",
+  "classes": [
+    "pcb1",
+    "macaroni1",
+    "capsules",
+    "cashew"
+  ],
+  "cost": "4 classes x [4 references x8 rotations + 16 normal images x(1 clean +4 edits)] =448 encoder forwards; zero model updates; fixed 20-step CPU inverse. 64 unique normal fit/validation images plus 16 refs. Shared kliang-server/kgliang033 only.",
+  "data": "Per class 4 preexisting K4 seed17 reference images x8 rotations; 8 normal-fit and 8 distinct normal-validation images from the prior audited normal-fit manifest. Fit/validation original image IDs, file hashes and RGB decoded hashes must be distinct, and distinct from the K4 refs. Physical capture-group independence unknown. No anomaly images or GT masks read; selection metadata contains prior development IDs. This is not an independent confirmation cohort.",
+  "edits": "At four fixed quarter/three-quarter grid locations per source image, fit: local 14x14 pixel brightness +0.2 clipped in RGB; validation: 14x14 alternating checkerboard +0.2/-0.2 clipped, a distinct editing family. Compute original+four edits. Outside normalized input tensor must remain exactly unchanged; changed channel-pixel count recorded. Original normal and edits from a single image remain entirely in one role.",
+  "gate": "Separately for fixed-anchor and re-matched validation response, require inverse exact-top1 localization >= raw+0.05 and >= shifted-inverse+0.10, >= matched-filter, in at least 3/4 classes strictly above raw, and per-class validation response mass within 9x9 window >=0.50. Also require median fixed-vs-rematched response cosine >=0.60 across held-out edits. All 11 gate predicates required; feature-only path reported as separate encoder diagnostic. Frozen hyperparameters and stop on failure; no real anomaly evaluation or adjusted weights to pass.",
+  "gpu_allocated_bytes_cap": 4294967296,
+  "input_sha256": {
+    "research/outputs/normal_response_inverse_v1/selection.json": "b3f3f763ba2d1db467415ccb31c6f8b1e022bd03b6159c62ce23ed2a865ae062",
+    "research/outputs/p1_cpu_prep/asset_pins.json": "847a968335a118ac7f38788367466f20979f35ae838912c0189c569c3d2285b0",
+    "research/outputs/p1_cpu_prep/prepared_files.json": "d61226a0f21f9c18536a2ab01700be944b6dabc3345c5757a57395bc9deccd06",
+    "research/outputs/p1_cpu_prep/selection_manifest.json": "669199226a7def345f3f43b8a0b1e15b1240a9262c31bf59c143d6b17b324b88",
+    "research/outputs/scan_readout_screen_v1/normal_fit_manifest.json": "2ff4e7dd37c9d4c797080459c5be5b4f0c76c89ceb92a3645281586685dae95e",
+    "research/p1/configs/rotation_diagnostic.json": "1e4e9cc82b302cd6c140f4a88ddc2b183079c877a072c0fd9f359d7f72b1425a",
+    "scripts/p1/common.py": "dcc526a38ab97f612eaeff8fa181e75ba21368982bc7ad4fd183ec5b86899104",
+    "scripts/p1/normal_response_inverse_v1.py": "3f6744823354a31fe0ac6fe34cd73b763fddfa4597379c225b3c2a8d37218ccd",
+    "scripts/p1/run_rotref_minimal.py": "8bf8ec05acc95aff65fed195032fd4ec6e591b4055814751f750b44591aea2fe",
+    "scripts/p1/trace_core.py": "bd71c9497fd3db758fdd4d7c2e4a7f8ca70aa603696a8ad802b98a3b0cfd7bfe"
+  },
+  "inverse": "Per class and response path, fit a translation-invariant 9x9 nonnegative kernel by averaging per-fit-image edit responses normalized by their full-grid sum and cropped around the edit. For each native query-grid input location create a translated, boundary-cropped kernel column, independently L2-normalize it. Projected-gradient nonnegative ridge inverse runs exactly 20 iterations, lambda 0.1, step 1/(||K||_1||K||_inf+lambda). Compare raw response argmax, fixed Gaussian sigma1 argmax, matched filter K^T y, and inverse using a half-grid column permutation (same column norms); no fit/validation outcome tuning. Target known edited input token.",
+  "max_forwards": 448,
+  "prior_art": "RISE https://arxiv.org/abs/1806.07421 random masked-input probes estimate importance; SPDL https://www.mdpi.com/2079-9292/15/15/3309 uses DINO affinity propagation and memory residual; PCU https://proceedings.mlr.press/v337/allaoui26a.html learns perturbation-calibrated uncertainty; PatchGuard https://openaccess.thecvf.com/content/CVPR2025/papers/Nafez_PatchGuard_Adversarially_Robust_Anomaly_Detection_and_Localization_through_Vision_Transformers_CVPR_2025_paper.pdf uses perturbations for robust localization. Deconvolution, Jacobians and intervention localization are established; targeted searches for empirical intervention-derived inverse response in this exact AD path are not exhaustive. The current project asks whether a normal-fit input-to-output response relation transfers across normal image and edit family in the actual K4 scorer, with fixed-vs-rematched anchor control, not novelty established.",
+  "response_paths": "For every edited image compute (a) normalized feature change ||f_edit-f_clean||^2/2, (b) absolute change in squared/2 distance to the clean image's per-token frozen reference anchor, (c) absolute change in re-searched 1NN squared/2 distance. Record nearest-anchor switch fractions. Response maps need paired clean and edited images, unlike a real query anomaly map.",
+  "runner_sha256": "f81aa4df1af9dff2c872ea9a30467574bc68ae69a65f964f2475d936784dd177",
+  "schema": "normal-response-inverse-v1",
+  "scope": "Only a synthetic normal transfer gate. It does not validate use of this kernel on an unlabeled real defect anomaly map, does not inspect real anomaly images or masks, and cannot support pixel AP/AUPRO, small-defect protection, detection gains, or independent confirmation. Passing authorizes separately frozen real-development study, not method success.",
+  "status": "FROZEN_BEFORE_NORMAL_RESPONSES",
+  "wall_seconds_cap": 1500
+}

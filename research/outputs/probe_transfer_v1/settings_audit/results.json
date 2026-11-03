@@ -1,0 +1,658 @@
+{
+  "status": "POST_HOC_SETTINGS_DIAGNOSTIC",
+  "new_encoder_forwards": 0,
+  "new_hyperparameter_choices": 0,
+  "original_verdict_unchanged": "INCONCLUSIVE",
+  "metric": {
+    "classes": {
+      "candle": {
+        "simple_mae": 0.9831796862358124,
+        "probe_mae": 1.0082463078807673,
+        "delta": -0.02506662164495488,
+        "relative": -0.02549546333786104,
+        "wins": 7,
+        "sources": 16
+      },
+      "capsules": {
+        "simple_mae": 1.4966971694588598,
+        "probe_mae": 1.4909495720401214,
+        "delta": 0.005747597418738426,
+        "relative": 0.0038401872710272485,
+        "wins": 9,
+        "sources": 16
+      },
+      "cashew": {
+        "simple_mae": 4.972280097628746,
+        "probe_mae": 4.871194596535611,
+        "delta": 0.10108550109313441,
+        "relative": 0.020329808278769644,
+        "wins": 11,
+        "sources": 16
+      },
+      "pipe_fryum": {
+        "simple_mae": 1.233916810152269,
+        "probe_mae": 1.2619638865267124,
+        "delta": -0.02804707637444337,
+        "relative": -0.022730119359490916,
+        "wins": 6,
+        "sources": 16
+      }
+    },
+    "mean_class_relative_improvement": -0.006013896786888766,
+    "source_wins": 33,
+    "screen_sources": 64,
+    "without_each_class_delta": {
+      "candle": 0.026262007379143155,
+      "capsules": 0.01599060102457872,
+      "cashew": -0.01578870020021994,
+      "pipe_fryum": 0.027255492288972654
+    },
+    "cashew_share_simple_mae": 0.5724427667811002,
+    "primary_ci_halfwidth": 0.04266136932591184
+  },
+  "models": [
+    {
+      "class_name": "candle",
+      "train_operator": "shift",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 24,
+          "ridge_effective_df_without_intercept": 12.881745345476201,
+          "train_mae": 0.5259535323415531,
+          "same_screen_mae": 0.6317050561849665,
+          "same_constant_mean_mae": 0.6533441379515204,
+          "cross_screen_mae": 0.8677241194962942,
+          "cross_constant_mean_mae": 1.0230386341653195
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 28,
+          "ridge_effective_df_without_intercept": 14.961174600530196,
+          "train_mae": 0.43630087743995244,
+          "same_screen_mae": 0.6535607991598139,
+          "same_constant_mean_mae": 0.6533441379515204,
+          "cross_screen_mae": 0.8939077603731005,
+          "cross_constant_mean_mae": 1.0230386341653195
+        }
+      }
+    },
+    {
+      "class_name": "candle",
+      "train_operator": "flip",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 24,
+          "ridge_effective_df_without_intercept": 13.05651622359126,
+          "train_mae": 0.6999278213309283,
+          "same_screen_mae": 0.7441023317675358,
+          "same_constant_mean_mae": 1.1501540886430148,
+          "cross_screen_mae": 1.0986352529753305,
+          "cross_constant_mean_mae": 0.9146796006188738
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 28,
+          "ridge_effective_df_without_intercept": 15.159800930594226,
+          "train_mae": 0.6733222288625945,
+          "same_screen_mae": 0.7065542382567531,
+          "same_constant_mean_mae": 1.1501540886430148,
+          "cross_screen_mae": 1.122584855388434,
+          "cross_constant_mean_mae": 0.9146796006188738
+        }
+      }
+    },
+    {
+      "class_name": "capsules",
+      "train_operator": "shift",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 23,
+          "ridge_effective_df_without_intercept": 15.484150983927222,
+          "train_mae": 0.479485703505544,
+          "same_screen_mae": 0.7723429477899919,
+          "same_constant_mean_mae": 0.7819143181816341,
+          "cross_screen_mae": 1.2829916263903602,
+          "cross_constant_mean_mae": 1.3236387300291308
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 27,
+          "ridge_effective_df_without_intercept": 17.81718668307758,
+          "train_mae": 0.46633947604233816,
+          "same_screen_mae": 0.7456197249106828,
+          "same_constant_mean_mae": 0.7819143181816341,
+          "cross_screen_mae": 1.2628952418775614,
+          "cross_constant_mean_mae": 1.3236387300291308
+        }
+      }
+    },
+    {
+      "class_name": "capsules",
+      "train_operator": "flip",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 23,
+          "ridge_effective_df_without_intercept": 15.491211377172133,
+          "train_mae": 1.2038532668353383,
+          "same_screen_mae": 1.680977997294871,
+          "same_constant_mean_mae": 1.6928387153861606,
+          "cross_screen_mae": 1.7104027125273593,
+          "cross_constant_mean_mae": 1.5511340640846565
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 27,
+          "ridge_effective_df_without_intercept": 17.829608329100097,
+          "train_mae": 1.073905550567783,
+          "same_screen_mae": 1.6515362688459398,
+          "same_constant_mean_mae": 1.6928387153861606,
+          "cross_screen_mae": 1.7190039022026813,
+          "cross_constant_mean_mae": 1.5511340640846565
+        }
+      }
+    },
+    {
+      "class_name": "cashew",
+      "train_operator": "shift",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 23,
+          "ridge_effective_df_without_intercept": 11.656953009905145,
+          "train_mae": 1.5272562457318206,
+          "same_screen_mae": 2.413969106056622,
+          "same_constant_mean_mae": 4.834834943692524,
+          "cross_screen_mae": 5.477231102213312,
+          "cross_constant_mean_mae": 8.514433388046802
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 27,
+          "ridge_effective_df_without_intercept": 13.4409975135861,
+          "train_mae": 1.489202842691347,
+          "same_screen_mae": 2.323959325326804,
+          "same_constant_mean_mae": 4.834834943692524,
+          "cross_screen_mae": 5.280376000649167,
+          "cross_constant_mean_mae": 8.514433388046802
+        }
+      }
+    },
+    {
+      "class_name": "cashew",
+      "train_operator": "flip",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 23,
+          "ridge_effective_df_without_intercept": 11.779750884872001,
+          "train_mae": 2.3704842942225417,
+          "same_screen_mae": 3.1342528707438277,
+          "same_constant_mean_mae": 8.25925249662515,
+          "cross_screen_mae": 4.467329093044178,
+          "cross_constant_mean_mae": 5.716440199285247
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 27,
+          "ridge_effective_df_without_intercept": 13.561887481976882,
+          "train_mae": 2.367822625691984,
+          "same_screen_mae": 3.210533416624606,
+          "same_constant_mean_mae": 8.25925249662515,
+          "cross_screen_mae": 4.462013192422055,
+          "cross_constant_mean_mae": 5.716440199285247
+        }
+      }
+    },
+    {
+      "class_name": "pipe_fryum",
+      "train_operator": "shift",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 23,
+          "ridge_effective_df_without_intercept": 12.238456125853522,
+          "train_mae": 0.7531640743708141,
+          "same_screen_mae": 1.192538580686417,
+          "same_constant_mean_mae": 3.0820771890319443,
+          "cross_screen_mae": 1.3977509958405911,
+          "cross_constant_mean_mae": 3.5322207405971553
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 27,
+          "ridge_effective_df_without_intercept": 14.1135781759611,
+          "train_mae": 0.7619519838040523,
+          "same_screen_mae": 1.2022336063380172,
+          "same_constant_mean_mae": 3.0820771890319443,
+          "cross_screen_mae": 1.4151773489311488,
+          "cross_constant_mean_mae": 3.5322207405971553
+        }
+      }
+    },
+    {
+      "class_name": "pipe_fryum",
+      "train_operator": "flip",
+      "fit_sources": 8,
+      "rows": 64,
+      "arms": {
+        "simple": {
+          "columns": 27,
+          "constant_columns": [
+            26
+          ],
+          "rank": 23,
+          "ridge_effective_df_without_intercept": 12.374668418231739,
+          "train_mae": 0.7920877291623556,
+          "same_screen_mae": 1.4023929153052785,
+          "same_constant_mean_mae": 3.4917143576344376,
+          "cross_screen_mae": 1.070082624463947,
+          "cross_constant_mean_mae": 3.0440064754178127
+        },
+        "probe": {
+          "columns": 31,
+          "constant_columns": [
+            26
+          ],
+          "rank": 27,
+          "ridge_effective_df_without_intercept": 14.241168429745969,
+          "train_mae": 0.7426569921645783,
+          "same_screen_mae": 1.3762714266541307,
+          "same_constant_mean_mae": 3.4917143576344376,
+          "cross_screen_mae": 1.1087504241222765,
+          "cross_constant_mean_mae": 3.0440064754178127
+        }
+      }
+    }
+  ],
+  "fit_sensitivity": {
+    "candle": [
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0204.JPG",
+        "class_delta": 0.016706447975879724,
+        "overall_delta_other_classes_unchanged": 0.023873117528327152
+      },
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0888.JPG",
+        "class_delta": -0.05210087000663005,
+        "overall_delta_other_classes_unchanged": 0.006671288032699707
+      },
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0434.JPG",
+        "class_delta": -0.011352711303396212,
+        "overall_delta_other_classes_unchanged": 0.016858327708508168
+      },
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0138.JPG",
+        "class_delta": 0.03212757792542442,
+        "overall_delta_other_classes_unchanged": 0.027728400015713327
+      },
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0351.JPG",
+        "class_delta": -0.08439008524254427,
+        "overall_delta_other_classes_unchanged": -0.001401015776278847
+      },
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0105.JPG",
+        "class_delta": -0.1384254022492994,
+        "overall_delta_other_classes_unchanged": -0.014909845027967628
+      },
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0873.JPG",
+        "class_delta": -0.023419985122396847,
+        "overall_delta_other_classes_unchanged": 0.013841509253758008
+      },
+      {
+        "excluded_fit_image": "candle/Data/Images/Normal/0444.JPG",
+        "class_delta": -0.03715195380965142,
+        "overall_delta_other_classes_unchanged": 0.010408517081944365
+      }
+    ],
+    "capsules": [
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/260.JPG",
+        "class_delta": -0.03972993319888407,
+        "overall_delta_other_classes_unchanged": 0.0020604674687128757
+      },
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/001.JPG",
+        "class_delta": -0.00021189948634681155,
+        "overall_delta_other_classes_unchanged": 0.01193997589684719
+      },
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/318.JPG",
+        "class_delta": 0.00628993092790997,
+        "overall_delta_other_classes_unchanged": 0.013565433500411386
+      },
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/146.JPG",
+        "class_delta": 0.013182454955948275,
+        "overall_delta_other_classes_unchanged": 0.015288564507420962
+      },
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/321.JPG",
+        "class_delta": -0.008718717633294792,
+        "overall_delta_other_classes_unchanged": 0.009813271360110195
+      },
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/037.JPG",
+        "class_delta": -0.03428525445064745,
+        "overall_delta_other_classes_unchanged": 0.0034216371557720306
+      },
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/044.JPG",
+        "class_delta": -0.03778388197664251,
+        "overall_delta_other_classes_unchanged": 0.0025469802742732663
+      },
+      {
+        "excluded_fit_image": "capsules/Data/Images/Normal/299.JPG",
+        "class_delta": 0.10984036791086405,
+        "overall_delta_other_classes_unchanged": 0.039453042746149906
+      }
+    ],
+    "cashew": [
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/094.JPG",
+        "class_delta": 0.04536326159644988,
+        "overall_delta_other_classes_unchanged": -0.0005007097510526335
+      },
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/426.JPG",
+        "class_delta": 0.09526299891012835,
+        "overall_delta_other_classes_unchanged": 0.011974224577366984
+      },
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/096.JPG",
+        "class_delta": 0.12089571140526223,
+        "overall_delta_other_classes_unchanged": 0.018382402701150456
+      },
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/313.JPG",
+        "class_delta": 0.06861593577219516,
+        "overall_delta_other_classes_unchanged": 0.005312458792883687
+      },
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/463.JPG",
+        "class_delta": 0.11543907021562427,
+        "overall_delta_other_classes_unchanged": 0.017018242403740967
+      },
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/123.JPG",
+        "class_delta": 0.17581648627089308,
+        "overall_delta_other_classes_unchanged": 0.03211259641755817
+      },
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/206.JPG",
+        "class_delta": 0.11874325859969614,
+        "overall_delta_other_classes_unchanged": 0.017844289499758935
+      },
+      {
+        "excluded_fit_image": "cashew/Data/Images/Normal/438.JPG",
+        "class_delta": 0.017605623010033877,
+        "overall_delta_other_classes_unchanged": -0.0074401193976566336
+      }
+    ],
+    "pipe_fryum": [
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/179.JPG",
+        "class_delta": -0.04269659332472164,
+        "overall_delta_other_classes_unchanged": 0.009767470885548931
+      },
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/173.JPG",
+        "class_delta": -0.06680215481805829,
+        "overall_delta_other_classes_unchanged": 0.0037410805122147697
+      },
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/356.JPG",
+        "class_delta": -0.04783261989109444,
+        "overall_delta_other_classes_unchanged": 0.008483464243955732
+      },
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/288.JPG",
+        "class_delta": -0.02979483208710465,
+        "overall_delta_other_classes_unchanged": 0.01299291119495318
+      },
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/056.JPG",
+        "class_delta": -0.022866221987825952,
+        "overall_delta_other_classes_unchanged": 0.014725063719772854
+      },
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/423.JPG",
+        "class_delta": 0.004092770933666889,
+        "overall_delta_other_classes_unchanged": 0.021464811950146066
+      },
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/494.JPG",
+        "class_delta": -0.012291917613019399,
+        "overall_delta_other_classes_unchanged": 0.017368639813474494
+      },
+      {
+        "excluded_fit_image": "pipe_fryum/Data/Images/Normal/026.JPG",
+        "class_delta": -0.00922434696754637,
+        "overall_delta_other_classes_unchanged": 0.01813553247484275
+      }
+    ]
+  },
+  "energies": {
+    "candle": {
+      "probe_rms_median": 0.005429393851542778,
+      "challenge_rms_median": 0.00469367508211797,
+      "ratio_of_medians": 0.8644933873758759
+    },
+    "capsules": {
+      "probe_rms_median": 0.007240884958710362,
+      "challenge_rms_median": 0.035406042013304585,
+      "ratio_of_medians": 4.889739612657867
+    },
+    "cashew": {
+      "probe_rms_median": 0.005186801824166819,
+      "challenge_rms_median": 0.04195478477069543,
+      "ratio_of_medians": 8.088758004058663
+    },
+    "pipe_fryum": {
+      "probe_rms_median": 0.0059770568396679165,
+      "challenge_rms_median": 0.004906950725791166,
+      "ratio_of_medians": 0.8209643738411888
+    }
+  },
+  "aggregate": {
+    "train": {
+      "simple_mae": 1.044026583437612,
+      "probe_mae": 1.0014378221580786,
+      "delta": 0.04258876127953326,
+      "relative": 0.04079279393375547
+    },
+    "same_screen": {
+      "simple_mae": 1.496535225728689,
+      "probe_mae": 1.4837836007645935,
+      "delta": 0.012751624964095543,
+      "relative": 0.00852076499427974
+    },
+    "cross_screen": {
+      "simple_mae": 2.1715184408689217,
+      "probe_mae": 2.158088590745803,
+      "delta": 0.01342985012311848,
+      "relative": 0.006184543437607003
+    }
+  },
+  "metadata": {
+    "input_hashes": {
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/source/research/outputs/probe_transfer_v1/protocol.json": "374285736a8f8009e11bafc2af11a3e48ae37d4e70bb2ab0a24a2a6ca1cadb3a",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/source/research/outputs/probe_transfer_v1/freeze.json": "70f8ef185e7664eba56fab6963809dddfd669035af7ea6aeafd714e95f05dac9",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/manifest.json": "ed54ad53424883cb7679157280d47233e10490860ed2f37f8062ade5dc57c4b4",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/results.json": "025b9dd9bfea49edcbb956f8c5b6e7228bc1d01938e420588b85b55dfc87c94e",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/predictions.json": "1e6cfc31de855e260069eb024bf3feb8f618ac6579e34fa60245dfce23dacf96",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/image_losses.json": "9938235c52e1bf0cace8183c755f79af90abed2a7a1ea759214a7d527a559710",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/0679ab75666736e9dd2d.json": "f6cf9a38c46bc03a00c34690838031df4d671d8a32a7c07f6f91774609173be7",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/0943082fb8dd6f5ee98b.json": "4ea81936cf98b181f1e1be493136be94814a82d084be37659327cdb258f40f05",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/0a47a5187d99dbfb76b9.json": "b75330f586a8a81067a54ddab85f573ee174126df4efd3f55f4580ea22c6a65f",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/0c755803bb0b94fb15c5.json": "8f59e7781fd6a3edda603648fc63efbe85b3d773d07adc984bd29f3273f4acfb",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/0d13eff6eaa00ce65a04.json": "e5cf364b7b83a6ee56ca90a6ea81687d52ca74598316ad8657bf09227c20aa1d",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1025d1694f225e7a677a.json": "a031871bd9a0edc67798116334cd809c026846185f1fa37102a56c2de2285f4e",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1138c8b273003fd39f1c.json": "aba738910377e41452e1b1274928ecd728d97656a760027fcd311b91a752a343",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/12192d1ffb7e0af7a560.json": "1200b6a599e83168db942f9d4758ed057ade240cf611b83998c4716e27a906e3",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/143e9d9dc33f44ab28ef.json": "25e03c6266043f1c3acc1ad7e613bbe2ffcef2def647fc42c744ccf38e4a8945",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/179cfe0b723008040f5a.json": "9bbcc8d3da6148529a4b97f5f578b89537d7d91b42e8293f87b43c3e98651c17",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1869ae20ae9ed575fcb1.json": "c6af58c59799ca5056ce3b942373a544ac5ea38323706838792e5fe88079648d",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1920271eb9db7adb3c8f.json": "75256f3a1ed9c86becd6496799d4d7127af2d0397a38eaae31062757f2aea22c",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1a0ef6a359d2b1ef47a1.json": "c9f82927074f0f4bc5bb11445adfa53762368bfd14668a2d975d7d050ca62760",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1c7ba86819b6a32257d5.json": "a2d1fa58265c4acc788af475745161224139ca6852139b6d0ff00c911c3e224b",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1dc37fc282507dd3b17c.json": "75d58854c12cfbeadbe9a90d0a209c5841ce585d41ce0570c44757eaa8e20edf",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/1e849afa8e6cdcf6b402.json": "fe56fd26f82bfb4af4d0e5b2fef3ab50c4bb0dbb3171132b2fac613ef14e17b7",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/202ebbbf76b5e3a687b0.json": "17fea368d9be6ae8062e3b201a9fd9960dfb8af2e95427b4dbbd0b1ce2338965",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/2063c8f2fe5f5ddd7143.json": "1562d48115e1fef8ad3c0889858703091afcd5373d56b6fc03d92c2dac3090a4",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/2272f50633fb6e4babaa.json": "ca4e841dfda8f78517a7c29895e46268b9bdf72761a27c63a29a4f1ca8d941c9",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/2660ad5c35ec7ed9d079.json": "d5c6f0f410c0d5c34b36fce94f3faa1fa1c632fa987e892f01ea2ec3955b7bbb",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/26dcf9b18f9554ee3c9c.json": "a873173431721dcb2cb10227ddc72d7f71dbc2a540326f5284f565da2b649f26",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/28d65300fd5607b84ea1.json": "91cd7f198afd45be9e75892d9ee55ce2f37a3aa11f97870a3295bdaa7c1bc750",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/2b9786360eddb4a354a2.json": "6fe14e74f50ae3f0a07c1f2fceb9a2830bf2a7212bd4d66f2f5e58d3c9a68d8f",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/30a501b72240ee32c97f.json": "fcabb5c01c52fc867e70bf9ff34e8585618442084aba39d7694848f42bbd542a",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/33405c92d32c2c21e397.json": "33e26a706828d3907e994aeba5c5b76cf69735647d6b88bf2948218777e90679",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/38d0557161ba31be04fd.json": "4120fd54215281ce1da2d180bd11ebbfc732c496ba35bfbb1a9a8dbe97ed810e",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/3baea07c6b06992c0647.json": "4094afd0dd1c5176b083ebfe05ced0b12fae58ef8fdfb1d30ee8b2cafb849ad1",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/4049ff46688bcfcc6ee7.json": "2a6fc154867a10fffb906a5c9a91ae2c3ef995ffcb461bb40af0f9bf4af69cd1",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/4140e644a7b283fb6f82.json": "61d93b3cfb0fe6b9ffc62e8e140eea354d5da31f54838048afd9e7f30d59922e",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/42cc6779a8d79052643d.json": "9281fcc02503ccd603158448a9b4edd3fdeba11d5b3af98470a9f6be13ef4143",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/42f54afb414d57eaeb08.json": "49a3a2fdfbfb5aad1348824b2f3d7d995c80b3711919bc7aed5a3eaf083c1ebe",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/448ebe2743e417029dff.json": "dfcf9b047bfa7f6944b85184307bd2c5a2499052e833263d21a665c93583fe74",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/470073d80da02e5f4032.json": "e2b4cc431f691d948735c5afb431f55d6001765eab63e6c409e13692e9eece5d",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/49679ca1207025d21f46.json": "b05933b1dfee08e683663c7c84701294fe16d30d1d6472a137dafcfaba592b54",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/4a221343e07975d7326d.json": "470c8bae40e5b2fb148658a56c3c8617639bc84fb5c2607d19e80cd80fe359fa",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/4ae84d9daf11d5d91c11.json": "35dc7269f3caae987e57bf412f8ea172e2def2206eeff7589b20fb2940e809c0",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/4faca71e77dbbcb9f58e.json": "5d085bd79042f34dac03524131aba5f45c2e7a4d62711dca5b3b4e89737d7c11",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/5db7974abb5353e1cbf9.json": "ead959246a89e6344e533237b419b7daeef08b0bb227e0fea4e6411bb1e80fcc",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/5de7114d2a84a410129b.json": "c8b106f6eea6daf38dd83985e964659383d166186bf254fa8a84ba6814656423",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/65070ccd7327721925e9.json": "3a4c256a89d1a0b1b9725eec4c6db90bcfbb425764a040c687976e2be8669a1c",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/6584b8720f1c785e9c3b.json": "e01789b467f99c9979edac3237925d7af8bdaa2b4d81db0a3778179799ab3360",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/6807b116e2ff1b70c5e6.json": "e1c8985e7ee67bdfb02e31745df8d6b8f9766509e76745b7a0f6a25cb462811e",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/6acd4a5af546b666f8f0.json": "ef4b2cd4e7490685fe1025f1888371d296365fa28ac8baa6754e4c43934f3a77",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/73f9c543f378d56ad294.json": "3a043f646822fcf6f88aae9dcc4f1762fdfd9018a8d29ca5d303e5e23235cb21",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/7c1cd895e9359ad348b5.json": "188bc9e01cc3ddd563f44d1240aea5dfdcbb2133016e7a316d60c85aa340a600",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/7c2119f2ec1f34d192b2.json": "2cb99c6ccdbefded8bbb517721290ac3afc486c6e6f67d179684c157d696e08e",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/7d4cbafcb17409b4834b.json": "bd81785daff96615d99c1730509b22b00e523f22910c5e8d26e5d72856ab81ee",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/7ee5f8973e95eb65011f.json": "4a7e428850be9e66324b1cf8de6d3276fda8880092114d9b53992dad94690c7a",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/80ed2bf81ee76e4d559b.json": "bc9c4e6bf99c60999a15092058bf0ab04745077df61e1891a63dac05ee90911e",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/82dd6a0357fe9a7090c9.json": "79ee3efa93a04eac07dacb115f009751caa92877720fbda48aa60bc86028f534",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/8bb0c67c39ce83b8cdfe.json": "82862892561d8b92c66f0b2215949d5662408e9d20486d6d3a5093d14b13b439",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/8c8e47287e6ee057d475.json": "69fdccc24438dd31f03a3072369c345b5bd920e7e83b109bd8d1443574592314",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/8e42dadb8167235187aa.json": "dad597f73da7c990c67ac658e61c04854de124e35fe292510d6d970a9411e4b3",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/8ea753105d15fc3b4fec.json": "0ef9894d9b5a322c41e3dbfe7c7095b8d58f4d3803329c58728e7e4f2943a6b8",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/916a68a9158d997aa5d8.json": "0d06d2611a9a2448df3822b92fd490fc25ce7b75d32087b93be709385c0bc045",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/91c24f3bd2cef13d5719.json": "f27bdd4fd1f6753f9d075dfa43d30c37774311fe171aecc4b6fd24e4217d029a",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/96ba283f74749b931280.json": "97e3de89431b587bb3b3ef7f8001621e51f6eb813c606e0f2e817b7f9661dae7",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/9d1edda9edd96cda0543.json": "a3b927345ed79a78ae6d5d402b8c8fb8691da8699d21ad8d367939993673a3fe",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/a19be071cf498bfedec0.json": "fb4d239f2db884e52ac7efb6c174b23ef51bf23290e489bf0d12bf76dd18ac16",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/a4300159690bea3a959e.json": "7866442553f3535bbac3f7ee3035d7dabcfbb4e969c4797cefcca152a2865710",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/a5ef44fd75f88f652988.json": "55ab06363ae42ac6863b9313a0f8eab40df740484ba040b03ad786b71e25ff29",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/a61d031dbab8ea6cec21.json": "ba6fbb6fec76ca7dc8a26f686d218b4c93b849da91679a6977ddf73a654a8a12",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/a82a17c713d8c1d63849.json": "efde9131942e4be15ec59fb63e1d0361e89942747677c92e3e94c221bb639276",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/af81136e19482bffcd3f.json": "e12d4f70bce07b57f2514ee62c6f1c1a03615e904fc27c965efd42c2fcf90a8a",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/artifacts.json": "a13f69d40fb299d73fb8eabc589aeb2e665074c8635405ae4f206a87c9e56a67",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/b0da2a5ce5234d16cd4e.json": "f6c85de012c507e3d7dd0fc2a305715f3b2ec922526f474e8b59d59d6d65e7df",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/b340c5c209bcf39931f6.json": "31e3ebf4d265ad81dd5359e97d9303661dcceed41be5a2138e498cd5a8aac2c0",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/b3c165e4ddf3931556d4.json": "429386f5151b32b16077a827562f6fbbc619abdeee66074109d8c25988e74fe1",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/b4d943b85b1a86b38084.json": "7de91f8c4fea36c244b244fbfdf1c2ce1aadce04939adbe5e1fbb027e0131b22",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/b6f0d3d2afd99d97df08.json": "13a7dfe3d868d0ea13ec946d5afee61281ad4af740e404a8b90d50f5a4687261",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/bac6ba3fe035f66bb674.json": "6c55add2237a1fc04184e52f4f3b5fff078bf1ad11525539c4b08a11764544c8",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/bb01992824cacb18b70f.json": "d5c7410c4d83f72206985c7b379b3e61d791fb72f7c933e70d42db3468a85e97",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/c1b40908e6ac590c90cc.json": "63623a303edcce4ef6502af3bc5d83da879a566abc76c2053b9423ee13b92c21",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/c26b66a201ce80fc1da3.json": "caf72d5aad5182d5690dbd658dd6b168fe70f1be4579f8c6ad0e847cd283374d",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/c571676885a0548f9882.json": "7d20fbd219dfe9b48aee040e3ab1591c0aa29d1b15f72f6fa3e8c0f33a28d494",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/c7143979f7cb14076030.json": "5c0f7eae9c4abab74a4c18f1fb6443b53e0f2b8136b0756fc43aa642d897e3ba",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/caadb093a47c860e562c.json": "b5d1e5b3355e151b1661913c23d874b17a4b8dfbabcedd6ed03726a8295cbbc1",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/cf110e34e81c089e5f31.json": "6ec4fc7d337d7d91f3c4be13a214a040242ef134ccba784fcff35fa940d9b581",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/cf67d3a1e2f6838982e1.json": "bbdaf6449f148243e09e4c5b8cf27419bed23b8c9df5992eea217e18e5121a45",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/d37a1bef4f7647706ebf.json": "f8b66c8fc034bb208ea705762d961726cc3e8254e809a411bcdc3a65543fab72",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/d6602f168302c5e21531.json": "caf776841bdce31fd273e96cbf8b13067c9c4c917fcfbd558dae0742ea0c192b",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/da66145547802fc5e6d4.json": "4d9b92783bf5e7084a78d0c70551ec5636774cdde1fb04c18e0084c7fbd88ae5",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/e35b5382e4044dbe531c.json": "f53d515e0215d9584c6ca897edae7cc8ac7bf4e9aa072fcee21a861793e4bc8f",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/e3774fe586f6389d3ca4.json": "659b278364547ea0280ad8283be0a053ca78b0990caeb425b2cfd9dc898dfd4f",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/e4c760005aec76626ae5.json": "f7c482beaf24e7893a202cc9087bdb5e7fee856fd2f5eba72cdfa3d2e7f64fae",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/e5556b48fecd78518728.json": "63ea76160024f4c9bbfdc64f10acb904aa4d0785da6aed0fc734774b50a7d187",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/e92ce474beb2a10c3776.json": "5452503f20edde5e4f5ff2692c987ee515e664e134b3cb971399caebb4e7ebb0",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/e9a978384c886c385c8f.json": "de837988d0b714c21d1428076e61fe127e0dfb3ce242dd1cfd4c65a74efd8fff",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/ea48dbc5b659987c78ef.json": "15d6f799295a6005166fd5c4462b5ba43f41f099ee0f17cf41cde69fd2b5ffab",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/ecb4b67efa0292b4d23f.json": "66beacbc163a0baae13118c2abad495f82efe90ce4e13ce9c3e41687e5297a1c",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/ee603ea38dcea2da9d0d.json": "0650e1f6cd686e5ba60971c27a22a402aabb7c20a9758471f702f003bb9e9ee0",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/ef7da2a29fd13d709c0b.json": "214d882cdbd9021f1b4680302e9210ecb4e520e1f30f5c27e02d1a10b8c568d8",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/environment.json": "b9cfb0c90973684974a62518e4b282fa43db8ecd1610cfe4c5c2c2d1b34ed913",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/f2e20e0271447cc8da4e.json": "f469eb590c2fba47289cfe6462abc06ba8ee2b92e0238dd2c0967cd11cd1d77d",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/f490c93775cc4eb8aa0e.json": "195783b1f31e3bc100beeb300215b2355c27fa085bbaff0d5ffe988821580ccc",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/f767581b994c17ab7b87.json": "719fa545b1a802bb29c40cc2d0947ce661eaac30384d1eccb2eef318cbcd5176",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/f7e87224b1b6d64ccb43.json": "4ed68cdb97ee78ce8b73acad9c817004d226adebd1d55d432c0aeaf51fb5a542",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/fe7e7a2df1a152ff6214.json": "a48e3f485e826d561b1bc0509d84572a35f9e7ab934c7312268d5244ec638c81",
+      "/data/disk1/home/kgliang033/runs/probe_transfer_v1_20261028/run/inference/receipt.json": "2309cfdd84055216b7c0d1a8b88fdaddc429f28419cd4b082400629c196205e3"
+    },
+    "input_hashes_unchanged": true,
+    "script_sha256": "48efc17fbefe87f952e39a15ff8db1b3d5ad261dbf26e627cb66c7d9f37e7d7c",
+    "review_checkout_commit": "a5c3389683a4776262f633865e0df7f80a667781",
+    "experiment_commit": "12669d220f09c9aa82191939ff7e97758a6ad2ab",
+    "limitations": [
+      "All follow-up comparisons are post hoc, not new confirmation or replacement evidence.",
+      "Leave-one-fit sensitivity keeps original class-IQR units; it is not a confidence interval or independent replication.",
+      "Same-operator prediction is a diagnostic of scope, not a substitute for frozen cross-operator primary.",
+      "No hyperparameter was varied or selected. Mean-loss lambda=.1 equals sum-loss alpha=6.4 for original 64 training rows."
+    ]
+  }
+}

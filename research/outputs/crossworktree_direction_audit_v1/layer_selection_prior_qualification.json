@@ -1,0 +1,30 @@
+{
+  "status": "LAYER_SELECTION_FUSION_PRIORS_IDENTIFIED_RELEASE_INCOMPLETE",
+  "date": "2026-11-02",
+  "sources": [
+    {
+      "name": "ALF: Sharpness-Aware Adaptive Layer Fusion for Training-Free Anomaly Detection",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11630338/",
+      "read_scope": "Indexed publisher abstract only; full method/code not reviewed",
+      "finding": "Per-image per-layer reliability weights from anomaly response distribution, built on transductive MuSc; generic adaptive fusion prior.",
+      "boundary": "Transductive test-cohort budget differs from fixed-reference inductive setting; exact estimator not verified."
+    },
+    {
+      "name": "FARAD",
+      "url": "https://github.com/InfoAI-X-Lab/FARAD",
+      "commit": "9fe245edfba3d81e75dd4c0413247312b488f0bc",
+      "read_scope": "Full README, full12-line main.py, tracked-tree inventory and Python-source symbol search; no complete method paper found in README",
+      "finding": "README describes category-specific layer-window selection by pseudo-anomaly evaluation and frequency-aware task routing.",
+      "release_check": {
+        "main_py_sha256": "a3693da2f7dd5e365549c8da5b89182b9797e2589926b39020172f5dc097d2cd",
+        "readme_sha256": "c9aba80b98201518731eaa4098e5592ffec582813470f574fe412f1017719cd8",
+        "main_defined_or_imported": false,
+        "main_calls_present": true,
+        "scope": "Published Python entry calls main without a binding. No model execution; compiled pyc artifacts not reverse engineered. This does not establish whether authors have a separate working version."
+      }
+    }
+  ],
+  "local_evidence": "locality_intervention_v1 already shows remote synthetic context affects early layers; fixed late2 gate failed. It does not establish real-defect depthwise evidence changes. Final-layer1202 feature cache cannot by itself answer that question.",
+  "decision": "Do not propose generic layer selection, synthetic-sensitivity layer selection or adaptive layer fusion as new. Conditional cross-layer transitions would require a separate precise hypothesis and comparison against single-layer/fusion/feature-prediction precedents before encoding. No new experiment frozen or launched.",
+  "goal": "ACTIVE; no method GO"
+}

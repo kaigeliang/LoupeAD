@@ -1,0 +1,279 @@
+\section{Experiments}
+\label{sec:experiments}
+\subsection{Dataset, Metrics, and Verification}
+We use all twelve VisA categories~\cite{visa}. The original cohort is
+candle, capsules, cashew, chewinggum, fryum, and pipe\_fryum; the added
+cohort is macaroni1, macaroni2, and pcb1--4. There are 2,162 official
+test images: 962 normal and 1,200 anomalous. The companion per-category split table records the normal-data partition. The train, validation, calibration,
+and test paths are disjoint; references intentionally reuse the fit
+pool. Encoded-image hashes, decoded content, masks, and earlier
+exposure were checked in the data audit.
+
+
+
+The original six categories were repeatedly used for development.
+Moreover, pcb1 and macaroni1 each include 24 test images previously
+used in a labeled pilot. The added cohort therefore cannot be called
+an independent unseen holdout. Earlier use is recorded rather than
+removed retrospectively. The baseline extension is a broader benchmark
+measurement, not confirmation of a previously selected P3 method.
+
+We report image AUROC/AP, pixel AUROC/AP, and normalized AUPRO up to
+false-positive pixel rates 0.05 and 0.30. PRO weights eight-connected
+anomaly regions equally. Pixel statistics use 65,536 uniform score
+bins, with a bin-doubling sensitivity check; no new class--configuration
+requires additional binning review. These are numerical approximations,
+not exact full-resolution pixel rankings. The old-six audit recomputed
+174 full-test pixel rows with maximum metric difference zero. The added-six closeout also completed 42 exact-oracle subsets, with maximum absolute metric error $4.80\times10^{-5}$. Its 32,436 nested-map/score checks found zero monotonicity violations and image-metric recomputation error was zero.
+
+All averages are equal-class macros. For AnomalyDINO, each seed is first
+averaged across classes, then the three seed values are summarized as
+mean and sample standard deviation ($\mathrm{ddof}=1$). Seeds are
+17, 29, and 43; references are nested across $K=1,2,4,8$. They measure
+reference-selection variability, not three independent datasets. The
+class-level CSVs retain image counts and Wilson intervals for FPR.
+Aggregated FP/FN counts below use actual images, separately from macro
+rates, because normal test counts differ by category.
+
+The added-six run froze 52,258 prediction/calibration records before
+reading test labels for evaluation. It completed 174 class--configuration
+rows; audited reuse supplies another 174. The 29 configurations per
+cohort comprise two templates, one AE, two AC tracks, and 24 AD
+track/shot/seed combinations. The manuscript generator independently checks hashes, macro arithmetic,
+FP/FN counts, and split disjointness. Old prediction-file byte continuity
+remains unknown; current numerical equivalence is verified.
+
+\subsection{Twelve-Category Baseline Results}
+\begin{table*}[t]
+\centering\small
+\caption{Twelve-category ranking and localization results, in percent.
+AD rows average three reference seeds at $K=4$; other rows use the fixed
+configuration. PRO columns denote normalized AUPRO limits. Native
+geometry is declared separately from common448.}
+\label{tab:main}
+\input{generated/main_table}
+\end{table*}
+
+Table~\ref{tab:main} shows a substantial advantage for frozen visual
+retrieval over the classical baselines. ECC increases template image
+AUROC from 64.72 to 70.78 and pixel AP from 6.30 to 12.75. Alignment
+helps, but does not make raw appearance differences sufficiently
+selective. The AE improves image AUROC to 78.22 while pixel AP remains
+8.01, illustrating that reconstruction error can separate some images
+without tightly identifying defect pixels.
+
+Common AnomalyCLIP reaches 82.10 image AUROC and 21.31 pixel AP.
+Four-shot common AnomalyDINO reaches 91.62 and 41.58, respectively.
+This is evidence for stronger performance of the evaluated retrieval
+pipeline under its declared target-reference budget, not an
+architecture-only comparison: the backbone, auxiliary supervision,
+and scoring mechanisms differ. Nor does it establish that text guidance
+is uniformly inferior. On macaroni1, common AC image AUROC is 86.8,
+compared with 84.2 for four-shot AD.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Operating points from normal-only calibration, twelve classes.
+Rates are percent. FP and FN are total image counts, averaged over seeds
+for AD; fractional counts are expectations across these three runs.
+The denominators are 962 normal and 1,200 anomalous images.}
+\label{tab:operating}
+\setlength{\tabcolsep}{3pt}
+\input{generated/operating_table}
+\end{table}
+
+The practical gap is visible in Table~\ref{tab:operating}. The template
+with alignment misses 910 of 1,200 anomalies; the AE misses 774 and
+common AC misses 589. Four-shot common AD reduces the mean missed count
+to 349 but increases mean false-positive count to 76. Native AD reduces
+these to 324 and 62. Its 73.00\% recall and 6.33\% macro FPR improve on
+the common track, while its pixel AP is lower (40.05 versus 41.58).
+Thus, selecting a track by image detection alone would conceal a
+localization tradeoff.
+
+The nominal 5\% calibration level does not imply that measured FPR
+will equal 5\%. Common four-shot AD reaches 7.68\% and native reaches
+6.33\%. A result at a different FPR cannot be read as a recall gain at
+fixed false-alarm cost. We report the operating outcomes as measured,
+without replacing the normal threshold by a favorable test ROC point.
+
+\subsection{Reference Stability and Category Composition}
+\begin{table*}[t]
+\centering\small
+\caption{Twelve-category AnomalyDINO mean $\pm$ sample SD over three
+reference seeds. Values are percent. Other image/pixel metrics and all
+class/seed rows are supplied in the accompanying result CSVs.}
+\label{tab:shots}
+\input{generated/shots_table}
+\end{table*}
+
+Increasing the common-track budget from one to eight references raises
+mean image AUROC from 86.76 to 92.68, pixel AP from 37.94 to 42.95, and
+recall from 59.19 to 73.03. Table~\ref{tab:shots} also shows that FPR is
+not monotone in $K$: it peaks at 7.68\% for four shots. Each bank changes
+both normal and anomaly scores, and each operating threshold is
+recalibrated; additional references are not a direct false-alarm control.
+At two common-track references, recall SD is 5.44 percentage points,
+considerably larger than the corresponding image-AUROC SD of 1.40.
+Operating decisions can therefore be more sensitive to reference choice
+than the headline ranking metric suggests.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Cohort comparison, common geometry; AD uses four shots and
+three-seed means. These groups describe benchmark composition, not
+independent development/confirmation splits.}
+\label{tab:cohort}
+\setlength{\tabcolsep}{3pt}
+\input{generated/cohort_table}
+\end{table}
+
+The extension changes the apparent task difficulty
+(Table~\ref{tab:cohort}). AD image AUROC drops from 95.58 on the old six
+to 87.66 on the added six, and AC from 89.13 to 75.06. AD pixel AP drops
+from 48.59 to 34.56; AC drops from 31.26 to 11.36. The twelve-class macro
+is exactly the equal-weight mean of these two equally sized cohorts.
+It should not be substituted for a claim that a method transfers to
+unseen products without further qualification.
+
+Full per-category tables are supplied with the source. Common AD detects 95.7\% of chewinggum anomalies but 46.0\% of macaroni2 anomalies, both at 12.0\% FPR. PCB1 has 84.1 pixel AP versus 25.2 for pcb4, despite pcb4's higher image AUROC. Image ranking and spatial precision remain distinct within a product family.
+
+\subsection{Part 3: Does Crop Fusion Improve Reliability?}
+The crop study uses the original six classes, three seeds, and four
+conditions: clean, intensity multiplied by 0.7 or 1.3, and translation
+$(12,-8)$ with reflection padding. Transformations and masks follow the
+frozen source-space geometry. There are 72 class/seed/condition cells
+but only 960 distinct test images. Their repeated evaluations must not
+be treated as independent samples. Normalization and thresholds are
+fitted on clean normal images and kept fixed under perturbation.
+
+\begin{table}[t]
+\centering\small
+\caption{Old-six crop development study, macro over seeds and four
+conditions (percent). AD$_P$ is the historical image readout; its map is
+$W$. W-same uses that map with the matched fusion readout.}
+\label{tab:crop}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & Recall & FPR & I-AUC & P-AP & PRO .05\\
+\midrule
+AD$_P$ &79.32&5.97&95.44&48.10&80.50\\
+W-same &80.74&5.73&95.70&48.10&80.50\\
+HiFusion &87.39&9.61&97.04&53.21&84.87\\
+LoFusion &87.67&9.68&97.04&52.84&83.84\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HiFusion increases recall by 8.07 percentage points relative to AD$_P$
+and pixel AP by 5.11 points relative to the whole map. However, its
+FPR rises by 3.64 points (Table~\ref{tab:crop}). Only 25 of 72 cells pass
+the frozen joint acceptance rule. The result is a NO\_GO for the
+proposed reliable improvement, despite better aggregate ranking and
+localization. The low-detail control reaches slightly higher recall
+and nearly identical image AUROC. High-detail crops have descriptive
+localization advantages over low-detail crops, but most of the image
+benefit does not require restoring original high-frequency content.
+The detail-specific causal claim is therefore unsupported.
+
+\paragraph{Boundary response and the localization cost.}
+Post-hoc inspection found that eight of nine stable additional capsule
+false-positive decisions peak in the outer 14 pixels, and seven in a
+reflection strip. Chewinggum peaks instead follow object support,
+rather than the outer canvas band. For twenty stable added false
+positives at seed 17, the top-1\% statistic, not the maximum, dominates
+the readout. Removing the maximum is therefore not a sufficient repair.
+
+
+With boundary-conditioned whole-image takeover, translated capsules
+recall/FPR change from 87.33/16.67 to 83.67/3.33, compared with
+81.67/5.00 for W-same. This is a useful image-level signal. However,
+edge-GT pixel recall falls from 8.14 to 5.39\%, and edge-region any-hit
+from 33.33 to 29.17\%. Capsule anomaly \texttt{062.JPG}, seed 17,
+remains an image true positive while losing all positive pixels on its
+edge GT. Retaining nonzero whole-image evidence does not protect a
+region if the whole detector also misses it.
+
+Translated chewinggum likewise loses edge-pixel recall (82.95 to 76.63\%). A normal-only geometry check establishes coordinate consistency, not defect protection. Subsequent capsule evaluation of five arms completes full pixel AP/AUPRO: all twelve seed/condition cells fail acceptance, with end-to-end pixel AP below the low-detail control.
+
+\paragraph{Unchanged maps can still lose reported defects.}
+The separate EA calibration study provides a sharper distinction. JOINT203 changes image decisions while keeping pixel maps fixed. Relative to EA203 it reduces bright-condition FP from 90 to 72, but adds 149 image-level miss decisions on images containing small defects (58 distinct images) and loses 75 previously reported small-region hits. Counts repeat seeds/conditions. A system that reports regions only after an image alert can therefore lose defect coverage without changing standalone map metrics. This claim depends on that explicit reporting policy; always-output-map systems have a different interpretation.
+
+\paragraph{Stopped alternatives.}
+Earlier qualification attempts remain negative evidence, not omitted
+successful competitors. In particular, DPM completed 18 class/seed
+configurations and 108,000 per-arm updates, but the S0 decision was
+NO\_GO with a failed spectral-constraint audit (eight failures).
+Scalar reconstruction passed. Real-anomaly S1, new-perturbation S2,
+and reserved-normal S3 were not run. Its synthetic qualification
+numbers cannot be compared with the real FP/FN, AUROC, or pixel AP
+reported here. We do not infer twelve-category P3 effectiveness from
+that experiment or from the crop development study.
+
+\subsection{Qualitative Failure Evidence}
+The inherited old-six audit contains twenty distinct, visually reviewed
+FP/FN examples, selected post hoc for class/method coverage and large
+relative operating margins. Six show weak responses to fine surface
+defects, five structural defects below threshold, five responses to
+normal appearance, two large low-contrast surface defects, one
+reconstruction retaining anomalous appearance, and one small defect
+among multiple instances. These are descriptive categories, not causal
+labels or representative prevalence estimates.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{../research/outputs/course_p1p2/figures/failures/failure_page_01.png}
+\caption{Four inherited, visually reviewed old-six cases (C01--C04).
+Columns show input, official GT overlay, map scaled by its normal
+threshold (fixed range [0,2]), operating mask, and template or
+reconstruction. The normal chewinggum outline triggers a template FP;
+two candle defects remain below the image threshold; the capsule AE
+also misses its defect. These selected examples support descriptive
+failure analysis, not error-frequency estimation. Images and GT:
+VisA~\cite{visa}, CC BY 4.0; maps are our measurements.}
+\label{fig:failures}
+\end{figure*}
+
+Figure~\ref{fig:failures} illustrates why an image decision, localization
+map, and thresholded mask must be inspected together. The chewinggum
+example is normal, but its aligned-reference extent differs and leaves
+strong outline residuals. The candle examples include visible GT
+regions without enough residual response to exceed calibration.
+The capsule AE example has a low image residual despite a marked
+defect. The added-six closeout includes twenty further model-reviewed cases. This extends documented visual inspection, but is not independent human acceptance or a representative estimate of failure prevalence.
+
+\input{sections/04b_diagnostics}
+
+\subsection{Cost, Reproducibility, and Remaining Checks}
+\begin{table}[t]
+\centering\scriptsize
+\caption{Inherited old-six RTX A6000 timing, batch one, AD $K=4$ seed17.
+Feat.: encoder/reconstruction GPU ms; Score: scoring GPU kernel ms;
+E2E includes CPU work. Memory is peak allocated MiB, not device usage.
+This is not a new twelve-class timing experiment.}
+\label{tab:cost}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Feat. & Score & E2E & Peak & Bank\\
+\midrule
+AE &6.57&0.00&57.58&9.78&0\\
+AD common &12.49&1.66&66.06&205.77&48.00\\
+AD native &14.08&2.51&142.16&262.52&59.75\\
+AC common &94.50&1.60&136.51&1887.86&0\\
+AC native &142.93&1.71&196.10&2051.59&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The historical timing samples eight test IDs per class/configuration after two warmups, with float32 and TF32 disabled. Each query is decoded afresh; loading and bank construction are separate. Substage GPU timings do not sum to E2E time. Stage-boundary resource snapshots cannot exclude transient contention. The added-six baseline execution cost (2 h 25 min 50 s total) is distinct from isolated latency. Crop views add feature work; no speedup is claimed.
+
+Reproduction artifacts bind data, weights, source, frozen scores, and
+metrics. New-six outputs retain their original source identity; later
+interruption-handling fixes were not deployed into the running job.
+Tables are regenerated from sealed rows.
+
+The added-six isolated efficiency closeout covers 78 class--configuration groups and 624 measured queries; replayed score error is zero. These measurements complement, rather than replace or pool with, the historical old-six timings in Table~\ref{tab:cost}. The first non-isolated timing attempt remains archived and is superseded for this claim. Pixel-oracle, nested-reference, and model visual checks are complete; independent human review remains outstanding. Historical old-six file-byte continuity is still unknown.
+
+No full twelve-category P3 validation or MVTec AD 2 model evaluation is claimed. A separate completed MVTec AD baseline and its shared-resource timing are indexed in the companion evidence ledger; they are not MVTec AD 2 results. Collaborator metadata, demo packaging, and external submission remain separate delivery items. This closeout uses existing artifacts only and starts no new experiments.

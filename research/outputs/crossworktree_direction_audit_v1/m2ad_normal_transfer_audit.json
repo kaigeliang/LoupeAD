@@ -1,0 +1,24 @@
+{
+  "status": "NUMERICAL_AND_VISUAL_REVIEW_PASS_NOT_METHOD_GO",
+  "recomputed_scalar_metrics": 108,
+  "max_abs_error": 3.608224830031759e-16,
+  "affine_recompute": "centered covariance / variance versus least-squares, same frozen foreground mask",
+  "foreground_pixels": 758,
+  "first_audit_failure": {
+    "error": "AssertionError metrics mismatch",
+    "cause": "Equivalent averaging order changed2 pixels exactly near0.1 threshold (758 vs756). Original arithmetic restored for same-input audit; frozen experiment not edited.",
+    "limit": "Foreground support sensitive at exact floating boundary; not a pixel-perfect portable mask guarantee."
+  },
+  "gate_recomputed": true,
+  "panel_sha256": "58c9af2959c59dde2df2a175346bc784a42b0072314dd4d1857ef7f7abc900f5",
+  "additional_primary_prior": {
+    "url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-63-24-6345",
+    "read": "publisher abstract only",
+    "boundary": "2024 photometric-stereo normal/depth/RGB fusion anomaly detection already exists; not independently reproduced."
+  },
+  "visual_review": [
+    "Fixed panel of both held-out specimens and all ten lights viewed; predictions reproduce broad highlight-band changes.",
+    "Residual fine-edge and intensity differences remain; panel not proof of defect preservation.",
+    "I01 prediction equals supplied baseline by construction; excluded from18 scored pairs."
+  ]
+}

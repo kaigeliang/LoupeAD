@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE_FIXED_GATE_STOP",
+  "protocol_sha256": "e4e4f7129909816cf18ee5160affa215dcbb2a643f968b4c9e738b74c0f5f63f",
+  "runner_sha256": "47b068d6cf9b77bf2c5c587d3e8d2ea8559050027c60901df4f1699097ca8bcd",
+  "remote_directory": "/data/disk1/home/kgliang033/runs/reflectance_evidence_20261101/signed_cancellation",
+  "failure": "Repeated SSH Connection closed by 121.12.5.46 port10084. Initial missing directory prevented upload/run; final set-e attempt passed mkdir then failed scp, so model/data evaluation did not start. No live process handle remains.",
+  "local_checks": "AST parse; synthetic identity U=S=0; complete shifted-object window S=0,U>0; missing-object S=U; Jensen S<=U. These verify implementation identities only. Sliding-window maximum for shifted object remains nonzero at a window boundary, so cancellation is not globally guaranteed.",
+  "resources": {
+    "real_data_evaluations": 1,
+    "new_model_forwards": 0,
+    "gpu": 0
+  },
+  "next": "Stop fixed recipe; select a different mechanism without window sweep.",
+  "initial_status": "NOT_RUN_REMOTE_TRANSFER_FAILED",
+  "recovery": "Remote directory checked empty before retry. scp failed again; single-connection bootstrap uploaded exact source and ran once, completed exit0 in18.86s. Prior failure record retained.",
+  "result_sha256": "46dbcecae4980b7b9849e0f6c5c45e4ad4803245c29b924218fb20553f158df5"
+}
