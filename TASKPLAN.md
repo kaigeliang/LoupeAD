@@ -4,7 +4,7 @@
 
 用户最新明确授权按既定方案实现和运行，包含普通增强适配、简单双层与全部正常图；覆盖上一轮仅设计状态。A负责实现、运行、评价与集成，B baseline_audit 在独立目录做协议/源码/结果审核，无用户转交微任务。SPACE/RTC继续USER_STOPPED，不恢复、不合并或修改报告。
 
-- 分支research/local-increment，工作树project/robustness-next-plan，起点0ddbb31；依赖上一方案分支及PR49祖先，不假定dev含有最新研究。
+- 分支research/local-increment，工作树project/robustness-next-plan，起点0ddbb31；依赖上一方案分支及PR49祖先；[draft PR50](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/50)指向dev，未合并，不假定dev含有最新研究。
 - 范围：两类K4/seed0、128历史query含64正常×7条件、40独立clean cal；只用8正常参考来源训练。不是独立确认，不读182余集来调参。
 - 预算：3000新encoder forward / 1800秒GPU流程 / 24GiB；预计1164 forward，4训练臂×2类×600更新。原四旋转与官方对照从完全相同的封存输入重放，fresh mid/deep检查距离与mask一致。
 - 状态VERIFIED_PROXY_GATE_STOP / REAL_QUERY_EVALUATION_NOT_RUN（冻结bf8d9f8，B预审PASS / 独立CPU27项PASS）；[唯一实验入口](research/outputs/local_increment_v1/README.md)，[已授权上一方案](research/outputs/robustness_next_plan_v1/README.md)。A完成实现后冻结，B预审通过才启动；原始GT只在预测与阈值seal后评价。
