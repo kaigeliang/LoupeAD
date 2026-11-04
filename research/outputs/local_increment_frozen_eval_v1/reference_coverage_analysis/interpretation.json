@@ -1,0 +1,322 @@
+{
+  "status": "PASS_A_LOCAL_CACHE_SELF_CHECK",
+  "not_independent_review": true,
+  "checks": 5758,
+  "source_hashes": {
+    "receipt.json": "4e7cf9641b75ac2a9c427e27280ee34f657584302e412261147340142283eff1",
+    "summary.json": "8b1a922ae2270c4b2f928d582090601551e7287c13a2368bc941718990f35629",
+    "token_matches.json": "5df87cd7d092cbc615cef8b9c15e65e70dadeec1783da19a705f0ef8e973fc00",
+    "normal_image_calibration.json": "e4b1104fc763aedb953af8a4f4301c9d8a0c5dab1150756061edbe4821c28b26",
+    "calibration_images.json": "a1f5050db2799ec38d942dc8d02cc537743ecf5ab28ca30ee73b4b9bfed831b6"
+  },
+  "formula": "q95 linear for n20 = 0.95 * sorted[18] + 0.05 * sorted[19]; token normalized delta = (ordinary_distance/ordinary_tau*in_ordinary_top - official_distance/official_tau*in_official_top)/k",
+  "targets": [
+    {
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "clean_image": {
+        "id": "capsules/Data/Images/Normal/303.JPG",
+        "condition": "clean",
+        "class_name": "capsules",
+        "target": true,
+        "official": 0.14672160347302754,
+        "ordinary": 0.05685677528381348,
+        "official_ratio": 0.9583092918950396,
+        "ordinary_ratio": 1.041372480357994,
+        "official_cal_below": 18,
+        "ordinary_cal_below": 19,
+        "score_contraction": 0.3875146804421729,
+        "threshold_contraction": 0.35660527430666183,
+        "log_margin_change": 0.08312423722790648,
+        "log_score_contraction": -0.9480015458942952,
+        "log_threshold_contraction": -1.0311257831222016
+      },
+      "thresholds": {
+        "official": 0.15310464451710382,
+        "ordinary": 0.054597923755645754
+      },
+      "q95_tail": {
+        "official": [
+          {
+            "id": "capsules/Data/Images/Normal/005.JPG",
+            "score": 0.15213111241658528
+          },
+          {
+            "id": "capsules/Data/Images/Normal/001.JPG",
+            "score": 0.1716017544269562
+          }
+        ],
+        "ordinary": [
+          {
+            "id": "capsules/Data/Images/Normal/005.JPG",
+            "score": 0.05370250145594279
+          },
+          {
+            "id": "capsules/Data/Images/Normal/001.JPG",
+            "score": 0.07161094745000203
+          }
+        ]
+      },
+      "cal_contraction_min_median_max": [
+        0.33275805244195056,
+        0.3555030120506433,
+        0.41730894703925575
+      ],
+      "normalized_score_change": 0.08306318846295446,
+      "contributions": [
+        {
+          "token": 71,
+          "ordinary_rank": 15,
+          "normalized_score_change": 0.05113734426566301,
+          "distance_contraction": 0.376523167362862
+        },
+        {
+          "token": 124,
+          "ordinary_rank": 1,
+          "normalized_score_change": 0.0405537420301264,
+          "distance_contraction": 0.4864105616724015
+        },
+        {
+          "token": 229,
+          "ordinary_rank": 13,
+          "normalized_score_change": 0.05148916332522257,
+          "distance_contraction": 0.39559670230769683
+        },
+        {
+          "token": 256,
+          "ordinary_rank": null,
+          "normalized_score_change": -0.059835473266685715,
+          "distance_contraction": 0.26295840294153433
+        },
+        {
+          "token": 257,
+          "ordinary_rank": 12,
+          "normalized_score_change": 0.05176034202110981,
+          "distance_contraction": 0.4279466128795932
+        },
+        {
+          "token": 282,
+          "ordinary_rank": 7,
+          "normalized_score_change": -0.0061345440383563455,
+          "distance_contraction": 0.3247211325337528
+        },
+        {
+          "token": 371,
+          "ordinary_rank": 5,
+          "normalized_score_change": 0.0016095687489610247,
+          "distance_contraction": 0.36501921103682533
+        },
+        {
+          "token": 374,
+          "ordinary_rank": 8,
+          "normalized_score_change": 0.06240108546005189,
+          "distance_contraction": 0.538060916795577
+        },
+        {
+          "token": 422,
+          "ordinary_rank": 6,
+          "normalized_score_change": 0.014282013277427034,
+          "distance_contraction": 0.4532383524299708
+        },
+        {
+          "token": 427,
+          "ordinary_rank": 14,
+          "normalized_score_change": 0.05125735866972046,
+          "distance_contraction": 0.3666972995347796
+        },
+        {
+          "token": 686,
+          "ordinary_rank": 10,
+          "normalized_score_change": -0.010509544634037127,
+          "distance_contraction": 0.29785185812075426
+        },
+        {
+          "token": 728,
+          "ordinary_rank": null,
+          "normalized_score_change": -0.051027814290499005,
+          "distance_contraction": 0.300454604639429
+        },
+        {
+          "token": 810,
+          "ordinary_rank": 3,
+          "normalized_score_change": 0.024840105247451134,
+          "distance_contraction": 0.5216817215368156
+        },
+        {
+          "token": 870,
+          "ordinary_rank": null,
+          "normalized_score_change": -0.05815667950014711,
+          "distance_contraction": 0.268784144089144
+        },
+        {
+          "token": 891,
+          "ordinary_rank": null,
+          "normalized_score_change": -0.054000546320405164,
+          "distance_contraction": 0.2563490573949838
+        },
+        {
+          "token": 903,
+          "ordinary_rank": 9,
+          "normalized_score_change": 0.0014884628214581659,
+          "distance_contraction": 0.36615814417979936
+        },
+        {
+          "token": 951,
+          "ordinary_rank": null,
+          "normalized_score_change": -0.050968561829782176,
+          "distance_contraction": 0.3478275260321587
+        },
+        {
+          "token": 1095,
+          "ordinary_rank": 11,
+          "normalized_score_change": -0.0018030438812308555,
+          "distance_contraction": 0.34465057239250585
+        },
+        {
+          "token": 1116,
+          "ordinary_rank": 2,
+          "normalized_score_change": 0.02734237883592609,
+          "distance_contraction": 0.4740314215985357
+        },
+        {
+          "token": 1282,
+          "ordinary_rank": 4,
+          "normalized_score_change": -0.002662168479019626,
+          "distance_contraction": 0.3436968224201441
+        }
+      ],
+      "ordinary_top2_contribution": 0.06789612086605248,
+      "ordinary_top2_share_of_net_change": 0.8174032579586519,
+      "relative_margin_factor": 1.0866768058762097
+    },
+    {
+      "id": "cashew/Data/Images/Normal/272.JPG",
+      "clean_image": {
+        "id": "cashew/Data/Images/Normal/272.JPG",
+        "condition": "clean",
+        "class_name": "cashew",
+        "target": true,
+        "official": 0.16498036086559295,
+        "ordinary": 0.06627311706542968,
+        "official_ratio": 0.9070487549997384,
+        "ordinary_ratio": 1.0011963533845698,
+        "official_cal_below": 18,
+        "ordinary_cal_below": 19,
+        "score_contraction": 0.40170306767252983,
+        "threshold_contraction": 0.3639288798647749,
+        "log_margin_change": 0.09875471450159384,
+        "log_score_contraction": -0.9120421009208178,
+        "log_threshold_contraction": -1.0107968154224118
+      },
+      "thresholds": {
+        "official": 0.1818869823217392,
+        "ordinary": 0.06619392573833464
+      },
+      "q95_tail": {
+        "official": [
+          {
+            "id": "cashew/Data/Images/Normal/019.JPG",
+            "score": 0.18170497417449952
+          },
+          {
+            "id": "cashew/Data/Images/Normal/017.JPG",
+            "score": 0.1853451371192932
+          }
+        ],
+        "ordinary": [
+          {
+            "id": "cashew/Data/Images/Normal/019.JPG",
+            "score": 0.06577920913696289
+          },
+          {
+            "id": "cashew/Data/Images/Normal/017.JPG",
+            "score": 0.0740735411643982
+          }
+        ]
+      },
+      "cal_contraction_min_median_max": [
+        0.32868409418832045,
+        0.3720135344855864,
+        0.41274867904805196
+      ],
+      "normalized_score_change": 0.09414759838483182,
+      "contributions": [
+        {
+          "token": 393,
+          "ordinary_rank": 8,
+          "normalized_score_change": -0.004685564992965174,
+          "distance_contraction": 0.3456916208651596
+        },
+        {
+          "token": 426,
+          "ordinary_rank": null,
+          "normalized_score_change": -0.07828195086194664,
+          "distance_contraction": 0.2767158743956479
+        },
+        {
+          "token": 529,
+          "ordinary_rank": 7,
+          "normalized_score_change": 0.010575933181476094,
+          "distance_contraction": 0.41042512525573704
+        },
+        {
+          "token": 530,
+          "ordinary_rank": 2,
+          "normalized_score_change": 0.011002236965878386,
+          "distance_contraction": 0.40303502725117
+        },
+        {
+          "token": 531,
+          "ordinary_rank": 10,
+          "normalized_score_change": 0.08196777922041659,
+          "distance_contraction": 0.386539588446611
+        },
+        {
+          "token": 563,
+          "ordinary_rank": 4,
+          "normalized_score_change": 0.01413206086582296,
+          "distance_contraction": 0.42050636671499714
+        },
+        {
+          "token": 564,
+          "ordinary_rank": 6,
+          "normalized_score_change": 0.01141837367732913,
+          "distance_contraction": 0.40976375687260785
+        },
+        {
+          "token": 565,
+          "ordinary_rank": 9,
+          "normalized_score_change": 0.005564039554049538,
+          "distance_contraction": 0.38842293302266234
+        },
+        {
+          "token": 598,
+          "ordinary_rank": 3,
+          "normalized_score_change": 0.017757677305903975,
+          "distance_contraction": 0.4342184825427998
+        },
+        {
+          "token": 599,
+          "ordinary_rank": 5,
+          "normalized_score_change": 0.011586701486321894,
+          "distance_contraction": 0.4098259350855094
+        },
+        {
+          "token": 633,
+          "ordinary_rank": 1,
+          "normalized_score_change": 0.013110311982545064,
+          "distance_contraction": 0.41068348930615445
+        }
+      ],
+      "ordinary_top2_contribution": 0.02411254894842345,
+      "ordinary_top2_share_of_net_change": 0.2561143285871457,
+      "relative_margin_factor": 1.1037955213166668
+    }
+  ],
+  "limits": [
+    "Diagnostic selected test targets only; no fitting or reference selection.",
+    "Unequal reference and calibration pools: not a fair added-shot performance result.",
+    "Preexisting relative local coverage gap plus nonuniform contraction; no exclusive causal attribution.",
+    "Two clean false positives among64 do not establish statistical calibration failure.",
+    "No cal or test patches added to bank; no modified detector scores or FN/FP evaluation."
+  ]
+}
