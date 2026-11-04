@@ -4,7 +4,7 @@
 
 用户明确要求用已冻结模型补做真实检测，不重新训练/调参；保留旧代理STOP。A完成推理、评价、30例AI审图与归档，B baseline_audit完成独立源码和数值复核。状态 **COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。
 
-- 新分支research/local-increment-frozen-eval；冻结7fdd4d5，依赖3109355及draft PR50祖先；不合并dev/main，不改报告/旧冻结证据。[唯一结果入口](research/outputs/local_increment_frozen_eval_v1/README.md)。
+- 新分支research/local-increment-frozen-eval；[draft PR51](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/51)已创建，冻结7fdd4d5，依赖3109355及draft PR50祖先；不合并dev/main，不改报告/旧冻结证据。[唯一结果入口](research/outputs/local_increment_frozen_eval_v1/README.md)。
 - 两类K4/seed0，128历史query含全部64正常×7条件，40clean cal；8旧checkpoint SHA不变，13预设臂全报，主protected_max/次protected_top不重选。不是独立确认，没有扩到182余集。
 - 真实六扰动FP/FN：protected_max36/82、official11/95、ordinary_max36/64、raw_two_layer17/87；主候选未达少漏检且不增加误报。protected_top24/54对ordinary_top22/54，同样无保护机制额外优势。
 - 主候选对official救回37/新增24FN，31救回有GT格支持、6非GT（其中2背景边缘）；新增33FP/消除8FP。全部正常数值评价，141唯一变化案例生成图册；实际AI审图30例含13正常与所有8含clean非GT，不冒称全图目视审查。
