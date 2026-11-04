@@ -1,0 +1,58 @@
+{
+  "status": "PRE_REVIEW_PASS",
+  "task": "AB-010 local increment protection",
+  "reviewer": "B independent AI reviewer",
+  "base": "0ddbb31de9ecf2e9b8ccb37a0b0f4f4f2195608d",
+  "files": {
+    "scripts/local_increment/core.py": "cfbe9443df37ba7dfe3af8fad1cd2006c8ff620d6f924174eb4f5b4b803383a8",
+    "scripts/local_increment/run.py": "9084c5133caa8c85e66a9ae10ab4815cca34b204fb129506bbfe054d8cf85343",
+    "scripts/local_increment/evaluate.py": "9d5e59fb2ade249e3e5a31708e2b14eb0b87f45eb53b090e041765bfe5fe893a",
+    "scripts/research/acquisition_state.py": "0c337945f5b79113462c2b791cbb305884a3ff3fe02f67b821723a9a5d89291a",
+    "research/outputs/local_increment_v1/README.md": "4fbb5d8092458973d66a6c605bc04307801d33ff6d38fb67ccca493f3a09770b",
+    "research/outputs/local_increment_v1/protocol.json": "c48fe41de1664623d1a62f226384cd77629de1da46324da94d5f74745cbf5086",
+    "research/outputs/local_increment_v1/raw_control.json": "f266e22ee5857db84313efa025a39aeae9a7730c4cb227041038411608e29367"
+  },
+  "protocol_semantics_sha256_excluding_status": "bf423f7491056661d9308f6a495590faff1217465a1bb6be843c0b360bfd5dd2",
+  "allowed_freeze_changes": [
+    "protocol.status DRAFT_PRE_REVIEW -> FROZEN",
+    "create contract tying these final source bytes and frozen protocol/raw_control",
+    "execution path/status bookkeeping without numerical changes"
+  ],
+  "core_checks": {
+    "status": "PASS",
+    "checks": 27,
+    "max_absolute_error": 1.8563217407674415e-08,
+    "core_sha256": "cfbe9443df37ba7dfe3af8fad1cd2006c8ff620d6f924174eb4f5b4b803383a8",
+    "scope": "synthetic CPU math/gradient/geometry only; no production training, data, encoder or GT",
+    "production_import": "core only for independent expected-value comparisons; final result auditor will not import producer"
+  },
+  "checks": [
+    "g unit normalization; identity/first gradient; all losses channel-sum units",
+    "teacher target stop-gradient; paired same transform and exact non-square grid inverse",
+    "K3 source exclusion including all rotations; same sample RNG plan across four arms",
+    "13 fixed arms; protected_max primary; strong controls and both readouts",
+    "rawdual clean168 and historical2threshold exact gates",
+    "fresh cal parity2e-5; observed PCA masks exact; original maps parity2e-5",
+    "all936 identities/roles/classes unique exact; all map+feature hashes before reused GT",
+    "cal20 q95/max20 recompute; unchanged old thresholds; no cal/test fitting",
+    "source/contract/seal/weights/ledger binding;1164forwards/4800updates and1800s/24GiB cap",
+    "GT-unassessable separated from nonGT; allnormalFP/whole-source bootstrap/GT losses",
+    "fixed last checkpoint plus proxy-only prequery collapse gate"
+  ],
+  "resolved_findings": [
+    "pre-GT identity and hash-chain hardening",
+    "shuffled zero direction rejection",
+    "raw_deep persisted for independent mask replay",
+    "source-qualified forward ledger and exact final count",
+    "empty transformed GT classification"
+  ],
+  "remaining_limitations": [
+    "CPU synthetic checks do not verify CUDA or real assets; production parity gates must pass",
+    "not global novelty evidence; synthetic local changes may preserve normal artifacts",
+    "K4 same-source proxy holdout and128 historically exposed sources are development only",
+    "tail optimization uses256random+ROI tokens and256reference/source; inference complete bank",
+    "posthoc GT grid overlap is not causal physical defect attribution",
+    "training lineage audited from source/plan/logs/endpoint; no independent optimizer replay"
+  ],
+  "scope": "Read-only source/protocol review plus27synthetic CPU tests; no encoder/GPU/new GT/test performance run. A may freeze and run within existing user authorization; this is technical preflight, not scientific success."
+}

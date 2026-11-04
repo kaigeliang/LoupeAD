@@ -1,14 +1,15 @@
 # 当前状态与待办
 
-## 当前：历史复核完成，局部增量保护的有界验证计划（未运行）
+## 当前：AB-010 局部增量保护小规模实现与验证
 
-用户2026-11-04明确放弃SPACE并转向其他方向。SPACE/RTC路线标为USER_STOPPED；取消此前拟议的统一RGB SPACE对照及EfficientAD机制补测，不启动续训/推理，不删除权重、缓存、负结果或历史回执。PR49作为已完成证据保留，不自动合并或清理分支。
+用户最新明确授权按既定方案实现和运行，包含普通增强适配、简单双层与全部正常图；覆盖上一轮仅设计状态。A负责实现、运行、评价与集成，B baseline_audit 在独立目录做协议/源码/结果审核，无用户转交微任务。SPACE/RTC继续USER_STOPPED，不恢复、不合并或修改报告。
 
-A已用AB-008封存official逐图CSV重新核对896条判断（0新模型/训练/原图或GT解码）。轻度gamma明暗无新增错误；±12°、sigma1模糊及组合共9次新增FP、8次新增FN，涉及8正常/5异常源。clean FP/FN1/19；clean正确的63正常/45异常中，8/5个来源至少受一种条件损害。仅两类K4/seed0历史开发数据，不能外推全部类别或真实重拍。
-
-当前问题入口：[AnomalyDINO基线诊断](research/outputs/acquisition_state_v1/baseline_diagnosis.md)及[已有缓存归因](research/outputs/acquisition_state_v1/cache_attribution/README.md)。新方向应先区分原有漏检、有效域扰动新增错误与合成边界影响；不自动重启旧max/取消mask/删边界/状态选择方案，不把旧读出问题重命名为新方法。本轮已核对热点/共享解释/梯度/合成头/状态选择的旧失败；“局部增量保护”已有草案但未实现，不能重命名为全新方向。下一步建议及完整停止条件见[历史复核后的鲁棒性计划](research/outputs/robustness_next_plan_v1/README.md)。
-
-A已直接完成历史复核与方案、自检，状态HISTORY_REVIEW_COMPLETE / PLAN_ONLY；0模型/训练/GPU/新性能计算，未派B。新分支research/robustness-next-plan起于35407c5，依赖PR49及祖先；只维护本轮计划和导航，旧设计/结果保持。计划先冻结正常来源代理资格，再做表示×读出完整交叉对照；通过才做来源互斥/其他seed验证。训练超参数、资产/成本预检尚未完成，不是可直接启动的执行协议，没有新实验排队，不自动恢复SPACE或其他STOP路线。
+- 分支research/local-increment，工作树project/robustness-next-plan，起点0ddbb31；依赖上一方案分支及PR49祖先，不假定dev含有最新研究。
+- 范围：两类K4/seed0、128历史query含64正常×7条件、40独立clean cal；只用8正常参考来源训练。不是独立确认，不读182余集来调参。
+- 预算：3000新encoder forward / 1800秒GPU流程 / 24GiB；预计1164 forward，4训练臂×2类×600更新。原四旋转与官方对照从完全相同的封存输入重放，fresh mid/deep检查距离与mask一致。
+- 状态IMPLEMENTING / PROTOCOL_PRE_REVIEW；[唯一实验入口](research/outputs/local_increment_v1/README.md)，[已授权上一方案](research/outputs/robustness_next_plan_v1/README.md)。A完成实现后冻结，B预审通过才启动；原始GT只在预测与阈值seal后评价。
+- 主要候选protected_max，protected_top固定次要结果；同表示×读出交叉，normal-only适配、synthetic分类、shuffled增量、官方、rawmax、rawdual与四旋转强对照完整保留。
+- 人工运行授权COVERED_BY_LATEST_USER_INSTRUCTION，无待重复确认；旧冻结材料保持。下一步为CPU资格、B预审、固定小试与独立复核，失败停止该配方，不扫参。
 
 ## SPACE对AnomalyDINO的鲁棒性资格复核（历史完成，后续补测已取消）
 
