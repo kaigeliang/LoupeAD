@@ -1,0 +1,168 @@
+{
+  "version": "crop-fusion-course-v1",
+  "status": "DESIGN_FROZEN_IMPLEMENTATION_AND_EXECUTION_NOT_RUN",
+  "authorization": "User selected crop fusion and authorized protocol alignment/inventory only. No training, inference, score replay, benchmark or evaluation authorized this turn.",
+  "entrypoint": "docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议",
+  "selection_manifest_sha256": "6cb8aebb1f469a2ed2b96b56e8e9395b7ece0e52027707afcc41dc754808c8d2",
+  "latest_assignment_sha256": "266206a8b2cc68842a11b4268faca8aa827e9a0f00dd6ff1861b9657be0db994",
+  "official_source_commit": "b9d1c2648e3a5247437d4d953d907a8f3d994457",
+  "official_source_files_sha256": {
+    "run_anomalydino.py": "315384476f12ec8fa1889f3643a78f9f3feaca1992431dcde5f94e65af6c73f3",
+    "src/detection.py": "760fcc7cf0a272f25a9cb9ce34a7f68cb351d1578fa9af2790f450e3574ac3cd",
+    "src/backbones.py": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540",
+    "src/utils.py": "8762ee1e6333f07720766381c064e0235440001e9b1889bd8d399984948b729b",
+    "src/post_eval.py": "5ded024a6178a01815e4b37dfd812968fc605e0813546cfd00c41a63c840f7dd"
+  },
+  "dinov2_source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "weight_expected_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "weight_live_hash_checked_this_turn": true,
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "shots": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "conditions": [
+    "clean"
+  ],
+  "normal_budget": {
+    "reference_sources_per_class_configuration": "K",
+    "calibration_sources_per_class": 20,
+    "extra_fit_sources": 0,
+    "training_updates": 0,
+    "calibration_only": "numpy.quantile(scores,0.95,method=linear); NG iff score>threshold; no fit/normalization/bank/crop selection",
+    "quantile_formula_20": "0.95*x_sorted[18]+0.05*x_sorted[19]",
+    "no_pixel_threshold_fit_from_demo_cal": true
+  },
+  "official_control": {
+    "name": "AD_official",
+    "backbone": "dinov2_vits14",
+    "resolution": "short edge448, torchvision PIL BICUBIC antialias, crop bottom/right to multiple14",
+    "decoder": "cv2.imread COLOR then BGR2RGB as pinned official detection.py",
+    "preprocess": "agnostic",
+    "reference_rotations": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "mask_ref_images": false,
+    "query_mask": "pinned official raw-feature PCA threshold10/adaptive mask/legacy morphology; no mask fixes",
+    "pca_rng": "reset numpy RNG to0 immediately before each official PCA call in all methods; explicit reproducibility wrapper, no mask-rule changes",
+    "distance": "FAISS IndexFlatL2, normalized float32 features, k=1, squaredL2/2",
+    "faiss_on_cpu": true,
+    "image_score": "official mean_top1p of zero-filled masked native patch vector, denominator ALL patch positions",
+    "pixel_map": "official dists2map to original image HxW, bilinear resize then scipy Gaussian sigma4",
+    "no_max_or_zscore_fusion": true,
+    "only_wrappers": "manifest/calibration exclusion, pinned RNG/dependencies, feature-cache injection/export; detector source not edited"
+  },
+  "crop_recipe": {
+    "name": "CropFusion_K",
+    "old_HiFusion_equivalent": false,
+    "changes_from_old": [
+      "no50-fit IQR scaling",
+      "no max(z_top,z_max) readout",
+      "official native bicubic geometry per view instead of square448 bilinear",
+      "new reference identities/calibration/seed protocol"
+    ],
+    "boxes": "cw=round(4*w/7),ch=round(4*h/7); (0,0),(w-cw,0),(0,h-ch),(w-cw,h-ch); Python ties-to-even",
+    "reference_order": "crop original first, then official rotate each crop8 angles, then official prepare_image; pool4 crops of sameK sources in separate local bank",
+    "query_order": "original whole plus4 original crops; query crops unrotated; official prepare_image per view",
+    "local_mask": "no crop-specific PCA; apply nearest-projected whole official keep on assembled pre-smoothing local map",
+    "raw_maps": "W_raw=cv2.resize(masked native whole distances,original w,h,INTER_LINEAR); each crop distance grid resized to its original crop box using INTER_LINEAR; overlapping local maps average by coverage count; official resize convention includes its patch-multiple trimming behavior",
+    "fused_map": "Gaussian_sigma4(0.5*W_raw+0.5*H_raw) in original source-pixel coordinates",
+    "image_score": "mean largest max(1,floor(0.01*H*W)) fused-map pixels; no per-image normalization",
+    "no_hole_rule": "fixed4corner geometry must cover all original pixels; fail geometry check on zero coverage rather than invent fallback",
+    "low_detail_control": "original RGB downsample via official PIL bicubic to the whole pre-trim short-edge448 resized HxW, then PIL bicubic back to original HxW; derive same4 boxes; same reference transformations/bank sizes/fusion/readout; do not degrade whole branch"
+  },
+  "template": {
+    "name": "Template",
+    "reference_sources": "sameK IDs, no rotations or additional training",
+    "geometry": "official whole resize+multiple14 crop before RGB residual; if reference/query tensor geometries differ, resize reference RGB to query geometry using bilinear, record this",
+    "selection": "minimum mean absolute RGB residual acrossK references, noECC",
+    "map": "mean absolute RGB residual in[0,1], resize original HxW then Gaussian sigma4",
+    "image_score": "top1percent full-resolution map mean"
+  },
+  "matrix": {
+    "main_methods": [
+      "Template",
+      "AD_official",
+      "CropFusion_K"
+    ],
+    "main_class_configurations": 216,
+    "ablation_K": 4,
+    "ablation_methods": [
+      "W_map_top1",
+      "HiCrop_only",
+      "LoFusion_K"
+    ],
+    "ablation_class_configurations": 54,
+    "main_and_ablation_class_configurations": 270,
+    "test_score_rows": 43200,
+    "calibration_score_rows": 5400,
+    "W_map_top1": "AD_official pixel map unchanged; use same full-map top1 readout as fusion; attribution control only, not official baseline",
+    "HiCrop_only": "same assembled H as main; no new encoding or neighbor search",
+    "LoFusion_K": "additional low-detail crop encoding/matching only, reuse W"
+  },
+  "planned_unique_encoder_views_without_reuse": {
+    "whole_query": 1080,
+    "whole_reference_rotations": 1152,
+    "high_crop_query": 4320,
+    "high_crop_reference_rotations": 4608,
+    "main_total": 11160,
+    "low_crop_query_K4": 4320,
+    "low_crop_reference_rotations_K4": 2304,
+    "with_ablation_total": 17784,
+    "not_included": "technical parity and end-to-end efficiency witnesses; count repeated passes separately; encoder view means one image tensor, not batched API call"
+  },
+  "metrics": {
+    "image_primary": "perclass AUROC, perseed six-class equalmacro, mean and sampleSD(ddof1) over seeds; no pooled12-seed or micro primary",
+    "pixel_primary": "all original-resolution test pixels incl all-zero normal GT, perclass AUROC then equalmacro and seed mean/sampleSD",
+    "secondary": [
+      "PixelAP",
+      "AUPRO@0.30",
+      "fixed-clean-q95 FP/FN, recall, FPR",
+      "paired rescued/lost images with GT-supported versus background/noGT peaks"
+    ],
+    "pixel_evaluator": "common evaluator all methods; exact/rank computation if feasible, otherwise declared fixed65536-bin approximation with131072 sensitivity and exact fixed subset; no per-test minmax",
+    "claim_gates": "Report tradeoffs and failures; no requirement all cells improve for course completion; no selecting winning arm after test"
+  },
+  "efficiency": {
+    "matrix": "6classes x3main methods x K4 x seed0, batch1, sameGPU and CPU threads, one active method bank at a time",
+    "queries": "same20cal perclass used for timing only without modifying outputs/settings",
+    "warmups_per_class_method": 25,
+    "measured_per_class_method": 20,
+    "measured_passes": 360,
+    "warmup_passes": 450,
+    "encoder_view_count": 1620,
+    "latency": "decode/preprocess+all query encoder views+mask+CPU FAISS search+fusion+heatmap, CUDA synchronize; model loading/bank build excluded and reported separately",
+    "memory": "peak allocated and reserved with resident selected bank/model, not simultaneous union of all seed banks; report CPU bank bytes too",
+    "cache": "no query feature cache for E2E timing; cached scoring latency never presented as E2E"
+  },
+  "technical_gates_before_future_run": [
+    "verify original RGB/weights/source SHA and selection disjointness",
+    "implement crop geometry, no-hole test, official W numerical parity and overlay coordinates using normal/synthetic inputs",
+    "AD official control independent invocation: first2cal perclass,K1 andK4,seed0; compare cached implementation scores/maps and keep with pinned official functions; noGT",
+    "freeze executable/source/dependencies/cache inventory and exact resource/time cap before any test scoring",
+    "seal predictions and q95 before loading test GT; retain everyclass/seed; no fallback method search"
+  ],
+  "execution_permitted_now": false,
+  "weight_live_path": "kliang-server:/data/disk1/home/kgliang033/projects/aiaa3201/weights/dinov2_vits14_pretrain.pth"
+}

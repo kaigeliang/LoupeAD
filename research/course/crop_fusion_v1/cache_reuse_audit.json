@@ -1,0 +1,107 @@
+{
+  "status": "READ_ONLY_METADATA_AUDIT_NO_FEATURE_REPLAY",
+  "observed_date": "2026-11-04",
+  "historical_whole_identity_overlap": {
+    "candle": {
+      "required_whole_views": 412,
+      "historically_expected_overlap": 221,
+      "new_cal_in_old_query": 2,
+      "new_ref_in_old_rotated_sources": 2,
+      "status": "IDENTITY_CANDIDATE_ONLY_NOT_AVAILABLE_FEATURE_PROOF"
+    },
+    "capsules": {
+      "required_whole_views": 372,
+      "historically_expected_overlap": 196,
+      "new_cal_in_old_query": 3,
+      "new_ref_in_old_rotated_sources": 4,
+      "status": "IDENTITY_CANDIDATE_ONLY_NOT_AVAILABLE_FEATURE_PROOF"
+    },
+    "cashew": {
+      "required_whole_views": 362,
+      "historically_expected_overlap": 167,
+      "new_cal_in_old_query": 3,
+      "new_ref_in_old_rotated_sources": 1,
+      "status": "IDENTITY_CANDIDATE_ONLY_NOT_AVAILABLE_FEATURE_PROOF"
+    },
+    "chewinggum": {
+      "required_whole_views": 362,
+      "historically_expected_overlap": 159,
+      "new_cal_in_old_query": 4,
+      "new_ref_in_old_rotated_sources": 0,
+      "status": "IDENTITY_CANDIDATE_ONLY_NOT_AVAILABLE_FEATURE_PROOF"
+    },
+    "fryum": {
+      "required_whole_views": 362,
+      "historically_expected_overlap": 171,
+      "new_cal_in_old_query": 5,
+      "new_ref_in_old_rotated_sources": 1,
+      "status": "IDENTITY_CANDIDATE_ONLY_NOT_AVAILABLE_FEATURE_PROOF"
+    },
+    "pipe_fryum": {
+      "required_whole_views": 362,
+      "historically_expected_overlap": 177,
+      "new_cal_in_old_query": 12,
+      "new_ref_in_old_rotated_sources": 1,
+      "status": "IDENTITY_CANDIDATE_ONLY_NOT_AVAILABLE_FEATURE_PROOF"
+    }
+  },
+  "historical_overlap_total": 1091,
+  "required_whole_views": 2232,
+  "accepted_feature_views_this_turn": 0,
+  "accepted_prediction_rows_this_turn": 0,
+  "live_inventory": [
+    {
+      "host": "kliang-server",
+      "root": "/data/disk1/home/kgliang033/projects/aiaa3201/runs/course_p1p2_v1/features/native_ad448",
+      "json_files": 2696,
+      "npz_files": 0,
+      "other_extensions_observed": [],
+      "decision": "metadata only; no reusable encoder tensors available in this checked directory"
+    },
+    {
+      "host": "kliang-server",
+      "root": "/data/disk1/home/kgliang033/projects/aiaa3201/runs/course_p1p2_v1/features/common448",
+      "npz_files": 3,
+      "decision": "square bilinear geometry incompatible with new native whole/crop inputs"
+    },
+    {
+      "host": "TAI",
+      "root": "/mnt/data/kaigeliang/p3_native_crop6_v1_20261023",
+      "exists": true,
+      "decision": "historical maps/score evidence; old square geometry, references and fit invalid for new primary scores"
+    },
+    {
+      "host": "kliang-server",
+      "root": "/data/disk1/home/kgliang033/runs/local_increment_frozen_eval_v1_20261104/attempt01/features",
+      "npz_files": 936,
+      "decision": "two-class mixed original/adapted feature container; only clean raw matching input fields eligible after numerical/source qualification; zero accepted this turn"
+    }
+  ],
+  "reusable_without_detector_evaluation": [
+    "official split CSV and source implementation",
+    "original RGB and masks after payload hash verification",
+    "pinned pretrained weights after SHA verification",
+    "historical charts/failure examples with explicit old-protocol labels"
+  ],
+  "conditional_features": {
+    "source": "recent two-class native raw features / any recovered old native tensors",
+    "rule": "exact decoded RGB and normalized encoder input bytes, image ID, weights/backbone layer/code, view box, resize/rotation/grid/dtype and tensor hash match; recompute reference-dependent distances and scores",
+    "not_accepted_yet": "existence/metadata/seed number alone insufficient; no full tensor/input parity checked this turn"
+  },
+  "cannot_reuse_as_new_predictions": [
+    "old seed17/29/43 banks, nearest-neighbor distances and heatmaps",
+    "old50fit scales/zscores and50/100normal thresholds",
+    "old square448 crop features/maps",
+    "ordinary/adapted features",
+    "recent K4seed0 scores without exact same manifest; same numericseed alone insufficient",
+    "old GT resized448 for new original-resolution primary pixel evaluation",
+    "old timing as new native5view E2E result"
+  ],
+  "execution_rule": "Zero accepted caches deducted from conservative17784 production-view bound; qualify exact feature hits before reducing it; absence in checked directory is not proof no copy exists elsewhere.",
+  "verified_pretrained_weight": {
+    "host": "kliang-server",
+    "path": "/data/disk1/home/kgliang033/projects/aiaa3201/weights/dinov2_vits14_pretrain.pth",
+    "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "check": "live sha256sum matches historical pin; no model loaded"
+  }
+}

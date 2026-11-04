@@ -1,13 +1,15 @@
 # 当前状态与待办
 
-## 当前：最新版课程要求与Part3主线梳理（已完成）
+## 当前：Part3裁块融合新版协议对齐（设计完成，未运行）
 
-用户要求按最新任务书梳理已完成/缺口、从已有实验选一个Part3，明确不跑新实验。A直接完成资料自检，未派B，不称新增独立审核。
+用户已选定裁块融合，要求明确官方对照、正常预算、缓存复用和最小补跑，明确“先别跑”。A直接完成标准库元数据整理、官方源码阅读和SSH只读目录核查，自检，不称独立B审核。
 
-- 状态COMPLETE_DOCUMENT_AUDIT；[唯一审计与选题入口](docs/COURSE_REQUIREMENTS.md#当前符合性判断2026-11-04-只读证据复核)。推荐现有全图＋局部裁块融合，围绕小缺陷定位收益、Hi/Lo消融和正常误报代价；保留旧NO_GO，不宣称鲁棒性已解决。
-- 新版主缺口：0/1/2参考矩阵、20cal身份、未改动官方对照、裁块额外50fit预算、同条件成本、五例、Demo、真实成员与public交付。旧AD_P含改动读出，不能冒称官方；当前GitHub实查PRIVATE。现有8页正文＋1页参考草稿不等于最终提交。
-- 分支docs/course-requirements-audit，基于research/local-contraction@5d902caf8a8a5903155eac44b474f070338be8fd，依赖draft PR52及祖先；不假定dev包含最新结果。只改本文件、docs/COURSE_REQUIREMENTS.md和结果索引，不改report/旧冻结证据。
-- 本轮0新训练/推理/实验评分/GPU；只读PDF、保存指标/协议/源码及仓库可见性。下一步是新版缺项协议与交付准备；未授权自动补跑、发布或合并。A自检覆盖文档diff、来源链接和保护范围，任务分支push沿既有授权。
+- 唯一说明入口：[课程要求中的新版执行协议](docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议)；机器计划/名单/缓存核查在research/course/crop_fusion_v1。状态DESIGN_FROZEN_IMPLEMENTATION_AND_EXECUTION_NOT_RUN，execution_permitted_now=false。
+- 官方commit b9d1c26，参考规则核实为排除前20cal后的排序列表[seed*K:(seed+1)*K]，不沿用旧random/nested抽样。六类K1/2/4/8×seed0/1/2共用名单；144唯一参考、120cal、960test（360正常）固定，旧test暴露保留。
+- 新主表每配置K参考＋20纯q95校准、0额外fit/训练；CropFusion_K使用原始cosine距离等权融合、官方native视图，去旧50fit/zscore/max。明确是旧方向的新配方，不能沿用旧HiFusion成绩；AD_official保持官方读出，W_map_top1是另列归因对照。
+- 最小clean主表216配置；K4三seed消融54配置；成本18组。无缓存命中时生产17,784 encoder视图，成本另1,620，正式资格/参考bank构建另计；不是运行授权，不排队或加载模型。
+- 缓存身份潜在交集1,091全图视图，但当前服务器旧native只有2,696元数据JSON、0NPZ；近期两类936NPZ仅候选。当前接受复用的特征/预测均为0，旧裁块square几何和旧reference热图不得重标。
+- 沿docs/course-requirements-audit，基于ba982a83ab5269f348a1ee29a133998940304e0a（依赖未合并PR52及祖先）；只改课程协议入口、机器计划、当前状态及索引。0新训练/推理/检索评分/指标重算/测速/GPU，未改report/旧冻结证据或发布状态。文档及JSON交叉检查由A完成；任务分支push沿既有授权。
 
 ## AB-011 正常参考局部收缩校正小试（已完成）
 
