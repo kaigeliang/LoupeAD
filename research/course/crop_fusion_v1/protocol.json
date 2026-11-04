@@ -1,6 +1,6 @@
 {
   "version": "crop-fusion-course-v1",
-  "status": "DESIGN_FROZEN_IMPLEMENTATION_AND_EXECUTION_NOT_RUN",
+  "status": "PARTIAL_PROTOCOL_SIX_CLASS_SUBSET_ONLY_FULL_PROJECT_ALIGNMENT_PENDING",
   "authorization": "User selected crop fusion and authorized protocol alignment/inventory only. No training, inference, score replay, benchmark or evaluation authorized this turn.",
   "entrypoint": "docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议",
   "selection_manifest_sha256": "6cb8aebb1f469a2ed2b96b56e8e9395b7ece0e52027707afcc41dc754808c8d2",
@@ -119,7 +119,8 @@
     "calibration_score_rows": 5400,
     "W_map_top1": "AD_official pixel map unchanged; use same full-map top1 readout as fusion; attribution control only, not official baseline",
     "HiCrop_only": "same assembled H as main; no new encoding or neighbor search",
-    "LoFusion_K": "additional low-detail crop encoding/matching only, reuse W"
+    "LoFusion_K": "additional low-detail crop encoding/matching only, reuse W",
+    "scope": "original six VisA subset only; full project matrix pending"
   },
   "planned_unique_encoder_views_without_reuse": {
     "whole_query": 1080,
@@ -130,7 +131,8 @@
     "low_crop_query_K4": 4320,
     "low_crop_reference_rotations_K4": 2304,
     "with_ablation_total": 17784,
-    "not_included": "technical parity and end-to-end efficiency witnesses; count repeated passes separately; encoder view means one image tensor, not batched API call"
+    "not_included": "technical parity and end-to-end efficiency witnesses; count repeated passes separately; encoder view means one image tensor, not batched API call",
+    "scope": "original six VisA subset only; not full two-dataset budget"
   },
   "metrics": {
     "image_primary": "perclass AUROC, perseed six-class equalmacro, mean and sampleSD(ddof1) over seeds; no pooled12-seed or micro primary",
@@ -164,5 +166,20 @@
     "seal predictions and q95 before loading test GT; retain everyclass/seed; no fallback method search"
   ],
   "execution_permitted_now": false,
-  "weight_live_path": "kliang-server:/data/disk1/home/kgliang033/projects/aiaa3201/weights/dinov2_vits14_pretrain.pth"
+  "weight_live_path": "kliang-server:/data/disk1/home/kgliang033/projects/aiaa3201/weights/dinov2_vits14_pretrain.pth",
+  "project_scope": {
+    "visa": {
+      "classes": 12,
+      "baseline": "research/outputs/course_p1p2_visa12_v1/README.md"
+    },
+    "mvtec_ad": {
+      "classes": 15,
+      "baseline": "research/outputs/course_p1p2_mvtec_ad_v1/README.md"
+    },
+    "mvtec_ad_2": "preparation only, excluded from completed two-benchmark claim",
+    "current_selection_manifest": "VisA original six only; not full project manifest",
+    "full_scope_alignment": "pending dataset-specific selections, official agnostic masks, payload/cache inventory and budget",
+    "six_class_matrix_is_not_project_total": true,
+    "intended_macro_reporting": "VisA12 and MVTec15 separately; original six VisA is course subset, no pooled27 main result"
+  }
 }

@@ -1,10 +1,11 @@
 # 当前状态与待办
 
-## 当前：Part3裁块融合新版协议对齐（设计完成，未运行）
+## 当前：Part3裁块融合协议范围纠正（双数据集对齐待补全，未运行）
 
 用户已选定裁块融合，要求明确官方对照、正常预算、缓存复用和最小补跑，明确“先别跑”。A直接完成标准库元数据整理、官方源码阅读和SSH只读目录核查，自检，不称独立B审核。
 
-- 唯一说明入口：[课程要求中的新版执行协议](docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议)；机器计划/名单/缓存核查在research/course/crop_fusion_v1。状态DESIGN_FROZEN_IMPLEMENTATION_AND_EXECUTION_NOT_RUN，execution_permitted_now=false。
+- 用户纠正：项目是VisA十二类＋经典MVTec AD十五类，两个P1/P2基线已完成。上一轮误将课程六类最低范围当全项目；下述名单/216＋54/编码预算均仅覆盖原六类，不能作为完整执行计划。MVTec AD2正式评价未完成。下一步补齐两数据集名单、官方mask规则、缓存和预算，仍禁止跑实验。
+- 唯一说明入口：[课程要求中的新版执行协议](docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议)；机器计划/名单/缓存核查在research/course/crop_fusion_v1。状态PARTIAL_PROTOCOL_SIX_CLASS_SUBSET_ONLY_FULL_PROJECT_ALIGNMENT_PENDING，execution_permitted_now=false。
 - 官方commit b9d1c26，参考规则核实为排除前20cal后的排序列表[seed*K:(seed+1)*K]，不沿用旧random/nested抽样。六类K1/2/4/8×seed0/1/2共用名单；144唯一参考、120cal、960test（360正常）固定，旧test暴露保留。
 - 新主表每配置K参考＋20纯q95校准、0额外fit/训练；CropFusion_K使用原始cosine距离等权融合、官方native视图，去旧50fit/zscore/max。明确是旧方向的新配方，不能沿用旧HiFusion成绩；AD_official保持官方读出，W_map_top1是另列归因对照。
 - 最小clean主表216配置；K4三seed消融54配置；成本18组。无缓存命中时生产17,784 encoder视图，成本另1,620，正式资格/参考bank构建另计；不是运行授权，不排队或加载模型。
