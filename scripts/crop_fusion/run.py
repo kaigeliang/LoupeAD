@@ -80,18 +80,24 @@ class Run:
     def verify_sources(self):
         official=ORIGINAL/'third_party/AnomalyDINO'
         for p,h in self.p['official_source_files_sha256'].items():assert sha(official/p)==h,p
-        for p,expected in [('AnomalyDINO',self.p['official_source_commit']),('dinov2',self.p['dinov2_source_commit'])]:
-            got=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ORIGINAL/'third_party'/p,text=True).strip()
-            assert got==expected,(p,got)
-            # Also reject modified tracked official source, not just a matching HEAD.
-            assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ORIGINAL/'third_party'/p,text=True).strip(),p
+        snapshots=read(ROOT/'research/course/source_snapshots.json')
+        tree_receipt={}
+        for repo,expected in [('AnomalyDINO',self.p['official_source_commit']),('dinov2',self.p['dinov2_source_commit'])]:
+            pin=snapshots[repo];assert pin['commit']==expected
+            source=ORIGINAL/'third_party'/repo
+            actual={p:sha(source/p) for p in pin['files']}
+            assert actual==pin['files'],repo
+            # Server stores vendored trees without .git; never resolve an enclosing repository HEAD.
+            python_files={str(p.relative_to(source)) for p in source.rglob('*.py')}
+            assert python_files.issubset(set(pin['files'])),(repo,'unexpected Python source')
+            tree_receipt[repo]=dict(pinned_commit=expected,files=actual,verification='all pinned file bytes; vendored tree without git metadata')
         assert sha(ORIGINAL/'weights/dinov2_vits14_pretrain.pth')==self.p['weight_expected_sha256']
         env={n:importlib.metadata.version(n) for n in ['torch','torchvision','numpy','Pillow','scipy','scikit-learn','faiss-cpu']}
         try:env['opencv-python']=importlib.metadata.version('opencv-python')
         except importlib.metadata.PackageNotFoundError:env['opencv-python']='NOT_INSTALLED_AS_THIS_DISTRIBUTION'
         return dict(protocol_sha256=sha(PARENT/'protocol.json'),manifest_sha256=sha(PARENT/'selection_manifest.json'),contract_sha256=sha(CONTRACT),
                     files={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'scripts/crop_fusion').glob('*.py'))},
-                    official_files=self.p['official_source_files_sha256'],dino_commit=self.p['dinov2_source_commit'],weight=self.p['weight_expected_sha256'],environment=env,
+                    official_files=self.p['official_source_files_sha256'],source_trees=tree_receipt,dino_commit=self.p['dinov2_source_commit'],weight=self.p['weight_expected_sha256'],environment=env,
                     cv2=cv2.__version__,gpu=torch.cuda.get_device_name(0),resource_snapshot=subprocess.check_output(['nvidia-smi'],text=True),scope='shared, not isolated latency')
 
     def check(self):
