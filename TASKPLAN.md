@@ -1,12 +1,20 @@
 # 当前状态与待办
 
-## 当前：SPACE对AnomalyDINO的鲁棒性资格复核（缓存分析完成）
+## 当前：停止SPACE路线，回到AnomalyDINO鲁棒性问题审查
+
+用户2026-11-04明确放弃SPACE并转向其他方向。SPACE/RTC路线标为USER_STOPPED；取消此前拟议的统一RGB SPACE对照及EfficientAD机制补测，不启动续训/推理，不删除权重、缓存、负结果或历史回执。PR49作为已完成证据保留，不自动合并或清理分支。
+
+A已用AB-008封存official逐图CSV重新核对896条判断（0新模型/训练/原图或GT解码）。轻度gamma明暗无新增错误；±12°、sigma1模糊及组合共9次新增FP、8次新增FN，涉及8正常/5异常源。clean FP/FN1/19；clean正确的63正常/45异常中，8/5个来源至少受一种条件损害。仅两类K4/seed0历史开发数据，不能外推全部类别或真实重拍。
+
+当前问题入口：[AnomalyDINO基线诊断](research/outputs/acquisition_state_v1/baseline_diagnosis.md)及[已有缓存归因](research/outputs/acquisition_state_v1/cache_attribution/README.md)。新方向应先区分原有漏检、有效域扰动新增错误与合成边界影响；不自动重启旧max/取消mask/删边界/状态选择方案，不把旧读出问题重命名为新方法。当前没有新候选或新实验排队。
+
+## SPACE对AnomalyDINO的鲁棒性资格复核（历史完成，后续补测已取消）
 
 用户明确优先AnomalyDINO，机制基础模型随后再补。A已直接完成已封存结果的896对源×条件核对，0新模型/训练/GPU/原图或GT解码；未派B、未称新独立审核。[唯一入口](research/outputs/space_rtc_v1/README.md#anomalydino基线鲁棒性复核后续cpu分析)，沿research/space-rtc与draft PR49。
 
 现有协议下SPACE clean FP/FN24/27对AnomalyDINO1/19；六扰动215/121对11/95；各自clean新增FP/FN85/11对9/8。两者clean均正确的39正常+30异常来源上，SPACE79FP/4FN对AnomalyDINO3FP/8FN，仍为误报/漏检取舍，没有整体鲁棒优势证据。
 
-状态COMPLETE_A_CACHE_AUDIT / STRICT_MATCHED_INPUT_COMPARISON_NOT_RUN。原始来源/参考/cal一致，但DINO448保比例float扰动与SPACE256方形uint8扰动不同，不能称严格相同拍摄条件排名。后续应先共同RGB生成扰动、再各用原预处理比较；当前未重训、未追加GPU推理、未重启RTC。原AB-009负结果及完成回执不改判；本轮只维护补充证据与任务分支，不合并或改报告。
+状态COMPLETE_A_CACHE_AUDIT / STRICT_MATCHED_INPUT_COMPARISON_NOT_RUN。原始来源/参考/cal一致，但DINO448保比例float扰动与SPACE256方形uint8扰动不同，不能称严格相同拍摄条件排名。当时拟先共同RGB生成扰动、再各用原预处理比较；用户随后放弃SPACE，现已取消该补测，保持未重训、未追加GPU推理、未重启RTC。原AB-009负结果及完成回执不改判；本轮只维护补充证据与任务分支，不合并或改报告。
 
 ## SPACE论文重实现与RTC四臂小试（AB-009，完成、固定配方停止）
 
@@ -23,7 +31,7 @@
 | 交付 / 决定 | [唯一结果、逐图证据和复现入口](research/outputs/space_rtc_v1/README.md)。A技术验收完成，科学NO_GO；停止此配方，不扫参/扩大实验/改报告，既有授权覆盖任务push |
 
 
-## 当前：SPACE正文审查与改进设计（完成，未运行）
+## SPACE正文审查与改进设计（历史记录，路线已停止）
 
 用户要求先研究SPACE及可改进点。A已核arXiv v1方法、评分、实施说明与附录伪代码；[唯一结果入口](research/outputs/space_review_v1/README.md)。SPACE本身用max，不套用AnomalyDINO top15失效。提出正常拍摄变化下的师生残差传输一致性，门控单独消融，必须击败同增强普通蒸馏；r0=0时二者等价，正常稳定不保证缺陷保护。
 

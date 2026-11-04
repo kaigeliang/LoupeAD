@@ -2,6 +2,8 @@
 
 2026-11-04，AB-009。**COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。SPACE论文重实现、四臂短程小试及独立数值审计完成；RTC未达到减少误报且不增加漏检的目标，58/144门失败。SPACE论文标准性能尚未复现。A实现执行与AI审图，B独立审查关键实现、协议和数值。
 
+**后续决策：USER_STOPPED。** 用户2026-11-04明确放弃SPACE路线；取消下文此前拟议的统一RGB基线对照、EfficientAD机制补测及SPACE续训。已有实现、实验、负结果和回执原样保留；下文NOT_RUN方案仅为历史记录，不是执行队列。当前回到[AnomalyDINO鲁棒性诊断](../acquisition_state_v1/baseline_diagnosis.md)。
+
 ## AnomalyDINO基线鲁棒性复核（后续CPU分析）
 
 用户明确先对比AnomalyDINO，EfficientAD/无SPACE改动的机制对照随后考虑。本次A直接对齐两轮已封存预测，0模型/训练/原图或GT解码；不是新实验，也未委派新的B审查。上一轮四臂都含SPACE，确实未回答“SPACE比课程基线是否更鲁棒”，应先补这一层资格判断。以下是既有两套输入协议的**同来源描述性审计**，不是严格相同扰动输入的性能排名。
