@@ -1,6 +1,17 @@
 # 当前状态与待办
 
-## 当前：303/272正常参考覆盖与校准缓存定位
+## 当前：AB-011 正常参考局部收缩校正小试
+
+用户授权针对局部正常外观与校准不匹配设计改进并小规模验证，禁止测试调参。A实现/执行，B baseline_audit 独立预审及结果复核（独立目录/tmp/cv-local-contraction-b-review）。
+
+- 分支research/local-contraction，基于8549103（未合并PR51），工作树project/robustness-next-plan；不改旧冻结输出/报告，不合并dev/main。
+- 只用原K4正常参考拟合跨来源适配前后距离收缩；各源自身及全部旋转排除。ordinary权重不动；20cal仅各臂原q95，不拟合局部规则或进bank；128历史query含全部64正常×7，不能称独立确认。
+- 主候选local_contraction；ordinary、official、raw_two_layer，及local_density、shuffle_contraction机制对照全部预报；全局缩放作等价自检，不选次要臂救主结论。
+- 预算：0新encoder/训练，仅缓存特征计算；最多1800秒共享GPU检索/6GiB，原2类K4/seed0，不扩数据。冻结公式后执行一次，不根据test扫参。状态PREPARING，结果入口research/outputs/local_contraction_v1/README.md。
+- 成功门：六扰动相对ordinary移除至少1FP、无新FP、无新FN，保留全部41既有救回；clean无新FP/FN。另报相对官方及简单双层、来源worst与GT支持。技术通过不等于科学通过，失败即停此固定配方。
+- 人工授权COVERED_BY_LATEST_USER_INSTRUCTION；运行前A技术验收/B预审，普通任务push已授权。
+
+## 303/272正常参考覆盖与校准缓存定位（已完成）
 
 用户明确要求只用已有缓存区分参考覆盖不足与适配后校准问题，不跑新实验、不拿测试图调参。A直接进行CPU数值/视觉诊断，自检不称独立B审核；沿research/local-increment-frozen-eval / draft PR51。
 
