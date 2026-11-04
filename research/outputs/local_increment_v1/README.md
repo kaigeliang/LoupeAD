@@ -1,6 +1,35 @@
 # 局部增量保护：受控小规模验证（AB-010）
 
-状态PREPARING。用户已明确授权按[历史复核方案](../robustness_next_plan_v1/README.md)实现并运行，正常图完整评价；旧[方法草案](../defect_increment_design_v1/README.md)保持原字节。A实现/运行/评价，B独立预审及结果审计。尚未运行的步骤不视为通过，SPACE/RTC保持停止。
+状态TRAINING_COMPLETE / PROXY_GATE_FAILED / REAL_QUERY_EVALUATION_NOT_RUN，冻结bf8d9f8；[B预审](pre_review.json)及[独立CPU27项检查](independent_core_check.json)通过。用户已明确授权按[历史复核方案](../robustness_next_plan_v1/README.md)实现并运行，计划包含全部正常图；旧[方法草案](../defect_increment_design_v1/README.md)保持原字节。A实现/运行，B独立预审及结果审计；SPACE/RTC保持停止。
+
+## 本轮实际结果：在预定代理门停止
+
+完成8个checkpoint（4训练臂×2类）、4800次优化更新、396次encoder图像forward；GPU生产流程230.91秒，训练seal记录226.70秒。全部训练/代理来源为8张K4正常参考；另4张正常cal只做编码器资格。64正常+64异常query尚未运行，rawdual及官方等真实测试比较也未执行。不能把已有官方FP/FN与本轮代理指标拼成性能比较表。
+
+| 类别 / 代理验证集 | 普通增强增量能量保留率 | 增量保护保留率 | 普通增强相对重构误差 | 增量保护误差 |
+|---|---:|---:|---:|---:|
+| capsules / 新随机数复制、细线 | 98.13% | 70.61% | 0.56269 | 0.34982 |
+| cashew / 新随机数复制、细线 | 78.05% | 63.52% | 0.52941 | 0.36062 |
+| capsules / 未训练平滑局部亮度编辑 | 52.35% | **46.42%** | 0.37310 | **0.39525** |
+| cashew / 未训练平滑局部亮度编辑 | 53.55% | 54.63% | 0.32990 | 0.32843 |
+
+这里保留率是**能量比**，即扰动后编辑增量平方范数除原始clean编辑增量平方范数，不是召回率，也不是范数比。误差相对原clean增量能量归一化，越低越好；能量越高不自动意味着方向更正确。
+
+唯一触发主候选停止的组为capsules/heldout：正常配对误差0.37037→0.10083，同时编辑增量能量比0.46424低于预设0.5。程序保存`PROXY_COLLAPSE_STOP`并在任何新query前退出，未调参、改阈值或绕过门槛。cashew/heldout未触发。
+
+可支持的解释：目标在训练同类编辑的新随机数验证上降低了增量重构误差，但这个改善没有稳定迁移到另一种编辑。**平滑局部亮度本身可能是正常变化，绝非真实缺陷真值；因此该门失败不能证明真实缺陷漏检增加，也不能证明整个方法家族无效。** 保留这一预先冻结的停止决定，不将它事后改名为真实检测负结果。目前没有“减少真实漏检且不增加正常误报”的新证据。
+
+完整[代理指标](execution/attempt01/proxy_metrics.json)、[训练历史与checkpoint哈希](execution/attempt01/training.json)、[训练停止seal](execution/attempt01/training_seal.json)、[原失败日志](execution/run.log)、[原失败回执](execution/failure.json)和[流程状态](execution/pipeline_status.json)均保留。GPU已释放；完整136代理特征与8checkpoint保留在远端隔离目录，未删除或重写。
+
+停止路径在原producer写`array_manifest.json`之前发生，故原training seal逐项绑定了训练/代理指标/代理名单及间接绑定checkpoint，但**没有逐个绑定proxy NPZ字节**。独立审计已核其起止哈希稳定和数值一致，不伪造原时点seal。实际测试分数、阈值、GT评价和变化图均NOT_RUN；不以未运行记零错误。
+
+## 独立核验与结论边界
+
+B独立CPU审计[PASS](audit/receipt.json)：11663项检查、141782610个数值、418输入末尾重hash，耗时150.72秒；未import生产算法，用NumPy/erf重建适配器和SciPy FP64距离，重算136四元组、288条per-proxy指标、24组汇总及唯一停止条件。代理算术最大差1.30e−7，原bank与clean teacher缓存逐值一致。0新encoder/GPU/query/GT，不声称独立训练重放。原4cal编码器parity只核producer记录，没有再次编码。
+
+[独立原特征对照](audit/identity_proxy_diagnostics.json)显示，未适配DINO在平滑编辑上的扰动后/clean增量能量比为capsules1.12595、cashew1.00785。适配后能量明显降低；但这不等于异常检出率降低，也不能把0.464能量比说成响应消失——对应合并RMS幅度比约0.681。相比普通适配，protected在capsules未见编辑的能量、方向保留和误差均更弱，cashew略好；保留这种异质性。[完整独立解释](audit/interpretation.json)。
+
+[审计脚本](../../../scripts/local_increment/audit.py)本轮仅执行`--audit-proxy-stop`分支，完整检测审计分支未运行。机器[关闭回执](closeout.json)将真实FP/FN置null而不是0。[12文件传输校验](transfer_receipt.json)远端/本地SHA一致；[资源及清理](gpu_after_and_cleanup.txt)确认模型GPU已释放，仅原常驻274MiB进程保留；本轮一次性CPU预检临时目录已移除。未生成测试图册，未修改旧实验或报告。
 
 ## 固定问题与数据
 
@@ -50,4 +79,4 @@ CPU先核恒等恢复/首步梯度、NN距离及两侧梯度、停止梯度、�
 
 运行环境沿原远端Python。隔离目录包含protocol.json、raw_control.json、contract.json与source/{core,run,evaluate,acquisition_state}.py；contract绑定源码和协议sha。执行run.py --root目录，成功SEALED_PRE_GT后才能执行evaluate.py --root目录。评价前重新验证所有936来源×条件、cal门槛、源码、训练seal/checkpoint、数组、旧GT receipt/hash；不重新拟合。原权重/缓存/协议/结果/报告不覆盖。
 
-运行状态、审核回执和最终结果将集中补入本入口；本文件当前不是运行完成或科学通过证据。
+此固定配方在代理门结束，真实测试步骤仍NOT_RUN；不会因实现了评价脚本就称已经完成真实FP/FN对照。该步骤若未来执行必须作为明确的新诊断阶段保留当前停止记录，不能静默跳过门槛或把此次结果改判成功。

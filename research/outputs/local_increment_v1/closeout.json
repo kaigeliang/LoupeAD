@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_PROXY_GATE_STOP",
+  "scientific_scope": "fixed recipe did not pass prespecified proxy qualification; no real detection efficacy conclusion",
+  "freeze_commit": "bf8d9f8035a95f1ca3ff4c3f9b94471467de1265",
+  "trained_checkpoints": 8,
+  "optimizer_updates": 4800,
+  "encoder_image_forwards": 396,
+  "training_normal_sources": 8,
+  "calibration_normal_sources_used_for_parity_only": 4,
+  "real_query_sources_evaluated": 0,
+  "planned_normal_query_sources": 64,
+  "planned_anomaly_query_sources": 64,
+  "real_FP": null,
+  "real_FN": null,
+  "baseline_rawdual_real_query_comparison": "NOT_RUN",
+  "stop_triggers": [
+    {
+      "class_name": "capsules",
+      "split": "heldout",
+      "normal_error_before": 0.3703688937384868,
+      "normal_error_after": 0.10082851819242933,
+      "edit_energy_ratio": 0.4642447640430381,
+      "minimum": 0.5
+    }
+  ],
+  "hyperparameter_retries": 0,
+  "GPU_pipeline_seconds": 230.91426873207092,
+  "evidence_limit": "Stopped path did not create producer per-blob proxy array_manifest; independent start/end hashes do not retroactively seal training inputs."
+}

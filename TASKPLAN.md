@@ -7,9 +7,9 @@
 - 分支research/local-increment，工作树project/robustness-next-plan，起点0ddbb31；依赖上一方案分支及PR49祖先，不假定dev含有最新研究。
 - 范围：两类K4/seed0、128历史query含64正常×7条件、40独立clean cal；只用8正常参考来源训练。不是独立确认，不读182余集来调参。
 - 预算：3000新encoder forward / 1800秒GPU流程 / 24GiB；预计1164 forward，4训练臂×2类×600更新。原四旋转与官方对照从完全相同的封存输入重放，fresh mid/deep检查距离与mask一致。
-- 状态IMPLEMENTING / PROTOCOL_PRE_REVIEW；[唯一实验入口](research/outputs/local_increment_v1/README.md)，[已授权上一方案](research/outputs/robustness_next_plan_v1/README.md)。A完成实现后冻结，B预审通过才启动；原始GT只在预测与阈值seal后评价。
+- 状态VERIFIED_PROXY_GATE_STOP / REAL_QUERY_EVALUATION_NOT_RUN（冻结bf8d9f8，B预审PASS / 独立CPU27项PASS）；[唯一实验入口](research/outputs/local_increment_v1/README.md)，[已授权上一方案](research/outputs/robustness_next_plan_v1/README.md)。A完成实现后冻结，B预审通过才启动；原始GT只在预测与阈值seal后评价。
 - 主要候选protected_max，protected_top固定次要结果；同表示×读出交叉，normal-only适配、synthetic分类、shuffled增量、官方、rawmax、rawdual与四旋转强对照完整保留。
-- 人工运行授权COVERED_BY_LATEST_USER_INSTRUCTION，无待重复确认；旧冻结材料保持。下一步为CPU资格、B预审、固定小试与独立复核，失败停止该配方，不扫参。
+- 人工运行授权COVERED_BY_LATEST_USER_INSTRUCTION，无待重复确认；旧冻结材料保持。实际完成396 forward、8checkpoint/4800更新，capsules heldout代理能量比0.46424触发预设0.5门，在query前停止；真实64正常+64异常测试、rawdual等检测对照NOT_RUN。B独立11663项/141782610数值审计PASS（0新模型/GPU/query/GT）；已确认唯一触发capsules heldout。代理改善不稳定跨编辑迁移，真实检出效果未知；归档固定失败，不扫参或自动绕门。
 
 ## SPACE对AnomalyDINO的鲁棒性资格复核（历史完成，后续补测已取消）
 

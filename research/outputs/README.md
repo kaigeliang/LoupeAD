@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [局部增量保护受控小试](local_increment_v1/README.md)：AB-010完成8checkpoint/4800更新、396 forward；capsules未训练平滑编辑能量保留46.42%低于预设50%，训练后在query前停止。普通增强同组52.35%；真实正常/异常图FP/FN及官方/双层检测对照NOT_RUN，不将代理门失败冒称实际检出退步。
+
 - [历史复核后的鲁棒性下一步](robustness_next_plan_v1/README.md)：HISTORY_REVIEW_COMPLETE / PLAN_ONLY；已做热点/组合/梯度/合成头与SPACE的负结果保持。建议检验旧草案中未运行的局部增量保护，用表示×读出交叉对照排除普通适配和聚合收益；零新实验、未建立原创性或方法有效性。
 
 - [SPACE论文重实现与残差一致性小试](space_rtc_v1/README.md)：AB-009 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；用户已终止SPACE路线，后续补测取消、原证据保留。六扰动RTC FP/FN161/141，对SPACE215/121、同增强163/122、同门控KD241/81；少误报却增漏检，58/144门失败。B独立92044项核验通过，全部正常图与非GT救回保留；K4/10k短试，标准SPACE性能尚未复现。 后续AnomalyDINO缓存对照完成：SPACE新增FP/FN85/11对9/8；共同clean成功集79/4对3/8，未建立整体鲁棒优势；448保比例float与256方形uint8扰动不同，严格同输入比较尚未运行。
