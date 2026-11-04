@@ -13,3 +13,5 @@
 A实现执行；B独立只读预审/结果复核，不修改A工作树。任务分支push不等于合并，报告保持不变。结果及实际成本待回执填写。
 
 执行中发现并保留两次技术停止：attempt01为无.git的vendored目录误读外层commit，在模型前停止；attempt02在第4张正常cal、0test时因局部CPU检索约60秒/图主动停止。执行修订 `execution_amendment.json` 仅把Hi/Lo全库精确L2转GPU FP32（TF32禁用），whole官方CPU FAISS保持；使用四类firstcal的32crop逐格CPU/GPU及8张组装图/分数误差2e-5门，全部通过才进test。321已有正常视图特征只读续用、未封存分数/阈值不复用。此前2725已完成前向加1可能在途中前向保守计入原8000上限，原7200秒墙钟继续计时（含编码暂停），不重置预算。此混合后端不能支持方法速度提升主张。
+
+用户随后要求让已启动实验自行运行，停止聊天中的持续监控。单次 `scripts/crop_fusion/finish_run.py` 等待封存，依次调用冻结attempt03源码的评价器和图册生成器；不启动新实验、不重试失败、不重置原deadline。运行目录为 `kliang-server:/data/disk1/home/kgliang033/runs/crop_fusion_pilot_v1_20261104/attempt03`。完成后看 `postprocess_receipt.json`；自动计算完成仍待A/B结果验收。

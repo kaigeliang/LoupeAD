@@ -6,7 +6,7 @@
 - A实现/运行/集成，B对关键实现和结果做独立复核。分支research/crop-fusion-pilot基于5118466（docs/course-requirements-audit，依赖未合并PR52及祖先）；不假设dev含这些依赖、不合并、不改报告。
 - 资格：27类first2cal、K1/K4 seed0，直接未改官方runner双路径，keep完全相同，距离/分数/图最大误差2e-5。MVTec2090候选逐视图核payload/解码/输入，结合source/deps与normal fresh检查；不通过缓存则明确拒用。
 - 小试：candle/pcb1/capsule/carpet，K4seed0，全部251正常＋每类排序前32异常（128），80cal，六臂；异常子集有类型顺序偏差，不作完整benchmark。上限8000编码视图/7200秒/24GiB GPU/64GiB RAM/60GiB新磁盘，6CPU线程，0训练。通过资格后运行，不扩27类test。
-- 实现已完成，A六项CPU回归、B独立45项CPU及关键源码预审PASS。attempt01在模型前因vendored源码git路径门停止（0forward），2d7f31c改为209源码文件hash并在新attempt02执行；27类108资格pairs全部零差异PASS，2376forward。缓存资格完成2008/2090准入、grid82拒用，28fresh正常probe零差异；attempt02在第4张正常cal、0test时因CPU局部库检索约60秒/图主动停止。新执行修订仅Hi/Lo精确检索改GPU，官方CPU不动，32正常crop全库CPU/GPU门后才能test；321已编码特征按SHA续用、预算carry2726上界且墙钟不重置。7项合成回归及B修订预审PASS；attempt03四类32crop GPU/CPU门PASS（maxdist1.282e-6、map8.400e-7），0额外编码，当前固定小试运行中。预期复用123旧缓存、累计7565前向上界，严守原时限。人工授权COVERED_BY_LATEST_USER_INSTRUCTION；新协议正常预算、readout控制、no-test-tuning保持。
+- 实现已完成，A六项CPU回归、B独立45项CPU及关键源码预审PASS。attempt01在模型前因vendored源码git路径门停止（0forward），2d7f31c改为209源码文件hash并在新attempt02执行；27类108资格pairs全部零差异PASS，2376forward。缓存资格完成2008/2090准入、grid82拒用，28fresh正常probe零差异；attempt02在第4张正常cal、0test时因CPU局部库检索约60秒/图主动停止。新执行修订仅Hi/Lo精确检索改GPU，官方CPU不动，32正常crop全库CPU/GPU门后才能test；321已编码特征按SHA续用、预算carry2726上界且墙钟不重置。7项合成回归及B修订预审PASS；attempt03四类32crop GPU/CPU门PASS（maxdist1.282e-6、map8.400e-7），0额外编码，当前固定小试后台运行（attempt03，PID1753701）；按用户最新要求不持续轮询。单次finish_run后台衔接封存后评价/审图页生成，仍受原deadline限制；结果完成后状态为AWAITING_INDEPENDENT_REVIEW，不冒称已验收。预期复用123旧缓存、累计7565前向上界，严守原时限。人工授权COVERED_BY_LATEST_USER_INSTRUCTION；新协议正常预算、readout控制、no-test-tuning保持。
 
 ## AB-011 正常参考局部收缩校正小试（已完成）
 
