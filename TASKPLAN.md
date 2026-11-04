@@ -4,7 +4,7 @@
 
 用户授权针对局部正常外观与校准不匹配设计改进并小规模验证，禁止测试调参。A实现/执行，B baseline_audit 独立预审及结果复核（独立目录/tmp/cv-local-contraction-b-review）。
 
-- 分支research/local-contraction，基于8549103（未合并PR51），工作树project/robustness-next-plan；不改旧冻结输出/报告，不合并dev/main。
+- 分支research/local-contraction，[draft PR52](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/52)指向dev，基于8549103（依赖未合并PR51），工作树project/robustness-next-plan；不改旧冻结输出/报告，不合并dev/main。
 - 只用原K4正常参考拟合跨来源适配前后距离收缩；各源自身及全部旋转排除。ordinary权重不动；20cal仅各臂原q95，不拟合局部规则或进bank；128历史query含全部64正常×7，不能称独立确认。
 - 主候选local_contraction；ordinary、official、raw_two_layer，及local_density、shuffle_contraction机制对照全部预报；全局缩放作等价自检，不选次要臂救主结论。
 - 预算：0新encoder/训练，仅缓存特征计算；最多1800秒共享GPU检索/6GiB，原2类K4/seed0，不扩数据。冻结公式后执行一次，不根据test扫参。状态COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE，冻结源码9dd41ee / contract6c35397c；CPU8行为门通过、B预审PASS。结果入口research/outputs/local_contraction_v1/README.md。

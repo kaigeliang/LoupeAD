@@ -59,3 +59,5 @@ AB-011，COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。用户授权小规模验证，
 入口`source/preflight.py`只CPU合成行为检查；`source/run.py --root <新运行根>`生产及封存；`source/evaluate.py --root <新运行根>`只在seal后评价。新运行根须含本协议、合同及scripts/local_contraction三份源码。冻结源码9dd41ee，CPU8行为门通过，B预审PASS（contract6c35397c）。单次运行与评价均退出0。[成本回执](execution/attempt01/costs.json)：205.67秒，峰值GPU allocated932286464字节（889.10MiB），1952输入末尾重hash；936原ordinary地图重放最大误差1.37e-6。GPU已释放，共享测时不是部署推理延迟；编码/训练增量均0。[B独立审计PASS](audit/receipt.json)：299551项/40726276数值，3807输入末尾hash不变；全936记录、6552分数、14阈值、6272评价行、189组、36配对与1322变化重算一致。固定384参考跨源距离与758 query全库NN抽查通过，抽样无近tie；不是所有token全库最优性均独立穷举。CPU149.68秒，0 GPU/encoder/训练/新GT。技术PASS不改变四项科学门失败。
 
 大数组/原缓存仅远端保留：`kliang-server:/data/disk1/home/kgliang033/runs/local_contraction_v1_20261104`；本地归档协议、源码、seal、逐图分数/指标、审计及示意图，不提交checkpoint/特征/拟合数组。生产源码合同保持，视觉补图只读已完成结果，原视觉脚本亦在远端保留。运行前预审修正了GT不可评估分类，正式生产只执行一次，无失败重试/结果后换参。
+
+收尾核验：只合并了本轮重复preflight副本；原冻结证据、失败结果和大缓存保留。源码/文档`git diff --check`通过，两个原始nvidia-smi日志自带行尾空白，为保留原始字节单列排除，不称全文件零告警。任务交付状态与PR见TASKPLAN；未合并dev/main或修改报告。
