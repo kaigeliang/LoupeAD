@@ -95,7 +95,7 @@ Part2 AnomalyDINO的数值来自我们运行官方实现得到的旧协议复现
 
 ## 裁块融合新版执行协议
 
-**完整范围已补齐：VisA十二类＋经典MVTec AD十五类。状态为DESIGN_FROZEN / IMPLEMENTATION_AND_EXECUTION_NOT_RUN。** 用户本轮只授权补齐协议、正常预算、缓存核查与补跑清单；0模型加载/forward/训练/检索评分/指标重算/测速/GPU任务。A完成标准库元数据检查与远端只读文件哈希核查，自检不称独立B审核。
+**完整范围为VisA十二类＋经典MVTec AD十五类。以下为5118466提交冻结的完整设计，机器文件保留当时的未运行状态。** 随后用户已授权“资格通过后小规模验证，不直接全量”；当前执行与授权看[TASKPLAN](../TASKPLAN.md)，本轮实现、资格、后端执行修订及结果集中在[四类小试入口](../research/outputs/crop_fusion_pilot_v1/README.md)。设计阶段仅做元数据和文件hash，自检；后续B独立审核与真实运行另按小试回执记录，不混淆两个阶段。
 
 新版机器入口：[完整协议v2](../research/course/crop_fusion_v2/protocol.json)、[两个数据集完整名单及预期原文件哈希](../research/course/crop_fusion_v2/selection_manifest.json)、[缓存盘点及文件哈希回执](../research/course/crop_fusion_v2/cache_reuse_audit.json)。原v1六类计划保持字节不变，作为被本版替代的子集方案；不覆盖旧实验或报告。
 
@@ -171,7 +171,7 @@ MVTec所需2,090个候选NPZ共3,288,385,100字节，**全部现读SHA匹配各�
 - **必须重算：** 两数据集旧reference配置与新版没有完全相同的集合，旧bank、NN距离、地图、分数、q95不可填新版主表。合法query/reference特征可复用，仍须按新IDs组bank和重新检索。旧min距离不能还原对新reference的距离。
 - **不兼容：** 旧square448/bilinear裁块特征、50fit尺度/zscore/max读出、旧阈值、旧448GT用于新原尺寸指标、旧效率作为新5视图端到端速度。
 
-完整feature key绑定dataset、source字节/解码/encoder输入、box/angle/resize/裁边、权重/实现/层/精度、grid、张量hash；seed不是encoder特征本身的key。bank/检索另绑定完整reference身份。**执行准入特征数及可直接沿用预测数目前均为0**；已有2,090候选通过完整性核查，后续通过输入资格后逐个减去encoder量，不在此轮运行模型来验证。
+完整feature key绑定dataset、source字节/解码/encoder输入、box/angle/resize/裁边、权重/实现/层/精度、grid、张量hash；seed不是encoder特征本身的key。bank/检索另绑定完整reference身份。**在本设计冻结时，执行准入特征数及可直接沿用预测数均为0**；已有2,090候选通过完整性核查，后续通过输入资格后逐个减去encoder量，不在此轮运行模型来验证。
 
 ### 5. 最小完整补跑清单（全部NOT_RUN）
 
@@ -209,7 +209,7 @@ W_map_top1与HiCrop_only从已有W/H派生，无额外encoder/NN；Lo只新增�
 - 同一设备、batch1、6 CPU线程，分别测各方法端到端解码/预处理/所有query encoder/CPU FAISS检索/融合/heatmap；只驻留当前bank，报GPU allocated/reserved峰值和CPU bank大小，shared/isolated条件如实记录。不得用缓存评分延迟充当部署速度。
 - 分数和cal阈值封存后才计算test指标；全部类/seed/预报消融全报，两个数据集配方不变，不按其中一个test调参后宣称另一个是未见确认。旧HiFusion NO_GO及历史鲁棒性失败保持；新版是否有收益尚未知。
 
-**完整科学/数据协议已完成；实现、官方数值资格、特征准入及正式执行均未运行。** 当前`execution_permitted_now=false`；用户“先别跑实验”持续有效。旧报告、实验输出、v1六类计划和远端缓存均原样保留。
+**冻结设计中的`execution_permitted_now=false`记录历史授权边界，不覆盖用户后续明确授权。** 当前只获准资格检查与固定小试，完整27类矩阵仍未授权启动；执行修订不回写本节机器协议。旧报告、实验输出、v1/v2设计和远端缓存原样保留。
 
 ## 日期与来源
 
