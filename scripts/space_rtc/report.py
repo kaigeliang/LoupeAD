@@ -19,6 +19,17 @@ def main():
     root=Path(args.out);dest=root/'evaluation';summary=json.loads((dest/'summary.json').read_text())
     assert summary['status']=='COMPLETE'
     changes=json.loads((dest/'changes.json').read_text())
+    predictions=json.loads((root/'predictions.json').read_text())
+    auc={}
+    for arm in ARMS:
+        auc[arm]={}
+        for cls in ['capsules','cashew']:
+            auc[arm][cls]={}
+            for condition in CONDITIONS:
+                rr=[r for r in predictions if r['arm']==arm and r['class_name']==cls and r['condition']==condition]
+                pos=np.array([r['score'] for r in rr if r['label']==1])
+                neg=np.array([r['score'] for r in rr if r['label']==0])
+                auc[arm][cls][condition]=float(((pos[:,None]>neg[None,:])+.5*(pos[:,None]==neg[None,:])).mean())
     plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False})
     fig,axes=plt.subplots(2,1,figsize=(12,7),sharex=True,constrained_layout=True)
     x=np.arange(7);width=.19
@@ -52,6 +63,8 @@ def main():
              'equivalent_standalone_steps':80000,'costs':costs,
              'changes_by_control_kind':dict(Counter(r['control']+'/'+r['kind'] for r in changes)),
              'rescue_support':dict(Counter(r['control']+'/'+r['support'] for r in changes if r['kind']=='rescue')),
+             'secondary_descriptive_image_AUROC':auc,
+             'AUROC_role':'Post-seal baseline sanity description only; not selection or a new success gate.',
              'note':'Prediction time includes map compression and I/O; not isolated model latency. No accuracy tuning.'}
     (dest/'presentation_receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps({'status':'COMPLETE_POSTPROCESS','training_seconds':training_actual}))

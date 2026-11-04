@@ -47,3 +47,24 @@
 代码：`scripts/space_rtc/{model,run,check}.py`。远端根 `/data/disk1/home/kgliang033/runs/space_rtc_v1_20261104`，预检与正式attempt分目录，冻结运行代码不可就地改。教师sha256 `a66e1513cbc252e7907531ef4536155e338a48e8edf3a5e6a66498f661414b9c`，common.py sha256 `0c40d52b7999cfca890ad42dc8171ed538f37c7e1d0f4b669db834ee5232fee8`。所有训练权重、原图和大地图缓存只在远端保留，不进入Git。
 
 当前：A14项CPU+32步GPU smoke通过；B361项独立CPU及源码/协议预审PASS，正式attempt01已启动，supervisor PID1718847，源码a5b3525，contract9051c021，结果不作提前判断。原SPACE阅读文档作为历史设计保留，本页是这轮执行/结果唯一入口。
+
+正式运行完整manifest已归档到[manifest.json](manifest.json)，与[contract](contract.json)哈希一致。B结果审计器另存`scripts/space_rtc/audit.py`，不参与训练；A已复核，合成210检查通过，真实结果审核尚未运行。源级训练历史只能由冻结代码、日志、共同warmup与optimizer步数支持，不冒称独立逐步重训。
+
+以下是服务器上未来重放同一冻结版本的命令示例，本轮未重复执行。输出目录必须是新目录，旧checkpoint和证据不得覆盖。需要同一合法数据副本、已固定的教师资产和环境；不会借用任何query图训练。
+
+```bash
+set -e
+SPACE_SOURCE=/data/disk1/home/kgliang033/runs/space_rtc_v1_20261104/attempt01
+SPACE_REPLAY=/data/disk1/home/kgliang033/runs/space_rtc_v1_replay
+SPACE_PY=/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python
+mkdir "$SPACE_REPLAY"
+cp -R "$SPACE_SOURCE/source" "$SPACE_REPLAY/source"
+"$SPACE_PY" "$SPACE_REPLAY/source/run.py" prepare --out "$SPACE_REPLAY" \
+  --assets /data/disk1/home/kgliang033/runs/space_rtc_v1_20261104/assets/pinned \
+  --data /data/disk1/home/kgliang033/projects/aiaa3201/data/visa_course/raw \
+  --cohort /data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102/cohort.json
+cp "$SPACE_SOURCE/protocol.json" "$SPACE_SOURCE/contract.json" "$SPACE_REPLAY/"
+CUDA_VISIBLE_DEVICES=0 "$SPACE_PY" "$SPACE_REPLAY/source/launch.py" --out "$SPACE_REPLAY"
+```
+
+原始父cohort必须保持，重建manifest若不等于冻结哈希，launcher会拒绝。原卡忙碌时按仓库共享GPU规则重新检查，不把上述卡号当独占预留。独立审计与报告图是完成后的CPU步骤，不改变训练或阈值。
