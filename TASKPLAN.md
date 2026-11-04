@@ -1,12 +1,14 @@
 # 当前状态与待办
 
-## 当前：停止SPACE路线，回到AnomalyDINO鲁棒性问题审查
+## 当前：历史复核完成，局部增量保护的有界验证计划（未运行）
 
 用户2026-11-04明确放弃SPACE并转向其他方向。SPACE/RTC路线标为USER_STOPPED；取消此前拟议的统一RGB SPACE对照及EfficientAD机制补测，不启动续训/推理，不删除权重、缓存、负结果或历史回执。PR49作为已完成证据保留，不自动合并或清理分支。
 
 A已用AB-008封存official逐图CSV重新核对896条判断（0新模型/训练/原图或GT解码）。轻度gamma明暗无新增错误；±12°、sigma1模糊及组合共9次新增FP、8次新增FN，涉及8正常/5异常源。clean FP/FN1/19；clean正确的63正常/45异常中，8/5个来源至少受一种条件损害。仅两类K4/seed0历史开发数据，不能外推全部类别或真实重拍。
 
-当前问题入口：[AnomalyDINO基线诊断](research/outputs/acquisition_state_v1/baseline_diagnosis.md)及[已有缓存归因](research/outputs/acquisition_state_v1/cache_attribution/README.md)。新方向应先区分原有漏检、有效域扰动新增错误与合成边界影响；不自动重启旧max/取消mask/删边界/状态选择方案，不把旧读出问题重命名为新方法。当前没有新候选或新实验排队。
+当前问题入口：[AnomalyDINO基线诊断](research/outputs/acquisition_state_v1/baseline_diagnosis.md)及[已有缓存归因](research/outputs/acquisition_state_v1/cache_attribution/README.md)。新方向应先区分原有漏检、有效域扰动新增错误与合成边界影响；不自动重启旧max/取消mask/删边界/状态选择方案，不把旧读出问题重命名为新方法。本轮已核对热点/共享解释/梯度/合成头/状态选择的旧失败；“局部增量保护”已有草案但未实现，不能重命名为全新方向。下一步建议及完整停止条件见[历史复核后的鲁棒性计划](research/outputs/robustness_next_plan_v1/README.md)。
+
+A已直接完成历史复核与方案、自检，状态HISTORY_REVIEW_COMPLETE / PLAN_ONLY；0模型/训练/GPU/新性能计算，未派B。新分支research/robustness-next-plan起于35407c5，依赖PR49及祖先；只维护本轮计划和导航，旧设计/结果保持。计划先冻结正常来源代理资格，再做表示×读出完整交叉对照；通过才做来源互斥/其他seed验证。训练超参数、资产/成本预检尚未完成，不是可直接启动的执行协议，没有新实验排队，不自动恢复SPACE或其他STOP路线。
 
 ## SPACE对AnomalyDINO的鲁棒性资格复核（历史完成，后续补测已取消）
 
