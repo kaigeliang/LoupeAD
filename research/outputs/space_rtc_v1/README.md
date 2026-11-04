@@ -8,6 +8,8 @@
 
 出版版核对：已取得WACV主文和补充PDF，目视核验主文pp3–4 Figure3/Eq1–18及补充p1 Algorithm A/训练细节，未发现影响本次冻结实现的实质差异；弱项下标矛盾与学生EMA语义缺口仍存在。SHA及范围见[核对回执](publication_check.json)，不声称全文逐字一致。
 
+上游[预训练脚本](https://github.com/nelson1425/EfficientAD/blob/fcab5146f84ae17597044ad5ddf1656ccf805401/pretraining.py)配置Wide-ResNet101-2的ImageNet1K_V1权重及ImageNet训练集。我们仅复用公开PDN教师，没有重训教师或独立核验其原始预训练数据；“normal-only”仅指本轮目标数据训练。
+
 原始论文训练70k（MVTec AD）、120k（LOCO），VisA步数未明确；本轮10k且每类只用4张训练图，不能与作者标准训练数值直接比较。课程Part2 AnomalyDINO基线仍独立保留。
 
 ## 冻结实现选择
