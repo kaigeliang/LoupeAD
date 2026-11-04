@@ -6,6 +6,9 @@ from run import read,save,sha,load,top,NEW,CONTROL
 
 def evaluate(root):
     p=read(root/'protocol.json');out=root/'attempt01';seal=read(out/'prediction_seal.json')
+    assert p['status']=='FROZEN' and p['new_arms']==list(NEW) and p['controls']==list(CONTROL)
+    assert p['classes']==['capsules','cashew'] and p['conditions']==['clean','dim','bright','rotate_plus','rotate_minus','blur','combined']
+    assert seal['GT_decodes']==seal['encoder_forwards']==seal['optimizer_updates']==0
     assert seal['status']=='SEALED_PRE_EVALUATION' and seal['protocol_sha256']==sha(root/'protocol.json')
     assert seal['contract_sha256']==sha(root/'contract.json')
     for f,h in read(root/'contract.json')['files'].items():assert sha(root/f)==h
@@ -32,7 +35,8 @@ def evaluate(root):
         assert all(sources[r['id']]['label']==0 for r in cal)
         for arm in NEW:assert abs(tau[cls][arm]-float(np.quantile([r['scores'][arm] for r in cal],.95,method='linear')))<1e-12
     for r in predictions:
-        assert r['role']==sources[r['id']]['role']
+        assert r['role']==sources[r['id']]['role'] and r['class_name']==sources[r['id']]['class_name']
+        assert r['role']==oldkey[r['id'],r['condition']]['role'] and r['class_name']==oldkey[r['id'],r['condition']]['class_name']
         z=load(out/r['file']);maps=z['maps'];k=max(1,maps.shape[1]//100)
         for j,arm in enumerate(NEW):assert abs(top(maps[j])-r['scores'][arm])<1e-12
         if r['role']=='cal':continue
@@ -58,15 +62,16 @@ def evaluate(root):
         for control in CONTROL:
             for scope in ['clean','nonclean','all']:
                 rs=[r for r in rows if r['arm']==arm and (scope=='all' or (r['condition']!='clean' if scope=='nonclean' else r['condition']=='clean'))]
-                d=dict(arm=arm,control=control,scope=scope,new_FP=0,removed_FP=0,new_FN=0,rescued_FN=0,GT_rescues=0,nonGT_rescues=0,GT_losses=0,kept_ordinary_rescues=0,total_ordinary_rescues=0)
+                d=dict(arm=arm,control=control,scope=scope,new_FP=0,removed_FP=0,new_FN=0,rescued_FN=0,GT_rescues=0,nonGT_rescues=0,GT_unassessable_rescues=0,GT_losses=0,GT_unassessable_losses=0,kept_ordinary_rescues=0,total_ordinary_rescues=0)
                 for r in rs:
                     q=key[r['id'],r['condition'],control];o=key[r['id'],r['condition'],'ordinary_top'];b=key[r['id'],r['condition'],'official']
                     if r['label'] and o['alarm'] and not b['alarm']:
                         d['total_ordinary_rescues']+=1;d['kept_ordinary_rescues']+=int(r['alarm'])
                     if r['alarm']==q['alarm']:continue
                     kind=('rescued_FN' if r['alarm'] else 'new_FN') if r['label'] else ('new_FP' if r['alarm'] else 'removed_FP');d[kind]+=1
-                    if kind=='rescued_FN':d['GT_rescues']+=int(r['support_GT']);d['nonGT_rescues']+=int(not r['support_GT'])
-                    if kind=='new_FN':d['GT_losses']+=int(q['support_GT'])
+                    if kind=='rescued_FN':
+                        d['GT_rescues']+=int(r['support_GT']);d['nonGT_rescues']+=int(r['GT_assessable'] and not r['support_GT']);d['GT_unassessable_rescues']+=int(not r['GT_assessable'])
+                    if kind=='new_FN':d['GT_losses']+=int(q['support_GT']);d['GT_unassessable_losses']+=int(not q['GT_assessable'])
                     if scope=='all':changes.append(dict(**r,control=control,transition=kind,control_score=q['score'],control_threshold=q['threshold'],control_GT=q['support_GT']))
                 comparisons.append(d)
     c=next(d for d in comparisons if d['arm']=='local_contraction' and d['control']=='ordinary_top' and d['scope']=='nonclean')
