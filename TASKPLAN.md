@@ -1,16 +1,12 @@
 # 当前状态与待办
 
-## 当前：Part3双数据集裁块融合协议（完整设计完成，未运行）
+## 当前：AB-012 裁块融合资格与四类小试（实现中）
 
-用户明确按VisA12＋经典MVTec AD15补齐官方对照、正常预算、缓存和最小补跑；禁止跑实验。A完成本地标准库名单/源码核验与远端文件哈希，自检，不称新增B独立审核。
-
-- 状态FULL_SCOPE_DESIGN_FROZEN_IMPLEMENTATION_AND_EXECUTION_NOT_RUN；[唯一说明入口](docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议)，机器协议/完整带哈希名单/缓存回执为research/course/crop_fusion_v2；旧v1子集计划原字节保留。
-- 固定b9d1c26官方AnomalyDINO及数据集各自agnostic：VisA12全mask，MVTec仅capsule/hazelnut/pill/screw/toothbrush五类mask；双方全类8参考旋转、不mask参考。官方读出与W_map_top1消融严格区分。
-- 两数据集K1/2/4/8×seed0/1/2，先排除排序前20cal再按官方分段；540cal、648参考来源并集、3,887test（1,429正常）。角色ID/历史字节hash交集0；toothbrush60train足够。每配置K＋20、0额外fit/训练，MVTec同20排序规则是项目扩展而非课程原文要求。
-- 最小972主表＋243个K4消融，效率81组；分别报告VisA12/MVTec15宏平均。生产76,131编码视图，资格最多2,376、效率7,290，合计85,797；是工作量上界，不是实测时长或运行许可。原六类课程表从完整结果筛出，不另跑。
-- 实查VisA旧/新六类native仅2,696/2,954 JSON，0NPZ；MVTec现存4,689NPZ，其中2,090所需视图候选全部内容SHA通过（3.29GB），输入预处理等价仍待资格。执行准入特征/旧预测均0；若2,090全通过，生产视图可减至74,041。两数据集无完整匹配的新旧reference配置，所有新bank/检索/分数须重建。
-- 本轮0模型加载/forward/优化/评分/指标重算/测速/GPU，未搬动或改写远端资产。完整科学/数据设计及文档/JSON一致性自检完成；执行实现、normal数值资格、最终资源上限尚未运行/批准，execution_permitted_now=false。
-- 沿docs/course-requirements-audit，基于541660a5559ead9f034c2d290d56e8f77f170c3a（依赖PR52及祖先）；仅更新现有说明/状态/索引与独立新版本机器计划。任务分支push沿既有授权，不合并、不改report或公开权限。
+- 用户最新授权实现完整双数据集协议，先验证官方一致性与MVTec缓存，通过后小试；禁止直接全量。旧v2设计文件保持原字节，本次执行以 research/outputs/crop_fusion_pilot_v1/contract.json 覆盖历史未授权状态。
+- A实现/运行/集成，B对关键实现和结果做独立复核。分支research/crop-fusion-pilot基于5118466（docs/course-requirements-audit，依赖未合并PR52及祖先）；不假设dev含这些依赖、不合并、不改报告。
+- 资格：27类first2cal、K1/K4 seed0，直接未改官方runner双路径，keep完全相同，距离/分数/图最大误差2e-5。MVTec2090候选逐视图核payload/解码/输入，结合source/deps与normal fresh检查；不通过缓存则明确拒用。
+- 小试：candle/pcb1/capsule/carpet，K4seed0，全部251正常＋每类排序前32异常（128），80cal，六臂；异常子集有类型顺序偏差，不作完整benchmark。上限8000编码视图/7200秒/24GiB GPU/64GiB RAM/60GiB新磁盘，6CPU线程，0训练。通过资格后运行，不扩27类test。
+- 当前实现中，未启动模型。人工授权COVERED_BY_LATEST_USER_INSTRUCTION；新协议正常预算、readout控制、no-test-tuning保持。
 
 ## AB-011 正常参考局部收缩校正小试（已完成）
 
