@@ -1,0 +1,79 @@
+{
+  "status": "A_DESCRIPTIVE_CACHE_SELF_CHECK",
+  "newFP_shift": 12,
+  "newFP_sources": 5,
+  "inherited_from_clean_FP": 9,
+  "only_after_shift": 3,
+  "rescue_sources": 15,
+  "rescue_shift": 41,
+  "rescues_inherited_from_clean_gain": 35,
+  "newFP_margin_range": [
+    0.005046068218157007,
+    0.0948044931871086
+  ],
+  "rescues_in_newFP_margin_range": 19,
+  "rescues_below_newFP_min_margin": 2,
+  "score_scaling_examples": [
+    {
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "condition": "clean",
+      "score": 0.05685677528381348,
+      "threshold": 0.05459792375564577,
+      "official_score": 0.14672160347302754,
+      "official_threshold": 0.15310464451710384
+    },
+    {
+      "id": "cashew/Data/Images/Normal/272.JPG",
+      "condition": "clean",
+      "score": 0.06627311706542968,
+      "threshold": 0.06619392573833466,
+      "official_score": 0.16498036086559295,
+      "official_threshold": 0.1818869823217392
+    }
+  ],
+  "boundary_lost_TPs": [
+    {
+      "id": "capsules/Data/Images/Anomaly/006.JPG",
+      "condition": "combined",
+      "rescued_FN": false,
+      "GT_support": true,
+      "valid_GT_support": true,
+      "zero_incomplete_GT_support": true
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/008.JPG",
+      "condition": "combined",
+      "rescued_FN": false,
+      "GT_support": true,
+      "valid_GT_support": true,
+      "zero_incomplete_GT_support": true
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/012.JPG",
+      "condition": "rotate_minus",
+      "rescued_FN": false,
+      "GT_support": true,
+      "valid_GT_support": true,
+      "zero_incomplete_GT_support": true
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/035.JPG",
+      "condition": "rotate_plus",
+      "rescued_FN": true,
+      "GT_support": true,
+      "valid_GT_support": true,
+      "zero_incomplete_GT_support": true
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/065.JPG",
+      "condition": "rotate_plus",
+      "rescued_FN": false,
+      "GT_support": true,
+      "valid_GT_support": true,
+      "zero_incomplete_GT_support": true
+    }
+  ],
+  "checks": 6354,
+  "source_receipt_sha256": "d5827ec2f37d673492aab657027a38b04cb3ac84aefc4e5b92f9c786d3d0f7cb",
+  "all_prior_final_results_unchanged": true
+}

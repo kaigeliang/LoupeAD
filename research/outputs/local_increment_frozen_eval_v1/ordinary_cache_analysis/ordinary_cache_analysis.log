@@ -1,0 +1,600 @@
+{
+  "status": "COMPLETE_CPU_CACHE_DIAGNOSTIC",
+  "source": "A direct self-check; not independent B audit",
+  "scope": "All896 query observations +40 clean cal; historically exposed; no model, training or threshold optimization",
+  "counterfactual_caveat": "Keep original top-k and q95 threshold; zeroing is a diagnostic on cached maps. max20 threshold uses same20 normalcal only. None changes sealed outputs or establishes a deployable method.",
+  "max_score_replay_error": 0.0,
+  "calmax": {
+    "capsules": 0.07161094745000203,
+    "cashew": 0.0740735411643982
+  },
+  "comparisons": [
+    {
+      "condition": "clean",
+      "arm": "official",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 19,
+      "removed_ordinary_FP": 2,
+      "lost_ordinary_TP": 10,
+      "kept_rescues": 0,
+      "lost_rescues": 10
+    },
+    {
+      "condition": "clean",
+      "arm": "ordinary_top",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 10,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "clean",
+      "arm": "zero_incomplete",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 10,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "clean",
+      "arm": "zero_image_edge",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 10,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "clean",
+      "arm": "cal_max20",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 0,
+      "FN": 28,
+      "removed_ordinary_FP": 2,
+      "lost_ordinary_TP": 19,
+      "kept_rescues": 1,
+      "lost_rescues": 9
+    },
+    {
+      "condition": "dim",
+      "arm": "official",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 19,
+      "removed_ordinary_FP": 1,
+      "lost_ordinary_TP": 10,
+      "kept_rescues": 0,
+      "lost_rescues": 10
+    },
+    {
+      "condition": "dim",
+      "arm": "ordinary_top",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 10,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "dim",
+      "arm": "zero_incomplete",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 10,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "dim",
+      "arm": "zero_image_edge",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 10,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "dim",
+      "arm": "cal_max20",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 0,
+      "FN": 25,
+      "removed_ordinary_FP": 1,
+      "lost_ordinary_TP": 16,
+      "kept_rescues": 3,
+      "lost_rescues": 7
+    },
+    {
+      "condition": "bright",
+      "arm": "official",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 18,
+      "removed_ordinary_FP": 2,
+      "lost_ordinary_TP": 9,
+      "kept_rescues": 0,
+      "lost_rescues": 9
+    },
+    {
+      "condition": "bright",
+      "arm": "ordinary_top",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 3,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 9,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "bright",
+      "arm": "zero_incomplete",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 3,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 9,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "bright",
+      "arm": "zero_image_edge",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 3,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 9,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "bright",
+      "arm": "cal_max20",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 0,
+      "FN": 27,
+      "removed_ordinary_FP": 3,
+      "lost_ordinary_TP": 18,
+      "kept_rescues": 1,
+      "lost_rescues": 8
+    },
+    {
+      "condition": "rotate_plus",
+      "arm": "official",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 14,
+      "removed_ordinary_FP": 3,
+      "lost_ordinary_TP": 5,
+      "kept_rescues": 0,
+      "lost_rescues": 5
+    },
+    {
+      "condition": "rotate_plus",
+      "arm": "ordinary_top",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 4,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 5,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "rotate_plus",
+      "arm": "zero_incomplete",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 3,
+      "FN": 11,
+      "removed_ordinary_FP": 1,
+      "lost_ordinary_TP": 2,
+      "kept_rescues": 4,
+      "lost_rescues": 1
+    },
+    {
+      "condition": "rotate_plus",
+      "arm": "zero_image_edge",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 3,
+      "FN": 11,
+      "removed_ordinary_FP": 1,
+      "lost_ordinary_TP": 2,
+      "kept_rescues": 4,
+      "lost_rescues": 1
+    },
+    {
+      "condition": "rotate_plus",
+      "arm": "cal_max20",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 0,
+      "FN": 23,
+      "removed_ordinary_FP": 4,
+      "lost_ordinary_TP": 14,
+      "kept_rescues": 0,
+      "lost_rescues": 5
+    },
+    {
+      "condition": "rotate_minus",
+      "arm": "official",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 5,
+      "FN": 16,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 7,
+      "kept_rescues": 0,
+      "lost_rescues": 7
+    },
+    {
+      "condition": "rotate_minus",
+      "arm": "ordinary_top",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 5,
+      "FN": 9,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 7,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "rotate_minus",
+      "arm": "zero_incomplete",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 10,
+      "removed_ordinary_FP": 3,
+      "lost_ordinary_TP": 1,
+      "kept_rescues": 7,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "rotate_minus",
+      "arm": "zero_image_edge",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 11,
+      "removed_ordinary_FP": 3,
+      "lost_ordinary_TP": 2,
+      "kept_rescues": 6,
+      "lost_rescues": 1
+    },
+    {
+      "condition": "rotate_minus",
+      "arm": "cal_max20",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 26,
+      "removed_ordinary_FP": 4,
+      "lost_ordinary_TP": 17,
+      "kept_rescues": 1,
+      "lost_rescues": 6
+    },
+    {
+      "condition": "blur",
+      "arm": "official",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 14,
+      "removed_ordinary_FP": 3,
+      "lost_ordinary_TP": 6,
+      "kept_rescues": 0,
+      "lost_rescues": 6
+    },
+    {
+      "condition": "blur",
+      "arm": "ordinary_top",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 5,
+      "FN": 8,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 6,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "blur",
+      "arm": "zero_incomplete",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 5,
+      "FN": 8,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 6,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "blur",
+      "arm": "zero_image_edge",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 5,
+      "FN": 8,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 6,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "blur",
+      "arm": "cal_max20",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 26,
+      "removed_ordinary_FP": 4,
+      "lost_ordinary_TP": 18,
+      "kept_rescues": 0,
+      "lost_rescues": 6
+    },
+    {
+      "condition": "combined",
+      "arm": "official",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 1,
+      "FN": 14,
+      "removed_ordinary_FP": 3,
+      "lost_ordinary_TP": 4,
+      "kept_rescues": 0,
+      "lost_rescues": 4
+    },
+    {
+      "condition": "combined",
+      "arm": "ordinary_top",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 4,
+      "FN": 10,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 4,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "combined",
+      "arm": "zero_incomplete",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 12,
+      "removed_ordinary_FP": 2,
+      "lost_ordinary_TP": 2,
+      "kept_rescues": 4,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "combined",
+      "arm": "zero_image_edge",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 2,
+      "FN": 11,
+      "removed_ordinary_FP": 2,
+      "lost_ordinary_TP": 1,
+      "kept_rescues": 4,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "combined",
+      "arm": "cal_max20",
+      "normal": 64,
+      "anomaly": 64,
+      "FP": 0,
+      "FN": 26,
+      "removed_ordinary_FP": 4,
+      "lost_ordinary_TP": 16,
+      "kept_rescues": 0,
+      "lost_rescues": 4
+    },
+    {
+      "condition": "nonclean",
+      "arm": "official",
+      "normal": 384,
+      "anomaly": 384,
+      "FP": 11,
+      "FN": 95,
+      "removed_ordinary_FP": 12,
+      "lost_ordinary_TP": 41,
+      "kept_rescues": 0,
+      "lost_rescues": 41
+    },
+    {
+      "condition": "nonclean",
+      "arm": "ordinary_top",
+      "normal": 384,
+      "anomaly": 384,
+      "FP": 22,
+      "FN": 54,
+      "removed_ordinary_FP": 0,
+      "lost_ordinary_TP": 0,
+      "kept_rescues": 41,
+      "lost_rescues": 0
+    },
+    {
+      "condition": "nonclean",
+      "arm": "zero_incomplete",
+      "normal": 384,
+      "anomaly": 384,
+      "FP": 16,
+      "FN": 59,
+      "removed_ordinary_FP": 6,
+      "lost_ordinary_TP": 5,
+      "kept_rescues": 40,
+      "lost_rescues": 1
+    },
+    {
+      "condition": "nonclean",
+      "arm": "zero_image_edge",
+      "normal": 384,
+      "anomaly": 384,
+      "FP": 16,
+      "FN": 59,
+      "removed_ordinary_FP": 6,
+      "lost_ordinary_TP": 5,
+      "kept_rescues": 39,
+      "lost_rescues": 2
+    },
+    {
+      "condition": "nonclean",
+      "arm": "cal_max20",
+      "normal": 384,
+      "anomaly": 384,
+      "FP": 2,
+      "FN": 153,
+      "removed_ordinary_FP": 20,
+      "lost_ordinary_TP": 99,
+      "kept_rescues": 5,
+      "lost_rescues": 36
+    }
+  ],
+  "newFP_by_source_shift": {
+    "capsules/Data/Images/Normal/303.JPG": 5,
+    "capsules/Data/Images/Normal/525.JPG": 1,
+    "capsules/Data/Images/Normal/594.JPG": 1,
+    "cashew/Data/Images/Normal/272.JPG": 4,
+    "cashew/Data/Images/Normal/309.JPG": 1
+  },
+  "newFP_by_condition": {
+    "clean": 2,
+    "dim": 1,
+    "bright": 2,
+    "rotate_plus": 3,
+    "blur": 3,
+    "combined": 3
+  },
+  "transitions": {
+    "clean": {
+      "rescued_FN": 10,
+      "new_FN": 0,
+      "new_FP": 2,
+      "removed_FP": 1,
+      "GT_supported_rescues": 10
+    },
+    "nonclean": {
+      "rescued_FN": 41,
+      "new_FN": 0,
+      "new_FP": 12,
+      "removed_FP": 1,
+      "GT_supported_rescues": 41
+    }
+  },
+  "distribution_quantiles_min_q25_median_q75_max": {
+    "new_FP_shift": {
+      "margin_ratio": [
+        0.005046068218157007,
+        0.029534411960043527,
+        0.04165627494713697,
+        0.05114457496975183,
+        0.0948044931871086
+      ],
+      "peak_to_mean": [
+        1.1285743520053113,
+        1.2239198114206096,
+        1.70962321986527,
+        2.1559445404410114,
+        2.2474803404038686
+      ],
+      "effective_top_cells": [
+        9.330161777408675,
+        9.846204984907077,
+        12.969612856679927,
+        13.605665314606627,
+        14.58912919602697
+      ],
+      "invalid_top_count": [
+        0.0,
+        0.0,
+        0.0,
+        2.25,
+        5.0
+      ],
+      "image_edge_top_count": [
+        0.0,
+        0.0,
+        0.0,
+        3.25,
+        5.0
+      ]
+    },
+    "rescues_shift": {
+      "margin_ratio": [
+        0.0025643244685140676,
+        0.04653470782251001,
+        0.08760910302777303,
+        0.12044108473981963,
+        0.3923222658931842
+      ],
+      "peak_to_mean": [
+        1.139179877588109,
+        1.3821944787305425,
+        1.7236494524947763,
+        2.1716963024541753,
+        3.550640466673293
+      ],
+      "effective_top_cells": [
+        6.5447375933575005,
+        9.297175745753918,
+        9.81092444941665,
+        12.43274630887914,
+        14.170269727511577
+      ],
+      "invalid_top_count": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0
+      ],
+      "image_edge_top_count": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0
+      ]
+    }
+  }
+}
