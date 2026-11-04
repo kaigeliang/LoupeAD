@@ -1,6 +1,15 @@
 # 当前状态与待办
 
-## 当前：AB-011 正常参考局部收缩校正小试
+## 当前：最新版课程要求与Part3主线梳理（已完成）
+
+用户要求按最新任务书梳理已完成/缺口、从已有实验选一个Part3，明确不跑新实验。A直接完成资料自检，未派B，不称新增独立审核。
+
+- 状态COMPLETE_DOCUMENT_AUDIT；[唯一审计与选题入口](docs/COURSE_REQUIREMENTS.md#当前符合性判断2026-11-04-只读证据复核)。推荐现有全图＋局部裁块融合，围绕小缺陷定位收益、Hi/Lo消融和正常误报代价；保留旧NO_GO，不宣称鲁棒性已解决。
+- 新版主缺口：0/1/2参考矩阵、20cal身份、未改动官方对照、裁块额外50fit预算、同条件成本、五例、Demo、真实成员与public交付。旧AD_P含改动读出，不能冒称官方；当前GitHub实查PRIVATE。现有8页正文＋1页参考草稿不等于最终提交。
+- 分支docs/course-requirements-audit，基于research/local-contraction@5d902caf8a8a5903155eac44b474f070338be8fd，依赖draft PR52及祖先；不假定dev包含最新结果。只改本文件、docs/COURSE_REQUIREMENTS.md和结果索引，不改report/旧冻结证据。
+- 本轮0新训练/推理/实验评分/GPU；只读PDF、保存指标/协议/源码及仓库可见性。下一步是新版缺项协议与交付准备；未授权自动补跑、发布或合并。A自检覆盖文档diff、来源链接和保护范围，任务分支push沿既有授权。
+
+## AB-011 正常参考局部收缩校正小试（已完成）
 
 用户授权针对局部正常外观与校准不匹配设计改进并小规模验证，禁止测试调参。A实现/执行，B baseline_audit 独立预审及结果复核（独立目录/tmp/cv-local-contraction-b-review）。
 
