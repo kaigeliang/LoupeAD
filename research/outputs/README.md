@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [SPACE论文重实现与残差一致性小试](space_rtc_v1/README.md)：AB-009 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；六扰动RTC FP/FN161/141，对SPACE215/121、同增强163/122、同门控KD241/81；少误报却增漏检，58/144门失败。B独立92044项核验通过，全部正常图与非GT救回保留；K4/10k短试，标准SPACE性能尚未复现。
+
 - [SPACE正文核查与残差传输一致性设计](space_review_v1/README.md)：公式/附录审查完成，官方代码未定位；提出检测残差一致性的可证伪候选及同视图蒸馏强对照。DESIGN_ONLY，0实验，不把AnomalyDINO的失败当SPACE已验证问题。
 
 - [缺陷增量守恒适配：方法草案](defect_increment_design_v1/README.md)：DESIGN_ONLY / NOT_RUN；历史排重后提出四元组局部增量保护＋正常上尾控制；明确与既有合成头/一致性/共享状态的区别、强消融及迁移风险。0新实验，全球原创性与效果未建立。

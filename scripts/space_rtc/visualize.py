@@ -10,8 +10,11 @@ import numpy as np
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run',required=True);args=p.parse_args()
-    root=Path(args.run);dest=root/'evaluation'/'visuals';dest.mkdir(exist_ok=False)
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True)
+    p.add_argument('--control',choices=['space','same_aug','aug_kd'])
+    args=p.parse_args()
+    root=Path(args.run)
+    dest=root/'evaluation'/('visuals_'+args.control if args.control else 'visuals');dest.mkdir(exist_ok=False)
     sys.path.insert(0,str(root/'source'))
     from run import rgb,perturb,sha
     from evaluate import transformed_gt
@@ -21,6 +24,7 @@ def main():
     contract=json.loads((root/'contract.json').read_text());data=Path(contract['data'])
     manifest=json.loads((root/'manifest.json').read_text());samples={r['id']:r for r in manifest['samples']}
     changes=json.loads((root/'evaluation'/'changes.json').read_text())
+    if args.control:changes=[r for r in changes if r['control']==args.control]
     # Complete no-GT rescue set, plus bounded deterministic examples of every flip kind.
     selected=[r for r in changes if r.get('support')=='NO_GT_SUPPORT']
     for kind in ['new_FN','new_FP','removed_FP','rescue']:
@@ -59,6 +63,7 @@ def main():
         fig.savefig(dest/f'cases_{page//4+1:02d}.png',dpi=150);plt.close(fig)
     (dest/'selection.json').write_text(json.dumps({'status':'RENDERED_NOT_VISUALLY_REVIEWED',
         'selection':'all NO_GT_SUPPORT rescues plus first four sorted other changes per kind',
+        'control_filter':args.control,
         'cases':written,'semantic_background_labels':[],
         'display':'Negative map values clipped at0 for color only; shared control/RTC vmax per row. Scores remain unchanged.'},indent=2)+'\n')
     print(json.dumps({'pages':(len(selected)+3)//4,'cases':len(selected),'all_no_GT_rescues':sum(r.get('support')=='NO_GT_SUPPORT' for r in changes)}))

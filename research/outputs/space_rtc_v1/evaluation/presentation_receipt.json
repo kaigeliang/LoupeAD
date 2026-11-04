@@ -1,0 +1,365 @@
+{
+  "unique_training_seconds": 5974.239171459107,
+  "actual_optimizer_steps": 50000,
+  "equivalent_standalone_steps": 80000,
+  "costs": {
+    "capsules": {
+      "warmup": {
+        "arm": "space",
+        "class_name": "capsules",
+        "start": 0,
+        "end": 5000,
+        "seconds": 265.8587509659119,
+        "forwards": {
+          "teacher": 5000,
+          "student": 5000,
+          "student_ema": 5000,
+          "ae": 5000,
+          "fm": 5000
+        },
+        "peak_allocated_bytes": 588363264,
+        "seed": 0,
+        "checkpoint_sha256": "cc787b09ce49905a6450f7a2f67b77ca870d5f987c10a9a387079249b8289239",
+        "reload_exact": true
+      },
+      "arms": {
+        "space": {
+          "training": {
+            "arm": "space",
+            "class_name": "capsules",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 570.2895578329917,
+            "forwards": {
+              "teacher": 5000,
+              "student": 15000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1027791360,
+            "seed": 0,
+            "checkpoint_sha256": "7af7aef477a907195b7db7d4c1c71e5bff289b1861edc3e9efb7fd287ef98a73",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 39.079235719982535,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        },
+        "same_aug": {
+          "training": {
+            "arm": "same_aug",
+            "class_name": "capsules",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 719.6866512091365,
+            "forwards": {
+              "teacher": 10000,
+              "student": 20000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1183995904,
+            "seed": 0,
+            "checkpoint_sha256": "764f52fce238c2efde4716e83f02a1897088aaabe21738f6441ff5329598a0a5",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 33.635621402878314,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        },
+        "aug_kd": {
+          "training": {
+            "arm": "aug_kd",
+            "class_name": "capsules",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 718.7185958030168,
+            "forwards": {
+              "teacher": 10000,
+              "student": 20000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1186300928,
+            "seed": 0,
+            "checkpoint_sha256": "66a260214cdee312aa0fd714810991185b909716d18671e92ebaab88842485db",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 36.36969737219624,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        },
+        "rtc": {
+          "training": {
+            "arm": "rtc",
+            "class_name": "capsules",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 719.4414918890689,
+            "forwards": {
+              "teacher": 10000,
+              "student": 20000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1189001216,
+            "seed": 0,
+            "checkpoint_sha256": "80211aeb69a9f18f1e0ba5a4c00bceee3cd3271695310647ef4d2aa265d16e22",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 33.97371516888961,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        }
+      }
+    },
+    "cashew": {
+      "warmup": {
+        "arm": "space",
+        "class_name": "cashew",
+        "start": 0,
+        "end": 5000,
+        "seconds": 265.95390140404925,
+        "forwards": {
+          "teacher": 5000,
+          "student": 5000,
+          "student_ema": 5000,
+          "ae": 5000,
+          "fm": 5000
+        },
+        "peak_allocated_bytes": 588517888,
+        "seed": 0,
+        "checkpoint_sha256": "4473ca12de9877fea9cc82190aa0f500c3aae5c70912bf7949dcb981069432b6",
+        "reload_exact": true
+      },
+      "arms": {
+        "space": {
+          "training": {
+            "arm": "space",
+            "class_name": "cashew",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 562.379708759021,
+            "forwards": {
+              "teacher": 5000,
+              "student": 15000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1027758592,
+            "seed": 0,
+            "checkpoint_sha256": "1c7c5a51b4427acab04754c921ec785eef851ac87d1efcaf19fc7cd2356c1e48",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 36.818077894160524,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        },
+        "same_aug": {
+          "training": {
+            "arm": "same_aug",
+            "class_name": "cashew",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 717.3035147630144,
+            "forwards": {
+              "teacher": 10000,
+              "student": 20000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1184562176,
+            "seed": 0,
+            "checkpoint_sha256": "4bc640cd57ddb93b76f0c53b95195b3bfb6c813a257f35bea2898e256472df06",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 38.313923637149855,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        },
+        "aug_kd": {
+          "training": {
+            "arm": "aug_kd",
+            "class_name": "cashew",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 715.9037313049193,
+            "forwards": {
+              "teacher": 10000,
+              "student": 20000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1187557376,
+            "seed": 0,
+            "checkpoint_sha256": "212e776a5a0376509cc8bbb47ee1704ebc2b7a6abd2e5f32698b09e2ee0ec55d",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 38.7422534909565,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        },
+        "rtc": {
+          "training": {
+            "arm": "rtc",
+            "class_name": "cashew",
+            "start": 5000,
+            "end": 10000,
+            "seconds": 718.703267527977,
+            "forwards": {
+              "teacher": 10000,
+              "student": 20000,
+              "student_ema": 5000,
+              "ae": 5000,
+              "fm": 5000
+            },
+            "peak_allocated_bytes": 1190344704,
+            "seed": 0,
+            "checkpoint_sha256": "b9f8915499a78241ff83c4421759c3ff93abf907d0a87961d3395ef733bc9b12",
+            "reload_exact": true
+          },
+          "prediction_including_io": {
+            "seconds": 37.238082295050845,
+            "images": 448,
+            "includes_io": true,
+            "gpu": "NVIDIA RTX A6000"
+          }
+        }
+      }
+    }
+  },
+  "changes_by_control_kind": {
+    "space/removed_FP": 64,
+    "space/new_FP": 2,
+    "space/new_FN": 42,
+    "space/rescue": 21,
+    "same_aug/removed_FP": 12,
+    "same_aug/new_FP": 11,
+    "same_aug/rescue": 8,
+    "same_aug/new_FN": 29,
+    "aug_kd/removed_FP": 91,
+    "aug_kd/new_FP": 4,
+    "aug_kd/rescue": 6,
+    "aug_kd/new_FN": 69
+  },
+  "rescue_support": {
+    "space/NO_GT_SUPPORT": 6,
+    "space/GT_SUPPORTED": 15,
+    "same_aug/NO_GT_SUPPORT": 7,
+    "same_aug/GT_SUPPORTED": 1,
+    "aug_kd/NO_GT_SUPPORT": 2,
+    "aug_kd/GT_SUPPORTED": 4
+  },
+  "secondary_descriptive_image_AUROC": {
+    "space": {
+      "capsules": {
+        "clean": 0.767578125,
+        "dim": 0.8388671875,
+        "bright": 0.646484375,
+        "rot_p12": 0.748046875,
+        "rot_m12": 0.697265625,
+        "blur": 0.7275390625,
+        "combined": 0.677734375
+      },
+      "cashew": {
+        "clean": 0.626953125,
+        "dim": 0.5576171875,
+        "bright": 0.6494140625,
+        "rot_p12": 0.6513671875,
+        "rot_m12": 0.5810546875,
+        "blur": 0.6015625,
+        "combined": 0.72265625
+      }
+    },
+    "same_aug": {
+      "capsules": {
+        "clean": 0.8017578125,
+        "dim": 0.8359375,
+        "bright": 0.740234375,
+        "rot_p12": 0.78515625,
+        "rot_m12": 0.7548828125,
+        "blur": 0.7568359375,
+        "combined": 0.7021484375
+      },
+      "cashew": {
+        "clean": 0.853515625,
+        "dim": 0.8154296875,
+        "bright": 0.8203125,
+        "rot_p12": 0.814453125,
+        "rot_m12": 0.771484375,
+        "blur": 0.7763671875,
+        "combined": 0.7705078125
+      }
+    },
+    "aug_kd": {
+      "capsules": {
+        "clean": 0.81640625,
+        "dim": 0.83984375,
+        "bright": 0.7275390625,
+        "rot_p12": 0.767578125,
+        "rot_m12": 0.728515625,
+        "blur": 0.751953125,
+        "combined": 0.748046875
+      },
+      "cashew": {
+        "clean": 0.697265625,
+        "dim": 0.6533203125,
+        "bright": 0.720703125,
+        "rot_p12": 0.6572265625,
+        "rot_m12": 0.6767578125,
+        "blur": 0.8525390625,
+        "combined": 0.8544921875
+      }
+    },
+    "rtc": {
+      "capsules": {
+        "clean": 0.81640625,
+        "dim": 0.8427734375,
+        "bright": 0.7568359375,
+        "rot_p12": 0.7841796875,
+        "rot_m12": 0.744140625,
+        "blur": 0.775390625,
+        "combined": 0.7333984375
+      },
+      "cashew": {
+        "clean": 0.8115234375,
+        "dim": 0.77734375,
+        "bright": 0.7900390625,
+        "rot_p12": 0.7451171875,
+        "rot_m12": 0.740234375,
+        "blur": 0.703125,
+        "combined": 0.7109375
+      }
+    }
+  },
+  "AUROC_role": "Post-seal baseline sanity description only; not selection or a new success gate.",
+  "note": "Prediction time includes map compression and I/O; not isolated model latency. No accuracy tuning."
+}

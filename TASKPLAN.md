@@ -1,12 +1,18 @@
 # 当前状态与待办
 
-## 当前：SPACE论文重实现与RTC四臂小试（AB-009，正式训练运行中）
+## 当前：SPACE论文重实现与RTC四臂小试（AB-009，完成、固定配方停止）
 
-用户明确授权“先把SPACE复现出来，再小规模验证……和原SPACE、相同增强、普通增强蒸馏比较，正常图也一起评估”。A负责实现/执行，既有B baseline_audit负责关键实现/协议独立复核，不增加聊天。新分支research/space-rtc、worktree project/space-rtc，base固定7a279064（PR48及其依赖尚未合并），不改dev/main或report。
+用户授权的四臂小试已完成；A实现执行/AI审图，既有B独立审核。状态 **COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**，58/144门失败；完整论文标准性能仍未复现，不将短程few-shot适配冒称官方代码或论文分数复现。
 
-范围：SPACE paper reimplementation（未定位作者代码），两类capsules/cashew，K4/seed0，128历史开发query含64正常+16 map-normalization normals+40 normal cal；cal仅用于阈值，绝不进训练或EMA。四臂同初始化、数据顺序、基本增强，5000预热+5000正式步，末步固定，无测试选模型。预计实测后限额：总有效训练80000步（共享预热后实际50000步），最多6 GPU小时、24GiB，非有限值/资格失败立即停。CPU与32步GPU smoke另计最多10分钟；禁止自动扩参。
-
-状态RUNNING / PAPER_REIMPLEMENTATION_NOT_OFFICIAL，人工门槛COVERED_BY_EXISTING_AUTHORIZATION；A14项CPU与32步GPU smoke通过；B独立361项CPU检查与源码/协议预审通过，A批准冻结执行。[结果入口](research/outputs/space_rtc_v1/README.md)。正式attempt01 supervisor PID1718847，源码a5b3525、contract9051c021；[draft PR49](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/49)，依赖PR48。后续依次：来源/歧义记录、公式和梯度测试、数据隔离、短程资格、冻结四臂训练、封存后评价全正常FP/FN与缺陷支持。完整论文标准训练/全测试分数复现不由这轮K4短试冒充。
+| 项目 | 当前状态 |
+|---|---|
+| 分支 / 依赖 | research/space-rtc、project/space-rtc；冻结源码a5b3525、contract9051c021；[draft PR49](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/49)，依赖PR48，不合并dev/main |
+| 范围 | capsules/cashew，seed0；每类K4训练+8地图归一化+20正常cal；128历史query含64正常×7条件，非独立确认；每臂10k步，共享5k预热 |
+| 结果 | 六扰动FP/FN：SPACE215/121，同增强163/122，同门控增强蒸馏241/81，RTC161/141；RTC少误报但增加漏检，clean保护也失败 |
+| 缺陷支持 | RTC对同增强六扰动新增25FN，其中19原有GT超阈值支持；全部七条件8救回仅1GT支持。15次跨对照NO_GT救回全AI目视单列，不把GT外都叫背景 |
+| 基线边界 | SPACE重实现clean FP/FN24/27，标准性能未建立；后续若继续应先补基线实现/训练/校准资格，当前未新启动 |
+| 核验 / 成本 | B独立92044项/469768635数值PASS，A13页44唯一变化案例AI审图；实际50k优化步、训练5974.24秒，pipeline6356.98秒，GPU已释放；大缓存远端保留 |
+| 交付 / 决定 | [唯一结果、逐图证据和复现入口](research/outputs/space_rtc_v1/README.md)。A技术验收完成，科学NO_GO；停止此配方，不扫参/扩大实验/改报告，既有授权覆盖任务push |
 
 
 ## 当前：SPACE正文审查与改进设计（完成，未运行）

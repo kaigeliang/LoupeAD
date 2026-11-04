@@ -1,0 +1,513 @@
+{
+  "segments": [
+    {
+      "class_name": "capsules",
+      "segment": "warmup",
+      "checkpoint_sha256": "cc787b09ce49905a6450f7a2f67b77ca870d5f987c10a9a387079249b8289239",
+      "optimizer_step": 5000,
+      "logged_first_step": {
+        "step": 1,
+        "loss": 2.073296070098877,
+        "logical": 1.0462510585784912,
+        "kd": 1.0270450115203857,
+        "scl": 0.0,
+        "clean_gate": 1.0,
+        "elapsed_s": 0.5806938929017633
+      },
+      "logged_last_step": {
+        "step": 5000,
+        "loss": 0.5271848440170288,
+        "logical": 0.40195032954216003,
+        "kd": 0.12523454427719116,
+        "scl": 0.0,
+        "clean_gate": 0.274330198764801,
+        "elapsed_s": 265.858089880785
+      },
+      "forwards_in_training_loop": {
+        "teacher": 5000,
+        "student": 5000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "capsules",
+      "segment": "space",
+      "checkpoint_sha256": "7af7aef477a907195b7db7d4c1c71e5bff289b1861edc3e9efb7fd287ef98a73",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 0.7476919889450073,
+        "logical": 0.4151589572429657,
+        "kd": 0.12793861329555511,
+        "scl": 0.20459437370300293,
+        "clean_gate": 0.28528496623039246,
+        "weak_gate": 0.3920856714248657,
+        "strong_gate": 0.1668468564748764,
+        "elapsed_s": 0.6231261771172285
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.4421844184398651,
+        "logical": 0.27437934279441833,
+        "kd": 0.08541455119848251,
+        "scl": 0.08239051699638367,
+        "clean_gate": 0.33996084332466125,
+        "weak_gate": 0.5257161259651184,
+        "strong_gate": 0.16799531877040863,
+        "elapsed_s": 570.288993250113
+      },
+      "forwards_in_training_loop": {
+        "teacher": 5000,
+        "student": 15000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "capsules",
+      "segment": "same_aug",
+      "checkpoint_sha256": "764f52fce238c2efde4716e83f02a1897088aaabe21738f6441ff5329598a0a5",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 0.7647440433502197,
+        "logical": 0.4151589572429657,
+        "kd": 0.12793861329555511,
+        "scl": 0.20459437370300293,
+        "clean_gate": 0.28528496623039246,
+        "weak_gate": 0.3920856714248657,
+        "strong_gate": 0.1668468564748764,
+        "extra": 0.01705208234488964,
+        "extra_gate": 0.6373365521430969,
+        "elapsed_s": 0.14282844704575837
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.45040589570999146,
+        "logical": 0.26952746510505676,
+        "kd": 0.09044709801673889,
+        "scl": 0.08533409982919693,
+        "clean_gate": 0.33895355463027954,
+        "weak_gate": 0.5334605574607849,
+        "strong_gate": 0.17485035955905914,
+        "extra": 0.005097239278256893,
+        "extra_gate": 0.6121909022331238,
+        "elapsed_s": 719.6861709100194
+      },
+      "forwards_in_training_loop": {
+        "teacher": 10000,
+        "student": 20000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "capsules",
+      "segment": "aug_kd",
+      "checkpoint_sha256": "66a260214cdee312aa0fd714810991185b909716d18671e92ebaab88842485db",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 0.9577665328979492,
+        "logical": 0.4151589572429657,
+        "kd": 0.12793861329555511,
+        "scl": 0.20459437370300293,
+        "clean_gate": 0.28528496623039246,
+        "weak_gate": 0.3920856714248657,
+        "strong_gate": 0.1668468564748764,
+        "extra": 0.2100745141506195,
+        "extra_gate": 0.6373365521430969,
+        "elapsed_s": 0.14092756598256528
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.47548165917396545,
+        "logical": 0.273983895778656,
+        "kd": 0.09322400391101837,
+        "scl": 0.08952634036540985,
+        "clean_gate": 0.3397881090641022,
+        "weak_gate": 0.5342494249343872,
+        "strong_gate": 0.16847695410251617,
+        "extra": 0.018747419118881226,
+        "extra_gate": 0.5652744174003601,
+        "elapsed_s": 718.7181514850818
+      },
+      "forwards_in_training_loop": {
+        "teacher": 10000,
+        "student": 20000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "capsules",
+      "segment": "rtc",
+      "checkpoint_sha256": "80211aeb69a9f18f1e0ba5a4c00bceee3cd3271695310647ef4d2aa265d16e22",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 0.9458063840866089,
+        "logical": 0.4151589572429657,
+        "kd": 0.12793861329555511,
+        "scl": 0.20459437370300293,
+        "clean_gate": 0.28528496623039246,
+        "weak_gate": 0.3920856714248657,
+        "strong_gate": 0.1668468564748764,
+        "extra": 0.19811436533927917,
+        "extra_gate": 0.6373365521430969,
+        "elapsed_s": 0.1400600280612707
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.4640679955482483,
+        "logical": 0.2698729634284973,
+        "kd": 0.09593497961759567,
+        "scl": 0.09172642230987549,
+        "clean_gate": 0.3486078977584839,
+        "weak_gate": 0.5321850180625916,
+        "strong_gate": 0.17341956496238708,
+        "extra": 0.006533612962812185,
+        "extra_gate": 0.5970616936683655,
+        "elapsed_s": 719.4409472830594
+      },
+      "forwards_in_training_loop": {
+        "teacher": 10000,
+        "student": 20000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "cashew",
+      "segment": "warmup",
+      "checkpoint_sha256": "4473ca12de9877fea9cc82190aa0f500c3aae5c70912bf7949dcb981069432b6",
+      "optimizer_step": 5000,
+      "logged_first_step": {
+        "step": 1,
+        "loss": 2.0388598442077637,
+        "logical": 1.0410083532333374,
+        "kd": 0.997851550579071,
+        "scl": 0.0,
+        "clean_gate": 1.0,
+        "elapsed_s": 0.5613041340839118
+      },
+      "logged_last_step": {
+        "step": 5000,
+        "loss": 0.7372931838035583,
+        "logical": 0.40861231088638306,
+        "kd": 0.3286808729171753,
+        "scl": 0.0,
+        "clean_gate": 0.31801390647888184,
+        "elapsed_s": 265.9533268220257
+      },
+      "forwards_in_training_loop": {
+        "teacher": 5000,
+        "student": 5000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "cashew",
+      "segment": "space",
+      "checkpoint_sha256": "1c7c5a51b4427acab04754c921ec785eef851ac87d1efcaf19fc7cd2356c1e48",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 1.1562097072601318,
+        "logical": 0.5330669283866882,
+        "kd": 0.3288525640964508,
+        "scl": 0.29429030418395996,
+        "clean_gate": 0.314688116312027,
+        "weak_gate": 0.544402003288269,
+        "strong_gate": 0.3264857530593872,
+        "elapsed_s": 0.5784927869681269
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.6975152492523193,
+        "logical": 0.381963312625885,
+        "kd": 0.20740489661693573,
+        "scl": 0.1081470400094986,
+        "clean_gate": 0.3507271111011505,
+        "weak_gate": 0.5895398259162903,
+        "strong_gate": 0.3248133063316345,
+        "elapsed_s": 562.3791430250276
+      },
+      "forwards_in_training_loop": {
+        "teacher": 5000,
+        "student": 15000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "cashew",
+      "segment": "same_aug",
+      "checkpoint_sha256": "4bc640cd57ddb93b76f0c53b95195b3bfb6c813a257f35bea2898e256472df06",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 1.2177132368087769,
+        "logical": 0.5330669283866882,
+        "kd": 0.3288525640964508,
+        "scl": 0.29429030418395996,
+        "clean_gate": 0.314688116312027,
+        "weak_gate": 0.544402003288269,
+        "strong_gate": 0.3264857530593872,
+        "extra": 0.061503466218709946,
+        "extra_gate": 0.5465079545974731,
+        "elapsed_s": 0.14000627398490906
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.7094330787658691,
+        "logical": 0.3719828724861145,
+        "kd": 0.21740390360355377,
+        "scl": 0.11210104078054428,
+        "clean_gate": 0.3527441620826721,
+        "weak_gate": 0.5928049683570862,
+        "strong_gate": 0.3295973241329193,
+        "extra": 0.007945246063172817,
+        "extra_gate": 0.6091067790985107,
+        "elapsed_s": 717.3029369949363
+      },
+      "forwards_in_training_loop": {
+        "teacher": 10000,
+        "student": 20000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "cashew",
+      "segment": "aug_kd",
+      "checkpoint_sha256": "212e776a5a0376509cc8bbb47ee1704ebc2b7a6abd2e5f32698b09e2ee0ec55d",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 1.577061414718628,
+        "logical": 0.5330669283866882,
+        "kd": 0.3288525640964508,
+        "scl": 0.29429030418395996,
+        "clean_gate": 0.314688116312027,
+        "weak_gate": 0.544402003288269,
+        "strong_gate": 0.3264857530593872,
+        "extra": 0.4208516776561737,
+        "extra_gate": 0.5465079545974731,
+        "elapsed_s": 0.13933876296505332
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.7813593149185181,
+        "logical": 0.37723514437675476,
+        "kd": 0.2311679571866989,
+        "scl": 0.12692949175834656,
+        "clean_gate": 0.35366177558898926,
+        "weak_gate": 0.5945447087287903,
+        "strong_gate": 0.33091434836387634,
+        "extra": 0.046026766300201416,
+        "extra_gate": 0.5166148543357849,
+        "elapsed_s": 715.9031704480294
+      },
+      "forwards_in_training_loop": {
+        "teacher": 10000,
+        "student": 20000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    },
+    {
+      "class_name": "cashew",
+      "segment": "rtc",
+      "checkpoint_sha256": "b9f8915499a78241ff83c4421759c3ff93abf907d0a87961d3395ef733bc9b12",
+      "optimizer_step": 10000,
+      "logged_first_step": {
+        "step": 5001,
+        "loss": 1.5838415622711182,
+        "logical": 0.5330669283866882,
+        "kd": 0.3288525640964508,
+        "scl": 0.29429030418395996,
+        "clean_gate": 0.314688116312027,
+        "weak_gate": 0.544402003288269,
+        "strong_gate": 0.3264857530593872,
+        "extra": 0.427631676197052,
+        "extra_gate": 0.5465079545974731,
+        "elapsed_s": 0.1444409410469234
+      },
+      "logged_last_step": {
+        "step": 10000,
+        "loss": 0.7346558570861816,
+        "logical": 0.3700457811355591,
+        "kd": 0.2321251481771469,
+        "scl": 0.120295450091362,
+        "clean_gate": 0.35954606533050537,
+        "weak_gate": 0.5915576815605164,
+        "strong_gate": 0.3342941105365753,
+        "extra": 0.012189479544758797,
+        "extra_gate": 0.588333249092102,
+        "elapsed_s": 718.7028250589501
+      },
+      "forwards_in_training_loop": {
+        "teacher": 10000,
+        "student": 20000,
+        "student_ema": 5000,
+        "ae": 5000,
+        "fm": 5000
+      }
+    }
+  ],
+  "plans": {
+    "capsules": {
+      "kind": "DETERMINISTIC_PLAN_FROM_FROZEN_SOURCE_NOT_OBSERVED_STEP_LEDGER",
+      "source_ids": [
+        "capsules/Data/Images/Normal/023.JPG",
+        "capsules/Data/Images/Normal/025.JPG",
+        "capsules/Data/Images/Normal/028.JPG",
+        "capsules/Data/Images/Normal/029.JPG"
+      ],
+      "indices_sha256": "b508753eab1bf594952881da14d9a61f924f961803e69fb200cf71e1dd78b6a4",
+      "warmup_counts": {
+        "3": 1262,
+        "2": 1199,
+        "0": 1318,
+        "1": 1221
+      },
+      "postwarmup_counts": {
+        "2": 1243,
+        "3": 1260,
+        "1": 1235,
+        "0": 1262
+      },
+      "first_16_indices": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        0,
+        2,
+        3,
+        3,
+        3,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "first_16_postwarmup_indices": [
+        2,
+        3,
+        3,
+        1,
+        0,
+        2,
+        0,
+        3,
+        3,
+        0,
+        2,
+        1,
+        1,
+        3,
+        3,
+        2
+      ]
+    },
+    "cashew": {
+      "kind": "DETERMINISTIC_PLAN_FROM_FROZEN_SOURCE_NOT_OBSERVED_STEP_LEDGER",
+      "source_ids": [
+        "cashew/Data/Images/Normal/024.JPG",
+        "cashew/Data/Images/Normal/025.JPG",
+        "cashew/Data/Images/Normal/026.JPG",
+        "cashew/Data/Images/Normal/027.JPG"
+      ],
+      "indices_sha256": "b508753eab1bf594952881da14d9a61f924f961803e69fb200cf71e1dd78b6a4",
+      "warmup_counts": {
+        "3": 1262,
+        "2": 1199,
+        "0": 1318,
+        "1": 1221
+      },
+      "postwarmup_counts": {
+        "2": 1243,
+        "3": 1260,
+        "1": 1235,
+        "0": 1262
+      },
+      "first_16_indices": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        0,
+        2,
+        3,
+        3,
+        3,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "first_16_postwarmup_indices": [
+        2,
+        3,
+        3,
+        1,
+        0,
+        2,
+        0,
+        3,
+        3,
+        0,
+        2,
+        1,
+        1,
+        3,
+        3,
+        2
+      ]
+    }
+  },
+  "training_loop_network_calls": {
+    "teacher": 80000,
+    "student": 160000,
+    "student_ema": 50000,
+    "ae": 50000,
+    "fm": 50000
+  },
+  "source_derived_auxiliary_calls": {
+    "clean_teacher_cache": 16,
+    "checkpoint_reload_maps": 20,
+    "prediction_maps": 3584,
+    "threshold_calibration_maps": 160,
+    "map_normalization_maps": 64
+  },
+  "source_derived_formal_total_network_calls": {
+    "teacher": 83844,
+    "student": 160000,
+    "student_ema": 53828,
+    "ae": 53828,
+    "fm": 53828
+  },
+  "actual_optimizer_steps": 50000,
+  "independent_arm_equivalent_steps": 80000,
+  "fork_evidence": "Frozen-source warmup reload + identical first post-fork core losses + checkpoint/optimizer endpoints; no per-arm initial-state digest or per-step data ledger was saved.",
+  "not_claimed": "Independent historical replay of every step/input or proof of all intermediate training states. Smoke is outside this formal attempt and must be accounted separately."
+}

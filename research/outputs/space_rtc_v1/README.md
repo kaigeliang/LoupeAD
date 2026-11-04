@@ -1,6 +1,72 @@
 # SPACE重实现与残差一致性小试
 
-2026-11-04，AB-009。正式训练运行中；性能结果尚未产生。用户已授权四臂小规模验证，A实现执行，既有B独立审查关键科学/代码问题。
+2026-11-04，AB-009。**COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。SPACE论文重实现、四臂短程小试及独立数值审计完成；RTC未达到减少误报且不增加漏检的目标，58/144门失败。SPACE论文标准性能尚未复现。A实现执行与AI审图，B独立审查关键实现、协议和数值。
+
+## 本轮结果与决定
+
+以下单元格为 **误报FP / 漏检FN**；clean各64正常、64异常，六扰动各384次正常/异常判断，来源仍各64张，不能把重复条件当独立样本。每类每臂阈值只由20张clean正常cal固定。
+
+| 方法 | clean FP/FN | 六扰动 FP/FN | 任一条件误报的正常源/64 | 任一条件漏检的异常源/64 |
+|---|---:|---:|---:|---:|
+| SPACE论文重实现 | 24 / 27 | 215 / 121 | 47 | 34 |
+| 相同增强一致性 | 15 / 26 | 163 / 122 | 39 | 33 |
+| 普通同视图增强蒸馏（相同门控） | 23 / 25 | 241 / 81 | 64 | 33 |
+| RTC残差一致性 | 16 / 28 | 161 / 141 | 41 | 33 |
+
+相对SPACE，RTC六扰动少54次FP，却多20次FN；相对同增强仅少2次FP，却多19次FN，clean还多1次FP、2次FN。因此停止此固定配方，不扫参、不重调阈值或挑选有利条件，也不自动扩大实验。
+
+![每条件误报与漏检](evaluation/fp_fn_conditions.png)
+
+| 条件 | SPACE | 同增强 | 同门控增强蒸馏 | RTC |
+|---|---:|---:|---:|---:|
+| dim | 25 / 25 | 21 / 22 | 23 / 23 | 19 / 24 |
+| bright | 38 / 23 | 24 / 21 | 34 / 17 | 25 / 23 |
+| +12° | 30 / 21 | 19 / 27 | 25 / 20 | 17 / 27 |
+| −12° | 41 / 18 | 30 / 22 | 34 / 21 | 32 / 27 |
+| blur | 38 / 23 | 32 / 18 | 64 / 0 | 32 / 24 |
+| combined | 43 / 11 | 37 / 12 | 61 / 0 | 36 / 16 |
+
+aug_kd在blur下64张正常图全部报警，零FN不能当作缺陷辨别成功。分支对照同样没有建立RTC优势：仅结构支的六扰动FP/FN为SPACE141/146、same_aug131/116、aug_kd92/177、RTC103/164。该分支表是冻结辅助评价，不用于另选新方法。
+
+源级分层配对bootstrap（2000次，六条件随同一源整体抽样）下，RTC对same_aug的FPR差−0.52pp，95%区间[−3.12,+1.82]pp；FNR差+4.95pp，区间[+1.56,+8.59]pp。区间仅条件于本次训练seed与cal，不覆盖训练/参考选择不确定性。[全部分类别指标、144门与区间](evaluation/summary.json)。
+
+## 机制、缺陷支持与正常热点
+
+残差变化确有减小：正常图dim/bright/blur的平均residual-delta MSE，同增强为0.04626/0.05296/0.82094，RTC为0.03521/0.04208/0.35674；异常图blur也从0.86601降到0.38207。这表明“残差稳定”会同时作用于正常和异常，尚未建立对缺陷证据的选择性保护；不是对每个错误的完整因果分解。
+
+六扰动相对same_aug，RTC消除12次正常FP、另增10次FP；救回6次报警、另增25次FN，其中19次丢失了对照原有的GT内超阈值证据。全部七条件对same_aug的8次救回仅1次GT支持、7次无GT支持；对SPACE为21救回/15GT支持/6无GT支持，对aug_kd为6/4/2。[全部变化及GT峰值](evaluation/changes.json)保留每项比较，GT支持仅表示固定256栅格标注内超过各臂阈值，不代表完整定位质量。
+
+A实际查看13页、51显示行（去重复44个对照×源×条件变化案例），包括全部15次NO_GT救回比较及16行正常图变化示例；不是对全3584张预测逐图目视。完整无GT集合涉及9张异常来源、11种源×条件。目视峰值分成6次产品非GT表面、3次产品近GT、6次产品轮廓混合；没有确认纯外背景峰的救回，但不能据此排除背景贡献或把这些救回当作真实缺陷恢复。
+
+| 无GT支持来源 | 条件与对照 | A目视热点 |
+|---|---|---|
+| capsules/006 | +12°；SPACE、aug_kd | 另一颗胶囊表面 |
+| capsules/028 | clean；SPACE、same_aug | 另一颗胶囊表面 |
+| capsules/012 | clean、dim；same_aug | clean靠近GT，dim在另一颗胶囊 |
+| cashew/089 | bright；SPACE | 左下产品轮廓混合 |
+| cashew/061 | dim：SPACE、aug_kd；bright：SPACE、same_aug | dim靠近微小GT但GT内未过阈值；bright在内凹轮廓 |
+| cashew/018 | combined；SPACE | 左上轮廓，未由标注缺损处支撑 |
+| cashew/063 | +12°；same_aug | 右上表面，远离微小GT |
+| cashew/085 | bright；same_aug | 下方轮廓，未由裂纹GT支撑 |
+| cashew/092 | combined；same_aug | 左上轮廓，远离长条GT |
+
+[AI审图回执与逐例页码](evaluation/visual_review.json)；[无GT救回图册起点](evaluation/visuals/cases_01.png)；[同增强对照的真实GT响应丢失示例](evaluation/visuals_same_aug/cases_03.png)；[正常图新增/消除误报示例](evaluation/visuals_same_aug/cases_04.png)。各图册选择清单保存于对应目录selection.json，渲染状态与后来的AI目视回执分开；未冒称人工标注或B视觉复核。
+
+A封存后几何检查发现：448个异常源×条件无空GT；正常FP最大值落在旋转新增无效填充区域的次数为SPACE1、same_aug1、aug_kd7、RTC1。其余峰有效不等于感受野不接触边界，不能把全部误报归因于旋转填充。[几何诊断](evaluation/visibility_diagnostic.json)不改变冻结判定。
+
+## 基线资格与结论边界
+
+这轮基线本身尚不足以支持“改善成熟SPACE”的结论。SPACE重实现clean在capsules误报20/32、cashew漏检24/32；辅助描述的clean image AUROC分别0.7676/0.6270，远未建立标准性能复现。K4、10k步、未确认的EMA/FE语义、校准正常尾部代表性及论文协议差异均待进一步区分；本轮不能断言某一项就是低分原因。cal上的q95也不保证query或扰动后的5%误报率。
+
+因此已完成的是**可核查实现与受控短程试验**，未完成的是**论文标准协议性能复现**。RTC固定配方在本试验失败；这既不证明SPACE论文方法无效，也不否定所有残差一致性变体。若继续此研究，优先补齐基线实现/训练/校准资格，而非据当前少FP就扩大RTC；当前没有启动该后续工作。
+
+## 核验、成本与归档
+
+- A14项CPU检查、32步真实GPU smoke通过；B预审361项独立CPU检查通过。真实结果审计92044检查、469768635数值通过：3584预测、160cal地图、64normalization地图、3902输入文件末尾重hash，独立复算144门及NO_GO。[B回执](audit/receipt.json)及[训练历史核验](audit/training_review.json)。
+- B未导入producer实现，独立FP64地图最大差1.4169e−7；保存分数与严格报警逐值一致。训练历史依赖冻结源码、日志、optimizer终点及fork首步一致，未逐步重训；drift只核保存标量代数，不冒称重算未保存的特征。
+- A6000单卡，50k实际优化步（80k独立臂等价），训练5974.24秒；正式pipeline6356.98秒，其中预测阶段325.98秒包含加载/校准/缓存I/O，非纯模型延迟。峰值allocated约1.11GiB。所有臂部署路径相同，没有测得独立推理加速结论。32步smoke另外列于[gpu_smoke_receipts.json](gpu_smoke_receipts.json)。
+- [pipeline完成回执](pipeline_status.json)、[执行合同](contract.json)、[预测封存](prediction_seal.json)、[全部逐图预测无损gzip](predictions.json.gz)、[成本与辅助AUROC](evaluation/presentation_receipt.json)、[校准与GPU释放快照](closure.json)均保留。解压predictions的SHA必须等于seal中predictions.json；大权重与原始地图保持远端原路径。
+- A技术验收完成，科学NO_GO；不合并dev/main、不改课程报告。仅任务分支research/space-rtc及[draft PR49](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/49)，仍依赖PR48。
 
 ## 复现资格
 
@@ -16,7 +82,7 @@
 
 - PDN-M教师和学生均384通道、56²输出；RGB直接resize256²，ImageNet输入mean/std。教师统计只来自K4。
 - FE在第三方AE的encoder末端kernel8瓶颈由64改256，decoder首层输入相应改256，输出仍384。该层解释基于基础代码，不是作者确认的完整层表。FM三层384→384、3×3、padding1，前两层ReLU，最后residual加输入。FE会收到FM误差梯度，student不接收逻辑支路梯度。
-- criterion为逐C×H×W EMA .999。首步用全位置KD、随后使用上一时刻criterion，末尾更新。weak loss按正文Eq5的D_ow，区别于Algorithm A第24行D_os；空选集返回有梯度路径的零。
+- criterion为逐C×H×W EMA .999。首步用全位置KD、随后使用上一时刻criterion，末尾更新。weak loss按正文Eq5的D_ow，区别于Algorithm A第24行D_os；空选集返回有梯度路径的零。所有选择性损失（含FM的top1%误差）均取选中元素均值：这是依据Algorithm A与上游hard mining作的分母解释，正文期望记号本身未唯一规定FM分母。该选择从冻结源码起即如此，没有因结果调整。
 - 学生权重EMA论文语义不全：本实现online学生训练，shadow=.999用于FM输入及最终两支评分；不把权重EMA与criterion EMA混淆。这项属于IMPLEMENTATION_CHOICE。
 - 所有臂用相同弱平移±3px、H/V独立50%翻转再RandAugment N4/M10、逻辑支ColorJitter(.2,.2,.2)。原SPACE不额外逆变换特征。Adam lr1e-4固定、学生decay1e-5、FE/FM1e-6，batch1，FP32；学习率/调度是披露的补充选择。
 - structural/logical各用独立正常验证图地图q90/q99.5线性归一化，继承EfficientAD的0.1倍率；不裁剪负值，等权融合、pad4再双线性到256²、max评分。各臂20正常cal线性q95、严格>报警，跨条件固定。
@@ -48,9 +114,9 @@
 
 代码：`scripts/space_rtc/{model,run,check}.py`。远端根 `/data/disk1/home/kgliang033/runs/space_rtc_v1_20261104`，预检与正式attempt分目录，冻结运行代码不可就地改。教师sha256 `a66e1513cbc252e7907531ef4536155e338a48e8edf3a5e6a66498f661414b9c`，common.py sha256 `0c40d52b7999cfca890ad42dc8171ed538f37c7e1d0f4b669db834ee5232fee8`。所有训练权重、原图和大地图缓存只在远端保留，不进入Git。
 
-当前：A14项CPU+32步GPU smoke通过；B361项独立CPU及源码/协议预审PASS，正式attempt01已启动，supervisor PID1718847，源码a5b3525，contract9051c021，结果不作提前判断。原SPACE阅读文档作为历史设计保留，本页是这轮执行/结果唯一入口。
+正式attempt01已完成，启动时supervisor PID1718847现已退出；冻结源码a5b3525、contract9051c021未改变。原SPACE阅读文档作为历史设计保留，本页是这轮执行/结果唯一入口。
 
-正式运行完整manifest已归档到[manifest.json](manifest.json)，与[contract](contract.json)哈希一致。B结果审计器另存`scripts/space_rtc/audit.py`，不参与训练；A已复核，合成210检查通过，真实结果审核尚未运行。源级训练历史只能由冻结代码、日志、共同warmup与optimizer步数支持，不冒称独立逐步重训。
+正式运行完整manifest已归档到[manifest.json](manifest.json)，与[contract](contract.json)哈希一致。B结果审计器另存`scripts/space_rtc/audit.py`，不参与训练；A已复核，合成210检查通过，真实结果审核已PASS（见上方审计回执）。源级训练历史只能由冻结代码、日志、共同warmup与optimizer步数支持，不冒称独立逐步重训。
 
 以下是服务器上未来重放同一冻结版本的命令示例，本轮未重复执行。输出目录必须是新目录，旧checkpoint和证据不得覆盖。需要同一合法数据副本、已固定的教师资产和环境；不会借用任何query图训练。
 
@@ -69,4 +135,4 @@ cp "$SPACE_SOURCE/protocol.json" "$SPACE_SOURCE/contract.json" "$SPACE_REPLAY/"
 CUDA_VISIBLE_DEVICES=0 "$SPACE_PY" "$SPACE_REPLAY/source/launch.py" --out "$SPACE_REPLAY"
 ```
 
-原始父cohort必须保持，重建manifest若不等于冻结哈希，launcher会拒绝。原卡忙碌时按仓库共享GPU规则重新检查，不把上述卡号当独占预留。独立审计与报告图是完成后的CPU步骤，不改变训练或阈值。
+原始父cohort必须保持，重建manifest若不等于冻结哈希，launcher会拒绝。原卡忙碌时按仓库共享GPU规则重新检查，不把上述卡号当独占预留。独立审计与报告图均为封存后的CPU步骤，不改变训练或阈值。后处理入口为scripts/space_rtc/{audit,report,visibility,visualize}.py；visualize可用--control same_aug输出独立的补充图册，新输出目录不得覆盖原图册。
