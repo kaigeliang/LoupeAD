@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [拍摄条件鲁棒性：共享参考成像状态](acquisition_state_v1/README.md)：AB-008 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；两类128历史query含64正常、7条件、clean阈值固定。六扰动FP/FN16/87，对四旋转分数均值15/99、热图均值17/86；11门失败，新状态机制未建立。4092forward、两阶段独立数值审核通过，背景/非GT救回单列。
+- [拍摄条件鲁棒性：共享参考成像状态](acquisition_state_v1/README.md)：AB-008 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；两类128历史query含64正常、7条件、clean阈值固定。六扰动FP/FN16/87，对四旋转分数均值15/99、热图均值17/86；11门失败，新状态机制未建立。4092forward、两阶段独立数值审核通过，背景/非GT救回单列。 后续[缓存归因](acquisition_state_v1/cache_attribution/README.md)完成：0forward，17次新增错误及全部正常配对、组件交换和插值敏感度保留。
 
 - [双向局部内容转移：方法与验证设计](reciprocal_evidence_design_v1/README.md)：AB-007设计完成，DESIGN_ONLY / NOT_RUN；从正常热点与单向替换失败提出两方向内容交换假设，固定正常校准、来源排除、强对照与停止条件；零新实验，不是已验证结果或全球原创性结论。
 
