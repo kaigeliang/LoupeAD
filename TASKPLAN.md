@@ -1,5 +1,14 @@
 # 当前状态与待办
 
+## 当前：SPACE论文重实现与RTC四臂小试（AB-009，预检通过，待启动）
+
+用户明确授权“先把SPACE复现出来，再小规模验证……和原SPACE、相同增强、普通增强蒸馏比较，正常图也一起评估”。A负责实现/执行，既有B baseline_audit负责关键实现/协议独立复核，不增加聊天。新分支research/space-rtc、worktree project/space-rtc，base固定7a279064（PR48及其依赖尚未合并），不改dev/main或report。
+
+范围：SPACE paper reimplementation（未定位作者代码），两类capsules/cashew，K4/seed0，128历史开发query含64正常+16 map-normalization normals+40 normal cal；cal仅用于阈值，绝不进训练或EMA。四臂同初始化、数据顺序、基本增强，5000预热+5000正式步，末步固定，无测试选模型。预计实测后限额：总有效训练80000步（共享预热后实际50000步），最多6 GPU小时、24GiB，非有限值/资格失败立即停。CPU与32步GPU smoke另计最多10分钟；禁止自动扩参。
+
+状态PRELAUNCH_PASS / PAPER_REIMPLEMENTATION_NOT_OFFICIAL，人工门槛COVERED_BY_EXISTING_AUTHORIZATION；A14项CPU与32步GPU smoke通过；B独立361项CPU检查与源码/协议预审通过，A批准冻结执行。结果入口research/outputs/space_rtc_v1/README.md。后续依次：来源/歧义记录、公式和梯度测试、数据隔离、短程资格、冻结四臂训练、封存后评价全正常FP/FN与缺陷支持。完整论文标准训练/全测试分数复现不由这轮K4短试冒充。
+
+
 ## 当前：SPACE正文审查与改进设计（完成，未运行）
 
 用户要求先研究SPACE及可改进点。A已核arXiv v1方法、评分、实施说明与附录伪代码；[唯一结果入口](research/outputs/space_review_v1/README.md)。SPACE本身用max，不套用AnomalyDINO top15失效。提出正常拍摄变化下的师生残差传输一致性，门控单独消融，必须击败同增强普通蒸馏；r0=0时二者等价，正常稳定不保证缺陷保护。
