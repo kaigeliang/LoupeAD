@@ -1,0 +1,497 @@
+{
+  "version": "crop-fusion-course-v2",
+  "status": "FULL_SCOPE_DESIGN_FROZEN_IMPLEMENTATION_AND_EXECUTION_NOT_RUN",
+  "authorization": "User explicitly requests VisA12 and classicalMVTecAD15 complete protocol, official controls, normal budgets, cache reuse and minimum reruns; no experiments. Metadata/hash operations only.",
+  "entrypoint": "docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议",
+  "selection_manifest_sha256": "70e4d5f032fa82b1cb6130e6c42f68ef6abc76464c07ec35943da71387b57fbe",
+  "latest_assignment_sha256": "266206a8b2cc68842a11b4268faca8aa827e9a0f00dd6ff1861b9657be0db994",
+  "official_source_commit": "b9d1c2648e3a5247437d4d953d907a8f3d994457",
+  "official_source_files_sha256": {
+    "run_anomalydino.py": "315384476f12ec8fa1889f3643a78f9f3feaca1992431dcde5f94e65af6c73f3",
+    "src/detection.py": "760fcc7cf0a272f25a9cb9ce34a7f68cb351d1578fa9af2790f450e3574ac3cd",
+    "src/backbones.py": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540",
+    "src/utils.py": "8762ee1e6333f07720766381c064e0235440001e9b1889bd8d399984948b729b",
+    "src/post_eval.py": "5ded024a6178a01815e4b37dfd812968fc605e0813546cfd00c41a63c840f7dd"
+  },
+  "dinov2_source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "weight_expected_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "weight_live_hash_checked_this_turn": true,
+  "shots": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "conditions": [
+    "clean"
+  ],
+  "normal_budget": {
+    "reference_sources_per_class_configuration": "K",
+    "calibration_sources_per_class": 20,
+    "extra_fit_sources": 0,
+    "training_updates": 0,
+    "calibration_only": "numpy.quantile(scores,0.95,method=linear); NG iff score>threshold; no fit/normalization/bank/crop selection",
+    "quantile_formula_20": "0.95*x_sorted[18]+0.05*x_sorted[19]",
+    "no_pixel_threshold_fit_from_demo_cal": true,
+    "per_dataset": {
+      "visa": {
+        "calibration": 240,
+        "reference_union_all_configs": 288
+      },
+      "mvtec_ad": {
+        "calibration": 300,
+        "reference_union_all_configs": 360
+      }
+    },
+    "toothbrush_feasibility": "60train=20cal+40eligible, need first24 union,16 unused; no shortage or role overlap",
+    "no_external_fit": "No old AE train/val, old100cal/50fit, prior20random cal, test normals or auxiliary datasets used to fit fusion. Same fixed recipe bothdatasets."
+  },
+  "official_control": {
+    "name": "AD_official",
+    "backbone": "dinov2_vits14",
+    "resolution": "short edge448, torchvision PIL BICUBIC antialias, crop bottom/right to multiple14",
+    "decoder": "cv2.imread COLOR then BGR2RGB as pinned official detection.py",
+    "preprocess": "agnostic",
+    "reference_rotations": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "mask_ref_images": false,
+    "query_mask": "Exact pinned get_dataset_info(dataset,agnostic) class policy: VisA12 allTrue; MVTec only capsule,hazelnut,pill,screw,toothbrush True, remaining10False/allones. Do not force mask on textures.",
+    "pca_rng": "reset numpy RNG to0 immediately before each official PCA call in all methods; explicit reproducibility wrapper, no mask-rule changes",
+    "distance": "FAISS IndexFlatL2, normalized float32 features, k=1, squaredL2/2",
+    "faiss_on_cpu": true,
+    "image_score": "official mean_top1p of zero-filled masked native patch vector, denominator ALL patch positions",
+    "pixel_map": "official dists2map to original image HxW, bilinear resize then scipy Gaussian sigma4",
+    "no_max_or_zscore_fusion": true,
+    "only_wrappers": "manifest/calibration exclusion, pinned RNG/dependencies, feature-cache injection/export; detector source not edited",
+    "datasets_isolated": true
+  },
+  "crop_recipe": {
+    "name": "CropFusion_K",
+    "old_HiFusion_equivalent": false,
+    "changes_from_old": [
+      "no50-fit IQR scaling",
+      "no max(z_top,z_max) readout",
+      "official native bicubic geometry per view instead of square448 bilinear",
+      "new reference identities/calibration/seed protocol"
+    ],
+    "boxes": "cw=round(4*w/7),ch=round(4*h/7); (0,0),(w-cw,0),(0,h-ch),(w-cw,h-ch); Python ties-to-even",
+    "reference_order": "crop original first, then official rotate each crop8 angles, then official prepare_image; pool4 crops of sameK sources in separate local bank",
+    "query_order": "original whole plus4 original crops; query crops unrotated; official prepare_image per view",
+    "local_mask": "Use same dataset/class whole-query mask; nearest projection on assembled local map when enabled, allones for unmasked MVTec classes; no crop-specific PCA",
+    "raw_maps": "W_raw=cv2.resize(masked native whole distances,original w,h,INTER_LINEAR); each crop distance grid resized to its original crop box using INTER_LINEAR; overlapping local maps average by coverage count; official resize convention includes its patch-multiple trimming behavior",
+    "fused_map": "Gaussian_sigma4(0.5*W_raw+0.5*H_raw) in original source-pixel coordinates",
+    "image_score": "mean largest max(1,floor(0.01*H*W)) fused-map pixels; no per-image normalization",
+    "no_hole_rule": "fixed4corner geometry must cover all original pixels; fail geometry check on zero coverage rather than invent fallback",
+    "low_detail_control": "original RGB downsample via official PIL bicubic to the whole pre-trim short-edge448 resized HxW, then PIL bicubic back to original HxW; derive same4 boxes; same reference transformations/bank sizes/fusion/readout; do not degrade whole branch"
+  },
+  "template": {
+    "name": "Template",
+    "reference_sources": "sameK IDs, no rotations or additional training",
+    "geometry": "official whole resize+multiple14 crop before RGB residual; if reference/query tensor geometries differ, resize reference RGB to query geometry using bilinear, record this",
+    "selection": "minimum mean absolute RGB residual acrossK references, noECC",
+    "map": "mean absolute RGB residual in[0,1], resize original HxW then Gaussian sigma4",
+    "image_score": "top1percent full-resolution map mean"
+  },
+  "matrix": {
+    "main_methods": [
+      "Template",
+      "AD_official",
+      "CropFusion_K"
+    ],
+    "main_class_configurations": 972,
+    "ablation_K": 4,
+    "ablation_methods": [
+      "W_map_top1",
+      "HiCrop_only",
+      "LoFusion_K"
+    ],
+    "ablation_class_configurations": 243,
+    "main_and_ablation_class_configurations": 1215,
+    "test_score_rows": 174915,
+    "calibration_score_rows": 24300,
+    "W_map_top1": "AD_official pixel map unchanged; use same full-map top1 readout as fusion; attribution control only, not official baseline",
+    "HiCrop_only": "same assembled H as main; no new encoding or neighbor search",
+    "LoFusion_K": "additional low-detail crop encoding/matching only, reuse W",
+    "scope": "VisA12 plus MVTecAD15 independently",
+    "by_dataset": {
+      "visa": {
+        "main_class_configurations": 432,
+        "ablation_class_configurations": 108,
+        "efficiency_groups": 36,
+        "test_score_rows": 97290,
+        "cal_score_rows": 10800
+      },
+      "mvtec_ad": {
+        "main_class_configurations": 540,
+        "ablation_class_configurations": 135,
+        "efficiency_groups": 45,
+        "test_score_rows": 77625,
+        "cal_score_rows": 13500
+      }
+    }
+  },
+  "planned_unique_encoder_views_without_reuse": {
+    "by_dataset": {
+      "visa": {
+        "whole_query": 2402,
+        "whole_reference": 2304,
+        "high_query": 9608,
+        "high_reference": 9216,
+        "main_total": 23530,
+        "low_query": 9608,
+        "low_reference_K4": 4608,
+        "with_ablation_total": 37746,
+        "efficiency": 3240,
+        "technical_qualification_max": 1056
+      },
+      "mvtec_ad": {
+        "whole_query": 2025,
+        "whole_reference": 2880,
+        "high_query": 8100,
+        "high_reference": 11520,
+        "main_total": 24525,
+        "low_query": 8100,
+        "low_reference_K4": 5760,
+        "with_ablation_total": 38385,
+        "efficiency": 4050,
+        "technical_qualification_max": 1320
+      }
+    },
+    "main_total": 48055,
+    "low_ablation_additional": 28076,
+    "production_with_ablation_total": 76131,
+    "technical_qualification_max": 2376,
+    "efficiency_query_views": 7290,
+    "all_stage_view_ceiling": 85797,
+    "conditional_mvtec_candidate_savings": 2090,
+    "production_if_all2090_candidates_pass": 74041,
+    "currently_deducted_cache_hits": 0,
+    "counting": "one encoded image view, not batch call; raw whole/Hi/Lo views shared acrossK/seeds; no duplicate budget for stored-bank reload",
+    "scope": "whole/class refs8rot; eachreference4Hi crops x8rot, Lo onlyK4; querywhole+4Hi and4Lo; benchmark disablesquerycache; 27 class aggregate counts are separate from GPU wall time"
+  },
+  "metrics": {
+    "image_primary": "For each dataset,K,seed compute perclass AUROC then unweighted datasetmacro (12 or15); mean and sampleSD(ddof1) across3seeds; perclass mean/SD retained; optional original6VisA separate",
+    "pixel_primary": "All original-resolution test pixels including normal zeroGT, perclass pooled AUROC then dataset equalmacro (12/15), seed mean/sampleSD; no27class pooled primary",
+    "secondary": [
+      "PixelAP",
+      "AUPRO@0.30",
+      "fixed-clean-q95 FP/FN, recall, FPR",
+      "paired rescued/lost images with GT-supported versus background/noGT peaks"
+    ],
+    "pixel_evaluator": "Same frozen evaluator for allmethods. Fixed 65536 bins with predeclared range[-0.0001,2.0001] forDINO distance maps and[0,1] forTemplate;131072-bin sensitivity<=0.001 absolute and exact fixed-subsetoracle; no test-selected bins/rescaling. Failure stops metrics qualification, not method retuning.",
+    "claim_gates": "Report tradeoffs and failures; no requirement all cells improve for course completion; no selecting winning arm after test",
+    "cross_dataset_claim": "MVTec is additional already-exposed benchmark, not unseen external confirmation; no dataset-specific recipe/weight/threshold selection beyond official classmask and eachclass q95",
+    "error_support": "Peak/top-scoring support versusGT descriptive only; no binary pixel calibration fitted from20demo images; classify GT-supported rescue, noGT hotspot rescue and newFP separately",
+    "pixel_exact_oracle": {
+      "shot": 4,
+      "seed": 0,
+      "methods": [
+        "Template",
+        "AD_official",
+        "CropFusion_K",
+        "W_map_top1",
+        "HiCrop_only",
+        "LoFusion_K"
+      ],
+      "test_images_by_dataset_class": {
+        "visa": {
+          "candle": [
+            "candle/Data/Images/Normal/0011.JPG",
+            "candle/Data/Images/Anomaly/000.JPG"
+          ],
+          "capsules": [
+            "capsules/Data/Images/Normal/011.JPG",
+            "capsules/Data/Images/Anomaly/000.JPG"
+          ],
+          "cashew": [
+            "cashew/Data/Images/Normal/006.JPG",
+            "cashew/Data/Images/Anomaly/000.JPG"
+          ],
+          "chewinggum": [
+            "chewinggum/Data/Images/Normal/006.JPG",
+            "chewinggum/Data/Images/Anomaly/000.JPG"
+          ],
+          "fryum": [
+            "fryum/Data/Images/Normal/006.JPG",
+            "fryum/Data/Images/Anomaly/000.JPG"
+          ],
+          "macaroni1": [
+            "macaroni1/Data/Images/Normal/0011.JPG",
+            "macaroni1/Data/Images/Anomaly/000.JPG"
+          ],
+          "macaroni2": [
+            "macaroni2/Data/Images/Normal/0011.JPG",
+            "macaroni2/Data/Images/Anomaly/000.JPG"
+          ],
+          "pcb1": [
+            "pcb1/Data/Images/Normal/0011.JPG",
+            "pcb1/Data/Images/Anomaly/000.JPG"
+          ],
+          "pcb2": [
+            "pcb2/Data/Images/Normal/0011.JPG",
+            "pcb2/Data/Images/Anomaly/000.JPG"
+          ],
+          "pcb3": [
+            "pcb3/Data/Images/Normal/0011.JPG",
+            "pcb3/Data/Images/Anomaly/000.JPG"
+          ],
+          "pcb4": [
+            "pcb4/Data/Images/Normal/0011.JPG",
+            "pcb4/Data/Images/Anomaly/000.JPG"
+          ],
+          "pipe_fryum": [
+            "pipe_fryum/Data/Images/Normal/006.JPG",
+            "pipe_fryum/Data/Images/Anomaly/000.JPG"
+          ]
+        },
+        "mvtec_ad": {
+          "bottle": [
+            "bottle/test/good/000.png",
+            "bottle/test/broken_large/000.png"
+          ],
+          "cable": [
+            "cable/test/good/000.png",
+            "cable/test/bent_wire/000.png"
+          ],
+          "capsule": [
+            "capsule/test/good/000.png",
+            "capsule/test/crack/000.png"
+          ],
+          "carpet": [
+            "carpet/test/good/000.png",
+            "carpet/test/color/000.png"
+          ],
+          "grid": [
+            "grid/test/good/000.png",
+            "grid/test/bent/000.png"
+          ],
+          "hazelnut": [
+            "hazelnut/test/good/000.png",
+            "hazelnut/test/crack/000.png"
+          ],
+          "leather": [
+            "leather/test/good/000.png",
+            "leather/test/color/000.png"
+          ],
+          "metal_nut": [
+            "metal_nut/test/good/000.png",
+            "metal_nut/test/bent/000.png"
+          ],
+          "pill": [
+            "pill/test/good/000.png",
+            "pill/test/color/000.png"
+          ],
+          "screw": [
+            "screw/test/good/000.png",
+            "screw/test/manipulated_front/000.png"
+          ],
+          "tile": [
+            "tile/test/good/000.png",
+            "tile/test/crack/000.png"
+          ],
+          "toothbrush": [
+            "toothbrush/test/good/000.png",
+            "toothbrush/test/defective/000.png"
+          ],
+          "transistor": [
+            "transistor/test/good/000.png",
+            "transistor/test/bent_lead/000.png"
+          ],
+          "wood": [
+            "wood/test/good/000.png",
+            "wood/test/color/000.png"
+          ],
+          "zipper": [
+            "zipper/test/good/000.png",
+            "zipper/test/broken_teeth/000.png"
+          ]
+        }
+      },
+      "selection": "lexicographic first normal and first anomaly; metadata only, not selected by performance",
+      "unique_images": 54,
+      "map_instances": 324,
+      "additional_encoder_views": 0,
+      "max_absolute_metric_error": 0.001
+    }
+  },
+  "efficiency": {
+    "matrix": "27classes x3main methods xK4 xseed0 =81groups; sameGPU,batch1,CPUthreads fixed, onebank at a time",
+    "queries": "same20cal perclass used for timing only without modifying outputs/settings",
+    "warmups_per_class_method": 25,
+    "measured_per_class_method": 20,
+    "measured_passes": 1620,
+    "warmup_passes": 2025,
+    "encoder_view_count": 7290,
+    "latency": "decode/preprocess+all query encoder views+mask+CPU FAISS search+fusion+heatmap, CUDA synchronize; model loading/bank build excluded and reported separately",
+    "memory": "peak allocated and reserved with resident selected bank/model, not simultaneous union of all seed banks; report CPU bank bytes too",
+    "cache": "no query feature cache for E2E timing; cached scoring latency never presented as E2E",
+    "reference_bank": "reuse frozen production reference features/bank for query benchmarking; cold build reported separately from production receipts; no silent unbudgeted re-encoding",
+    "warmup_ids": "cycle deterministic cal list beginning from its first image; then measure all20cal once",
+    "cpu_threads": 6
+  },
+  "technical_gates_before_future_run": [
+    "Verify selected RGB/mask/current weights/source SHA and role/source disjointness; namespace VisA/capsules vsMVTec/capsule; all normaltest zeroGT",
+    "Implement geometry and source-coordinate overlay tests with synthetic/normal inputs; exact official W+mask parity including ten unmasked MVTec classes; no patch-count hardcode32x32",
+    "Official independent numerical qualification: first2cal perclass,K1/K4,seed0, two execution paths; max2376 encoder views including refs; noGT. Require keep identical, distance/map maxabs<=2e-5, scores<=2e-5; do not silently change tolerance",
+    "For candidate cache hits verify metadata/payload and encoder-input equality plus pinned source/dependencies. Admit only per-view signed entries; recalculate cache-adjusted budget before test inference",
+    "Freeze executable/version/dependencies, final eligiblecache and GPU/CPU/wall-time/storage caps before launch; preflight uses same predeclared normal qualification, not extra test scouting",
+    "Seal per-method scores and normal q95 then evaluate alltest once; retain allclasses/seeds and fixed ablations; no max-vs-top sweep, no silent fallback on poor performance"
+  ],
+  "execution_permitted_now": false,
+  "weight_live_path": "kliang-server:/data/disk1/home/kgliang033/projects/aiaa3201/weights/dinov2_vits14_pretrain.pth",
+  "project_scope": {
+    "included": [
+      "VisA12",
+      "classic MVTec AD15"
+    ],
+    "excluded": [
+      "MVTec AD2",
+      "new corruption matrix",
+      "AE/AC/adapter training"
+    ],
+    "reporting": "separate12class and15class equalmacro; original6VisA optional course subset; never pool27 as primary",
+    "sample_manifest_scope": "all27classes, all3887test,540cal,648reference union",
+    "calibration_extension": "Sorted first20 rule is assignment requirement forVisA, deliberate matched-budget project choice forMVTec, not attributed to assignment or author default"
+  },
+  "cache_reuse_audit_sha256": "ed114f3e7d7ac389515008694e17e9bc3965612290824a5b67d877ec09aae4e4",
+  "supersedes": {
+    "subset_protocol": "research/course/crop_fusion_v1/protocol.json",
+    "sha256": "6a8c2eede313f9e747aeb45690a6b0541162cb0a736776e0c5524cf158044ad9",
+    "reason": "User restored complete two-benchmark scope; v1 subset files immutable"
+  },
+  "datasets": {
+    "visa": {
+      "official_dataset_key": "VisA",
+      "classes": [
+        "candle",
+        "capsules",
+        "cashew",
+        "chewinggum",
+        "fryum",
+        "macaroni1",
+        "macaroni2",
+        "pcb1",
+        "pcb2",
+        "pcb3",
+        "pcb4",
+        "pipe_fryum"
+      ],
+      "query_mask_by_class": {
+        "candle": true,
+        "capsules": true,
+        "cashew": true,
+        "chewinggum": true,
+        "fryum": true,
+        "macaroni1": true,
+        "macaroni2": true,
+        "pcb1": true,
+        "pcb2": true,
+        "pcb3": true,
+        "pcb4": true,
+        "pipe_fryum": true
+      },
+      "reference_rotation_by_class": {
+        "candle": true,
+        "capsules": true,
+        "cashew": true,
+        "chewinggum": true,
+        "fryum": true,
+        "macaroni1": true,
+        "macaroni2": true,
+        "pcb1": true,
+        "pcb2": true,
+        "pcb3": true,
+        "pcb4": true,
+        "pipe_fryum": true
+      },
+      "totals": {
+        "class_count": 12,
+        "test": 2162,
+        "test_normal": 962,
+        "test_anomaly": 1200,
+        "calibration": 240,
+        "reference_union": 288,
+        "query_sources": 2402,
+        "unique_data_sources_used": 2690
+      }
+    },
+    "mvtec_ad": {
+      "official_dataset_key": "MVTec",
+      "classes": [
+        "bottle",
+        "cable",
+        "capsule",
+        "carpet",
+        "grid",
+        "hazelnut",
+        "leather",
+        "metal_nut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "query_mask_by_class": {
+        "bottle": false,
+        "cable": false,
+        "capsule": true,
+        "carpet": false,
+        "grid": false,
+        "hazelnut": true,
+        "leather": false,
+        "metal_nut": false,
+        "pill": true,
+        "screw": true,
+        "tile": false,
+        "toothbrush": true,
+        "transistor": false,
+        "wood": false,
+        "zipper": false
+      },
+      "reference_rotation_by_class": {
+        "bottle": true,
+        "cable": true,
+        "capsule": true,
+        "carpet": true,
+        "grid": true,
+        "hazelnut": true,
+        "leather": true,
+        "metal_nut": true,
+        "pill": true,
+        "screw": true,
+        "tile": true,
+        "toothbrush": true,
+        "transistor": true,
+        "wood": true,
+        "zipper": true
+      },
+      "totals": {
+        "class_count": 15,
+        "test": 1725,
+        "test_normal": 467,
+        "test_anomaly": 1258,
+        "calibration": 300,
+        "reference_union": 360,
+        "query_sources": 2025,
+        "unique_data_sources_used": 2385
+      }
+    }
+  },
+  "runtime_budget_status": "Encoder count ceilings fixed; no measured wall-time prediction or runtime approval. Hardware/time/storage caps must be finalized with implementation and normal-only qualification under separate execution authorization; cannot auto-run from this design."
+}

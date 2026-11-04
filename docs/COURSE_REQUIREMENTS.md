@@ -95,35 +95,46 @@ Part2 AnomalyDINO的数值来自我们运行官方实现得到的旧协议复现
 
 ## 裁块融合新版执行协议
 
-用户已选定裁块融合作为Part3。**范围纠正：以下已生成的名单/数字仅为VisA原六类子集，不是完整项目协议。整体目标保持VisA十二类＋经典MVTec AD十五类；两数据集完整名单、dataset-specific官方agnostic规则、缓存准入及预算尚待补齐，代码适配、数值资格、补跑均NOT_RUN。** 本轮只有标准库读取CSV/JSON、生成名单、源码核对和SSH只读目录盘点，无模型加载、推理、检索评分、指标重算、测速或训练。
+**完整范围已补齐：VisA十二类＋经典MVTec AD十五类。状态为DESIGN_FROZEN / IMPLEMENTATION_AND_EXECUTION_NOT_RUN。** 用户本轮只授权补齐协议、正常预算、缓存核查与补跑清单；0模型加载/forward/训练/检索评分/指标重算/测速/GPU任务。A完成标准库元数据检查与远端只读文件哈希核查，自检不称独立B审核。
 
-完整范围的对照应为每个数据集分别比较Template、AD_official、CropFusion_K，并分别报告VisA12与MVTec15宏平均；VisA原六类可单列课程表。MVTec必须沿其官方`get_dataset_info`的agnostic类别mask设置核验，不能把VisA全类mask规则直接复制过去。若沿用全shot三主方法与K4三消融的布局，完整范围为972个主表class-config＋243个消融class-config、81组成本；这是矩阵规模推导，**不是已完成完整名单/缓存/算力预算审核**。
+新版机器入口：[完整协议v2](../research/course/crop_fusion_v2/protocol.json)、[两个数据集完整名单及预期原文件哈希](../research/course/crop_fusion_v2/selection_manifest.json)、[缓存盘点及文件哈希回执](../research/course/crop_fusion_v2/cache_reuse_audit.json)。原v1六类计划保持字节不变，作为被本版替代的子集方案；不覆盖旧实验或报告。
 
-机器入口：[protocol.json](../research/course/crop_fusion_v1/protocol.json)、[完整校准/参考/test名单](../research/course/crop_fusion_v1/selection_manifest.json)、[缓存核查](../research/course/crop_fusion_v1/cache_reuse_audit.json)。这些是新版计划资产，不覆盖任何旧冻结实验。
+### 1. 两个数据集的官方对照与身份
 
-### 1. 原六类官方对照及参考身份
+官方AnomalyDINO固定commit `b9d1c2648e3a5247437d4d953d907a8f3d994457`，5个官方源文件SHA与模型权重SHA写入协议。共用ViT-S/14、448短边、agnostic、float32、CPU FAISS精确1NN；分别调用官方dataset key `VisA` / `MVTec`。经典MVTec AD不是MVTec AD2。
 
-官方AnomalyDINO固定commit `b9d1c2648e3a5247437d4d953d907a8f3d994457`；源码文件SHA已写入协议。直接核对本机官方 `src/detection.py:75–76`：其seed实际使用排序列表的切片，**不是random shuffle，也不是同seed跨shot嵌套抽样**。
+| 项目 | VisA | 经典MVTec AD |
+|---|---|---|
+| 类别 | 全12类 | 全15类 |
+| test（正常／异常） | 2,162（962／1,200） | 1,725（467／1,258） |
+| 固定cal | 240张，20/类 | 300张，20/类 |
+| 所有K/seed的参考来源并集 | 288张，24/类 | 360张，24/类 |
+| 开启query mask | 12类全部 | capsule、hazelnut、pill、screw、toothbrush |
+| 不启用query mask | 无 | bottle、cable、carpet、grid、leather、metal_nut、tile、transistor、wood、zipper |
+| reference旋转 | 全12类8角度 | 全15类8角度，包括纹理类 |
+| reference mask | False | False |
+| 主汇总 | 12类等权macro | 15类等权macro |
 
-- 对官方1cls CSV各类normal train按basename排序，取前20张为cal；删除它们后得到eligible列表。
-- 对K∈{1,2,4,8}、seed∈{0,1,2}，取 `eligible[seed*K:(seed+1)*K]`。所有方法直接读取同一manifest，不各自重新抽样。官方split SHA为 `a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995`，与旧六类manifest一致。
-- 每类12个配置的参考并集24张，全六类144张；每个配置仍只使用K张来源。跨shot不是嵌套，不能使用旧nested-reference自检或把seed均值称为随机抽样总体估计。
-- 六类完整test固定960张，其中正常360、异常600，身份与旧六类一致；120张cal另计。没有新独立确认集，旧test暴露继续披露。
+Mask/rotation表是对固定官方`get_dataset_info(dataset,"agnostic")`函数的无模型求值及源码核对结果，不能把VisA全类mask复制给MVTec。MVTec未启用mask的类别必须所有patch保留，crop分支也不能另加PCA。
 
-官方主对照命名 `AD_official`：ViT-S/14、short-edge448、PIL bicubic antialias、右/下裁到14倍数、agnostic；参考8旋转、`mask_ref_images=False`，查询使用官方PCA阈值10/adaptive和原形态学实现；float32、L2归一化、FAISS CPU精确1NN、平方L2/2；图像分数为**原生patch网格全位置中的top1%均值**，背景置零后仍计入分母；像素图按官方`dists2map`插值到原图尺寸再sigma4平滑。不加max、不做z-score、不改变mask形态学。
+共同的官方对照 `AD_official` 保持：cv2 COLOR→RGB解码；官方PIL bicubic antialias短边448，右/下裁为14倍数；原图上参考旋转0/45/.../315再预处理；L2归一化特征、平方L2距离/2；query mask使用原PCA阈值10、adaptive判断及原形态学实现。开启PCA时每次调用前NumPy RNG=0，作为明确披露的可复现性包装，不修改mask算法。图像分数仍是零填充后的**原生patch全位置top1%均值**；分母包含背景位置，不能换成keep数量。像素图仍按官方`dists2map`插值到原图，再Gaussian sigma4。禁止加入AD_P的max/zscore、平方448替代官方几何或类别特定修复。
 
-只允许数据排除/manifest、缓存注入和结果导出包装。官方PCA使用随机求解器而未显式固定random_state，故所有臂每次调用前统一固定NumPy RNG=0，并披露这一可复现性包装；不能把旧缓存的keep默认当相同。GT只供统一评价器，正常图mask全零。官方RGB解码按cv2 COLOR→RGB；PIL旧缓存须核对解码及encoder输入身份，不能靠尺寸相同直接复用。
+### 2. 正常图预算与固定参考名单
 
-### 2. 正常图预算：每类每配置K＋20，额外拟合为0
+两数据集分别从原始官方normal train全集（包括历史被分作fit/val/cal的正常train）按文件名排序，取前20为cal，余下eligible按官方 `eligible[seed*K:(seed+1)*K]` 选择；K=1/2/4/8、seed=0/1/2。该官方seed是**排序分段而非随机抽样，也不保证同seed跨K嵌套**。三个主方法及全部消融读取同一manifest；VisA/capsules与MVTec/capsule等均有dataset命名空间，bank、缓存与阈值不跨数据集混用。
 
-| 用途 | 数量 | 能做什么 / 不能做什么 |
+VisA排序前20规则来自新版任务书；MVTec采用相同规则是本项目为了预算一致所作的固定扩展，**不是声称任务书或作者默认要求MVTec也如此划分**。旧MVTec虽也用了20cal，但其抽取身份和rank阈值不同，不能直接沿用。
+
+| 每类每配置用途 | 数量 | 固定边界 |
 |---|---:|---|
-| 正常参考 | K张 | 模板和两个DINO memory bank只来自同一K张；裁块和旋转是这些原图的视图，另报视图数/存储/成本 |
-| Demo校准 | 固定20张 | 各臂只算最终image score的q95，NG iff score>threshold；不入bank、不估融合尺度、不训练、不选裁块/权重/读出 |
-| 额外normal-fit/validation | 0 | 新版主表不使用旧50-fit/100-cal或近期其他适配正常池 |
-| 正常test | 全360张 | 只做最终误报及像素评价，不能选参/参考或调阈值 |
+| 参考正常来源 | K | whole/local bank及模板只来自同K；8旋转和4裁块不算新增来源，但额外视图、bank容量和计算全部报告 |
+| 正常cal | 20 | 只用于各方法最终image score的95百分位；不进bank、不做IQR/zscore/尺度拟合、不训练、不选crop/权重/读出 |
+| 额外fit/validation | 0 | 不使用旧AE fit、50fit、100cal或历史其他适配池拟合 |
+| 正常test | 全部1,429 | 只评价图像误报与像素定位；不用于调参或补bank |
 
-q95插值固定NumPy `method="linear"`：20个升序分数的阈值为 `0.95*x[18]+0.05*x[19]`，不是max、旧rank49或rank96。不同方法各自在同20张cal上取自己的阈值；AUROC使用未阈值化分数。20图校准不保证test FPR恰为5%。本轮不额外拟合像素二值阈值；GT支持以预先固定的峰值/评分支持位置诊断，不把它冒称区域召回。
+阈值统一 `np.quantile(scores,.95,method="linear")`，20个升序分数为 `0.95*x[18]+0.05*x[19]`；NG iff score>threshold。每方法用相同20张图获得各自阈值，不共享数值阈值；AUROC不阈值化。像素阈值不从demo cal另拟合，GT支持只作预先定义的峰/评分支持位置诊断，不冒称区域召回。q95不保证test误报恰好5%。
+
+完整名单共3,887test＋540cal＋648参考并集＝5,075张不同dataset/来源ID；各配置仍只使用K＋20。每类cal/reference/test的ID和历史文件字节哈希交集均为0。MVTec最小的toothbrush有60张train，排除20cal后仍40张，足够24张reference并集，剩16张不用。原图payload哈希来自封存数据审计，运行端须核对实际文件；这不是本轮重新解码全数据。两个test集都有历史暴露，不能重标成独立confirmation。
 
 ### 3. 新版裁块配方及归因对照
 
@@ -131,7 +142,7 @@ q95插值固定NumPy `method="linear"`：20个升序分数的阈值为 `0.95*x[1
 
 1. 原图取四角重叠裁块，宽/高各为 `round(4/7*原尺寸)`；位置固定，不按类别或测试图调整。全图和每个裁块均采用官方short-edge448/bicubic/14倍数输入；旧square448/bilinear裁块特征不再兼容。
 2. reference先crop再作官方8旋转，四块特征汇成local bank；whole bank保持官方K参考不变。query不旋转。每个reference有8全图视图＋32局部视图，来源数量仍为K。
-3. 全图原生距离图按官方插值约定投影至原图，得W；四块原生距离图投影回各自原图box，重叠均值为H，并使用同一whole keep的nearest投影支持。覆盖计数必须全正，不设未预报的补洞回退。投影遵循官方对patch裁边后距离图拉回源图的约定，几何检查需显式覆盖右/下边界。
+3. 全图原生距离图按官方插值约定投影至原图，得W；四块原生距离图投影回各自原图box，重叠均值为H，并使用同一whole keep的nearest投影支持；MVTec官方不mask的十类使用全1支持。覆盖计数必须全正，不设未预报的补洞回退。投影遵循官方对patch裁边后距离图拉回源图的约定，几何检查需显式覆盖右/下边界。
 4. 原始cosine distance有相同单位，直接 `M=Gaussian_sigma4(0.5W+0.5H)`；不使用旧正常IQR、z-score、max混合，不学习权重。图像分数取M全原图像素top1%均值，像素定位使用M。
 
 由于新版融合采用完整热图top1%，与官方native patch读出存在差异，**必须保留W_map_top1消融**：同一官方全图热图，仅更换为融合的top1%读出。它不是官方主基线。额外保留HiCrop_only（同H、只去whole）和LoFusion_K（相同裁块但先降细节）以拆分融合与高细节效应。
@@ -140,48 +151,65 @@ Lo对照先把原图按官方bicubic降至whole预裁边的448短边尺寸，再
 
 模板主基线保留最简单的无ECC版本：同K正常来源、同官方whole输入几何，选平均绝对RGB残差最小的参考；残差图投影原图后sigma4、top1%汇总。无需AE、AC或新对齐网络。若同类图片长宽比不同，模板按query处理尺寸匹配并记录，不能把这一模板操作混入官方DINO。
 
-### 4. 缓存复用的实际结论
+### 4. 缓存复用：按两个数据集实际文件盘点
 
-| 资产 | 本轮核查 | 新版处理 |
-|---|---|---|
-| 1cls split、官方源码、旧原图/权重 | CSV身份核对通过；原图目录存在；权重现存文件SHA匹配b938bf1b…；源码版本已固定 | 可沿用数据和预训练模型，不下载/重训；正式执行前核对所用RGB、mask及运行端权重payload SHA |
-| 旧native全图特征 | 新名单与旧执行清单有1,091个视图身份交集；当前kliang-server旧native目录仅2,696 JSON、0 NPZ | **1,091是潜在交集，不是已可复用数量。** 此目录元数据不能重建特征；其他副本未穷尽，不宣称全机已丢失 |
-| 近期两类特征 | `local_increment_frozen_eval_v1_20261104/attempt01/features`实查936 NPZ | 原始未适配、clean、相同输入的字段可作为候选；不能整个目录接受。逐项核对input、weight、层、dtype、shape、SHA和原始特征再决定；本轮未做数值资格 |
-| 旧square448全图/Hi/Lo裁块 | 旧裁块协议确定为bilinear方形输入；TAI旧根仍存在 | 与新native视图不等价，不能改标签复用；保留为历史结果/案例 |
-| 旧bank、NN距离、热图、图像分数 | 依赖旧reference身份、几何及归一化 | 不作为新分数复用。即使query特征可复用，也要按新bank重做检索和评分；最终min距离不能反推出对新参考的距离 |
-| 旧校准尺度/阈值、适配后特征 | 正常预算/模型不同 | 全部排除出新版主流程 |
-| 原始mask、历史案例图、效率记录 | 原始标注/历史说明可保留 | 原mask经身份核验可用；448缩放mask不替代原图指标；历史图表带旧协议标签；旧测速不能充当新版5视图端到端速度 |
+2026-11-04只读核查三个权威基线目录，无全机穷举，也未改写远端文件：
 
-特征复用的完整key必须包含：原图字节与解码、视图box/旋转次序、resize/interpolation/裁边、encoder输入tensor、模型权重/代码/层、precision、grid、保存张量hash。seed不是原始encoder特征key；reference相关的bank/距离另外绑定完整reference IDs和hash。**当前接受用于新版的特征数、预测数均为0；预算暂不减去任何“可能可复用”项。** 本轮只盘点，不解压/搬运大缓存或运行特征parity。
+| 缓存根（均在kliang-server） | 全目录native特征文件 | 与新名单所需视图对应 | 结论 |
+|---|---:|---:|---|
+| aiaa3201/runs/course_p1p2_v1（原VisA六类） | 2,696 JSON，0 NPZ | 1,091份metadata | 缺少张量，当前不能免encoder |
+| aiaa3201-member-b-baselines/runs/course_p1p2_visa12_v1（新增六类） | 2,954 JSON，0 NPZ | 1,276份metadata | 同上；不能把metadata当特征 |
+| aiaa3201-mvtec-ad-baselines/runs/course_p1p2_mvtec_ad_v1 | 4,689 JSON＋4,689 NPZ | 2,090对metadata/NPZ | 现存候选，可进入输入身份资格核验 |
 
-### 5. 原六类子集补跑矩阵（不是全项目清单，尚未执行）
+MVTec所需2,090个候选NPZ共3,288,385,100字节，**全部现读SHA匹配各自封存metadata的array_sha256，0不匹配**；只做内容哈希，无array解码或模型评分。共享预训练权重现读SHA为`b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9`，与冻结权重一致。
 
-| 工作包 | 固定范围 | class×K×seed×method配置数 | 新encoder需求 |
-|---|---|---:|---|
-| 主表 | 六类、clean、K1/2/4/8、seed0/1/2；Template、AD_official、CropFusion_K | 216 | DINO全图和高细节crop共用特征；模板无DINO编码 |
-| 必需归因消融 | 六类、clean、K4、seed0/1/2；W_map_top1、HiCrop_only、LoFusion_K | 54 | W读出和Hi-only不新增encoder；只有Lo需额外低细节crop |
-| 同设备成本 | 六类、K4、seed0、三主方法；每组25预热＋20相同cal计时 | 18组 | 必须真实端到端；不得以缓存评分时间代替 |
+缓存准入分层：
 
-主表216组＝每个方法72组，不是216次encoder模型训练。加消融共270组，包含43,200条test判定和5,400条cal判定；同一原图在不同配置重复出现，不是独立样本数。
+- **可沿用资产：** 官方数据划分、源码、已核对权重；原RGB/原mask按manifest核验payload后沿用。历史图表/失败案例只按原协议引用，保留负结果。
+- **MVTec特征候选：** 2,090个已有payload完整。旧编码用Pillow RGB读取，官方路径用OpenCV，仍需证明decoder与encoder输入、权重/层/源版本、精度、grid和rotation次序一致。哈希正确不是输入等价；本轮尚未把候选标为正式准入。
+- **其他候选：** 近期两类936NPZ或另找到的原生特征可按相同key核查，不预先减预算；不把适配后特征当原始DINO特征。
+- **必须重算：** 两数据集旧reference配置与新版没有完全相同的集合，旧bank、NN距离、地图、分数、q95不可填新版主表。合法query/reference特征可复用，仍须按新IDs组bank和重新检索。旧min距离不能还原对新reference的距离。
+- **不兼容：** 旧square448/bilinear裁块特征、50fit尺度/zscore/max读出、旧阈值、旧448GT用于新原尺寸指标、旧效率作为新5视图端到端速度。
 
-生产阶段encoder视图上界（尚未扣合法缓存命中；无优化更新）：
+完整feature key绑定dataset、source字节/解码/encoder输入、box/angle/resize/裁边、权重/实现/层/精度、grid、张量hash；seed不是encoder特征本身的key。bank/检索另绑定完整reference身份。**执行准入特征数及可直接沿用预测数目前均为0**；已有2,090候选通过完整性核查，后续通过输入资格后逐个减去encoder量，不在此轮运行模型来验证。
 
-- query：960test＋120cal＝1,080来源，各1whole＋4Hi，共5,400视图。
-- reference：144唯一来源，各8whole＋32Hi，共5,760视图。主表合计**11,160**。
-- Lo只做K4：72唯一reference×32＋1,080query×4＝**6,624**额外视图；含消融合计**17,784**。按视图计，不按batch调用计。
-- 成本测试另有810次预热/计时通过，DINO合计**1,620**encoder视图；模型/参考bank构建另记。正式数值资格核查的forward也另计，不能隐去。当前不承诺基于旧square/shared测时的墙钟上限；实现冻结后用规定正常图资格/预算测时确定，不先跑test再估成本。
+### 5. 最小完整补跑清单（全部NOT_RUN）
 
-本轮不运行任何实验。完整Part3目标为已有VisA十二类＋经典MVTec AD十五类；不能把恢复这一范围称作新增数据集，也不能把下述六类数字当全项目预算。AD2、额外扰动矩阵、重训AE/AC/adapter及边界接管不在本次计划中。历史扰动研究放在明确标注旧协议的失败分析中；不能将它拼成新版主方法的鲁棒性证据。
+固定只有clean，不扩额外扰动或数据集，不重训backbone/adapter/AE/AC。
 
-### 6. 未来运行前的门槛与报告口径
+| 工作包 | 固定方法与配置 | VisA12 | MVTec15 | 合计 |
+|---|---|---:|---:|---:|
+| 主表 | Template、AD_official、CropFusion_K；K1/2/4/8×seed0/1/2 | 432 | 540 | 972 class-config |
+| 必需消融 | W_map_top1、HiCrop_only、LoFusion_K；仅K4×三seed | 108 | 135 | 243 class-config |
+| 效率 | 三主方法；K4、seed0，每类同20cal计时 | 36 | 45 | 81组 |
 
-- 先完成wrapper/裁块投影的实现与正常/合成输入检查；同图无融合路径对官方函数的mask、距离、图像score和原尺寸热图必须一致。官方独立调用资格范围预定每类前2cal、K1/K4、seed0，不读取test标签；不能只比较最终AUROC。
-- 正式执行前固定可执行代码、依赖、缓存准入清单、数据payload哈希、单次时间/显存预算；计划文件已固定不等于实现已审过。若对照资格失败或数据/预算不满足，保留错误并停止，不以自定义基线替代官方。
-- 每类全test图像AUROC、原尺寸像素AUROC（含正常全零mask）、六类等权和跨seed sample SD；附Pixel AP、AUPRO@0.30、固定q95的FP/FN及paired救回/丢失。用同一评价器，不逐test图min-max；若使用直方图近似须披露并做固定精度检查。
-- 三主方法同一硬件、batch1与CPU线程，端到端包含解码/全部视图encoder/检索/融合/heatmap；只驻留当前方法当前bank，peak allocated/reserved和CPU bank大小分开报告。模型加载/bank构建另计，shared/isolated条件如实标记。
-- 分数和cal阈值封存后才评价test；所有类/seed/消融全报。是否少漏检且不增误报由结果决定，不能靠换阈值或回选Lo救结论。课程完成不要求通过此前“所有扰动都不退化”的严格门槛。
+W_map_top1与HiCrop_only从已有W/H派生，无额外encoder/NN；Lo只新增低细节crop编码/检索，whole完全共用。共有1,215个方法配置，174,915条test分数＋24,300条cal分数，**不是新增199,215张独立图**。两个数据集分别给各类及12/15类等权均值，再跨三seed报告mean±sample SD；不合并27类作主结论。VisA原六类课程子集可从同结果筛出，无须另跑。
 
-**下一项工作先补齐两个数据集的协议/名单/缓存核查，再进入实现与资格检查；不是现在启动补跑。** 报告、公开仓库、Demo和成员信息的交付缺口仍按上表保留；本轮不改受保护报告或外部发布状态。
+| 编码视图预算（不扣候选缓存） | VisA12 | MVTec15 | 合计 |
+|---|---:|---:|---:|
+| 主表共享whole＋Hi编码 | 23,530 | 24,525 | 48,055 |
+| K4 Lo额外编码 | 14,216 | 13,860 | 28,076 |
+| 生产合计 | 37,746 | 38,385 | **76,131** |
+| 官方数值资格上界 | 1,056 | 1,320 | 2,376 |
+| 效率query编码 | 3,240 | 4,050 | 7,290 |
+| 含资格/效率合计上界 | 42,042 | 43,755 | **85,797** |
+
+视图计数不是batch调用次数，更不是训练步数。生产公式：每个query一次whole＋4Hi＋4Lo；全K参考并集每来源8whole＋32Hi，Lo仅K4参考并集每来源32视图。所有seed/K复用同一原始编码，不因配置数乘12重复编码。若MVTec2,090候选全部通过输入资格，生产编码可降至**74,041**；尚不能当确定节省。
+
+官方资格预定每类前2cal、K1/K4、seed0，官方直接路径与实现路径各一次，按不共用reference编码的保守上界88视图/类计数。效率81组各25warm-up＋20计时，共2,025预热＋1,620计时通过；DINO查询禁用feature cache。reference bank从生产冻结特征加载，冷构建耗时从生产记录另报，不重复未计预算编码。
+
+本表固定的是算法工作量；**没有运行GPU测时，不给虚构墙钟预测**。实现后启动前须固化硬件、并发/线程、单次wall-time/内存/磁盘上限；不能因为设计已完成直接启动试验或先用test探速度。正式训练更新数始终为0。
+
+### 6. 实现与执行验收条件
+
+- 实现必须使用固定官方文件/权重，正常/合成几何检查覆盖crop重叠、右下patch裁边、mask开/关和各长宽比，不写死32×32。官方whole与新代码whole的keep须完全一致，距离/score/map最大绝对误差≤2e-5；失败先停，不改容差或换自定义对照。
+- 缓存准入、全部输入hash、可执行源码/依赖与资源预算在test scoring前封存。若图像不同、文件损坏、ref不足、几何孔洞或预算超限则技术停止，保留现场；不替换参数/样本救成绩。
+- 两数据集主指标均为image AUROC与包含全部正常图的原尺寸pixel AUROC，各类计算后等权，三seed均值/样本标准差。附Pixel AP、AUPRO@0.30、固定q95 FP/FN/Recall/FPR，以及逐图救回/丢失的GT支持或非GT热点。
+- 像素评价统一固定65536 bins：DINO距离范围[-0.0001,2.0001]、Template[0,1]，不按test调范围或逐图缩放；131072 bins敏感性与固定精确oracle误差≤0.001。oracle预先选每类字典序首张正常和异常，K4/seed0、三主方法＋三消融，共54原图/324地图实例，不新增encoder。原尺寸指标不与旧448指标直接混报。
+- 同一设备、batch1、6 CPU线程，分别测各方法端到端解码/预处理/所有query encoder/CPU FAISS检索/融合/heatmap；只驻留当前bank，报GPU allocated/reserved峰值和CPU bank大小，shared/isolated条件如实记录。不得用缓存评分延迟充当部署速度。
+- 分数和cal阈值封存后才计算test指标；全部类/seed/预报消融全报，两个数据集配方不变，不按其中一个test调参后宣称另一个是未见确认。旧HiFusion NO_GO及历史鲁棒性失败保持；新版是否有收益尚未知。
+
+**完整科学/数据协议已完成；实现、官方数值资格、特征准入及正式执行均未运行。** 当前`execution_permitted_now=false`；用户“先别跑实验”持续有效。旧报告、实验输出、v1六类计划和远端缓存均原样保留。
 
 ## 日期与来源
 

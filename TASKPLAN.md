@@ -1,16 +1,16 @@
 # 当前状态与待办
 
-## 当前：Part3裁块融合协议范围纠正（双数据集对齐待补全，未运行）
+## 当前：Part3双数据集裁块融合协议（完整设计完成，未运行）
 
-用户已选定裁块融合，要求明确官方对照、正常预算、缓存复用和最小补跑，明确“先别跑”。A直接完成标准库元数据整理、官方源码阅读和SSH只读目录核查，自检，不称独立B审核。
+用户明确按VisA12＋经典MVTec AD15补齐官方对照、正常预算、缓存和最小补跑；禁止跑实验。A完成本地标准库名单/源码核验与远端文件哈希，自检，不称新增B独立审核。
 
-- 用户纠正：项目是VisA十二类＋经典MVTec AD十五类，两个P1/P2基线已完成。上一轮误将课程六类最低范围当全项目；下述名单/216＋54/编码预算均仅覆盖原六类，不能作为完整执行计划。MVTec AD2正式评价未完成。下一步补齐两数据集名单、官方mask规则、缓存和预算，仍禁止跑实验。
-- 唯一说明入口：[课程要求中的新版执行协议](docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议)；机器计划/名单/缓存核查在research/course/crop_fusion_v1。状态PARTIAL_PROTOCOL_SIX_CLASS_SUBSET_ONLY_FULL_PROJECT_ALIGNMENT_PENDING，execution_permitted_now=false。
-- 官方commit b9d1c26，参考规则核实为排除前20cal后的排序列表[seed*K:(seed+1)*K]，不沿用旧random/nested抽样。六类K1/2/4/8×seed0/1/2共用名单；144唯一参考、120cal、960test（360正常）固定，旧test暴露保留。
-- 新主表每配置K参考＋20纯q95校准、0额外fit/训练；CropFusion_K使用原始cosine距离等权融合、官方native视图，去旧50fit/zscore/max。明确是旧方向的新配方，不能沿用旧HiFusion成绩；AD_official保持官方读出，W_map_top1是另列归因对照。
-- 最小clean主表216配置；K4三seed消融54配置；成本18组。无缓存命中时生产17,784 encoder视图，成本另1,620，正式资格/参考bank构建另计；不是运行授权，不排队或加载模型。
-- 缓存身份潜在交集1,091全图视图，但当前服务器旧native只有2,696元数据JSON、0NPZ；近期两类936NPZ仅候选。当前接受复用的特征/预测均为0，旧裁块square几何和旧reference热图不得重标。
-- 沿docs/course-requirements-audit，基于ba982a83ab5269f348a1ee29a133998940304e0a（依赖未合并PR52及祖先）；只改课程协议入口、机器计划、当前状态及索引。0新训练/推理/检索评分/指标重算/测速/GPU，未改report/旧冻结证据或发布状态。文档及JSON交叉检查由A完成；任务分支push沿既有授权。
+- 状态FULL_SCOPE_DESIGN_FROZEN_IMPLEMENTATION_AND_EXECUTION_NOT_RUN；[唯一说明入口](docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议)，机器协议/完整带哈希名单/缓存回执为research/course/crop_fusion_v2；旧v1子集计划原字节保留。
+- 固定b9d1c26官方AnomalyDINO及数据集各自agnostic：VisA12全mask，MVTec仅capsule/hazelnut/pill/screw/toothbrush五类mask；双方全类8参考旋转、不mask参考。官方读出与W_map_top1消融严格区分。
+- 两数据集K1/2/4/8×seed0/1/2，先排除排序前20cal再按官方分段；540cal、648参考来源并集、3,887test（1,429正常）。角色ID/历史字节hash交集0；toothbrush60train足够。每配置K＋20、0额外fit/训练，MVTec同20排序规则是项目扩展而非课程原文要求。
+- 最小972主表＋243个K4消融，效率81组；分别报告VisA12/MVTec15宏平均。生产76,131编码视图，资格最多2,376、效率7,290，合计85,797；是工作量上界，不是实测时长或运行许可。原六类课程表从完整结果筛出，不另跑。
+- 实查VisA旧/新六类native仅2,696/2,954 JSON，0NPZ；MVTec现存4,689NPZ，其中2,090所需视图候选全部内容SHA通过（3.29GB），输入预处理等价仍待资格。执行准入特征/旧预测均0；若2,090全通过，生产视图可减至74,041。两数据集无完整匹配的新旧reference配置，所有新bank/检索/分数须重建。
+- 本轮0模型加载/forward/优化/评分/指标重算/测速/GPU，未搬动或改写远端资产。完整科学/数据设计及文档/JSON一致性自检完成；执行实现、normal数值资格、最终资源上限尚未运行/批准，execution_permitted_now=false。
+- 沿docs/course-requirements-audit，基于541660a5559ead9f034c2d290d56e8f77f170c3a（依赖PR52及祖先）；仅更新现有说明/状态/索引与独立新版本机器计划。任务分支push沿既有授权，不合并、不改report或公开权限。
 
 ## AB-011 正常参考局部收缩校正小试（已完成）
 
