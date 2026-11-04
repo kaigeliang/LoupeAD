@@ -1,0 +1,43 @@
+{
+  "schema": "acquisition-state-final-pre-review-v1",
+  "task": "AB-008",
+  "status": "PASS_PRELAUNCH",
+  "reviewer": "B/mechanism_audit",
+  "created_utc": "2026-11-04T01:47:15.865710+00:00",
+  "runner_sha256": "0c337945f5b79113462c2b791cbb305884a3ff3fe02f67b821723a9a5d89291a",
+  "protocol_sha256": "5712b697488390f60aa6718bafb1e5c38a60f82e205a0c46a6d0ceae711de913",
+  "design_sha256": "9094cb2ae7a84e7cfd4306d808cda31e0441f801a1b1d9b02ea0c19a2fd22cca",
+  "previous_review": {
+    "path": "/tmp/codex-ab008-mechanism-review-3_do0yw4/pre_review.json",
+    "sha256": "f62d3f2115ef2ca6be573dce24c5a20d454ad020ee1375ea632ef5e1b40fd62a",
+    "preserved": true,
+    "status": "PASS for previouscore1bccd6f5; scientific/source findings remain applicable after reviewedoutput-onlychange"
+  },
+  "increment_review": {
+    "scope": "Only audit bank/query persistence, associatedmanifest/sealhashes and progress logging; noformula,threshold,arm,cohort orGPUforward additions.",
+    "bank_outputs": "18 files=2classesx9 states; np.save writes actual bnpfeatures before Torchbank creation. Stateorder unchanged.",
+    "query_outputs": "16 NPZ=4predeclared clean cal sourcesx4views; exact q/raw used by matching saved before distances(q), with id/class/clean/view/grid/predictionfile/SHA. Cleanview0 preserves actual parentcachedq.",
+    "seal": "auditfeaturemanifest,qualification,parity andforwardledger now explicitly SHA-bound. Manifestbinds18banks and16queries. This resolves the priorreview ledgercontinuity limitation.",
+    "new_runtime_bug_found_and_resolved": "Intermediate98400583progressprint attemptedhashes of end-of-runfiles beforecreation. Final0c337945 restores only class/id/records/forwards/seconds; hashfields occur onlyonceeach in finalseal. No realexperiment was started on thatintermediatecode.",
+    "outer_budget": "A states entirepredictprocess will be launched under external timeout3600seconds includingmodel loading; internal timer and6000forward/24GiB guards unchanged."
+  },
+  "checks": {
+    "AST_parse": "PASS",
+    "protocol_source_and_design_pins": "PASS",
+    "progress_no_premature_filehash": "PASS",
+    "audit_cache_actualq_before_matching": "PASS",
+    "qualification_ID_selection": "PASS",
+    "independent_formula_checks_in_previousreview": 209,
+    "additional_model_forwards": 0,
+    "realGTdecodes": 0,
+    "Aworkspace_edits": 0
+  },
+  "blocking_findings": [],
+  "boundaries": [
+    "Prelaunch PASS is technical review, not modelqualification outcome, scientific effectiveness orhumanapproval.",
+    "Runtime fournormal qualification andfullclean identityparity remain required.",
+    "No independent newencoder replay done; savednormalqueries/fullbanks permit later CPUFP64 directdifference NN checks withoutnewforward.",
+    "Final image-level empiricaldevelopment gate does not establish localization noninferiority, physicalcapture robustness or independentconfirmation."
+  ],
+  "next": "A may freeze andlaunch within existingauthorization. B resultaudit will verify936x10mapderivedscores/calibration/allgates/sourcebootstrap and fixednormal fullbankNN subsample, then requested changedcase AIvisualreview."
+}
