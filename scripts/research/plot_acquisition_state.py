@@ -8,11 +8,12 @@ import matplotlib.pyplot as plt
 from PIL import Image
 from acquisition_state import read,sha,require,select_maps,transform,CONDITIONS,ARMS
 
-def run(protocol,root,out):
+def run(protocol,root,out,overview_only=False):
     p=read(protocol);seal=read(root/'prediction_seal.json');require(sha(root/'predictions.json')==seal['predictions_sha256'],'seal')
-    require(not out.exists(),'fresh figures');out.mkdir(parents=True);(out/'cards').mkdir()
+    require(not out.exists(),'fresh figures');out.mkdir(parents=True)
+    if not overview_only:(out/'cards').mkdir()
     summary=list(csv.DictReader((root/'evaluation/by_condition.csv').open()))
-    methods=['official','rotation_score_mean','shared_trim','union_view_patch']
+    methods=['official','rotation_score_mean','rotation4','shared_trim','union_view_patch']
     fig,axes=plt.subplots(1,2,figsize=(13,4.2))
     for ax,metric in zip(axes,['FP','FN']):
         for method in methods:
@@ -21,6 +22,7 @@ def run(protocol,root,out):
         ax.set_xticks(range(7),[c[0] for c in CONDITIONS],rotation=30,ha='right');ax.set_ylabel(metric+' / 64 sources');ax.grid(alpha=.2);ax.legend(fontsize=8)
     fig.suptitle('Fixed clean thresholds; 128 historical development sources, seed 0')
     fig.tight_layout();fig.savefig(out/'robustness.png',dpi=160);plt.close(fig)
+    if overview_only:return
     records=read(root/'predictions.json');rec={(r['id'],r['condition']):r for r in records}
     changes=read(root/'evaluation/changes.json');cohort=read(Path(p['source_run'])/'cohort.json');meta={r['id']:r for r in cohort['samples']}
     # Every changed query-condition gets a card; no success-only selection.
@@ -50,4 +52,4 @@ def run(protocol,root,out):
     (out/'cards.json').write_text(json.dumps(cards,indent=2)+'\n')
     print(json.dumps(dict(cards=len(cards),overview=str(out/'robustness.png'))))
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('--protocol',type=Path,required=True);a.add_argument('--run',type=Path,required=True);a.add_argument('--out',type=Path,required=True);x=a.parse_args();run(x.protocol,x.run,x.out)
+    a=argparse.ArgumentParser();a.add_argument('--overview-only',action='store_true');a.add_argument('--protocol',type=Path,required=True);a.add_argument('--run',type=Path,required=True);a.add_argument('--out',type=Path,required=True);x=a.parse_args();run(x.protocol,x.run,x.out,x.overview_only)
