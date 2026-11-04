@@ -1,13 +1,16 @@
 # 当前状态与待办
 
-## 当前：AB-010 冻结模型真实检测补评（用户明确授权）
+## 当前：AB-010 冻结模型真实检测补评（已完成）
 
-用户已明确要求用已冻结模型补做真实检测评估，不重新训练/调参，完整评价正常图并与官方AnomalyDINO、普通增强、简单双层比较。此新授权允许在保留旧PROXY_COLLAPSE_STOP事实的前提下做独立诊断性推理，不伪造旧代理门通过。
+用户明确要求用已冻结模型补做真实检测，不重新训练/调参；保留旧代理STOP。A完成推理、评价、30例AI审图与归档，B baseline_audit完成独立源码和数值复核。状态 **COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。
 
-- A实现推理/评价入口、运行与分析；B baseline_audit独立预审/结果审核。新分支research/local-increment-frozen-eval，依赖3109355及draft PR50祖先；旧源码/数据/结果/报告保持。
-- 两类K4/seed0、原128历史query含64正常×7条件、40clean cal；8旧checkpoint均固定SHA。全部13臂保留，主protected_max和次protected_top不重选，cal20工作点沿原规则，0新优化更新。
-- 新预算800 forward /1500秒GPU流程 /24GiB；预计4cal资格+768扰动query=772。旧396 forward/230.91秒另计，仍低于原总体3000/1800预算。不读182余集或扩类，非独立confirmation。
-- 状态IMPLEMENTING_PRE_REVIEW；[唯一补评入口](research/outputs/local_increment_frozen_eval_v1/README.md)。用户授权COVERED_BY_LATEST_USER_INSTRUCTION，无需重复确认；B预审后启动，预测和阈值先seal再评价GT。停止条件仅数值/身份/预算异常，不将旧代理门再用于阻止已授权真实评测。
+- 新分支research/local-increment-frozen-eval；冻结7fdd4d5，依赖3109355及draft PR50祖先；不合并dev/main，不改报告/旧冻结证据。[唯一结果入口](research/outputs/local_increment_frozen_eval_v1/README.md)。
+- 两类K4/seed0，128历史query含全部64正常×7条件，40clean cal；8旧checkpoint SHA不变，13预设臂全报，主protected_max/次protected_top不重选。不是独立确认，没有扩到182余集。
+- 真实六扰动FP/FN：protected_max36/82、official11/95、ordinary_max36/64、raw_two_layer17/87；主候选未达少漏检且不增加误报。protected_top24/54对ordinary_top22/54，同样无保护机制额外优势。
+- 主候选对official救回37/新增24FN，31救回有GT格支持、6非GT（其中2背景边缘）；新增33FP/消除8FP。全部正常数值评价，141唯一变化案例生成图册；实际AI审图30例含13正常与所有8含clean非GT，不冒称全图目视审查。
+- 实际772新forward、0优化更新；生产828.30秒/评价40.90秒，峰值allocated780.01MiB，共享A6000已释放。预算800/1500秒/24GiB未超；旧396forward/230.91秒单列。
+- B真实独立504313项/556525506数值PASS，4496输入末尾重hash；全936mask/12168score/11648CSV/96门和固定448token×6全库FP64距离通过，38/96科学子门失败。技术正确不等于方法有效。
+- 停止该固定配方，不重训/调阈值/重选次要读出；旧PROXY_COLLAPSE_STOP原字节保留。用户授权覆盖此次任务分支push；没有待重复运行确认或自动扩大实验。
 
 ## AB-010前阶段：局部增量保护训练与代理门停止（保留）
 

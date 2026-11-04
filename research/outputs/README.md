@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [冻结局部增量模型真实检测补评](local_increment_frozen_eval_v1/README.md)：AB-010 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；0重训/调参、772新forward，全部64正常+64异常×7条件。六扰动主候选FP/FN36/82，对官方11/95、普通增强36/64、简单双层17/87；次要top24/54对普通top22/54，未达少漏检且不增误报。B独立504313项PASS；全部非GT救回单列，原代理STOP保持。
+
 - [局部增量保护受控小试](local_increment_v1/README.md)：AB-010完成8checkpoint/4800更新、396 forward；capsules未训练平滑编辑能量保留46.42%低于预设50%，训练后在query前停止。普通增强同组52.35%；真实正常/异常图FP/FN及官方/双层检测对照NOT_RUN，不将代理门失败冒称实际检出退步。
 
 - [历史复核后的鲁棒性下一步](robustness_next_plan_v1/README.md)：HISTORY_REVIEW_COMPLETE / PLAN_ONLY；已做热点/组合/梯度/合成头与SPACE的负结果保持。建议检验旧草案中未运行的局部增量保护，用表示×读出交叉对照排除普通适配和聚合收益；零新实验、未建立原创性或方法有效性。
