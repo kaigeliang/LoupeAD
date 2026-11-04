@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-## AB-008：拍摄条件鲁棒性（冻结、准备运行）
+## AB-008：拍摄条件鲁棒性（预测运行中）
 
 用户2026-11-04授权跑实验，随后明确改为鲁棒性方案，并选择光照、旋转、轻微模糊。A在research/acquisition-state、project/acquisition-state直接实现；起点a8159e5，依赖PR47/46/45。较大实验的协议/实现与结论由B独立复核，不让用户转交微任务。
 
 唯一入口：[方法、固定对照、预算与停止条件](research/outputs/acquisition_state_v1/README.md)。固定两类128历史query（含64正常）、40clean cal、K4/seed0；共享正常参考成像状态，7种输入条件，clean阈值不重校准，6000 forward/3600秒/24GiB上限，0训练。先核验资产与工程资格，再封存预测并评价；不合并dev/main或修改报告。
 
-AB-007停止实施，只有空工作分支建立及服务器只读检查，0模型forward；工作分支已正常改名移到当前目录，旧设计保留。当前无用户待审批项；实验由明确新指令授权。B最终预审PASS绑定core0c337945、protocol5712b697；A的10项CPU行为检查及B独立209项公式检查通过，旧强四旋转score_mean和两种union控制均已纳入。远端独立目录acquisition_state_v1_20261104，整个预测进程外层timeout3600秒；运行事实以后续回执为准。
+AB-007停止实施，只有空工作分支建立及服务器只读检查，0模型forward；工作分支已正常改名移到当前目录，旧设计保留。当前无用户待审批项；实验由明确新指令授权。B最终预审PASS绑定core0c337945、protocol5712b697；A的10项CPU行为检查及B独立209项公式检查通过，旧强四旋转score_mean和两种union控制均已纳入。远端独立目录acquisition_state_v1_20261104，整个预测进程外层timeout3600秒；已按f6ef8a5冻结启动：PID1712594、timeout PID1712593（启动快照），GPU A6000。正常资格已PASS；[PR48](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/48)为draft，依赖PR47/46/45。当前运行事实以后续回执为准。
 
 ## AB-007：从旧失败提出双向局部内容转移（设计完成、未运行）
 
