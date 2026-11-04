@@ -1,0 +1,64 @@
+{
+  "status": "COMPLETE_CPU_DIAGNOSIS_REPAIR_PROTOTYPE",
+  "encoder_calls": 0,
+  "gpu_calls": 0,
+  "training_updates": 0,
+  "calibration_fit_updates": 0,
+  "source_files": {
+    "scripts/crop_fusion/diagnose.py": "253c1c41c276eb999b414efc40e6451fae5ca931f4f6abb6012d0febdf551aac",
+    "scripts/crop_fusion/decoupled.py": "fb7f3eb752d10c8210163d412ec002d8ea71843fb3de30c2e8e9236e33525ef2",
+    "scripts/crop_fusion/test_contract.py": "c1405457d718044a4daa7a2f4363be8506855f6eda4d58ca0bc065fa6ed11c3c"
+  },
+  "source_seals": {
+    "score_seal.json": "73846fcf715dfd64e39c168260a5153e66275b8cc09ce4b79cffab34669829f0",
+    "evaluation_seal.json": "489e5b253df3d4658495c2d928e7a6f0f3edf8c8f5049a060e0d5fef9a6bcdd5"
+  },
+  "visual_review": {
+    "reviewer": "A AI, not independent human",
+    "pages": 11,
+    "unique_changed_images": 41,
+    "new_normal_fp": 24,
+    "removed_normal_fp": 4,
+    "rescued_anomaly": 12,
+    "lost_anomaly": 1
+  },
+  "normal_score_diagnosis": {
+    "all_test_normals": 251,
+    "normal_calibration": 80,
+    "new_fp_vs_official": 24,
+    "removed_fp_vs_official": 4,
+    "new_fp_vs_Wmap": 23,
+    "removed_fp_vs_Wmap": 6,
+    "new_vs_W_with_lower_or_equal_score": 9
+  },
+  "coverage_probe": {
+    "new_fp": 24,
+    "unchanged_normal_controls": 12,
+    "cal_closer_new": 20,
+    "cal_closer_control": 10,
+    "scope": "Single cached crop token at fusion peak; descriptive, unequal pools, not causal proof"
+  },
+  "repair": {
+    "status": "IMPLEMENTED_POSTHOC_REPLAY_ONLY",
+    "image": "LoFusion_K score/q95",
+    "localization": "CropFusion_K map",
+    "replay_fp": 53,
+    "replay_fn": 10,
+    "old_recipe_fp": 71,
+    "old_recipe_fn": 7,
+    "official_fp": 51,
+    "official_fn": 18,
+    "independent_validation": "NOT_RUN",
+    "parameter_fit_on_test": false,
+    "candidate_chosen_after_pilot": true,
+    "online_query_views": 9,
+    "original_high_query_views": 5,
+    "extra_encoder_views_fraction": 0.8
+  },
+  "regression": {
+    "cpu_passed": 8,
+    "gpu_skipped": 1,
+    "new_models": 0
+  },
+  "protected": "Original contract, arrays, thresholds and failure status unchanged"
+}

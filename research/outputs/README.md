@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [裁块融合资格、四类小试与误报定位](crop_fusion_pilot_v1/README.md)：原小试COMPLETE_VERIFIED / FIXED_GATE_NOT_MET；379test含全部251正常，官方51FP/18FN，裁块71/7。B24559项PASS，24新增FP与4移除FP完整审图；阈值上尾收缩及正常局部响应共同参与。解耦Lo报警＋Hi定位候选已实现，旧缓存回放53/10，明确POSTHOC_REPLAY、尚无新样本验证，0新增encoder/训练，不扩全量。
+
 - [最新版课程要求与Part3裁块协议](../../docs/COURSE_REQUIREMENTS.md#裁块融合新版执行协议)：VisA12＋经典MVTec AD15完整设计已补齐；官方mask按数据集区分，K＋20纯cal/0额外fit，972主表＋243消融。此链接记录设计冻结时状态；后续用户已授权资格＋固定小试，当前执行见[TASKPLAN](../../TASKPLAN.md)，完整27类矩阵未启动，旧v1/v2设计和实验保持。
 - [局部正常距离收缩校正](local_contraction_v1/README.md)：AB-011 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；仅K4正常参考拟合局部尺度，20cal只取q95，0新encoder/重训。六扰动主候选7FP/112FN对ordinary22/54；移除16FP又新增1FP，丢58原TP，41既有救回仅留8（7有GT支持）。density153/11、shuffle50/39、全局缩放22/54；均不支持目标。B独立299551项PASS，A6页15观察审图，停止固定配方、不按test调参。
 - [冻结局部增量模型真实检测补评](local_increment_frozen_eval_v1/README.md)：AB-010 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；0重训/调参、772新forward，全部64正常+64异常×7条件。六扰动主候选FP/FN36/82，对官方11/95、普通增强36/64、简单双层17/87；次要top24/54对普通top22/54，未达少漏检且不增误报。B独立504313项PASS；全部非GT救回单列，原代理STOP保持。 后续A只读缓存定位ordinary_top：救41/丢0、12新增FP仅5来源；去不完整格16/59仍有代价，保留普通增强收益，0新模型，不升级为无损抑制方法。 后续303/272覆盖定位：13/15与10/10格在原/适配空间均有更近cal局部，K4相对缺口先已存在；非均匀收缩使cal排名18/20→19/20，q95核对无误。仅CPU缓存代数及A自检，无扩库/调参/新实验。

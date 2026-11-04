@@ -47,6 +47,24 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(result['negative_pixels'],3)
         with self.assertRaises(ValueError):histogram(np.array([3]),np.array([True]),65536,(0,1))
 
+    def test_decoupled_output_keeps_localization(self):
+        from decoupled import predict,calibrate
+        hi=np.zeros((100,100));hi[30:50,30:50]=1
+        lo=np.full((100,100),.1)
+        threshold=calibrate(np.linspace(.15,.25,20))
+        a=predict(hi,lo,threshold)
+        self.assertFalse(a['is_anomaly'])
+        np.testing.assert_array_equal(a['anomaly_map'],hi)
+        self.assertAlmostEqual(a['image_score'],.1)
+        lo[30:50,30:50]=1
+        self.assertTrue(predict(hi,lo,threshold)['is_anomaly'])
+
+    def test_decoupled_budget_and_geometry(self):
+        from decoupled import predict,calibrate
+        with self.assertRaises(ValueError):calibrate(np.zeros(19))
+        with self.assertRaises(ValueError):predict(np.zeros((10,10)),np.zeros((10,11)),.2)
+        with self.assertRaises(ValueError):predict(np.zeros((10,10)),np.full((10,10),np.nan),.2)
+
     @unittest.skipUnless(os.environ.get('CROP_TEST_GPU')=='1','explicit synthetic GPU check only')
     def test_exhaustive_gpu_matches_cpu(self):
         import torch

@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-## 当前：AB-012 裁块融合四类小试（计算完成，待结果独立审核）
+## 当前：AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
 
 - 用户最新授权实现完整双数据集协议，先验证官方一致性与MVTec缓存，通过后小试；禁止直接全量。旧v2设计文件保持原字节，本次执行以 research/outputs/crop_fusion_pilot_v1/contract.json 覆盖历史未授权状态。
 - A实现/运行/集成，B对关键实现和结果做独立复核。分支research/crop-fusion-pilot基于5118466（docs/course-requirements-audit，依赖未合并PR52及祖先）；不假设dev含这些依赖、不合并、不改报告。
 - 资格：27类first2cal、K1/K4 seed0，直接未改官方runner双路径，keep完全相同，距离/分数/图最大误差2e-5。MVTec2090候选逐视图核payload/解码/输入，结合source/deps与normal fresh检查；不通过缓存则明确拒用。
 - 小试：candle/pcb1/capsule/carpet，K4seed0，全部251正常＋每类排序前32异常（128），80cal，六臂；异常子集有类型顺序偏差，不作完整benchmark。上限8000编码视图/7200秒/24GiB GPU/64GiB RAM/60GiB新磁盘，6CPU线程，0训练。通过资格后运行，不扩27类test。
-- 实现已完成，A六项CPU回归、B独立45项CPU及关键源码预审PASS。attempt01在模型前因vendored源码git路径门停止（0forward），2d7f31c改为209源码文件hash并在新attempt02执行；27类108资格pairs全部零差异PASS，2376forward。缓存资格完成2008/2090准入、grid82拒用，28fresh正常probe零差异；attempt02在第4张正常cal、0test时因CPU局部库检索约60秒/图主动停止。新执行修订仅Hi/Lo精确检索改GPU，官方CPU不动，32正常crop全库CPU/GPU门后才能test；321已编码特征按SHA续用、预算carry2726上界且墙钟不重置。7项合成回归及B修订预审PASS；attempt03四类32crop GPU/CPU门PASS（maxdist1.282e-6、map8.400e-7），0额外编码，attempt03已完成379test（251normal＋128anomaly）及80cal，分数封存、像素评价资格PASS、11页变化图册生成完成，进程已退出。状态COMPLETE_EVALUATED_AWAITING_INDEPENDENT_REVIEW；初步AD_official FP/FN51/18，CropFusion_K71/7（少11FN但多20FP），尚未完成最终B审核与A逐图归因，不升级为方法有效。预期复用123旧缓存、累计7565前向上界，严守原时限。人工授权COVERED_BY_LATEST_USER_INSTRUCTION；新协议正常预算、readout控制、no-test-tuning保持。
+- 实现已完成，A六项CPU回归、B独立45项CPU及关键源码预审PASS。attempt01在模型前因vendored源码git路径门停止（0forward），2d7f31c改为209源码文件hash并在新attempt02执行；27类108资格pairs全部零差异PASS，2376forward。缓存资格完成2008/2090准入、grid82拒用，28fresh正常probe零差异；attempt02在第4张正常cal、0test时因CPU局部库检索约60秒/图主动停止。新执行修订仅Hi/Lo精确检索改GPU，官方CPU不动，32正常crop全库CPU/GPU门后才能test；321已编码特征按SHA续用、预算carry2726上界且墙钟不重置。7项合成回归及B修订预审PASS；attempt03四类32crop GPU/CPU门PASS（maxdist1.282e-6、map8.400e-7），0额外编码，attempt03已完成379test（251normal＋128anomaly）及80cal，分数封存、像素评价资格PASS、11页变化图册生成完成，进程已退出。B独立24559项/475RGB＋128mask/24阈值/2274预测/像素指标/100配对PASS，A11页41变化观察已审；AD_official FP/FN51/18，CropFusion_K71/7（新24FP移除4，救12丢1），原科学门未过。新增误报定位完成：相同读出W对照23新FP中9例分数不升但阈值降更多；Hi相对Lo新增19移除1，cal上尾两图杠杆和正常细节响应叠加。24新FP局部token20个有更近cal邻居，TN控制10/12也如此，不能归为充分因果。已实现解耦修复候选（Lo图像判断＋Hi定位）和0encoder回放53FP/10FN，8CPU测试PASS，明确事后选择且新cohort验证NOT_RUN，不改原配方结论；证据集中于research/outputs/crop_fusion_pilot_v1/README.md。预期复用123旧缓存、累计7565前向上界，严守原时限。人工授权COVERED_BY_LATEST_USER_INSTRUCTION；新协议正常预算、readout控制、no-test-tuning保持。
 
 ## AB-011 正常参考局部收缩校正小试（已完成）
 
