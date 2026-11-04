@@ -1,6 +1,15 @@
 # 当前状态与待办
 
-## 当前：AB-010 局部增量保护小规模实现与验证
+## 当前：AB-010 冻结模型真实检测补评（用户明确授权）
+
+用户已明确要求用已冻结模型补做真实检测评估，不重新训练/调参，完整评价正常图并与官方AnomalyDINO、普通增强、简单双层比较。此新授权允许在保留旧PROXY_COLLAPSE_STOP事实的前提下做独立诊断性推理，不伪造旧代理门通过。
+
+- A实现推理/评价入口、运行与分析；B baseline_audit独立预审/结果审核。新分支research/local-increment-frozen-eval，依赖3109355及draft PR50祖先；旧源码/数据/结果/报告保持。
+- 两类K4/seed0、原128历史query含64正常×7条件、40clean cal；8旧checkpoint均固定SHA。全部13臂保留，主protected_max和次protected_top不重选，cal20工作点沿原规则，0新优化更新。
+- 新预算800 forward /1500秒GPU流程 /24GiB；预计4cal资格+768扰动query=772。旧396 forward/230.91秒另计，仍低于原总体3000/1800预算。不读182余集或扩类，非独立confirmation。
+- 状态IMPLEMENTING_PRE_REVIEW；[唯一补评入口](research/outputs/local_increment_frozen_eval_v1/README.md)。用户授权COVERED_BY_LATEST_USER_INSTRUCTION，无需重复确认；B预审后启动，预测和阈值先seal再评价GT。停止条件仅数值/身份/预算异常，不将旧代理门再用于阻止已授权真实评测。
+
+## AB-010前阶段：局部增量保护训练与代理门停止（保留）
 
 用户最新明确授权按既定方案实现和运行，包含普通增强适配、简单双层与全部正常图；覆盖上一轮仅设计状态。A负责实现、运行、评价与集成，B baseline_audit 在独立目录做协议/源码/结果审核，无用户转交微任务。SPACE/RTC继续USER_STOPPED，不恢复、不合并或修改报告。
 
