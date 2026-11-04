@@ -6,6 +6,8 @@
 
 这是 **SPACE论文重实现的短程few-shot适配**，不是作者代码复现或论文98.5% VisA分数复现。有界搜索尚未找到可核验作者实现。结构、loss、5000步预热和评分依据[SPACE arXiv v1](https://arxiv.org/html/2411.05822v1) §§3.1–3.3、4.2、Appendix A、Algorithm A；基础PDN/AE与教师权重来自明确标注unofficial的[EfficientAD](https://github.com/nelson1425/EfficientAD/tree/fcab5146f84ae17597044ad5ddf1656ccf805401)，Apache-2.0。
 
+出版版核对：已取得WACV主文和补充PDF，目视核验主文pp3–4 Figure3/Eq1–18及补充p1 Algorithm A/训练细节，未发现影响本次冻结实现的实质差异；弱项下标矛盾与学生EMA语义缺口仍存在。SHA及范围见[核对回执](publication_check.json)，不声称全文逐字一致。
+
 原始论文训练70k（MVTec AD）、120k（LOCO），VisA步数未明确；本轮10k且每类只用4张训练图，不能与作者标准训练数值直接比较。课程Part2 AnomalyDINO基线仍独立保留。
 
 ## 冻结实现选择
