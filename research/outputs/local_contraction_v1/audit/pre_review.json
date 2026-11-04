@@ -1,0 +1,56 @@
+{
+  "task": "AB-011",
+  "status": "PASS_PRE_REVIEW",
+  "reviewer": "B baseline_audit",
+  "author": "A root",
+  "reviewed_commit": "9dd41ee",
+  "source_files": {
+    "scripts/local_contraction/run.py": "fc5fc80de926cadc0cf3b2390581bef045702504bbdf9ffd1348f9359319fe85",
+    "scripts/local_contraction/evaluate.py": "86b858392bb366cc3ce6e613bcb0d26f5e75253ee0680c8d40c6f82e30941606",
+    "scripts/local_contraction/preflight.py": "0ae830ed98ecb5585d977fe6bee1a0544908a156bfee2d80c575bc57ee1c8aa6",
+    "research/outputs/local_contraction_v1/protocol.json": "c98872296ea48236e9e045c28f65c6d9d4ea2921539be5810daeb851cc021065",
+    "research/outputs/local_contraction_v1/contract.json": "6c35397caa4cb19d822569e577b8416a77740fad914e6fa9ac8eb5535df1b5f5",
+    "research/outputs/local_contraction_v1/README.md": "90f7fdea93dac9f62c9ae46c6c077eec647345408a76f03bd7a130a3629c8cf1"
+  },
+  "contract_sha256": "6c35397caa4cb19d822569e577b8416a77740fad914e6fa9ac8eb5535df1b5f5",
+  "scope": "Read-only code/protocol/scientific gate review, no new encoder/training/GPU/data/GT execution",
+  "resolved_findings": [
+    {
+      "issue": "Unassessable transformed GT counted as nonGT rescue",
+      "resolution": "Separate GT_unassessable_rescues/losses; nonGT requires GT_assessable."
+    },
+    {
+      "issue": "Explicit frozen protocol and record identity gates",
+      "resolution": "Checks exact arms/classes/conditions, zero GT/encoder/update counts, source and old-record class/role."
+    }
+  ],
+  "verified": [
+    "Frozen ordinary weights and immutable old distance numerator retained",
+    "FP64 cached feature adaptation and full-bank NN; first-index tie rule",
+    "Each bank token excludes its whole original source including rotations for three per-source distances",
+    "Median of three independently matched adapted/raw distance ratios, not ratio of medians",
+    "Reference-only fit seal precedes cal/query feature-array reads",
+    "All forty clean calibration samples used solely for own linear q95; threshold seal precedes query feature reads",
+    "No replacement of failed primary by density or shuffle control",
+    "Global scale q95 and alarm equivalence asserted",
+    "All 128 historical query sources including 64 normal across seven conditions, complete paired zero-new-error gates",
+    "All 41 previously verified ordinary-vs-official shift rescues tracked",
+    "Post-prediction-seal use of pinned prior GT grids and original control support",
+    "Atomic new output directory, exclusive saves, end-input rehash and frozen 1800s/6GiB guards"
+  ],
+  "limitations": [
+    "Not a scientific efficacy PASS; no AB-011 outcomes read.",
+    "Relative cross-source nearest-distance ratio may change matched neighbor and is neither local Jacobian nor guaranteed defect-preserving inverse contraction.",
+    "K4 missing normal modes cannot be created by this scaling; unequal within-source token counts and hard NN field discontinuities remain.",
+    "FP64 reduces floating point ambiguity but does not prove field robustness; independent audit must use saved NN identity for map reconstruction and report near-tie sensitivity rather than treat equal distances as equal corrected scores.",
+    "No independent generalization claim: cohort historically exposed, single reference seed.",
+    "Source/protocol review and existing A CPU preflight do not constitute replay of all training or inference."
+  ],
+  "actual_checks": {
+    "AST_files": 3,
+    "contract_bindings": 4,
+    "A_reported_CPU_preflight": "PASS (A execution; not B independent execution)",
+    "B_new_model_or_GPU_calls": 0
+  },
+  "remaining_blockers": []
+}
