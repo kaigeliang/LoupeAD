@@ -1,5 +1,6 @@
 """Small CPU regression checks for geometry, readout and pixel histogram semantics."""
 import unittest
+import os
 import numpy as np
 from sklearn.metrics import roc_auc_score,average_precision_score
 from core import boxes,local_map,top1,keep_mask,distances,bank,template_map
@@ -45,6 +46,18 @@ class ContractTests(unittest.TestCase):
         self.assertAlmostEqual(result['pixel_ap'],average_precision_score(y,x))
         self.assertEqual(result['negative_pixels'],3)
         with self.assertRaises(ValueError):histogram(np.array([3]),np.array([True]),65536,(0,1))
+
+    @unittest.skipUnless(os.environ.get('CROP_TEST_GPU')=='1','explicit synthetic GPU check only')
+    def test_exhaustive_gpu_matches_cpu(self):
+        import torch
+        torch.backends.cuda.matmul.allow_tf32=False
+        rng=np.random.default_rng(811)
+        f=rng.normal(size=(17000,384)).astype(np.float32)
+        q=np.concatenate([f[:4],rng.normal(size=(270,384)).astype(np.float32)])
+        cpu=bank([f]);gpu=bank([f],gpu=True)
+        a=distances(cpu,q,(2,137));b=distances(gpu,q,(2,137))
+        np.testing.assert_allclose(a,b,atol=2e-5,rtol=0)
+        self.assertTrue((b>=0).all())
 
 
 if __name__=='__main__':unittest.main()

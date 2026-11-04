@@ -60,13 +60,14 @@ def key(ds,image,angle=0,view='whole'):
 
 
 class Run:
-    def __init__(self,output):
+    def __init__(self,output,amendment=None):
         self.out=output
         self.out.mkdir(parents=True,exist_ok=False)
         self.start=time.monotonic();self.views=0;self.reused=0
         self.p=read(PARENT/'protocol.json');self.m=read(PARENT/'selection_manifest.json')
         self.c=read(CONTRACT);self.accept={};self.asset_hashes={};self.phase='preflight';self.last_disk_check=0
-        self.trace=[];self.oracle_masks=[];self.verified=set()
+        self.trace=[];self.oracle_masks=[];self.verified=set();self.amendment=read(amendment) if amendment else None
+        self.resume_features=0;self.prior_view_upper=0;self.amendment_path=amendment
         assert sha(PARENT/'protocol.json')==self.c['parent_protocol_sha256']
         assert sha(PARENT/'selection_manifest.json')==self.c['parent_manifest_sha256']
         self.source_receipt=self.verify_sources()
@@ -76,6 +77,68 @@ class Run:
         torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
         torch.manual_seed(0);np.random.seed(0)
         self.load_model()
+        if self.amendment:self.resume()
+
+    def resume(self):
+        import shutil
+        a=self.amendment;prior=Path(a['prior_output'])
+        assert a['parent_contract_sha256']==sha(CONTRACT)
+        for name,h in a['prior_receipts'].items():assert sha(prior/name)==h,(name,'resume receipt')
+        previous=read(prior/'source_receipt.json')
+        for field in ['protocol_sha256','manifest_sha256','contract_sha256','weight','dino_commit','environment']:
+            assert self.source_receipt[field]==previous[field],field
+        interrupt=read(prior/'interruption_receipt.json')
+        assert interrupt['test_maps']==0 and not interrupt['invalid']
+        for name in ['official_qualification.json','cache_qualification.json']:
+            shutil.copyfile(prior/name,self.out/name)
+        assert read(self.out/'official_qualification.json')['status']=='PASS'
+        cache=read(self.out/'cache_qualification.json')
+        assert cache['status']=='PASS_AUDIT_COMPLETED'
+        self.accept=cache['accepted'];self.prior_view_upper=interrupt['forward_upper_bound']
+        self.views=self.prior_view_upper
+        self.start=time.monotonic()-(time.time()-a['conservative_workflow_start_unix'])
+        (self.out/'features').mkdir()
+        for name,h in interrupt['valid_feature_files'].items():
+            src=prior/'features'/name;assert sha(src)==h
+            (self.out/'features'/name).symlink_to(src)
+        self.resume_features=len(interrupt['valid_feature_files'])
+        save(self.out/'execution_amendment.json',a)
+        save(self.out/'resume_receipt.json',dict(status='PASS_SIGNED_NORMAL_ONLY_RESUME',prior= str(prior),
+             feature_count=self.resume_features,forward_upper_carried=self.views,
+             budget_deadline_unix=a['conservative_workflow_start_unix']+self.c['budget']['wall_seconds'],
+             source_receipt_sha256=sha(self.out/'source_receipt.json'),prior_receipt_sha256=a['prior_receipts']))
+        self.check()
+
+    def local_gpu_qualification(self):
+        self.phase='local_gpu_qualification';rows=[];map_errors=[]
+        for sc in self.c['scope']:
+            ds,cls=sc['dataset'],sc['class_name'];image=sc['calibration'][0]
+            rgb=self.rgb(ds,image);whole,g=self.features(ds,image)
+            keep=keep_mask(whole,g,self.spec(ds,cls)['official_query_masking'])
+            for mode in ['hi','lo']:
+                fs=[self.features(ds,r,ang,f'{mode}:{vi}')[0] for r in sc['reference'] for vi in range(4) for ang in range(0,360,45)]
+                idx=bank(fs,gpu=True);del fs
+                cpu_maps=[];gpu_maps=[]
+                for vi in range(4):
+                    f,g=self.features(ds,image,view=f'{mode}:{vi}')
+                    cpu=distances(idx.cpu,f,g);self.check();gpu=distances(idx,f,g);self.check()
+                    err=float(np.abs(cpu-gpu).max());assert err<=2e-5,(ds,cls,mode,vi,err)
+                    folder=self.out/'gpu_qualification';folder.mkdir(exist_ok=True)
+                    path=folder/f'{ds}_{cls}_{mode}_{vi}.npz'
+                    np.savez(path,cpu=cpu,gpu=gpu)
+                    rows.append(dict(dataset=ds,class_name=cls,image=image,mode=mode,crop=vi,max_abs=err,array_sha256=sha(path),path=str(path.relative_to(self.out))))
+                    cpu_maps.append(cpu);gpu_maps.append(gpu)
+                a=local_map(cpu_maps,rgb.shape[:2],keep);b=local_map(gpu_maps,rgb.shape[:2],keep)
+                from scipy.ndimage import gaussian_filter
+                a=gaussian_filter(a,4);b=gaussian_filter(b,4)
+                maperr=float(np.abs(a-b).max());scoreerr=abs(top1(a)-top1(b))
+                assert maperr<=2e-5 and scoreerr<=2e-5
+                map_errors.append(dict(dataset=ds,class_name=cls,mode=mode,map_max=maperr,score_abs=scoreerr))
+                del idx
+            print('GPU_SEARCH_QUALIFIED',ds,cls,'views',self.views,flush=True)
+        assert len(rows)==32
+        save(self.out/'gpu_qualification.json',dict(status='PASS',rows=rows,map_errors=map_errors,tolerance=2e-5,
+             scope='All four pilot classes, first normal cal, every hi/lo crop; whole remains CPU FAISS. Before any test inference.'))
 
     def verify_sources(self):
         official=ORIGINAL/'third_party/AnomalyDINO'
@@ -96,6 +159,7 @@ class Run:
         try:env['opencv-python']=importlib.metadata.version('opencv-python')
         except importlib.metadata.PackageNotFoundError:env['opencv-python']='NOT_INSTALLED_AS_THIS_DISTRIBUTION'
         return dict(protocol_sha256=sha(PARENT/'protocol.json'),manifest_sha256=sha(PARENT/'selection_manifest.json'),contract_sha256=sha(CONTRACT),
+                    execution_amendment_sha256=sha(self.amendment_path) if self.amendment_path else None,
                     files={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'scripts/crop_fusion').glob('*.py'))},
                     official_files=self.p['official_source_files_sha256'],source_trees=tree_receipt,dino_commit=self.p['dinov2_source_commit'],weight=self.p['weight_expected_sha256'],environment=env,
                     cv2=cv2.__version__,gpu=torch.cuda.get_device_name(0),resource_snapshot=subprocess.check_output(['nvidia-smi'],text=True),scope='shared, not isolated latency')
@@ -106,7 +170,8 @@ class Run:
             raise RuntimeError('Frozen encoder/wall budget reached')
         if torch.cuda.max_memory_allocated()>b['gpu_peak_gib']*2**30:raise RuntimeError('GPU budget')
         if time.monotonic()-self.last_disk_check>30:
-            size=sum(p.stat().st_size for p in self.out.rglob('*') if p.is_file() and not p.is_symlink())
+            roots=[self.out]+([Path(self.amendment['prior_output'])] if self.amendment else [])
+            size=sum(p.stat().st_size for root in roots for p in root.rglob('*') if p.is_file() and not p.is_symlink())
             if size>b['new_disk_gib']*2**30:raise RuntimeError('Disk budget')
             self.last_disk_check=time.monotonic()
         if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024>b['host_ram_gib']*2**30:raise RuntimeError('Host RAM budget')
@@ -305,6 +370,7 @@ class Run:
     def pilot(self):
         assert read(self.out/'official_qualification.json')['status']=='PASS'
         assert read(self.out/'cache_qualification.json')['status']=='PASS_AUDIT_COMPLETED'
+        if self.amendment:assert read(self.out/'gpu_qualification.json')['status']=='PASS'
         self.phase='pilot';rows=[];thresholds={};map_index=[]
         (self.out/'maps').mkdir()
         for scope in self.c['scope']:
@@ -312,7 +378,7 @@ class Run:
             indices={};bank_stats={}
             for mode,views in [('whole',['whole']),('hi',[f'hi:{i}' for i in range(4)]),('lo',[f'lo:{i}' for i in range(4)])]:
                 features=[self.features(ds,image,angle,v)[0] for image in scope['reference'] for v in views for angle in range(0,360,45)]
-                indices[mode]=bank(features);bank_stats[mode]=dict(tokens=int(indices[mode].ntotal),bytes=int(indices[mode].ntotal*384*4));del features
+                indices[mode]=bank(features,gpu=bool(self.amendment) and mode!='whole');bank_stats[mode]=dict(tokens=int(indices[mode].ntotal),bytes=int(indices[mode].ntotal*384*4));del features
             templates=[rgb_prepare(self.rgb(ds,r),self.model.transform.transforms[0]) for r in scope['reference']]
             classrows=[]
             for ni,image in enumerate(scope['calibration']+scope['test']):
@@ -346,7 +412,7 @@ class Run:
         save(self.out/'assets.json',self.asset_hashes)
         files=['scores.json','thresholds.json','maps.json','assets.json']
         save(self.out/'score_seal.json',dict(status='SEALED_BEFORE_GT_EVALUATION',files={p:sha(self.out/p) for p in files},
-             views=self.views,cache_hits=self.reused,elapsed_seconds=time.monotonic()-self.start,workflow_deadline_unix=time.time()+self.c['budget']['wall_seconds']-(time.monotonic()-self.start),gpu_peak_bytes=torch.cuda.max_memory_allocated(),training_updates=0))
+             views=self.views,forward_count_is_conservative_upper=bool(self.amendment),resumed_feature_count=self.resume_features,cache_hits=self.reused,elapsed_seconds=time.monotonic()-self.start,workflow_deadline_unix=time.time()+self.c['budget']['wall_seconds']-(time.monotonic()-self.start),gpu_peak_bytes=torch.cuda.max_memory_allocated(),training_updates=0))
 
     def finish(self,status,error=None):
         save(self.out/'run_receipt.json',dict(status=status,phase=self.phase,error=error,encoder_views=self.views,cache_hits=self.reused,
@@ -354,10 +420,12 @@ class Run:
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
-    run=Run(args.output)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--amendment',type=Path);args=p.parse_args()
+    run=Run(args.output,args.amendment)
     try:
-        run.official_qualification();run.cache_qualification();run.pilot();run.finish('SCORES_SEALED')
+        if run.amendment:run.local_gpu_qualification()
+        else:run.official_qualification();run.cache_qualification()
+        run.pilot();run.finish('SCORES_SEALED')
     except Exception:
         error=traceback.format_exc();run.finish('STOPPED',error);raise
 

@@ -48,12 +48,12 @@ def keep_mask(features, grid, enabled):
     return mask.astype(bool).reshape(grid)
 
 
-def bank(features):
+def bank(features, gpu=False):
     f = np.concatenate(features).astype(np.float32)
     faiss.normalize_L2(f)
     idx = faiss.IndexFlatL2(f.shape[1])
     idx.add(f)
-    return idx
+    return ExactGpuIndex(idx, f) if gpu else idx
 
 
 def distances(index, features, grid, keep=None):
@@ -101,3 +101,33 @@ def template_map(query, references, hw):
         residuals.append(np.abs(r-query).mean(2));resized.append(mismatch)
     selected = int(np.argmin([r.mean() for r in residuals]))
     return gaussian_filter(whole_map(residuals[selected],hw),4), selected, resized
+
+
+class ExactGpuIndex:
+    """Full FP32 squared-L2 search on already FAISS-normalized features; no ANN."""
+    def __init__(self, cpu, normalized):
+        import torch
+        self.cpu=cpu;self.ntotal=cpu.ntotal
+        self.features=torch.from_numpy(normalized).to('cuda:0')
+        self.norms=self.features.square().sum(1)
+
+    def search(self, normalized_query, k):
+        import torch
+        assert k==1 and normalized_query.dtype==np.float32
+        assert not torch.backends.cuda.matmul.allow_tf32
+        ds=[];ids=[]
+        with torch.inference_mode():
+            for start in range(0,len(normalized_query),256):
+                q=torch.from_numpy(normalized_query[start:start+256]).to('cuda:0')
+                qnorm=q.square().sum(1)
+                best=torch.full((len(q),),float('inf'),device=q.device)
+                best_id=torch.zeros(len(q),dtype=torch.int64,device=q.device)
+                for offset in range(0,self.ntotal,16384):
+                    b=self.features[offset:offset+16384]
+                    d=(qnorm[:,None]+self.norms[offset:offset+len(b)][None,:]-2*(q@b.T)).clamp_min_(0)
+                    values,positions=d.min(1)
+                    improve=values<best
+                    best_id=torch.where(improve,positions+offset,best_id)
+                    best=torch.minimum(best,values)
+                ds.append(best.cpu().numpy());ids.append(best_id.cpu().numpy())
+        return np.concatenate(ds)[:,None],np.concatenate(ids)[:,None]
