@@ -1,6 +1,14 @@
 # 当前状态与待办
 
-## 当前：SPACE论文重实现与RTC四臂小试（AB-009，完成、固定配方停止）
+## 当前：SPACE对AnomalyDINO的鲁棒性资格复核（缓存分析完成）
+
+用户明确优先AnomalyDINO，机制基础模型随后再补。A已直接完成已封存结果的896对源×条件核对，0新模型/训练/GPU/原图或GT解码；未派B、未称新独立审核。[唯一入口](research/outputs/space_rtc_v1/README.md#anomalydino基线鲁棒性复核后续cpu分析)，沿research/space-rtc与draft PR49。
+
+现有协议下SPACE clean FP/FN24/27对AnomalyDINO1/19；六扰动215/121对11/95；各自clean新增FP/FN85/11对9/8。两者clean均正确的39正常+30异常来源上，SPACE79FP/4FN对AnomalyDINO3FP/8FN，仍为误报/漏检取舍，没有整体鲁棒优势证据。
+
+状态COMPLETE_A_CACHE_AUDIT / STRICT_MATCHED_INPUT_COMPARISON_NOT_RUN。原始来源/参考/cal一致，但DINO448保比例float扰动与SPACE256方形uint8扰动不同，不能称严格相同拍摄条件排名。后续应先共同RGB生成扰动、再各用原预处理比较；当前未重训、未追加GPU推理、未重启RTC。原AB-009负结果及完成回执不改判；本轮只维护补充证据与任务分支，不合并或改报告。
+
+## SPACE论文重实现与RTC四臂小试（AB-009，完成、固定配方停止）
 
 用户授权的四臂小试已完成；A实现执行/AI审图，既有B独立审核。状态 **COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**，58/144门失败；完整论文标准性能仍未复现，不将短程few-shot适配冒称官方代码或论文分数复现。
 
