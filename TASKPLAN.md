@@ -6,7 +6,7 @@
 - A实现/运行/集成，B对关键实现和结果做独立复核。分支research/crop-fusion-pilot基于5118466（docs/course-requirements-audit，依赖未合并PR52及祖先）；不假设dev含这些依赖、不合并、不改报告。
 - 资格：27类first2cal、K1/K4 seed0，直接未改官方runner双路径，keep完全相同，距离/分数/图最大误差2e-5。MVTec2090候选逐视图核payload/解码/输入，结合source/deps与normal fresh检查；不通过缓存则明确拒用。
 - 小试：candle/pcb1/capsule/carpet，K4seed0，全部251正常＋每类排序前32异常（128），80cal，六臂；异常子集有类型顺序偏差，不作完整benchmark。上限8000编码视图/7200秒/24GiB GPU/64GiB RAM/60GiB新磁盘，6CPU线程，0训练。通过资格后运行，不扩27类test。
-- 当前实现中，未启动模型。人工授权COVERED_BY_LATEST_USER_INSTRUCTION；新协议正常预算、readout控制、no-test-tuning保持。
+- 实现已完成，A六项CPU回归PASS、B独立45项CPU及关键源码预审PASS（含0度rotate/mask/距离/几何），准备启动冻结normal资格。人工授权COVERED_BY_LATEST_USER_INSTRUCTION；新协议正常预算、readout控制、no-test-tuning保持。
 
 ## AB-011 正常参考局部收缩校正小试（已完成）
 

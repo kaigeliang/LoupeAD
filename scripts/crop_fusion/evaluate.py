@@ -37,6 +37,7 @@ def evaluate(out,parent):
     seal=read(out/'score_seal.json');assert seal['status']=='SEALED_BEFORE_GT_EVALUATION'
     for p,h in seal['files'].items():assert sha(out/p)==h
     scores=read(out/'scores.json');thresholds=read(out/'thresholds.json');maps=read(out/'maps.json')
+    assert sha(out/'contract.json')==read(out/'source_receipt.json')['contract_sha256']
     contract=read(out/'contract.json');manifest=read(parent/'selection_manifest.json');protocol=read(parent/'protocol.json')
     assert sha(parent/'protocol.json')==contract['parent_protocol_sha256']
     assert sha(parent/'selection_manifest.json')==contract['parent_manifest_sha256']
