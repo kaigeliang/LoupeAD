@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [参考条件差异编码：架构设计与查重](reference_difference_design_v1/README.md)：AB-013 DESIGN_ONLY / NOT_IMPLEMENTED / NOT_RUN。固定DINO粗对应、共享RGB细节encoder、显式跨输入残差decoder产生统一异常图；补齐deep_to_mid/ContextNormal/KV/paste/增量保护近邻及RegAD/DRAEM/DFM先例。B783唯一scripts静态查重，补审仅PASS_DESIGN_CLARITY_ONLY；无原创性或效果GO，0forward/训练/评分/GPU。
+- [RegAD / DRAEM深读与参考差异架构修订](reference_difference_design_v1/README.md)：AB-013 LITERATURE_REVIEW / DESIGN_REQUIREMENTS / NOT_RUN。核对原文、关键图表及固定官方代码；区分RegAD逆变换定位损失、代码/选模边界与DRAEM正常背景型缺失漏检、合成泛化反证。旧硬Top1成对架构不足以解决对应歧义，新候选仅形成原坐标细节/区域外正常解释/显式残差的要求，非已成立原创或执行GO；旧hash回执保留，0forward/训练/评分/GPU。
 
 - [裁块融合资格、四类小试与误报定位](crop_fusion_pilot_v1/README.md)：原小试COMPLETE_VERIFIED / FIXED_GATE_NOT_MET；379test含全部251正常，官方51FP/18FN，裁块71/7。B24559项PASS，24新增FP与4移除FP完整审图；阈值上尾收缩及正常局部响应共同参与。解耦Lo报警＋Hi定位候选已实现，旧缓存回放53/10，明确POSTHOC_REPLAY、尚无新样本验证，0新增encoder/训练，不扩全量。
 

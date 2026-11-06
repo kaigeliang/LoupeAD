@@ -1,0 +1,48 @@
+{
+  "status": "PASS_LITERATURE_AND_DESIGN_REQUIREMENTS_ONLY",
+  "readme_sha256": "15c292271ff3ec648ae17590c77cc1b90e100d1e59788dba1c4e7aaca2121d83",
+  "readme_path": "/Users/kaigeliang/course/y3/cv/project/robustness-next-plan/research/outputs/reference_difference_design_v1/README.md",
+  "reviewer": "B crop_review",
+  "scope": {
+    "RegAD": "Independent main pp1-14 substantive text, supplementary all3pages; visual mainp5Fig2,p12Tables5/6,p13Fig3,suppp2Tables1/2; static official code commit5e2c1f8c18d302b0354471567846fee3ed2ff063. Full receipt archived byte-exact.",
+    "DRAEM": "Targeted independent semantic check of author arxivHTML2108.07610v1 sections3.1-3.4,4.1 missing-lead and pill paragraphs,4.2 Table3; checked matching local PDF text excerpts and SHA. Static read of train_DRAEM.py26-85,data_loader.py85-150,test_DRAEM.py97-126 at A supplied commit. Did not independently reread allDRAEM PDF, allcode or supplementary figures. A owns fullDRAEM reading.",
+    "candidate": "Read finalREADME and assessed claims/information boundaries; no implementation or proof of novelty/effectiveness."
+  },
+  "verified": {
+    "regad_receipt_archived_exact_bytes": true,
+    "regad_receipt_sha256": "38e8e73d852c86ebfcf8db30aa101c1a9bb4fb4294c8fb8e155c1453e37197dc",
+    "old_design_receipt_sha256": "e13d3b1b75c1c7e394bbdb1d1cb3e77736b6cd50fd12be67de7eab1bed712f54",
+    "DRAEM_pdf_sha256": "2f8c4bd2e77fe3ee47d99519426245b11a1f4dad5bffece6e43f01662110460c"
+  },
+  "resolved_review_comments": [
+    "RegAD Table5 is dataset-macro; text now says image gains do not uniformly translate to pixel gains rather than inferring allclasses.",
+    "Current requirements do not constitute a complete computation graph; no strict non-isomorphism assertion remains.",
+    "Min/mean normalmode aggregation ambiguity, mask artifacts and densecenter-blind encoding cost explicitly admitted."
+  ],
+  "claims_review": {
+    "RegAD": "Paper method, official code operation-order discrepancy, author inverse-warp limitation and own Gaussian hypotheses are separated. Source training and current code checkpoint-selection boundaries disclosed without unsupported accusation about paper scores.",
+    "DRAEM": "Correctly acknowledges learned joint input/reconstruction comparison and synthetic generalization evidence. Missing lead vs ordinary background paragraph is directly supported; does not generalize to all missingpart defects or claim this explains localcropFPs. Pill annotation issue separate.",
+    "novelty": "ContextNormal and masked/normalprior prior work explicitly acknowledged, notfirstcenterblindclaim. Full nearest-prior assessment remains open.",
+    "go_status": "Original PASS binds only oldSHA; new design explicitlyrequirements/notfrozen/noforwards. No novelty, effectiveness, speed, robustness or executionGO."
+  },
+  "required_A_changes": [],
+  "remaining_risks": [
+    "Strict excludedregion/context RF implementation undefined",
+    "Normal mode aggregation versus information separation unresolved",
+    "K4 normal coverage and synthetic-to-real transfer unidentified",
+    "Reference sampling loss and learnedencoder defect suppression remain",
+    "Crossmethod budgets/20cal/train3-infer4 unresolved",
+    "UniAD/PNPT/CAReg and other nearest-prior full methods not cleared"
+  ],
+  "operations": {
+    "official_code_executed": false,
+    "model_loads": 0,
+    "forwards": 0,
+    "training": 0,
+    "scoring": 0,
+    "tests": 0,
+    "gpu": 0,
+    "A_tree_modified": false
+  },
+  "final_claim": "README acceptable as literature review and revised design requirements. This is neither an executableprotocol review nor a scientific/noveltyGO."
+}

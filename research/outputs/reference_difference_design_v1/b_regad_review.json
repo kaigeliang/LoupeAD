@@ -1,0 +1,292 @@
+{
+  "status": "STATIC_REVIEW_COMPLETE_NOT_EXPERIMENT_OR_NOVELTY_GO",
+  "sources": {
+    "main": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136840300.pdf",
+    "supplement": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136840300-supp.pdf",
+    "code_repo": "https://github.com/MediaBrain-SJTU/RegAD",
+    "code_commit": "5e2c1f8c18d302b0354471567846fee3ed2ff063",
+    "code_commit_date": "2022-09-07T14:38:18+08:00"
+  },
+  "read_scope": {
+    "main": "All substantive main text pp1-14 and method/results sections; references pp15-17 skimmed, not independently audited",
+    "supplement": "All3pages, contributions, augmentationTable1, largerKTable2 andreferences",
+    "visual_inspection": [
+      "main p5Fig2",
+      "main p12Tables5/6",
+      "main p13Fig3",
+      "supplement p2Tables1/2"
+    ],
+    "static_code": [
+      "test.py full scoring flow",
+      "models/stn.py full transform/forward",
+      "train.py loader/checkpoint-selection/training loop",
+      "datasets/mvtec.py source enumeration and test transforms",
+      "models/siamese.py",
+      "losses/norm_loss.py",
+      "utils/funcs.py transform/embedding/distance"
+    ]
+  },
+  "artifact_sha256": {
+    "main.pdf": "411a84b9177271e425343a49a7ff7582b7631a6cee24b5e2af84d3fa41e9b77d",
+    "supp.pdf": "80a9b71bc4b5a766ba39326e0ea1dfc277e5b3ff7a1f54ce0d07a09008c8ca4e",
+    "main.txt": "ced397fcb9459abd7052fd719caef18a943c79789da5930d29bf7850ba836395",
+    "supp.txt": "6a3f3c04c88af85798d589bfea77e1b4fe6dc1900874a20c639eac09127ddcd4",
+    "RegAD/README.md": "b4b0da9076129c7759017a774430cc6f9ec373cf6fd17ece2ce78fd673b27f06",
+    "RegAD/datasets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "RegAD/datasets/mvtec.py": "d609c6824373fecbb6aed5a297a96ae7a6fff8c738de936f6d6a583dee22affb",
+    "RegAD/losses/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "RegAD/losses/norm_loss.py": "fe4451a8d07f51bd1a4ff852caf0709269af859307a6f99df048eb74e495460e",
+    "RegAD/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "RegAD/models/siamese.py": "a63e3d281ad4081567cf46b098e5fc77e8a3bbd5fcc52badfe16b6cdd90ea6c4",
+    "RegAD/models/stn.py": "95647d548db2fd1c82987453e686804ed6d1622612d34a346ea242f0c4ab489b",
+    "RegAD/test.py": "cde481197fc658b152b8391bc15a3228dbceead01519ec1212bd03258cee29c2",
+    "RegAD/train.py": "63ac9429fc55cfafd4defb7fea7c802ec96b255c20c5a64262526c41c895d544",
+    "RegAD/utils/__init__.py": "0348afc1a7ff90d70628f3e3f660f69aee1ed53cbf44bf0e69b7a5ffa2179928",
+    "RegAD/utils/funcs.py": "b2168b51d9c6342d498e158169938fb2842bf97e10835355401789161b8d1ffc",
+    "RegAD/utils/utils.py": "f716f0a9b985bac69efdedaa30def7f9617bb14da1169d43c4b4cebc1bfb3664"
+  },
+  "candidate_readme_sha256": "9948fdaa2a7ab2c533ef2603fb93f347c3ac3338d2c780b2aa595344cdd7def3",
+  "operations": {
+    "repository_cloned_read_only": true,
+    "pdf_text_extracted_and_rendered": true,
+    "official_code_executed": false,
+    "model_loads": 0,
+    "encoder_forwards": 0,
+    "training": 0,
+    "new_scores": 0,
+    "tests": 0,
+    "gpu": 0,
+    "A_tree_modified": false
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "type": "PAPER_METHOD_AND_CODE_OBSERVATION",
+      "claim": "Registration is learned from same-category image pairs, but inference is not an explicit two-image query-conditioned spatial matcher. Each image independently predicts its STNs; support statistics are computed before querying.",
+      "paper": "main pp5-8, Fig2, sections4.1-4.3",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/models/stn.py#L92-L96",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L134-L158",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L166-L184"
+      ],
+      "implication": "Do not describe RegAD as aligning each query to each support with a paired matcher. The candidate does add query-to-reference token selection, but that is already present in project deep_to_mid/ContextNormal and is not novelty by itself."
+    },
+    {
+      "id": "R2",
+      "type": "CODE_OBSERVATION",
+      "claim": "Paper describes inverse-transforming the Mahalanobis map; official current code instead inverse-warps each STN feature output into original-grid coordinates, then fits/scores Gaussian at those grid locations. These are different operator orderings.",
+      "paper": "main pp7-8 section4.3",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/models/stn.py#L239-L271",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L138-L158",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L182-L215"
+      ],
+      "boundary": "Static discrepancy, no numerical parity test. Do not call it proven wrong or assert which path generated paper tables. Do not simply call the implemented density a canonical-coordinate Gaussian."
+    },
+    {
+      "id": "R3",
+      "type": "CODE_OBSERVATION",
+      "claim": "ENC/PRED cosine comparison map is computed during official test but not used by returned detection map. Returned map is Mahalanobis from concatenated STN-stage caches, upsampled and Gaussian-smoothed sigma4, then max for image score.",
+      "paper": "main pp7-8 section4.3",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L172-L180",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L189-L215",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L75-L90"
+      ],
+      "implication": "RegAD does not learn the final paired defect evidence classifier. Replacing this with a trained residual decoder is a real architecture change, but needs equal-budget fixed-difference and query-only controls."
+    },
+    {
+      "id": "R4",
+      "type": "AUTHOR_LIMITATION",
+      "claim": "Authors attribute limited localization improvement from STN to inverse-transformation information loss and imprecision.",
+      "paper": "main pp12-13 section5.3, Table5",
+      "evidence": {
+        "K4_MVTec_AF_to_AFS_image": [
+          86.4,
+          88.2
+        ],
+        "K4_MVTec_AF_to_AFS_pixel": [
+          95.9,
+          95.8
+        ],
+        "K4_MPDD_AF_to_AFS_image": [
+          57.7,
+          68.8
+        ],
+        "K4_MPDD_AF_to_AFS_pixel": [
+          94.1,
+          93.9
+        ]
+      },
+      "boundary": "Ablation establishes mixed localization result, not independent causal isolation of inverse interpolation. At K8 MPDD pixel improves94.4→95.1, so do not say STN never helps localization.",
+      "candidate_fit": "Native-query-grid RGB difference path avoids this particular repeated query warp/inverse channel. It still needs to show accurate correspondences and retained detail; resolution alone is not proof."
+    },
+    {
+      "id": "R5",
+      "type": "PAPER_METHOD_AND_CODE_OBSERVATION",
+      "claim": "Each STN predicts one global 2x3 affine-family warp per feature map, not a spatially varying deformation field. Default MVTec mode is rotation_scale.",
+      "paper": "main p6 Eq1 and pp12-13 Table6 discussion",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/models/stn.py#L19-L27",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/models/stn.py#L92-L152",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L37"
+      ],
+      "evidence": {
+        "Table6_k2_MVTec_noSTN_rotationScale_affine": [
+          83.0,
+          85.7,
+          84.5
+        ],
+        "Table6_k2_MPDD_noSTN_rotationScale_affine": [
+          52.8,
+          61.5,
+          63.4
+        ]
+      },
+      "hypothesis": "Cannot explicitly register independently moving/deforming parts with a single global warp. This is a capacity limitation, not a verified root cause of reported errors.",
+      "candidate_fit": "Per-token correspondence is more spatially flexible but current hard Top1 and equal intra-cell offsets do not establish local geometric accuracy; discontinuous anchors may create false residuals."
+    },
+    {
+      "id": "R6",
+      "type": "CODE_OBSERVATION_PLUS_ALGEBRAIC_INFERENCE",
+      "claim": "Per-location Gaussian dimension is448=64+128+256. Support pipeline builds22K views: original+8 small rotations+8 translations+horizontal flip+grayscale+3 right-angle rotations. Covariance adds0.01I.",
+      "paper": "main p7 section4.2 Eq4; supplement pp1-2 section2.1",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L112-L158",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/models/stn.py#L214-L221"
+      ],
+      "derived": {
+        "K4_augmented_rows": 88,
+        "K4_raw_covariance_rank_upper_bound": 87,
+        "K2_rank_upper_bound": 43,
+        "K8_rank_upper_bound": 175
+      },
+      "boundary": "Rank bound is algebra, not an executed data test. The regularized matrix is invertible: do not call few-shot Gaussian mathematically impossible. Augmentations are correlated source views, not88 independent normal products. No covariance-quality/normal-mode failure isolation in paper.",
+      "hypothesis": "Unobserved normal modes, geometric residuals and rare defects can be confounded by single-Gaussian density and isotropic regularization. Learned decoder removes this estimator but does not magically recover missing normal modes; K4 training could be worse."
+    },
+    {
+      "id": "R7",
+      "type": "AUTHOR_LIMITATION",
+      "claim": "Authors explicitly note performance gain saturates as support shot count increases without fine-tuning.",
+      "paper": "supplement p2 section2.3 Table2",
+      "evidence": {
+        "MVTec_k32_64_128": [
+          94.6,
+          95.5,
+          95.9
+        ],
+        "MPDD_k32_64_128": [
+          76.8,
+          82.3,
+          83.2
+        ]
+      },
+      "boundary": "This is not proof that support scarcity is solved, nor proof Gaussian is the cause. Different-backbone full-data comparisons are not controlled causal evidence."
+    },
+    {
+      "id": "R8",
+      "type": "PAPER_EVIDENCE_BOUNDARY",
+      "claim": "No target fine-tuning does not mean K total normal-source training. Main RegAD uses ImageNet pretrained ResNet18 plus all available normal images from other categories in leave-one-category-out training, then K target normals for statistics.",
+      "paper": "main pp5,8-10 sections3,5.1,5.2 and Table3",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/datasets/mvtec.py#L118-L156",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/train.py#L77-L82",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/models/stn.py#L277-L285"
+      ],
+      "evidence": {
+        "K4_MVTec_RegAD_L_vs_RegAD": [
+          84.9,
+          88.2
+        ],
+        "K4_MPDD_RegAD_L_vs_RegAD": [
+          54.2,
+          68.3
+        ]
+      },
+      "boundary": "MPDD mainTables2/3 say68.3 whileTables4/5 say68.8; preserve discrepancy. K4-only candidate has a different fitting budget and no target-agnostic trained encoder. Cannot call higher numbers a fair comparison without specifying source protocol; cross-dataset auxiliary training would alter our two-dataset claims."
+    },
+    {
+      "id": "R9",
+      "type": "PAPER_REPORTED_FAILURE_PATTERN",
+      "claim": "Strong macro average hides poor categories and improvement is not monotonic with shot.",
+      "paper": "main p9 Table1,p10 Table2",
+      "evidence": {
+        "MVTec_screw_k2_4_8": [
+          52.5,
+          56.6,
+          63.4
+        ],
+        "MVTec_cable": [
+          65.1,
+          76.1,
+          80.6
+        ],
+        "MVTec_capsule": [
+          67.5,
+          72.4,
+          76.3
+        ],
+        "MVTec_pill": [
+          81.3,
+          80.8,
+          80.6
+        ],
+        "MPDD_bracketWhite": [
+          55.6,
+          59.3,
+          61.4
+        ]
+      },
+      "boundary": "Reported image AUROC, not per-case FN/FP or a proof of particular alignment/scale mechanism. Main evaluation is AUROC, no fixed normal-calibration FPR/miss tradeoff. A high pixel AUROC does not imply few image-level false alarms."
+    },
+    {
+      "id": "R10",
+      "type": "CODE_OBSERVATION_EVALUATION_BOUNDARY",
+      "claim": "Current official train script evaluates target test image/pixel labels every epoch and saves a checkpoint by maximal mean imageAUROC+pixelAUROC.",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/train.py#L81-L82",
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/train.py#L94-L138"
+      ],
+      "boundary": "This is directly in the inspected script, not proof that all paper/published checkpoint results used it. Frozen-checkpoint test.py is separate. A strict reproduction must disclose this difference and choose an allowed selection protocol; do not claim a new architecture fixes this protocol issue."
+    },
+    {
+      "id": "R11",
+      "type": "CODE_OBSERVATION_EVALUATION_BOUNDARY",
+      "claim": "Official test min-max normalizes jointly across test maps before computing max-image/pixel AUROC.",
+      "code": [
+        "https://github.com/MediaBrain-SJTU/RegAD/blob/5e2c1f8c18d302b0354471567846fee3ed2ff063/test.py#L75-L90"
+      ],
+      "boundary": "A common positive affine transform preserves ranking if range>0, so this alone is not inflated AUROC evidence. It does not provide deployable normal-only threshold calibration. A normal-calibrated operational comparison cannot silently borrow full-test min/max."
+    },
+    {
+      "id": "R12",
+      "type": "OUR_HYPOTHESIS",
+      "claim": "Most defensible new target is separating benign correspondence/normal-appearance variation from defect-sensitive local evidence while maintaining native query localization.",
+      "support": [
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "candidate_can_address": [
+        "Avoid repeated spatial resampling of query evidence",
+        "Retain multiple normal-source identities instead of immediately collapsing to one Gaussian",
+        "Learn a local defect-sensitive comparison rather than solely normal feature similarity"
+      ],
+      "candidate_not_yet_addressing": [
+        "HardTop1 correspondence uncertainty and inaccurate within-cell offsets",
+        "K4 normal mode coverage and synthetic-to-real defect transfer",
+        "Averaging source residuals can penalize valid queries if some supports lack the local mode",
+        "Shared learned encoder can suppress real defects; rho(0)=0 does not protect anomaly evidence",
+        "Calibration20 andtrain3/infer4 tail shift",
+        "Fairness of crosscategory pretraining and distinct DINO pretrained data"
+      ],
+      "recommended_claim": "A research hypothesis motivated by documented localization limitations and observed estimator structure; not a proven repair, global novelty or experiment GO."
+    }
+  ],
+  "unresolved": [
+    "No historical paper experiment logs/checkpoint production trace inspected",
+    "No code execution, numerical parity or detected failure root-cause experiment",
+    "CAReg journal successor exists (arxiv2406.08810); not read in this RegAD-only scope, must compare before global novelty claim"
+  ]
+}

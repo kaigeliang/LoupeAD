@@ -1,109 +1,78 @@
-# 从裁块误报出发：参考条件差异编码架构（设计与查重）
+# 从裁块误报出发：RegAD / DRAEM深读与架构修订
 
-2026-11-06；**DESIGN_ONLY / NOT_IMPLEMENTED / NOT_RUN**。用户要求架构层改进、先核对历史重复，明确不跑实验。本轮只有文档、源码与作者资料阅读：0模型加载、0encoder、0训练、0新评分、0新GT解码、0GPU。A设计与综合，B做反对式历史/机制复核。当前状态仍以[TASKPLAN](../../../TASKPLAN.md)为准。
+2026-11-06；**LITERATURE_REVIEW / DESIGN_REQUIREMENTS / NOT_IMPLEMENTED / NOT_RUN**。本轮用户要求细读RegAD和DRAEM、查找真实局限并让新方法针对局限设计；延续“不跑实验”。A负责DRAEM与综合，B crop_review独立审RegAD和反对式复核；0模型加载、0forward、0训练、0新评分、0测试、0GPU、0新测试GT解码。当前状态以[TASKPLAN](../../../TASKPLAN.md)为准。
 
-结论：**可以保留一个项目内尚未找到完整同构实现的架构候选：正常参考参与高分辨率差异编码，由学习的成对残差解码器产生统一异常图。** “参考注入编码器”“粗语义选择细节对应”“双输入比较”“可微匹配”均不是新概念，部分项目内已经实测失败，公开文献亦有直接先例。本候选尚无全球新颖性、实用收益或论文GO，不把若干旧模块组合后直接称原创。
+**判断：旧版“冻结DINO粗Top1＋成对RGB残差decoder”尚不足以补上两文的核心缺口，不能直接实施或称原创。** 本轮将候选收窄为“保留query原坐标细节的、由区域外上下文约束的正常参考比较”。这是新的设计要求，不是已冻结计算图，更不是方法有效或全球新颖性结论。
 
-## 1. 从失败中究竟提取什么假设
+上一版完整定义可从Git `98430b75e82d3e2aec497954bf64a78f8c898a22:research/outputs/reference_difference_design_v1/README.md`恢复，SHA256 `9948fdaa2a7ab2c533ef2603fb93f347c3ac3338d2c780b2aa595344cdd7def3`。原[source_audit.json](source_audit.json)、[b_history_review.json](b_history_review.json)、[b_design_review.json](b_design_review.json)原字节保留，**只绑定旧版**；旧PASS_DESIGN_CLARITY_ONLY不自动覆盖本次修订。新版来源和阅读范围见[literature_audit.json](literature_audit.json)。
 
-[AB-012](../crop_fusion_pilot_v1/README.md)在四类379张测试图（251正常）上，官方51FP/18FN、Hi融合71/7、Lo融合53/10。原目标“少FN且不增FP”失败，正常细节敏感性与报警校准代价均须保留。相同读出W对照的23个新增FP有9个分数未升，是本臂阈值降更多后报警；覆盖probe的新FP20/24、稳定TN10/12均有更近cal邻居，比例同83.3%，不能据此宣称覆盖不足是FP特有原因。
+## 1. 与我们真实失败的关系
 
-三种现象应分开：
+[裁块小试](../crop_fusion_pilot_v1/README.md)：379test含全部251normal，官方51FP/18FN、Hi融合71/7、Lo融合53/10。细节提高检出，同时正常烛芯、蜡边、PCB边缘、织纹也响应。相同读出W对照23新增FP中9例分数未升而阈值下降更多；20cal上尾问题不能归因于全部结构错误。新增FP20/24与稳定TN10/12均有更近cal邻居，不能据此宣布参考覆盖是FP特有原因。
 
-- 细节信息有用，但普通烛芯、轮廓、板边和织纹也会产生高距离。增加清晰度不等于增加缺陷特异性。
-- whole/crop分别编码、各自1NN，最后相加的结构只知道“离正常特征多远”，没有学习当前产品条件下何种成对局部差异应当保留。
-- 20cal只估计阈值；不同方法上尾收缩不均会改变实际误报。新架构也不能从20正常样本保证总体5%FPR，更不能靠结构消除任意分布变化。
+所以论文缺口只能提供机制假设，**不能反向认定本地24个新增FP已由配准/缺件解释**。新架构也不能保证20cal的q95对应未来5%FPR。
 
-**单一可否证假设（OUR_HYPOTHESIS / UNVERIFIED）：** 在相同正常来源与代理监督预算下，高分辨率的query–reference成对差异编码，比query-only合成分类和固定距离融合，更能同时保留真实缺陷定位与正常纹理容忍性。第二条是架构动机，不是已完成的逐输入因果证明；需要最强对照检验参考条件化是否真的有用。
+## 2. RegAD：配准有价值，但像素保真与少样本统计仍有边界
 
-## 2. 改变证据产生路径，而不继续组合已算好的分数
+作者论文：[ECCV2022，Registration based Few-Shot Anomaly Detection](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136840300.pdf)。官方代码固定[5e2c1f8c18d302b0354471567846fee3ed2ff063](https://github.com/MediaBrain-SJTU/RegAD/tree/5e2c1f8c18d302b0354471567846fee3ed2ff063)。
 
-原结构：
+### 实际做了什么
 
-```text
-whole RGB → DINO → 全图1NN距离 ─┐
-crop RGB  → DINO → 局部1NN距离 ─┴→ 固定融合 → top1% / q95
-```
+§4.1–4.3：其他类别正常图对训练Siamese/SimSiam式特征配准，ResNet前三阶段使用STN；目标少量正常support经增强后拟合逐位置Gaussian，用Mahalanobis评分。**推理不是query和某一reference共同输入网络后获得一张成对warp**；单图STN与目标正常统计必须分开理解。
 
-候选结构：
+论文§4.3 pp7–8写先算异常map、再逆三个空间变换。当前官方`models/stn.py:245–271`则先将各层features逆变换后存为`stn*_output`，`test.py:138–158,182–215`再建位置Gaussian/评分；不能把“canonical位置Gaussian”和“原位置feature Gaussian”混成同一路径。`test.py:173–180`另算predictor/encoder余弦量，但最终返回的是Gaussian map，不能把前者当实际detector。
 
-```mermaid
-flowchart LR
-  X[待测原图] --> F[标准冻结DINO：448整图]
-  R[K张正常参考] --> FR[同一标准冻结DINO]
-  F --> A[固定粗对应与坐标]
-  FR --> A
-  X --> EQ[共享浅层RGB细节编码器]
-  R --> ER[共享浅层RGB细节编码器：推理可缓存]
-  A --> S[同一reference-view坐标采样]
-  ER --> S
-  EQ --> D[显式成对差异]
-  S --> D
-  D --> H[学习的局部差异解码器]
-  F --> H
-  H --> M[一张统一异常证据图]
-  M --> P[像素定位]
-  M --> I[固定top1%图像分数]
-```
+### 有证据的局限和不能越界的推断
 
-### 2.1 标准DINO仅提供语义与粗对应
+| 证据类型 | 内容及定位 | 对我们设计的约束 |
+|---|---|---|
+| AUTHOR_LIMITATION / VERIFIED | §5.3 pp12–13作者明确解释：逆空间变换有信息损失/不精确，因此像素定位增益有限。Table5 K4 MVTec：+STN Image AUROC86.4→88.2，Pixel95.9→95.8；MPDD57.7→68.8、94.1→93.9。图像级增益未同步转化为像素定位增益 | query细节不应反复warp/inverse；normal对应与query证据应分开走。但“不warp query”不保证encoder和decoder保真 |
+| CODE_OBSERVATION / VERIFIED | `models/stn.py`的STN为每层单一全局affine族变换（MVTec默认rotation+scale），不能表达任意局部形变 | 不把更自由的形变当自动修复：自由warp也可能将缺陷解释掉；局部错配是待验证风险 |
+| CODE_OBSERVATION / VERIFIED；原因属OUR_HYPOTHESIS | `test.py`拼接448维特征，增强实际22K（不是所有变换组合）。K4=88个相关增广样本，去均值协方差rank至多87，代码加0.01I后可逆 | 不说“协方差不可逆”。单位置Gaussian、增广相关和正则主导可能影响模式/尾部，但未实验证明它们导致原文哪类失败 |
+| AUTHOR_RESULT / VERIFIED | supplement §2.3：64→128 support，MVTec Image95.5→95.9，MPDD82.3→83.2，收益趋于饱和 | 加来源不是无限解法；也不能从饱和反推Gaussian一定是原因 |
+| CODE_OBSERVATION / VERIFIED | `train.py:81–82,94–138`每epoch读取目标test，按image+pixel AUROC之和保存best（129–133） | 这是当前公开训练脚本的target-test选模边界，不能照搬到严格测试隔离协议；**不能据此指控论文全部分数来源** |
 
-保留官方DINO的输入、权重、所有query自身上下文交互。粗对应从query整图与K正常参考各视图的原始DINO特征得到，候选固定每个reference来源一个对应：在该来源8旋转的coarse token内，以单位特征cosine距离选择唯一最近token；并列按(angle,row,col)排序。K4因此得到4个reference-view锚点，留一训练则3个。不会把8旋转当8个独立来源。参考保留相同K来源和8旋转，cal不进库。
+统计表局部差值只支持上述原文设置；MPDD主结果68.3与Table4/5的68.8有文内差别，不能混为同一数值。来源训练使用其他类别正常图；RegAD-L目标support本地训练另列。均不能与我们仅K4正常拟合的预算直接比论文分数。
 
-每个对应明确绑定`source ID / angle / grid / xy`，不同尺度不能各自重新选择无关的正常位置。**matcher stop-gradient，细节分支的损失不能通过matcher重路由。** 不修改query RGB去“修复”异常，也不把正常K/V替换进DINO。
+## 3. DRAEM：学会比较不等于知道此处应有什么
 
-这个限制只防止学习过程主动移动匹配来降低异常损失；DINO特征本身受整图内容影响，query有缺陷仍可能改变粗对应。因此不能叫“缺陷盲匹配”、真实物理配准或异常保留保证。沿用粗对应可能错配、可能吸收缺陷，均须测试。
+作者论文：[ICCV2021 / arXiv2108.07610v1](https://arxiv.org/html/2108.07610v1)。主PDF10页，读§1–5方法/实验/消融，目视p4 Fig3–5、p6 Fig6–7/Table2、p7 Fig8/Table3。官方代码固定[2dbf67397ab5c10a1494e5ae70ab59a25d7c35ef](https://github.com/VitjanZ/DRAEM/tree/2dbf67397ab5c10a1494e5ae70ab59a25d7c35ef)。补充材料仅取得作者PDF的搜索提取文字（§1–3与Table1）；直接PDF403，未目视补充图1–7，不冒称完整补充审图。
 
-### 2.2 在原始RGB细节上形成跨输入差异
+### 实际做了什么
 
-新增一个共享的轻量卷积细节编码器Eθ。高分辨率输入直接从原RGB生成；设计取whole预处理尺寸的2倍，再按whole有效区域的2倍裁边，使coarse token与fine坐标有确定映射。**不是把448图上采样到896。** Eθ暂定stride4、局部有限感受野；通道数/层数/参数量及训练超参尚未冻结，不具运行资格。
+§3：重构encoder-decoder将合成异常输入映射至正常外观；判别U-Net读取`concat(input,reconstruction)`，联合L2+SSIM+focal训练，输出异常map。不是固定RGB差分，也不是普通query-only分类；`train_DRAEM.py:66–80`重构未detach，判别梯度能反传重构网络。§3.4与`test_DRAEM.py:103–107`用21×21平均后max作图像分数，像素map直接用softmax异常通道。
 
-先按粗对应在正常参考fine field采样，再与query同位置fine field做显式残差：
+| 证据类型 | 内容及定位 | 对我们设计的约束 |
+|---|---|---|
+| AUTHOR_LIMITATION / VERIFIED | §4.1 p5、Fig6 p6：晶体管引脚缺失后，缺失位置变为正常背景；模型主要检出断口小区域，未覆盖应有引脚的整段 | 判断需依赖“此位置按上下文/参考应有什么”，不能仅学异常纹理。此例不是本地全部FP的根因，也不是所有背景型异常必漏 |
+| AUTHOR_RESULT / VERIFIED | Table3 p7：只判别Disc为93.9 image/62.5 pixelAP，完整DRAEM98.0/68.4；固定SSIM重构检测83.9/47.5。学习比较已有实证价值 | 不能把“联合比较”当我们的新贡献；新结构须胜同容量、同监督的DRAEM式联合输入控制，而非只胜弱paste头 |
+| AUTHOR_RESULT / VERIFIED | Table3：换ImageNet纹理97.9/67.9；矩形mask96.9/65.1；同色块96.2/56.5。去opacity/aug使pixelAP降至64.3；只opacity可达68.4 | 作者消融支持一定合成泛化，不能说DRAEM只会识别Perlin或必须使用DTD；也不能据此保证K4训练仍泛化 |
+| CODE_OBSERVATION / VERIFIED | `train_DRAEM.py:30–56`每类独立随机初始化两网络，用该类train/good与外部纹理训练，非few-shot方法；`data_loader.py:76–89,107–153`有合成来源和正常augmentation | 我们只用K4、不用DTD的条件更苛刻。若缩到K4，必须称预算受控变体，不叫论文原版复现 |
+| CODE_OBSERVATION / VERIFIED | 官方256×256；`data_loader.py:26–28`RGB和mask默认cv2 resize，`test_DRAEM.py:122`mask转uint8；不同于我们原尺寸评价 | 微缺陷信息/边界评价可能受影响，但本轮没有重算影响，不能宣布这是其漏检根因；不把修改几何后的成绩称原版 |
 
-`Δ_j(p) = Eθ(x)[p] − sample(Eθ(r_j), A_j(p))`。
+另有论文/当前代码偏差：论文§3.3 anomaly-texture opacity∈[.1,1]，代码`data_loader.py:126–129`原图权重beta∈[0,.8)，纹理权重1−beta∈(.2,1]；paper原图rotation ±45°，code可±90°；学习率日程也不同。它们是复现契约差异，不是本轮发现的科学失败或已证bug。Fig6药片整片GT与黄点响应的分歧是作者指出的标注歧义，不能和引脚缺失混为同一模型缺陷，更不能自行改GT救分。
 
-由局部差异decoder读取Δ、其邻域及冻结全图语义上下文，产生差异证据。首版应**只让细节通过成对残差进入decoder**，不另开query-only的fine分类旁路；否则很容易退化为旧paste head。保留同容量query-only作为强对照，不能靠少一个输入冒充更小模型。
+## 4. 因此怎样修改我们的候选
 
-具体可设计为`a_j = ρ(Δ_j) · sigmoid(gθ(Δ_j, neighbourhood(Δ_j), context))`，其中`ρ(Δ)=||Δ||²/(1+||Δ||²)`。它保证零残差时没有该局部证据，但不保证零FP或正确使用参考，也不证明真实异常残差必然大。共享encoder须有防止全部Δ坍缩为0的代理异常约束。
+**研究目标（OUR_HYPOTHESIS / UNVERIFIED）：在正常对应存在歧义时，让区域外上下文提供正常比较位置，同时在query原坐标保留局部细节，比独立1NN、query-only合成头和普通双输入网络，更能区分正常局部变化与真实缺陷。**
 
-具体聚合固定为每来源一张e_k(p)图，再作来源等权平均 M_raw(p)=mean_k e_k(p)，不训练依赖K的concat/flatten层。每来源不同旋转先合并候选选择，避免按token数重复计权。正常参考顺序不改变输出；不存在两张独立NN距离图的0.5融合。最终按预先固定的回映射、原类别mask策略和后处理输出Mθ。局部错配若被decoder全部当异常，会再次制造FP；不能用放宽空间对应或删边缘的后处理掩盖。
+设计要求而非执行冻结：
 
-### 明确坐标、成对算子与support数量的定义
+1. **正常解释分支与细节证据分支分开。** 正常分支读取合法reference及待检区域外上下文，提出“此处可比较的正常模式/位置”；细节分支只在query原网格提取高分辨率RGB特征，不warp后再逆回。仅reference侧采样至query坐标，减少对query证据的重采样渠道。它不能解决reference本身采样损失。
+2. **被检查的局部差异不能自己挑一个最像的正常解释。** 旧版同一query token全局Top1仍可能随缺陷改变锚点，因此撤回作为当前完整方案。新候选要求对应/解释对该局部输入有明确排除范围，位置与模式在见到细节残差前确定。**只遮DINO输出中心token不够**：全局attention已传播中心内容；严格排除需RGB先遮后重编码，或有已知有限感受野的独立context分支，并保留guard band。此实现、覆盖窗口、额外成本尚未冻结；mask本身可能造伪迹，多处/大缺陷仍可污染区域外上下文。密集遮挡重编码可能需要多次forward，不能沿用旧“一次DINO”成本设想宣称更快。
+3. **保留不同reference模式，比较实际残差。** 不先平均不同正常RGB或强压成单个位置Gaussian；用每source合法正常对应形成显式成对残差，由局部decoder产出统一field，无raw-query细节分类旁路。禁止从待检中心差异反向选最有利source/offset。多source聚合尚未定：min残差可能解释掉缺陷，mean可能惩罚合法稀有模式；若用待检中心选mode，又破坏输入隔离。旧等权平均不能视为已解决模式歧义；不能用低confidence乘分数把真缺陷与FP一起压掉。
+4. **缺失位置只在上下文可识别时有希望。** 若正常reference和区域外信息足以确定“这里应有引脚”，缺失后的普通背景才有结构差异可比。若K4本来就含合法有/无两模式、pose歧义或从未覆盖该正常模式，网络不能凭空判合法性；不声称能解决全部缺件、全部纹理或任意正常外观。
 
-设whole DINO的有效输入为14G_h×14G_w。fine输入从原RGB直接bicubic resize到whole预裁边尺寸的2倍，并裁为28G_h×28G_w；stride4编码器输出7G_h×7G_w。fine位置p=(7i+u,7j+v)，u/v取0…6。若来源k的粗对应为某旋转视图上的(i_k,j_k)，则参考fine采样位置固定为(7i_k+u,7j_k+v)；该位置所在7×7细节块作为局部decoder邻域。无学习形变、无从fine损失到对应的梯度。
+这改变正常对应与证据的输入依赖，超出末端阈值/分数融合；但**构件并非全新、完整架构尚未闭合**。ContextNormal已有外环选对应、中心验证；masked reconstruction也已有[UniAD（此轮仅作者摘要）](https://arxiv.org/abs/2206.03687v3)，正常prior双流已有[PNPT（此轮仅作者摘要）](https://arxiv.org/abs/2406.11507v1)。因此“中心遮挡＋参考＋残差”仍不能作为已成立原创主张，须继续核最近先例，而不是直接开跑。
 
-在相同fine网格上，用共享Eθ提取query/reference局部张量，形成Δ，decoder采用上面的局部残差调制证据a_k。每来源一图等权平均，得到唯一M_raw；再回原图、按相同class mask规则和固定Gaussian sigma4输出M。归一化顺序、有限格子padding需以后实现资格确定，不能边看test边换。
+不采纳的伪修复：
 
-这是**特征锚点对应**，不是已知同物体坐标：不同实物姿态、局部几何或材质可能让同cell内偏移失效，反射补边也可能成为normal证据。不同正常来源只给“query为正常”的监督，不给真实逐像素对应标签。错位对照与正常图全量评价不可省。
+- 更自由的warp：可能降低错配，也可能将缺陷对齐掉；没有保护保证。
+- 更大的bank/单位置Gaussian换名称：不解决少样本未知正常模式。
+- 反向覆盖、普通Hungarian/OT或未匹配部件：项目历史已有STOP或ObjectCore/UniVAD等近邻，不在本轮恢复。
+- 置信度缩分、重新选q95/把cal加入bank：可能重演少FP多FN，不是目标。
 
-训练对ri只用其他3个source，逐对计算a_k并平均3张；推理逐对计算4个source的a_k并平均4张。网络参数维度与source排列不依赖K，**算子定义已明确，但均值估计方差与最差support影响仍随K变化**，须以后检验train3/infer4的尾部漂移。不能仅因用mean就声称数量差异无影响；也不强制不同支持集合输出同一分数来掩盖该问题。
-
-### 2.3 一张图同时提供图像判断与定位
-
-图像分数固定取Mθ的全图top1%；像素指标也使用Mθ。每类20cal只在模型固定后取自身q95，不拟合encoder、融合或选checkpoint。与官方native-patch读出分别报告，保留W_map_top1读出控制。
-
-该候选不采用Lo报警/Hi定位的事后解耦，也不以official OR新头强制保住TP；两者都保留为对照。统一field使训练和输出路径更直接，但**不能数学保证图像报警与每个缺陷组件同时正确**。
-
-## 3. 正常数据、代理监督与不可识别性
-
-首个研究设计只针对K4。4张reference也是唯一模型拟合的真实正常来源；20cal仅阈值；额外正常fit、外部异常/纹理、跨数据集训练均为0。不能把VisA或MVTec另一个基准的异常借来训练后仍称两数据集normal-only。
-
-训练episode以ri的变换图作query，support为R\\{ri}，严格排除ri全部旋转/裁块；这样避免靠同图正常纹理复制完成任务。不同正常来源不是像素配准真值，不能给它们施加“完全相等”的RGB重建约束。
-
-监督拟议包括：
-
-1. 合法正常视图对：对跨来源正常query/support分别施加预先声明的几何/光度变化，目标正常；query与support始终不同来源。同一合法输入对的已知几何增强用于第3项等变性，不能借此引入query/support同源配对。
-2. 仅query发生局部编辑的代理对：真实原图来源仍限K4，mask仅标合成变化；不宣称它是真实工业缺陷标注。代理类型及数量须以后先冻结，不能按candle/PCB现有错例定制。
-3. 同一对输入的已知几何变换，要求异常图在坐标逆变换后相符；**不默认不同reference来源、不同覆盖能力的预测必须相等**，避免重演正常收缩/增量保护问题。
-
-共享normal-only真实来源与合成代理监督须同时披露，不写成“没有训练/没有任何异常代理监督”。原pixel-paste和增量保护失败仍是强反证，不能以新网络名字避开。
-
-两项尚未闭合的资格：
-
-- train中leave-source-out只剩3个support，inference为4个。需要定义固定的归一聚合/数量处理，并单独验证3→4是否造成分数尾漂移；不能默认为已解决。K1没有跨来源留一训练条件，**本版不是已完成的K1/2/4/8统一方案**。
-- K4若没有某个合法正常模式，网络不能凭空知道新外观合法。即使残差在cal池有更近邻，也不能把cal塞进bank、抬阈值、宣称正常外观已完全覆盖。
-
-## 4. 项目内查重：哪里相同，哪里才可能不同
+## 5. 项目内重复和真实反证
 
 范围：[19家族/168目录历史图谱](../research_evidence_map_v1/README.md)作索引，重读下列原报告和关键源码，源哈希见[source_audit.json](source_audit.json)。不是全部远端资产/所有版本的重新复现，也不是全球检索穷尽。
 
@@ -118,43 +87,23 @@ flowchart LR
 | ordinary/局部增量保护 | 逐token低秩适配、正常不变性/上尾/编辑增量保护，真实评估无额外保护优势 | 不再做另一种增量保持loss；本候选改变输入依赖与证据生成结构，跨source强一致性不默认加入 |
 | SPACE/RTC | 重实现及残差一致性未建立相对DINO优势，用户已停止 | 不恢复teacher–student重建残差传输，也不拿换骨干/训练时长当新机制 |
 
-**查重判断：部分构件与动机高度重叠；在已核资料中未找到这一完整计算图的同构已完成实验。** 这足以保留一个设计候选，尚不足以获得科学或新颖性GO。B已指出跨层与ContextNormal是更直接近邻，已纳入，而非只与较远的旧paste头比较。
+**查重判断：部分构件与动机高度重叠；在已核历史中，未找到同时满足上述全部要求的已完成实现。** 当前计算图尚未闭合，不能严格证明不同构，只足以保留设计要求，尚不足以获得科学或新颖性GO。B已指出跨层与ContextNormal是更直接近邻，已纳入，而非只与较远的旧paste头比较。
 
-## 5. 公开先例边界
 
-本次只依赖作者论文；阅读范围列入机器回执。未复现作者模型，不将不同监督/正常预算的论文分数排列成公平排行榜。
+新增历史边界：[RESEARCH_SCOPE](../../../docs/RESEARCH_SCOPE.md)已记录正常配置/缺件、reverse coverage、ObjectCore/SAM-LAD、UniVAD transport与ContextNormal等探索。此轮重读了对应段落，没有把“缺失部件”“上下文”“互惠/容量约束”重新登记为空白。也未恢复已停SPACE、局部收缩或光度校正。
 
-- [RegAD，ECCV2022 §4.1–4.3](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136840300.pdf)：正常图对学习feature registration，目标少量support估计位置Gaussian。成对比较和配准不是新思想；本设计区别在固定DINO粗对应、跨输入RGB差异decoder，区别不等于已成立创新。
-- [DRAEM，ICCV2021 §3.1–3.4](https://arxiv.org/html/2108.07610v1)：联合原图和正常重构作判别，合成监督训练局部距离/异常图。本候选用实际正常support而非学习生成的正常重构，但“输入正常对照并学习差异”已经有直接先例。
-- [DFM，CVPR2025](https://openaccess.thecvf.com/content/CVPR2025/papers/Wu_DFM_Differentiable_Feature_Matching_for_Anomaly_Detection_CVPR_2025_paper.pdf)：作者摘要/引言已覆盖特征提取与匹配头联合优化。此处直接PDF/HTML打开403，仅取得作者论文搜索提取的摘要/引言，未读方法推导/代码；因此不能声称全面排除了DFM重叠。执行前须补方法核查。
+## 6. 以后怎样证伪，而不是继续堆模块
 
-公开架构家族已有先例；本版只能称**有先例基础、项目内待检的架构改进**。若用户目标是CVPR级原创，本版尚未通过该门。
+本节仅列证据需求，**未运行、未形成完整可执行协议**。
 
-## 6. 以后怎样验证架构，而非继续扫局部配方
-
-当前明确不运行，下表仅是以后冻结协议时不能缺少的比较。
-
-| 对照 | 排除的解释 |
+| 要检验的主张 | 最少需要的强对照及失败解释 |
 |---|---|
-| 不变官方AD、W_map_top1、Hi/Lo、解耦头 | 读出/计算量/细节本身已经足够解释收益 |
-| 同Eθ、同训练步数/参数量的query-only decoder | 只是多了CNN或普通合成训练，reference并未提供价值 |
-| 固定显式RGB差异/浅层距离 | 学习的decoder未超越简单参考差分 |
-| 相同DINO粗对应的deep_to_mid式固定细节距离 | 只是复做旧粗细对应，未获得新的差异表示 |
-| 候选正确reference；错位/打乱reference诊断 | 是否依赖正确的跨输入关系；它不能替代强基线，也不能单凭打乱更差证明有效 |
+| query原坐标保留细节确有价值 | 相同正常解释/decoder、相同容量/训练，query warp+inverse vs只采样reference；加固定RGB差分与旧deep_to_mid对照。只有避免一次插值不等于提高检测 |
+| 局部排除能防止异常改变正常解释 | 全query参与对应 vs严格区域外对应；合成局部编辑前后锚点变化只是机制代理，最终须看真实缺陷/正常图；分清正常模式选择变差的代价 |
+| reference与学习比较真正有用 | 同容量query-only；同容量DRAEM式concat；固定配准残差；已有ContextNormal；正确/错位reference只作机制诊断，不能替代强控制 |
+| 不是把所有响应一起降低 | 全部normal的固定cal-q95 FP、全部anomaly的FN；pixelAP/PixelAUROC、背景救回单列。保留不受新架构影响的官方AD/W_map_top1/Hi/Lo对照 |
+| few-shot下可学而非背K4 | 真实拟合来源只有K4，跨source留一、不能把ri任一变换放support；20cal仅阈值、不选checkpoint。train3/infer4数量差异与K1资格仍未解决 |
 
-核心机制要求：候选须在真实缺陷而非只在合成代理上，相对同容量query-only与固定差分显示新增价值；不能靠把正常和缺陷一起压低分数过门。像素主指标按任务书报含全部正常图的Pixel AUROC，Pixel AP补充；Image AUROC、固定cal-q95 FP/FN及匹配FPR的描述性召回同时报告。现有四类用于提出设计，后续不能再叫独立确认；另选不用于本设计选择的类别/来源并披露历史暴露，才做冻结迁移验证。
+RegAD原预算（其他类别normal预训练）/DRAEM原预算（全目标normal＋外部纹理）与目标K4严格控制分两层，不能将论文98.0等数当本项目baseline。全部旧test已暴露为开发，日后独立验证须先核身份/暴露，不用当前错误选mask、loss、支持图或阈值。
 
-不再把“所有类每项指标都赢且零新增FP”当唯一研究门；原AB-012门不改判。后续须在测试前明确主要定位收益、可接受的报警成本与统计辨识度。若只在同一test调阈值/融合权重得到优势，或只赢弱打乱控制，不支持架构贡献。若参考被忽略、合成迁移失败、细节normal-tail仍不稳定，停止这个固定结构；不能又靠事后Lo报警兜底来挽救同一假设。
-
-## 7. 成本、缺口与本轮交付边界
-
-拟议query路径为一次whole DINO加一次高分辨率共享浅层CNN/成对解码，正常reference fine field在训练后缓存。它替代多次crop DINO的想法有计算动机，**不是已验证更快/更省显存**；成对候选数、插值、reference缓存与训练成本须正式计入。旧crop特征缓存不能替代新RGB encoder输出；只有输入完全一致的whole DINO静态特征可能复用，仍须资格。
-
-模型容量、损失系数、优化器、训练步数、heldout代理、具体插值/边界算子实现和GPU/墙钟预算尚未执行级冻结；DRAEM/RegAD/DFM同监督强对照资格也未齐。本轮不实现网络、不安装依赖、不下载权重、不做任何合成/真实前向或新统计筛查，不修改报告与旧冻结证据。
-
-A/B复核与来源hash保留在本目录。后续若明确实施，先把上述缺口与可执行协议补全，不能从本设计自动启动训练。
-
-
-## A/B设计复核
-
-B首轮只读查重状态CHANGES_REQUESTED：需补最直接的deep_to_mid近邻，明确对应坐标和成对证据算子，禁止把跨来源一致性当默认真理。A已在第2节给出每来源8旋转1个锚点、7×7细格内采样、显式残差算子、来源等权平均、matcher停止梯度；在第3节明确K4留一train3/infer4以及跨source覆盖差异。第4节补入原852forward跨层负结果，原审查回执保留，补充复核另记，不覆盖首轮意见。
+本轮可保留的结论是**文献确定了两个真实局限，并据此否决旧设计的过强解释、形成更具体架构约束**；尚无新颖性、有效性、速度、鲁棒性或执行GO。参数量、损失/监督、正常模式聚合、计算预算与最近公开方法查重仍需完成；不因阅读完论文而自动启动实验。

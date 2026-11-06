@@ -1,0 +1,81 @@
+{
+  "status": "STATIC_LITERATURE_REVIEW_AND_DESIGN_REQUIREMENTS_NOT_RUN",
+  "previous_readme_git_commit": "98430b75e82d3e2aec497954bf64a78f8c898a22",
+  "previous_readme_sha256": "9948fdaa2a7ab2c533ef2603fb93f347c3ac3338d2c780b2aa595344cdd7def3",
+  "current_readme_sha256": "15c292271ff3ec648ae17590c77cc1b90e100d1e59788dba1c4e7aaca2121d83",
+  "previous_receipts_immutable": [
+    "source_audit.json",
+    "b_history_review.json",
+    "b_design_review.json"
+  ],
+  "regad_independent_reading": "b_regad_review.json",
+  "regad_review_sha256": "38e8e73d852c86ebfcf8db30aa101c1a9bb4fb4294c8fb8e155c1453e37197dc",
+  "draem": {
+    "main_pdf_url": "https://arxiv.org/pdf/2108.07610v1",
+    "local_existing_pdf_sha256": "2f8c4bd2e77fe3ee47d99519426245b11a1f4dad5bffece6e43f01662110460c",
+    "read_scope": "Main paper substantive sections1-5 text; visual p4Fig3-5,p6Fig6-7Table2,p7Fig8Table3; references skimmed. Supplement author-PDF search extraction sections1-3/Table1 only, direct PDF403, supplemental figures not visually inspected.",
+    "supplement_url": "https://openaccess.thecvf.com/content/ICCV2021/supplemental/Zavrtanik_DRAEM_-_A_ICCV_2021_supplemental.pdf",
+    "official_code_commit": "2dbf67397ab5c10a1494e5ae70ab59a25d7c35ef",
+    "static_sources": {
+      "data_loader.py": "92e6309293c8e36277471393d29f3cf13d007ccfb1fbacb3a5acfc4406c14ecd",
+      "train_DRAEM.py": "b97daef7c7c5d8c6230635097f112e22dec4aa45effd4b1ed0b26fc72fe67113",
+      "test_DRAEM.py": "4dce02d522b4d632837dfb1e79ce782d0d651ff4faff269ad13a7e98602e4b64",
+      "model_unet.py": "fc8995f7f26599ea323dca5dfdae83ede3e19bf802cd0b748ecd46bea2beec1c"
+    },
+    "source_code_executed": false,
+    "findings": [
+      {
+        "type": "AUTHOR_LIMITATION",
+        "source": "main section4.1,p5;Fig6,p6",
+        "claim": "Missing transistor lead replaced by ordinary background: responds at stub but not full expected missing region. Pill ambiguity is separately an annotation issue."
+      },
+      {
+        "type": "AUTHOR_RESULT",
+        "source": "Table3,p7",
+        "claim": "Disc image93.9/pixelAP62.5 vs DRAEM98.0/68.4. ImageNet97.9/67.9 and rectangle96.9/65.1 contradict blanket inability to generalize synthetic training."
+      },
+      {
+        "type": "CODE_OBSERVATION",
+        "source": "train_DRAEM.py:30-80;data_loader.py:76-153",
+        "claim": "Two per-category networks trained jointly on target train/good with texture-source corruption; reconstruction not detached in training. Not a K-shot native method."
+      },
+      {
+        "type": "CODE_OBSERVATION",
+        "source": "test_DRAEM.py:46-59,103-125;data_loader.py:26-28",
+        "claim": "256-square inputs/masks; image score local21mean then max; pixel softmax and uint8 GT. Geometry differs from our native-map protocol; no effect quantified."
+      },
+      {
+        "type": "CODE_OBSERVATION",
+        "source": "data_loader.py:92,120,126-129;train_DRAEM.py:47",
+        "claim": "Default augmentation opacity/rotation/schedule differ from paper descriptions; static reproduction-contract differences, not proven causes or bugs."
+      }
+    ]
+  },
+  "near_prior_reading_limits": {
+    "UniAD": "https://arxiv.org/abs/2206.03687v3;author abstract only, masked attention/shortcut prior;not full review",
+    "PNPT": "https://arxiv.org/abs/2406.11507v1;author abstract only,normal-prior dual stream prior;not full review",
+    "DFM": "unchanged prior abstract/introduction-only limitation;not cleared"
+  },
+  "history_sources_sha256": {
+    "docs/RESEARCH_SCOPE.md": "823742be5b6a3be9c13e4e763d99d2480f06374d2504168b4fd250b0608116a4",
+    "research/outputs/research_evidence_map_v1/README.md": "039ff2f4425bb3f35944153f040b0f2b1fa5981ee2549d4257438efea7dc2f40"
+  },
+  "operations": {
+    "model_loads": 0,
+    "encoder_calls": 0,
+    "training": 0,
+    "new_scores": 0,
+    "tests": 0,
+    "gpu": 0,
+    "new_test_gt_decodes": 0
+  },
+  "execution_permitted": false,
+  "global_novelty": "NOT_ESTABLISHED",
+  "method_effectiveness": "NOT_TESTED",
+  "current_graph": "DESIGN_REQUIREMENTS_ONLY_NOT_EXECUTABLE_FREEZE",
+  "independent_review": {
+    "path": "b_literature_review.json",
+    "sha256": "bd5f7bf910bb59014763fd778828387c22185618aaa688e830b46ff542d1e031",
+    "status": "PASS_LITERATURE_AND_DESIGN_REQUIREMENTS_ONLY"
+  }
+}
