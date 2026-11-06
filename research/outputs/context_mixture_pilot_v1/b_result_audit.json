@@ -1,0 +1,2003 @@
+{
+  "status": "PASS_INDEPENDENT_SEALED_RESULT_AUDIT",
+  "stage": "development_replay",
+  "audit_started_unix": 1793986679.3001447,
+  "run": "/data/disk1/home/kgliang033/runs/context_mixture_stageA_v1_20261107/attempt01",
+  "source": "/data/disk1/home/kgliang033/projects/context-mixture-stageA-src-20261107",
+  "auditor_sha256": "21e4bd970b5bf212ba324d5f77a8eac2e67fcbe87a276d5abe8a162e56d3699d",
+  "model_forwards": 0,
+  "gpu_calls": 0,
+  "audit_is_separate_from_experiment_runtime": true,
+  "identity": {
+    "contract": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+    "source_receipt": "e4de544316099f91625106a8f4476b91e4f1ae97adb3bc8db341456c29acd39f",
+    "score_seal": "2a6f9bb68f3a2fc47781dea29406496e7ef5d6a3867ccdb50391ccf4e475fe1e",
+    "evaluation_seal": "31cf14a07782df11038d1304d55c6db9fe566f73b63e046aa5c382a684ddf9ca",
+    "weight": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "author_source_files_rehashed": 209
+  },
+  "qualification": {
+    "official_qualification.json": "fd8e43be1d31250168583e6c8fa56ee8c740cc9eb156bb4f78e6490f8a51a3fa",
+    "native_qualification.json": "03582bea381a191f741fffa954b981fffd22958ca262b2e41da334e46a4ed219",
+    "baseline_cache_qualification.json": "db84d53ae45b2e2ee319220e673b1335cdebf2ba63e8a48f6543807de04bbe96"
+  },
+  "assets": {
+    "RGB_hashes": 475,
+    "anomaly_mask_hashes": 128,
+    "zero_normal_masks": 251,
+    "RGB_decoded": 0,
+    "GT_opened_only_after_both_seals": true
+  },
+  "image_metrics": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "AD_official",
+      "fp": 16,
+      "fn": 6,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.16,
+      "recall": 0.8125,
+      "image_auroc": 0.9228125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "W_map_top1",
+      "fp": 18,
+      "fn": 3,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.18,
+      "recall": 0.90625,
+      "image_auroc": 0.93625
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "CropFusion_K",
+      "fp": 30,
+      "fn": 1,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.3,
+      "recall": 0.96875,
+      "image_auroc": 0.9525000000000001
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoFusion_K",
+      "fp": 21,
+      "fn": 1,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.21,
+      "recall": 0.96875,
+      "image_auroc": 0.9543750000000001
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ContextMixture",
+      "fp": 0,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.2759375
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "UniformMixture",
+      "fp": 0,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.2240625
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "HardContext",
+      "fp": 0,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.4078125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "DetailMin",
+      "fp": 0,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.4328125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "PrototypeMean",
+      "fp": 0,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.263125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LeakyPrior",
+      "fp": 0,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.2934375
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoDetail",
+      "fp": 0,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.29375
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ResidualOnly",
+      "fp": 1,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.01,
+      "recall": 0.0,
+      "image_auroc": 0.2853125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "AD_official",
+      "fp": 21,
+      "fn": 8,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.21,
+      "recall": 0.75,
+      "image_auroc": 0.8521874999999999
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "W_map_top1",
+      "fp": 25,
+      "fn": 3,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.25,
+      "recall": 0.90625,
+      "image_auroc": 0.9034375000000001
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "CropFusion_K",
+      "fp": 24,
+      "fn": 1,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.24,
+      "recall": 0.96875,
+      "image_auroc": 0.9503125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoFusion_K",
+      "fp": 17,
+      "fn": 3,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.17,
+      "recall": 0.90625,
+      "image_auroc": 0.94625
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ContextMixture",
+      "fp": 25,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.25,
+      "recall": 0.0,
+      "image_auroc": 0.2903125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "UniformMixture",
+      "fp": 36,
+      "fn": 28,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.36,
+      "recall": 0.125,
+      "image_auroc": 0.28218750000000004
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "HardContext",
+      "fp": 21,
+      "fn": 30,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.21,
+      "recall": 0.0625,
+      "image_auroc": 0.4790625
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "DetailMin",
+      "fp": 4,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.04,
+      "recall": 0.0,
+      "image_auroc": 0.29656249999999995
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "PrototypeMean",
+      "fp": 32,
+      "fn": 25,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.32,
+      "recall": 0.21875,
+      "image_auroc": 0.5384375
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LeakyPrior",
+      "fp": 23,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.23,
+      "recall": 0.0,
+      "image_auroc": 0.2625
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoDetail",
+      "fp": 35,
+      "fn": 24,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.35,
+      "recall": 0.25,
+      "image_auroc": 0.5878125000000001
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ResidualOnly",
+      "fp": 25,
+      "fn": 32,
+      "normal": 100,
+      "anomaly": 32,
+      "fpr": 0.25,
+      "recall": 0.0,
+      "image_auroc": 0.30125
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "AD_official",
+      "fp": 5,
+      "fn": 4,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.21739130434782608,
+      "recall": 0.875,
+      "image_auroc": 0.8926630434782609
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "W_map_top1",
+      "fp": 4,
+      "fn": 8,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.17391304347826086,
+      "recall": 0.75,
+      "image_auroc": 0.8790760869565217
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "CropFusion_K",
+      "fp": 6,
+      "fn": 5,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.2608695652173913,
+      "recall": 0.84375,
+      "image_auroc": 0.892663043478261
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoFusion_K",
+      "fp": 6,
+      "fn": 6,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.2608695652173913,
+      "recall": 0.8125,
+      "image_auroc": 0.8940217391304348
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ContextMixture",
+      "fp": 0,
+      "fn": 28,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6820652173913043
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "UniformMixture",
+      "fp": 0,
+      "fn": 29,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.09375,
+      "image_auroc": 0.6711956521739131
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "HardContext",
+      "fp": 2,
+      "fn": 22,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.08695652173913043,
+      "recall": 0.3125,
+      "image_auroc": 0.6521739130434783
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "DetailMin",
+      "fp": 0,
+      "fn": 28,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6589673913043479
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "PrototypeMean",
+      "fp": 1,
+      "fn": 27,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.043478260869565216,
+      "recall": 0.15625,
+      "image_auroc": 0.6073369565217391
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LeakyPrior",
+      "fp": 0,
+      "fn": 28,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6779891304347827
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoDetail",
+      "fp": 0,
+      "fn": 28,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.686141304347826
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ResidualOnly",
+      "fp": 0,
+      "fn": 28,
+      "normal": 23,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6834239130434782
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "AD_official",
+      "fp": 9,
+      "fn": 0,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.32142857142857145,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "W_map_top1",
+      "fp": 7,
+      "fn": 0,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.25,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "CropFusion_K",
+      "fp": 11,
+      "fn": 0,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.39285714285714285,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoFusion_K",
+      "fp": 9,
+      "fn": 0,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.32142857142857145,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ContextMixture",
+      "fp": 1,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3348214285714286
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "UniformMixture",
+      "fp": 0,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.31919642857142855
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "HardContext",
+      "fp": 0,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.3616071428571428
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "DetailMin",
+      "fp": 0,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.4207589285714285
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "PrototypeMean",
+      "fp": 1,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3214285714285714
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LeakyPrior",
+      "fp": 1,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3337053571428572
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoDetail",
+      "fp": 1,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.28459821428571425
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ResidualOnly",
+      "fp": 1,
+      "fn": 32,
+      "normal": 28,
+      "anomaly": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3348214285714286
+    }
+  ],
+  "threshold_margins": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "AD_official",
+      "min_abs_margin": 0.00022726031866943108,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.0011474597318261448,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 0.00010759714446446911,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 8.040877984513695e-05,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.046786496460502036,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "UniformMixture",
+      "min_abs_margin": 0.096938397871007,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "HardContext",
+      "min_abs_margin": 0.11745119547632044,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.3834201067644969,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.153928972354616,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 0.06742676431620431,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.16003561613865358,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.0059382559100935595,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "AD_official",
+      "min_abs_margin": 0.00017881049559664852,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.00022941883549314201,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 7.344187445676442e-06,
+      "critical_absolute_2e_5": [
+        {
+          "image": "pcb1/Data/Images/Normal/0363.JPG",
+          "label": 0,
+          "margin": -7.344187445676442e-06
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 0.00011831141969359527,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.0036783912076066017,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "UniformMixture",
+      "min_abs_margin": 0.0014037546302287929,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "HardContext",
+      "min_abs_margin": 0.0015044810460542735,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.004405165744344686,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.0033459807473605885,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 7.323722381746833e-05,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.001481213324354247,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.005725532850684445,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "AD_official",
+      "min_abs_margin": 0.0013360610604285506,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.000684394574744368,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 0.0023332647740848256,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 2.3479099668655135e-06,
+      "critical_absolute_2e_5": [
+        {
+          "image": "capsule/test/good/014.png",
+          "label": 0,
+          "margin": 2.3479099668655135e-06
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.244485730958786,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "UniformMixture",
+      "min_abs_margin": 1.2675470674812281,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "HardContext",
+      "min_abs_margin": 0.0739172967321231,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.18810657082174842,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.37754826789051066,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 0.5064188925758195,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.20853154223015125,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.21961156714766972,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "AD_official",
+      "min_abs_margin": 0.0005212000012397994,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.0006166602652593195,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 0.0007444096499068797,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 5.275548969199684e-05,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.0032908218338798534,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "UniformMixture",
+      "min_abs_margin": 0.03202847796658137,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "HardContext",
+      "min_abs_margin": 0.2544158885131389,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.12684152246600622,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.00859338320919445,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 0.0023978442394745336,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.011342256282046215,
+      "critical_absolute_2e_5": []
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.0014092792524551534,
+      "critical_absolute_2e_5": []
+    }
+  ],
+  "paired_counts": [
+    {
+      "comparator": "AD_official",
+      "new_fp": 23,
+      "removed_fp": 48,
+      "rescued": 0,
+      "lost": 106,
+      "R_supported_rescues": 0,
+      "R_supported_minus_all_new_FN": -106,
+      "local_evidence_net_miss_reduction_claim_allowed": false,
+      "KL_dominated_rescues": 0,
+      "noGT_hotspot_rescues": 0
+    },
+    {
+      "comparator": "CropFusion_K",
+      "new_fp": 22,
+      "removed_fp": 67,
+      "rescued": 0,
+      "lost": 117,
+      "R_supported_rescues": 0,
+      "R_supported_minus_all_new_FN": -117,
+      "local_evidence_net_miss_reduction_claim_allowed": false,
+      "KL_dominated_rescues": 0,
+      "noGT_hotspot_rescues": 0
+    },
+    {
+      "comparator": "LoFusion_K",
+      "new_fp": 23,
+      "removed_fp": 50,
+      "rescued": 0,
+      "lost": 114,
+      "R_supported_rescues": 0,
+      "R_supported_minus_all_new_FN": -114,
+      "local_evidence_net_miss_reduction_claim_allowed": false,
+      "KL_dominated_rescues": 0,
+      "noGT_hotspot_rescues": 0
+    },
+    {
+      "comparator": "UniformMixture",
+      "new_fp": 4,
+      "removed_fp": 14,
+      "rescued": 1,
+      "lost": 4,
+      "R_supported_rescues": 0,
+      "R_supported_minus_all_new_FN": -4,
+      "local_evidence_net_miss_reduction_claim_allowed": false,
+      "KL_dominated_rescues": 0,
+      "noGT_hotspot_rescues": 0
+    },
+    {
+      "comparator": "HardContext",
+      "new_fp": 15,
+      "removed_fp": 12,
+      "rescued": 0,
+      "lost": 8,
+      "R_supported_rescues": 0,
+      "R_supported_minus_all_new_FN": -8,
+      "local_evidence_net_miss_reduction_claim_allowed": false,
+      "KL_dominated_rescues": 0,
+      "noGT_hotspot_rescues": 0
+    },
+    {
+      "comparator": "DetailMin",
+      "new_fp": 24,
+      "removed_fp": 2,
+      "rescued": 0,
+      "lost": 0,
+      "R_supported_rescues": 0,
+      "R_supported_minus_all_new_FN": 0,
+      "local_evidence_net_miss_reduction_claim_allowed": false,
+      "KL_dominated_rescues": 0,
+      "noGT_hotspot_rescues": 0
+    },
+    {
+      "comparator": "PrototypeMean",
+      "new_fp": 1,
+      "removed_fp": 9,
+      "rescued": 1,
+      "lost": 9,
+      "R_supported_rescues": 0,
+      "R_supported_minus_all_new_FN": -9,
+      "local_evidence_net_miss_reduction_claim_allowed": false,
+      "KL_dominated_rescues": 0,
+      "noGT_hotspot_rescues": 0
+    }
+  ],
+  "main_maps_attribution_replayed": 379,
+  "gates": {
+    "scientific_terms": {
+      "pixel_ap_over_best_simple_2pp": false,
+      "pixel_ap_over_crop_2pp": false,
+      "recall_not_below_official": false,
+      "fpr_at_most_official_plus_2pp": true
+    },
+    "scientific_pass": false,
+    "practical_pass": false
+  },
+  "exact_pixel_oracles": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "AD_official",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.11295844984311389,
+        "pixel_auroc": 0.9982326785065054
+      },
+      "errors": {
+        "pixel_ap": 1.3877787807814457e-17,
+        "pixel_auroc": 4.440892098500626e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "W_map_top1",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.11295844984311389,
+        "pixel_auroc": 0.9982326785065054
+      },
+      "errors": {
+        "pixel_ap": 1.3877787807814457e-17,
+        "pixel_auroc": 4.440892098500626e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "CropFusion_K",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.33407501287106744,
+        "pixel_auroc": 0.9995552970673544
+      },
+      "errors": {
+        "pixel_ap": 5.551115123125783e-17,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoFusion_K",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.3308888242386589,
+        "pixel_auroc": 0.999547188501046
+      },
+      "errors": {
+        "pixel_ap": 5.551115123125783e-17,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ContextMixture",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0007450913619431555,
+        "pixel_auroc": 0.7090354356414207
+      },
+      "errors": {
+        "pixel_ap": 3.2526065174565133e-19,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "UniformMixture",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0007850556429803485,
+        "pixel_auroc": 0.720887044758269
+      },
+      "errors": {
+        "pixel_ap": 1.0842021724855044e-19,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "HardContext",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0006738492951785953,
+        "pixel_auroc": 0.6739971195875368
+      },
+      "errors": {
+        "pixel_ap": 3.2526065174565133e-19,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "DetailMin",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0008465361424699742,
+        "pixel_auroc": 0.7392660801830844
+      },
+      "errors": {
+        "pixel_ap": 2.168404344971009e-19,
+        "pixel_auroc": 4.440892098500626e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "PrototypeMean",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0008220176055175105,
+        "pixel_auroc": 0.7362529073558729
+      },
+      "errors": {
+        "pixel_ap": 1.0842021724855044e-19,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LeakyPrior",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0007568100578157326,
+        "pixel_auroc": 0.7106206752184409
+      },
+      "errors": {
+        "pixel_ap": 1.0842021724855044e-19,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoDetail",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0007344025041313787,
+        "pixel_auroc": 0.7049466948840842
+      },
+      "errors": {
+        "pixel_ap": 2.168404344971009e-19,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ResidualOnly",
+      "images": [
+        "candle/Data/Images/Normal/0011.JPG",
+        "candle/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 2999424,
+      "sklearn": {
+        "pixel_ap": 0.0007738898445983964,
+        "pixel_auroc": 0.7193676369272808
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "AD_official",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.06682753873022287,
+        "pixel_auroc": 0.9954891426341984
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 1.4432899320127035e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "W_map_top1",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.06682753873022287,
+        "pixel_auroc": 0.9954891426341984
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 1.4432899320127035e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "CropFusion_K",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.5256361432102864,
+        "pixel_auroc": 0.998176250490147
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 1.5543122344752192e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoFusion_K",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.4713995333941798,
+        "pixel_auroc": 0.9973698259968086
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 1.5543122344752192e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ContextMixture",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0008811652454074972,
+        "pixel_auroc": 0.7326192631901662
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "UniformMixture",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0009495404720228081,
+        "pixel_auroc": 0.752059678946988
+      },
+      "errors": {
+        "pixel_ap": 1.0842021724855044e-19,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "HardContext",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0008560528400381182,
+        "pixel_auroc": 0.7238943795178493
+      },
+      "errors": {
+        "pixel_ap": 2.168404344971009e-19,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "DetailMin",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0008574331504129118,
+        "pixel_auroc": 0.7303298449545612
+      },
+      "errors": {
+        "pixel_ap": 3.2526065174565133e-19,
+        "pixel_auroc": 0.0
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "PrototypeMean",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0008203591126334014,
+        "pixel_auroc": 0.7172800312435523
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LeakyPrior",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0008856044362200154,
+        "pixel_auroc": 0.7324768917407639
+      },
+      "errors": {
+        "pixel_ap": 1.0842021724855044e-19,
+        "pixel_auroc": 0.0
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoDetail",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0008478051814551711,
+        "pixel_auroc": 0.7214664616800625
+      },
+      "errors": {
+        "pixel_ap": 1.0842021724855044e-19,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ResidualOnly",
+      "images": [
+        "pcb1/Data/Images/Normal/0011.JPG",
+        "pcb1/Data/Images/Anomaly/000.JPG"
+      ],
+      "pixel_count": 3004560,
+      "sklearn": {
+        "pixel_ap": 0.0008836959863234704,
+        "pixel_auroc": 0.7335673500954218
+      },
+      "errors": {
+        "pixel_ap": 1.0842021724855044e-19,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "AD_official",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.08342345707784583,
+        "pixel_auroc": 0.9933120050984248
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 1.1102230246251565e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "W_map_top1",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.08342345707784583,
+        "pixel_auroc": 0.9933120050984248
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 1.1102230246251565e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "CropFusion_K",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.23537657283426688,
+        "pixel_auroc": 0.996834827488579
+      },
+      "errors": {
+        "pixel_ap": 2.7755575615628914e-17,
+        "pixel_auroc": 8.881784197001252e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoFusion_K",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.18503348938435074,
+        "pixel_auroc": 0.9962577437914317
+      },
+      "errors": {
+        "pixel_ap": 2.7755575615628914e-17,
+        "pixel_auroc": 6.661338147750939e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ContextMixture",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.02189631547628959,
+        "pixel_auroc": 0.9125025030912827
+      },
+      "errors": {
+        "pixel_ap": 6.938893903907228e-18,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "UniformMixture",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.02503118323378719,
+        "pixel_auroc": 0.9229098864712524
+      },
+      "errors": {
+        "pixel_ap": 3.469446951953614e-18,
+        "pixel_auroc": 4.440892098500626e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "HardContext",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.015451285324113932,
+        "pixel_auroc": 0.9330490934143553
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 5.551115123125783e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "DetailMin",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.06592883519976295,
+        "pixel_auroc": 0.9412213975494644
+      },
+      "errors": {
+        "pixel_ap": 2.7755575615628914e-17,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "PrototypeMean",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.004936175502825567,
+        "pixel_auroc": 0.8423389132647771
+      },
+      "errors": {
+        "pixel_ap": 8.673617379884035e-19,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LeakyPrior",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.022185617808560803,
+        "pixel_auroc": 0.9221884379074917
+      },
+      "errors": {
+        "pixel_ap": 1.0408340855860843e-17,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoDetail",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.026570675409049744,
+        "pixel_auroc": 0.9213908151644732
+      },
+      "errors": {
+        "pixel_ap": 6.938893903907228e-18,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ResidualOnly",
+      "images": [
+        "capsule/test/good/000.png",
+        "capsule/test/crack/000.png"
+      ],
+      "pixel_count": 2000000,
+      "sklearn": {
+        "pixel_ap": 0.02304589579062019,
+        "pixel_auroc": 0.9240487960660159
+      },
+      "errors": {
+        "pixel_ap": 6.938893903907228e-18,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "AD_official",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.8665644134860571,
+        "pixel_auroc": 0.990192589126732
+      },
+      "errors": {
+        "pixel_ap": 2.220446049250313e-16,
+        "pixel_auroc": 2.6645352591003757e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "W_map_top1",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.8665644134860571,
+        "pixel_auroc": 0.990192589126732
+      },
+      "errors": {
+        "pixel_ap": 2.220446049250313e-16,
+        "pixel_auroc": 2.6645352591003757e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "CropFusion_K",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.8963481440583888,
+        "pixel_auroc": 0.9956650425847818
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 2.7755575615628914e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoFusion_K",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.9009910456727959,
+        "pixel_auroc": 0.9963982723793603
+      },
+      "errors": {
+        "pixel_ap": 2.220446049250313e-16,
+        "pixel_auroc": 2.886579864025407e-15
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ContextMixture",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.05644355244990762,
+        "pixel_auroc": 0.6836798506907723
+      },
+      "errors": {
+        "pixel_ap": 1.3877787807814457e-17,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "UniformMixture",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.06051691771542112,
+        "pixel_auroc": 0.7019590732584091
+      },
+      "errors": {
+        "pixel_ap": 6.938893903907228e-18,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "HardContext",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.032805214532440896,
+        "pixel_auroc": 0.5041966177207539
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 2.220446049250313e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "DetailMin",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.0651761483956991,
+        "pixel_auroc": 0.6343616168954421
+      },
+      "errors": {
+        "pixel_ap": 5.551115123125783e-17,
+        "pixel_auroc": 1.1102230246251565e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "PrototypeMean",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.056596133949612715,
+        "pixel_auroc": 0.6808215888920706
+      },
+      "errors": {
+        "pixel_ap": 0.0,
+        "pixel_auroc": 0.0
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LeakyPrior",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.0560593436672389,
+        "pixel_auroc": 0.681374708423695
+      },
+      "errors": {
+        "pixel_ap": 4.163336342344337e-17,
+        "pixel_auroc": 3.3306690738754696e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoDetail",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.06339849742997711,
+        "pixel_auroc": 0.7045202142545399
+      },
+      "errors": {
+        "pixel_ap": 2.7755575615628914e-17,
+        "pixel_auroc": 4.440892098500626e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ResidualOnly",
+      "images": [
+        "carpet/test/good/000.png",
+        "carpet/test/color/000.png"
+      ],
+      "pixel_count": 2097152,
+      "sklearn": {
+        "pixel_ap": 0.056296855127042744,
+        "pixel_auroc": 0.6834245019213012
+      },
+      "errors": {
+        "pixel_ap": 1.3877787807814457e-17,
+        "pixel_auroc": 4.440892098500626e-16
+      },
+      "purpose": "estimator validation subset; not full class metrics or a new performance experiment"
+    }
+  ],
+  "full_pixel_metrics_independently_recomputed": false,
+  "bootstrap": "2000 fixed-seed paired class-label image resamples reproduced; conditional fixed K4/cal",
+  "budget": {
+    "full_dino_views": 10259,
+    "stem_views": 1206,
+    "workflow_seconds": 4029.5977234840393,
+    "gpu_peak_allocated": 14317619712,
+    "gpu_peak_reserved": 17184063488,
+    "host_peak_kib": 1494880,
+    "new_disk_bytes": 1880082412
+  },
+  "timing": {
+    "shared_multiarm_pipeline": {
+      "calibration": {
+        "count": 80,
+        "mean_seconds": 1.8823263264348498,
+        "median_seconds": 1.800490330089815,
+        "p95_seconds": 2.4558024897589346
+      },
+      "test": {
+        "count": 379,
+        "mean_seconds": 2.075507107671193,
+        "median_seconds": 2.132311652880162,
+        "p95_seconds": 2.6659373700153077
+      }
+    },
+    "scope": "17 DINO + stem + eight new heads/eight map readouts; excludes artifact writing",
+    "not_single_ContextMixture_deployment_latency": true,
+    "baseline_timing": "NOT_MEASURED_IN_THIS_RUN; sealed official/Hi/Lo outputs reused",
+    "speedup_claim_allowed": false
+  },
+  "interpretation": "Audit correctness only. Scientific/practical pass flags are reported separately; no claim of unseen confirmation or robustness.",
+  "audit_elapsed_seconds": 232.27529133297503
+}

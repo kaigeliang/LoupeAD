@@ -1,0 +1,955 @@
+{
+  "status": "A_AI_VISUAL_REVIEW_NOT_HUMAN_ANNOTATION",
+  "model_inference": 0,
+  "gpu_calls": 0,
+  "manifest_sha256": "0013af761a6bbae719222d08509539d24d7830ae6d8eeb7dca4c491771520a61",
+  "atlas_cases": 214,
+  "atlas_pages": 54,
+  "reviewed_cases": 28,
+  "reviewed_normal": 15,
+  "reviewed_anomaly": 13,
+  "all_251_normal_numerically_evaluated": true,
+  "all_normal_visually_reviewed": false,
+  "selection": "Post-seal targeted pages for sole simple-control rescue and class-spanning lost/newFP/removedFP; not a random sample or unbiased prevalence estimate.",
+  "display": "p99.9 scale per map, R/C share M scale; no numerical score normalization or reselection",
+  "entries": [
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/crack/003.png",
+      "label": 1,
+      "events": [
+        {
+          "event": "rescued",
+          "comparator": "UniformMixture"
+        },
+        {
+          "event": "rescued",
+          "comparator": "PrototypeMean"
+        }
+      ],
+      "page": "page_000.jpg",
+      "row": 0,
+      "main_peak_xy": [
+        76,
+        507
+      ],
+      "main_focus_box": [
+        0,
+        417,
+        166,
+        597
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常左端胶囊轮廓/物体与背景交界主峰；GT缺陷在右端。不是纯背景内部，也不是缺陷主峰。唯一simple-control救回；其top1少量相交GT不改变此视觉观察。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/crack/005.png",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        }
+      ],
+      "page": "page_000.jpg",
+      "row": 1,
+      "main_peak_xy": [
+        138,
+        383
+      ],
+      "main_focus_box": [
+        48,
+        293,
+        228,
+        473
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "数值M/R峰在GT内，但固定top1%均分9.89772低于cal q95 22.36864，仍漏检。正常轮廓和印字也有响应。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/crack/006.png",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_000.jpg",
+      "row": 2,
+      "main_peak_xy": [
+        708,
+        614
+      ],
+      "main_focus_box": [
+        618,
+        524,
+        798,
+        704
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "真实表面破损可见，M/R峰均在GT内；固定top1%均分13.72885仍低于22.36864，漏检。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/crack/007.png",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_000.jpg",
+      "row": 3,
+      "main_peak_xy": [
+        879,
+        590
+      ],
+      "main_focus_box": [
+        789,
+        500,
+        969,
+        680
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "右端真实破损可见，M/R峰在GT内；固定top1%均分8.67281低于22.36864，漏检。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/faulty_imprint/008.png",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_006.jpg",
+      "row": 0,
+      "main_peak_xy": [
+        185,
+        363
+      ],
+      "main_focus_box": [
+        95,
+        273,
+        275,
+        453
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "GT位于印字，主峰在正常胶囊上轮廓，漏检；普通文字/轮廓响应同时存在。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/good/000.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_006.jpg",
+      "row": 1,
+      "main_peak_xy": [
+        608,
+        439
+      ],
+      "main_focus_box": [
+        518,
+        349,
+        698,
+        529
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常胶囊轮廓、印字或logo有主响应；正常图移除旧FP，同时另见真实异常漏检，不作无损改善。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/good/006.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_006.jpg",
+      "row": 2,
+      "main_peak_xy": [
+        307,
+        484
+      ],
+      "main_focus_box": [
+        217,
+        394,
+        397,
+        574
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常胶囊轮廓、印字或logo有主响应；正常图移除旧FP，同时另见真实异常漏检，不作无损改善。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/good/009.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_006.jpg",
+      "row": 3,
+      "main_peak_xy": [
+        185,
+        363
+      ],
+      "main_focus_box": [
+        95,
+        273,
+        275,
+        453
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常胶囊轮廓、印字或logo有主响应；正常图移除旧FP，同时另见真实异常漏检，不作无损改善。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/good/012.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_007.jpg",
+      "row": 0,
+      "main_peak_xy": [
+        291,
+        561
+      ],
+      "main_focus_box": [
+        201,
+        471,
+        381,
+        651
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常胶囊轮廓、印字或logo有主响应；正常图移除旧FP，同时另见真实异常漏检，不作无损改善。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/good/014.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_007.jpg",
+      "row": 1,
+      "main_peak_xy": [
+        91,
+        436
+      ],
+      "main_focus_box": [
+        1,
+        346,
+        181,
+        526
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常胶囊轮廓、印字或logo有主响应；正常图移除旧FP，同时另见真实异常漏检，不作无损改善。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/good/017.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_007.jpg",
+      "row": 2,
+      "main_peak_xy": [
+        126,
+        599
+      ],
+      "main_focus_box": [
+        36,
+        509,
+        216,
+        689
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常胶囊轮廓、印字或logo有主响应；正常图移除旧FP，同时另见真实异常漏检，不作无损改善。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "image": "carpet/test/color/000.png",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_007.jpg",
+      "row": 3,
+      "main_peak_xy": [
+        450,
+        578
+      ],
+      "main_focus_box": [
+        358,
+        486,
+        542,
+        670
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "GT色斑可见，主图广泛响应正常编织纹理，M/R全局峰在GT外；固定报警漏检。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "image": "carpet/test/good/014.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "new_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "new_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "new_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_017.jpg",
+      "row": 0,
+      "main_peak_xy": [
+        253,
+        223
+      ],
+      "main_focus_box": [
+        161,
+        131,
+        345,
+        315
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常编织纹理局部为主峰，新增FP；2.1003左右对阈值2.0970，数值不属于±2e-5临界区。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "image": "carpet/test/good/016.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        }
+      ],
+      "page": "page_017.jpg",
+      "row": 1,
+      "main_peak_xy": [
+        119,
+        1021
+      ],
+      "main_focus_box": [
+        27,
+        929,
+        211,
+        1024
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图在正常编织纹理上分散高响应，KL显示弱；正常行未因移除旧FP就构成缺陷识别证据。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "image": "carpet/test/good/019.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_017.jpg",
+      "row": 2,
+      "main_peak_xy": [
+        300,
+        389
+      ],
+      "main_focus_box": [
+        208,
+        297,
+        392,
+        481
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图在正常编织纹理上分散高响应，KL显示弱；正常行未因移除旧FP就构成缺陷识别证据。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "image": "carpet/test/good/021.png",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_017.jpg",
+      "row": 3,
+      "main_peak_xy": [
+        97,
+        1023
+      ],
+      "main_focus_box": [
+        5,
+        931,
+        189,
+        1024
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图在正常编织纹理上分散高响应，KL显示弱；正常行未因移除旧FP就构成缺陷识别证据。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/001.JPG",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_019.jpg",
+      "row": 0,
+      "main_peak_xy": [
+        1124,
+        313
+      ],
+      "main_focus_box": [
+        1019,
+        208,
+        1229,
+        418
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图由蜡烛正常外轮廓环状响应主导；异常例没有形成足够缺陷区分。该行含正常图时不把轮廓响应叫缺陷。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/002.JPG",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_019.jpg",
+      "row": 1,
+      "main_peak_xy": [
+        463,
+        705
+      ],
+      "main_focus_box": [
+        358,
+        600,
+        568,
+        810
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图由蜡烛正常外轮廓环状响应主导；异常例没有形成足够缺陷区分。该行含正常图时不把轮廓响应叫缺陷。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/003.JPG",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_019.jpg",
+      "row": 2,
+      "main_peak_xy": [
+        496,
+        728
+      ],
+      "main_focus_box": [
+        391,
+        623,
+        601,
+        833
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图由蜡烛正常外轮廓环状响应主导；异常例没有形成足够缺陷区分。该行含正常图时不把轮廓响应叫缺陷。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/004.JPG",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_019.jpg",
+      "row": 3,
+      "main_peak_xy": [
+        1128,
+        304
+      ],
+      "main_focus_box": [
+        1023,
+        199,
+        1233,
+        409
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图由蜡烛正常外轮廓环状响应主导；异常例没有形成足够缺陷区分。该行含正常图时不把轮廓响应叫缺陷。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Normal/0996.JPG",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_034.jpg",
+      "row": 0,
+      "main_peak_xy": [
+        501,
+        729
+      ],
+      "main_focus_box": [
+        396,
+        624,
+        606,
+        834
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "主图由蜡烛正常外轮廓环状响应主导；异常例没有形成足够缺陷区分。该行含正常图时不把轮廓响应叫缺陷。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/000.JPG",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_034.jpg",
+      "row": 1,
+      "main_peak_xy": [
+        1025,
+        375
+      ],
+      "main_focus_box": [
+        929,
+        279,
+        1121,
+        471
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "圆形传感器正常金属环/网面高响应，GT针脚缺陷（异常行）未成为主峰；正常行仅观察结构响应。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/001.JPG",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        }
+      ],
+      "page": "page_034.jpg",
+      "row": 2,
+      "main_peak_xy": [
+        904,
+        449
+      ],
+      "main_focus_box": [
+        808,
+        353,
+        1000,
+        545
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "圆形传感器正常金属环/网面高响应，GT针脚缺陷（异常行）未成为主峰；正常行仅观察结构响应。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/002.JPG",
+      "label": 1,
+      "events": [
+        {
+          "event": "lost",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "lost",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_034.jpg",
+      "row": 3,
+      "main_peak_xy": [
+        1000,
+        374
+      ],
+      "main_focus_box": [
+        904,
+        278,
+        1096,
+        470
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "圆形传感器正常金属环/网面高响应，GT针脚缺陷（异常行）未成为主峰；正常行仅观察结构响应。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Normal/0013.JPG",
+      "label": 0,
+      "events": [
+        {
+          "event": "new_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "new_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "new_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_042.jpg",
+      "row": 0,
+      "main_peak_xy": [
+        510,
+        688
+      ],
+      "main_focus_box": [
+        414,
+        592,
+        606,
+        784
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常圆形传感器金属网/外环为主峰，新增FP；非纯背景热点。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Normal/0024.JPG",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "removed_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_042.jpg",
+      "row": 1,
+      "main_peak_xy": [
+        417,
+        698
+      ],
+      "main_focus_box": [
+        321,
+        602,
+        513,
+        794
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "圆形传感器正常金属环/网面高响应，GT针脚缺陷（异常行）未成为主峰；正常行仅观察结构响应。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Normal/0027.JPG",
+      "label": 0,
+      "events": [
+        {
+          "event": "removed_fp",
+          "comparator": "AD_official"
+        }
+      ],
+      "page": "page_042.jpg",
+      "row": 2,
+      "main_peak_xy": [
+        532,
+        617
+      ],
+      "main_focus_box": [
+        436,
+        521,
+        628,
+        713
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "圆形传感器正常金属环/网面高响应，GT针脚缺陷（异常行）未成为主峰；正常行仅观察结构响应。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Normal/0107.JPG",
+      "label": 0,
+      "events": [
+        {
+          "event": "new_fp",
+          "comparator": "AD_official"
+        },
+        {
+          "event": "new_fp",
+          "comparator": "CropFusion_K"
+        },
+        {
+          "event": "new_fp",
+          "comparator": "LoFusion_K"
+        }
+      ],
+      "page": "page_042.jpg",
+      "row": 3,
+      "main_peak_xy": [
+        520,
+        675
+      ],
+      "main_focus_box": [
+        424,
+        579,
+        616,
+        771
+      ],
+      "manual_background_label": "NOT_REVIEWED",
+      "A_AI_observation": "正常圆形传感器金属网/外环为主峰，新增FP；非纯背景热点。"
+    }
+  ],
+  "primary_comparator_rescues": {
+    "comparators": [
+      "AD_official",
+      "CropFusion_K",
+      "LoFusion_K"
+    ],
+    "total": 0,
+    "background_hotspot": [],
+    "KL_dominated": [],
+    "R_supported": []
+  },
+  "simple_control_rescue": {
+    "image": "capsule/test/crack/003.png",
+    "comparators": [
+      "UniformMixture",
+      "PrototypeMean"
+    ],
+    "unique_images": 1,
+    "R_supported": false,
+    "KL_dominated": false,
+    "noGT_top1": false,
+    "top1_gt_fraction": 0.0048,
+    "R_contribution": 0.9712152147973879,
+    "C_contribution": 0.02878478520261203,
+    "AI_hotspot_label": "NORMAL_OBJECT_CONTOUR_AT_BACKGROUND_BOUNDARY",
+    "pure_background_interior": false,
+    "effective_defect_evidence_rescue_claim": false
+  },
+  "interpretation": "Qualitative examples and sealed numerical diagnostics only; cannot identify one exclusive causal mechanism or tune a repair.",
+  "index_repair_source_archive": "/data/disk1/home/kgliang033/projects/context-mixture-postprocess-20261107/repair_atlas_index.py"
+}

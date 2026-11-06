@@ -1,13 +1,14 @@
 # 当前状态与待办
 
-## 当前：AB-014 ContextMixture实现与阶段A小试（已授权，实现/资格中）
+## 当前：AB-014 ContextMixture阶段A小试（COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE）
 
-- 用户2026-11-07明确要求按冻结方案实现，通过CPU和官方一致性后仅跑第一阶段379test（全部251normal＋128anomaly），对照官方/Hi/Lo与简单模式；背景/KL主导救回单列；禁止阶段B/全量。此授权取代前设计“先不跑”的运行边界，算法/门槛不变。
-- A实现/运行/集成，B crop_review独立评价器实现（A复核）与核心/运行CPU/pre-run review；不通过用户转交。分支research/reference-difference-design，基于0f8638c；依赖前序未合并crop-fusion/协议链，不merge、不改报告。
-- 固定科学设计research/outputs/reference_difference_design_v1三份SHA原样；执行合同和唯一新结果入口research/outputs/context_mixture_pilot_v1/README.md、contract.json。scoring API和evaluator均仅接受阶段A名单，拒绝阶段B/扩类；新合同覆盖授权状态不覆写旧spec。
-- 已实现core/run/CPU行为测试，A七项CPU PASS（原RGBmask不变性、stem/raw独立dot、LOO、区域Gibbs、chunk/分解）；B独立27项评价器/核心/guard CPU通过，A集成34项PASS；B最终PASS_PRE_RUN_CODE_AND_CPU_REVIEW，contract0c8422de、CPU40c5d181，远端CPU已通过，normal-only官方/native资格均PASS：8个官方normal pair最大误差0，strictcontext输入完全相同/π上界0，stem CPU/GPU/batch max2.1458e-6；阶段A分数已封存：379test/459含cal，10259 fullDINO/1206stem、1428.28秒。主候选初算26FP/124FN对官方51/18，实用目标已失败；exact像素评价及B结果复核进行中，禁止test后修配方。远端相同source34项CPU也PASS；2026-11-07已启动stageA限定workflow（timeout PID2082892），先normal-only官方/native资格再test，已完成评分并进入exact全正常像素评价，尚未完成最终审计。
-- 运行根kliang-server:/data/disk1/home/kgliang033/runs/context_mixture_stageA_v1_20261107/attempt01，源码快照context-mixture-stageA-src-20261107，完整workflow有GNU timeout -s KILL 7200s外层。已只读核验远端A6000可共享，旧attempt03完整缓存/源码可用，当前环境版本相符。拟复用完全相同379test/80cal官方和Hi/Lo封存分数/图，先K4四类各2normal cal直接官方runner一致性（预计272forward）与stem/严格context资格；不是重复跑全部27类。
-- 预算仅阶段A14675＋资格512=15187 fullDINO、7200秒、24GiB GPU/64GiB RAM/30GiB新盘、6CPU线程，0训练。正常K4仅2尺度、cal仅q95；score seal后读GT做exact pixel指标/FPFN/2000image bootstrap及归因，科学门失败保留负结果且不以次要臂换主方法。第二阶段始终NOT_AUTHORIZED_NOT_RUN。
+- 用户2026-11-07授权按冻结方案实现，通过CPU/官方一致性后仅跑第一阶段379test（全部251normal＋128anomaly），对照官方/Hi/Lo与简单模式；背景/KL主导救回单列；阶段B和全量禁止。算法、门槛和原三份设计SHA均未改变。
+- A实现/运行/集成，B crop_review独立评价器实现（A复核）、核心/guard/pre-run与结果复核；不通过用户转交。分支research/reference-difference-design；依赖未合并crop-fusion/协议链，不merge、不改报告。唯一结果入口[ContextMixture](research/outputs/context_mixture_pilot_v1/README.md)，合同contract0c8422de；scoring/evaluator仅接受阶段A名单。
+- A集成34项CPU PASS，远端同34项PASS；B独立27项与pre-run审查PASS。四类各2normal cal直接原官方runner共8pair距离/map/score误差0；严格中心mask输入相同/π上界0，stem CPU/GPU/batch max2.1458e-6。旧官方/Hi/Lo attempt03全身份缓存资格PASS，非论文数字或新推理。
+- run/evaluate均return0，459含cal分数与379test maps已双seal，本地mirror逐SHA通过。1428.28秒评分，完整workflow4029.60秒；10259 fullDINO/1206stem，allocated13.33GiB、reserved16GiB；评分自有GPU进程已退出。预算15187 fullDINO/7200秒/24GiB GPU/64GiB RAM/30GiB盘/6CPU线程，0训练、不借阶段B。
+- 固定候选为NO_GO_FIXED_RECIPE：FP/FN26/124，官方51/18，Hi71/7，Lo53/10；精确四类macro Pixel AP5.17%对官方40.49%、Hi48.27%、Lo47.71%。主候选Recall3.125%；相对三主对照无救回，相对官方丢106原TP/新增23FP/移除48FP。R-only同124FN；不调阈值/重选臂挽救。
+- B独立结果PASS（receipt4928a6e5）：475RGB/128mask/251正常/全379×12判断、48类臂q95、七组配对、379主图归因、2000bootstrap及预算复核；48个固定像素subset oracle最大误差2.887e-15，未独立重算全量像素。A已审7页28例含15正常，54页214案例图册远端保留、本地归档已阅页；唯一simple-control救回capsule/crack/003主峰为正常轮廓/背景交界，非R支持、非KL主导，不算有效缺陷救回。三主对照无救回，背景/KL救回名单空。显示索引int64序列化错误仅元数据恢复，图片和评分/评价seal未变，错误回执保留。
+- 远端唯一run：kliang-server:/data/disk1/home/kgliang033/runs/context_mixture_stageA_v1_20261107/attempt01，冻结源码context-mixture-stageA-src-20261107。第二阶段始终NOT_AUTHORIZED_NOT_RUN；历史暴露开发数据，不是鲁棒性或独立确认结果。结果与独立回执已归档，任务分支正常push；不合并dev/main，不启动新实验。
 
 ## AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
 

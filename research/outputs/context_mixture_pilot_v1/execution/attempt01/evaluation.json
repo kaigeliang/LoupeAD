@@ -1,0 +1,6412 @@
+{
+  "status": "PASS_EXACT_SEALED_EVALUATOR",
+  "stage": "development_replay",
+  "summary": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "AD_official",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 16,
+      "fn": 6,
+      "fpr": 0.16,
+      "recall": 0.8125,
+      "image_auroc": 0.9228125,
+      "pixel_ap": 0.22473817522828016,
+      "pixel_auroc": 0.9869364210596077,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "W_map_top1",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 18,
+      "fn": 3,
+      "fpr": 0.18,
+      "recall": 0.90625,
+      "image_auroc": 0.93625,
+      "pixel_ap": 0.22473817522828016,
+      "pixel_auroc": 0.9869364210596077,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "CropFusion_K",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 30,
+      "fn": 1,
+      "fpr": 0.3,
+      "recall": 0.96875,
+      "image_auroc": 0.9525000000000001,
+      "pixel_ap": 0.27828617696941654,
+      "pixel_auroc": 0.9816325842568788,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoFusion_K",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 21,
+      "fn": 1,
+      "fpr": 0.21,
+      "recall": 0.96875,
+      "image_auroc": 0.9543750000000001,
+      "pixel_ap": 0.27704108329467103,
+      "pixel_auroc": 0.9817552793565175,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ContextMixture",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.2759375,
+      "pixel_ap": 0.0012649809375458697,
+      "pixel_auroc": 0.81301215098105,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "UniformMixture",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.2240625,
+      "pixel_ap": 0.0012149489276699092,
+      "pixel_auroc": 0.8081826540890178,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "HardContext",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.4078125,
+      "pixel_ap": 0.001524593517173827,
+      "pixel_auroc": 0.853133313505908,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "DetailMin",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.4328125,
+      "pixel_ap": 0.0016777961844312065,
+      "pixel_auroc": 0.8582965440738703,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "PrototypeMean",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.263125,
+      "pixel_ap": 0.0009002337387375601,
+      "pixel_auroc": 0.740598222600505,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LeakyPrior",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.2934375,
+      "pixel_ap": 0.0012876652754243325,
+      "pixel_auroc": 0.81725971626635,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoDetail",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.29375,
+      "pixel_ap": 0.001283172556384935,
+      "pixel_auroc": 0.815061036519221,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ResidualOnly",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 32,
+      "fpr": 0.01,
+      "recall": 0.0,
+      "image_auroc": 0.2853125,
+      "pixel_ap": 0.0012606388830893427,
+      "pixel_auroc": 0.8140423054124702,
+      "positive_pixels": 92134,
+      "negative_pixels": 197869850
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "AD_official",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 21,
+      "fn": 8,
+      "fpr": 0.21,
+      "recall": 0.75,
+      "image_auroc": 0.8521874999999999,
+      "pixel_ap": 0.17836816328377134,
+      "pixel_auroc": 0.9938765599744066,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "W_map_top1",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 25,
+      "fn": 3,
+      "fpr": 0.25,
+      "recall": 0.90625,
+      "image_auroc": 0.9034375000000001,
+      "pixel_ap": 0.17836816328377134,
+      "pixel_auroc": 0.9938765599744066,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "CropFusion_K",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 24,
+      "fn": 1,
+      "fpr": 0.24,
+      "recall": 0.96875,
+      "image_auroc": 0.9503125,
+      "pixel_ap": 0.31638574675484454,
+      "pixel_auroc": 0.997333576871937,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoFusion_K",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 17,
+      "fn": 3,
+      "fpr": 0.17,
+      "recall": 0.90625,
+      "image_auroc": 0.94625,
+      "pixel_ap": 0.2945880172298941,
+      "pixel_auroc": 0.9971223676139535,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ContextMixture",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 25,
+      "fn": 32,
+      "fpr": 0.25,
+      "recall": 0.0,
+      "image_auroc": 0.2903125,
+      "pixel_ap": 0.001273446038934828,
+      "pixel_auroc": 0.8213144146751448,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "UniformMixture",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 36,
+      "fn": 28,
+      "fpr": 0.36,
+      "recall": 0.125,
+      "image_auroc": 0.28218750000000004,
+      "pixel_ap": 0.0013021099072573802,
+      "pixel_auroc": 0.8240977005840184,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "HardContext",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 21,
+      "fn": 30,
+      "fpr": 0.21,
+      "recall": 0.0625,
+      "image_auroc": 0.4790625,
+      "pixel_ap": 0.0013295392535045021,
+      "pixel_auroc": 0.8293967489718579,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "DetailMin",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 4,
+      "fn": 32,
+      "fpr": 0.04,
+      "recall": 0.0,
+      "image_auroc": 0.29656249999999995,
+      "pixel_ap": 0.0014390769351094134,
+      "pixel_auroc": 0.839006564689501,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "PrototypeMean",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 32,
+      "fn": 25,
+      "fpr": 0.32,
+      "recall": 0.21875,
+      "image_auroc": 0.5384375,
+      "pixel_ap": 0.0013132753985539661,
+      "pixel_auroc": 0.824212987611708,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LeakyPrior",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 23,
+      "fn": 32,
+      "fpr": 0.23,
+      "recall": 0.0,
+      "image_auroc": 0.2625,
+      "pixel_ap": 0.001259704376681683,
+      "pixel_auroc": 0.81957781206232,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoDetail",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 35,
+      "fn": 24,
+      "fpr": 0.35,
+      "recall": 0.25,
+      "image_auroc": 0.5878125000000001,
+      "pixel_ap": 0.001346650022736583,
+      "pixel_auroc": 0.8276778005606342,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ResidualOnly",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 25,
+      "fn": 32,
+      "fpr": 0.25,
+      "recall": 0.0,
+      "image_auroc": 0.30125,
+      "pixel_ap": 0.0012701387141713196,
+      "pixel_auroc": 0.820985006652682,
+      "positive_pixels": 99265,
+      "negative_pixels": 198201695
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "AD_official",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 5,
+      "fn": 4,
+      "fpr": 0.21739130434782608,
+      "recall": 0.875,
+      "image_auroc": 0.8926630434782609,
+      "pixel_ap": 0.38947685836589024,
+      "pixel_auroc": 0.9825930246776065,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "W_map_top1",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 4,
+      "fn": 8,
+      "fpr": 0.17391304347826086,
+      "recall": 0.75,
+      "image_auroc": 0.8790760869565217,
+      "pixel_ap": 0.38947685836589024,
+      "pixel_auroc": 0.9825930246776065,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "CropFusion_K",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 6,
+      "fn": 5,
+      "fpr": 0.2608695652173913,
+      "recall": 0.84375,
+      "image_auroc": 0.892663043478261,
+      "pixel_ap": 0.44020308145279846,
+      "pixel_auroc": 0.9852357339568738,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoFusion_K",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 6,
+      "fn": 6,
+      "fpr": 0.2608695652173913,
+      "recall": 0.8125,
+      "image_auroc": 0.8940217391304348,
+      "pixel_ap": 0.44201453520126305,
+      "pixel_auroc": 0.9855941071771118,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ContextMixture",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 28,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6820652173913043,
+      "pixel_ap": 0.18829444334421747,
+      "pixel_auroc": 0.9327022369309415,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "UniformMixture",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 29,
+      "fpr": 0.0,
+      "recall": 0.09375,
+      "image_auroc": 0.6711956521739131,
+      "pixel_ap": 0.18374596216822023,
+      "pixel_auroc": 0.9374301970442994,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "HardContext",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 2,
+      "fn": 22,
+      "fpr": 0.08695652173913043,
+      "recall": 0.3125,
+      "image_auroc": 0.6521739130434783,
+      "pixel_ap": 0.11592562238900206,
+      "pixel_auroc": 0.9388658699237006,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "DetailMin",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 28,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6589673913043479,
+      "pixel_ap": 0.18703617262932085,
+      "pixel_auroc": 0.9221816761310648,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "PrototypeMean",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 27,
+      "fpr": 0.043478260869565216,
+      "recall": 0.15625,
+      "image_auroc": 0.6073369565217391,
+      "pixel_ap": 0.09784376018102418,
+      "pixel_auroc": 0.8886609721344196,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LeakyPrior",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 28,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6779891304347827,
+      "pixel_ap": 0.18536776512654873,
+      "pixel_auroc": 0.9378075485251143,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoDetail",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 28,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.686141304347826,
+      "pixel_ap": 0.18949325097170527,
+      "pixel_auroc": 0.9356566713570555,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ResidualOnly",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 28,
+      "fpr": 0.0,
+      "recall": 0.125,
+      "image_auroc": 0.6834239130434782,
+      "pixel_ap": 0.19032304662057833,
+      "pixel_auroc": 0.9387502697867997,
+      "positive_pixels": 210196,
+      "negative_pixels": 54789804
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "AD_official",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 9,
+      "fn": 0,
+      "fpr": 0.32142857142857145,
+      "recall": 1.0,
+      "image_auroc": 1.0,
+      "pixel_ap": 0.8270692174168494,
+      "pixel_auroc": 0.9964223972240155,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "W_map_top1",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 7,
+      "fn": 0,
+      "fpr": 0.25,
+      "recall": 1.0,
+      "image_auroc": 1.0,
+      "pixel_ap": 0.8270692174168494,
+      "pixel_auroc": 0.9964223972240155,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "CropFusion_K",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 11,
+      "fn": 0,
+      "fpr": 0.39285714285714285,
+      "recall": 1.0,
+      "image_auroc": 1.0,
+      "pixel_ap": 0.8958181907658755,
+      "pixel_auroc": 0.9977036233106346,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoFusion_K",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 9,
+      "fn": 0,
+      "fpr": 0.32142857142857145,
+      "recall": 1.0,
+      "image_auroc": 1.0,
+      "pixel_ap": 0.8948665350987488,
+      "pixel_auroc": 0.9977983042786187,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ContextMixture",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3348214285714286,
+      "pixel_ap": 0.016043299377401045,
+      "pixel_auroc": 0.5063684441136967,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "UniformMixture",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.31919642857142855,
+      "pixel_ap": 0.01574712478296456,
+      "pixel_auroc": 0.4985352692379422,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "HardContext",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.3616071428571428,
+      "pixel_ap": 0.015584318710816397,
+      "pixel_auroc": 0.48043182305486465,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "DetailMin",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 32,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "image_auroc": 0.4207589285714285,
+      "pixel_ap": 0.019982312042745972,
+      "pixel_auroc": 0.5548637885203914,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "PrototypeMean",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3214285714285714,
+      "pixel_ap": 0.014842111271930487,
+      "pixel_auroc": 0.47205394814852336,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LeakyPrior",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3337053571428572,
+      "pixel_ap": 0.0160030972161049,
+      "pixel_auroc": 0.505306045032354,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoDetail",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.28459821428571425,
+      "pixel_ap": 0.015806428323534752,
+      "pixel_auroc": 0.49408928465260943,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ResidualOnly",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 32,
+      "fpr": 0.03571428571428571,
+      "recall": 0.0,
+      "image_auroc": 0.3348214285714286,
+      "pixel_ap": 0.016103004775959554,
+      "pixel_auroc": 0.5078372576767145,
+      "positive_pixels": 1024565,
+      "negative_pixels": 61889995
+    }
+  ],
+  "pilot_macro": [
+    {
+      "dataset": "mvtec_ad",
+      "arm": "AD_official",
+      "class_count": 2,
+      "pixel_ap": 0.6082730378913698,
+      "pixel_auroc": 0.989507710950811,
+      "image_auroc": 0.9463315217391304,
+      "fpr": 0.2694099378881988,
+      "recall": 0.9375,
+      "fp": 14,
+      "fn": 4,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "W_map_top1",
+      "class_count": 2,
+      "pixel_ap": 0.6082730378913698,
+      "pixel_auroc": 0.989507710950811,
+      "image_auroc": 0.9395380434782609,
+      "fpr": 0.21195652173913043,
+      "recall": 0.875,
+      "fp": 11,
+      "fn": 8,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "CropFusion_K",
+      "class_count": 2,
+      "pixel_ap": 0.668010636109337,
+      "pixel_auroc": 0.9914696786337542,
+      "image_auroc": 0.9463315217391305,
+      "fpr": 0.3268633540372671,
+      "recall": 0.921875,
+      "fp": 17,
+      "fn": 5,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "LoFusion_K",
+      "class_count": 2,
+      "pixel_ap": 0.6684405351500059,
+      "pixel_auroc": 0.9916962057278653,
+      "image_auroc": 0.9470108695652174,
+      "fpr": 0.2911490683229814,
+      "recall": 0.90625,
+      "fp": 15,
+      "fn": 6,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "ContextMixture",
+      "class_count": 2,
+      "pixel_ap": 0.10216887136080925,
+      "pixel_auroc": 0.719535340522319,
+      "image_auroc": 0.5084433229813665,
+      "fpr": 0.017857142857142856,
+      "recall": 0.0625,
+      "fp": 1,
+      "fn": 60,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "UniformMixture",
+      "class_count": 2,
+      "pixel_ap": 0.09974654347559239,
+      "pixel_auroc": 0.7179827331411208,
+      "image_auroc": 0.49519604037267084,
+      "fpr": 0.0,
+      "recall": 0.046875,
+      "fp": 0,
+      "fn": 61,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "HardContext",
+      "class_count": 2,
+      "pixel_ap": 0.06575497054990923,
+      "pixel_auroc": 0.7096488464892826,
+      "image_auroc": 0.5068905279503105,
+      "fpr": 0.043478260869565216,
+      "recall": 0.15625,
+      "fp": 2,
+      "fn": 54,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "DetailMin",
+      "class_count": 2,
+      "pixel_ap": 0.10350924233603341,
+      "pixel_auroc": 0.7385227323257282,
+      "image_auroc": 0.5398631599378882,
+      "fpr": 0.0,
+      "recall": 0.0625,
+      "fp": 0,
+      "fn": 60,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "PrototypeMean",
+      "class_count": 2,
+      "pixel_ap": 0.05634293572647733,
+      "pixel_auroc": 0.6803574601414715,
+      "image_auroc": 0.46438276397515527,
+      "fpr": 0.039596273291925464,
+      "recall": 0.078125,
+      "fp": 2,
+      "fn": 59,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "LeakyPrior",
+      "class_count": 2,
+      "pixel_ap": 0.10068543117132682,
+      "pixel_auroc": 0.7215567967787342,
+      "image_auroc": 0.50584724378882,
+      "fpr": 0.017857142857142856,
+      "recall": 0.0625,
+      "fp": 1,
+      "fn": 60,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "LoDetail",
+      "class_count": 2,
+      "pixel_ap": 0.10264983964762,
+      "pixel_auroc": 0.7148729780048325,
+      "image_auroc": 0.4853697593167702,
+      "fpr": 0.017857142857142856,
+      "recall": 0.0625,
+      "fp": 1,
+      "fn": 60,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "mvtec_ad",
+      "arm": "ResidualOnly",
+      "class_count": 2,
+      "pixel_ap": 0.10321302569826894,
+      "pixel_auroc": 0.7232937637317571,
+      "image_auroc": 0.5091226708074534,
+      "fpr": 0.017857142857142856,
+      "recall": 0.0625,
+      "fp": 1,
+      "fn": 60,
+      "normal": 51,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "AD_official",
+      "class_count": 2,
+      "pixel_ap": 0.20155316925602573,
+      "pixel_auroc": 0.9904064905170071,
+      "image_auroc": 0.8875,
+      "fpr": 0.185,
+      "recall": 0.78125,
+      "fp": 37,
+      "fn": 14,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "W_map_top1",
+      "class_count": 2,
+      "pixel_ap": 0.20155316925602573,
+      "pixel_auroc": 0.9904064905170071,
+      "image_auroc": 0.9198437500000001,
+      "fpr": 0.215,
+      "recall": 0.90625,
+      "fp": 43,
+      "fn": 6,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "CropFusion_K",
+      "class_count": 2,
+      "pixel_ap": 0.2973359618621305,
+      "pixel_auroc": 0.9894830805644079,
+      "image_auroc": 0.95140625,
+      "fpr": 0.27,
+      "recall": 0.96875,
+      "fp": 54,
+      "fn": 2,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "LoFusion_K",
+      "class_count": 2,
+      "pixel_ap": 0.28581455026228253,
+      "pixel_auroc": 0.9894388234852355,
+      "image_auroc": 0.9503125000000001,
+      "fpr": 0.19,
+      "recall": 0.9375,
+      "fp": 38,
+      "fn": 4,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "ContextMixture",
+      "class_count": 2,
+      "pixel_ap": 0.0012692134882403487,
+      "pixel_auroc": 0.8171632828280974,
+      "image_auroc": 0.28312499999999996,
+      "fpr": 0.125,
+      "recall": 0.0,
+      "fp": 25,
+      "fn": 64,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "UniformMixture",
+      "class_count": 2,
+      "pixel_ap": 0.0012585294174636448,
+      "pixel_auroc": 0.8161401773365181,
+      "image_auroc": 0.25312500000000004,
+      "fpr": 0.18,
+      "recall": 0.0625,
+      "fp": 36,
+      "fn": 60,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "HardContext",
+      "class_count": 2,
+      "pixel_ap": 0.0014270663853391645,
+      "pixel_auroc": 0.841265031238883,
+      "image_auroc": 0.44343750000000004,
+      "fpr": 0.105,
+      "recall": 0.03125,
+      "fp": 21,
+      "fn": 62,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "DetailMin",
+      "class_count": 2,
+      "pixel_ap": 0.0015584365597703098,
+      "pixel_auroc": 0.8486515543816857,
+      "image_auroc": 0.36468749999999994,
+      "fpr": 0.02,
+      "recall": 0.0,
+      "fp": 4,
+      "fn": 64,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "PrototypeMean",
+      "class_count": 2,
+      "pixel_ap": 0.001106754568645763,
+      "pixel_auroc": 0.7824056051061066,
+      "image_auroc": 0.40078125,
+      "fpr": 0.16,
+      "recall": 0.109375,
+      "fp": 32,
+      "fn": 57,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "LeakyPrior",
+      "class_count": 2,
+      "pixel_ap": 0.0012736848260530079,
+      "pixel_auroc": 0.818418764164335,
+      "image_auroc": 0.27796875,
+      "fpr": 0.115,
+      "recall": 0.0,
+      "fp": 23,
+      "fn": 64,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "LoDetail",
+      "class_count": 2,
+      "pixel_ap": 0.001314911289560759,
+      "pixel_auroc": 0.8213694185399276,
+      "image_auroc": 0.44078125,
+      "fpr": 0.175,
+      "recall": 0.125,
+      "fp": 35,
+      "fn": 56,
+      "normal": 200,
+      "anomaly": 64
+    },
+    {
+      "dataset": "visa",
+      "arm": "ResidualOnly",
+      "class_count": 2,
+      "pixel_ap": 0.0012653887986303312,
+      "pixel_auroc": 0.8175136560325762,
+      "image_auroc": 0.29328125000000005,
+      "fpr": 0.13,
+      "recall": 0.0,
+      "fp": 26,
+      "fn": 64,
+      "normal": 200,
+      "anomaly": 64
+    }
+  ],
+  "global_macro": [
+    {
+      "dataset": "all",
+      "arm": "AD_official",
+      "class_count": 4,
+      "pixel_ap": 0.4049131035736978,
+      "pixel_auroc": 0.989957100733909,
+      "image_auroc": 0.9169157608695652,
+      "fpr": 0.22720496894409936,
+      "recall": 0.859375,
+      "fp": 51,
+      "fn": 18,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "W_map_top1",
+      "class_count": 4,
+      "pixel_ap": 0.4049131035736978,
+      "pixel_auroc": 0.989957100733909,
+      "image_auroc": 0.9296908967391304,
+      "fpr": 0.21347826086956523,
+      "recall": 0.890625,
+      "fp": 54,
+      "fn": 14,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "CropFusion_K",
+      "class_count": 4,
+      "pixel_ap": 0.48267329898573375,
+      "pixel_auroc": 0.9904763795990811,
+      "image_auroc": 0.9488688858695653,
+      "fpr": 0.29843167701863355,
+      "recall": 0.9453125,
+      "fp": 71,
+      "fn": 7,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "LoFusion_K",
+      "class_count": 4,
+      "pixel_ap": 0.4771275427061442,
+      "pixel_auroc": 0.9905675146065503,
+      "image_auroc": 0.9486616847826088,
+      "fpr": 0.24057453416149066,
+      "recall": 0.921875,
+      "fp": 53,
+      "fn": 10,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "ContextMixture",
+      "class_count": 4,
+      "pixel_ap": 0.0517190424245248,
+      "pixel_auroc": 0.7683493116752081,
+      "image_auroc": 0.39578416149068324,
+      "fpr": 0.07142857142857142,
+      "recall": 0.03125,
+      "fp": 26,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "UniformMixture",
+      "class_count": 4,
+      "pixel_ap": 0.05050253644652802,
+      "pixel_auroc": 0.7670614552388194,
+      "image_auroc": 0.37416052018633544,
+      "fpr": 0.09,
+      "recall": 0.0546875,
+      "fp": 36,
+      "fn": 121,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "HardContext",
+      "class_count": 4,
+      "pixel_ap": 0.0335910184676242,
+      "pixel_auroc": 0.7754569388640827,
+      "image_auroc": 0.4751640139751553,
+      "fpr": 0.07423913043478261,
+      "recall": 0.09375,
+      "fp": 23,
+      "fn": 116,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "DetailMin",
+      "class_count": 4,
+      "pixel_ap": 0.05253383944790186,
+      "pixel_auroc": 0.793587143353707,
+      "image_auroc": 0.45227532996894404,
+      "fpr": 0.01,
+      "recall": 0.03125,
+      "fp": 4,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "PrototypeMean",
+      "class_count": 4,
+      "pixel_ap": 0.02872484514756155,
+      "pixel_auroc": 0.731381532623789,
+      "image_auroc": 0.4325820069875776,
+      "fpr": 0.09979813664596274,
+      "recall": 0.09375,
+      "fp": 34,
+      "fn": 116,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "LeakyPrior",
+      "class_count": 4,
+      "pixel_ap": 0.05097955799868991,
+      "pixel_auroc": 0.7699877804715345,
+      "image_auroc": 0.39190799689440997,
+      "fpr": 0.06642857142857143,
+      "recall": 0.03125,
+      "fp": 24,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "LoDetail",
+      "class_count": 4,
+      "pixel_ap": 0.051982375468590386,
+      "pixel_auroc": 0.76812119827238,
+      "image_auroc": 0.46307550465838504,
+      "fpr": 0.09642857142857142,
+      "recall": 0.09375,
+      "fp": 36,
+      "fn": 116,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "ResidualOnly",
+      "class_count": 4,
+      "pixel_ap": 0.05223920724844964,
+      "pixel_auroc": 0.7704037098821667,
+      "image_auroc": 0.40120196040372674,
+      "fpr": 0.07392857142857143,
+      "recall": 0.03125,
+      "fp": 27,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    }
+  ],
+  "gates": {
+    "scientific_terms": {
+      "pixel_ap_over_best_simple_2pp": false,
+      "pixel_ap_over_crop_2pp": false,
+      "recall_not_below_official": false,
+      "fpr_at_most_official_plus_2pp": true
+    },
+    "scientific_pass": false,
+    "practical_terms": {
+      "nonincreasing_fp_each_dataset": {
+        "mvtec_ad": true,
+        "visa": true
+      },
+      "pooled_fn_strictly_lower": false
+    },
+    "practical_pass": false,
+    "scope": "Stage A development replay point estimates; not significance, robustness or unseen confirmation",
+    "stage_b_authorized": false,
+    "secondary_arm_can_replace_main": false
+  },
+  "pixel_method": "Exact common descending score sort, tie grouped, AP step integral and ROC trapezoid; all normal pixels included",
+  "top1_tie_membership": "lowest row-major flat indices among boundary ties; no GT used",
+  "calibration_tails": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "AD_official",
+      "q95": 0.17656009441072293,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 0.10856616497039795
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 0.11871627244082364
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 0.11953185363249345
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 0.1196758584542708
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 0.1202105012806979
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 0.12359564954584296
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 0.12432567910714583
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 0.12764679843729193
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 0.1284714314070615
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 0.12907672470266168
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 0.130552584474737
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 0.1342235424301841
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 0.13541059602390637
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 0.13572159138592807
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 0.14195397225293246
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 0.14339848540046
+        },
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 0.16404980691996487
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 0.16469456390901047
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.17601483789357272
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.18691996823657642
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.17601483789357272
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.18691996823657642
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "W_map_top1",
+      "q95": 0.1357283419009329,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 0.08619576390460054
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 0.08764754935240633
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 0.09025500059841444
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 0.0935293324420573
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 0.09444067109563771
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 0.09656716977998918
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 0.09691228428903001
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 0.0973116370962768
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 0.09853444726516655
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 0.09889185780406538
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 0.101897869277536
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 0.1019038724607185
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 0.10374690071578632
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 0.10576794586796977
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 0.1065294685363205
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 0.11328414406026655
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 0.11636875400856184
+        },
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 0.1274287759290667
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.13557200260070487
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.13869878860526502
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.13557200260070487
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.13869878860526502
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "CropFusion_K",
+      "q95": 0.12361274662948767,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 0.08884739179552675
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 0.08921776284055674
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 0.08958429100840949
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 0.0901597707872442
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 0.09032229868543871
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 0.09170804761631399
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 0.0918639357727464
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 0.09203201651034446
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 0.09300448138501533
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 0.09691126424207204
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 0.0985499590890664
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 0.09975480091106229
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 0.10120310465907943
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 0.10384067180734581
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 0.10819720855367337
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 0.11186358033557182
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 0.11231280940651116
+        },
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 0.11529881694118903
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.12334968815380457
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.12861085766746652
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.12334968815380457
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.12861085766746652
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoFusion_K",
+      "q95": 0.12853625137948402,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 0.08838009693746463
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 0.08864039836802107
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 0.08930417974573109
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 0.09211468661059591
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 0.09235874270777707
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 0.09279786242188992
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 0.09346492999907083
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 0.09456182061099704
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 0.09531739103261995
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 0.09695436644429085
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 0.09775684608471623
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 0.1022967511186639
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 0.10251578627273743
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 0.10594658093022213
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 0.10677802332202528
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 0.10690411187045004
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 0.11304287922266223
+        },
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 0.11621191855170422
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.12852515297162595
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.12874712112878714
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 0.12852515297162595
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 0.12874712112878714
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ContextMixture",
+      "q95": 9.225321137826556,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 7.343813734774898
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 7.435615605521351
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 8.192783987560928
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 8.23072266257512
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 8.267368574926877
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 8.278749546035158
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 8.432393076027708
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 8.538193898436383
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 8.566883177779888
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 8.57982725312809
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 8.701773979664914
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 8.75651994187889
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 8.78417689295809
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 8.818742376077061
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 8.872476588635088
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 9.074768202878092
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 9.119870640481397
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 9.150019098949992
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 9.21890616081941
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.34720570096234
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 9.21890616081941
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.34720570096234
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "UniformMixture",
+      "q95": 9.410506655020647,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 7.775452245360245
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 7.799562980553154
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 8.385587783682954
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 8.420045830994235
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 8.455423193131924
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 8.464061498432004
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 8.614946458687415
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 8.736873538554404
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 8.76493400634808
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 8.818479057953407
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 8.84929269149621
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 8.859715311078912
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 8.942812124478149
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 8.947540225430316
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 9.00696481757309
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 9.14317543330562
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 9.232831431691208
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 9.235591304373768
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 9.41034355097316
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.413605631922906
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 9.41034355097316
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.413605631922906
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "HardContext",
+      "q95": 10.54672120633788,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 8.977006548685338
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 9.201714469658134
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 9.21471034743236
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 9.46400669374842
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 9.499372928041872
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 9.530750923972226
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 9.53790246359643
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 9.742857692880206
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 9.749562560530352
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 9.787545093425862
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 9.824070827678835
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 9.838259178819667
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 9.840528939721075
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 10.050002628659588
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 10.145593215953676
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 10.211787251206847
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 10.240745482808451
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 10.296097484030348
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 10.53770106579517
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 10.718103876649364
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 10.53770106579517
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 10.718103876649364
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "DetailMin",
+      "q95": 9.271025448600858,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 6.573446464094577
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 7.396201146043289
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 7.405049452271311
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 7.463872517585095
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 7.503214818897487
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 7.795721706047271
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 7.88703476311061
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 7.9388628565326345
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 7.9470463226803245
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 7.952862901940758
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 8.111589221204058
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 8.21689092826589
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 8.262047117061751
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 8.598062368878661
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 8.682242398479351
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 8.792773957270738
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 9.011699089006001
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 9.191172333692105
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 9.268144903286482
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.32575580957402
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 9.268144903286482
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.32575580957402
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "PrototypeMean",
+      "q95": 8.087547138313376,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 5.562980979541136
+        },
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 5.74931237976224
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 6.529107158372468
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 6.6213197529470875
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 6.644140509332545
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 6.658407876146858
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 6.872798885361486
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 7.141346916317685
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 7.1783166692378995
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 7.330117222072194
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 7.352525354071285
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 7.498380334820773
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 7.505550942816917
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 7.645735741490713
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 7.746786978152155
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 7.88149432175891
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 7.8984624370507905
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 7.965008472599249
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 8.086545975177248
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 8.106569237899805
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 8.086545975177248
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 8.106569237899805
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LeakyPrior",
+      "q95": 9.234895619462606,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 7.338341292909629
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 7.450988176709669
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 8.160614624191572
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 8.244269816133366
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 8.251915890065034
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 8.273447907618664
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 8.427909739906623
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 8.550372112607462
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 8.568005054687397
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 8.601973908442911
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 8.666116330324577
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 8.754975807186664
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 8.803749683246112
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 8.82370121133337
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 8.868626922334704
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 9.08238533535253
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 9.144772896221793
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 9.187596226399945
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 9.227553038600051
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.374404655851139
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 9.227553038600051
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.374404655851139
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoDetail",
+      "q95": 9.718229515725639,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 7.6664553020817525
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 7.70628991288127
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 8.541271645306747
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 8.645767373806025
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 8.693216447920259
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 8.78610724420758
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 8.811430697854403
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 8.941923070930196
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 8.969778035310851
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 9.006914220985243
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 9.053612098418157
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 9.211901283432322
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 9.262507817189803
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 9.34638384894639
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 9.358210981973459
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 9.652172718388336
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 9.664304023790896
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 9.682206483785418
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 9.70514430896272
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.966848444221116
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 9.70514430896272
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 9.966848444221116
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ResidualOnly",
+      "q95": 8.77233560077969,
+      "complete_scores": [
+        {
+          "image": "candle/Data/Images/Normal/0022.JPG",
+          "score": 6.945505257363404
+        },
+        {
+          "image": "candle/Data/Images/Normal/0020.JPG",
+          "score": 7.058976387996249
+        },
+        {
+          "image": "candle/Data/Images/Normal/0021.JPG",
+          "score": 7.781942688131825
+        },
+        {
+          "image": "candle/Data/Images/Normal/0019.JPG",
+          "score": 7.804453989823535
+        },
+        {
+          "image": "candle/Data/Images/Normal/0004.JPG",
+          "score": 7.854131017398694
+        },
+        {
+          "image": "candle/Data/Images/Normal/0005.JPG",
+          "score": 7.89271503915059
+        },
+        {
+          "image": "candle/Data/Images/Normal/0015.JPG",
+          "score": 7.964614159685524
+        },
+        {
+          "image": "candle/Data/Images/Normal/0017.JPG",
+          "score": 8.12529818119749
+        },
+        {
+          "image": "candle/Data/Images/Normal/0018.JPG",
+          "score": 8.140052142078163
+        },
+        {
+          "image": "candle/Data/Images/Normal/0003.JPG",
+          "score": 8.158553875255855
+        },
+        {
+          "image": "candle/Data/Images/Normal/0014.JPG",
+          "score": 8.303156725545326
+        },
+        {
+          "image": "candle/Data/Images/Normal/0000.JPG",
+          "score": 8.352306891879806
+        },
+        {
+          "image": "candle/Data/Images/Normal/0012.JPG",
+          "score": 8.363585029869858
+        },
+        {
+          "image": "candle/Data/Images/Normal/0002.JPG",
+          "score": 8.391352815298017
+        },
+        {
+          "image": "candle/Data/Images/Normal/0008.JPG",
+          "score": 8.45417389916826
+        },
+        {
+          "image": "candle/Data/Images/Normal/0007.JPG",
+          "score": 8.658979471211714
+        },
+        {
+          "image": "candle/Data/Images/Normal/0010.JPG",
+          "score": 8.691958594366445
+        },
+        {
+          "image": "candle/Data/Images/Normal/0006.JPG",
+          "score": 8.72031145989254
+        },
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 8.762257718559898
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 8.963815362955755
+        }
+      ],
+      "top_two": [
+        {
+          "image": "candle/Data/Images/Normal/0001.JPG",
+          "score": 8.762257718559898
+        },
+        {
+          "image": "candle/Data/Images/Normal/0009.JPG",
+          "score": 8.963815362955755
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "AD_official",
+      "q95": 0.15289446367667273,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 0.10750310466839717
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 0.10841087653086735
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 0.10930655094293448
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 0.11057206988334656
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 0.11147135266890892
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 0.11502458728276767
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 0.11893609624642593
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 0.12135887145996094
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 0.12292052461550786
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 0.12292247322889474
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 0.12309398100926326
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 0.12740639998362616
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 0.13128439967448896
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 0.13605359425911537
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 0.13864983045137846
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 0.14368122128339914
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 0.14413974376825187
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 0.1488020374224736
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 0.1524645984172821
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.16106190360509431
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 0.1524645984172821
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.16106190360509431
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "W_map_top1",
+      "q95": 0.11115937224983853,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 0.08057080217011515
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 0.08091520977426661
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 0.08281283047087634
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 0.08306661681052072
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 0.08398294505548581
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 0.08719426772300388
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 0.08757472062952348
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 0.08886881241425701
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 0.0904468775477342
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 0.09468078861676624
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 0.09519425166064178
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 0.09586067570505119
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 0.09731417288136397
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 0.09760041917071441
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 0.10108425263635398
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 0.10563355497227249
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 0.10569061710033574
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 0.10824677398097828
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 0.11043715529100032
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.1248814944677644
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 0.11043715529100032
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.1248814944677644
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "CropFusion_K",
+      "q95": 0.09974384424118925,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 0.07448496365442679
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 0.07560930045777671
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 0.07688629018502105
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 0.07706221415589108
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 0.07786339730650962
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 0.07787735471871099
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 0.07830021921641837
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 0.08175487704069591
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 0.08276508379986866
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 0.08378175181644627
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 0.08516567378973348
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 0.08713477073181422
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 0.08995266949334177
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 0.09002031405207203
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 0.09044139986333895
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 0.09125210717101133
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 0.09245092775803765
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 0.09675848959376011
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 0.09935070118709961
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.10721356226889214
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 0.09935070118709961
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.10721356226889214
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoFusion_K",
+      "q95": 0.10417135235438517,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 0.07351242454662034
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 0.07357515636107456
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 0.07708840008186232
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 0.07762588089150815
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 0.0784793934405143
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 0.07897572591849637
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 0.08076757944307379
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 0.08260336467827781
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 0.08354723023174444
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 0.08355532815855042
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 0.08513234435374309
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 0.08513414729461118
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 0.08994174375235044
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 0.09037664914235748
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 0.09070932800723906
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 0.09251674430566773
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 0.09310918128265669
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 0.09505364095513456
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 0.10410128410327488
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.10550264912548056
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 0.10410128410327488
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 0.10550264912548056
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ContextMixture",
+      "q95": 3.9430695475753303,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 3.3503844928637525
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 3.539780855637246
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 3.5414272371678113
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 3.5759774220167646
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 3.601191959791547
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 3.654466525141178
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 3.6960490980054987
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 3.713042908735838
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 3.7231609630936826
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 3.7299303244667197
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 3.735731034352002
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 3.7624366075875253
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 3.789043295866339
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 3.8296153873950036
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 3.8434058570296155
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 3.851623341499528
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 3.873455725176855
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 3.9199486895942686
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.9398865435841532
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 4.003546623407693
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.9398865435841532
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 4.003546623407693
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "UniformMixture",
+      "q95": 3.473570472882534,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 3.1759256818329957
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 3.2123199809511784
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 3.24226120279568
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 3.2489484097770682
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 3.288021439446314
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 3.3086470373807937
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 3.3154718766296503
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 3.3220440767025625
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 3.3237526528238104
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 3.3465568172340663
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 3.35303367294055
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 3.3641477162162547
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 3.383838853344874
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 3.3977814550333645
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 3.4111039914367955
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 3.448497670633584
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 3.4629206805808592
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 3.465386097727706
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 3.473024950056525
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.4839354065766996
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 3.473024950056525
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.4839354065766996
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "HardContext",
+      "q95": 5.54720899515846,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 3.7929334099169223
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 3.903173528645775
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 4.0302587046202385
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 4.401171263470491
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 4.604002050136407
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 4.660660168479401
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 4.784060980896169
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 4.852877398043633
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 4.889756598923736
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 4.948862823928669
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 5.045695249711814
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 5.067926887048734
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 5.175853440023292
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 5.382775511141893
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 5.403944580554741
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 5.412386286205422
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 5.486600592096442
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 5.535001970554483
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 5.538492328032754
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 5.712825670546888
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 5.538492328032754
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 5.712825670546888
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "DetailMin",
+      "q95": 4.47767601342939,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 3.655218177133343
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 3.7743634273598556
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 3.872377928637009
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 3.9188027926829516
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 3.940172598510366
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 3.952643057791156
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 3.9538305329590835
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 3.9566713924442682
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 4.021508703067927
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 4.037927126857722
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 4.069690611561369
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 4.073179565639359
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 4.135214689758929
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 4.147479126774887
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 4.174431053182931
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 4.230390166278034
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 4.361402574935374
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 4.409225684430997
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 4.465083359269976
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 4.71693644245824
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 4.465083359269976
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 4.71693644245824
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "PrototypeMean",
+      "q95": 2.9778746896174195,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 2.1762165631494335
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 2.2366119179465
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 2.2832810519409716
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 2.305223726520777
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 2.3270630581191756
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 2.418643733457753
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 2.468098256375305
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 2.472061677777814
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 2.4901190747307833
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 2.5480112374172945
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 2.6004995300648694
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 2.651519532428234
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 2.6527098759188292
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 2.727199860006993
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 2.743298118274857
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 2.794715517171675
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 2.835253495276823
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 2.938836026051225
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 2.97664831634255
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.0011757818399394
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 2.97664831634255
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.0011757818399394
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LeakyPrior",
+      "q95": 3.9379145644271176,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 3.3706515963331274
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 3.5320580388879694
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 3.534792694823737
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 3.56877417447786
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 3.6003220974393675
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 3.6335222338517728
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 3.671130487396203
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 3.6770791088948327
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 3.7079416223635855
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 3.7237130996276537
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 3.725886286811187
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 3.782156834898583
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 3.788986098955878
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 3.811139812518315
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 3.8384971554590175
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 3.8469863682453997
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 3.8939282870980545
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 3.930741938502852
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 3.9363429221100827
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.9677757684507813
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 3.9363429221100827
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.9677757684507813
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoDetail",
+      "q95": 3.997333265127022,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 3.2695572798214356
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 3.350305991337561
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 3.4241297590339714
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 3.463376925004232
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 3.4652251452960465
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 3.513672642844399
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 3.5503062292781395
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 3.6367316110211774
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 3.6450607917703555
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 3.659142320672834
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 3.682022330897541
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 3.688935219934839
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 3.7067095885944723
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 3.738793830747871
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 3.7881662602418595
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 3.8936406428616954
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 3.910746848643504
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 3.930370700843165
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 3.996493494883687
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 4.013288899750386
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 3.996493494883687
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 4.013288899750386
+        }
+      ]
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ResidualOnly",
+      "q95": 3.927113315696581,
+      "complete_scores": [
+        {
+          "image": "pcb1/Data/Images/Normal/0010.JPG",
+          "score": 3.3238520421646967
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0022.JPG",
+          "score": 3.5078316838672725
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0004.JPG",
+          "score": 3.510967097316903
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0003.JPG",
+          "score": 3.5365572263518668
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0018.JPG",
+          "score": 3.569240056600742
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0000.JPG",
+          "score": 3.635157968488505
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0009.JPG",
+          "score": 3.6724643689528143
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0021.JPG",
+          "score": 3.67707971767538
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0005.JPG",
+          "score": 3.699188335808295
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0017.JPG",
+          "score": 3.700688955349245
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0020.JPG",
+          "score": 3.7209475153397595
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0015.JPG",
+          "score": 3.746728415582158
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0019.JPG",
+          "score": 3.7564054697663214
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0012.JPG",
+          "score": 3.8102161125002003
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0002.JPG",
+          "score": 3.82911039099853
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0008.JPG",
+          "score": 3.8342388972338473
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0006.JPG",
+          "score": 3.846615652473975
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0007.JPG",
+          "score": 3.9051348076190195
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.9239425817372773
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 3.987357260923357
+        }
+      ],
+      "top_two": [
+        {
+          "image": "pcb1/Data/Images/Normal/0014.JPG",
+          "score": 3.9239425817372773
+        },
+        {
+          "image": "pcb1/Data/Images/Normal/0001.JPG",
+          "score": 3.987357260923357
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "AD_official",
+      "q95": 0.19557251125574118,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 0.1024734377861023
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 0.10762146711349488
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 0.1098078578710556
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 0.11561740636825561
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 0.1168127030134201
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 0.1194763332605362
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 0.1302766054868698
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 0.13266831934452056
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 0.13357190489768983
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 0.1340784728527069
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 0.13451898694038392
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 0.1387606829404831
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 0.14262108206748964
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 0.15290084183216096
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 0.1533038169145584
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 0.1612062394618988
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 0.16852155923843384
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 0.1719674736261368
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.19132781028747559
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.27622182965278624
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.19132781028747559
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.27622182965278624
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "W_map_top1",
+      "q95": 0.1747069077183559,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 0.07769984113188211
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 0.08016039537895503
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 0.08359038880855171
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 0.08678931555163935
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 0.08956000446958519
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 0.09319649823441989
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 0.09752304274613785
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 0.10160724010610017
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 0.10183733803887225
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 0.10282005578954377
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 0.10506948956090598
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 0.11526404120835655
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 0.11973312499717956
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 0.12294537618539364
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 0.12305715935581583
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 0.12422702474549724
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 0.1285175885329902
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 0.14766301441800167
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.17163551402164462
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.23306338795586945
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.17163551402164462
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.23306338795586945
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "CropFusion_K",
+      "q95": 0.1524708724490761,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 0.07501531479473984
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 0.07993435483336434
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 0.0821872593913471
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 0.08544738759349453
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 0.08627156687888232
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 0.09307093774366682
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 0.09310853312869474
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 0.09467251492715698
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 0.10262060186140581
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 0.10436344436121779
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 0.10542723393038674
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 0.1129378961735335
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 0.1166748058318942
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 0.11799158392992834
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 0.12057295240497638
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 0.12845951275855408
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 0.13466764930244016
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 0.14251524267051163
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.14984097622781034
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.2024389006531247
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.14984097622781034
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.2024389006531247
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoFusion_K",
+      "q95": 0.15236879520640825,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 0.0739128052915672
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 0.08028112673640199
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 0.08050708663190273
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 0.08181425475638293
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 0.0861832773348471
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 0.0908305288163795
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 0.0917672644588201
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 0.09679386279216248
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 0.10058230603260092
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 0.10180480922883312
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 0.10200048610298486
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 0.11323270389596178
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 0.11415252617914698
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 0.11619517648591154
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 0.11831968917597079
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 0.12596134761678063
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 0.1334338374249877
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 0.13726603444888497
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.14935892992461203
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.2095562355605356
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 0.14935892992461203
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 0.2095562355605356
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ContextMixture",
+      "q95": 22.368643785220044,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 6.80217722534767
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 6.861515695716225
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 6.881037137612318
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 7.259514983388642
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 7.93837803318067
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 8.620113232226265
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 8.655898940026818
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 9.043013683661998
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 9.41837330990014
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 9.538663817349011
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 10.055394378211538
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 10.821147762616294
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 11.580312417928766
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 12.592879274542735
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 14.620675017127144
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 14.973468377014633
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 15.818894141749436
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 20.30009013918253
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 22.24159678108167
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 24.782536863849078
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 22.24159678108167
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 24.782536863849078
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "UniformMixture",
+      "q95": 25.237040823235887,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 8.267126141250118
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 8.477807120366737
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 8.519823745817641
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 8.72884699142127
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 9.566918254021974
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 9.96705637475616
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 10.07870247442022
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 10.38138472640741
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 10.965714914412262
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 11.127613269855091
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 11.617875926303773
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 12.040507772995223
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 13.524953996764397
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 14.15592886441079
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 15.784110611965236
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 16.230333677338333
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 16.409089422018326
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 22.771308966045332
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 25.133541885500257
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 27.203520640212844
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 25.133541885500257
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 27.203520640212844
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "HardContext",
+      "q95": 18.880432347676205,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 7.309913958898008
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 8.181690915101074
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 10.378264555414834
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 11.491048240872118
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 11.775466214634815
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 12.241578371656251
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 12.355228395763055
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 12.499649665225286
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 13.253424894892346
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 13.516427577678158
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 13.645515484377485
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 13.767927625760919
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 14.599206197501445
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 15.370046152711488
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 16.683496622814264
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 16.80017431520599
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 18.128504586409907
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 18.650495611450797
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 18.814303245508135
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 20.136885288869525
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 18.814303245508135
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 20.136885288869525
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "DetailMin",
+      "q95": 17.23270301462055,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 3.886494486220981
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 4.210461316674803
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 5.0777715981742295
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 6.521654541377224
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 7.455215990339045
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 7.469333262346918
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 8.368546667485798
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 8.50728955493432
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 8.55736493579162
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 8.654446824611375
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 8.773623490342711
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 8.806877200176467
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 9.822154449110911
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 10.188755034196662
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 10.266246899655439
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 10.502306133162358
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 14.474264515270374
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 16.70360033798039
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 17.081840511133436
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 20.09909058087568
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 17.081840511133436
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 20.09909058087568
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "PrototypeMean",
+      "q95": 26.72399962192064,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 16.15687468093626
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 16.38248837968576
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 16.94409402005345
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 17.289564269099742
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 17.737607125623086
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 17.82191974619611
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 18.408644549557508
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 18.730977035943457
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 18.89308020082351
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 18.91049929153876
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 19.027499934085302
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 19.039341404723665
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 19.083106128492613
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 19.19630166404931
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 19.49748633739839
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 20.959345702134776
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 21.26044769790921
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 21.74734681614742
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 26.70544934850953
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 27.07645481673173
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 26.70544934850953
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 27.07645481673173
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LeakyPrior",
+      "q95": 22.588244052105583,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 6.994877396460244
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 7.004875312033601
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 7.099656569615633
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 7.464418876820393
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 8.141962944039493
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 8.617152526205418
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 8.812546149234946
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 9.013493662210827
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 9.638930730101022
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 9.746518548454373
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 10.2478687421877
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 10.949170908918013
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 11.663879336034952
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 12.547989530413645
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 14.806692074974698
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 15.005420268373395
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 15.710980307954474
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 20.281118618130847
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 22.465972135083287
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 24.911410475529177
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 22.465972135083287
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 24.911410475529177
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoDetail",
+      "q95": 25.19540689114466,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 7.594673841322999
+        },
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 7.652252502725058
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 7.800426936993332
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 7.877534495655272
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 8.94698774913787
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 9.599316970166276
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 9.813038239082246
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 10.183387323920186
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 10.552935622183487
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 10.747791382879496
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 11.23841468706125
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 11.890939302304949
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 12.924312216925834
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 13.942598000505704
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 16.397791440292284
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 16.560675863637204
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 17.726137302068224
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 22.928003745479923
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 25.049920476241812
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 27.959648774298735
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 25.049920476241812
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 27.959648774298735
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ResidualOnly",
+      "q95": 21.66827126288031,
+      "complete_scores": [
+        {
+          "image": "capsule/train/good/007.png",
+          "score": 6.2286874025656065
+        },
+        {
+          "image": "capsule/train/good/011.png",
+          "score": 6.2652951830408075
+        },
+        {
+          "image": "capsule/train/good/003.png",
+          "score": 6.364629314582145
+        },
+        {
+          "image": "capsule/train/good/009.png",
+          "score": 6.640917284717668
+        },
+        {
+          "image": "capsule/train/good/004.png",
+          "score": 7.470416595104958
+        },
+        {
+          "image": "capsule/train/good/008.png",
+          "score": 8.037523748295667
+        },
+        {
+          "image": "capsule/train/good/005.png",
+          "score": 8.132969418243958
+        },
+        {
+          "image": "capsule/train/good/010.png",
+          "score": 8.379172278735991
+        },
+        {
+          "image": "capsule/train/good/000.png",
+          "score": 8.884650656297833
+        },
+        {
+          "image": "capsule/train/good/013.png",
+          "score": 9.06285952945624
+        },
+        {
+          "image": "capsule/train/good/001.png",
+          "score": 9.533474311192027
+        },
+        {
+          "image": "capsule/train/good/012.png",
+          "score": 10.305543624232259
+        },
+        {
+          "image": "capsule/train/good/018.png",
+          "score": 10.897114358583243
+        },
+        {
+          "image": "capsule/train/good/017.png",
+          "score": 11.752429617080168
+        },
+        {
+          "image": "capsule/train/good/006.png",
+          "score": 14.201471156855586
+        },
+        {
+          "image": "capsule/train/good/019.png",
+          "score": 14.331134459488437
+        },
+        {
+          "image": "capsule/train/good/014.png",
+          "score": 15.140427458046679
+        },
+        {
+          "image": "capsule/train/good/002.png",
+          "score": 19.71665561901564
+        },
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 21.5421591261075
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 24.064401861563702
+        }
+      ],
+      "top_two": [
+        {
+          "image": "capsule/train/good/015.png",
+          "score": 21.5421591261075
+        },
+        {
+          "image": "capsule/train/good/016.png",
+          "score": 24.064401861563702
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "AD_official",
+      "q95": 0.09501748889684679,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 0.06771421432495117
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 0.06947674453258515
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 0.07061332166194915
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 0.07649424374103546
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 0.07756758034229279
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 0.07853593528270722
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 0.07881788313388824
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 0.07999939322471619
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 0.08181328773498535
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 0.08213071227073669
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 0.08249658942222596
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 0.08504210114479065
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 0.08861097395420074
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 0.09006023108959198
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 0.09048322439193726
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 0.09097058176994324
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 0.09236653447151184
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 0.09378149211406708
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.09427852928638458
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 0.10905772149562835
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.09427852928638458
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 0.10905772149562835
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "W_map_top1",
+      "q95": 0.08550491836901676,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 0.055372786135110076
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 0.056501497361124656
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 0.056584745831394966
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 0.06041704382474842
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 0.06362163867834361
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 0.06527719945197652
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 0.06543331136007853
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 0.06579820236285905
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 0.0659577071839377
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 0.06607459767268091
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 0.06642404272267698
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 0.06708184157523567
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 0.07191245508796745
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 0.07222482731744775
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 0.07268597992677801
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 0.07661065662042905
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 0.07683674245518486
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 0.0783124052012405
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.08544720578598494
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 0.08660145744662122
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.08544720578598494
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 0.08660145744662122
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "CropFusion_K",
+      "q95": 0.06399135490720484,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 0.047149511126484606
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 0.047457443516415725
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 0.04757709507329585
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 0.049574571059046356
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 0.05001241772376526
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 0.051496621128491835
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 0.0515485665764915
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 0.05267072307923606
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 0.052886921266918636
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 0.05364542148663799
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 0.055766028286713634
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 0.05645612322321015
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 0.05693496727983749
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 0.057432875257814854
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 0.05819338276348412
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 0.05848917696780169
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 0.06079427997278927
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 0.06232914969515465
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.06390283453464413
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 0.06567324198585839
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.06390283453464413
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 0.06567324198585839
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoFusion_K",
+      "q95": 0.06257765577167772,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 0.04517570807204136
+        },
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 0.04526447509666487
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 0.046250871205934865
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 0.048652278022674696
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 0.04960630876349515
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 0.050100739593766014
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 0.05015149128394291
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 0.051985515223922314
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 0.052207460550686785
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 0.05221600181771484
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 0.05351664476117725
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 0.05407163124233868
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 0.05410721895797675
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 0.05744549255367008
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 0.05896945688718932
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 0.05968073191665674
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 0.0602302602404077
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 0.060851334711265435
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.06246256572248153
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 0.06476436670640524
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 0.06246256572248153
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 0.06476436670640524
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ContextMixture",
+      "q95": 2.0965495446982154,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 1.495323718118968
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 1.5097599091336746
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 1.5312279954403456
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 1.5361332244907053
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.5507243589520356
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 1.5519099931530458
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 1.5573290764080983
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 1.5647295409119282
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 1.566209919098384
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 1.5699745689303115
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 1.570359759857493
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.6009805264003005
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 1.6050515145515891
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 1.6194034253661138
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 1.6631685816942234
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 1.7366648242774365
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 1.8067801378168755
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 1.8130713118438135
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.0937772660539498
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.1492228389392585
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.0937772660539498
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.1492228389392585
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "UniformMixture",
+      "q95": 2.064633712312312,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 1.4809823515300673
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 1.4930789091318104
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 1.493907401454536
+        },
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 1.5034112229393066
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.5147577535753474
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 1.5182716659991287
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 1.5232881369719888
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 1.534225178905455
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 1.5415923940698903
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 1.5420119249577542
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 1.5421374933163352
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.5643340776642742
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 1.5733913158669064
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 1.573627253052365
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 1.6235568153569402
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 1.6813694935073955
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 1.7587052871050468
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 1.8421646079114535
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.063088200480793
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.093998437111175
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.063088200480793
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.093998437111175
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "HardContext",
+      "q95": 2.7540603815214184,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.9632896949622158
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.9805615807189758
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 2.021472991010159
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 2.023512886111218
+        },
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 2.0353686351357894
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 2.07886274458031
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 2.0951254966741315
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 2.1196093127988216
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 2.127612766014207
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 2.137568046894529
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 2.1441208598634827
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 2.146374349508501
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 2.1543737967257104
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 2.1611290357546222
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 2.1947627797724376
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 2.196933217267819
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 2.2580925148563047
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 2.5298502667192304
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.751696319215378
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.7989775653361835
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.751696319215378
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.7989775653361835
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "DetailMin",
+      "q95": 2.381925094938738,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 1.5450408854738265
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 1.7118184494469244
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 1.7356594320308594
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 1.7544517588538688
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 1.76115987066247
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 1.7753254761471593
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 1.7962487709590567
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 1.8270368408730662
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 1.8362670699982528
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 1.8387876980908817
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 1.8674433715368228
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.8737480191959803
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 1.877805483356846
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.8856977603146905
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 1.8898557786524588
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 1.9334658326956253
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 2.0302350728376832
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 2.190260270788756
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.377207779968519
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.471554079372898
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.377207779968519
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.471554079372898
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "PrototypeMean",
+      "q95": 1.6203042129575218,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 1.0274770741500094
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 1.0350186430255823
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 1.0452150267110791
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 1.0567179569287561
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.0759652012562735
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 1.0839843516070302
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 1.0844317993106432
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 1.0867487259960398
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 1.0869986763488484
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 1.0960675404118319
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 1.1029293933896898
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 1.1276610308415687
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.1281520977575423
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 1.1356654605101444
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 1.18480682538623
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 1.2528347948698126
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 1.3234587884942979
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 1.3531192157915493
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 1.6175962576660827
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 1.6717553634948623
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 1.6175962576660827
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 1.6717553634948623
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LeakyPrior",
+      "q95": 2.097427390842869,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 1.4980784769002953
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 1.510691913566127
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 1.5333303707371362
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 1.5375126330081457
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.5518787770068103
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 1.5535907530502582
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 1.5553191037502663
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 1.565286565501407
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 1.5679505526365691
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 1.570820345820705
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 1.571536298893357
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.6009036206962919
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 1.6053199572619687
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 1.6196893507192205
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 1.6635522517565835
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 1.7369574281213376
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 1.809233257605561
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 1.8134600696328513
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.0946459700650992
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.1502743856204938
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.0946459700650992
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.1502743856204938
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoDetail",
+      "q95": 2.146841266942094,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 1.5552895506058548
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 1.5727677751093752
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 1.5929940172911983
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 1.5968657743114074
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 1.6019461681299323
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 1.6187094534086703
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 1.6197656517029049
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.628803082348825
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 1.6316614296574645
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 1.635454646438786
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 1.6392349813149616
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 1.6674944902137483
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.6823636432689772
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 1.68673228718099
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 1.7302159460171498
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 1.7889836960392946
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 1.8484023876437121
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 1.858100601221603
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.1426726517720565
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.2260449551728088
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.1426726517720565
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.2260449551728088
+        }
+      ]
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ResidualOnly",
+      "q95": 2.0934120638139957,
+      "complete_scores": [
+        {
+          "image": "carpet/train/good/019.png",
+          "score": 1.488320014951824
+        },
+        {
+          "image": "carpet/train/good/018.png",
+          "score": 1.5050574859398043
+        },
+        {
+          "image": "carpet/train/good/014.png",
+          "score": 1.5269181198104935
+        },
+        {
+          "image": "carpet/train/good/015.png",
+          "score": 1.5319473713426899
+        },
+        {
+          "image": "carpet/train/good/006.png",
+          "score": 1.54688845428298
+        },
+        {
+          "image": "carpet/train/good/011.png",
+          "score": 1.547498545150196
+        },
+        {
+          "image": "carpet/train/good/013.png",
+          "score": 1.5514008479987262
+        },
+        {
+          "image": "carpet/train/good/010.png",
+          "score": 1.5586704231450552
+        },
+        {
+          "image": "carpet/train/good/009.png",
+          "score": 1.5622295687525847
+        },
+        {
+          "image": "carpet/train/good/004.png",
+          "score": 1.5655230356143488
+        },
+        {
+          "image": "carpet/train/good/008.png",
+          "score": 1.5660814014446436
+        },
+        {
+          "image": "carpet/train/good/016.png",
+          "score": 1.5973786457120893
+        },
+        {
+          "image": "carpet/train/good/005.png",
+          "score": 1.601208676463924
+        },
+        {
+          "image": "carpet/train/good/003.png",
+          "score": 1.6157046717760217
+        },
+        {
+          "image": "carpet/train/good/002.png",
+          "score": 1.6589549517874949
+        },
+        {
+          "image": "carpet/train/good/007.png",
+          "score": 1.7338055037502438
+        },
+        {
+          "image": "carpet/train/good/000.png",
+          "score": 1.8027800694608382
+        },
+        {
+          "image": "carpet/train/good/017.png",
+          "score": 1.8070651965311788
+        },
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.090637043854114
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.146137443051747
+        }
+      ],
+      "top_two": [
+        {
+          "image": "carpet/train/good/001.png",
+          "score": 2.090637043854114
+        },
+        {
+          "image": "carpet/train/good/012.png",
+          "score": 2.146137443051747
+        }
+      ]
+    }
+  ],
+  "decision_margins": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "AD_official",
+      "min_abs_margin": 0.00022726031866943108,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.0011474597318261448,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 0.00010759714446446911,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 8.040877984513695e-05,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.046786496460502036,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "UniformMixture",
+      "min_abs_margin": 0.096938397871007,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "HardContext",
+      "min_abs_margin": 0.11745119547632044,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.3834201067644969,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.153928972354616,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 0.06742676431620431,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.16003561613865358,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.0059382559100935595,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "AD_official",
+      "min_abs_margin": 0.00017881049559664852,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.00022941883549314201,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 7.344187445676442e-06,
+      "absolute_2e_5_critical_rows": [
+        {
+          "image": "pcb1/Data/Images/Normal/0363.JPG",
+          "label": 0,
+          "margin": -7.344187445676442e-06
+        }
+      ],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 0.00011831141969359527,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.0036783912076066017,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "UniformMixture",
+      "min_abs_margin": 0.0014037546302287929,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "HardContext",
+      "min_abs_margin": 0.0015044810460542735,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.004405165744344686,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.0033459807473605885,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 7.323722381746833e-05,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.001481213324354247,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.005725532850684445,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "AD_official",
+      "min_abs_margin": 0.0013360610604285506,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.000684394574744368,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 0.0023332647740848256,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 2.3479099668655135e-06,
+      "absolute_2e_5_critical_rows": [
+        {
+          "image": "capsule/test/good/014.png",
+          "label": 0,
+          "margin": 2.3479099668655135e-06
+        }
+      ],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.244485730958786,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "UniformMixture",
+      "min_abs_margin": 1.2675470674812281,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "HardContext",
+      "min_abs_margin": 0.0739172967321231,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.18810657082174842,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.37754826789051066,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 0.5064188925758195,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.20853154223015125,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.21961156714766972,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "AD_official",
+      "min_abs_margin": 0.0005212000012397994,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "W_map_top1",
+      "min_abs_margin": 0.0006166602652593195,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "CropFusion_K",
+      "min_abs_margin": 0.0007444096499068797,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoFusion_K",
+      "min_abs_margin": 5.275548969199684e-05,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ContextMixture",
+      "min_abs_margin": 0.0032908218338798534,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "UniformMixture",
+      "min_abs_margin": 0.03202847796658137,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "HardContext",
+      "min_abs_margin": 0.2544158885131389,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "DetailMin",
+      "min_abs_margin": 0.12684152246600622,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "PrototypeMean",
+      "min_abs_margin": 0.00859338320919445,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LeakyPrior",
+      "min_abs_margin": 0.0023978442394745336,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "LoDetail",
+      "min_abs_margin": 0.011342256282046215,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "ResidualOnly",
+      "min_abs_margin": 0.0014092792524551534,
+      "absolute_2e_5_critical_rows": [],
+      "note": "Diagnostic only; no threshold adjustment"
+    }
+  ],
+  "no_test_tuning": true,
+  "historically_exposed": true,
+  "stage_b": "NOT_AUTHORIZED_NOT_RUN",
+  "omitted": "AUPRO, robustness, full benchmark, isolated efficiency"
+}

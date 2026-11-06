@@ -36,7 +36,7 @@ def main():
     maps = {ev.record_key(r): r for r in ev.read(out/'maps.json')}
     rows = {(r['dataset'], r['class_name'], r['image'], r['arm']): r for r in ev.read(out/'image_evaluation.json')}
     changes = ev.read(out/'paired_changes.json')
-    chosen = sorted({ev.record_key(r) for r in changes if r['comparator'] in ['AD_official', 'CropFusion_K', 'LoFusion_K']})
+    chosen = sorted({ev.record_key(r) for r in changes if r['comparator'] in ['AD_official', 'CropFusion_K', 'LoFusion_K'] or r['event'] == 'rescued'})
     assets = {(s['dataset'], s['class_name'], im): s['expected_assets'][im] for s in contract['scope'] for im in s['test']}
     folder = out/'visuals'
     folder.mkdir(exist_ok=False)
@@ -79,7 +79,7 @@ def main():
         panels.append((focus, f'M peak RGB ({x},{y})'))
         base_y = 28+(number % 4)*244
         draw = ImageDraw.Draw(page)
-        changed = [z for z in changes if ev.record_key(z) == key and z['comparator'] in ['AD_official', 'CropFusion_K', 'LoFusion_K']]
+        changed = [z for z in changes if ev.record_key(z) == key and (z['comparator'] in ['AD_official', 'CropFusion_K', 'LoFusion_K'] or z['event'] == 'rescued')]
         header = f'{ds}/{cl}/{Path(image).name} label={asset["label"]} '+', '.join(z['event']+' vs '+z['comparator'] for z in changed)
         draw.text((5, base_y), header, fill='black', font=font)
         for col, (pic, label) in enumerate(panels):
@@ -94,7 +94,7 @@ def main():
         entries.append(dict(dataset=ds, class_name=cl, image=image, label=asset['label'],
                             events=[{'event': z['event'], 'comparator': z['comparator']} for z in changed],
                             page=f'page_{number//4:03d}.jpg', row=number % 4, main_peak_xy=[int(x),int(y)],
-                            main_focus_box=[x0,y0,x1,y1], manual_background_label='NOT_REVIEWED'))
+                            main_focus_box=[int(v) for v in (x0,y0,x1,y1)], manual_background_label='NOT_REVIEWED'))
         if number % 4 == 3 or number == len(chosen)-1:
             path = folder/f'page_{number//4:03d}.jpg'
             page.save(path, quality=92)
