@@ -1,0 +1,174 @@
+{
+  "version": "context-mixture-architecture-v1",
+  "status": "SPECIFICATION_FROZEN_NOT_IMPLEMENTED_NOT_RUN",
+  "execution_permitted": false,
+  "entrypoint": "README.md",
+  "authorization": "Finalize architecture and protocol only; user explicitly no experiments.",
+  "parent_commit": "18e20b6f463f5d8bb163f877db1c8d16f3296d0f",
+  "selection_manifest_sha256": "9ce3c5ffa178cb5aff48d1f3fbc94f5ef91e41a0dc0cb9f0ef2cfd89b873ad2e",
+  "provenance": {
+    "official_source_commit": "b9d1c2648e3a5247437d4d953d907a8f3d994457",
+    "official_source_files_sha256": {
+      "run_anomalydino.py": "315384476f12ec8fa1889f3643a78f9f3feaca1992431dcde5f94e65af6c73f3",
+      "src/detection.py": "760fcc7cf0a272f25a9cb9ce34a7f68cb351d1578fa9af2790f450e3574ac3cd",
+      "src/backbones.py": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540",
+      "src/utils.py": "8762ee1e6333f07720766381c064e0235440001e9b1889bd8d399984948b729b",
+      "src/post_eval.py": "5ded024a6178a01815e4b37dfd812968fc605e0813546cfd00c41a63c840f7dd"
+    },
+    "dinov2_source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "weight_expected_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "normal_budget": {
+    "K": 4,
+    "seed": 0,
+    "calibration": 20,
+    "extra_fit": 0,
+    "external_textures": 0,
+    "auxiliary_categories": 0,
+    "gradient_updates": 0,
+    "synthetic_training": 0,
+    "fitted_scalars_per_category": 2
+  },
+  "architecture": {
+    "whole_short_edge": 448,
+    "fine_resize_factor": 2,
+    "fine_block_stride": 4,
+    "raw_dimensions": 48,
+    "stem_dimensions": 384,
+    "stem_kernel": 14,
+    "stem_padding": 5,
+    "stem_padding_mode": "reflect",
+    "stem_weights": "SamefrozenDINO patch_embed.proj weight ANDbias; stride4 afterfixedDINOmean/std; no norm/attention",
+    "regions_per_axis": 4,
+    "region_boundary": "floor(i*F/4),i0..4",
+    "context_guard_whole_pixels": 14,
+    "premask_original_extra_pixels": 2,
+    "context_mask_fill": "DINOmeanRGB, originalpremask pluspostresizeoverwrite",
+    "context_feature": "Separate frozenDINO maskedRGB finalCLS,L2normalized",
+    "reference_angles": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "reference_fine_sampling": "Samecategory identicaloriginalsize/rotationcanvas/wholeandfinegrids required; direct samefinecellindex read. Noactualgrid_sample. OtherwiseSTOPbeforetest/cacheexpansion.",
+    "mode_hypotheses": 32,
+    "loo_hypotheses": 24,
+    "context_temperature": 0.05,
+    "per_pixel_source_routing": false,
+    "regional_detail_posterior_allowed": true,
+    "reference_context_regions": "Sameindex region andhole on identicalnativegrid; mustcoverall raw48/stem14 RGBsupport of scoredreferencecells. Differentgeometryunsupported."
+  },
+  "scales": {
+    "source_exclusion": "LOOunrotatedriquery excludesri andall8rotations",
+    "mode_choice": "argmincontextcosine,tie(sourcepath,angle)",
+    "variance": "max(floor_std^2, median_source_region(mean_keptfinecells MSE_dimension))",
+    "floor_std": {
+      "raw": 0.00392156862745098,
+      "stem": 1e-06
+    },
+    "sharing": "2variances/category, notperpatch",
+    "fit_keep": "officialriwholekeep;skipemptyregionsonlyforscalefit",
+    "calibration_not_used": true
+  },
+  "equations": {
+    "logpi": "-cosdist/.05-logsumexp(-cosdist/.05)",
+    "e_jp": ".5*(MSE48_raw/v_raw+MSE384_stem/v_stem)",
+    "E_bj": "mean_allfinecells_in_region(e_jp)",
+    "logw": "logpi-E-logsumexp(logpi-E)",
+    "K_b": "sum_j w*(logw-logpi)",
+    "F_b": "-logsumexp(logpi-E)",
+    "R_p": "sum_j w_bj*e_jp",
+    "C_p": "K_b",
+    "M_p": "R_p+C_p",
+    "identity": "mean_region(M)=F, error<=1e-8*(1+abs(F)); also recordabsoluteerror",
+    "interpretation": "RegionalGibbs/compositeenergy, NOT rawpixelindependentlikelihood ordefectprobability;detailposteriorisexplicitpriorpenalizedsoftmin",
+    "stable_implementation": "emin=min(E);L=logsumexp(logpi-(E-emin));logw=logpi-(E-emin)-L;F=emin-L;allFP64",
+    "kl_negative_roundoff": "cliponlyif -1e-10<=K<0,otherwiseSTOP"
+  },
+  "output": {
+    "map": "bilineartooriginal;nearestofficialwholekeep;Gaussiansigma4",
+    "image": "top floor(.01*H*W) originalpixels,min1,includingzeros",
+    "threshold": "score>np.quantile(cal,.95,method=linear)",
+    "same_alarm_and_localization_map": true,
+    "confidence_suppression": false,
+    "baseline_fallback": false
+  },
+  "arms": [
+    "AD_official",
+    "W_map_top1",
+    "CropFusion_K",
+    "LoFusion_K",
+    "ContextMixture",
+    "UniformMixture",
+    "HardContext",
+    "DetailMin",
+    "PrototypeMean",
+    "LeakyPrior",
+    "LoDetail",
+    "ResidualOnly"
+  ],
+  "gates": {
+    "technical": "READMEsection6, plannednotrun",
+    "science": "macroPixelAP>=bestUniform/Hard/Min/Mean+.02 AND>=CropFusion_K+.02;recall>=AD_official;macroclassFPR<=AD_official+.02",
+    "practical_goal": "bydatasetFP<=AD_official AND pooledFN<AD_official; reportseparatelyfromboundedtradeoff",
+    "transfer": "fixedsameformula,gatesindependently;noalternativearmrescuesmain",
+    "stop": "mainfailsnumericmetricgate,technicalidentity/geometryorbudgetgate;nosweepaftertest. KL/background attribution descriptiveonly,not subjectiveadvancementgate."
+  },
+  "budget": {
+    "stage_full_dino_upper": {
+      "development_replay": 14675,
+      "transfer_after_gate": 15425
+    },
+    "qualification_views_extra": 512,
+    "total_full_dino_cap": 32000,
+    "stem_projection_cap": 3000,
+    "seconds_perstage": 7200,
+    "seconds_total": 14400,
+    "gpu_GiB": 24,
+    "ram_GiB": 64,
+    "newdisk_GiB": 30,
+    "cpu_threads": 6,
+    "trainable_parameters": 0,
+    "timing": "shared;17fullDINOviews/query,notonepass;nothespeedupclaim"
+  },
+  "metrics": [
+    "PixelAP_allnormals_primary",
+    "PixelAUROC_allnormals",
+    "ImageAUROC",
+    "FP_FN_byclass_dataset",
+    "pairednew_removedFP_FN",
+    "GT_background_KL_attribution",
+    "normal_tail",
+    "sharedruntime_memory"
+  ],
+  "uncertainty": {
+    "image_bootstrap_repeats": 2000,
+    "seed": 20261106,
+    "resampling": "sourceimagesstratifiedbyclass,label;noindependentpixelbootstrap",
+    "pixelAP": "pointestimatesandperclassconsistencyinpilot,nosignificanceclaim",
+    "conditional_scope": "FixedK4/fixedcal; no coverage of reference/calibrationestimationuncertainty"
+  },
+  "exclusions": [
+    "noexperimentnow",
+    "noSPACE/reversecoverage/OTrestart",
+    "no27classfullrun",
+    "noK1/2/8claim",
+    "nocleanonlyrobustnessclaim",
+    "noqueryfitting",
+    "nostoringallfine432Dfeatures"
+  ],
+  "implementation_handoff": "Actualcode/depshashes andCPUbehaviorqualification remainbeforeanyfutureexecution;algorithm/constantsfixedhereandREADME. Ifnotimplementable,STOPbeforequeryscores.",
+  "attribution": {
+    "R_supported_rescue": "RglobalpeakanyinGT AND Mtop1%intersectsGT AND Rtop1contribution>=.5; tiedpeaksany/allbothreported",
+    "KL_dominated": "Ctop1contribution>=.5;zerototalundefined",
+    "noGT_hotspot": "Mtop1%hasnoGTintersection",
+    "fine_local_net_benefit_claim": "R_supported_rescue_count - allnewFN_count >0;separatefrommetricgates",
+    "boundary_band_finecells": 2
+  },
+  "arm_ties": "HardContext/DetailMin/sourceLOO ties lexicographic(sourcepath,angle)"
+}

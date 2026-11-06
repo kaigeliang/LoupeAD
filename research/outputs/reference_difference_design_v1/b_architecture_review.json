@@ -1,0 +1,207 @@
+{
+  "version": "b-context-mixture-architecture-static-review-v1",
+  "reviewer": "B /root/crop_review",
+  "reviewed_at_utc": "2026-11-06T15:53:11.337076+00:00",
+  "verdict": "PASS_SPECIFICATION_ONLY_NOT_EXECUTION_GO",
+  "execution_permitted": false,
+  "root_reviewed": "/Users/kaigeliang/course/y3/cv/project/robustness-next-plan",
+  "bound_files_sha256": {
+    "README.md": "49465b06aa0bbd7b45708fd49b940d4cd48d0d1c31a2f4265b634de12d211519",
+    "architecture_protocol.json": "e77d2211e21a0e5d3f481ceb6cf0c4eec55d6128e14b1d8abeaa6985d400c3e6",
+    "selection_manifest.json": "9ce3c5ffa178cb5aff48d1f3fbc94f5ef91e41a0dc0cb9f0ef2cfd89b873ad2e"
+  },
+  "scope": "Static adversarial specification and metadata review only. No model, feature, forward, training, new score, formula numerical probe, test, GPU, RGB/mask decode, or source implementation executed. Wrote only this independent /tmp receipt.",
+  "mandatory_changes_remaining": [],
+  "resolved_requests": [
+    {
+      "issue": "Reference grids and masked receptive support were implicit",
+      "resolution": "README 49 and protocol architecture now enforce identical actual original sizes/rotation canvas/native grids per category; otherwise STOP. Reference direct same-cell access; holes cover raw and stem supports. Runtime proof remains required."
+    },
+    {
+      "issue": "Subjective KL/background advancement gate",
+      "resolution": "README 177-179 and protocol attribution now predefine R-supported rescue/KL-dominated/no-GT labels, tied peaks and boundary band; attribution is descriptive, automatic gates numeric; nonpositive R-supported rescues minus all new FN forbids local-evidence net-benefit claim."
+    },
+    {
+      "issue": "Energy normalization and posterior interpretation",
+      "resolution": "FP64 regional Gibbs/composite energy explicitly not normalized likelihood; context-only prior but detail-dependent regional posterior admitted; variance units explicit; no learned representation collapse channel."
+    },
+    {
+      "issue": "Large energy cancellation",
+      "resolution": "Emin-shift logsumexp specified; relative-plus-absolute identity tolerance and tightly bounded negative-KL roundoff clipping specified. Static definition only, no numeric qualification performed."
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Geometry and exclusion",
+      "status": "DEFINED_PENDING_IMPLEMENTATION_QUALIFICATION",
+      "evidence": "README 43-66,155-163",
+      "conclusion": "Raw pre-mask plus post-resize overwrite, guard and full receptive support requirement address global-attention token leakage in principle. Must prove raw intervention gives identical context tensor and prior before any test scoring; no inference that this is already implemented."
+    },
+    {
+      "topic": "Scale and energy units",
+      "status": "STATICALLY_COHERENT",
+      "evidence": "README 76-110",
+      "conclusion": "v is squared-residual variance with squared standard-deviation floors, not squared twice. ContextTop1 LOO excludes all rotations of query source. Two per-class scales; all controls share them except declared LoDetail. Regional means and R+C decomposition algebraically consistent; same map readout fixed."
+    },
+    {
+      "topic": "Controls and stopping",
+      "status": "DEFINED",
+      "evidence": "README 137-179",
+      "conclusion": "Twelve arms include same-representation uniform/hard/min/prototype controls, whole map readout control, leaky prior, low-detail, residual-only and fixed legacy baselines. Main cannot be replaced by posthoc winning secondary arm. Both all-normal FP and anomaly FN evaluated; bounded FPR tradeoff distinguished from user no-increase-FP goal."
+    },
+    {
+      "topic": "Data binding",
+      "status": "METADATA_VERIFIED_NOT_LIVE_ASSET_VERIFIED",
+      "conclusion": "Current selection SHA matches protocol. Both parent-manifest and development-contract file hashes match declarations. Stage A reference/calibration/test lists exactly match all four old-contract cohorts. Role path and inherited image-hash separation checked for all eight cohorts. Historical test exposure and Stage A anomaly-selection bias disclosed."
+    },
+    {
+      "topic": "Budget",
+      "status": "STATIC_ARITHMETIC_VERIFIED_NOT_MEASURED",
+      "conclusion": "Stage A 14675 plus Stage B 15425 plus qualification cap 512 = 30612 full-DINO views, below 32000 cap. Planned paired Hi/Lo stem inputs 2408 leave 592 of cap 3000. End-to-end wall time/memory/disk feasibility unmeasured; budget failure stops."
+    },
+    {
+      "topic": "History and novelty",
+      "status": "HONEST_SCOPE",
+      "evidence": "README 21,114-124,189",
+      "conclusion": "ContextNormal/context-predictability/deep-to-mid and local-shrinkage failures remain failures; context/masking/mixture/reference conditioning not presented as globally new. RegAD/DRAEM limitations motivate a testable recipe, not evidence this recipe fixes them. No old STOP mechanism restarted and no old PASS transferred to current SHA."
+    }
+  ],
+  "remaining_scientific_risks": [
+    "K4 cannot identify unseen legal normal modes or resolve identical-context normal/defective ambiguity.",
+    "Prior-penalized softmin can explain away true defects; region sharing can dilute a small defect. No theorem of defect preservation.",
+    "Mean-filled masks are out-of-distribution; defects outside inspected region can corrupt context. Strict center exclusion is not globally defect-blind context.",
+    "Direct same-position normal comparisons can raise FP under pose/local misalignment; reference rotation and initial resizing remain resampling channels.",
+    "Uniform per-region KL localization is artificial; background or boundary responses are not true local defect evidence even when image metrics improve.",
+    "LOO three-source scale fitting versus four-source inference and calibration-tail instability remain; 20-cal q95 is not a future 5 percent FPR guarantee. Bootstrap conditions on fixed reference/calibration sets.",
+    "Only clean K4 seed0 pilot is defined. No robustness, 27-class generalization, global novelty, speedup, implementation correctness or empirical benefit established."
+  ],
+  "metadata_checks": [
+    {
+      "stage": "development_replay",
+      "dataset": "visa",
+      "class_name": "candle",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 132
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    },
+    {
+      "stage": "development_replay",
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 132
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    },
+    {
+      "stage": "development_replay",
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 55
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    },
+    {
+      "stage": "development_replay",
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 60
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    },
+    {
+      "stage": "transfer_after_gate",
+      "dataset": "visa",
+      "class_name": "macaroni2",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 132
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    },
+    {
+      "stage": "transfer_after_gate",
+      "dataset": "visa",
+      "class_name": "pcb2",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 132
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    },
+    {
+      "stage": "transfer_after_gate",
+      "dataset": "mvtec_ad",
+      "class_name": "transistor",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 92
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    },
+    {
+      "stage": "transfer_after_gate",
+      "dataset": "mvtec_ad",
+      "class_name": "grid",
+      "role_counts": {
+        "reference": 4,
+        "calibration": 20,
+        "test": 53
+      },
+      "paths_unique_within_role": true,
+      "paths_disjoint_across_roles": true,
+      "expected_image_hashes_disjoint_across_roles": true,
+      "one_declared_size": true,
+      "expected_hashes_only_not_live_asset_verification": true
+    }
+  ],
+  "required_future_gates": [
+    "Actual implementation/source/dependency/weight and live input hash freeze",
+    "CPU synthetic and normal-only exclusion/geometry/energy/chunk qualification",
+    "Frozen normal scales and per-arm calibration thresholds before test scores",
+    "Explicit future execution authorization and cumulative resource limits",
+    "Score/map seal before GT evaluation and independent result audit"
+  ]
+}

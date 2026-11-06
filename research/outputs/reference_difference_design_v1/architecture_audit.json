@@ -1,0 +1,74 @@
+{
+  "version": "context-mixture-static-spec-audit",
+  "status": "SPEC_COMPLETE_NOT_IMPLEMENTED_NOT_RUN",
+  "parent_commit": "18e20b6f463f5d8bb163f877db1c8d16f3296d0f",
+  "old_receipts_byte_identical": {
+    "source_audit.json": "e11031f7b134422bba7eea75a38348344dfa7e156cec724fc93204c711066026",
+    "b_history_review.json": "70ab5f508ccdc849a1f62542f442a6486f04237533c128b57f1a537784bd2384",
+    "b_design_review.json": "e13d3b1b75c1c7e394bbdb1d1cb3e77736b6cd50fd12be67de7eab1bed712f54",
+    "b_regad_review.json": "38e8e73d852c86ebfcf8db30aa101c1a9bb4fb4294c8fb8e155c1453e37197dc",
+    "literature_audit.json": "8d8b4473c9edc11e72c4ba1b2811b3dc7545f58b4cef213247128159448b0304",
+    "b_literature_review.json": "bd5f7bf910bb59014763fd778828387c22185618aaa688e830b46ff542d1e031"
+  },
+  "frozen_spec_sources": {
+    "README.md": "49465b06aa0bbd7b45708fd49b940d4cd48d0d1c31a2f4265b634de12d211519",
+    "architecture_protocol.json": "e77d2211e21a0e5d3f481ceb6cf0c4eec55d6128e14b1d8abeaa6985d400c3e6",
+    "selection_manifest.json": "9ce3c5ffa178cb5aff48d1f3fbc94f5ef91e41a0dc0cb9f0ef2cfd89b873ad2e"
+  },
+  "historical_evidence": {
+    "docs/RESEARCH_SCOPE.md": "823742be5b6a3be9c13e4e763d99d2480f06374d2504168b4fd250b0608116a4",
+    "research/outputs/context_normal_mechanism_v1/README.md": "c48260943e3c849493f699497ebcb5c8ef093b9dc606e340ad57454fb4a438d8",
+    "research/outputs/crossworktree_direction_audit_v1/context_predictability_protocol.json": "5662f5a1c316308560af171b2782947c0a6e4bc34bd7a0ae7174dae51aedb71f",
+    "research/outputs/crossworktree_direction_audit_v1/context_predictability_result.json": "f06e98f044d850501e6814676d9eebf66e31bfd32ffc0f0d5845a2a64ae000dd",
+    "research/outputs/local_contraction_v1/README.md": "823e9b555acb145c3d6a49cd290a716a43d3558b5e2e1f02a740d6bd456fa9e4",
+    "research/outputs/crop_fusion_pilot_v1/README.md": "f52c835196d33829e492318a032d5b5eefecda28c9e2fd1ed3222396095643ac"
+  },
+  "external_reading_scope": [
+    {
+      "url": "https://www.microsoft.com/en-us/research/publication/mixture-density-networks/",
+      "read": "Author abstract and introduction extraction only; no full PDF visual/code review."
+    },
+    {
+      "url": "https://arxiv.org/html/2104.13897v2",
+      "read": "Methods text sections2-3.1 and equations1-2; no full visual/code review."
+    },
+    {
+      "url": "https://arxiv.org/html/2206.03687v3",
+      "read": "Method text sections3.1-3.3; no full visual/code review."
+    },
+    {
+      "url": "https://arxiv.org/html/2406.11507v1",
+      "read": "Method text sectionsIII-B-F plus selected limitation discussion; no full visual/code review."
+    }
+  ],
+  "definition_limits": [
+    "Gibbs composite energy not rawpixel conditional probability",
+    "Posterior depends on regional detail; strict independence applies only to prior and candidate positions",
+    "KL localization uniform allocation is chosen attribution",
+    "Normalcoverage/K1/3to4/nuisance/generalization not proven"
+  ],
+  "operations": {
+    "metadata_role_hash_intersection_check_only": true,
+    "model_loads": 0,
+    "forwards": 0,
+    "training": 0,
+    "new_scores": 0,
+    "numerical_method_probes": 0,
+    "tests": 0,
+    "gpu": 0,
+    "RGB_mask_decodes": 0
+  },
+  "execution_permitted": false,
+  "independent_review": {
+    "path": "b_architecture_review.json",
+    "sha256": "124ef6ac45f92020929d700a163a8468f254e116d4c17afbf33187b81d60c9b9",
+    "status": "PASS_SPECIFICATION_ONLY_NOT_EXECUTION_GO",
+    "remaining_required_changes": []
+  },
+  "metadata_findings": {
+    "all_selected_classes_have_single_originalsize_perclass": true,
+    "roles_path_and_inherited_bytehash_intersection": 0,
+    "stageA_exactly_same_oldcontract_lists": true,
+    "fullDINO_upper_withqualification": 30612
+  }
+}

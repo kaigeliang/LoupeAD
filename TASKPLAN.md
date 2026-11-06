@@ -1,13 +1,14 @@
 # 当前状态与待办
 
-## 当前：AB-013 RegAD / DRAEM深读与架构修订（仅设计，未实验）
+## 当前：AB-013 正常模式选择、完整架构与验证协议（固定设计，未实现/未实验）
 
-- 用户2026-11-06进一步要求细读RegAD/DRAEM、找真实局限并让新方法填补；延续先不跑实验。A读DRAEM/综合，B crop_review独立RegAD原文/补充/源码与修订反对式复核，不通过用户转交微任务。
-- 分支research/reference-difference-design，旧设计里程碑98430b75，基于4ac7bfd（未合并research/crop-fusion-pilot，依赖原PR52/协议链）；不假设dev含新证据，不合并/改报告。唯一入口research/outputs/reference_difference_design_v1/README.md。
-- RegAD作者指出逆变换定位信息损失；论文map inverse与当前代码feature inverse次序不同，且当前train脚本按目标test AUROC选模，均只作静态边界，不指控论文分数。DRAEM明确缺失引脚变正常背景的局限，消融同时支持合成泛化；两文正常预算都不同于本项目K4。
-- 旧固定coarseTop1/格内偏移不足以解决对应歧义，撤回其作为当前完整方案；新候选仅形成query原坐标细节＋区域外上下文约束正常解释＋显式成对残差的设计要求。ContextNormal/遮挡重构/正常prior已有先例；不把这些或反向覆盖/OT/缺件重新包装为原创，不恢复旧STOP。
-- 原source_audit与B历史/设计回执原字节保留，只绑定旧README SHA9948fdaa；新版来源见literature_audit.json、b_regad_review.json；b_literature_review.json独立复核PASS_LITERATURE_AND_DESIGN_REQUIREMENTS_ONLY，绑定当前README SHA15c29227，不沿用旧PASS。严格中心排除、模式聚合、训练/校准尾部、K1资格、最近公开先例及执行预算仍未闭合，无新颖性/有效性/执行GO。
-- 本轮0模型加载/forward/训练/新评分/测试/GPU/新testGT解码；execution_permitted=false。人工授权覆盖资料阅读与设计修订，未授权新实验；不自动加载模型或开跑。
+- 用户2026-11-06要求先解决正常模式如何选择、结合旧失败和已有方法定完整架构/验证，明确先不跑实验。A设计/集成，B crop_review理论反对式审核与最终spec复核；不通过用户转交微任务。
+- 分支research/reference-difference-design，基于18e20b6（前序RegAD/DRAEM深读；祖先依赖未合并crop-fusion-pilot/PR52协议链）；不假设dev含依赖、不合并、不改报告。唯一入口research/outputs/reference_difference_design_v1/README.md；architecture_protocol.json与selection_manifest.json固定算法常数/角色名单。
+- 主候选ContextMixture：16区严格原RGB预遮context、K4×8保留reference假设，冻结raw48＋同DINO stem384；区域共享Gibbs后验，统一R＋KL field，不再训练成对CNN/合成头。只拟合每类2个跨source正常残差尺度，20cal仅q95。明确posterior依赖细节、能量是带prior的softmin而非缺陷概率；σ/坐标/区域/后处理/稳定数值算子已定义。
+- 已正面对齐旧context_predictability RGB环路由STOP、ContextNormal/deep_to_mid、局部收缩/paste失败及MDN/InTra/UniAD/PNPT先例。不恢复SPACE/reversecoverage/OT，不宣称全球原创、缺陷保护或K4未知模式可识别。
+- 计划12臂；阶段A原四类379test含251normal，阶段B另四类409test含281normal（两数据集均历史暴露，不叫全新独立确认）。每类4ref＋20cal、0额外fit、0训练。名单仅JSON元数据选择/继承hash，本轮未解码图像。定位科学门与用户“少FN且FP不增”的实用目标分开；KL/背景/R支持救回均固定定义。
+- 拟议两阶段fullDINO上界30100＋资格512，cap32000/4h/24GiBGPU/64GiBRAM/30GiB新盘；不是执行授权或实测成本，17DINO/query明确披露。未实现代码/CPU资格/真实评分，无模型、实验、测试或GPU；execution_permitted=false。
+- 原6份来源/历史/文献回执原字节保持；新audit与B最终spec回执在同入口绑定新hash，不沿用旧PASS。B最终PASS_SPECIFICATION_ONLY_NOT_EXECUTION_GO，绑定README49465b06、protocol e77d2211、manifest9ce3c5ff，无剩余必改项；当前定义/静态预算闭合，不代表CPU资格/效果/全球新颖性或执行GO。
 
 ## AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
 
