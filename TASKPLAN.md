@@ -5,8 +5,8 @@
 - 用户2026-11-07明确要求按冻结方案实现，通过CPU和官方一致性后仅跑第一阶段379test（全部251normal＋128anomaly），对照官方/Hi/Lo与简单模式；背景/KL主导救回单列；禁止阶段B/全量。此授权取代前设计“先不跑”的运行边界，算法/门槛不变。
 - A实现/运行/集成，B crop_review独立评价器实现（A复核）与核心/运行CPU/pre-run review；不通过用户转交。分支research/reference-difference-design，基于0f8638c；依赖前序未合并crop-fusion/协议链，不merge、不改报告。
 - 固定科学设计research/outputs/reference_difference_design_v1三份SHA原样；执行合同和唯一新结果入口research/outputs/context_mixture_pilot_v1/README.md、contract.json。scoring API和evaluator均仅接受阶段A名单，拒绝阶段B/扩类；新合同覆盖授权状态不覆写旧spec。
-- 已实现core/run/CPU行为测试，A七项CPU PASS（原RGBmask不变性、stem/raw独立dot、LOO、区域Gibbs、chunk/分解）；B独立27项评价器/核心/guard CPU通过，A集成34项PASS；B最终PASS_PRE_RUN_CODE_AND_CPU_REVIEW，contract0c8422de、CPU40c5d181，待远端CPU与normal-only官方/native资格。尚未加载预训练模型、未启动GPU或test评分。
-- 已只读核验远端A6000可共享，旧attempt03完整缓存/源码可用，当前环境版本相符。拟复用完全相同379test/80cal官方和Hi/Lo封存分数/图，先K4四类各2normal cal直接官方runner一致性（预计272forward）与stem/严格context资格；不是重复跑全部27类。
+- 已实现core/run/CPU行为测试，A七项CPU PASS（原RGBmask不变性、stem/raw独立dot、LOO、区域Gibbs、chunk/分解）；B独立27项评价器/核心/guard CPU通过，A集成34项PASS；B最终PASS_PRE_RUN_CODE_AND_CPU_REVIEW，contract0c8422de、CPU40c5d181，远端CPU已通过，normal-only官方/native资格均PASS：8个官方normal pair最大误差0，strictcontext输入完全相同/π上界0，stem CPU/GPU/batch max2.1458e-6；已进入阶段A评分。远端相同source34项CPU也PASS；2026-11-07已启动stageA限定workflow（timeout PID2082892），先normal-only官方/native资格再test，尚未有检测结果。
+- 运行根kliang-server:/data/disk1/home/kgliang033/runs/context_mixture_stageA_v1_20261107/attempt01，源码快照context-mixture-stageA-src-20261107，完整workflow有GNU timeout -s KILL 7200s外层。已只读核验远端A6000可共享，旧attempt03完整缓存/源码可用，当前环境版本相符。拟复用完全相同379test/80cal官方和Hi/Lo封存分数/图，先K4四类各2normal cal直接官方runner一致性（预计272forward）与stem/严格context资格；不是重复跑全部27类。
 - 预算仅阶段A14675＋资格512=15187 fullDINO、7200秒、24GiB GPU/64GiB RAM/30GiB新盘、6CPU线程，0训练。正常K4仅2尺度、cal仅q95；score seal后读GT做exact pixel指标/FPFN/2000image bootstrap及归因，科学门失败保留负结果且不以次要臂换主方法。第二阶段始终NOT_AUTHORIZED_NOT_RUN。
 
 ## AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
