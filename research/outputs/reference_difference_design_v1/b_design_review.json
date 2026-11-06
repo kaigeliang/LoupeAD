@@ -1,0 +1,38 @@
+{
+  "status": "PASS_DESIGN_CLARITY_ONLY",
+  "review_scope": "Design definition and honesty of project-local deduplication only. No implementation/execution/scientific novelty approval.",
+  "readme_path": "/Users/kaigeliang/course/y3/cv/project/robustness-next-plan/research/outputs/reference_difference_design_v1/README.md",
+  "readme_sha256": "9948fdaa2a7ab2c533ef2603fb93f347c3ac3338d2c780b2aa595344cdd7def3",
+  "closed_initial_requests": [
+    "Direct deep_to_mid and ContextNormal antecedents and negative results explicitly included.",
+    "Per-source eight-rotation coarse Top1 tie rules, within-anchor 7x7 fine sampling, explicit paired residual, bounded residual multiplier and source-mean operator defined.",
+    "No query-only fine bypass; correspondence fixed with no fine-loss feedback. Document correctly says this is not defect-blind matching or a defect-preservation guarantee.",
+    "Cross-support score equality removed; known geometric paired equivariance remains.",
+    "Train3/infer4 source-mean operator defined while variance/coverage risk and K1 gap remain explicit.",
+    "Literature precedents and incomplete DFM method inspection disclosed. No global novelty/experiment GO or operational freeze asserted."
+  ],
+  "minor_wording_note": {
+    "status": "RESOLVED",
+    "section": "3, supervision item 1",
+    "observed_final_text": "1. 合法正常视图对：对跨来源正常query/support分别施加预先声明的几何/光度变化，目标正常；query与support始终不同来源。同一合法输入对的已知几何增强用于第3项等变性，不能借此引入query/support同源配对。",
+    "resolution": "Legal query/support pairs remain cross-source; transformed copies of one legal pair supply equivariance, not same-source query/support training."
+  },
+  "remaining_not_validated": [
+    "Real physical correspondence; shared coordinates across different normal instances",
+    "True-defect preservation or genuine dependence on reference",
+    "Calibration tail stability with 20 normals and train3/infer4",
+    "Parameterization, padding, normalization, losses, budget and executable protocol",
+    "Novelty, computational advantage or improved FP/FN/localization"
+  ],
+  "operations": {
+    "read_only_review": true,
+    "modified_A_tree": false,
+    "experiments": 0,
+    "model_loads": 0,
+    "encoder_forwards": 0,
+    "training": 0,
+    "scoring": 0,
+    "tests": 0,
+    "gpu": 0
+  }
+}

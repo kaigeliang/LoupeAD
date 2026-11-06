@@ -1,6 +1,14 @@
 # 当前状态与待办
 
-## 当前：AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
+## 当前：AB-013 架构层候选与历史查重（设计完成，未实现/未实验）
+
+- 用户2026-11-06要求从失败出发设计架构级改进、先查重，不跑实验。A综合设计，B crop_review独立反对式查重；只读原文档/源码和作者论文，不模型/训练/评分/GPU。
+- 分支research/reference-difference-design，基于4ac7bfd（未合并research/crop-fusion-pilot，依赖原PR52/协议链），不假定dev含新证据、不合并、不改报告。唯一设计入口research/outputs/reference_difference_design_v1/README.md，source_audit.json绑定原文件。
+- 候选为固定DINO粗对应＋共享RGB细节encoder＋显式query/reference差异decoder，输出统一异常field。不是Lo报警/Hi定位，亦不是旧KV替换、deep_to_mid固定距离或query-only paste头；这些近邻与RegAD/DRAEM/DFM公开重叠全部披露，尚无原创性/效果GO。
+- 仅设计K4来源内leave-source-out代理训练与20cal仅q95；3→4 support计数、K1不可留一、合成迁移、配准错位、有限正常覆盖和20cal统计风险均未解决。最强控制必须含同容量query-only、固定差分和旧粗细对应，不以弱打乱控制论胜负。
+- 本轮0forward/训练/GPU/新检测指标/新GT解码，execution_permitted=false。B静态核查783内容唯一scripts，未找到完整同构已完成实现；初审CHANGES_REQUESTED原字节保留，修订对应坐标/显式残差/跨support约束后补审PASS_DESIGN_CLARITY_ONLY，绑定README SHA9948fdaa。它仅通过定义与查重表达审核，不是新颖性/效果/执行GO。未实现网络，不从设计自动启动实验。
+
+## AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
 
 - 用户最新授权实现完整双数据集协议，先验证官方一致性与MVTec缓存，通过后小试；禁止直接全量。旧v2设计文件保持原字节，本次执行以 research/outputs/crop_fusion_pilot_v1/contract.json 覆盖历史未授权状态。
 - A实现/运行/集成，B对关键实现和结果做独立复核。分支research/crop-fusion-pilot基于5118466（docs/course-requirements-audit，依赖未合并PR52及祖先）；不假设dev含这些依赖、不合并、不改报告。

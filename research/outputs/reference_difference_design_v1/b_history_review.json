@@ -1,0 +1,79 @@
+{
+  "status": "DESIGN_REVIEW_CHANGES_REQUESTED_NOT_NOVELTY_OR_EXPERIMENT_GO",
+  "scope": "Read-only repo/history deduplication and conceptual adversarial architecture review; no code implementation, model, encoder, training, scoring, GPU, tests or public-literature verification. A handles literature.",
+  "reviewed_head": "4ac7bfd5c0a68bd28cfc8d2396af560c73f90b96",
+  "inventory": "Read AGENTS/TASKPLAN/TEAM_WORKFLOW; statically searched 783 content-unique scripts across existing project worktree directories. Not exhaustive proof of absence, and does not search deleted Git history or all external dependencies.",
+  "verdict": "No complete implemented-and-evaluated isomorph of frozen coarse correspondence plus learned aligned RGB/shallow-detail paired decoder was located. Reference-conditioning, coarse-to-fine matching, synthetic edits and consistency are individually already present. A trained learned matcher was not located in inspected implementations; fixed matching and learned independent metric adaptation were located.",
+  "nearest_history": [
+    {
+      "method": "Crosslayer deep-to-mid",
+      "evidence": "scripts/research/run_crosslayer_matching.py:147-160; research/outputs/residual_failure_audit_v1/README.md:309-369; docs/RESEARCH_SCOPE.md:1308",
+      "overlap": "Deep semantic feature chooses reference token; middle feature is evaluated at the same reference index. Joint/concat, reverse and shuffled controls already exist.",
+      "difference": "All feature encodings and distance formulas frozen; no aligned RGB pair decoder.",
+      "result": "852 forwards; NO_ADDITIONAL_VALUE_ESTABLISHED, not a new untested coarse-to-fine premise."
+    },
+    {
+      "method": "ContextNormal",
+      "evidence": "scripts/research/context_normal_core.py:179-234",
+      "overlap": "Context retrieves reference and associated center is checked; existing separation of matching from defect evidence.",
+      "difference": "Fixed descriptor retrieval and center cosine score/veto, not learned paired RGB evidence."
+    },
+    {
+      "method": "FixedNormalContext",
+      "evidence": "scripts/research/normal_context_encoder.py:1-13,375-403; research/outputs/normal_context_v1/README.md:5-21",
+      "overlap": "Reference enters encoding at every block via fixed normal K/V.",
+      "difference": "Changes pretrained token attention and removes query interactions, no spatially paired shallow RGB decoder.",
+      "result": "NO_GO_FIXED_RECIPE; cannot claim first reference-conditioned encoder."
+    },
+    {
+      "method": "Pixel paste head",
+      "evidence": "scripts/p1/run_pixel_paste_head_v1.py:41-44,64; research/outputs/pixel_paste_head_v1/README.md",
+      "overlap": "Normal-only synthetic local edits and trained local classifier.",
+      "difference": "Query-only frozen DINO feature classifier; new decoder needs a demonstrated essential reference dependence."
+    },
+    {
+      "method": "Local increment protection / metric adaptation",
+      "evidence": "scripts/local_increment/core.py:13-45; budget-ranking/scripts/course/train_p3_dpm.py:16-47",
+      "overlap": "Normal transforms, synthetic edits, differentiable reference distance and learned shared adaptation.",
+      "difference": "Independent per-token adapters then NN distances; not pre-readout paired detail interactions."
+    },
+    {
+      "method": "Anchor edge and neighbor pair",
+      "evidence": "research/outputs/anchor_edge_screen_v1/README.md; research/outputs/neighborhood_pair_screen_v1/README.md",
+      "overlap": "Reference-anchored local relation residuals and joint context matching.",
+      "difference": "Handcrafted frozen feature relations, zero training. Both fixed candidates stopped."
+    }
+  ],
+  "most_necessary_architectural_difference": "Define the new evidence operator, not merely two inputs: after a fixed within-one-reference-view correspondence, compute an explicit aligned query-minus-reference RGB/shallow-detail residual before the learned local decoder. Fine evidence/loss must not alter correspondence. No independent NN-distance fusion. This is a proposal to sharpen the hypothesis, not a verified novel mechanism; residual bottleneck still needs query-only and correct-versus-mispaired reference controls.",
+  "critical_limits": [
+    "Frozen matching blocks optimization feedback but is not defect-blind: DINO whole-image tokens contain query defect/context; matching can still move with defect. Learned fine encoders can also erase defect information. No guaranteed defect preservation.",
+    "Known augmentation coordinates exist only within the same source. Different physical normal images have no certified common pixel frame; the 602-normal coordinate audit already showed pooled reference indices mix sources. Do not call them shared coordinates without constructing one reference-view warp.",
+    "Normal support mismatch, normal unseen local variants and true defects can produce indistinguishable paired residuals at K4. A few normal sources plus synthetic edits cannot identify physical defect semantics in general.",
+    "Concat(query,reference,context)+MLP can ignore reference and recreate the failed paste discriminator. Even a residual bottleneck does not prove real reference use. Whole context can supply category/batch shortcuts.",
+    "Cross-support forced score invariance can suppress both missing-coverage evidence and real defects, repeating prior invariance/calibration failures. Restrict guaranteed consistency to known same-source geometry; across normal sources is a hypothesis requiring protection tests, not a target identity.",
+    "Leave-one-source-out K4 training supplies 3 supports while deployment supplies 4; define pair aggregation and whether cardinality changes alter score scale. Exclude all rotations of episode query source. K1 cross-source training remains unsupported.",
+    "20 calibration normals remain calibration only and q95 is not guaranteed 5% population FPR. New architecture alone cannot fix tail estimation. Crop failure was both score change and calibration-tail compression, not proof of encoder failure.",
+    "Existing test-selected diagnosis makes this development design, not confirmation; no rerunning stopped recipes by renaming. Independent query-only/crosslayer controls must share source and synthetic-training budgets."
+  ],
+  "allowed_claim": "Project-local architectural candidate with nearby failed components and public precedents; effectiveness, defect preservation and novelty unestablished.",
+  "not_allowed_claims": [
+    "Entire direction is globally new",
+    "Reference conditioning has never been tried here",
+    "Fixed correspondence guarantees matching cannot erase anomalies",
+    "Consistency guarantees lower FP without extra FN",
+    "Few-shot K1-K8 method already defined"
+  ],
+  "source_sha256": {
+    "scripts/research/run_crosslayer_matching.py": "8a16229a7eb7581d65029414d3e3aaea17d988c5728f5e7af510324c92edf549",
+    "scripts/research/context_normal_core.py": "5b19634a8433484bba9d69b7e12fd4885f679c9af93d7dc0c2d0bbf497ef1803",
+    "scripts/research/normal_context_encoder.py": "a67551ca2a85b78317f0ab23df03f73b753daf97e6f0bc084774f7bda690baa5",
+    "scripts/local_increment/core.py": "cfbe9443df37ba7dfe3af8fad1cd2006c8ff620d6f924174eb4f5b4b803383a8",
+    "scripts/p1/run_pixel_paste_head_v1.py": "3abb800761b72c82f38093a38b669d6b7f272d4966548c16592ce151a4bc68f6",
+    "scripts/p1/anchor_edge_features_v1.py": "bf1c36c091ef603c6710c0f9cbb755de694795626fefa0cbd43c9b5c9d60cf84",
+    "research/outputs/residual_failure_audit_v1/README.md": "3f93d73d87ee446c8186bb0a33ea1955095fcbf57788c0b701e0835f72c75975",
+    "research/outputs/normal_context_v1/README.md": "6034f1cf747a54a274ace8ce7876e12a8f4158375aa36c97289993d39ce5c150",
+    "research/outputs/neighborhood_pair_screen_v1/README.md": "b7f5cb100a83e38173b0419547dd1ed86f276cddaabbabc580e8784fe2beab2b",
+    "research/outputs/anchor_edge_screen_v1/README.md": "85b74cd8af8d16abbb05467c6064b5f3c5710c4673c3b5daf9fc22692d146732",
+    "docs/RESEARCH_SCOPE.md": "823742be5b6a3be9c13e4e763d99d2480f06374d2504168b4fd250b0608116a4"
+  }
+}
