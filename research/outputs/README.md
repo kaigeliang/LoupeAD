@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [正常模式选择：完整架构与小试验证协议](reference_difference_design_v1/README.md)：AB-013 SPECIFICATION_FROZEN / NOT_IMPLEMENTED / NOT_RUN。ContextMixture固定原RGB排除context、raw48＋DINO stem384、区域共享后验和R＋KL统一field；每类仅K4拟合2尺度、20cal只q95。12臂、原四类379张＋另四类409张迁移名单已定，均完整normal、披露历史暴露；明确softmin/模式不可识别、KL定位归因和17pass成本。源于RegAD/DRAEM深读并纳入旧context路由/收缩等失败；无原创性/效果/执行GO，本轮0实验。
+- [ContextMixture实现、资格与第一阶段验证](context_mixture_pilot_v1/README.md)：固定架构已实现、A34项CPU PASS，B独立评价器/核心/guard审查PASS；新授权只运行原四类379test含全部251normal，不启动另四类或全量。正常K4拟合2尺度、20cal只q95；12臂、exact全正常像素指标、背景/KL主导救回单列。当前状态看TASKPLAN，资格尚未完成，不提前报效果。
 
 - [裁块融合资格、四类小试与误报定位](crop_fusion_pilot_v1/README.md)：原小试COMPLETE_VERIFIED / FIXED_GATE_NOT_MET；379test含全部251正常，官方51FP/18FN，裁块71/7。B24559项PASS，24新增FP与4移除FP完整审图；阈值上尾收缩及正常局部响应共同参与。解耦Lo报警＋Hi定位候选已实现，旧缓存回放53/10，明确POSTHOC_REPLAY、尚无新样本验证，0新增encoder/训练，不扩全量。
 

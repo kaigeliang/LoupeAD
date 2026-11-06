@@ -1,0 +1,25 @@
+{
+  "status": "READY_FOR_A_CODE_REVIEW_NOT_RUNTIME_APPROVAL",
+  "reviewer_author": "B /root/crop_review",
+  "timestamp_utc": "2026-11-06T16:17:34.508814+00:00",
+  "files_sha256": {
+    "evaluate.py": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "test_evaluate.py": "cd7da9b16be870db8ae44225df827abf4d157bb65594a71095e86da42008aa93",
+    "tests.log": "67de6195501af8b50238b6d26b38b5f3879625f38fe34ef951efcaa1d188bd76"
+  },
+  "test_command": "/Users/kaigeliang/course/y3/cv/project/aiaa3201-few-shot-anomaly-detection/.venv/bin/python /tmp/cv-context-evaluator-20261107/test_evaluate.py",
+  "exit_code": 0,
+  "test_summary": "Ran 17 tests in 0.602s\n\nOK",
+  "scope": "17 synthetic CPU tests; no pretrained model, GPU, real RGB/GT or dataset scoring. Synthetic fixture overrides only fixed cohort count/identity in unittest mock; CLI cannot bypass frozen A identity.",
+  "algorithm": "One exact stable pixel-score sort per class/arm shared AP/AUROC, grouped ties; independently compared to sklearn including large energies and 2000021-pixel chunk boundary. No histogram or score clipping.",
+  "stage_a_scope_identity_sha256": "41d34b310eded4e0409f449ee6c295af6a869b825914fc9626b40bdf3a03a826",
+  "implementation_caveats": [
+    "Source scopes/asset identities hard-bound to frozen stage A; current contract must contain expected_assets directly in each scope.",
+    "All real GT access follows seal and every map SHA check; post-eval files/maps rehashed before evaluation seal.",
+    "CPU interpolation uses torch FP64 align_corners=False; keep cv2 nearest, scipy Gaussian sigma4.",
+    "Top1 boundary ties use row-major flat-index selection without GT; score unchanged.",
+    "Exact CPU runtime/peak memory on actual original-size dataset not measured. Budget checks retain7200s workflow deadline/64GiB/30GiB and6threads.",
+    "No alternative head promotion; no stage B authorization. Evaluation code itself needs A review."
+  ],
+  "additional_delivery": "Explicit KL_dominated_rescues/noGT_hotspot_rescues/R_supported_rescues lists and hash-bound mode metadata references; noGT is not automatically background."
+}

@@ -1,14 +1,13 @@
 # 当前状态与待办
 
-## 当前：AB-013 正常模式选择、完整架构与验证协议（固定设计，未实现/未实验）
+## 当前：AB-014 ContextMixture实现与阶段A小试（已授权，实现/资格中）
 
-- 用户2026-11-06要求先解决正常模式如何选择、结合旧失败和已有方法定完整架构/验证，明确先不跑实验。A设计/集成，B crop_review理论反对式审核与最终spec复核；不通过用户转交微任务。
-- 分支research/reference-difference-design，基于18e20b6（前序RegAD/DRAEM深读；祖先依赖未合并crop-fusion-pilot/PR52协议链）；不假设dev含依赖、不合并、不改报告。唯一入口research/outputs/reference_difference_design_v1/README.md；architecture_protocol.json与selection_manifest.json固定算法常数/角色名单。
-- 主候选ContextMixture：16区严格原RGB预遮context、K4×8保留reference假设，冻结raw48＋同DINO stem384；区域共享Gibbs后验，统一R＋KL field，不再训练成对CNN/合成头。只拟合每类2个跨source正常残差尺度，20cal仅q95。明确posterior依赖细节、能量是带prior的softmin而非缺陷概率；σ/坐标/区域/后处理/稳定数值算子已定义。
-- 已正面对齐旧context_predictability RGB环路由STOP、ContextNormal/deep_to_mid、局部收缩/paste失败及MDN/InTra/UniAD/PNPT先例。不恢复SPACE/reversecoverage/OT，不宣称全球原创、缺陷保护或K4未知模式可识别。
-- 计划12臂；阶段A原四类379test含251normal，阶段B另四类409test含281normal（两数据集均历史暴露，不叫全新独立确认）。每类4ref＋20cal、0额外fit、0训练。名单仅JSON元数据选择/继承hash，本轮未解码图像。定位科学门与用户“少FN且FP不增”的实用目标分开；KL/背景/R支持救回均固定定义。
-- 拟议两阶段fullDINO上界30100＋资格512，cap32000/4h/24GiBGPU/64GiBRAM/30GiB新盘；不是执行授权或实测成本，17DINO/query明确披露。未实现代码/CPU资格/真实评分，无模型、实验、测试或GPU；execution_permitted=false。
-- 原6份来源/历史/文献回执原字节保持；新audit与B最终spec回执在同入口绑定新hash，不沿用旧PASS。B最终PASS_SPECIFICATION_ONLY_NOT_EXECUTION_GO，绑定README49465b06、protocol e77d2211、manifest9ce3c5ff，无剩余必改项；当前定义/静态预算闭合，不代表CPU资格/效果/全球新颖性或执行GO。
+- 用户2026-11-07明确要求按冻结方案实现，通过CPU和官方一致性后仅跑第一阶段379test（全部251normal＋128anomaly），对照官方/Hi/Lo与简单模式；背景/KL主导救回单列；禁止阶段B/全量。此授权取代前设计“先不跑”的运行边界，算法/门槛不变。
+- A实现/运行/集成，B crop_review独立评价器实现（A复核）与核心/运行CPU/pre-run review；不通过用户转交。分支research/reference-difference-design，基于0f8638c；依赖前序未合并crop-fusion/协议链，不merge、不改报告。
+- 固定科学设计research/outputs/reference_difference_design_v1三份SHA原样；执行合同和唯一新结果入口research/outputs/context_mixture_pilot_v1/README.md、contract.json。scoring API和evaluator均仅接受阶段A名单，拒绝阶段B/扩类；新合同覆盖授权状态不覆写旧spec。
+- 已实现core/run/CPU行为测试，A七项CPU PASS（原RGBmask不变性、stem/raw独立dot、LOO、区域Gibbs、chunk/分解）；B独立27项评价器/核心/guard CPU通过，A集成34项PASS；B最终PASS_PRE_RUN_CODE_AND_CPU_REVIEW，contract0c8422de、CPU40c5d181，待远端CPU与normal-only官方/native资格。尚未加载预训练模型、未启动GPU或test评分。
+- 已只读核验远端A6000可共享，旧attempt03完整缓存/源码可用，当前环境版本相符。拟复用完全相同379test/80cal官方和Hi/Lo封存分数/图，先K4四类各2normal cal直接官方runner一致性（预计272forward）与stem/严格context资格；不是重复跑全部27类。
+- 预算仅阶段A14675＋资格512=15187 fullDINO、7200秒、24GiB GPU/64GiB RAM/30GiB新盘、6CPU线程，0训练。正常K4仅2尺度、cal仅q95；score seal后读GT做exact pixel指标/FPFN/2000image bootstrap及归因，科学门失败保留负结果且不以次要臂换主方法。第二阶段始终NOT_AUTHORIZED_NOT_RUN。
 
 ## AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
 

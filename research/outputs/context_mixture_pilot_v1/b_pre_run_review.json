@@ -1,0 +1,91 @@
+{
+  "status": "PASS_PRE_RUN_CODE_AND_CPU_REVIEW",
+  "reviewer": "B /root/crop_review",
+  "timestamp_utc": "2026-11-06T16:26:48.852324+00:00",
+  "scope": "Independent review of A core/runner/workflow; B-authored evaluator reviewed by A. CPU synthetic tests only; no pretrained models, GPU, real RGB/GT reads or actual dataset scores by B.",
+  "execution_scope": "User-authorized Stage A only, conditional on frozen-source remote CPU PASS and all real normal-only qualification gates. This is not an empirical/scientific efficacy PASS.",
+  "contract_sha256": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+  "cpu_qualification_sha256": "40c5d18158fafe0d17f1793d08f9fc7eb6fca855e944b36e69fa438abf78e290",
+  "cpu_log_sha256": "4a9fd6d9953f2654f26f187360bec82e4378e77f359f1fc1339c8dad9bdd4911",
+  "implementation_sources": {
+    "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+    "scripts/context_mixture/__init__.py": "1a0c669b11048bd6af2de17309695c22276d39585c1b70fb2103d1e6643bec5d",
+    "scripts/context_mixture/core.py": "a217f8a57ac19c72c831bc01a4be5959f313d7d1b994a522d304791be332244b",
+    "scripts/context_mixture/evaluate.py": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "scripts/context_mixture/run.py": "2a6d5e8e6139e0d53a8cd58fd3266dd2dbc60c29524c8a70886a7f9149d162d5",
+    "scripts/context_mixture/test_contract.py": "47d5a0a20bb2829678a8244adc3216c4df6b720633a6a9120b103a8532b92ad0",
+    "scripts/context_mixture/test_evaluate.py": "cd7da9b16be870db8ae44225df827abf4d157bb65594a71095e86da42008aa93",
+    "scripts/context_mixture/test_independent.py": "ce8c2cce978058face334f827cff2bcf53591f0e083b08aef17eb045f30176e4",
+    "scripts/context_mixture/test_runner_guards.py": "43bc3666ed9eef3a26df68b099fb7e7bbb89aa68c9850481ccea5d52fe745633",
+    "scripts/context_mixture/workflow.py": "0bc6d6cf8442c1ad5b11998f8f63887591d6b33f2b8d1bd6d8768f6ade3c7d1a",
+    "scripts/crop_fusion/core.py": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da"
+  },
+  "frozen_inputs": {
+    "research/outputs/reference_difference_design_v1/README.md": "49465b06aa0bbd7b45708fd49b940d4cd48d0d1c31a2f4265b634de12d211519",
+    "research/outputs/reference_difference_design_v1/architecture_protocol.json": "e77d2211e21a0e5d3f481ceb6cf0c4eec55d6128e14b1d8abeaa6985d400c3e6",
+    "research/outputs/reference_difference_design_v1/selection_manifest.json": "9ce3c5ffa178cb5aff48d1f3fbc94f5ef91e41a0dc0cb9f0ef2cfd89b873ad2e",
+    "research/outputs/reference_difference_design_v1/b_architecture_review.json": "124ef6ac45f92020929d700a163a8468f254e116d4c17afbf33187b81d60c9b9",
+    "research/outputs/context_mixture_pilot_v1/cpu_qualification.json": "40c5d18158fafe0d17f1793d08f9fc7eb6fca855e944b36e69fa438abf78e290"
+  },
+  "scope_identity_sha256": "41d34b310eded4e0409f449ee6c295af6a869b825914fc9626b40bdf3a03a826",
+  "data_scope": {
+    "stage": "development_replay",
+    "test": 379,
+    "normal_test": 251,
+    "anomaly_test": 128,
+    "reference": 16,
+    "normal_calibration": 80,
+    "arms": 12,
+    "stage_b_allowed": false,
+    "historically_exposed": true
+  },
+  "budget": {
+    "full_dino_views": 15187,
+    "wall_seconds": 7200,
+    "gpu_gib": 24,
+    "ram_gib": 64,
+    "new_disk_gib": 30,
+    "cpu_threads": 6,
+    "stem_projection_views": 3000
+  },
+  "checks_performed": [
+    "Read current AGENTS/TASKPLAN/TEAM_WORKFLOW and frozen design; verified all source and frozen-input hashes, final contract, CPU receipt and full CPU log hash.",
+    "Independent 5 core CPU tests: all 16 regions at all four native geometry fixtures, fine raw/stem receptive support dependency exclusion; direct sparse projection dot products; scalar-oracle all 8 new arms; LOO whole-source exclusion/keep-region median/floors; prior permutation/Gibbs duplication/large-energy behavior.",
+    "Independent 5 runner CPU guard tests: exact Stage A contract, stageB/unknown ID/expanded budget rejection; pre-device encoder limit; failed synthetic encoder attempted count; expired wall limit before CUDA access. Constructor never invoked.",
+    "Independent 17 evaluator CPU tests: exact shared-sort pixel AP/AUROC vs sklearn, ties/large energies/2000021-pixel chunk boundaries, linear map decomposition and attribution, paired image bootstrap, science vs practical gates, complete synthetic 12-arm evaluation, and seal/identity/stage/duplicate/threshold/payload/deadline rejection before GT.",
+    "A integrated 34 CPU checks PASS and source-hash receipt verified; B independent checks are the 27 tests above, not a separate 34-test rerun."
+  ],
+  "resolved_findings": [
+    "Per-class scales and thresholds now immutable files with hash checks before each test, all included in final score seal; diagnostic scale hash has a persistent target.",
+    "All four classes normal-only native qualification now covers Hi/Lo pretrained stem CPU/GPU and GPU batch/serial discrepancy <=2e-5 before any pilot test.",
+    "Context qualification includes bitwise masked input equality and normalized-CLS Lipschitz prior bound ||deltaCLS||2/(2*tau)<=1e-7; not falsely equated with raw CLS tolerance.",
+    "Attempted encoder/stem inputs charged before calls; limits do not silently ignore failures. No automatic retries.",
+    "GPU memory gate checks both allocated and reserved peaks; both receipts recorded.",
+    "Historical baseline provenance verifies old sealed scores/maps/assets/source/dependencies/weight/common core and all source trees, followed by fresh 8-normal official-vs-direct parity plus per-image fresh whole-feature/cache input checks.",
+    "Evaluator reads GT only after full seal/map identity validation and exact frozen Stage A role/asset digest. Normal zero masks included; all map hashes checked again before evaluation seal.",
+    "Explicit R-supported/KL-dominated/noGT rescue lists retain comparator identity and mode metadata references; noGT is not automatically background."
+  ],
+  "remaining_code_blockers": [],
+  "mandatory_launch_conditions": [
+    "The exact reviewed source bytes and contract must be installed in a fresh immutable run source root; remote same 34 CPU tests PASS and bound-source hashes verified before model qualification.",
+    "Fresh four-class K4 official-vs-direct 8-normal qualification, matching source/cache provenance, native context prior bound and CPU/GPU stem qualifications must all PASS before any test query. Failure stops, without bypass or retuning.",
+    "An outer process-group wall timeout <=7200 seconds must wrap the entire workflow run->evaluate. Internal checks are at operator boundaries; workflow subprocess.run alone has no timeout.",
+    "Stage B and full27-class work remain unauthorized even if Stage A metrics pass; no retry that resets view/time/resource counters or overwrites a run."
+  ],
+  "remaining_evidence_limits": [
+    "No actual pretrained qualification, real Stage A inference or exact-original-size evaluation performed by B; these remain future runtime gates.",
+    "Actual end-to-end runtime/peak memory/disk feasibility of 379 original-size maps and exact sorting not measured. Budget failure is a stopped run, not permission to change estimator or drop images.",
+    "Reference-mode coverage, prior-penalized-softmin defect explanation, positional mismatch, artificial KL attribution and 3-to-4 support/calibration-tail risks remain scientific questions.",
+    "Clean K4 seed0 only; neither robustness, global novelty nor reduced FP/FN has been established."
+  ],
+  "independent_artifacts": {
+    "evaluate.py": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "test_evaluate.py": "cd7da9b16be870db8ae44225df827abf4d157bb65594a71095e86da42008aa93",
+    "tests.log": "67de6195501af8b50238b6d26b38b5f3879625f38fe34ef951efcaa1d188bd76",
+    "test_core_independent.py": "98f9ab15a78089269e31ae932aca96436ed0e52ac3960275a5395c6fdc9139e7",
+    "core_tests.log": "491478599ad04fd8212a5f29b3009619f37cd3e0aefdd7823975ae0d8c000a6c",
+    "test_runner_guards.py": "64d252d97322ff336110d93952e89a3e8dec285ee8af8b0c4ef4314bfaf84f54",
+    "runner_tests.log": "3add40d92791969c25d973076c7f875f3a5039c961e28e152dc07b16934d8f14",
+    "implementation_receipt.json": "6ed73433dde33ccb2600e4498bb3773d5ed7dc0cf7af695e4c7ec67718d6381a"
+  }
+}
