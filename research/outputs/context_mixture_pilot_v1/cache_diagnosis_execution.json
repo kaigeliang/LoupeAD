@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETE_CPU_CACHE_DIAGNOSIS",
+  "source": "scripts/context_mixture/diagnose.py",
+  "source_sha256": "e1511cf9eeefdd6e78a737ce4f23569f41f725b191e0cfb19038b643d7ed60fd",
+  "outputs": {
+    "cache_diagnosis.json": "fb9522ac84c48e025bb6564539cc91817c3221218cfa0ca8735451644a55ae0c",
+    "cache_diagnosis_initial.log": "317be56abfc445dad9f6f7f5b568c9e94a160af41a14603405ac8b86ec0ff737",
+    "cache_diagnosis.log": "a851aeaffe878d4027768abe3a48a0db95c59786afa984e927f4b4efe0759160",
+    "b_semantic_review.json": "a2296b85f3b9073ca6946f10888fbb8233a418d5ac2bbe8991394571aee2e443",
+    "b_cache_diagnosis_review.json": "8916c4b36bda44ea9062bbc1c64376991e9fcb3cf09d4f450a63a8c6fc3fa651"
+  },
+  "input_seals": {
+    "score_seal.json": "2a6f9bb68f3a2fc47781dea29406496e7ef5d6a3867ccdb50391ccf4e475fe1e",
+    "evaluation_seal.json": "31cf14a07782df11038d1304d55c6db9fe566f73b63e046aa5c382a684ddf9ca"
+  },
+  "first_diagnostic_attempt": {
+    "returncode": 1,
+    "phase": "JSON serialization after all map checks",
+    "error": "NumPy int64 summary field; fixed to explicit Python int",
+    "frozen_experiment_scores_affected": false
+  },
+  "corrected_diagnostic_attempt": {
+    "returncode": 0,
+    "elapsed_seconds": 97.4886806041468,
+    "elapsed_excludes_failed_diagnostic_and_transfer": true,
+    "source_sha256": "e1511cf9eeefdd6e78a737ce4f23569f41f725b191e0cfb19038b643d7ed60fd"
+  },
+  "new_model_forwards": 0,
+  "weights_opened": 0,
+  "gradient_updates": 0,
+  "gpu_calls": 0,
+  "new_RGB_GT_decodes": 0,
+  "new_detector_arms": 0,
+  "threshold_changes": 0,
+  "stage_b_run": false,
+  "old_sealed_experiment_unchanged": true,
+  "review": "B independent frozen-design semantic review and diagnosis code review; A 379-map numeric replay. B did not independently repeat the full replay.",
+  "reproducibility": "Run module scripts.context_mixture.diagnose --sealed-run original attempt01 --destination a fresh separate directory; CPU dependencies of frozen evaluator; rejects output below original run."
+}

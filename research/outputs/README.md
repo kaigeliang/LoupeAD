@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [ContextMixture第一阶段小规模验证](context_mixture_pilot_v1/README.md)：四类379test含全部251normal，固定主候选26FP/124FN，官方51/18、Hi71/7、Lo53/10；精确Pixel AP5.17%对官方40.49%，NO_GO_FIXED_RECIPE。34项CPU、官方8pair零差异及缓存资格通过；B独立结果审计PASS、28例AI审图完成，第二阶段/全量未运行。
+- [ContextMixture第一阶段小规模验证](context_mixture_pilot_v1/README.md)：四类379test含全部251normal，固定主候选26FP/124FN，官方51/18、Hi71/7、Lo53/10；精确Pixel AP5.17%对官方40.49%，NO_GO_FIXED_RECIPE。34项CPU、官方8pair零差异及缓存资格通过；B独立结果审计PASS、28例AI审图完成，第二阶段/全量未运行。 缓存定位完成：未发现确定评分BUG，首要解释为低层同位置证据取代官方深层NN；全379图/6064区代数重放、正常图与KL/模式/汇总分解归档，因果分量仍有不可辨识边界。
 
 - [裁块融合资格、四类小试与误报定位](crop_fusion_pilot_v1/README.md)：原小试COMPLETE_VERIFIED / FIXED_GATE_NOT_MET；379test含全部251正常，官方51FP/18FN，裁块71/7。B24559项PASS，24新增FP与4移除FP完整审图；阈值上尾收缩及正常局部响应共同参与。解耦Lo报警＋Hi定位候选已实现，旧缓存回放53/10，明确POSTHOC_REPLAY、尚无新样本验证，0新增encoder/训练，不扩全量。
 

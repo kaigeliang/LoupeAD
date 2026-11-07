@@ -52,14 +52,64 @@
 
 [显示工具回执](execution/attempt01/visualization_receipt.json)：54页JPEG已全部生成后，索引保存因NumPy int64不能JSON序列化失败（return1）；保留此错误，单独从同一封存字段恢复整数索引（return0，56.12秒），0模型/0GPU、不覆写JPEG，不改score/evaluation seal。可复用visualize脚本已修正Python int转换并通过语法与NumPy序列化回归。原renderer及一次性索引恢复源码按回执hash保留远端独立postprocess目录，未来fixed脚本在Git；没有重跑实验。
 
-## 判定与现有证据边界
+## 缓存失败定位（2026-11-07，只读事后分析）
 
-[冻结门槛](execution/attempt01/evaluation.json)四项科学条件仅“FPR不超过官方+2pp”满足；Pixel AP高于最强简单对照2pp、高于Hi裁块2pp、Recall不低于官方均失败。实用条件中的两数据集FP不增加满足，但总FN严格减少失败。**科学门和实用门均FAIL，停止固定版本；不以次要臂替换主候选。**
+**判断：在已检查范围内未发现导致崩塌的确定实现BUG；首要诊断是共同的“低层外观距离＋固定位置候选”替换掉了官方有效的深层特征检索。正常模式选择未补偿这个损失，图像汇总又造成部分额外漏检。表示、距离、候选位置与尺度权重各自的因果份额，现有缓存不能分离证明。**
 
-- 失败不只是当前q95阈值偏高：主候选candle/pcb1/carpet Image AUROC分别27.59%/29.03%/33.48%，排序本身缺乏有效分离；Pixel AP也明显低于官方。
-- 失败不只由KL引入：ResidualOnly仍124FN，且主候选四张TP完全相同；移除KL不能恢复真实检出。
-- 正常模式选择尚无有效性证据：Uniform、HardContext、DetailMin、PrototypeMean都严重漏检，中心泄漏prior与Lo细节控制也未挽回。共同失败与固定位置低层外观比较缺乏正确对应/缺陷分离的假设相符，但本轮不能把唯一根因归结为模式选择、配准、raw或stem某单项；不另跑新消融佐证。
-- [2000次配对source-image bootstrap](execution/attempt01/image_bootstrap.json)固定K4及20cal、按类与标签分层。主减官方FN差的95%区间为[98,113]张，Recall差为[-88.28,-76.56]pp；不包含reference/cal不确定性，也不估计Pixel显著性。
+证据：[A完整CPU缓存诊断](cache_diagnosis.json)、[B独立语义审查](b_semantic_review.json)、[B诊断代码审查](b_cache_diagnosis_review.json)、[执行回执](cache_diagnosis_execution.json)。A重放379张已封存native map和379份模式metadata，包含全部251正常及128异常；80cal只读已有封存分数。0模型/权重读取/训练/GPU，0新增RGB或GT图像解码，0新检测臂或阈值，不扩cohort；GT位置统计来自已封存image_evaluation。成功重放97.49秒，和原实验耗时分开；不是一次新实验或独立确认。
+
+### 1. 数值实现没有显示出相应错误
+
+- 6064个区域独立scipy logsumexp重放：logπ最大误差1.78e-15，logw/KL/F最大误差0；区域平均R与ΣwE最大误差3.55e-15。原生M=R+C最大误差2.71e-14，原图render后的线性分解误差8.36e-14。
+- 379张图的M/R读出与原封存分数最大误差均7.11e-15；使用原评价器相同top1边界tie规则，不用标签挑top像素。四类主细节/LoDetail尺度全部精确等于LOO记录的median，未触发floor，排除了自身全部旋转；没有重复平方variance、错source或阈值改写的证据。
+- 原CPU/native资格已核raw展开、stem坐标/卷积、中心屏蔽、dtype与chunk等价。官方whole路径和缓存输入对齐、深层特征一致；因此不是同一个DINO backbone在新环境中整体失效。这些检查不等于证明绝无任何BUG，尤其缓存未存的计算不能由输出完整反演。
+
+辅助诊断工具首轮在写JSON时遇到NumPy int64序列化错误：[原日志](cache_diagnosis_initial.log)保留；修正汇总整数、稳定LSE、tie和零分母处理后[成功日志](cache_diagnosis.log)完成。该辅助输出错误不在冻结检测源码内，没有改变任何旧分数或seal。B审查绑定最终diagnose源码`e1511cf9`；冻结core/run/evaluator未修改。
+
+### 2. 架构实际换掉了官方的异常证据
+
+| 项目 | 官方/Hi-Lo深层检索 | ContextMixture共同证据分支 |
+|---|---|---|
+| 缺陷表示 | 完整DINO最终patch token | raw4×4 RGB48＋仅第一层线性patch projection384 |
+| 对应范围 | 在参考bank保留的空间位置中做归一化最近邻 | 仅32个source-angle在同一个fine cell索引的MSE，无平移/形状/纹理相位配准 |
+| 完整DINO用途 | 构成异常距离本身 | 主要提供CLS prior与官方keep；其final patch-NN距离未进入候选异常图 |
+
+依据：[`core.detail`](../../../scripts/context_mixture/core.py#L92)、[`core.energies`](../../../scripts/context_mixture/core.py#L162)、[`run.pilot`](../../../scripts/context_mixture/run.py#L463)、[原深层bank/NN](../../../scripts/crop_fusion/core.py#L51)。对于同位置预处理RGB差Δu，stem差为`W D_std^-1 Δu`，固定bias与mean相消；raw是中心4×4选择。残差因而是由DINO线性权重构成的局部RGB二次距离，不能等同于经过全部attention层的深层patch距离。完整检测器仍含非线性的DINO prior和Gibbs，不把它说成整个模型纯线性。
+
+等尺寸、等网格只保证索引合法，**不保证同坐标是同一正常部位**。正常边缘/印字/网面的位置变化会产生高差异，而细小缺陷可能被正常外观差异压过；这与已审图例相符。它是由源码事实和所有同表示对照共同失败支持的首要解释，未做单因素新实验，不能宣称已经证明表示或配准单独贡献多少。
+
+### 3. 坏的响应排序先于q95报警
+
+下表每类32异常；“峰入GT”来自原图完整热图、与报警阈值无关。分数为该类同一方法的原始top1%分数，不跨类比大小。
+
+| 类 | 官方异常峰入GT /32 | 新方法峰入GT /32 | 正常test分数median | 异常分数median | 冻结q95 | 新方法FN |
+|---|---:|---:|---:|---:|---:|---:|
+| candle | 14 | 0 | 7.549 | 7.168 | 9.225 | 32 |
+| pcb1 | 10 | 0 | 3.802 | 3.657 | 3.943 | 32 |
+| capsule | 22 | 12 | 10.660 | 12.803 | 22.369 | 28 |
+| carpet | 28 | 5 | 1.666 | 1.639 | 2.097 | 32 |
+
+总计主候选17/128峰在GT，官方74/128；主top1%与GT相交63/128，官方127/128。candle全部32异常分数低于20cal的median，其中22张甚至低于全部20张cal。三类Image AUROC低于0.5；因此不是单纯门槛过严，调低τ不能修复排序本身。
+
+### 4. 正常模式选择有局限，但不是唯一坏掉的部分
+
+- ContextMixture124FN；Uniform121、HardContext116、区域DetailMin124、PrototypeMean116。去掉context偏好、改硬选、在固定32同位置假设中选区域最低差异都未接近官方18FN。HardContext比主候选少8FN，说明混合配方确实有影响，但不能解释全部官方差距；DetailMin不是任意空间的GT oracle，不能据它声称所有正常模式策略都不可能有效。
+- context先验的有效模式数`exp(H)`按类的区域中位数分别27.37/20.72/11.52/17.06（最多32），candle先验接近分散；最高prior与最低区域E仅879/6064区域相同（14.50%）。这是context偏好与低层能量偏好的分歧，**不是正常模式“选错率”**，因为最低E不是正确正常对应的真值。
+- 一个posterior服务整个4×4划分区域，E对区域所有fine cells取均值；尺度拟合却用HardContext选中mode的keep内残差，最终报警又只看keep后的top1%。小缺陷只占区域很少位置，三种目标有设计失配风险。capsule的已选R残差质量约63–66%在PCA keep外，而carpet keep全为1仍32异常全漏；既不能把全失败归咎mask，也不能把keep外质量当成“真实背景驱动了选择”的证明。证明选择由背景驱动需要每mode的内/外E差，缓存没有该项。
+
+### 5. KL、尺度和汇总分别能解释什么
+
+- **KL不是主要来源**：在原M top1%位置上的C贡献，379图median1.19%、max9.32%，0张达到50%；去掉KL仍124FN，四张TP身份也相同。正常/异常C贡献median1.28%/0.78%，未提供有效缺陷分离。
+- **尺度没有发现算错，但其建模并不被证明合理**：只用K4的跨来源外观差拟合，并不是测量到缺陷/噪声的概率分布；raw/stem相对权重与E相对prior的温度可能有影响。不能说“variance大把异常压小，所以改小就能好”：固定matching下整体正缩放分数也会同比缩放各自正常q95，判断不变。
+- **汇总确实漏掉部分已有局部证据**：124张FN中14张M峰在GT；9张GT峰高于当前图像τ（capsule8、carpet1），却因top1%均分不足未报警。这是固定阈值下的描述，9不是max方法可救回数、可用干预上界或新性能结果。W_map_top1保留官方深层距离后仍仅14FN，说明top1%本身不是整体崩塌的充分解释。
+
+**未辨识的部分**：没有保存query/reference raw、stem张量，也没有每参考逐格e及raw/stem分量；不能精确拆出raw和stem谁贡献最大，也不能在不重新编码的前提下验证“只改对应/只保留深层表示”各能恢复多少。此次按用户要求停在缓存证据，不补新模型、参数搜索、空间重路由、阈值替换、第二阶段或全量。
+
+## 冻结判定保持
+
+[四项科学条件](execution/attempt01/evaluation.json)仅“FPR不超过官方+2pp”满足；Pixel AP高于最强简单对照2pp、高于Hi裁块2pp、Recall不低于官方均失败。实用条件中的两数据集FP不增加满足，但总FN严格减少失败。**科学门和实用门均FAIL，仍为NO_GO_FIXED_RECIPE，不以诊断或次要臂改判。**
+
+[2000次配对source-image bootstrap](execution/attempt01/image_bootstrap.json)固定K4及20cal、按类与标签分层。主减官方FN差的95%区间为[98,113]张，Recall差[-88.28,-76.56]pp；不含reference/cal不确定性，不估计Pixel显著性。
 
 ## 实现、官方与缓存资格
 

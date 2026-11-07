@@ -1,6 +1,6 @@
 # 当前状态与待办
 
-## 当前：AB-014 ContextMixture阶段A小试（COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE）
+## 当前：AB-014 ContextMixture缓存失败定位（COMPLETE_CPU_CACHE_DIAGNOSIS / 原NO_GO保持）
 
 - 用户2026-11-07授权按冻结方案实现，通过CPU/官方一致性后仅跑第一阶段379test（全部251normal＋128anomaly），对照官方/Hi/Lo与简单模式；背景/KL主导救回单列；阶段B和全量禁止。算法、门槛和原三份设计SHA均未改变。
 - A实现/运行/集成，B crop_review独立评价器实现（A复核）、核心/guard/pre-run与结果复核；不通过用户转交。分支research/reference-difference-design；依赖未合并crop-fusion/协议链，不merge、不改报告。唯一结果入口[ContextMixture](research/outputs/context_mixture_pilot_v1/README.md)，合同contract0c8422de；scoring/evaluator仅接受阶段A名单。
@@ -9,6 +9,10 @@
 - 固定候选为NO_GO_FIXED_RECIPE：FP/FN26/124，官方51/18，Hi71/7，Lo53/10；精确四类macro Pixel AP5.17%对官方40.49%、Hi48.27%、Lo47.71%。主候选Recall3.125%；相对三主对照无救回，相对官方丢106原TP/新增23FP/移除48FP。R-only同124FN；不调阈值/重选臂挽救。
 - B独立结果PASS（receipt4928a6e5）：475RGB/128mask/251正常/全379×12判断、48类臂q95、七组配对、379主图归因、2000bootstrap及预算复核；48个固定像素subset oracle最大误差2.887e-15，未独立重算全量像素。A已审7页28例含15正常，54页214案例图册远端保留、本地归档已阅页；唯一simple-control救回capsule/crack/003主峰为正常轮廓/背景交界，非R支持、非KL主导，不算有效缺陷救回。三主对照无救回，背景/KL救回名单空。显示索引int64序列化错误仅元数据恢复，图片和评分/评价seal未变，错误回执保留。
 - 远端唯一run：kliang-server:/data/disk1/home/kgliang033/runs/context_mixture_stageA_v1_20261107/attempt01，冻结源码context-mixture-stageA-src-20261107。第二阶段始终NOT_AUTHORIZED_NOT_RUN；历史暴露开发数据，不是鲁棒性或独立确认结果。结果与独立回执已归档，任务分支正常push；不合并dev/main，不启动新实验。
+
+- 追加用户指令的只读CPU缓存定位已完成：A379图/6064区域重放，80cal仅读旧score，0模型/权重/训练/GPU/新增RGB或GT解码/新检测臂。logπ误差1.78e-15，logw/KL/F误差0，R区域均值误差3.55e-15，M/R读出误差7.11e-15；尺度/LOO/source索引精确重建，旧seal全保持。辅助诊断JSON首轮int64写出失败记录保留，修正后成功97.49秒；不是原实验重跑或评分bug。源码diagnose e1511cf9，结果和日志/执行回执追加既有唯一入口。
+- B独立语义审查a2296b85/缓存诊断代码审查8916c4b3 PASS，未发现确定冻结评分BUG；首要解释是官方final-DINO空间NN被低层同位置RGB/stem二次距离替换，而非单独KL/阈值。主异常峰入GT17/128对官方74/128；candle/pcb0/64。124FN仅14峰在GT、9的GT峰高于当前image tau（描述性，不是max方案成绩）。KL报警top1贡献median1.19%/max9.32%、0张主导；prior effective模式仍分散，简单head均严重漏检。raw/stem及per-mode逐格e未存，不能唯一分离表示/距离/对应或证明背景驱动选择。B复核源码及sealedJSON关键计数，A完成全缓存代数，不冒称B重复全重放。已在既有README集中解释，不改原科学判定、不运行新实验或StageB/全量；普通任务分支push，不合并。
+
 
 ## AB-012 裁块融合小试与误报定位（已审核，修复候选待新样本验证）
 

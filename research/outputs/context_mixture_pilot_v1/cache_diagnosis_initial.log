@@ -1,0 +1,36 @@
+CACHE_DIAG 1 /379
+CACHE_DIAG 51 /379
+CACHE_DIAG 101 /379
+CACHE_DIAG 151 /379
+CACHE_DIAG 201 /379
+CACHE_DIAG 251 /379
+CACHE_DIAG 301 /379
+CACHE_DIAG 351 /379
+Traceback (most recent call last):
+  File "/tmp/context-mixture-cache-diagnosis-20261107/diagnose.py", line 206, in <module>
+    main()
+  File "/tmp/context-mixture-cache-diagnosis-20261107/diagnose.py", line 191, in main
+    ev.save(dest/'cache_diagnosis.json',dict(status='COMPLETE_CPU_CACHE_DIAGNOSIS',posthoc=True,
+  File "/data/disk1/home/kgliang033/projects/context-mixture-stageA-src-20261107/scripts/context_mixture/evaluate.py", line 60, in save
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/data/disk1/home/kgliang033/.local/share/aiaa3201/python311/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

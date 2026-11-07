@@ -1,0 +1,482 @@
+{
+  "status": "COMPLETE_STATIC_SEMANTIC_REVIEW_NO_NEW_EXPERIMENT",
+  "timestamp_utc": "2026-11-07T06:38:01.019211+00:00",
+  "root": "/Users/kaigeliang/course/y3/cv/project/robustness-next-plan",
+  "main_conclusion": "No definite frozen scoring implementation bug found in reviewed scope. The leading diagnosis is a shared design bottleneck: replacing final-DINO normalized spatial NN evidence with low-level same-position RGB/stem residuals, with context weighting unable to compensate. Exact causal split among representation, candidate geometry and metric is not identified by existing caches.",
+  "confirmed_frozen_scoring_bugs": [],
+  "not_a_proof_of_absence_of_all_bugs": true,
+  "source_sha256": {
+    "scripts/context_mixture/core.py": "a217f8a57ac19c72c831bc01a4be5959f313d7d1b994a522d304791be332244b",
+    "scripts/context_mixture/run.py": "2a6d5e8e6139e0d53a8cd58fd3266dd2dbc60c29524c8a70886a7f9149d162d5",
+    "scripts/crop_fusion/core.py": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da"
+  },
+  "frozen_design_sha256": {
+    "README.md": "49465b06aa0bbd7b45708fd49b940d4cd48d0d1c31a2f4265b634de12d211519",
+    "architecture_protocol.json": "e77d2211e21a0e5d3f481ceb6cf0c4eec55d6128e14b1d8abeaa6985d400c3e6",
+    "selection_manifest.json": "9ce3c5ffa178cb5aff48d1f3fbc94f5ef91e41a0dc0cb9f0ef2cfd89b873ad2e"
+  },
+  "sealed_evaluation_sha256": "fc5891cc9ccb7a102c3ea25352710cd766bfb8b6bead7d57d5b9ae1aaa4aed88",
+  "findings": [
+    {
+      "id": "S1",
+      "priority": 1,
+      "classification": "VERIFIED_CODE_FACT_WITH_LEADING_CAUSAL_HYPOTHESIS",
+      "title": "The final DINO patch detector was replaced, not locally improved",
+      "code": [
+        "core.py:92-103",
+        "core.py:162-169",
+        "run.py:463-470",
+        "scripts/crop_fusion/core.py:51-67"
+      ],
+      "protocol": "README.md:61-66,88-102",
+      "fact": "The anomaly evidence is same-position raw48 and bare linear patch_embed stem384 MSE. DINO final CLS is used for prior and whole final patch features for official keep/baseline parity; the candidate does not retain the official final-layer normalized patch-NN evidence.",
+      "algebra": "For preprocessed 14x14 RGB difference du, raw=S du and stem=W D_std^-1 du; fixed mean and bias cancel. e=du^T[S^T S/(96 v_raw)+D_std^-T W^T W D_std^-1/(768 v_stem)]du. The residual is a learned linear RGB quadratic metric; the complete detector is still nonlinear through DINO prior and Gibbs posterior.",
+      "support": "All eight low-level same-position arms fail badly despite different priors/aggregators. This supports a shared evidence/candidate-space bottleneck but does not isolate representation from geometry or metric.",
+      "cache_refutation": "A successful low-level arm or strong localization in saved residual-only maps would weaken this account; neither aggregate exists here. Separating raw from stem causally is impossible with saved combined maps alone."
+    },
+    {
+      "id": "S2",
+      "priority": 1,
+      "classification": "DESIGN_LIMITATION_NOT_IMPLEMENTATION_BUG",
+      "title": "Equal image grids do not establish local physical correspondence",
+      "code": [
+        "core.py:148-150",
+        "core.py:168-169",
+        "run.py:413-434"
+      ],
+      "protocol": "README.md:45-49",
+      "fact": "Every fine cell has only32 same-index source-angle candidates. Official patch NN can use every reference spatial location, about32*Gh*Gw candidates, in a normalized final-DINO space. Both candidate space and representation changed. Rotating reference RGB on a fixed reflected canvas does not align translations, object shape, phase of textures or component layout.",
+      "support": "Unmasked carpet also misses all32 selected anomalies, so PCA mask failure cannot explain the whole collapse. Normal-source LOO residuals represent cross-object mismatch rather than a measured defect/noise distribution.",
+      "cache_refutation": "Inspect saved prior/posterior source-angle metadata and already-rendered normal/error atlases. Low nearest distance from an old official map with high new residual supports different explanations of the same region but does not by itself prove the physical correspondence is wrong. Fine per-mode correspondence evidence was not saved."
+    },
+    {
+      "id": "S3",
+      "priority": 2,
+      "classification": "DESIGN_OBJECTIVE_MISMATCH_WITH_NONIDENTIFIABLE_CAUSAL_STRENGTH",
+      "title": "Routing optimizes all-region average energy; scoring retains only keep region and top1 percent",
+      "code": [
+        "core.py:137-151",
+        "core.py:181-194",
+        "core.py:234-244"
+      ],
+      "protocol": "README.md:80-84,92-110",
+      "fact": "Scale fit averages kept cells of a hard-context mode; Gibbs E averages every fine cell, including excluded areas; one posterior covers a quarter-by-quarter image region. The final map is keep-masked and top1 pooled. A small defect changes regional E only by its area fraction.",
+      "caveat": "Outside-keep R mass is not proof background drives mode selection. A mode-independent added component shifts all E equally and leaves w unchanged. Per-mode kept/excluded E contrasts are absent. PCA keep-excluded does not mean true background.",
+      "cache_refutation": "Use saved E/prior/posterior/region keep fraction and existing R/C maps to measure objective mismatch descriptively; do not relabel prior-vs-min disagreement as mode-selection error or run a new foreground-only selector."
+    },
+    {
+      "id": "S4",
+      "priority": 2,
+      "classification": "VERIFIED_CORRECT_IMPLEMENTATION_WITH_SCALE_MODEL_LIMITATION",
+      "title": "No double-squared variance or self-source LOO leak; scale magnitude alone is not causal",
+      "code": [
+        "core.py:127-158",
+        "core.py:162-169",
+        "run.py:440-450,497-507"
+      ],
+      "protocol": "README.md:78-84",
+      "fact": "All four sealed scale files exactly reproduce the median of recorded source-region MSE, squared floors inactive, own source excluded across rotations. Both calibration and test use the same K4x8 inference hypotheses; K3 only defines LOO scale fitting.",
+      "algebra": "If both variances are multiplied by a common positive factor while matching remains fixed, HardContext/PrototypeMean maps, image scores and their own q95 scale identically: decisions and rankings are unchanged. In Gibbs, scales can change raw/stem relative importance and E-versus-prior temperature; they are not a direct probability calibration.",
+      "cache_refutation": "Recorded LOO group statistics can verify the formula and rough normal residual heterogeneity. They cannot decompose each test residual into raw/stem or show that a large scalar alone caused a miss."
+    },
+    {
+      "id": "S5",
+      "priority": 2,
+      "classification": "EXISTING_CONTROLS_RULE_OUT_SINGLE_CAUSE_STORIES",
+      "title": "Neither threshold, readout, KL nor strict center masking alone explains the gap",
+      "code": [
+        "core.py:213-217",
+        "core.py:234-244",
+        "run.py:467-470"
+      ],
+      "protocol": "README.md:102-110,139-149",
+      "support": "W_map_top1 retains PixelAP0.404913 and imageAUROC0.929691/FN14. Main is PixelAP0.051719/imageAUROC0.395784/FN124: ranking is already poor before any threshold. ResidualOnly FN124; LeakyPrior FN124; Uniform FN121; LoDetail FN116 but PixelAP0.051982. Therefore these individual mechanisms are not sufficient explanations of the 106 new misses.",
+      "caveat": "These comparisons do not prove the mechanisms have zero effect, nor causally isolate the common raw/stem/positional metric. Changing thresholds could trade FP/FN but cannot repair AUROC or AP by a monotone transform."
+    },
+    {
+      "id": "S6",
+      "priority": 3,
+      "classification": "VERIFIED_DESIGN_CHOICE_AND_LIMITATION",
+      "title": "Regional KL is a constant field and its variational identity does not certify localization",
+      "code": [
+        "core.py:183-205",
+        "core.py:234-244"
+      ],
+      "protocol": "README.md:100-110",
+      "fact": "C=KL is broadcast uniformly over a region, then interpolated, keep-masked and smoothed. mean(M)=F holds before these operations, not for final top1 image score. It can create regional/boundary responses; neither C nor a GT-touching top1 proves a fine defect explanation.",
+      "support": "Existing ResidualOnly still has124FN, so KL is not necessary for severe detection failure.",
+      "cache_refutation": "Measure actual C contribution at the same frozen M top1 membership; use existing R-only comparison, not a newly tuned detector."
+    },
+    {
+      "id": "S7",
+      "priority": 3,
+      "classification": "NO_DETECTED_GEOMETRY_IMPLEMENTATION_DEVIATION",
+      "title": "Fine coordinates, RGB channel order and patch centers are consistent with the frozen spec",
+      "code": [
+        "core.py:37-40,50-88,94-103",
+        "run.py:230-239,251-255,418-422"
+      ],
+      "protocol": "README.md:45-66",
+      "fact": "Hi directly resizes original/rotated RGB to2x pretrim whole then trims; Lo alone upsamples whole pretrim. stride4/pad5/kernel14 centers at4i+1.5, identical to raw4x4 cell center. Outputfinegrid=finepixels/4=7*wholegrid. RGB conversion, source/query same projection and geometry assertion agree with spec.",
+      "caveat": "Initial resizing/rotation and original-size field projection still lose or redistribute details; correct coordinates are not correct semantic alignment."
+    }
+  ],
+  "scale_metadata_checks": [
+    {
+      "file": "mvtec_ad_capsule.json",
+      "sha256": "c8a24eb7a3b6a76f7dbdc5958f49070efe43dd293c99a4f251e64332b01cb64c",
+      "groups": {
+        "fit": {
+          "declared_variances": [
+            0.0012093456487035244,
+            0.0001654041222012442
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.0012093456487035244,
+            0.0001654041222012442
+          ],
+          "kept_source_regions": 32,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        },
+        "lo_fit": {
+          "declared_variances": [
+            0.0011278087824237227,
+            0.00010264413687035231
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.0011278087824237227,
+            0.00010264413687035231
+          ],
+          "kept_source_regions": 32,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "file": "mvtec_ad_carpet.json",
+      "sha256": "bd6e2f3b6e3a80bea1f23f723870b8945fdb84b7f742bc7e5dd0b44633e1c9b1",
+      "groups": {
+        "fit": {
+          "declared_variances": [
+            0.037482806906061004,
+            0.009187235941938519
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.037482806906061004,
+            0.009187235941938519
+          ],
+          "kept_source_regions": 64,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        },
+        "lo_fit": {
+          "declared_variances": [
+            0.03466892813985721,
+            0.005853443199905637
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.03466892813985721,
+            0.005853443199905637
+          ],
+          "kept_source_regions": 64,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "file": "visa_candle.json",
+      "sha256": "3555e809456af3bef4e7173d27daf40be69755dcc766066b527e8602fdcc5055",
+      "groups": {
+        "fit": {
+          "declared_variances": [
+            0.028457976899123383,
+            0.003093508811168118
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.028457976899123383,
+            0.003093508811168118
+          ],
+          "kept_source_regions": 64,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        },
+        "lo_fit": {
+          "declared_variances": [
+            0.02754451128950839,
+            0.0016976882694674418
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.02754451128950839,
+            0.0016976882694674418
+          ],
+          "kept_source_regions": 64,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "file": "visa_pcb1.json",
+      "sha256": "e605afb4f8fa901a2a772aac850b365ede62899e7408d58bfde11715837cb26e",
+      "groups": {
+        "fit": {
+          "declared_variances": [
+            0.05335045337092313,
+            0.013945544305100942
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.05335045337092313,
+            0.013945544305100942
+          ],
+          "kept_source_regions": 40,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        },
+        "lo_fit": {
+          "declared_variances": [
+            0.047367697902190004,
+            0.007697121253983323
+          ],
+          "recomputed_from_sealed_LOO_statistics": [
+            0.047367697902190004,
+            0.007697121253983323
+          ],
+          "kept_source_regions": 40,
+          "records": 64,
+          "no_self_source": true,
+          "floor_active": [
+            false,
+            false
+          ]
+        }
+      }
+    }
+  ],
+  "existing_global_macro": [
+    {
+      "dataset": "all",
+      "arm": "AD_official",
+      "class_count": 4,
+      "pixel_ap": 0.4049131035736978,
+      "pixel_auroc": 0.989957100733909,
+      "image_auroc": 0.9169157608695652,
+      "fpr": 0.22720496894409936,
+      "recall": 0.859375,
+      "fp": 51,
+      "fn": 18,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "W_map_top1",
+      "class_count": 4,
+      "pixel_ap": 0.4049131035736978,
+      "pixel_auroc": 0.989957100733909,
+      "image_auroc": 0.9296908967391304,
+      "fpr": 0.21347826086956523,
+      "recall": 0.890625,
+      "fp": 54,
+      "fn": 14,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "CropFusion_K",
+      "class_count": 4,
+      "pixel_ap": 0.48267329898573375,
+      "pixel_auroc": 0.9904763795990811,
+      "image_auroc": 0.9488688858695653,
+      "fpr": 0.29843167701863355,
+      "recall": 0.9453125,
+      "fp": 71,
+      "fn": 7,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "LoFusion_K",
+      "class_count": 4,
+      "pixel_ap": 0.4771275427061442,
+      "pixel_auroc": 0.9905675146065503,
+      "image_auroc": 0.9486616847826088,
+      "fpr": 0.24057453416149066,
+      "recall": 0.921875,
+      "fp": 53,
+      "fn": 10,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "ContextMixture",
+      "class_count": 4,
+      "pixel_ap": 0.0517190424245248,
+      "pixel_auroc": 0.7683493116752081,
+      "image_auroc": 0.39578416149068324,
+      "fpr": 0.07142857142857142,
+      "recall": 0.03125,
+      "fp": 26,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "UniformMixture",
+      "class_count": 4,
+      "pixel_ap": 0.05050253644652802,
+      "pixel_auroc": 0.7670614552388194,
+      "image_auroc": 0.37416052018633544,
+      "fpr": 0.09,
+      "recall": 0.0546875,
+      "fp": 36,
+      "fn": 121,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "HardContext",
+      "class_count": 4,
+      "pixel_ap": 0.0335910184676242,
+      "pixel_auroc": 0.7754569388640827,
+      "image_auroc": 0.4751640139751553,
+      "fpr": 0.07423913043478261,
+      "recall": 0.09375,
+      "fp": 23,
+      "fn": 116,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "DetailMin",
+      "class_count": 4,
+      "pixel_ap": 0.05253383944790186,
+      "pixel_auroc": 0.793587143353707,
+      "image_auroc": 0.45227532996894404,
+      "fpr": 0.01,
+      "recall": 0.03125,
+      "fp": 4,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "PrototypeMean",
+      "class_count": 4,
+      "pixel_ap": 0.02872484514756155,
+      "pixel_auroc": 0.731381532623789,
+      "image_auroc": 0.4325820069875776,
+      "fpr": 0.09979813664596274,
+      "recall": 0.09375,
+      "fp": 34,
+      "fn": 116,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "LeakyPrior",
+      "class_count": 4,
+      "pixel_ap": 0.05097955799868991,
+      "pixel_auroc": 0.7699877804715345,
+      "image_auroc": 0.39190799689440997,
+      "fpr": 0.06642857142857143,
+      "recall": 0.03125,
+      "fp": 24,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "LoDetail",
+      "class_count": 4,
+      "pixel_ap": 0.051982375468590386,
+      "pixel_auroc": 0.76812119827238,
+      "image_auroc": 0.46307550465838504,
+      "fpr": 0.09642857142857142,
+      "recall": 0.09375,
+      "fp": 36,
+      "fn": 116,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "dataset": "all",
+      "arm": "ResidualOnly",
+      "class_count": 4,
+      "pixel_ap": 0.05223920724844964,
+      "pixel_auroc": 0.7704037098821667,
+      "image_auroc": 0.40120196040372674,
+      "fpr": 0.07392857142857143,
+      "recall": 0.03125,
+      "fp": 27,
+      "fn": 124,
+      "normal": 251,
+      "anomaly": 128
+    }
+  ],
+  "cache_limits": [
+    "No per-mode per-cell e saved",
+    "No saved query/reference raw/stem tensors; exact test raw-vs-stem split is underdetermined",
+    "Regional E and posterior summaries cannot establish correct physical correspondence",
+    "Keep-excluded residual mass cannot isolate background-driven routing",
+    "Existing arms change multiple aspects together; shared failure does not identify a single causal factor"
+  ],
+  "allowed_next_analysis": "Only existing-cache decomposition and already-generated visual evidence; no new detector score, model forward, training, parameter/threshold search or Stage B.",
+  "new_model_forwards": 0,
+  "new_experiments": 0,
+  "RGB_or_GT_decodes": 0,
+  "additional_agents": 0,
+  "existing_peak_evidence": {
+    "source": "research/outputs/context_mixture_pilot_v1/execution/attempt01/image_evaluation.json",
+    "source_sha256": "0b5be358e5a6640410445e85e0106d254173d2e5c5c1011676a8b71e8c66f6db",
+    "main_anomaly_M_peak_any_GT": 17,
+    "official_anomaly_M_peak_any_GT": 74,
+    "anomaly_count": 128,
+    "main_candle_pcb_peak_any_GT": 0,
+    "official_candle_pcb_peak_any_GT": 24,
+    "visa_anomalies": 64,
+    "main_FN": 124,
+    "main_FN_with_M_peak_any_GT": 14,
+    "main_FN_with_GT_pixel_peak_above_current_image_threshold": 9,
+    "interpretation": "Most missed cases do not have their global maximum on the labelled defect, so a high q95 alone is not the observed failure. Nine GT-pixel-peak-above-current-image-threshold cases exhibit pooling dilution; this is not a hypothetical max detector score, a guaranteed rescue count or an upper bound on other interventions."
+  }
+}
