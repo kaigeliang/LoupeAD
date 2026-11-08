@@ -1,0 +1,107 @@
+{
+  "version": "deep-position-stageA-cache-control-v1",
+  "status": "FROZEN_AUTHORIZED_STAGE_A_ONLY",
+  "execution_authorization": "User2026-11-08: history reuse then frozen deep cross-vs-same position cache control; all stageA normals; no stageB/full",
+  "context_contract_sha256": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+  "stage": "stageA_only",
+  "cohorts": {
+    "visa/candle": [
+      100,
+      32
+    ],
+    "visa/pcb1": [
+      100,
+      32
+    ],
+    "mvtec_ad/capsule": [
+      23,
+      32
+    ],
+    "mvtec_ad/carpet": [
+      28,
+      32
+    ]
+  },
+  "normal_budget": {
+    "K": 4,
+    "seed": 0,
+    "calibration_per_class": 20,
+    "extra_fit": 0,
+    "test_normal": 251,
+    "test_anomaly": 128
+  },
+  "historically_exposed": true,
+  "anomaly_subsampling": "Original lexicographic first32 per class, unchanged; type-order bias",
+  "arms": [
+    "Cross_native",
+    "Same_native",
+    "Cross_rendered",
+    "Same_rendered"
+  ],
+  "primary_pair": [
+    "Cross_native",
+    "Same_native"
+  ],
+  "readout_control_pair": [
+    "Cross_rendered",
+    "Same_rendered"
+  ],
+  "representation": "Exact same frozen final-DINO whole features from attempt03; 32 modes ordered sorted source then angle0:45:315, row-major tokens; all reference tokens, no reference keep filtering",
+  "matching": {
+    "cross": "CPU FAISS IndexFlatL2 across all32*Gh*Gw reference tokens; existing sealed scores/maps reused",
+    "same": "At query native patch index p, min over32 reference mode tokens at same index p. No offsets/warp/prior/posterior/extra crop or regional mixing",
+    "normalization": "Shared FAISS FP32 row L2 normalization",
+    "distance": "half squared L2; same-cell direct FP64 differences after same FP32 normalization, cross FAISS FP32; fixed tolerance2e-5 with oracle checks",
+    "geometry": "Require identical grid within class, including all32 reference canvases; otherwise STOP"
+  },
+  "query_keep": "Unchanged official PCA/morphology recipe from cached final features; assert all379test keeps equal sealed ContextMixture keep_grid",
+  "postprocess": "Unchanged cv2 INTER_LINEAR grid-to-original then Gaussian sigma4, identical for both candidate ranges; native uses grid score, rendered uses the very same map",
+  "score": {
+    "native": "mean largest floor(.01*Gh*Gw), min1, grid distances including zeros",
+    "rendered": "mean largest floor(.01*H*W), min1, original-map pixels including zeros"
+  },
+  "threshold": "Each arm same20 normal-cal linear q95; no fit, labels or cal tokens in bank; native/rendered thresholds separate and frozen per class before test; score>tau",
+  "qualifications": {
+    "before_any_test": "All4classes x first2 normalcal full CPU NN reproduce both sealed official-native and W-rendered scores <=2e-5; eight deterministic kept cells per probe independently direct FP64 full bank",
+    "all_images": "First16 evenly spaced retained query cell indices, or all if fewer; CPU fullNN sampled distance <=same-cell distance+2e-5, all459 includingcal; hash every587 feature file before/after",
+    "cpu": "Rectangular spatial permutation counterexample; canonical modes/ties/mask; scalar oracle and global containment; geometry/mode guards; frozen output guards; paired bootstrap known effect",
+    "GT_barrier": "After score seal and before first GT: reject duplicate/missing/extra rows/maps/roles, require exact459 roles/four finite arms and threshold keys, independently reproduce each20cal q95, verify all459 grid NPZ hashes; old seals reverified before and after evaluation."
+  },
+  "evaluation": {
+    "pixel": "Exact original all-test pixels, all251normal zero masks; perclass AP/AUROC and macro; same native/rendered share one map, exact metrics computed once/class; Cross pixel metrics from matching exact old seal",
+    "image": "Perclass and macro AUROC/FPR/Recall, FP/FN counts; each readout paired changes and GTpeak/top1 support; noGT-top1 != semantic background",
+    "uncertainty": "2000 paired source-image stratified class/label bootstrap seed20261108, conditional fixedK4/cal; no pixel significance"
+  },
+  "interpretation": [
+    "Diagnostic, not new method or novelty, robustness, unseen confirmation or deployment efficiency.",
+    "Candidate range and number change together; cannot uniquely attribute geometry versus cardinality.",
+    "Same-deep vs old raw/stem ContextMixture also changes metric/grid/mixing/readout branch. Not isolated raw-vs-stem or a causal percentage.",
+    "No new radius/random/seed search, threshold replacement, representation fitting or arm selection after test."
+  ],
+  "budget": {
+    "encoder_forwards": 0,
+    "weight_reads": 0,
+    "training_updates": 0,
+    "GPU_calls": 0,
+    "cpu_threads": 6,
+    "wall_seconds": 7200,
+    "ram_gib": 32,
+    "new_disk_gib": 20
+  },
+  "stop": "Cache/hash/grid/source/environment mismatch, normal qualification>2e-5, numerical/subset violation or budget stops; no silent fallback/retry; preserve failure. No StageB/full regardless of result.",
+  "cache_inventory_sha256": "3ae33ed1d78c3c1a9f7f2aaa14a9725365d287e0baec163f0936c712a914807d",
+  "source_sha256": {
+    "scripts/context_mixture/deep_position.py": "37698a65af4c7b9c04ed8618f2f4f489d433569fe6ca13387c562cc2adc3c2ec",
+    "scripts/context_mixture/test_deep_position.py": "7b1035446b1c161d3918f5fc78af64903912a0689c2f07a1e6efbc24fe62c875",
+    "scripts/context_mixture/evaluate.py": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "scripts/crop_fusion/core.py": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da"
+  },
+  "historical_inputs": {
+    "research/outputs/context_mixture_pilot_v1/contract.json": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+    "research/outputs/context_mixture_pilot_v1/execution/attempt01/score_seal.json": "2a6f9bb68f3a2fc47781dea29406496e7ef5d6a3867ccdb50391ccf4e475fe1e",
+    "research/outputs/context_mixture_pilot_v1/execution/attempt01/evaluation_seal.json": "31cf14a07782df11038d1304d55c6db9fe566f73b63e046aa5c382a684ddf9ca",
+    "research/outputs/deep_position_control_v1/history_reuse.json": "cc63879209cad75b4c58bc23849ceab75ea184664f59ce5f5922b9ce520a64a7",
+    "research/outputs/deep_position_control_v1/b_history_review.json": "c3b9e99cd39f2fba0b91c8f129c05ca97be93a3c72f70f3b0ab6d7849055882d",
+    "research/outputs/deep_position_control_v1/cpu_qualification.json": "124154cd173ead101a1816577ca849e531a5dcdd065b6c740e901a31643607ab"
+  }
+}

@@ -1,6 +1,15 @@
 # 当前状态与待办
 
-## 当前：AB-014 ContextMixture缓存失败定位（COMPLETE_CPU_CACHE_DIAGNOSIS / 原NO_GO保持）
+## 当前：AB-015 深层特征跨位置/同格缓存对照（协议/缓存已冻结，等待最终预审）
+
+- 用户2026-11-08明确授权核对等价历史、复用缓存，缺项则冻结协议并比较跨位置和严格同格深层匹配，原stageA全部正常图评价；禁止第二阶段/全量。0 encoder/训练/GPU，不改旧ContextMixture NO_GO及冻结输入/报告。
+- A历史核对/协议/实现/CPU运行与集成，B crop_review独立历史与预审/结果复核；只B独立/tmp，不由用户转交微步骤。任务分支research/deep-position-control，base fb44335，依赖未合并reference-difference-design及crop-fusion链，不假设dev含依赖，不合并。
+- 当前已查spatial_reference_screen（identity bank半径.125、旧seed/cohort，不是严格同格32模式）、reference_spatial_cover（聚合）、spatial_capped（分数校正）及其他位置历史，无严格等价结果。B历史回执c3b9e99归档；复用官方/W_map的旧379test/80cal分数、原图指标/图和全部whole DINO特征，补两种匹配规则下相同读出的缓存控制。
+- 唯一入口research/outputs/deep_position_control_v1/README.md；同原candle/pcb1/capsule/carpet K4seed0，251normal+128anomaly、80cal、16正常reference。直接沿用ContextMixture原scope和资产SHA；历史暴露/排序前32异常偏差披露，不称独立确认。
+- 协议08d50021、587份特征catalogue3ae33ed1、源码37698a65已冻结；A最终7项CPU PASS、B独立5项toy PASS。新增GT前严格完整性/四臂finite/全部459图SHA/各20cal q95复算门；CPU正常资格先于所有test。同格仅改变候选范围，native/rendered两组配对避免汇总混淆；范围和候选数同时变，不宣称物理配准独立因果。当前真实normal NN资格和新test均NOT_RUN，待B最终预审。
+- 预算暂定CPU6线程/7200秒/32GiB RAM/20GiB新盘、0新模型/权重/GPU；精确全正常像素AP/AUROC、新增/移除FP/FN和GT峰支持，第二阶段/全量任何结果均不启动。A技术AWAITING_FINAL_B_REVIEW；运行前B预审与CPU PASS，普通任务分支push已在既有授权覆盖。
+
+## AB-014 ContextMixture缓存失败定位（COMPLETE_CPU_CACHE_DIAGNOSIS / 原NO_GO保持）
 
 - 用户2026-11-07授权按冻结方案实现，通过CPU/官方一致性后仅跑第一阶段379test（全部251normal＋128anomaly），对照官方/Hi/Lo与简单模式；背景/KL主导救回单列；阶段B和全量禁止。算法、门槛和原三份设计SHA均未改变。
 - A实现/运行/集成，B crop_review独立评价器实现（A复核）、核心/guard/pre-run与结果复核；不通过用户转交。分支research/reference-difference-design；依赖未合并crop-fusion/协议链，不merge、不改报告。唯一结果入口[ContextMixture](research/outputs/context_mixture_pilot_v1/README.md)，合同contract0c8422de；scoring/evaluator仅接受阶段A名单。

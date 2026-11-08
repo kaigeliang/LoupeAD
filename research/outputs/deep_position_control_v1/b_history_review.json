@@ -1,0 +1,61 @@
+{
+  "task": "AB-015",
+  "status": "NO_STRICT_EQUIVALENT_FOUND_IN_REVIEWED_HISTORY",
+  "head": "fb443357eeedd5074e7fb547cbd1a286bda599f3",
+  "scope": "Read-only current output index, results-audit ledger search, relevant protocol/source files; not a proof of absence in all Git history or remote caches. No model, real scoring, GT decode, or GPU run.",
+  "source_sha256": {
+    "research/outputs/spatial_reference_screen_v1/protocol.json": "f5bf3affcb7b4e70233ae41a8b87a87a8847a04bb8e0b9f7a2f0322b990ab742",
+    "research/outputs/spatial_reference_screen_v1/README.md": "56edab4a7622627ba2fed8fb6b927dfddf5340db7a5c8699d4d5f393c06003cd",
+    "scripts/p1/run_spatial_reference_screen.py": "acf3f7b92a3451b71264f1e1066becd0c69420c46ac810ddb9365f44c69cbacf",
+    "scripts/p1/trace_core.py": "bd71c9497fd3db758fdd4d7c2e4a7f8ca70aa603696a8ad802b98a3b0cfd7bfe",
+    "research/outputs/spatial_capped_normal_tail_v1/protocol.json": "f707901b894e467239ad5aabec7d5e7ff631ae0bf7606838ace2e5da6e8822e6",
+    "research/outputs/reference_spatial_cover_v1/protocol.json": "16fd253e22059a609c70a3a411fb344dfbc161b2afba02da5e3c7efe848a16e2",
+    "scripts/research/run_crosslayer_matching.py": "8a16229a7eb7581d65029414d3e3aaea17d988c5728f5e7af510324c92edf549",
+    "research/outputs/reference_difference_design_v1/README.md": "49465b06aa0bbd7b45708fd49b940d4cd48d0d1c31a2f4265b634de12d211519"
+  },
+  "nearest_prior": {
+    "name": "spatial_reference_screen_v1",
+    "candidate": "Identity-only K4 bank, normalized-coordinate L-infinity radius <= .125; not strict same-grid K4 x 8 rotations.",
+    "source_lines": [
+      "scripts/p1/run_spatial_reference_screen.py:16-21",
+      "scripts/p1/run_spatial_reference_screen.py:95-105",
+      "scripts/p1/trace_core.py:23-27"
+    ],
+    "cohort": "VisA capsules/cashew/macaroni1/pcb1; 96 query=48normal+48anomaly;128cal; seeds17/29/43;47 unique refs across seeds.",
+    "readout": "full native patch-grid top1%; localization within-anomaly patch-grid AP, not all-test original-size PixelAP",
+    "conclusion": "Existing failed fixed radius screen is relevant contrary evidence; cannot substitute strict same-grid control or be relabeled as its result."
+  },
+  "other_non_equivalents": [
+    {
+      "name": "spatial_capped_normal_tail_v1",
+      "difference": "Fits per-position normal score quantiles and subtracts/caps existing distance maps. Does not restrict reference matching locations."
+    },
+    {
+      "name": "reference_spatial_cover_v1",
+      "difference": "Union per-token versus coherent single-reference aggregation; K4/K8, top10 and inherited thresholds. Does not impose same query/reference grid location."
+    },
+    {
+      "name": "crosslayer matching deep_to_mid",
+      "difference": "Selects reference by deep nearest token then reads matched intermediate distance. Controls layer correspondence, not fixed spatial index."
+    },
+    {
+      "name": "ContextMixture",
+      "difference": "Same-grid raw RGB/linear patch stem regional mixture, not final-DINO token distance. Changes representation/metric/mode aggregation simultaneously."
+    },
+    {
+      "name": "ContextNormal",
+      "difference": "Ring-context retrieval with center verification; no strict 32-mode same-index final-DINO baseline identified in searched scope."
+    }
+  ],
+  "pre_run_checklist": [
+    "Bind exact original stageA four-class IDs, 16refs/80cal/379test; role/source disjointness; use all251normal and128anomaly.",
+    "Cached final-layer features and normalization must be identical in both arms. Validate raw cache source/weight/geometry and per-file hashes, all32reference source-angle identities; no silent cache misses or encoder fallback.",
+    "Same-position means row/column in transformed reference grid, not inverse-rotation native physical coordinate. Require equal grid shape and source geometry; make no semantic alignment claim.",
+    "Synthetic adversarial fixture: query matches wrong reference coordinate perfectly but same coordinate poorly; cross-position <= same-position, same-position index cannot leak off-grid. Include rectangular grids, all32modes, tie/zero/shape rejection.",
+    "Compare own cross-position distances and both selected image readouts against frozen official whole artifacts within declared tolerance before score seal. Pure official image grid-top1 and map-top1 must remain separate.",
+    "Same postprocess/mask/readout on both arms; each arm q95 from same20cal; no shared-threshold false-positive advantage claim. Candidate-set inclusion implies per-cell distance monotonicity, not calibrated FP/FN monotonicity.",
+    "Freeze scores/maps before GT evaluation; independently recompute q95, all379decisions, paired FP/FN, all-normal pixel metrics, near-threshold margins.",
+    "No new fit, radius, rotation, threshold, or arm sweep. Preserve old NO_GO; comparisons are exposed development attribution, not confirmation or novelty."
+  ],
+  "pending": "Await A frozen protocol/code; no execution approval from this history review alone."
+}
