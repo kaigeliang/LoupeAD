@@ -1,13 +1,15 @@
 # 当前状态与待办
 
-## 当前：AB-015 深层特征跨位置/同格缓存对照（协议/缓存已冻结，等待最终预审）
+## 当前：AB-015 深层跨位置/同格缓存对照（已完成，数值PASS／资源配置偏离）
 
-- 用户2026-11-08明确授权核对等价历史、复用缓存，缺项则冻结协议并比较跨位置和严格同格深层匹配，原stageA全部正常图评价；禁止第二阶段/全量。0 encoder/训练/GPU，不改旧ContextMixture NO_GO及冻结输入/报告。
-- A历史核对/协议/实现/CPU运行与集成，B crop_review独立历史与预审/结果复核；只B独立/tmp，不由用户转交微步骤。任务分支research/deep-position-control，base fb44335，依赖未合并reference-difference-design及crop-fusion链，不假设dev含依赖，不合并。
-- 当前已查spatial_reference_screen（identity bank半径.125、旧seed/cohort，不是严格同格32模式）、reference_spatial_cover（聚合）、spatial_capped（分数校正）及其他位置历史，无严格等价结果。B历史回执c3b9e99归档；复用官方/W_map的旧379test/80cal分数、原图指标/图和全部whole DINO特征，补两种匹配规则下相同读出的缓存控制。
-- 唯一入口research/outputs/deep_position_control_v1/README.md；同原candle/pcb1/capsule/carpet K4seed0，251normal+128anomaly、80cal、16正常reference。直接沿用ContextMixture原scope和资产SHA；历史暴露/排序前32异常偏差披露，不称独立确认。
-- 协议08d50021、587份特征catalogue3ae33ed1、源码37698a65已冻结；A最终7项CPU PASS、B独立5项toy PASS。新增GT前严格完整性/四臂finite/全部459图SHA/各20cal q95复算门；CPU正常资格先于所有test。同格仅改变候选范围，native/rendered两组配对避免汇总混淆；范围和候选数同时变，不宣称物理配准独立因果。当前真实normal NN资格和新test均NOT_RUN，待B最终预审。
-- 预算暂定CPU6线程/7200秒/32GiB RAM/20GiB新盘、0新模型/权重/GPU；精确全正常像素AP/AUROC、新增/移除FP/FN和GT峰支持，第二阶段/全量任何结果均不启动。A技术AWAITING_FINAL_B_REVIEW；运行前B预审与CPU PASS，普通任务分支push已在既有授权覆盖。
+- 用户2026-11-08授权历史去重、复用缓存并补相同深层特征的跨位置/严格同格比较；原stageA全部251normal+128anomaly，80cal、K4seed0；禁止第二阶段/全量/新encoder/训练/GPU。A实现/运行/集成，B crop_review独立历史、预审、toy及结果审计；任务分支research/deep-position-control基于fb44335，freeze2a8c59c，依赖未合并研究链，不合并dev/main、不改报告。
+- 已查spatial_reference_screen的identity邻域半径.125、coverage聚合、spatial_capped等，未找到严格等价；不声称穷尽远端历史。复用官方native/W-rendered的全旧分数及exact像素指标和587whole特征，补Same的两种匹配读出。唯一入口[深层位置对照](research/outputs/deep_position_control_v1/README.md)。历史暴露和每类前32异常偏差保持。
+- 协议08d50021、源码37698a65、catalogue3ae33ed1原样冻结。A7CPU、B5独立toy及预审94e58a4 PASS；四类first2normalcal全库CPU NN的两读出与旧官方分数误差0、FP64oracle max3.18e-7，所有四类先通过资格才新test。每臂同20cal独立linear q95，GT前459记录/四臂finite/角色/全部NPZ SHA/q95门；587缓存首尾身份一致。0新encoder/权重/训练/GPU。
+- run/evaluate均rc0并双seal。Cross_native51FP18FN → Same_native43FP63FN，Pixel AP40.49%→31.65%；同rendered读出54/14→49/57。native救7丢52／新增27FP移除35，rendered救4丢47；27个native新FP全在pcb1。candle/capsule各净增23FN；carpet32异常仍全检出且AP略升，不能否定所有位置方法。
+- B数值/身份审计a78f1907及分列结论931233d8通过：587feature/475RGB/128mask首尾、全459最小值/索引/keep/读出/q95、1516判断/配对/2000bootstrap；固定459×8格×32mode FP64oracle误差0，4组两图像素oracle通过，未重算全量pixel。全部margin>2e-5。B113.30秒，独立CPU审计。
+- 本轮资源有已确认偏离：run的OpenCV1、OMP/BLAS6，但独立evaluate漏设OpenCV上限，同ENV默认12/pthreads；不声称实测历史同时活跃12，也不说完整遵守CPU6。B用cv2=1重放数值一致。主分数此前已seal，不改协议/源码/结果、不为补资源记录重跑。资源实查及execution_deviation.json归档，整体状态NUMERICAL_IDENTITY_PASS_WITH_EXECUTION_RESOURCE_DEVIATION。
+- A封存后审4页15例含5正常，全部7独立救回均无GT主峰，视觉主峰为正常外观logo/环/网/板面，非纯背景内部；GT外不自动叫背景，原TP/FN指标保留。全部251正常数值评价，不冒称全正常目视审查。原ContextMixture NO_GO不变；控制只定位匹配范围/数量约束，不能分出物理配准、候选数、表示/距离/区域混合的因果百分比。
+- 唯一远端run：kliang-server:/data/disk1/home/kgliang033/runs/deep_position_control_stageA_v1_20261108/attempt01；冻结source deep-position-control-src-20261108。外层timeout7200覆盖全workflow，实际349.62秒；评分内部153.33秒，producer峰RSS1.26GiB非整个评价峰值。只归档metadata/日志/图册，587原特征及459份32mode数组留远端；不作部署速度声明。已完成任务分支归档push；不StageB/全量或参数扩展。
 
 ## AB-014 ContextMixture缓存失败定位（COMPLETE_CPU_CACHE_DIAGNOSIS / 原NO_GO保持）
 

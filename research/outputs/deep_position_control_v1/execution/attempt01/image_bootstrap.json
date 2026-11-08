@@ -1,0 +1,50 @@
+{
+  "seed": 20261108,
+  "repeats": 2000,
+  "unit": "Paired source images stratified by class and label",
+  "conditional_on": "Fixed K4 and20cal; excludes reference/calibration uncertainty; no pixel significance",
+  "intervals": [
+    {
+      "readout": "native",
+      "same_minus_cross": {
+        "fp": {
+          "lower": -23.0,
+          "upper": 7.0
+        },
+        "fn": {
+          "lower": 35.0,
+          "upper": 55.0
+        },
+        "fpr": {
+          "lower": -0.1388532608695652,
+          "upper": -0.01642857142857143
+        },
+        "recall": {
+          "lower": -0.4296875,
+          "upper": -0.2734375
+        }
+      }
+    },
+    {
+      "readout": "rendered",
+      "same_minus_cross": {
+        "fp": {
+          "lower": -20.0,
+          "upper": 11.0
+        },
+        "fn": {
+          "lower": 34.0,
+          "upper": 53.0
+        },
+        "fpr": {
+          "lower": -0.091,
+          "upper": 0.011630434782608695
+        },
+        "recall": {
+          "lower": -0.4140625,
+          "upper": -0.265625
+        }
+      }
+    }
+  ]
+}

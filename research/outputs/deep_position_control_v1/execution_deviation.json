@@ -1,0 +1,18 @@
+{
+  "status": "EXECUTION_RESOURCE_CONFIGURATION_DEVIATION",
+  "protocol_sha256": "08d50021cd768111e951bb06ef98bd7ee46cb2a6ec4b903820f9129371564874",
+  "frozen_scorer_sha256": "37698a65af4c7b9c04ed8618f2f4f489d433569fe6ca13387c562cc2adc3c2ec",
+  "configured_cap_cpu_threads": 6,
+  "run_cv2_threads": 1,
+  "evaluate_default_cv2_threads": 12,
+  "actual_historical_simultaneously_active_thread_count": "NOT_MEASURED",
+  "evidence": "Independent same-venv, same-ENV cold-process default12/pthreads; source run explicitly sets1 and evaluate omits it",
+  "B_resource_review_sha256": "32f9753a12ce7ce2f52e26571566b8e85fe14456bc94eb297c1a1bfd3cb3a33c",
+  "score_phase_and_seal_precede_evaluation": true,
+  "effect_on_primary_FP_FN": "None: source scores/thresholds sealed in run with cv2=1; evaluator only reads them",
+  "numerical_replay": "B used cv2=1, reproducing all saved grid/map scores and GT diagnostics; fixed two-image pixel oracles, not a full independent pixel re-sort",
+  "frozen_protocol_and_code_unchanged": true,
+  "experiment_rerun": false,
+  "no_claim_of_fully_compliant_6_thread_workflow": true,
+  "future_requirement": "Explicitly cap OpenCV in any future evaluation entry and record new execution identity; no retrospective protocol change."
+}

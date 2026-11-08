@@ -1,0 +1,59 @@
+{
+  "task": "AB-015",
+  "status": "PASS_PRE_RUN_CACHE_ONLY_STAGE_A",
+  "scope": "Independent static semantic review, five CPU synthetic behavioral checks, final metadata/identity verification; not real-result validation or scientific GO.",
+  "frozen_sha256": {
+    "protocol.json": "08d50021cd768111e951bb06ef98bd7ee46cb2a6ec4b903820f9129371564874",
+    "cache_inventory.json": "3ae33ed1d78c3c1a9f7f2aaa14a9725365d287e0baec163f0936c712a914807d",
+    "scripts/context_mixture/deep_position.py": "37698a65af4c7b9c04ed8618f2f4f489d433569fe6ca13387c562cc2adc3c2ec",
+    "scripts/context_mixture/test_deep_position.py": "7b1035446b1c161d3918f5fc78af64903912a0689c2f07a1e6efbc24fe62c875",
+    "scripts/context_mixture/evaluate.py": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "scripts/crop_fusion/core.py": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da"
+  },
+  "closed_requests": {
+    "GT_before_structure_gate": "validate_records lines299-324 rejects nonunique/missing/extra rows, wrong roles, arm sets/nonfinite scores, wrong20cal q95. evaluate lines334-342 applies gate and validates all459 canonical NPZ paths/hashes before GT.",
+    "freeze": "Protocol FROZEN_AUTHORIZED_STAGE_A_ONLY; all source/historical hashes and inventory producer source match. Exact587 metadata entries match frozen16reference sources*8angles +80cal+379test.",
+    "workflow_budget": "A confirms GNU timeout -s KILL7200s wraps run && evaluate, stop without retry. Reviewer did not launch or observe launcher execution."
+  },
+  "algorithm": "No identified deviation: normalized final-DINO strict same-index32 modes, half-L2 units, canonical tie order, masks, shared postprocess, separately matched native/rendered readouts. No encoders/weights/GPU in execution paths reviewed.",
+  "independent_cpu": {
+    "status": "PASS",
+    "tests": 5,
+    "seconds": 0.134,
+    "script": "/tmp/cv-ab015-review-20261108/test_independent.py",
+    "script_sha256": "b15221a1e3e12ee1cad4fe66f2ab6520be1707ff44e6fbfa9f12d0ac5c1347b0",
+    "log": "/tmp/cv-ab015-review-20261108/independent_cpu.log",
+    "log_sha256": "9dba3d065dda699002c6700e0740fb00e5184e83516519bdc79a2bac07f27713",
+    "tested_scoring_source_sha256": "aeda5d824ee5748a4316379f2e9e0852ae55a3817a8a32209b27d6be5db32b2a",
+    "qualification_note": "Independent toy tests ran before integrity-gate-only revision. Final metadata gate independently verified statically. A seven final CPU tests receipt/hash inspected, not counted as B tests."
+  },
+  "execution_boundary": {
+    "allowed": "Frozen normal-only qualification then stageA cache scoring/evaluation only; all251normal128anomaly80cal; fixed587 caches.",
+    "no_stage_B": true,
+    "no_model_or_GPU": true,
+    "no_param_change_or_retry": true,
+    "budgets": {
+      "encoder_forwards": 0,
+      "weight_reads": 0,
+      "training_updates": 0,
+      "GPU_calls": 0,
+      "cpu_threads": 6,
+      "wall_seconds": 7200,
+      "ram_gib": 32,
+      "new_disk_gib": 20
+    }
+  },
+  "scientific_limits": [
+    "No strict prior equivalent found in reviewed historical scope; old spatial screen/ContextMixture NO_GO remain.",
+    "Same-index in rotation canvas is not semantic/physical registration.",
+    "Candidate count and spatial constraint change together, so no unique geometry-versus-cardinality attribution.",
+    "Comparison with ContextMixture changes representation, metric, grid and aggregation; no causal percentage or isolated raw/stem mechanism.",
+    "Exposed development diagnostic; no novelty, unseen confirmation, robustness or deployment-latency claim."
+  ],
+  "remaining_result_review": [
+    "Verify both seals, all exact IDs/hashes/459native scores/q95/379predictions and paired transitions.",
+    "Check 8normal qualification errors and459containment probes; independently recompute saved same-mode grids and small direct feature-distance oracle samples.",
+    "Check allnormal pixel inclusion, fixedsubset exactmetric oracle, bootstrap/margins and workflow budget."
+  ],
+  "blocking_issues": []
+}

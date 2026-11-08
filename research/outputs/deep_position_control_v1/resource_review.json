@@ -1,0 +1,13 @@
+{
+  "status": "CONFIRMED_EXECUTION_CONFIGURATION_DEVIATION",
+  "evidence": "Independent fresh process on kliang-server with OMP/OPENBLAS/MKL/NUMEXPR=6, CUDA_VISIBLE_DEVICES empty; same frozen venv",
+  "observed": {
+    "cv2_version": "4.10.0",
+    "default_cv2_threads": 12,
+    "parallel_framework": "pthreads",
+    "after_explicit_setNumThreads_1": 1
+  },
+  "source_observation": "Frozen deep_position.run sets cv2.setNumThreads(1); independently launched evaluate does not set it, leaving default12. CPU thread protocol cap6 therefore not fully enforced. No empirical measurement of historical simultaneous active thread count claimed.",
+  "impact": "Resource-configuration deviation; numerical identity audit separately assesses whether maps/decisions reproduce with cv2=1. Do not change protocol, rerun experiment, or infer method advantage/disadvantage from this configuration failure.",
+  "timing_note": "Producer internal153.3251617s; eval seal cumulative344.6744008s. Parent launcher reports158.45+191.17=349.62s including process overhead; distinct timing definitions."
+}

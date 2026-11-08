@@ -1,0 +1,168 @@
+{
+  "task": "AB-015",
+  "status": "NUMERICAL_IDENTITY_PASS_WITH_EXECUTION_RESOURCE_DEVIATION",
+  "numerical_identity_status": "PASS",
+  "execution_resource_status": "DEVIATION_CONFIRMED_NOT_FULLY_COMPLIANT",
+  "scientific_status": "SAME_POSITION_CONTROL_DEGRADES_OVERALL_DETECTION_NO_METHOD_GO",
+  "raw_audit": {
+    "path": "/tmp/cv-ab015-review-20261108/result_audit.json",
+    "sha256": "a78f190767a3ea7f35a700e45a5d7e762953ef7dd1d23bc71377c674e0c70e25"
+  },
+  "auditor": {
+    "path": "/tmp/cv-ab015-review-20261108/audit_result.py",
+    "sha256": "32c71b50714c35ceef5a037dc3a6425dae7d33902c556dbfa258feecc2379a0c",
+    "log_sha256": "7106d3da4076670ce0d54d8caf9a6032c2ad4b65dd92e3fd8394e01c893ecaf7",
+    "duration_seconds": 113.30470848083496,
+    "CPU_threads": 6,
+    "cv2_threads": 1,
+    "models": 0,
+    "GPU": 0
+  },
+  "frozen_identity": {
+    "protocol_sha256": "08d50021cd768111e951bb06ef98bd7ee46cb2a6ec4b903820f9129371564874",
+    "source_sha256": "37698a65af4c7b9c04ed8618f2f4f489d433569fe6ca13387c562cc2adc3c2ec",
+    "inventory_sha256": "3ae33ed1d78c3c1a9f7f2aaa14a9725365d287e0baec163f0936c712a914807d",
+    "score_seal_sha256": "96f648685e6f299a6717756998c2f43eebad350875c8022e7059859ac02de5a4",
+    "evaluation_seal_sha256": "69eb524e1f1fa2d681270980e72d0bc49ab8db12026f3abd625b66770c433a6f"
+  },
+  "checked": {
+    "features": 587,
+    "originalRGB_hashes": 475,
+    "anomalyMask_hashes": 128,
+    "score_records": 459,
+    "test_images": 379,
+    "normal": 251,
+    "anomaly": 128,
+    "image_decisions": 1516,
+    "thresholds": 16,
+    "all_saved_samegrid_min_and_indices": 459
+  },
+  "direct_distance_oracle": {
+    "scope": "fixed up to8kept cells/query, all32modes; not all feature distances",
+    "max_abs": 0.0
+  },
+  "pixel_oracle_scope": "Eachclass fixed firstlexicographicnormal+anomaly,8images total, estimator vs sklearn AP/AUROC. Not independent fullpixel re-sort. All379 GT pixel label counts andmap diagnostics verified.",
+  "global_macro": [
+    {
+      "arm": "Cross_native",
+      "pixel_ap": 0.4049131035736978,
+      "pixel_auroc": 0.989957100733909,
+      "image_auroc": 0.9169157608695652,
+      "fpr": 0.22720496894409936,
+      "recall": 0.859375,
+      "fp": 51,
+      "fn": 18,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "arm": "Same_native",
+      "pixel_ap": 0.316535636255602,
+      "pixel_auroc": 0.9773800985511184,
+      "image_auroc": 0.8480264945652174,
+      "fpr": 0.1525,
+      "recall": 0.5078125,
+      "fp": 43,
+      "fn": 63,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "arm": "Cross_rendered",
+      "pixel_ap": 0.4049131035736978,
+      "pixel_auroc": 0.989957100733909,
+      "image_auroc": 0.9296908967391304,
+      "fpr": 0.21347826086956523,
+      "recall": 0.890625,
+      "fp": 54,
+      "fn": 14,
+      "normal": 251,
+      "anomaly": 128
+    },
+    {
+      "arm": "Same_rendered",
+      "pixel_ap": 0.316535636255602,
+      "pixel_auroc": 0.9773800985511184,
+      "image_auroc": 0.8607608695652174,
+      "fpr": 0.1758695652173913,
+      "recall": 0.5546875,
+      "fp": 49,
+      "fn": 57,
+      "normal": 251,
+      "anomaly": 128
+    }
+  ],
+  "paired": [
+    {
+      "readout": "native",
+      "new_fp": 27,
+      "removed_fp": 35,
+      "rescued": 7,
+      "lost": 52,
+      "rescued_GT_peak_supported": 0,
+      "rescued_noGT_top1": 4
+    },
+    {
+      "readout": "rendered",
+      "new_fp": 30,
+      "removed_fp": 35,
+      "rescued": 4,
+      "lost": 47,
+      "rescued_GT_peak_supported": 0,
+      "rescued_noGT_top1": 1
+    }
+  ],
+  "margins": {
+    "Cross_native": {
+      "min_abs": 0.00017881049559664852,
+      "within2e5": []
+    },
+    "Same_native": {
+      "min_abs": 0.00024263611214825342,
+      "within2e5": []
+    },
+    "Cross_rendered": {
+      "min_abs": 0.00022941883549314201,
+      "within2e5": []
+    },
+    "Same_rendered": {
+      "min_abs": 0.0012258971279995312,
+      "within2e5": []
+    }
+  },
+  "resource_review": {
+    "status": "CONFIRMED_EXECUTION_CONFIGURATION_DEVIATION",
+    "evidence": "Independent fresh process on kliang-server with OMP/OPENBLAS/MKL/NUMEXPR=6, CUDA_VISIBLE_DEVICES empty; same frozen venv",
+    "observed": {
+      "cv2_version": "4.10.0",
+      "default_cv2_threads": 12,
+      "parallel_framework": "pthreads",
+      "after_explicit_setNumThreads_1": 1
+    },
+    "source_observation": "Frozen deep_position.run sets cv2.setNumThreads(1); independently launched evaluate does not set it, leaving default12. CPU thread protocol cap6 therefore not fully enforced. No empirical measurement of historical simultaneous active thread count claimed.",
+    "impact": "Resource-configuration deviation; numerical identity audit separately assesses whether maps/decisions reproduce with cv2=1. Do not change protocol, rerun experiment, or infer method advantage/disadvantage from this configuration failure.",
+    "timing_note": "Producer internal153.3251617s; eval seal cumulative344.6744008s. Parent launcher reports158.45+191.17=349.62s including process overhead; distinct timing definitions."
+  },
+  "resource_review_sha256": "32f9753a12ce7ce2f52e26571566b8e85fe14456bc94eb297c1a1bfd3cb3a33c",
+  "interpretation": [
+    "Primary native:51FP18FN ->43FP63FN. NewFP27 removedFP35, rescued7 lost52. Less FP comes with45 net extra FN.",
+    "Rendered matched control:54FP14FN ->49FP57FN. NewFP30 removedFP35, rescued4 lost47.",
+    "All7 native and4 rendered rescues lack GT-containing global peak;4 native and1 rendered rescues have no top1GT overlap. This does not prove remaining responses are semantic background; use images for visual classification.",
+    "Perclass heterogeneity matters: same-native candle0FP29FN, capsule0FP27FN, pcb1 36FP7FN, carpet7FP0FN; no universal degradation claim for everyclass.",
+    "Same-grid restriction on identical deepfeatures reduces overall detection here. Spatial restriction andcandidate cardinality change together; no unique physical misregistration causal attribution.",
+    "Relative to old raw/stem ContextMixture, thiscontrol cannot isolate representation from changed grid/metric/aggregation or assign percentage of its failure.",
+    "All normal andcal sources fixed; historicallyexposed development, not new confirmation. No parameter adjustment/StageB/no newmethod GO; ContextMixture NO_GO retained."
+  ],
+  "limitations": [
+    "No independent full-pixel re-sort; only fixed one-normal plus one-anomaly subset perclass estimator oracle.",
+    "Shared FAISS normalization, PCA mask helper and exactmetric implementation are explicitly reused; independent scalar sample distances, decisions, q95, bootstrap and sklearn oracle are separate paths.",
+    "No unique geometry/cardinality or representation causal attribution; historical development; old ContextMixture NO_GO unchanged."
+  ],
+  "runtime": {
+    "internal_producer_seconds": 153.32516169548035,
+    "internal_score_to_eval_seconds": 344.674400806427,
+    "parent_reported_launcher_seconds": 349.62,
+    "note": "Different boundaries; no singlearm deployment latency claim. Historical peak evalRSS not persisted in read producer receipt; no invented measurement."
+  },
+  "remaining_blocks": []
+}

@@ -1,0 +1,386 @@
+{
+  "status": "A_AI_REVIEW_NOT_HUMAN_GROUND_TRUTH",
+  "manifest_sha256": "27f9916eae741f69ed8564d033b97d07181704a18fbd8fd638e233b94f13b2ed",
+  "reviewed": 15,
+  "normal": 5,
+  "anomaly": 10,
+  "all_unique_rescues_reviewed": 7,
+  "all_normal_numerically_evaluated": 251,
+  "all_normal_visually_reviewed": false,
+  "entries": [
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/crack/002.png",
+      "label": 1,
+      "page": "page_000.jpg",
+      "row": 0,
+      "events": [
+        {
+          "readout": "native",
+          "event": "rescued"
+        },
+        {
+          "readout": "rendered",
+          "event": "rescued"
+        }
+      ],
+      "peak_xy": [
+        272,
+        423
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_APPEARING_PRINT_OR_LOGO",
+      "A_AI_observation": "GT裂口在左端，Same主峰在黑色胶囊的正常印字/logo附近。",
+      "pure_background_interior": false,
+      "effective_GT_peak_supported_rescue": false
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/crack/003.png",
+      "label": 1,
+      "page": "page_000.jpg",
+      "row": 1,
+      "events": [
+        {
+          "readout": "native",
+          "event": "lost"
+        },
+        {
+          "readout": "rendered",
+          "event": "lost"
+        }
+      ],
+      "peak_xy": [
+        700,
+        422
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "LOST_TRUE_POSITIVE",
+      "A_AI_observation": "同格图仍可能有GT响应，但正常结构响应与升高的校准阈值共同竞争；未作单因素因果结论。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "image": "capsule/test/good/000.png",
+      "label": 0,
+      "page": "page_000.jpg",
+      "row": 2,
+      "events": [
+        {
+          "readout": "native",
+          "event": "removed_fp"
+        },
+        {
+          "readout": "rendered",
+          "event": "removed_fp"
+        }
+      ],
+      "peak_xy": [
+        293,
+        609
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_STRUCTURE",
+      "A_AI_observation": "正常图在轮廓、logo、金属环/网面或纹理上仍有响应；removedFP不等于这些热点消失。"
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "image": "carpet/test/good/006.png",
+      "label": 0,
+      "page": "page_000.jpg",
+      "row": 3,
+      "events": [
+        {
+          "readout": "native",
+          "event": "removed_fp"
+        }
+      ],
+      "peak_xy": [
+        848,
+        720
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_STRUCTURE",
+      "A_AI_observation": "正常图在轮廓、logo、金属环/网面或纹理上仍有响应；removedFP不等于这些热点消失。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Anomaly/003.JPG",
+      "label": 1,
+      "page": "page_001.jpg",
+      "row": 0,
+      "events": [
+        {
+          "readout": "native",
+          "event": "lost"
+        },
+        {
+          "readout": "rendered",
+          "event": "lost"
+        }
+      ],
+      "peak_xy": [
+        312,
+        198
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "LOST_TRUE_POSITIVE",
+      "A_AI_observation": "同格图仍可能有GT响应，但正常结构响应与升高的校准阈值共同竞争；未作单因素因果结论。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "image": "candle/Data/Images/Normal/0046.JPG",
+      "label": 0,
+      "page": "page_001.jpg",
+      "row": 1,
+      "events": [
+        {
+          "readout": "native",
+          "event": "removed_fp"
+        },
+        {
+          "readout": "rendered",
+          "event": "removed_fp"
+        }
+      ],
+      "peak_xy": [
+        421,
+        675
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_STRUCTURE",
+      "A_AI_observation": "正常图在轮廓、logo、金属环/网面或纹理上仍有响应；removedFP不等于这些热点消失。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/001.JPG",
+      "label": 1,
+      "page": "page_001.jpg",
+      "row": 2,
+      "events": [
+        {
+          "readout": "native",
+          "event": "lost"
+        },
+        {
+          "readout": "rendered",
+          "event": "lost"
+        }
+      ],
+      "peak_xy": [
+        258,
+        555
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "LOST_TRUE_POSITIVE",
+      "A_AI_observation": "同格图仍可能有GT响应，但正常结构响应与升高的校准阈值共同竞争；未作单因素因果结论。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/002.JPG",
+      "label": 1,
+      "page": "page_001.jpg",
+      "row": 3,
+      "events": [
+        {
+          "readout": "native",
+          "event": "rescued"
+        }
+      ],
+      "peak_xy": [
+        157,
+        484
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_APPEARING_SENSOR_RING_OR_MESH",
+      "A_AI_observation": "GT为针脚/板面小缺陷，Same主峰在正常外观的传感器金属环/网面。",
+      "pure_background_interior": false,
+      "effective_GT_peak_supported_rescue": false
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/004.JPG",
+      "label": 1,
+      "page": "page_002.jpg",
+      "row": 0,
+      "events": [
+        {
+          "readout": "native",
+          "event": "rescued"
+        }
+      ],
+      "peak_xy": [
+        221,
+        417
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_APPEARING_SENSOR_RING_OR_MESH",
+      "A_AI_observation": "GT为针脚/板面小缺陷，Same主峰在正常外观的传感器金属环/网面。",
+      "pure_background_interior": false,
+      "effective_GT_peak_supported_rescue": false
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/006.JPG",
+      "label": 1,
+      "page": "page_002.jpg",
+      "row": 1,
+      "events": [
+        {
+          "readout": "native",
+          "event": "rescued"
+        },
+        {
+          "readout": "rendered",
+          "event": "rescued"
+        }
+      ],
+      "peak_xy": [
+        1042,
+        687
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_APPEARING_BOARD_PRINT_OR_EDGE",
+      "A_AI_observation": "GT是针脚，Same主峰在板面R字附近，不在GT。",
+      "pure_background_interior": false,
+      "effective_GT_peak_supported_rescue": false
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/011.JPG",
+      "label": 1,
+      "page": "page_002.jpg",
+      "row": 2,
+      "events": [
+        {
+          "readout": "native",
+          "event": "rescued"
+        }
+      ],
+      "peak_xy": [
+        289,
+        448
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_APPEARING_SENSOR_RING_OR_MESH",
+      "A_AI_observation": "GT为针脚/板面小缺陷，Same主峰在正常外观的传感器金属环/网面。",
+      "pure_background_interior": false,
+      "effective_GT_peak_supported_rescue": false
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/025.JPG",
+      "label": 1,
+      "page": "page_002.jpg",
+      "row": 3,
+      "events": [
+        {
+          "readout": "native",
+          "event": "rescued"
+        },
+        {
+          "readout": "rendered",
+          "event": "rescued"
+        }
+      ],
+      "peak_xy": [
+        284,
+        648
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_APPEARING_BOARD_EDGE_OR_RING",
+      "A_AI_observation": "GT在板面下方中央小区域，Same主峰在左下传感器环/板边。",
+      "pure_background_interior": false,
+      "effective_GT_peak_supported_rescue": false
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Anomaly/027.JPG",
+      "label": 1,
+      "page": "page_003.jpg",
+      "row": 0,
+      "events": [
+        {
+          "readout": "native",
+          "event": "rescued"
+        },
+        {
+          "readout": "rendered",
+          "event": "rescued"
+        }
+      ],
+      "peak_xy": [
+        255,
+        481
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_APPEARING_SENSOR_RING_OR_MESH",
+      "A_AI_observation": "GT为针脚/板面小缺陷，Same主峰在正常外观的传感器金属环/网面。",
+      "pure_background_interior": false,
+      "effective_GT_peak_supported_rescue": false
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Normal/0013.JPG",
+      "label": 0,
+      "page": "page_003.jpg",
+      "row": 1,
+      "events": [
+        {
+          "readout": "native",
+          "event": "new_fp"
+        },
+        {
+          "readout": "rendered",
+          "event": "new_fp"
+        }
+      ],
+      "peak_xy": [
+        1148,
+        621
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_STRUCTURE",
+      "A_AI_observation": "正常图在轮廓、logo、金属环/网面或纹理上仍有响应；removedFP不等于这些热点消失。"
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "image": "pcb1/Data/Images/Normal/0024.JPG",
+      "label": 0,
+      "page": "page_003.jpg",
+      "row": 2,
+      "events": [
+        {
+          "readout": "native",
+          "event": "removed_fp"
+        },
+        {
+          "readout": "rendered",
+          "event": "removed_fp"
+        }
+      ],
+      "peak_xy": [
+        462,
+        351
+      ],
+      "manual_semantic_label": "NOT_REVIEWED",
+      "A_AI_hotspot_label": "NORMAL_STRUCTURE",
+      "A_AI_observation": "正常图在轮廓、logo、金属环/网面或纹理上仍有响应；removedFP不等于这些热点消失。"
+    }
+  ],
+  "summary": "All7unique image rescues have no GT global peak and visually normal-appearing object structure as peak; no pure-background-interior peak among these7. Numerical rescue labels unchanged. Only one of27native newFP was visually selected, so do not assign all27 the same semantic cause."
+}

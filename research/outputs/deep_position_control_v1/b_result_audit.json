@@ -1,0 +1,343 @@
+{
+  "status": "PASS_INDEPENDENT_RESULT_AUDIT",
+  "protocol_sha256": "08d50021cd768111e951bb06ef98bd7ee46cb2a6ec4b903820f9129371564874",
+  "source_sha256": "37698a65af4c7b9c04ed8618f2f4f489d433569fe6ca13387c562cc2adc3c2ec",
+  "inventory_sha256": "3ae33ed1d78c3c1a9f7f2aaa14a9725365d287e0baec163f0936c712a914807d",
+  "score_seal_sha256": "96f648685e6f299a6717756998c2f43eebad350875c8022e7059859ac02de5a4",
+  "evaluation_seal_sha256": "69eb524e1f1fa2d681270980e72d0bc49ab8db12026f3abd625b66770c433a6f",
+  "checked": {
+    "features": 587,
+    "originalRGB_hashes": 475,
+    "anomalyMask_hashes": 128,
+    "score_records": 459,
+    "test_images": 379,
+    "normal": 251,
+    "anomaly": 128,
+    "image_decisions": 1516,
+    "thresholds": 16,
+    "all_saved_samegrid_min_and_indices": 459
+  },
+  "direct_distance_oracle": {
+    "scope": "fixed up to8kept cells/query, all32modes; not all feature distances",
+    "max_abs": 0.0
+  },
+  "pixel_oracle": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "images": [
+        "candle/Data/Images/Anomaly/000.JPG",
+        "candle/Data/Images/Normal/0011.JPG"
+      ],
+      "pixels": 2999424,
+      "exact": {
+        "pixel_ap": 0.019288128823692942,
+        "pixel_auroc": 0.9885821630161817,
+        "positive_pixels": 1425,
+        "negative_pixels": 2997999
+      },
+      "sklearn": {
+        "pixel_ap": 0.019288128823692945,
+        "pixel_auroc": 0.9885821630161822
+      }
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "images": [
+        "pcb1/Data/Images/Anomaly/000.JPG",
+        "pcb1/Data/Images/Normal/0011.JPG"
+      ],
+      "pixels": 3004560,
+      "exact": {
+        "pixel_ap": 0.006662208364788223,
+        "pixel_auroc": 0.9624039339205359,
+        "positive_pixels": 1524,
+        "negative_pixels": 3003036
+      },
+      "sklearn": {
+        "pixel_ap": 0.0066622083647882215,
+        "pixel_auroc": 0.9624039339205347
+      }
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "images": [
+        "capsule/test/crack/000.png",
+        "capsule/test/good/000.png"
+      ],
+      "pixels": 2000000,
+      "exact": {
+        "pixel_ap": 0.07790292136396758,
+        "pixel_auroc": 0.9898972743951571,
+        "positive_pixels": 2494,
+        "negative_pixels": 1997506
+      },
+      "sklearn": {
+        "pixel_ap": 0.07790292136396758,
+        "pixel_auroc": 0.9898972743951563
+      }
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "images": [
+        "carpet/test/color/000.png",
+        "carpet/test/good/000.png"
+      ],
+      "pixels": 2097152,
+      "exact": {
+        "pixel_ap": 0.8720996056426774,
+        "pixel_auroc": 0.9923180152585919,
+        "positive_pixels": 61549,
+        "negative_pixels": 2035603
+      },
+      "sklearn": {
+        "pixel_ap": 0.8720996056426773,
+        "pixel_auroc": 0.9923180152585944
+      }
+    }
+  ],
+  "summary": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "Cross_native",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 16,
+      "fn": 6,
+      "fpr": 0.16,
+      "recall": 0.8125,
+      "image_auroc": 0.9228125
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "Same_native",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 29,
+      "fpr": 0.0,
+      "recall": 0.09375,
+      "image_auroc": 0.834375
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "Cross_rendered",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 18,
+      "fn": 3,
+      "fpr": 0.18,
+      "recall": 0.90625,
+      "image_auroc": 0.93625
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "arm": "Same_rendered",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 26,
+      "fpr": 0.0,
+      "recall": 0.1875,
+      "image_auroc": 0.8834375
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "Cross_native",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 21,
+      "fn": 8,
+      "fpr": 0.21,
+      "recall": 0.75,
+      "image_auroc": 0.8521874999999999
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "Same_native",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 36,
+      "fn": 7,
+      "fpr": 0.36,
+      "recall": 0.78125,
+      "image_auroc": 0.7384375000000001
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "Cross_rendered",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 25,
+      "fn": 3,
+      "fpr": 0.25,
+      "recall": 0.90625,
+      "image_auroc": 0.9034375000000001
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "arm": "Same_rendered",
+      "normal": 100,
+      "anomaly": 32,
+      "fp": 41,
+      "fn": 5,
+      "fpr": 0.41,
+      "recall": 0.84375,
+      "image_auroc": 0.7403125
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "Cross_native",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 5,
+      "fn": 4,
+      "fpr": 0.21739130434782608,
+      "recall": 0.875,
+      "image_auroc": 0.8926630434782609
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "Same_native",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 0,
+      "fn": 27,
+      "fpr": 0.0,
+      "recall": 0.15625,
+      "image_auroc": 0.8192934782608696
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "Cross_rendered",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 4,
+      "fn": 8,
+      "fpr": 0.17391304347826086,
+      "recall": 0.75,
+      "image_auroc": 0.8790760869565217
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "arm": "Same_rendered",
+      "normal": 23,
+      "anomaly": 32,
+      "fp": 1,
+      "fn": 26,
+      "fpr": 0.043478260869565216,
+      "recall": 0.1875,
+      "image_auroc": 0.8192934782608696
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "Cross_native",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 9,
+      "fn": 0,
+      "fpr": 0.32142857142857145,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "Same_native",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 7,
+      "fn": 0,
+      "fpr": 0.25,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "Cross_rendered",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 7,
+      "fn": 0,
+      "fpr": 0.25,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "arm": "Same_rendered",
+      "normal": 28,
+      "anomaly": 32,
+      "fp": 7,
+      "fn": 0,
+      "fpr": 0.25,
+      "recall": 1.0,
+      "image_auroc": 1.0
+    }
+  ],
+  "paired": [
+    {
+      "readout": "native",
+      "new_fp": 27,
+      "removed_fp": 35,
+      "rescued": 7,
+      "lost": 52,
+      "rescued_GT_peak_supported": 0,
+      "rescued_noGT_top1": 4
+    },
+    {
+      "readout": "rendered",
+      "new_fp": 30,
+      "removed_fp": 35,
+      "rescued": 4,
+      "lost": 47,
+      "rescued_GT_peak_supported": 0,
+      "rescued_noGT_top1": 1
+    }
+  ],
+  "margins": {
+    "Cross_native": {
+      "min_abs": 0.00017881049559664852,
+      "within2e5": []
+    },
+    "Same_native": {
+      "min_abs": 0.00024263611214825342,
+      "within2e5": []
+    },
+    "Cross_rendered": {
+      "min_abs": 0.00022941883549314201,
+      "within2e5": []
+    },
+    "Same_rendered": {
+      "min_abs": 0.0012258971279995312,
+      "within2e5": []
+    }
+  },
+  "elapsed_audit_seconds": 113.30470848083496,
+  "workflow_seconds": 344.674400806427,
+  "new_encoder_forwards": 0,
+  "GPU_calls": 0,
+  "limits": [
+    "No independent full-pixel re-sort; only fixed one-normal plus one-anomaly subset perclass estimator oracle.",
+    "Shared FAISS normalization, PCA mask helper and exactmetric implementation are explicitly reused; independent scalar sample distances, decisions, q95, bootstrap and sklearn oracle are separate paths.",
+    "No unique geometry/cardinality or representation causal attribution; historical development; old ContextMixture NO_GO unchanged."
+  ]
+}
