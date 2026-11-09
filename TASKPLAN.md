@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Reference Contribution Attribution Audit v1
+
+用户要求开始实现 Notion 下一步。A实现、B独立只读复核；独立分支 research/reference-contribution-attribution 基于 RIA commit 37264277，不合并dev/main。代码、只读尺寸核对和10项合成测试完成；真实资格检查、GT归因及研究结果 NOT RUN，计划要求另有明确执行授权。拟议6CPU / 1800秒 / 8GiB / 2GiB输出为未实测上限，0encoder/GPU/训练/新RGB。唯一入口 [RCA实现](research/outputs/reference_contribution_attribution_v1/README.md)，含禁用契约与命令。
+
 ## 当前：Reference Influence Audit v1
 
 用户授权完成缓存 LOO 审计；四类历史开发数据，0 encoder / GPU / training，新结果不可作为独立确认。任务分支 research/reference-influence-audit 基于 795b55b；A 负责实现运行与集成，B 独立审查。唯一入口 [RIA](research/outputs/reference_influence_audit_v1/README.md)，COMPLETE：459 cached Full-K4 native score/grid及379历史rendered map误差0；四类自身q95的救回门仅candle一个来源满足，固定假设NO-GO；四类20组像素评价完成；单seed、历史开发集，不是独立确认。
