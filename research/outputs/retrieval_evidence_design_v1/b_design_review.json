@@ -1,0 +1,75 @@
+{
+  "task": "AB-016",
+  "status": "DESIGN_REVIEW_PASS_WITH_LIMITATIONS",
+  "execution_go": false,
+  "scope": "Final independent static review of actual three design files and TASKPLAN AB016 card; no implementation/test/model/GPU/scoring/feature computation/RGB orGT decode. Paper review limited to checking local prior-review provenance and section consistency; A performed new public-source reading.",
+  "reviewed_root": "/Users/kaigeliang/course/y3/cv/project/robustness-next-plan/research/outputs/retrieval_evidence_design_v1",
+  "reviewed_sha256": {
+    "README.md": "d50411c3b315bb36a2e065abd27521b5ffb831bd2955ff9f69c146c2919296a2",
+    "architecture_protocol.json": "71f741fbedf83dddd6c0f38cad31d94aca053d4584d0e4914da74b303b3b44bf",
+    "evidence_manifest.json": "8ed7bb439da04ba6f7222fc7e8ba8d3e6c5bb99103ad28073bd6e500cae46ac1"
+  },
+  "TASKPLAN_observed_sha256": "8f22d74903704fab4ab8f257d38cbc1e81fd6496038329283ca70dbb38023e11",
+  "upstream_reviews": {
+    "b_history_review.json": "f5ea74619937a14bc0f65d319604e9a757264c4750d321fcf4116cf6df4a5078",
+    "b_pre_design_critique.json": "846d4d888e5b26e232f4c510dfede659bc29abdad8989325e08e58c04327fd23"
+  },
+  "source_chain": {
+    "local_evidence_files": 19,
+    "all_hashes_match": true,
+    "paper_full_bytes_hash_available": false,
+    "web_excerpts_only_disclosed": true
+  },
+  "resolved_findings": [
+    {
+      "issue": "Reference keep incorrectly restricted auxiliary retrieval and invalidated globalbest inclusion",
+      "resolution": "Explicit ALL spatial reference tokens across eachsource8rotations; no referencekeep; source top4 contains fullbankglobalbest. Querykeep remainsunchanged."
+    },
+    {
+      "issue": "Query3x3 unused in actual center-only crossattention readout",
+      "resolution": "Relation first96 now valid-query-neighborhood mean ofH, other center residual/product anddistance retained; allvalidqueryneighbors havea path toz. Read canonicalREADME as sum(valid H)/numbervalid, NOT mean(H) dividedagain bynumbervalid."
+    },
+    {
+      "issue": "Attention residual math underspecified",
+      "resolution": "Explicit Q=Pq+E,R=Pr+E,A=MHA(LNQ,LNR,LNR),T=Q-A,H=T+FFN(LNT); maskinvalidrefkeys andzero invalidquery outputs. Projectiontrainable andEzero-init explicit."
+    },
+    {
+      "issue": "Two-bank hardnormal sampler ambiguous",
+      "resolution": "Shared positions selected using mean(d0A,d0B), topceil10percent/rowmajor; clean/sham andedit schedules explicit."
+    },
+    {
+      "issue": "GT-protection language stronger than counter rule",
+      "resolution": "Perclass GT-supported rescues>=ALL newlylost anomalies; strictalarm, actualpositive keptnative topk/rowmajor andexact positivearea GTcellintersection defined. NonGT rescue cannot compensate newFN inmechanismgate."
+    },
+    {
+      "issue": "RegAD section reference",
+      "resolution": "Changed tosection3-4; previous full reviewlocates registration sections4.1-4.3."
+    }
+  ],
+  "design_checks": {
+    "architecture": "Frozen final-DINO/globalexact1NN/keep/postprocess/native score preserved; decoder alone trained; nofixedposition orreferencewarp. Per-source4candidates aggregatedaslearnedembedding, notindependentnormalmodes.",
+    "input_dimension": "Three96-dimensional relation terms plusonedistance=289;4source setmean/max=192; sourcegrouping andposition-free sourceattention support exchangeability inexactarithmetic, future implementationmusttest numericaltolerance.",
+    "identity": "Finite head inputs pluszero lastweights/bias implyz0 andM=d0 atinit; final459cal/test/thresholdparity is future qualification, not alreadyexecuted.",
+    "bounds": "exp(-1)<=M/d0<=exp(1) forpositive d0; zero remainszero; native score andq95monotonic homogeneousbound gives unrescuableS0<=exp(-2)tau0. This is notrecall guarantee.",
+    "training": "BCE onz plus0.1sigmoidbankconsistency plus0.001tanhz-squaredpenalty; no claim that consistencyidentifies referenceuse. Samequery-only solution remainsallowed andexplicitlytested viafutureablation.",
+    "source_split": "23auxclasses*12normal=276;207fit69val;9fit admitsquery1+bankA4+bankB4, disjoint originals;valquery-only, banksfromfit. Target16reference80cal excludedfit;372pretest normaloriginal upperbound disclosed.",
+    "view_arithmetic": "207*8+69+207*3+69*4=2622. Plus587midreserve=3209, leaving391withincap3600; metadata-only arithmetic, no speed/memory feasibilitydemonstrated.",
+    "controls": "4base+8learned=12arms;16000totalupdates. Query-only/distance-only/residual-only/no-pair primarymechanismfalsification. Effectivecapacitydifferences andquery-conditioned retrieval inref-only disclosed; shuffledrefnotpuresinglefactor disclosed.",
+    "evaluation": "All251normal+128anomaly historicalstageA;per-arm same20q95; no target selection; scoressealedbeforeGT; pairedchanges/coarseGTsupport; no backgroundequivalence. PracticalFP46/FN18 andperclassFNprotection/pixelAPfloor stated withoutposthocarmselection.",
+    "newness": "Current design has bounded specificarchitecture hypothesis, notglobalnovelty; signedresidual/paireddecoder/normalaugmentation andResAD/InCTRL/IDEAL/oldSTOPs acknowledged."
+  },
+  "limitations_and_future_execution_prerequisites": [
+    "Thispasses design coherence only; no aux276 identities, capture/near-duplicate groups, legalrole eligibility, cacheavailability, actualhead parameters orruntime qualified yet. Thosemustbe frozen andcheckedbeforeuse.",
+    "Future userinstruction must coverextra276normal andresourcebudget. ExistingGPUauthorization/oldexperimentapproval isinsufficient. No StageB/fulltrigger.",
+    "Need execution-level exact synthetic placement/hashsalts, edit ringvalidity, class/episode RNG, information-ablation tensorwiring andsimplemid/deepcontrolformula/cacheidentity; do not choose anyofthese usingtargetperformance.",
+    "Protocol relation_features textual mean/divide phrase is interpretedusingcanonicalREADME asonevalidcountnormalization. Future code/test should directlyassert thatformula.",
+    "The named normalsham isactual gamma0.95/1.05 augmentation, notzero-edit identity; no zero-response shamclaim.",
+    "K4matching count issuefixedbyaux9sourceepisode, but auxiliary-to-targetcoverage/domainshift andsynthetic-to-realshift persist. Productfamilyoverlap disclosed.",
+    "Boundedcorrection maymissweak/zerodeep evidence; query-onlyshortcut andreferenceignorance remain mathematicallypossible. Informationcontrols required, not guaranteed to be beaten.",
+    "Generatedproxylabels neednotcorrespondtruephysicaldefects; no amountofauxnormal canidentifyeveryacceptance-specification ambiguity.",
+    "Fourtargetclass testsetalreadyexposed; passingcannotestablish novelty, confirmation, robustness, speed,all27class transfer orcourse adoption.",
+    "No independentwebpaper reread/fullhash inthisfinalreview; localpaperclaims arebounded A-reading statements, notB author-result reproduction."
+  ],
+  "blocking_design_issues": [],
+  "requested_A_action": "Archive thisreceipt byte-for-byte andreportdesign-only status. No implementation,tests,training,scoring ornewdatause authorized bythisreview."
+}

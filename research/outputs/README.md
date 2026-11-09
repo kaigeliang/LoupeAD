@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [检索条件证据解码器：架构与验证设计](retrieval_evidence_design_v1/README.md)：AB-016 DESIGN_ONLY / NOT_RUN；保留官方final-DINO和全位置1NN，拟议多来源邻域联合解码与有界修正，逐项排除既有方案并列同数据强对照。额外276辅助正常仅提议、尚未授权使用，pair正则/全球新颖性/真实收益均无保证；0实验/模型/测试，不扩全量。
+
 - [深层特征跨位置／严格同格缓存对照](deep_position_control_v1/README.md)：历史无严格等价，复用587特征及官方结果；同特征/同读出51FP18FN→43FP63FN，Pixel AP40.49%→31.65%，候选限制损害总体且有类别差异。数值身份独立审计PASS，评价OpenCV默认12线程偏离6线程配置如实保留；0新encoder/GPU，不StageB/全量。
 
 - [ContextMixture第一阶段小规模验证](context_mixture_pilot_v1/README.md)：四类379test含全部251normal，固定主候选26FP/124FN，官方51/18、Hi71/7、Lo53/10；精确Pixel AP5.17%对官方40.49%，NO_GO_FIXED_RECIPE。34项CPU、官方8pair零差异及缓存资格通过；B独立结果审计PASS、28例AI审图完成，第二阶段/全量未运行。 缓存定位完成：未发现确定评分BUG，首要解释为低层同位置证据取代官方深层NN；全379图/6064区代数重放、正常图与KL/模式/汇总分解归档，因果分量仍有不可辨识边界。

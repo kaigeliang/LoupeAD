@@ -1,0 +1,67 @@
+{
+  "task": "AB-016",
+  "status": "PRE_DOCUMENT_CHANGES_REQUIRED_DESIGN_ONLY",
+  "reviewed_input": "A message-level proposal: fixed final-DINO cross-position NN, query9 and4sources*top4NN*9neighbors setdecoder, d*=d0 exp(tanh z), auxiliary23classes*12normal (9fit3val), normal/synthetic BCE+0.1bankpair sigmoid consistency+1e-3correction penalty. No final file binding yet.",
+  "actual_work": "Static algebra and local historical text comparison only;0tests/models/GPU/newscoring/RGB/GTdecode.",
+  "issues": [
+    {
+      "id": "identifiability",
+      "severity": "REQUIRED_CLAIM_FIX",
+      "finding": "For any query-only classifier g, z(x,RA)=z(x,RB)=g(x) gives pairloss0. Conditional synthetic BCE can also be minimized without reference dependence. Pair consistency is normal-bank augmentation regularization, not identification of defect evidence or proof reference is used.",
+      "resolution": "A accepted weaker claim and hard query-only/conditional-no-pair falsification. Do not introduce fake anomaly labels for absence from support."
+    },
+    {
+      "id": "old_fourtuple",
+      "severity": "REQUIRED_SCOPE",
+      "finding": "Not strictly equivalent to old local_increment preserve loss: old aligns adapted edit feature increment across photometric/geometric T to frozen teacher; new constrains samequery prediction across RA/RB. Both are augmentation consistency around synthetic edits; no claim first consistency/protection. New pairloss does not conserve distance/feature or realdefect increment.",
+      "sources": [
+        "research/outputs/defect_increment_design_v1/README.md:40-54",
+        "research/outputs/local_increment_v1/README.md:46-60"
+      ]
+    },
+    {
+      "id": "support_invariance",
+      "severity": "REQUIRED_CLAIM_FIX",
+      "finding": "Equal z acrossbanks means equal relative correction, not equal final M, image alarm or defect preservation; d0 varies with bank coverage. Legal reference banks need not cover every normal mode equally.",
+      "resolution": "State only correction consistency; retain pairedbank variance/FPFN as diagnostics, not defect labels."
+    },
+    {
+      "id": "bounded_capacity",
+      "severity": "REQUIRED_LIMITATION",
+      "finding": "e^-1*d0 <= M <= e*d0. For fixed keep, positive linear resize/Gaussian andtop1, e^-1*S0<=S<=e*S0 and e^-1*tau0<=tau<=e*tau0. S0<=e^-2*tau0 cannot become an alarm; S0>e^2*tau0 cannot be suppressed. Zero-distance pixels remainzero. Equality atbounds handled by strict> threshold.",
+      "resolution": "Thishead can reweight existing evidence only. Do not promise recovery of absent final-DINO evidence. These are static algebraic bounds, not measured counts."
+    },
+    {
+      "id": "auxiliary_budget",
+      "severity": "REQUIRED_AUTHORIZATION_AND_COMPARATOR",
+      "finding": "276auxnormal are additionaltrainingdata, nottargetK4-only normal budget.23auxclasses allused means source-levelholdout3/class, not auxiliarycategory validationholdout.",
+      "resolution": "Designonly now; require explicit future authorization for276normal andallencoder/update/storagecost. Give all learnedcontrols same originals, proxies, updates/capacity where meaningful. Officialcomparison practical; no causal attribution toarchitecture over unequaltrainingdata."
+    },
+    {
+      "id": "source_split",
+      "severity": "REQUIRED_CONTRACT",
+      "finding": "9fit admits1query+two disjointK4 banks;3val must be query-only withsupportfrom9fit, allaugmentations grouped byoriginalsource. K4inference matchescardinality, but support coverage/domain distribution still shifts.",
+      "resolution": "Freeze sourceIDs/hash, source-level split, generatorfamilyholdout, sampler, exclusions andlast2000updates, no targettraining/validation orcheckpointselection."
+    },
+    {
+      "id": "semantic_family",
+      "severity": "REQUIRED_DISCLOSURE",
+      "finding": "Heldoutdataset/class identities do not imply unseen productsemantics: auxiliaryVisA capsules vs targetMVTec capsule; auxiliarypcb2/3/4 vs targetpcb1.",
+      "resolution": "Say targetclass-ID-heldout transfer; disclose productfamily overlap without asserting duplicateimages or leakage."
+    },
+    {
+      "id": "decoder_operator",
+      "severity": "REQUIRED_DEFINITION",
+      "finding": "Setdecoder still underspecified: grouping/positions/top4ties, tokenprojection, source/candidatepooling, relative3x3orientation, padding/validmask, centeroutput, d0reference/fullbank, correctionpenalty onz or tanhz, normalhard sampling andBCE masking.",
+      "resolution": "Define exact inputtensor andpermutation symmetries. SourceID embedding cannot breaksourcepermutation; no absolutequery/reference coordinate restriction; fullofficialbank suppliesd0 regardless headtop4selection. A source/angletop4 may duplicatephysicalpatchacrossrotations, not16independentnormals."
+    },
+    {
+      "id": "bce_target",
+      "severity": "REQUIRED_SCOPE",
+      "finding": "Synthetic edit labels proxy physical defect status; global DINOattention may change tokensoutsideedit. Seam, material, donoridentity orsourceclass can solve BCE.",
+      "resolution": "Freeze masks/support/sham/heldouteditfamily; no realtest-directed generatorchoice. Report sourceheldoutnormal calibrationandproxy transfer separately fromtargetFPFN."
+    }
+  ],
+  "minimum_viable_design": "Oneexact frozen nonlinear conditionaldecoder with fixedBCE; pairedbankterm onlypredeclaredregularizer andmatchedno-paircontrol. Do not addranking/fourtuple/extraauxiliarytasks solely toforcea newname. Query-only/scalar-only/ref-only/signedlinear andrefshuffle are mechanisms controls; use signedlinear decomposition check and explicit same-budgetcap. A ResAD-inspired normalresidualestimator is not authorreproduction unless fullyqualified.",
+  "authorization": "NO_EXECUTION_PERMISSION; await actualREADME/protocol staticreview. ExistingNO_GO untouched."
+}

@@ -1,0 +1,292 @@
+{
+  "version": "retrieval-evidence-design-v1",
+  "task_id": "AB-016",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED_DATA_QUALIFICATION_PENDING",
+  "execution_permitted": false,
+  "authorization": {
+    "design": "Latest user request: preserve official deep features/global retrieval; history audit and architecture/validation design only",
+    "training_or_scoring": "NOT_GRANTED",
+    "extra_auxiliary_normals": "PROPOSED_NOT_AUTHORIZED_FOR_USE",
+    "stageB_or_full": "NOT_AUTHORIZED"
+  },
+  "base_commit": "78ff3e6308c7a708eee2ff0538bb10c6fe3c5dae",
+  "branch": "research/retrieval-evidence-design",
+  "canonical_spec": "README.md",
+  "hypothesis": "A learned query-reference neighborhood set decoder can distinguish some normal hotspots from defects beyond scalar distances/query-only/residual-only; bankpair is an unidentifiable auxiliary regularizer, not a semantic guarantee.",
+  "fixed_backbone": {
+    "model": "official dinov2_vits14 final384",
+    "geometry": "unchanged official native",
+    "normalization": "original FP32 L2",
+    "matching": "unchanged full K4 x8rotations cross-position exact1NN, half squaredL2",
+    "keep": "unchanged original official recipe",
+    "gradient": "head only; no encoder/retrieval updates",
+    "reference_keep": "NO reference keep filtering;querykeep only"
+  },
+  "auxiliary_retrieval": {
+    "sources": 4,
+    "centers_per_source": 4,
+    "rank_pool": "each original source all8rotations and ALL spatial reference tokens;NO reference keep",
+    "global_best_included": true,
+    "ties": "original manifest angle/token order",
+    "query_window": [
+      3,
+      3
+    ],
+    "reference_window": [
+      3,
+      3
+    ],
+    "invalid_neighbors": "zero+valid mask; never remove centers for window boundary",
+    "neighbor_keep": "in-canvas keep-out neighbors readable",
+    "absolute_coordinates_or_source_ids": false,
+    "independence": "no physical deduplication acrossangles;16centers are correlated observations,not16independent modes"
+  },
+  "network": {
+    "projection": [
+      384,
+      96
+    ],
+    "relative_position": "9 shared learnable96vectors zero initialized; no absolute coordinates/source identity",
+    "pair_attention": {
+      "layers": 1,
+      "heads": 3,
+      "width": 96,
+      "ffn": [
+        96,
+        192,
+        96
+      ],
+      "pre_LN": true,
+      "dropout": 0,
+      "activation": "GELU",
+      "LN_eps": 1e-05
+    },
+    "relation_features": [
+      "mean(H over valid query9cells) fromexplicit pair_operator; dividebyvalidquerycount; actualqueryneighbors path",
+      "projected signed center residual",
+      "projected query*reference center product",
+      "log(matched_distance+1e-8)"
+    ],
+    "relation_MLP": [
+      289,
+      96,
+      96
+    ],
+    "within_source": "uniform mean of4 relation embeddings",
+    "source_set_attention": {
+      "layers": 1,
+      "heads": 3,
+      "width": 96,
+      "ffn": [
+        96,
+        192,
+        96
+      ],
+      "pre_LN": true,
+      "dropout": 0
+    },
+    "set_readout": "concat(source mean,source max)",
+    "final_MLP": [
+      192,
+      96,
+      1
+    ],
+    "last_layer_init": "all zeros",
+    "permutation": "source-exchangeable; no rank embedding",
+    "reference_dependence": "NOT_GUARANTEED; mandatory ablations",
+    "pair_operator": "Q=P(qwindow)+E,R=P(rwindow)+E;A=MHA(LN(Q),LN(R),LN(R));T=Q-A;H=T+FFN(LN(T)); mask invalidR keys and zero invalidQ outputs",
+    "source_set_operator": "standard preLN residual selfattention then residual FFN; mean/max pool",
+    "MLP_activation": "GELU only between specified linear layers",
+    "projection_trainable": true
+  },
+  "score": {
+    "formula": "M=keep*d0*exp(tanh(z))",
+    "range": "[exp(-1),exp(1)] times d0; zero remains zero",
+    "identity": "z=0 restores official maps/scores/tau",
+    "postprocess": "unchanged linear resize and Gaussian sigma4",
+    "image_readout": "mean largest max(1,floor(.01*Gh*Gw)) grid entries including zeros",
+    "calibration": "each arm same20 normal linear q95, strict score>tau",
+    "OR_official": false,
+    "unrescuable": "S0<=exp(-2)*tau0 cannot cross calibrated alarm under positive homogeneous monotone operations"
+  },
+  "target": {
+    "classes": [
+      "visa/candle",
+      "visa/pcb1",
+      "mvtec_ad/capsule",
+      "mvtec_ad/carpet"
+    ],
+    "cohort_source": "research/outputs/context_mixture_pilot_v1/contract.json:scope",
+    "reference_originals": 16,
+    "calibration_originals": 80,
+    "all_normal_test": 251,
+    "anomaly_test": 128,
+    "anomaly_rule": "same sorted first32 per class from parent scope",
+    "historically_exposed": true,
+    "confirmation": false,
+    "fitting_target_reference_or_cal": false
+  },
+  "auxiliary_normal_budget": {
+    "classes": [
+      "visa/capsules",
+      "visa/cashew",
+      "visa/chewinggum",
+      "visa/fryum",
+      "visa/macaroni1",
+      "visa/macaroni2",
+      "visa/pcb2",
+      "visa/pcb3",
+      "visa/pcb4",
+      "visa/pipe_fryum",
+      "mvtec_ad/bottle",
+      "mvtec_ad/cable",
+      "mvtec_ad/grid",
+      "mvtec_ad/hazelnut",
+      "mvtec_ad/leather",
+      "mvtec_ad/metal_nut",
+      "mvtec_ad/pill",
+      "mvtec_ad/screw",
+      "mvtec_ad/tile",
+      "mvtec_ad/toothbrush",
+      "mvtec_ad/transistor",
+      "mvtec_ad/wood",
+      "mvtec_ad/zipper"
+    ],
+    "originals_per_class": 12,
+    "fit_per_class": 9,
+    "proxy_val_per_class": 3,
+    "total_originals": 276,
+    "fit_total": 207,
+    "val_total": 69,
+    "normal_pretest_total_upper": 372,
+    "eligibility": "existing official normal train only; exclude frozen20cal, protected confirmation, role conflicts and cross-role byte/decoded-near-duplicate group; sort canonical paths first12 split9/3; stop if unavailable",
+    "identities_and_capture_group_audit": "PENDING_BEFORE_ANY_IMAGE_USE",
+    "test_normals_fitting": false,
+    "target_fewshot_only": false,
+    "semantic_family_unseen": false,
+    "future27class": "requires separate crossfit design; current23aux are trained classes"
+  },
+  "episodes": {
+    "source_unit": "original image; all rotations/edits excluded together",
+    "fit": "one query from9fit, other8 randomly split disjoint banks4+4;8angles/source",
+    "val": "3val query only; disjoint4+4banks sampled from9fit",
+    "cardinality": "same4originals/8views;ALL spatial token count can differ withnative geometry;no referencekeep",
+    "randomness": "seed0; source and edit identity deterministic hashes"
+  },
+  "proxy_generation": {
+    "location": "preparedRGB[0,1], originalkeep chosen; currentview keep for training",
+    "train": [
+      "one self_paste2x2token hard-cover from disjoint same-image window",
+      "one local_erase2x2token to surrounding1token ring RGBmedian"
+    ],
+    "sham": "one globalgamma0.95/1.05 per source hash parity, normal label",
+    "heldout_val": "one scratch length28pixel width1or3 horizontal/vertical color1-RGBmedian per source hash",
+    "labels": "train patcharea>=.5 positive,zero negative,other ignored; scratchval patcharea>0 proxy affected",
+    "unsupported": "record; no replacement source or favorable location resampling",
+    "semantics": "edits are proxies; may be valid normal; no true-defect semantic promise",
+    "BCE_negative": "sample clean/sham only; no normal BCE on outside-edit cells of edited images"
+  },
+  "training": {
+    "heads": 8,
+    "updates_per_head": 2000,
+    "total_updates": 16000,
+    "seed": 0,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "precision": "FP32",
+    "checkpoint": "last step2000 only; no proxy/target best selection",
+    "batch_centers": {
+      "normal_uniform": 64,
+      "normal_top_decile_raw_distance": "64 fromtop max(1,ceil(.1N)) mean(rawdA,rawdB),ties row-major",
+      "edit_positive": 128,
+      "sampling": "with replacement if needed; common centers acrossbanks"
+    },
+    "loss": "balanced BCE(z,label)+.1*mean((sigmoid(zA)-sigmoid(zB))^2)+.001*mean(tanh(z)^2)",
+    "empty_positive_episode": "normal update only and record; aggregate zero positives STOP",
+    "ablation": "no_pair removes only coefficient.1; information controls otherwise same recipe",
+    "search": false,
+    "view_schedule": "normal clean/sham bystep parity;edit paste/erase byfloor(step/2)parity"
+  },
+  "arms": {
+    "cached_base": [
+      "AD_official_native",
+      "CropFusion_K_Hi",
+      "LoFusion_K",
+      "simple_independent_mid_deep_mean"
+    ],
+    "learned": [
+      "full",
+      "no_pair",
+      "query_only",
+      "retrieved_reference_only",
+      "distance_only",
+      "residual_only_nonlinear",
+      "signed_linear",
+      "shuffled_reference"
+    ],
+    "capacity": "same module width/spec for information ablations; nominal/effective capacity not identical; report both; no strict matched-capacity claim",
+    "exact_controls": "README section5.1; signed_linear16match mean; shuffle sameclass/source flattened(querycell,rank) cyclicfloor(N/2), distance scalars retained"
+  },
+  "qualification": {
+    "CPU": "planned only; identity/source permutation/ties/rectangular geometry/boundaries/role+gradient guards",
+    "official": "all459 maps/scores/tau identity(z0), first2cal/class fullNN<=2e-5; unchanged source/cache hashes",
+    "all_controls_required": true,
+    "source_manifest_before_train": true,
+    "GT": "seal head/proxy then80cal+379scores before targetGT; historical exposure remains",
+    "thread_caps": "all entrypoints explicit OMP/BLAS/torch<=6, OpenCV1"
+  },
+  "evaluation": {
+    "metrics": [
+      "perclass/macro ImageAUROC/AP",
+      "allnormal-zeroGT exact PixelAUROC/AP",
+      "AUPRO@.30",
+      "FP/FN/FPR/Recall",
+      "paired removed/newFP and rescued/lostanomaly",
+      "GT supported rescues and losses",
+      "rawscore/cal tail/rank/head saturation",
+      "latency andmemory cost"
+    ],
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 20261109,
+      "unit": "original image class/label stratified paired; conditional on fixedK4/cal"
+    },
+    "visual": "afterseal allchanged IDs listed, AI productnormal/background/GT/uncertain; not independent human labeling",
+    "KL_dominance": "NOT_APPLICABLE",
+    "GT_scoring_support": "afterseal only: topk byM descending,rowmajor tie,k=max(1,floor(.01GhGw)); requirekeep andM>0;cell(r,c)rectangle[cW/Gw,(c+1)W/Gw)x[rH/Gh,(r+1)H/Gh);anypositiveGTpixel unitbox haspositivearea intersection;noGTdilation orGaussiantails;coarse overlap notcausal evidence"
+  },
+  "gates": {
+    "practical": {
+      "FP_max": 46,
+      "FN_max": 18,
+      "per_class_FN": "no greater than each official count",
+      "macro_PixelAP_floor": 0.3949131
+    },
+    "actual_defect": "perclass R_GT>=L;R_GT=officialmiss/candidatealarm withGT_scoring_support per evaluation;L=ALL officialalarm/candidatemiss anomalies;noGTrescues cannot offsetL.",
+    "mechanism": "vs each query_only,distance_only,residual_only,shuffled: FN no worse,FP at least1 fewer,GT-supported detection no worse; same criteria vs no_pair for regularizer claim",
+    "failure": "stop frozenfull, no best-ablation promotion or target tuning; report component findings accurately",
+    "replication": "development only; no full/seed/robustness expansion"
+  },
+  "proposed_budget_not_execution_permission": {
+    "new_encoder_views_max": 3600,
+    "aux_view_estimate": 2622,
+    "mid_control_view_reserve": 587,
+    "training_updates_max": 16000,
+    "workflow_wall_seconds_max": 7200,
+    "GPU_peak_GiB_max": 24,
+    "RAM_GiB_max": 64,
+    "new_disk_GiB_max": 60,
+    "CPU_threads_max": 6,
+    "feasibility": "NOT_BENCHMARKED",
+    "all_attempts_carry": true,
+    "stop": "hash/role/nonfinite/identity/budget failure; no automatic retries or dropping controls/normals"
+  },
+  "frozen_history": [
+    "ContextMixtureNO_GO",
+    "samegrid control resource deviation",
+    "local_incrementNO_GO",
+    "local_contractionNO_GO",
+    "reciprocaldesignNOT_RUN"
+  ]
+}

@@ -1,6 +1,14 @@
 # 当前状态与待办
 
-## 当前：AB-015 深层跨位置/同格缓存对照（已完成，数值PASS／资源配置偏离）
+## 当前：AB-016 检索条件证据解码器（仅设计，不运行）
+
+- 用户2026-11-09要求保留官方final-DINO深层特征和跨位置检索，核对历史后确定区分正常热点与真实缺陷的新架构及验证方案，明确先别跑实验。A设计/文献核查/协议，B crop_review独立历史排重与关键科学审查；A可写TASKPLAN、唯一设计入口及总索引，B只写其独立/tmp审查目录。分支research/retrieval-evidence-design基于78ff3e6308c7a708eee2ff0538bb10c6fe3c5dae，依赖未合并研究链，不合并、不改report。
+- 唯一入口[架构与验证设计](research/outputs/retrieval_evidence_design_v1/README.md)。拟议非线性query/reference3×3比较器＋四来源集合解码，辅助每来源top4而不缩减原全bank1NN；最终d0×exp(tanh z)，identity初始化，原keep/top1%/20cal q95。既有signed残差、paired decoder、局部关系、双向交换、正常尾部控制和ResAD/InCTRL均已披露，全球原创性/收益未成立。
+- 设计提出23辅助类×12正常来源=276（207fit/69proxy-val），四目标类K4/80cal不参与头拟合；episode1query+4bankA+4bankB避免LOO3→4，语义家族仍有重叠。额外辅助正常预算仅提议，NOT_AUTHORIZED_FOR_USE；来源清单、角色/近重复资格待未来实现前核验。目标仍379历史test含全部251正常，不是独立确认。
+- 固定4基础臂＋8学习臂，同辅助数据/顺序/更新；query-only、distance-only、residual-only、no-pair是关键否证。pair仅正则，不能保证参考依赖或真实缺陷保护；有界修正不能救零响应/极弱证据。实用开发门FP≤46/FN≤18、每类FN不增、Pixel AP保留1pp；完整报告新FP/新FN及GT/背景/正常产品峰，不后选消融。
+- 当前执行预算为0：无实现/测试/训练/新评分/GPU/新增RGB或GT解码。未来候选上限3600encoder视图、16000updates、7200秒/24GiB GPU/64GiB RAM/60GiB盘/6CPU，尚未测速且没有运行授权；StageB/全量禁止。B独立最终设计审查DESIGN_REVIEW_PASS_WITH_LIMITATIONS（回执2e1a7290，绑定README d50411c3／protocol71f741fb／evidence8ed7bb43）；A已核对回执和19旧文件hash、JSON/链接，技术APPROVED仅限设计。设计授权COVERED_BY_LATEST_USER_INSTRUCTION，额外数据及运行NOT_GRANTED。设计归档推送任务分支，不运行下一阶段、不让用户转发微任务；实现级位置salt/消融接线/双层缓存资格仍待未来契约。
+
+## AB-015 深层跨位置/同格缓存对照（已完成，数值PASS／资源配置偏离）
 
 - 用户2026-11-08授权历史去重、复用缓存并补相同深层特征的跨位置/严格同格比较；原stageA全部251normal+128anomaly，80cal、K4seed0；禁止第二阶段/全量/新encoder/训练/GPU。A实现/运行/集成，B crop_review独立历史、预审、toy及结果审计；任务分支research/deep-position-control基于fb44335，freeze2a8c59c，依赖未合并研究链，不合并dev/main、不改报告。
 - 已查spatial_reference_screen的identity邻域半径.125、coverage聚合、spatial_capped等，未找到严格等价；不声称穷尽远端历史。复用官方native/W-rendered的全旧分数及exact像素指标和587whole特征，补Same的两种匹配读出。唯一入口[深层位置对照](research/outputs/deep_position_control_v1/README.md)。历史暴露和每类前32异常偏差保持。
