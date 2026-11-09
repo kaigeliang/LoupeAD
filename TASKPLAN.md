@@ -2,7 +2,7 @@
 
 ## 当前：Reference Contribution Attribution Audit v1
 
-用户要求开始实现 Notion 下一步。A实现、B独立只读复核；独立分支 research/reference-contribution-attribution 基于 RIA commit 37264277，不合并dev/main。代码、只读尺寸核对和10项合成测试完成；真实资格检查、GT归因及研究结果 NOT RUN，计划要求另有明确执行授权。拟议6CPU / 1800秒 / 8GiB / 2GiB输出为未实测上限，0encoder/GPU/训练/新RGB。唯一入口 [RCA实现](research/outputs/reference_contribution_attribution_v1/README.md)，含禁用契约与命令。
+用户要求开始实现 Notion 下一步。A实现、B独立只读复核；独立分支 research/reference-contribution-attribution 基于 RIA commit 37264277，不合并dev/main。用户后续明确授权后完成真实封存核验及历史GT CPU归因：459图、69.13秒、164交换案例，独立算术复核通过；投影差异和小FN样本限制下未达预声明继续调查门，无额外机制的独立证据。0encoder/GPU/训练/新RGB。唯一入口 [RCA实现](research/outputs/reference_contribution_attribution_v1/README.md)，含禁用契约与命令。
 
 ## 当前：Reference Influence Audit v1
 

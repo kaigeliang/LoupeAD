@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Reference Contribution Attribution Audit v1](reference_contribution_attribution_v1/README.md)：四类历史缓存及GT归因完成，独立算术复核通过；投影敏感、小FN且混杂，未达继续调查门。
+
 - [Reference Influence Audit v1](reference_influence_audit_v1/README.md)：四类缓存LOO完成，官方重放误差0，图像与像素评价完成；救回门固定假设NO-GO，历史开发集、单seed。
 
 - [检索条件证据解码器：实现与CPU资格](retrieval_evidence_implementation_v1/README.md)：AB-016八头＋完整12臂封存/GT评价调度已实现，A31整合及B14核心/调度审查通过。459官方cached native/rendered误差0、阈值相同、587首尾hash一致；仅64正常格实际head＋459恒等代数，不是方法收益。276辅助正常只生成候选、mid未提取，未训练/编码/GPU/真实方法评测；正式模板默认禁用，不声称效果或全球原创。
