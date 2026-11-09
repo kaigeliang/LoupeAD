@@ -61,6 +61,10 @@
 
 Luna 滚动研究Goal（2026-10-27）：Goal目标是持续自主探索并验证报告范围内的异常检测/定位改进方向，完成强基线、必要负控制、完整模块消融、多seed及有资格的确认验证；单一候选诊断只是筛查阶段。每轮保留少量机制不同、证据可追溯的候选，先冻结小预算、可解释的最小辨别实验；支持则扩展完整验收，失败/信息不足只停止该候选，归档后提出下一条有依据路线。队列耗尽时从现有失败及原论文/官方实现继续构造候选，不做开放式文献盘点、无信息调参或简单恢复已停止路线。全部搜索样本登记为development；不得反复查看确认数据或降低门槛。只有所有预设研究闭环达到验收才可结束Goal；短期阻塞、候选耗尽或单轮NO_GO不等于Goal完成。
 
+## PNQ-VisA 合成代理最小机制实验（2026-11-09）
+
+用户明确授权“以VisA为主…实现并跑最小机制实验”。A实现，B review_p0只读独立复核；沿用独立research/pnq-ad-public worktree，base4eadf51。入口：[PNQ-VisA](research/outputs/pnq_visa_proxy_v1/README.md)。冻结两类capsules/cashew、seed0/K4、128历史query+40cal、rank8/四臂、40计划/48cap forward、1800秒/2GiB shared GPU、零训练。仅合成扰动子空间，不称真实配对PNQ；cal20额外披露。A APPROVED_FOR_BOUNDED_PILOT；B复核中。预测阈值先seal后GT；每类FP/FN不增+总FP下降+PixelAP/AUPRO保护+优于aug PCA，否则停止固定版本不调参。AD2获取暂停不阻塞本实验。
+
 ## PNQ-P0：公开数据资格（2026-11-09）
 
 继续指令：用户明确要求“继续想办法获取 MVTec AD 2 官方数据，核实配对关系，完成数据资格审核后推进后续实验”。新指令覆盖资格通过后的后续实验准备/执行；必须先冻结具体pilot预算与参数，旧P0零GPU预算不作为未来实验的永久禁令。当前多路径获取仍失败、表单未提交，Gate1仍未通过，具体证据见同一入口的acquisition_attempt.json；没有新域名证据。

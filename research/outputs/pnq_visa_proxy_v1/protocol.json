@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN",
+  "schema": "pnq-visa-proxy-v1",
+  "classes": [
+    "capsules",
+    "cashew"
+  ],
+  "seeds": [
+    0
+  ],
+  "shots": 4,
+  "arms": [
+    "official",
+    "clean_pca",
+    "augmented_pca",
+    "synthetic_pnq"
+  ],
+  "rank": 8,
+  "source_run": "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102",
+  "parent_hashes": {
+    "protocol.json": "b8a9952ef1d55e2a6442d60e78936771c9d1c1c2f1e3c3a2ee3554514acfe7ad",
+    "cohort.json": "3ad6883fafed5e5cd44b7c68dd4eda85019f275e489dbf35e6ea6fdd40238927",
+    "prediction_seal.json": "ba8915f9878895ddbf2cf42d4beaa149db99107edd47b59d3961ebbe31fbb112",
+    "feature_manifest.json": "c93c0641bcad81f2a6308a93da28f5ccc93484669fc0780d82b0a0683239740d",
+    "bank_manifest.json": "b1ec1458503b4fed6a288e8689776172a3e50c78f68fcd50f5f4ce2289a3c55a",
+    "predictions/manifest.json": "15a820b75ae9738f427a8d4a61ad77ef8423a5fdcdac6df0a765dca9a76cae63"
+  },
+  "synthetic_transforms": [
+    [
+      "gamma",
+      0.8
+    ],
+    [
+      "gamma",
+      1.25
+    ],
+    [
+      "brightness",
+      0.8
+    ],
+    [
+      "brightness",
+      1.2
+    ]
+  ],
+  "runner_sha256": "69a6ec8bde2cad6c6e8b5641d19be5e7a204571df7e8797cee2b349b178765af",
+  "forward_cap": 48,
+  "seconds_cap": 1800,
+  "gpu_bytes_cap": 2147483648,
+  "fitting": "Only K4 unique clean normal reference RGB. Unrotated corresponding token differences, uncentered second moment. No cal/query basis fit. rank8 fixed. Clean/augmented centered PCA controls same rank.",
+  "scoring": "Same baseline original 8-rotation reference bank and baseline NN match, squared Euclidean quotient /2. No rematching, covariance whitening, fusion or low-O normal override.",
+  "calibration": "20 unique normal train images per class separate from K4, arm-specific image q95 linear strict>; pixel threshold q95 of native map max. No guarantee of 5% test FPR.",
+  "scope": "128 historically exposed development query, clean only. No independence/physical paired/real-light robustness claim. Strict-K refers to reference+basis only, additional cal20 disclosed.",
+  "gates": "Each class FP/FN no increase vs official; pooled FP reduce >=1; each class PixelAP/AUPRO.30 loss <=.01; total candidate errors strictly fewer than augmented PCA. Failure stops fixed recipe, no tuning/expansion.",
+  "evaluation": "Native pixel AUROC/AP and AUPRO .30 using 131072 bins [0,2], components any native CC, coverage >=10% at normal-cal pixel threshold; O energy retention diagnostic. 2000 class-label stratified source bootstrap conditional on fixed refs/cal.",
+  "prediction_seal": "Save complete predicted maps, thresholds and hash seal before mask pixels.",
+  "new_forwards_planned": 40,
+  "evaluator_helper_sha256": "da4cc7b5a801dde851fe8c05cee378f83d03df226b03b7b55e95fd29f8c5026d"
+}
