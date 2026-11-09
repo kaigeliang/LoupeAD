@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN_DATA_QUALIFICATION_ONLY",
+  "revision": "05abc5d03167354a7ef98541236b5c0bd00abadf",
+  "category": "Motor",
+  "archive": "Motor.zip",
+  "archive_bytes": 14955220087,
+  "archive_sha256": "eeffdb29450b5ffc5cb9bbc85afa5010ee633eefb87c4515c0f20b74f93e3e0f",
+  "archive_url": "https://huggingface.co/datasets/ChengYuQi99/M2AD/resolve/05abc5d03167354a7ef98541236b5c0bd00abadf/Motor.zip",
+  "metadata_sha256": "bbeaa75c231c981e443c818859a701fcc0daf1769065abd91631f7e676725980",
+  "range_bytes": 67108864,
+  "download_workers": 8,
+  "view": "000",
+  "lights": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "model_forwards": 0,
+  "gt_mask_pixels_read": 0,
+  "selection": "Motor fixed reflective category, reuse previous category choice; all files inventory, normal fixed-view pixels only for geometry. Do not use detectable.",
+  "qualification_gates": [
+    "archive LFS sha and member CRC",
+    "metadata and 12x10 complete stacks",
+    "normal label integrity",
+    "normal fixed-view geometry and duplicates",
+    "documented physical specimen/group identity and independent split",
+    "data license scope"
+  ],
+  "not_authorized_at_this_stage": [
+    "PNQ v2 algorithm search",
+    "test abnormal-mask development",
+    "cross-dataset expansion"
+  ],
+  "course_scope": "VisA remains course main dataset. Synthetic PNQ fixed recipe remains NO_GO. M2AD is separate research qualification.",
+  "geometry_screen": {
+    "long_edge": 512,
+    "image_signal": "Sobel magnitude of standardized grayscale",
+    "alignment_metric": "phaseCorrelate with Hanning window",
+    "max_shift_pixels": 5,
+    "min_response": 0.1,
+    "qualification": "screen only, not physical correspondence proof"
+  },
+  "source_chat": {
+    "thread_id": "6af13bfb-8d08-83e8-bfd4-100eabe55625",
+    "latest_turn_ids": [
+      "f8387fca-29a3-4524-9fde-67087879b2bd",
+      "81d1edb0-f772-4b0b-aed8-a563f2096a70"
+    ]
+  },
+  "preferred_transport": "Official HF URL streamed through configured Will SSH; no remote dataset file storage",
+  "auditor_sha256": "53bdda1c24ec3994bfa12bb8a600b2a4f9b7c4a83374f9366409c4bd2c83eb1f"
+}

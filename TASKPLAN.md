@@ -1,5 +1,10 @@
 # 当前状态与待办
 
+## PNQ-P1：M²AD真实配对资格（2026-11-09）
+
+用户要求读取《分析3201实验方案》最新聊天并沿新方案完成；已读最新两轮f8387fca/81d1edb0：VisA保持课程主数据，合成PNQ停止；M²AD单类数据资格→条件机制验证，不直接启动PNQ v2。A本线程实现/获取，B review_p0独立查来源/资格；独立research/pnq-ad-public分支，base8ebce85。唯一入口[PNQ-M²AD资格](research/outputs/pnq_m2ad_qualification_v1/README.md)。固定Motor类别、HF revision05abc5d03167354a7ef98541236b5c0bd00abadf，完整ZIP14,955,220,087bytes并核LFS SHA、官方JSON、全120配置、normal固定view000十灯几何/重复及历史暴露；模型/GPU/GT mask像素预算0。Mac datasets目录存原始文件，8下载线程，单类别不扩全库。A APPROVED_FOR_DATA_QUALIFICATION；已确认官方HF可range下载，正在获取。物理跨目录ID/独立split、许可范围与998/999须分别报告，不以文件齐备替代物理身份。未过资格不做模型实验，不发作者邮件/评论，不写课程报告。
+
+
 ## PNQ-VisA 合成代理最小机制实验（2026-11-09）
 
 用户明确授权“以VisA为主…实现并跑最小机制实验”。A实现，B review_p0只读独立复核；沿用独立research/pnq-ad-public worktree，base4eadf51。入口：[PNQ-VisA](research/outputs/pnq_visa_proxy_v1/README.md)。冻结两类capsules/cashew、seed0/K4、128历史query+40cal、rank8/四臂、40计划/48cap forward、1800秒/2GiB shared GPU、零训练。仅合成扰动子空间，不称真实配对PNQ；cal20额外披露。A APPROVED_FOR_BOUNDED_PILOT；B预测/像素独立复核PASS，当前COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。实际40forward、279.40秒shared、零训练；FP1→2/FN19→19，PixelAP46.46→48.17%、组件命中49→46。预设三门失败，当前固定配方停止，不调参/扩类。预测阈值先seal后GT；每类FP/FN不增+总FP下降+PixelAP/AUPRO保护+优于aug PCA，否则停止固定版本不调参。AD2获取暂停不阻塞本实验。
