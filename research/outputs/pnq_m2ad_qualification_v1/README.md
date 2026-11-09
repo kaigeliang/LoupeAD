@@ -27,3 +27,12 @@
 五臂为controlled AnomalyDINO-style baseline、reference PCA、unpaired covariance、paired covariance、shuffled covariance，rank8与原NN匹配固定。paired使用同目录十灯全部45差分；unpaired/shuffle用相同100fit帧；shuffle每灯每图只用一次。baseline目前仅做feature API和距离代数parity，不称本轮官方完整复现。校准以8normal逻辑组各十灯最大值的经验q95；不保证5%FPR。先封存全部预测与阈值再decode GT；共享view mask不能解释为逐灯人工可见性。物理独立性未确认、十灯相关性和小样本限制保留。
 
 必须同时保护frame FP/FN、normal any-alarm、anomaly zero-alarm及any-miss组数、组件any/all/joint命中与PixelAP/AUPRO；FP须下降且严格优于unpaired/shuffle帧错误数。未满足即NO_GO_FIXED_RECIPE，不扫rank/换灯/换样本。若全部通过，也只称LOGICAL_DEVELOPMENT_SIGNAL_ONLY。VisA仍是课程主数据。
+
+
+## 实际文件资格结果
+
+[下载回执](download_receipt.json)确认完整14,955,220,087bytes及官方LFS SHA一致。[文件审核](data_audit.json)核13,200文件CRC、12,000RGB、100完整120配置目录、所有PNG header、300normal固定视角RGB；errors为空、270/270几何筛查通过、无精确跨目录重复。所有正常几何读取均登记development exposure，测试RGB/GT mask像素读取0。全量[成员哈希](member_hashes.json)和[清单](manifest.csv)冻结。
+
+[B独立数据复核](independent_data_review.json)核源/输出SHA、中央目录与metadata、300normal的SHA/CRC/RGB hash及270几何；固定名单198/198通过，几何数值最大差1.11e-16。B没有重复整包15GB SHA/CRC，其核验范围单列。技术门PASS；physical门仍NOT_PASSED。
+
+[运行协议](mechanism_protocol.json)与[资格绑定名单](mechanism_cohort.json)在模型前冻结；[资源快照](resource_preflight.json)登记共享GPU。当前实验尚未运行，不把代码/数据PASS写成方法有效。完整archive、normal几何副本和418MB原始输入在Mac datasets固定revision目录保留，不进Git。

@@ -2,7 +2,7 @@
 
 ## PNQ-P1：M²AD真实配对资格（2026-11-09）
 
-用户要求读取《分析3201实验方案》最新聊天并沿新方案完成；已读最新两轮f8387fca/81d1edb0：VisA保持课程主数据，合成PNQ停止；M²AD单类数据资格→条件机制验证，不直接启动PNQ v2。A本线程实现/获取，B review_p0独立查来源/资格；独立research/pnq-ad-public分支，base8ebce85。唯一入口[PNQ-M²AD资格](research/outputs/pnq_m2ad_qualification_v1/README.md)。固定Motor类别、HF revision05abc5d03167354a7ef98541236b5c0bd00abadf，完整ZIP14,955,220,087bytes并核LFS SHA、官方JSON、全120配置、normal固定view000十灯几何/重复及历史暴露；模型/GPU/GT mask像素预算0。Mac datasets目录存原始文件，8下载线程，单类别不扩全库。用户最新明确允许“小规模探索：按官方逻辑目录分组，明确不声称物理独立确认”。物理门仍NOT_PASSED；完整文件/配对技术检查与固定名单正常几何通过后，可运行固定Motor/view000/十灯五臂逻辑探索，376计划/400cap forward、1800秒/2GiB shared、零训练；预测/正常阈值先seal后GT，任何门失败停止不换样本/调参。A APPROVED_FOR_DATA_QUALIFICATION；已确认官方HF可range下载，正在获取。物理跨目录ID/独立split、许可范围与998/999须分别报告，不以文件齐备替代物理身份。未过资格不做模型实验，不发作者邮件/评论，不写课程报告。
+用户要求读取《分析3201实验方案》最新聊天并沿新方案完成；已读最新两轮f8387fca/81d1edb0：VisA保持课程主数据，合成PNQ停止；M²AD单类数据资格→条件机制验证，不直接启动PNQ v2。A本线程实现/获取，B review_p0独立查来源/资格；独立research/pnq-ad-public分支，base8ebce85。唯一入口[PNQ-M²AD资格](research/outputs/pnq_m2ad_qualification_v1/README.md)。固定Motor类别、HF revision05abc5d03167354a7ef98541236b5c0bd00abadf，完整ZIP14,955,220,087bytes并核LFS SHA、官方JSON、全120配置、normal固定view000十灯几何/重复及历史暴露；模型/GPU/GT mask像素预算0。Mac datasets目录存原始文件，8下载线程，单类别不扩全库。用户最新明确允许“小规模探索：按官方逻辑目录分组，明确不声称物理独立确认”。物理门仍NOT_PASSED；完整文件/配对技术检查与固定名单正常几何通过后，可运行固定Motor/view000/十灯五臂逻辑探索，376计划/400cap forward、1800秒/2GiB shared、零训练；预测/正常阈值先seal后GT，任何门失败停止不换样本/调参。A APPROVED_FOR_BOUNDED_LOGICAL_PILOT；完整14.955GB官方LFS SHA匹配，13200文件CRC/12000RGB及270几何通过；B独立数据技术PASS、所选198全通过。机制runtime协议/名单已绑定文件哈希，418MB子集传输中，模型尚未运行。物理跨目录ID/独立split、许可范围与998/999须分别报告，不以文件齐备替代物理身份。未过资格不做模型实验，不发作者邮件/评论，不写课程报告。
 
 
 ## PNQ-VisA 合成代理最小机制实验（2026-11-09）
