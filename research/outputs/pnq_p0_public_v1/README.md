@@ -42,3 +42,12 @@ python -m unittest discover -s tests -p test_pnq_public_audit.py -v
 [data_audit.json](data_audit.json) 仅为指定预期根目录 `data/mvtec_ad_2` 不存在的可得性回执，未执行真实数据集清点；[paired_manifest.csv](paired_manifest.csv)只有表头，**不是合格样本数据**。当前检查未发现副本，不代表所有机器或目录都不存在数据。官方页面多次 timeout/502，未获得可核实下载地址或文件内容；没有提交注册表、绕过权限或下载第三方镜像。
 
 [verification.json](verification.json)记录工程测试与独立复核，不能替代真实数据资格。当前 Gate1 未通过，零模型训练、GPU、mask像素读取与正式评价。取得官方数据和可追溯文件映射是下一步的外部依赖。
+
+
+## 继续获取官方数据（2026-11-09）
+
+用户已明确授权继续获取官方文件，资格通过后推进后续实验。[本轮获取回执](acquisition_attempt.json)记录浏览器、协议、DNS与服务器探测；姓名/邮箱不写Git，表单尚未提交。旧mydrive直链及share页面均失效；新官网仍不能实际加载。目前没有新域名迁移证据：mvtec.de实测301回mvtec.com/de/，官方索引仍为research-teaching路径。路径变化不等于已经取得新的archive链接。
+
+已读取[固定版本VAND loader](https://github.com/cvpr-vand/vand-2026/blob/25b437d6063894a9b8fc62affc4352d25483b6da/utils/industrial/dataset.py#L77-L109)：good/bad目录支持标签规则，private标签未知；该代码没有scene/object/light映射，不能据其自动证明配对。good/bad可有同basename，未来候选分组必须保留标签命名空间。独立Agent核对一致，未执行第三方代码或读取图像/GT。
+
+服务器新发现的shared/aiaa3201目录只确认VisA等课程资产，未定位AD2；历史acquisition-state记录AD2准备计划和M²AD元数据，未找到AD2已下载回执。当前Mac约177GiB可用，服务器disk1仅约18GiB，取得完整archive时优先存Mac，不能按旧磁盘快照安排服务器下载。下一依赖仍为可用的官方post-form下载链接或可定位的历史官方副本；Gate1未通过，后续实验不执行。

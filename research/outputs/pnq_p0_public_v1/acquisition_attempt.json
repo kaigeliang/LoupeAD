@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-09",
+  "status": "ACQUISITION_BLOCKED_UPSTREAM_ACCESS",
+  "gate_1": "NOT_PASSED",
+  "authorization": "User requested continued official acquisition, file pairing qualification, and subsequent experiments conditional on qualification. Form identity supplied privately; not recorded here.",
+  "form_submitted": false,
+  "archive_bytes_downloaded": 0,
+  "model_forwards": 0,
+  "official_sources": [
+    {
+      "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2",
+      "observation": "Official-domain search index exposes first name/last name/email form, noncommercial acknowledgement and optional separate newsletter; live fetch unavailable."
+    },
+    {
+      "url": "https://github.com/cvpr-vand/vand-2026/blob/25b437d6063894a9b8fc62affc4352d25483b6da/utils/industrial/dataset.py#L77-L109",
+      "observation": "Public good/bad labels and private unknown labels; no file-to-scene/object/light mapping. Read source, did not run code."
+    },
+    {
+      "url": "https://github.com/open-edge-platform/anomalib/issues/3892",
+      "observation": "Maintainer repository documents broken mydrive URLs on November 3 and form-based download flow; no restored automated method observed."
+    }
+  ],
+  "live_checks": [
+    {
+      "route": "old official mydrive archive URL",
+      "result": "HTTP 404"
+    },
+    {
+      "route": "old mydrive share landing",
+      "result": "HTML error page; not a dataset listing"
+    },
+    {
+      "route": "Chrome mvtec.com dataset page",
+      "result": "ERR_HTTP2_PROTOCOL_ERROR"
+    },
+    {
+      "route": "curl HTTP/1.1 direct, system route, explicit local proxy, TLS1.2/IPv4 variants",
+      "result": "empty reply / protocol error"
+    },
+    {
+      "route": "DNS-over-HTTPS and TLS-preserving --resolve real origin IP",
+      "result": "DNS A record 85.13.168.40; local empty response, kliang-server unexpected EOF"
+    },
+    {
+      "route": "mvtec.de",
+      "result": "HTTP 301 to https://www.mvtec.com/de/"
+    },
+    {
+      "route": "benchmark.mvtec.com",
+      "result": "HTTP 200 frontend only; no dataset archive acquired"
+    }
+  ],
+  "migration_assessment": "No evidence of a new domain. Official indexed route remains mvtec.com/research-teaching/datasets/mvtec-ad-2; older papers use company/research/datasets. Cause of current live-page failure unresolved.",
+  "local_copy_search": {
+    "mac": "course/Desktop bounded directory search; no AD2 found",
+    "kliang_server": "user home bounded search plus shared/aiaa3201; classic AD and VisA found, no AD2 identified",
+    "history": "agentmemory no matching observation; acquisition-state repository records AD2 PREPARATION_PLANNED, M2AD metadata audit only. Not exhaustive proof of no prior download."
+  },
+  "storage_snapshot": {
+    "mac_available_gib_approx": 177,
+    "kliang_server_disk1_available_gib_approx": 18,
+    "implication": "Prefer Mac for full archive acquisition; no server full archive download with current space."
+  },
+  "next_dependency": "Working official post-form download URL, or identified previously acquired official archive with provenance. Then inspect archive README/metadata before certifying scene/light pairs.",
+  "reviewer": "review_p0 independently checked official form and fixed-commit loader; no pairing identity evidence established",
+  "personal_data_in_git": false
+}

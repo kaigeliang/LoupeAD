@@ -63,6 +63,8 @@ Luna 滚动研究Goal（2026-10-27）：Goal目标是持续自主探索并验证
 
 ## PNQ-P0：公开数据资格（2026-11-09）
 
+继续指令：用户明确要求“继续想办法获取 MVTec AD 2 官方数据，核实配对关系，完成数据资格审核后推进后续实验”。新指令覆盖资格通过后的后续实验准备/执行；必须先冻结具体pilot预算与参数，旧P0零GPU预算不作为未来实验的永久禁令。当前多路径获取仍失败、表单未提交，Gate1仍未通过，具体证据见同一入口的acquisition_attempt.json；没有新域名证据。
+
 - 用户授权：本聊天“阅读分析3201实验方案聊天并实现聊天内容的方案”；目标聊天 `6af13bfb-8d08-83e8-bfd4-100eabe55625` 最新决策 public/medium/research，最新回复要求先 PNQ-P0，数据门未通过不启动完整模型。
 - A：本聊天，协议/审核工具/文档；B：`review_p0` 独立只读复核。base=`origin/dev@3c1c40f`，独立 worktree `pnq-ad-public` / 分支 `research/pnq-ad-public`。只写本轮工具、测试、回执与本任务入口；冻结历史和报告只读。
 - 唯一入口：[PNQ-P0](research/outputs/pnq_p0_public_v1/README.md)。范围：can/fabric/sheet_metal 文件与来源资格、组级泄漏和正常图CPU检查。GPU/encoder/mask像素/正式评价/提交预算均0。无真实文件不伪造配对；不从文件名/相似度补物理身份。
