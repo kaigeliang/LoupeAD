@@ -9,7 +9,7 @@
 
 ### PNQ-P1缓存信息审计（Notion更新后的下一步，已完成）
 
-用户要求“看看notion的更新 并完成下一步动作”。已读Notion PNQ-P1页面4137f2177a2781b8877cdc522656666f：本轮开始核对时写PLANNED/NOT_RUN，且§5.4 NSC/DL/DR与GT外对照尚未完整交付。基于53b92d3已封存缓存补CPU解释：cal8与queryGood8分别计算未参与basis fit目录的跨十灯45对NSC；queryNG8按原keep/GT coarse区域报告GT与GT外的DL/DR、raw/remaining residual能量。只用原四rank8子空间/原NN；0GPU/0forward/0训练/0阈值调整/0新数据。A实现，B review_p0独立复核；结果post-hoc development解释，不晋级GO、不改变NO_GO或物理资格，不自动扩类。CPU实际6.67秒完成；queryGood NSC paired47.18%/shuffle46.98%/unpaired29.19%，GT DL4.95%/GT外15.63%/GT范数DR97.48%，不等于检出。B独立37,734标量/6bootstrap PASS，原seal/NO_GO不变。原README已补数值，Notion原页面targeted同步中，历史方案保留。
+用户要求“看看notion的更新 并完成下一步动作”。已读Notion PNQ-P1页面4137f2177a2781b8877cdc522656666f：本轮开始核对时写PLANNED/NOT_RUN，且§5.4 NSC/DL/DR与GT外对照尚未完整交付。基于53b92d3已封存缓存补CPU解释：cal8与queryGood8分别计算未参与basis fit目录的跨十灯45对NSC；queryNG8按原keep/GT coarse区域报告GT与GT外的DL/DR、raw/remaining residual能量。只用原四rank8子空间/原NN；0GPU/0forward/0训练/0阈值调整/0新数据。A实现，B review_p0独立复核；结果post-hoc development解释，不晋级GO、不改变NO_GO或物理资格，不自动扩类。CPU实际6.67秒完成；queryGood NSC paired47.18%/shuffle46.98%/unpaired29.19%，GT DL4.95%/GT外15.63%/GT范数DR97.48%，不等于检出。B独立37,734标量/6bootstrap PASS，原seal/NO_GO不变。原README已补数值，Notion PNQ-P1原页面及项目总览已targeted同步成功、无warnings；原计划和无关任务保留，写入回执在information_audit/notion_sync.json。Git任务分支已推送，未合并dev/main。
 
 
 ## PNQ-VisA 合成代理最小机制实验（2026-11-09）

@@ -62,7 +62,7 @@ paired的GT raw ||d||²均值0.369605→remaining0.350648；GT外0.228292→0.19
 
 [GT支持记录](information_audit/gt_support.json)：80帧均有粗GT且均未被keep剔除（coarse GT保留比例均1.0），8组均有GT支持；这不证明每个原生小组件都被粗网格独立表达。近零能量、空GT或全被keep排除按NA/支持数处理，不补样本，不将0伪装成有效比值。DL/DR未计算置信区间。
 
-[CPU回执](information_audit/receipt.json)：6.67秒、2880 pair-arm记录、640 region-arm记录；0GPU/0新encoder特征/0forward/0fit/0阈值改变。原seal及bases hash绑定；[B独立复核](information_audit/independent_review.json)用直接δ@U的不同计算路径重算37,734标量、6个normal bootstrap，最大累计能量差1.09e-11，PASS。[完整逐组与逐区域记录](information_audit/residual_groups.json)保留，不改变原NO_GO_FIXED_RECIPE。工具`analyze_m2ad_information.py`与`audit_m2ad_information.py`提供可复用CPU入口；4项新数学/NA回归通过。
+[CPU回执](information_audit/receipt.json)：6.67秒、2880 pair-arm记录、640 region-arm记录；0GPU/0新encoder特征/0forward/0fit/0阈值改变。原seal及bases hash绑定；[B独立复核](information_audit/independent_review.json)用直接δ@U的不同计算路径重算37,734标量、6个normal bootstrap，最大累计能量差1.09e-11，PASS。[完整逐组与逐区域记录](information_audit/residual_groups.json)保留，不改变原NO_GO_FIXED_RECIPE。工具`analyze_m2ad_information.py`与`audit_m2ad_information.py`提供可复用CPU入口；4项新数学/NA回归通过，合并本任务最小CPU回归为25项＋10subtests。Notion原方案与项目总览已targeted同步当前状态和摘要，历史计划保留；[同步回执](information_audit/notion_sync.json)记录两次工具成功且无warnings，不更改页面verified属性或共享权限。
 
 ## 数据与来源资格
 
