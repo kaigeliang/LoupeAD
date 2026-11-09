@@ -1,0 +1,54 @@
+{
+  "task": "AB-016_IMPLEMENTATION",
+  "status": "STATIC_PRE_REVIEW_COMPLETE_AWAITING_CODE",
+  "base": "2ab28f290d1d94ea56849acaeb8f4b37eaef66aa",
+  "scope": "Read local frozen docs/source/JSONmetadata; one remote read of587NPZ ZIP membernames only. No model/GPU/training/test/scoring/RGB/GTdecode thispre-review.",
+  "sources": {
+    "research/outputs/retrieval_evidence_design_v1/README.md": "d50411c3b315bb36a2e065abd27521b5ffb831bd2955ff9f69c146c2919296a2",
+    "research/outputs/retrieval_evidence_design_v1/architecture_protocol.json": "71f741fbedf83dddd6c0f38cad31d94aca053d4584d0e4914da74b303b3b44bf",
+    "research/outputs/retrieval_evidence_design_v1/b_design_review.json": "2e1a729028e9abbc74f34091f1e487e4170125114116d258ae5c7a35264bd692",
+    "research/course/crop_fusion_v2/selection_manifest.json": "70e4d5f032fa82b1cb6130e6c42f68ef6abc76464c07ec35943da71387b57fbe",
+    "research/course/visa12_v1/manifest.json": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "research/course/mvtec_ad_v1/manifest.json": "d4c22a566b3eb1a77a1ebb112138807f1d5186ca82a39b113de6fe45749d8929",
+    "research/outputs/bnm_pilot_v1/protocol.json": "b8a9952ef1d55e2a6442d60e78936771c9d1c1c2f1e3c3a2ee3554514acfe7ad",
+    "scripts/research/run_bnm.py": "93f00791c2a1cd921e6f9af9db61628c7756fd1c063bce9e127839e5f695e8f4",
+    "research/outputs/residual_failure_audit_v1/crosslayer/rebuild/manifest.json": "2abbbb356ba93a8838d3c59db1217816ae136903216c437bf6588a33743f32b7"
+  },
+  "high_priority_checks": [
+    "query-only anddistance-only mustnot leak realreferencevalid-neighbor masks/positions oractualretrieved IDs; usefixedlegal masks whenablating branch andtestquery-only zinvariance toarbitraryref changes. FinalM maystilldependon originald0 bydesign.",
+    "Neighborhood dependency test mustsetnonzero finalweights; zero-last initwouldmask a disconnectedquery8neighborpath.",
+    "same-source top4 mustspan8angles/allspatialtokens, no referencekeep; verifyglobalnearest inclusion, canonicaltieorder, rectangular grids andboundaryvalid masks.",
+    "Officiald0 computation/FP32normalization remainsunchanged; head identities atz0 preserveall459 existingcal/test maps/scores/q95.",
+    "Source/candidate permutation behavior, explicit Q-A residual, valid-querysum/count, relation289 andsourcepooled192 shapes; no doubledividingvalidmean.",
+    "Head-only backward withfrozenfeatures; no encoder/weightloader/GPU sideeffects. Testsneed no real optimizerupdates; synthetic gradients can bechecked withoutstep.",
+    "Unauthorized train/predict/proxy-decode entrypoints rejectbefore realassetread,outputwrite oroptimization. New runtimeauthorization mustbeexplicit, notinferredfrom designpass.",
+    "Source-disjoint9fit=1q+4+4 and3valquery-only; ALLrotations/edits groupedbyoriginalsource; auxeligibility remainsPENDING wherecapture/near-duplicateinfo missing.",
+    "Normalhard sampler usesmean(two originald0) andceil10%rowmajor; head armsmustsharecase/mask/centerchoices, no targetdrivenselection.",
+    "Every entrypoint mustexplicitly setOpenCV1,torch/BLAS/FAISS<=6 toavoidprevious resourcebug."
+  ],
+  "simple_mid_deep": {
+    "formula": "Layersn=[5,11],norm=True;eachlayer rowL2; independentlyminimum half squaredL2 overfullsameK4x8bank; gridkeep*(ddeep+dmid)/2; officialnative fullgridtop1%, perarm20cal q95; pixelmap officiallinearresize+Gaussian4.",
+    "source_lines": "scripts/research/run_bnm.py187-203,240-256",
+    "not_equivalent": "raw_two_layer_rescue=sqrt(ddeep*dmid),max thenofficialOR isnot independent_mean. two_layer_disjoint onlycapsules/cashew/seed0,1,2 anddifferentcohort.",
+    "remote_existing_whole_schema": {
+      "entries": 587,
+      "members": [
+        "features.npy",
+        "grid.npy",
+        "input_sha256.npy"
+      ],
+      "mid_available": false,
+      "read_method": "zipfile centraldirectory names only, noarraypayloaddecode"
+    },
+    "other_history": "crosslayer rebuild160rows onlycashew/pcb1; only31currentpcb1 originalIDs overlap of156needed; targetcandle/capsule/carpet overlap0. OtherknowncourseRDR/AF/DPM inventories do notidentify complete exact4class midcache. Noexhaustive remoteabsenceclaim.",
+    "required_next": "Markfourclass simplemidcontrolcacheNOT_QUALIFIED/INCOMPLETE; reserveup to587futureencoder views ifnotfound, noencodingthisround."
+  },
+  "auxiliary_metadata": {
+    "inputs": "existingofficialsplit metadata pluscurrentcropv2frozen20cal; oldroletrain checkedseparately",
+    "adequacy": "All23classes have>=12 normaltrainrecords evenafterrequiringoldroletrain andexcludingcurrent20cal; smallesttoothbrush16,others>=160. Thisdoesnotqualifycapture/near-duplicategroups.",
+    "metadata_fields": "ExistingbyteSHA anddecodedSHA present; noexplicitcapture/near-duplicate-groupfield ineithervisa12/mvtecmanifest.",
+    "selection_status": "PENDING_ELIGIBILITY_NOT_AUTHORIZED_FOR_USE",
+    "no_new_selected_images_used": true
+  },
+  "future_independent_CPU": "AfterA code ready, writes/tests onlythis/tmp; synthetic fixtures withallrealasset/model/GPUentrypointsdenied; nootherAgent."
+}

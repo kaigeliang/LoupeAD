@@ -1,0 +1,47 @@
+{
+  "status": "B_AUTHORED_READY_FOR_A_INDEPENDENT_REVIEW",
+  "scope": "Added future sealed evaluation module and synthetic CPU tests; no actual detector evaluation, encoder, training, GPU, real RGB or GT decode",
+  "source_sha256": "3703845b23d519e3ab134b5479da1d4b5f1aa65f18c8b9876107edf5a22bbe8f",
+  "test_sha256": "baac3ebf6bad74bf06820485947305b97de285e202c5cf88387609b3225f33a2",
+  "test_log_sha256": "0f9130e5140c24e7bad9bb5ccf0536ac6177887d8d92b3ab213f4e91adb71fe0",
+  "tests": {
+    "count": 7,
+    "exit_code": 0,
+    "scope": "Pure synthetic; one class20cal plus2test fixtures; all12arms; exact sklearn pixel oracle; AUPRO perfect/reversed/tied and unequal region area; ten preGT failure injections; GT area support; paired bootstrap determinism; permission rejection"
+  },
+  "metric_dependency": {
+    "path": "scripts/context_mixture/evaluate.py",
+    "sha256": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "function": "exact_pixel_metrics"
+  },
+  "schema": {
+    "native_arms": 10,
+    "pixel_baseline_arms": 3,
+    "total_score_arms": 12,
+    "roles": [
+      "calibration",
+      "test"
+    ],
+    "GT_callback": "only anomaly after full sealing/role/q95/grid-score gates",
+    "normal_masks": "original-size all-zero arrays; loader never called",
+    "aliases": {
+      "AD_official_native": "AD_official",
+      "CropFusion_K_Hi": "CropFusion_K"
+    }
+  },
+  "specifications": {
+    "aupro": "4connected regions perimage, equal global regionmass, negatives equalpixelmass including allnormal, sklearn exact weightedROC, linearcutFPR.30 normalizedby.30",
+    "bootstrap": "2000 source-image class/label paired seed20261109; FP/FN/macroFPR/Recall only; no pixelCI or ImageAUC/AP CI",
+    "GT_support": "nativeactualscoringcells except HiLo originalpixels; no causal/background inference",
+    "main": "full only; no ablation selection",
+    "postprocess": "simple/eightlearned cv2bilinear native\u2192original then scipyGaussian4; 3cachedbaseline pixelmaps unchanged"
+  },
+  "production_entry": "runtime.permission(evaluation), current false; producer validate_prediction_seal before and after; producer-seal and active-contract SHA fixed across evaluation; budget checks and write_new outputseal only",
+  "limitations": [
+    "Real data/runtime not tested; class memmaps avoid full dataset materialization, but exact pixel and PRO require separate sorts; no promised7200s feasibility.",
+    "HiLo calibration scores are inherited sealed scalars; preGT pixelmap-to-score check applies to test only. Their GT scoring evidence is originalpixelreadout, not fake nativegrid.",
+    "Original official nativegrid may differ from reused score by at most2e-5 under producer parity; other nativearms and HiLo readout check1e-10; max official drift and2e-5 margin cases reported.",
+    "Future template must bind new module + metricdependency. Do not modify frozen old12code/1ab CPU contract.",
+    "Module needs A review/integration; B authored tests are author validation, not an independent second review."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "CHANGES_REQUESTED_INTERIM",
+  "scope": "implementation + synthetic CPU only; 0 real image/GT/model/optimizer/GPU",
+  "code_snapshot_sha256": {
+    "core": "fb399b907879c85daf1028cb2c7e5c9625404cbeb85e511b37afc1c82a7c87a6",
+    "retrieval": "4769177f689778b0a94605b914389ab0cc6287850d9d1f1668c921190e4235e5",
+    "data": "e5cebe5e4f011d281bb1be7c82b65d3e3345b5071dcdac869efe5cc6dca50f39",
+    "runtime": "bc43efe5bc8f191fc6298e1aa42cfbeb1347dc2b0e4cd9b28fcf6ef32fad644f",
+    "training": "4fd9c670b99d135a550d333d3880ac1eb4e751ab2d872a6b9840348ba26f2b28",
+    "features": "d178df367e93801503eb91dfeba2eb981f87180b06c03f6b370c642fb61a0cc6",
+    "qualify": "73a2f973e5d190e247acb4d00ec61c86709d3462bdfff284a360cdc8bee34a60",
+    "evaluation": "f47ffdc2c4122e00b3b8b16d7a25b5ca8c836fdb9e66892f890ebe3e4252c399",
+    "__main__": "746151c33da8492a4fd8bcf4dcf52b37bc6a036e15dad40d05fb9b82c4c65ed6"
+  },
+  "findings": [
+    {
+      "id": "B16-01",
+      "severity": "BLOCKING_BEFORE_QUALIFICATION",
+      "issue": "permission must verify implementation_sources and qualification bind contract/source at start and end",
+      "state": "A fixing"
+    },
+    {
+      "id": "B16-02",
+      "severity": "IMPLEMENTATION_BUG",
+      "issue": "distance_only explicit d0 is FP64 in actual Matches Evidence; injecting it promotes relation input to Double and crashes Float linear",
+      "proof": "test_nonfaiss.log: 2 error cases, 4 successful tests; no real assets read",
+      "state": "A fixing auxiliary cast; keep correction base FP64"
+    },
+    {
+      "id": "B16-03",
+      "severity": "FUTURE_TRAINING_GUARD",
+      "issue": "zero valid synthetic-positive check occurs after2000updates; preflight should STOP before updates when aggregateempty",
+      "state": "A fixing; training denied now"
+    },
+    {
+      "id": "B16-04",
+      "severity": "IMPLEMENTATION_COMPLETENESS_LIMIT",
+      "issue": "proxy generation and validation episode exist, but no complete heldout proxy metric dispatcher or12arm sealed target evaluation currently found",
+      "state": "Needs explicit scope or implementation; not experiment authorization"
+    }
+  ],
+  "environment_failures": [
+    {
+      "logs": [
+        "test_independent.log",
+        "test_independent_retry.log",
+        "test_independent_runtime.log"
+      ],
+      "outcome": "local OMP179 pthread_mutex_init segfault at first FAISS search; not numerical result; moving toy only to Linux"
+    }
+  ],
+  "synthetic_test_path": "/tmp/cv-ab016-implementation-b-20261109/test_independent.py",
+  "future_limitations": [
+    "All587 pinned features are final-only; complete4class layer5 midcache not found; no future encoder authorized",
+    "276aux metadata candidates are not image/near-duplicate/capture qualified",
+    "Mechanism remains architecture hypothesis, no benefit or globalnewness claim"
+  ]
+}

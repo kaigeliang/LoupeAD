@@ -1,0 +1,109 @@
+{
+  "reviewer": "B crop_review",
+  "task": "AB-016 implementation",
+  "status": "IMPLEMENTATION_CPU_REVIEW_PASS_WITH_LIMITATIONS",
+  "permission_scope": "Code implementation + synthetic CPU and frozen official-cache identity qualification only. No new encoder, pretrained loading, auxiliary RGB use, training/optimizer update, new trained detector scoring, GPU, StageB or full dataset evaluation.",
+  "implementation_contract_sha256": "1ab921311f012c8107302cd63c03962faae2a06a6f219559774511d9ac4f7f68",
+  "implementation_sources": {
+    "scripts/retrieval_evidence/__init__.py": "709f67547e3541813d9a89ea0cddb51817c1502dd6e7f293c4cd14ba803001ec",
+    "scripts/retrieval_evidence/__main__.py": "746151c33da8492a4fd8bcf4dcf52b37bc6a036e15dad40d05fb9b82c4c65ed6",
+    "scripts/retrieval_evidence/core.py": "fb399b907879c85daf1028cb2c7e5c9625404cbeb85e511b37afc1c82a7c87a6",
+    "scripts/retrieval_evidence/data.py": "e5cebe5e4f011d281bb1be7c82b65d3e3345b5071dcdac869efe5cc6dca50f39",
+    "scripts/retrieval_evidence/evaluation.py": "f47ffdc2c4122e00b3b8b16d7a25b5ca8c836fdb9e66892f890ebe3e4252c399",
+    "scripts/retrieval_evidence/features.py": "d178df367e93801503eb91dfeba2eb981f87180b06c03f6b370c642fb61a0cc6",
+    "scripts/retrieval_evidence/qualify.py": "73a2f973e5d190e247acb4d00ec61c86709d3462bdfff284a360cdc8bee34a60",
+    "scripts/retrieval_evidence/retrieval.py": "4769177f689778b0a94605b914389ab0cc6287850d9d1f1668c921190e4235e5",
+    "scripts/retrieval_evidence/runtime.py": "bc43efe5bc8f191fc6298e1aa42cfbeb1347dc2b0e4cd9b28fcf6ef32fad644f",
+    "scripts/retrieval_evidence/test_core.py": "540a55f209efdd73669ebcaded57c1038d40d409a14f89d3af224b09c8f30399",
+    "scripts/retrieval_evidence/training.py": "56e4e1be80a861ae358d80bab602c3cfb49ee99c764aa636b1244b6aa2a140a7",
+    "scripts/retrieval_evidence/validation.py": "58b73ee160748a42ab4f5b8af3331a883ed43499865748c9fc5e00e84d58af40"
+  },
+  "frozen_inputs": {
+    "research/outputs/retrieval_evidence_design_v1/README.md": "d50411c3b315bb36a2e065abd27521b5ffb831bd2955ff9f69c146c2919296a2",
+    "research/outputs/retrieval_evidence_design_v1/architecture_protocol.json": "71f741fbedf83dddd6c0f38cad31d94aca053d4584d0e4914da74b303b3b44bf",
+    "research/outputs/retrieval_evidence_design_v1/evidence_manifest.json": "8ed7bb439da04ba6f7222fc7e8ba8d3e6c5bb99103ad28073bd6e500cae46ac1",
+    "research/outputs/context_mixture_pilot_v1/contract.json": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+    "research/outputs/deep_position_control_v1/cache_inventory.json": "3ae33ed1d78c3c1a9f7f2aaa14a9725365d287e0baec163f0936c712a914807d",
+    "research/course/crop_fusion_v2/selection_manifest.json": "70e4d5f032fa82b1cb6130e6c42f68ef6abc76464c07ec35943da71387b57fbe",
+    "research/course/crop_fusion_v2/protocol.json": "dce5fe00aacea73f8f843782d7954ac719aa849e9a548d3890e092e2ed158e39",
+    "research/course/visa12_v1/manifest.json": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "research/course/mvtec_ad_v1/manifest.json": "d4c22a566b3eb1a77a1ebb112138807f1d5186ca82a39b113de6fe45749d8929",
+    "scripts/crop_fusion/core.py": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da"
+  },
+  "local_remote_bindings_verified": 22,
+  "remote_source_root": "/data/disk1/home/kgliang033/projects/retrieval-evidence-implementation-20261109-cpu01",
+  "independent_tests": {
+    "status": "PASS",
+    "count": 14,
+    "elapsed_seconds": 1.386,
+    "exit_code": 0,
+    "thread_limit": 1,
+    "encoder_calls": 0,
+    "optimizer_updates": 0,
+    "RGB_GT_decodes": 0,
+    "real_feature_arrays_read_by_B_for_tests": 0,
+    "script_sha256": "414d590542aa1da6eb3b376c763c2e2ac91fc3528f27853a51bc23bbe6ee8e1f",
+    "log_sha256": "87c478fa806cae6d6044b80ada17f3b4838930daad82b4873304cf042c4e8c77",
+    "environment": "Existing aiaa3201-p1p2 Python; torch2.5.1+cu121 numpy1.26.4 faiss1.9.0; CUDA invisible.",
+    "coverage": [
+      "All8heads z0 exact identity with real-style FP64 base; bounded FP64 correction",
+      "Active nonzero output query-only/ref-only/distance-only information and valid-mask invariance; d0 actual input path",
+      "All9query-neighbor projection gradients nonzero while original inputs detached",
+      "Invalid query/reference neighbor values excluded; source permutation invariance",
+      "Full-space eight-angle top4 canonical ties and rectangular no-wrap neighbors",
+      "Whole-image kept-cell x rank halfshift before sampled minibatch; distance unchanged; wrong shuffled provenance refused",
+      "Emptykeep retrieval; original fullbank index kept separate from source-top4",
+      "Original1+4+4source exclusion; val queries from3heldout while banks exclusively9fit",
+      "Hardnormal symmetric bankmean/topceil10%rowmajor; proxy footprint/occupancy and BCE/pair formula",
+      "Native fractional cell/unitpixel positive area brute-force GTsupport; noGTrescue cannot offset lostanomaly",
+      "Permission denied before output/encoder/optimizer; implementation-source change refused",
+      "Aggregatezero proxypositive STOP before optimizer construction"
+    ]
+  },
+  "resolved_findings": [
+    {
+      "id": "B16-01",
+      "resolution": "runtime.permission verifies frozen_inputs plus implementation_sources; qualify checks at start/end and binds contract SHA."
+    },
+    {
+      "id": "B16-02",
+      "resolution": "Distance-only logd0 cast to FP32 for auxiliary head; final base retains FP64. Initial independent toy caught Double/Float crash; fixed and allheads test now passes."
+    },
+    {
+      "id": "B16-03",
+      "resolution": "train_heads requires shared future budget and checks aggregate proxypositive before output/optimizer. Current training remains denied."
+    },
+    {
+      "id": "B16-04",
+      "resolution": "Added source-heldout proxy diagnostic aggregator; final sealed12arm target evaluation dispatcher remains future work and no current target execution permission."
+    }
+  ],
+  "qualification_pre_review": {
+    "status": "NO_BLOCKER_WITHIN_CURRENT_CPU_SCOPE",
+    "scope": "8normalcal x up to8cells actual full-head z0; all459 old official NN/native/rendered score and algebraic correction replay; all587 cache hashes before/after; each20cal q95 exact. This is not full learned-head forward on459 or method benefit.",
+    "result_not_yet_reviewed": true,
+    "maximum_seconds": 1800,
+    "maximum_RAM_GiB": 16,
+    "CPU_threads_cap": 6,
+    "OpenCV_threads": 1
+  },
+  "limitations": [
+    "No claim of training usability, future7200s throughput, model benefit, real defect evidence or global novelty from these tests.",
+    "Full four-class matched mid-layer cache not available: existing587whole features are final-only. Independent layer5/layer11 mean formula is implemented, complete mid feature acquisition/qualification is not performed.",
+    "276aux metadata candidates are not current-byte/near-duplicate/capture qualified; source-role and target exclusion must be revalidated before any future use.",
+    "Proxy labels mark synthetic operation area; edited appearance may remain valid normal or unchanged. changed_pixels is recorded; no true-defect semantics promised.",
+    "Proxy diagnostic AUROC is cell-micro pooled and uses synthetic affected labels; not target image/pixel detection validation or checkpoint selection.",
+    "Future budget class and entry guards reviewed statically; no optimizer/encoder workflow was executed.",
+    "Local macOS FAISS/OpenMP179 crash occurred during toy first search; successful qualified toy run used existing Linux environment, no environment installation."
+  ],
+  "evidence": {
+    "static_pre_review.json": "b2282ac832b5931bf19e1f3021b6f0de42373f1b541c91a94964d40784997316",
+    "interim_code_review.json": "26bd6d3c8fb3fb8eb4a747c38855764c50301cb574269ae0b0e84dd9ca3ae809",
+    "source_binding.json": "d09eb3e3a09c58514b642234bc81f78df0e9b1cdf3c39bdb467d3876f11491cf",
+    "test_independent.py": "414d590542aa1da6eb3b376c763c2e2ac91fc3528f27853a51bc23bbe6ee8e1f",
+    "test_independent_remote.log": "87c478fa806cae6d6044b80ada17f3b4838930daad82b4873304cf042c4e8c77",
+    "test_nonfaiss.log": "2c2e1b522d00ab4d948a2a72ac4974e5574a437e6803584d2905a47566796f92"
+  },
+  "new_method_experiment_authorized": false,
+  "future_execution_GO": false
+}

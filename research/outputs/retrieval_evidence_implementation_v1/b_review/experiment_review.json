@@ -1,0 +1,67 @@
+{
+  "status": "NEW_DISPATCHER_FINAL_STATIC_DELTA_PASS_WITH_LIMITATIONS",
+  "scope": "Only newly added experiment.py static review + four mocked CPU guard tests, no real workflow/encoder/features/GT/training/GPU",
+  "source": "scripts/retrieval_evidence/experiment.py",
+  "source_sha256": "f3ccba44d9c6def260eb95ad58c7ada48d193e56cda0fc8ecee9d73a84fd7a75",
+  "core_contract_sha256": "1ab921311f012c8107302cd63c03962faae2a06a6f219559774511d9ac4f7f68",
+  "tests": {
+    "count": 4,
+    "exit_code": 0,
+    "script_sha256": "3ee611e0c7f059968409dc84b467a1b98c5879e36acc966c4a6fb0e4444fe6c9",
+    "log_sha256": "3841956e228ca1691cd4da3b597c7072a54f4ac28204efe91d60f540e5fa60de",
+    "coverage": [
+      "missing required producer-seal JSON rejected before scope read",
+      "unauthorized future contract denied without changing active contract",
+      "dropped frozen old source binding denied",
+      "serial runtime.CONTRACT restored after injected exception"
+    ],
+    "source_sha256_tested": "882914431d39df614bef5a685d78c3daf85680636cb05459639c04f925c60cee",
+    "repeated_after_final_delta": false
+  },
+  "resolved_review_items": [
+    "Exact required5JSON+459uniqueNPZ sealing, contractSHA andGT0, exactthresholdclasses",
+    "Explicit six-thread CPU/BLAS/torch/faiss andOpenCV1 setup while retaining approved CUDA visibility",
+    "Set explicitCUDAcurrentdevice for matching WorkflowBudget GPU accounting",
+    "Old12modules and1ab CPU contract immutable; independent runcontract temporarily scoped and restored",
+    "Baseline map callback checks saved SHA before load; HiLo keeps trueoriginalpixel readout"
+  ],
+  "static_provenance_review": [
+    "Checkpoint status/all8arms/each2000/total16000 and manifesthash validated before load",
+    "Targetmid exact587 keys/[5,11]/normTrue/rawinputSHA+finalfeature2e-5, no missing-sample substitution",
+    "All80cal acrossfourclasses beforetest; q95 fileimmutable duringtest; source/referencefullbank retained",
+    "scoreseal beforeGT evaluator, originalscope equality, originalcachedthreebaseline mapped bylegacynames",
+    "Future dispatcher calls boundedbudget across extraction/training/mid/prediction/evaluation and preserves failure/noautomaticretry"
+  ],
+  "limitations": [
+    "No actual checkpointload/encoder/auxRGB/midencoding/12armtargetprediction was run or speed-profiled.",
+    "Sourceeligibility/near-duplicate/currentfile audit remains pending.",
+    "B authored sealed evaluator is a separate deliverable requiring A independent review; this receipt doesnot selfcertify independent evaluation review.",
+    "First guard test run had a B fixture path assertion /tmp versus /private/tmp onmacOS; fixedfixture resolvespath; not A implementation defect.",
+    "Final template16source+13frozen hash assembly verified; template is NOT_AUTHORIZED_NOT_RUN and supplies no auxiliary source approval or experiment GO."
+  ],
+  "prior_review_sha256": "0f668790659d3b5a1f38f6fa69aa9ca1f8f41f4c56760beaebdd1b2e99e9b970",
+  "final_static_delta": {
+    "review_type": "Static source and metadata only; no additional tests, real cache, model, training, RGB/GT or GPU operations",
+    "experiment_template_sha256": "e3acd08e0f00672111dad8b1a6807825cd43de7905c84005998b4c865956e420",
+    "implementation_sources_checked": 16,
+    "frozen_inputs_checked": 13,
+    "all29_template_bindings_match": true,
+    "old12_cpu_qualified_sources_unchanged": true,
+    "old_implementation_contract_unchanged": true,
+    "default_execution_permitted": false,
+    "default_all_operation_permissions": false,
+    "checks": [
+      "Auxiliary manifest SHA and require_manifest before configure_execution/GPU context",
+      "Reused mid manifest SHA bound before GPU setup; trained seal manifest hash must equal approved auxiliary manifest hash",
+      "SelectedCUDAdevice explicitly set before budget default-device accounting; sharedresource snapshot only whenGPUallowed",
+      "Perquerytiming records full+aux retrieval, midNN, synchronized perhead gather/H2D/head/D2H; originalbaseline latency explicitly NOT_MEASURED_CACHED_BASELINE",
+      "Timing records included in sealed checkpoint_receipt, wholeworkflow stage walltimes andGPUallocated/reserved peak recorded",
+      "scoreseal validator binds selectedtraining/midreceipt and rehashes all8loadedcheckpoint files",
+      "Futuretemplate retains explicitarmaliases and allprevioussource/metricdependency bindings; source eligibility and execution authorization remain pending",
+      "Separate future active contract must bind the exact reviewed template SHA before templateadditionalbindings are read; shipped template_sha256 placeholder is null and allpermissions remain false."
+    ],
+    "scope_limit": "Static finaldelta only, including final template-SHA gate. FourBmockguard tests were run on earlier88291443 snapshot, not reexecuted against finalf3ccba44. A reported30integrationtests passed and31stfinalsuite pending at handoff; B doesnot turn those reports into independently rerun tests."
+  },
+  "execution_authorized": false,
+  "method_effect": "NOT_EVALUATED"
+}

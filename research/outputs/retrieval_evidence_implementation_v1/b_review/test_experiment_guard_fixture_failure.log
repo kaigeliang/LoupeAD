@@ -1,0 +1,17 @@
+test_dropped_old_source_binding_rejected (__main__.Guards.test_dropped_old_source_binding_rejected) ... ok
+test_incomplete_seal_rejected_before_scope_read (__main__.Guards.test_incomplete_seal_rejected_before_scope_read) ... ok
+test_scoped_contract_restores_on_exception (__main__.Guards.test_scoped_contract_restores_on_exception) ... FAIL
+test_unauthorized_template_denied_and_context_unchanged (__main__.Guards.test_unauthorized_template_denied_and_context_unchanged) ... ok
+
+======================================================================
+FAIL: test_scoped_contract_restores_on_exception (__main__.Guards.test_scoped_contract_restores_on_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cv-ab016-implementation-b-20261109/test_experiment_guard.py", line 38, in test_scoped_contract_restores_on_exception
+    self.assertEqual(ex.runtime.CONTRACT,Path('/tmp/ab016-toy-active'))
+AssertionError: PosixPath('/private/tmp/ab016-toy-active') != PosixPath('/tmp/ab016-toy-active')
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=1)

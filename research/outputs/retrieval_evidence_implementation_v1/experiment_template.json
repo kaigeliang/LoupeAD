@@ -1,0 +1,89 @@
+{
+  "status": "IMPLEMENTED_TEMPLATE_NOT_AUTHORIZED_NOT_RUN",
+  "stage": "AB016_STAGE_A",
+  "execution_permitted": false,
+  "authorization": {
+    "user_instruction": null
+  },
+  "stageB_or_full": false,
+  "permissions": {
+    "workflow": false,
+    "encoder": false,
+    "training": false,
+    "target_scoring": false,
+    "evaluation": false,
+    "GPU": false
+  },
+  "execution_budget": {
+    "views": 3600,
+    "updates": 16000,
+    "seconds": 7200,
+    "gpu_gib": 24,
+    "ram_gib": 64,
+    "disk_gib": 60
+  },
+  "additional_implementation_sources": {
+    "scripts/retrieval_evidence/experiment.py": "f3ccba44d9c6def260eb95ad58c7ada48d193e56cda0fc8ecee9d73a84fd7a75",
+    "scripts/retrieval_evidence/sealed_evaluation.py": "3703845b23d519e3ab134b5479da1d4b5f1aa65f18c8b9876107edf5a22bbe8f",
+    "scripts/retrieval_evidence/test_experiment.py": "7220cf105b64900097a690cfb5fb10cfe4abbeec67cb99894a82365a72297a25",
+    "scripts/retrieval_evidence/test_sealed_evaluation.py": "df4a1f7768dbd354643e81b3bfff67d9eac830c39cf7357b605b79de6c16765d"
+  },
+  "additional_frozen_inputs": {
+    "scripts/context_mixture/evaluate.py": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+    "research/outputs/reference_difference_design_v1/architecture_protocol.json": "e77d2211e21a0e5d3f481ceb6cf0c4eec55d6128e14b1d8abeaa6985d400c3e6"
+  },
+  "implementation_sources": {
+    "scripts/retrieval_evidence/__init__.py": "709f67547e3541813d9a89ea0cddb51817c1502dd6e7f293c4cd14ba803001ec",
+    "scripts/retrieval_evidence/__main__.py": "746151c33da8492a4fd8bcf4dcf52b37bc6a036e15dad40d05fb9b82c4c65ed6",
+    "scripts/retrieval_evidence/core.py": "fb399b907879c85daf1028cb2c7e5c9625404cbeb85e511b37afc1c82a7c87a6",
+    "scripts/retrieval_evidence/data.py": "e5cebe5e4f011d281bb1be7c82b65d3e3345b5071dcdac869efe5cc6dca50f39",
+    "scripts/retrieval_evidence/evaluation.py": "f47ffdc2c4122e00b3b8b16d7a25b5ca8c836fdb9e66892f890ebe3e4252c399",
+    "scripts/retrieval_evidence/features.py": "d178df367e93801503eb91dfeba2eb981f87180b06c03f6b370c642fb61a0cc6",
+    "scripts/retrieval_evidence/qualify.py": "73a2f973e5d190e247acb4d00ec61c86709d3462bdfff284a360cdc8bee34a60",
+    "scripts/retrieval_evidence/retrieval.py": "4769177f689778b0a94605b914389ab0cc6287850d9d1f1668c921190e4235e5",
+    "scripts/retrieval_evidence/runtime.py": "bc43efe5bc8f191fc6298e1aa42cfbeb1347dc2b0e4cd9b28fcf6ef32fad644f",
+    "scripts/retrieval_evidence/test_core.py": "540a55f209efdd73669ebcaded57c1038d40d409a14f89d3af224b09c8f30399",
+    "scripts/retrieval_evidence/training.py": "56e4e1be80a861ae358d80bab602c3cfb49ee99c764aa636b1244b6aa2a140a7",
+    "scripts/retrieval_evidence/validation.py": "58b73ee160748a42ab4f5b8af3331a883ed43499865748c9fc5e00e84d58af40",
+    "scripts/retrieval_evidence/experiment.py": "f3ccba44d9c6def260eb95ad58c7ada48d193e56cda0fc8ecee9d73a84fd7a75",
+    "scripts/retrieval_evidence/sealed_evaluation.py": "3703845b23d519e3ab134b5479da1d4b5f1aa65f18c8b9876107edf5a22bbe8f",
+    "scripts/retrieval_evidence/test_experiment.py": "7220cf105b64900097a690cfb5fb10cfe4abbeec67cb99894a82365a72297a25",
+    "scripts/retrieval_evidence/test_sealed_evaluation.py": "df4a1f7768dbd354643e81b3bfff67d9eac830c39cf7357b605b79de6c16765d"
+  },
+  "frozen_inputs": {
+    "research/outputs/retrieval_evidence_design_v1/README.md": "d50411c3b315bb36a2e065abd27521b5ffb831bd2955ff9f69c146c2919296a2",
+    "research/outputs/retrieval_evidence_design_v1/architecture_protocol.json": "71f741fbedf83dddd6c0f38cad31d94aca053d4584d0e4914da74b303b3b44bf",
+    "research/outputs/retrieval_evidence_design_v1/evidence_manifest.json": "8ed7bb439da04ba6f7222fc7e8ba8d3e6c5bb99103ad28073bd6e500cae46ac1",
+    "research/outputs/context_mixture_pilot_v1/contract.json": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+    "research/outputs/deep_position_control_v1/cache_inventory.json": "3ae33ed1d78c3c1a9f7f2aaa14a9725365d287e0baec163f0936c712a914807d",
+    "research/course/crop_fusion_v2/selection_manifest.json": "70e4d5f032fa82b1cb6130e6c42f68ef6abc76464c07ec35943da71387b57fbe",
+    "research/course/crop_fusion_v2/protocol.json": "dce5fe00aacea73f8f843782d7954ac719aa849e9a548d3890e092e2ed158e39",
+    "research/course/visa12_v1/manifest.json": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "research/course/mvtec_ad_v1/manifest.json": "d4c22a566b3eb1a77a1ebb112138807f1d5186ca82a39b113de6fe45749d8929",
+    "scripts/crop_fusion/core.py": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+    "scripts/context_mixture/evaluate.py": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+    "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+    "research/outputs/reference_difference_design_v1/architecture_protocol.json": "e77d2211e21a0e5d3f481ceb6cf0c4eec55d6128e14b1d8abeaa6985d400c3e6"
+  },
+  "protocol_aliases": {
+    "AD_official_native": "AD_official",
+    "CropFusion_K_Hi": "CropFusion_K"
+  },
+  "auxiliary_manifest": null,
+  "qualified_mid_manifest": null,
+  "original_source": null,
+  "data_roots": null,
+  "device": "cpu",
+  "output": null,
+  "prerequisites": [
+    "New user instruction covering extra276normal and bounded execution",
+    "Actual276normal source/currentbyte/near-duplicate qualification",
+    "CPU throughput andsharedGPU resource preflight; no cost feasibility established",
+    "Leaveoriginal implementation_contract andcompletedCPU evidence unchanged; create separate approvedruncontract from this template"
+  ],
+  "claim": "Template alone authorizes no operation andloads no images/weights; supplementary source bindings extend the unchanged12-core CPU-qualified implementation.",
+  "auxiliary_manifest_sha256": null,
+  "qualified_mid_manifest_sha256": null,
+  "template_sha256": null
+}

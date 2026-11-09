@@ -1,6 +1,15 @@
 # 当前状态与待办
 
-## 当前：AB-016 检索条件证据解码器（仅设计，不运行）
+## 当前：AB-016 检索条件证据解码器（实现与CPU资格完成，真实实验未运行）
+
+- 最新用户指令“开始实现吧”：覆盖冻结方案的代码实现、必要CPU行为/缓存官方一致性检查和任务分支push；本轮不启动辅助数据编码、训练、正式新检测臂评分、GPU或全量。旧设计及B审查原字节保留；实现契约单独记录，旧NOT_RUN不是本轮实现禁令。
+- A完成核心、训练与调度，B crop_review独立核心/调度审查及B编写封存评价器（A独立审读集成），只写各自目录。分支research/retrieval-evidence-implementation基于2ab28f290d1d94ea56849acaeb8f4b37eaef66aa，依赖未合并研究链，不合并/改报告。A技术APPROVED仅限实现与CPU；实际实验/额外图像使用NOT_GRANTED。本轮主CPU上限6线程/1800秒/16GiB RAM，0新backbone/优化/GPU/RGB或GT解码。
+- 唯一入口[实现与CPU资格](research/outputs/retrieval_evidence_implementation_v1/README.md)。16模块包含8头、exact检索、正常候选/episode/proxy、特征/训练/proxy-val、完整12臂cal→score seal→GT→exact像素/AP/AUPRO/paired/bootstrap调度。原12核心及CPU契约1ab92131不变；新增4模块与3依赖由默认禁用的实验模板e3acd08e单独绑定。未来独立run contract须绑模板/源/辅助来源SHA，先资格再GPU，所有阶段共用预算，非授权模板直接拒绝。真实端到端流程及7200秒可行性未验证。
+- A最终31合成CPU整合PASS（0.915秒/exit0），B核心14独立PASS（1.386秒）及较早调度4guard PASS；B评价器7toy由A独立审读并纳入整合套件，不冒称A另写独立oracle。最后dispatcher f3ccba44/template e3ac由B静态增量PASS（回执ed087d5b），核心回执9932d9d4、评价器交付5ebc81cc；16source+13input绑定一致。初次macOS挂起/OMP179、FP64修复前及B fixture错误日志保留；不计失败环境为通过，不改旧实验NO_GO。
+- 官方缓存CPU资格COMPLETE_PASS：kliang-server source projects/retrieval-evidence-implementation-20261109-cpu01；唯一run runs/retrieval_evidence_implementation_cpu_20261109/attempt01。8normalcal共64格actualhead=0；459原NN/z0代数身份native/rendered分数最大差0，四类各20cal阈值相同，587特征首尾SHA未变。内部545.48秒/外层557.48秒，0encoder/权重/训练/GPU/新增RGB或GT，不是459完整head推理/方法收益/部署速度。B只核JSON/身份回执16a79321，不重算原特征；新增调度不改核心，故不重复459，补充source cpu02/03/04分别保留阶段toy及最终31source。
+- 276候选（207fit/69val）仅metadata；实际bytes/capture/near-duplicate资格PENDING，完整587 mid未提取。当前所有正式入口均拒绝，旧数据/权重/冻结源码/报告保留。已将唯一CPU结果和A/B证据归档到入口，临时包/本任务pycache精确清理；服务器四份source与CPU结果保留复现。下一步需另有覆盖辅助276正常及预算的运行指令，届时先完成来源资格/预检，不自动进入训练/StageB/全量。
+
+### 已冻结设计（以下为上一轮设计证据）
 
 - 用户2026-11-09要求保留官方final-DINO深层特征和跨位置检索，核对历史后确定区分正常热点与真实缺陷的新架构及验证方案，明确先别跑实验。A设计/文献核查/协议，B crop_review独立历史排重与关键科学审查；A可写TASKPLAN、唯一设计入口及总索引，B只写其独立/tmp审查目录。分支research/retrieval-evidence-design基于78ff3e6308c7a708eee2ff0538bb10c6fe3c5dae，依赖未合并研究链，不合并、不改report。
 - 唯一入口[架构与验证设计](research/outputs/retrieval_evidence_design_v1/README.md)。拟议非线性query/reference3×3比较器＋四来源集合解码，辅助每来源top4而不缩减原全bank1NN；最终d0×exp(tanh z)，identity初始化，原keep/top1%/20cal q95。既有signed残差、paired decoder、局部关系、双向交换、正常尾部控制和ResAD/InCTRL均已披露，全球原创性/收益未成立。
