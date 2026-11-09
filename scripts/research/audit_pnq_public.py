@@ -142,7 +142,7 @@ def audit(root, evidence, out):
                              'Missing files or unknown normal labels are never treated as qualified pairs.']}
     out.mkdir(parents=True)
     with (out / 'paired_manifest.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     (out / 'pair_candidates.json').write_text(json.dumps(candidates, indent=2) + '\n')
