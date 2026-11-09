@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Reference Influence Audit v1
+
+用户授权完成缓存 LOO 审计；四类历史开发数据，0 encoder / GPU / training，新结果不可作为独立确认。任务分支 research/reference-influence-audit 基于 795b55b；A 负责实现运行与集成，B 独立审查。唯一入口 [RIA](research/outputs/reference_influence_audit_v1/README.md)，当前 RUNNING，技术与科学结论待结果。
+
 ## 当前：AB-016 检索条件证据解码器（实现与CPU资格完成，真实实验未运行）
 
 - 最新用户指令“开始实现吧”：覆盖冻结方案的代码实现、必要CPU行为/缓存官方一致性检查和任务分支push；本轮不启动辅助数据编码、训练、正式新检测臂评分、GPU或全量。旧设计及B审查原字节保留；实现契约单独记录，旧NOT_RUN不是本轮实现禁令。
