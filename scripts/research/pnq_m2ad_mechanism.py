@@ -54,9 +54,10 @@ def infer(pp,cohort_path,run):
     assert sha(p['asset_protocol'])==p['asset_protocol_sha256'];assetp=read(p['asset_protocol']);asset=Path(assetp['asset_root'])
     for rel,h in assetp['asset_sha256'].items():assert sha(asset/rel)==h,rel
     sys.path.insert(0,str(asset/'scripts/p1'));from run_rotref_minimal import load_frozen_model
-    from src.utils import augment_image
     torch.set_num_threads(2);faiss.omp_set_num_threads(2);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
-    model=load_frozen_model('cuda:0',dict(smaller_edge=448));run.mkdir();(run/'features').mkdir();(run/'predictions').mkdir()
+    model=load_frozen_model('cuda:0',dict(smaller_edge=448))
+    from src.utils import augment_image
+    run.mkdir();(run/'features').mkdir();(run/'predictions').mkdir()
     (run/'protocol.json').write_bytes(Path(pp).read_bytes());(run/'cohort.json').write_bytes(Path(cohort_path).read_bytes())
     root=Path(p['data_root']);start=time.monotonic();count=0;features=[];records=[];parity=[];torch.cuda.reset_peak_memory_stats()
     def guard():
