@@ -2,7 +2,7 @@
 
 ## 当前：Reference Influence Audit v1
 
-用户授权完成缓存 LOO 审计；四类历史开发数据，0 encoder / GPU / training，新结果不可作为独立确认。任务分支 research/reference-influence-audit 基于 795b55b；A 负责实现运行与集成，B 独立审查。唯一入口 [RIA](research/outputs/reference_influence_audit_v1/README.md)，当前 RUNNING，技术与科学结论待结果。
+用户授权完成缓存 LOO 审计；四类历史开发数据，0 encoder / GPU / training，新结果不可作为独立确认。任务分支 research/reference-influence-audit 基于 795b55b；A 负责实现运行与集成，B 独立审查。唯一入口 [RIA](research/outputs/reference_influence_audit_v1/README.md)，COMPLETE：459 cached Full-K4 native score/grid及379历史rendered map误差0；四类自身q95的救回门仅candle一个来源满足，固定假设NO-GO；四类20组像素评价完成；单seed、历史开发集，不是独立确认。
 
 ## 当前：AB-016 检索条件证据解码器（实现与CPU资格完成，真实实验未运行）
 

@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Reference Influence Audit v1](reference_influence_audit_v1/README.md)：四类缓存LOO完成，官方重放误差0，图像与像素评价完成；救回门固定假设NO-GO，历史开发集、单seed。
+
 - [检索条件证据解码器：实现与CPU资格](retrieval_evidence_implementation_v1/README.md)：AB-016八头＋完整12臂封存/GT评价调度已实现，A31整合及B14核心/调度审查通过。459官方cached native/rendered误差0、阈值相同、587首尾hash一致；仅64正常格实际head＋459恒等代数，不是方法收益。276辅助正常只生成候选、mid未提取，未训练/编码/GPU/真实方法评测；正式模板默认禁用，不声称效果或全球原创。
 
 - [深层特征跨位置／严格同格缓存对照](deep_position_control_v1/README.md)：历史无严格等价，复用587特征及官方结果；同特征/同读出51FP18FN→43FP63FN，Pixel AP40.49%→31.65%，候选限制损害总体且有类别差异。数值身份独立审计PASS，评价OpenCV默认12线程偏离6线程配置如实保留；0新encoder/GPU，不StageB/全量。
