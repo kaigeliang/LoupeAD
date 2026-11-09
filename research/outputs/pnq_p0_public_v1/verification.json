@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-09",
+  "status": "ENGINEERING_PASS_DATA_QUALIFICATION_PENDING",
+  "tests": {
+    "command": "python -m unittest discover -s tests -p test_pnq_public_audit.py -v",
+    "passed": 7,
+    "failed": 0,
+    "fixtures": "temporary synthetic RGB only"
+  },
+  "independent_review": {
+    "agent": "review_p0",
+    "status": "ENGINEERING_PASS",
+    "tests_observed": 6,
+    "additional_probe": "wrong evidence SHA rejected without normal decode or pair candidates",
+    "minor_fixes_applied": [
+      "hash mismatch regression added",
+      "mask exclusion comment corrected"
+    ]
+  },
+  "availability_check": {
+    "command": "python scripts/research/audit_pnq_public.py --root data/mvtec_ad_2 --out <new-directory>",
+    "exit_code": 2,
+    "interpretation": "expected local root absent; not a real dataset inventory",
+    "local_search": "course and Desktop directories to depth 5; no AD2 dataset identified",
+    "server_search": "kliang-server user home depth 5 for MVTec/Real-IAD, shared depth 4; only classic MVTec experiment directories found",
+    "official_page_attempts": [
+      {
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2",
+        "result": "web fetch timeout; local curl --max-time 25 no output file"
+      },
+      {
+        "url": "https://www.mvtec.com/company/research/datasets/mvtec-ad-2",
+        "result": "web fetch 502"
+      }
+    ]
+  },
+  "model_forwards": 0,
+  "gpu_hours": 0,
+  "mask_pixels_read": 0,
+  "scientific_result": "NOT_RUN",
+  "limitations": [
+    "No official archive or file-level metadata acquired",
+    "No full actual-dataset audit, geometry or near-duplicate review",
+    "No independent confirmation or novelty established"
+  ],
+  "sha256": {
+    "scripts/research/audit_pnq_public.py": "967124b55773daec0d4a78f67c330e0cfbe4e08906044b1ce53e0d8a3c9e4c60",
+    "tests/test_pnq_public_audit.py": "e98864d4da9454c0dffaebf3c01e6bcdb3f498c542110fff591157b472aab046",
+    "research/outputs/pnq_p0_public_v1/protocol_v1.json": "9854ae63ddfb9643a173dcd2a9109ea949bf55745f07f89e0aedb4cb0cbe4b23",
+    "research/outputs/pnq_p0_public_v1/data_audit.json": "cc047e1b11c88d99bef90241698fe98c1b51861d8b8400e3ba034b956b878f5a",
+    "research/outputs/pnq_p0_public_v1/paired_manifest.csv": "55fba0969864e986568234a93e2b3a991723f4dadd5405d12f07f6631edefbb3",
+    "research/outputs/pnq_p0_public_v1/pair_candidates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

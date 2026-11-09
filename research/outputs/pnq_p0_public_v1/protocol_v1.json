@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task": "PNQ-P0",
+  "source_chat": {"title": "分析3201实验方案", "thread_id": "6af13bfb-8d08-83e8-bfd4-100eabe55625", "latest_turn": "201d77a6-99b9-41d4-869c-79213d8e5659"},
+  "user_decision": {"data": "public", "scale": "medium", "priority": "research"},
+  "execution_scope": "public data qualification only; no full model before Gate1",
+  "categories": ["can", "fabric", "sheet_metal"],
+  "pairing_rule": "file-level source-backed normal same-object/scene, same view, distinct light, reliable registration; never inferred from visual similarity",
+  "split_unit": "physical object/scene including all lighting copies and private/mixed copies",
+  "test_reuse": "public normal fit/cal objects become development and are excluded from independent evaluation",
+  "budgets": {"gpu_hours": 0, "model_forwards": 0, "mask_pixels_read": 0, "official_submissions": 0},
+  "gate1": {"status": "NOT_PASSED", "required": ["official file acquisition and provenance", "verified normal labels and pair mappings", "geometry review", "exact and near-duplicate leakage review", "independent group counts and feasible budgets", "independent reviewer signoff"]},
+  "future_pilot": {"status": "NOT_RUN_NOT_FROZEN", "dataset": "mvtec_ad_2", "backbone": "frozen dinov2_vits14", "layers_candidate": [5, 11], "geometry_candidate": [448, 672], "k": 4, "reference_seeds": [17, 29, 43], "arms_candidate": ["B0 AnomalyDINO", "B1 PCA-NN", "B2 Unpaired Covariance", "B3 Synthetic Nuisance", "B4 Paired Nuisance", "B5 observability risk-analysis ablation"], "unresolved_before_run": ["layer indexing and baseline feature parity", "rank", "regularization", "residual covariance fit source", "threshold rule", "noninferiority margins", "data/forward/calibration budgets", "observability decision rule"], "bootstrap_unit": "object/scene group", "bootstrap_draws_min": 2000},
+  "sources": [{"url": "https://doi.org/10.1007/s11263-026-02743-0", "read_sections": ["3.2", "3.3", "3.4", "Appendix A"], "checked_date": "2026-11-09", "claim_status": "AUTHOR_RESULT_VERIFIED_DESIGN_ONLY"}],
+  "dataset_version": null,
+  "dataset_archive_sha256": null,
+  "license_observed_in_paper": "CC BY-NC-SA 4.0",
+  "license_local_archive_verified": false
+}
