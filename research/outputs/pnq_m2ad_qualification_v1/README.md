@@ -1,38 +1,55 @@
-# PNQ-P1：M²AD真实配对数据资格
+# PNQ-P1：M²AD逻辑组探索（完成，NO_GO_FIXED_RECIPE）
 
-最新《分析3201实验方案》用户继续指令落实为：VisA保留课程主线；合成PNQ负结果停止；M²AD单类别真实配对资格，合格后才推进机制验证。状态只维护[TASKPLAN](../../../TASKPLAN.md)。
+完整官方Motor数据获取、文件资格与有界机制实验已完成。**固定配对投影未减少误报，也未证明保留真实缺陷；按预设门停止，不调参/换样本/扩类。** VisA仍是课程主数据；本轮M²AD仅为独立于课程主线的研究补充，不更新课程报告。
 
-[冻结资格协议](protocol.json)固定Motor、HF revision05abc5d03167354a7ef98541236b5c0bd00abadf、view000、十灯；全ZIP核官方LFS SHA与CRC，元数据/逻辑身份完整性、正常图几何/重复、历史暴露和物理独立性分开审查。零模型/GPU/GT mask像素，不训练、不扫参、不改VisA停止结果。
+用户明确允许“小规模探索：按官方逻辑目录分组，明确不声称物理独立确认”。文件/逻辑对应技术门PASS，physical-object独立资格仍NOT_PASSED，结果不是独立确认。最新《分析3201实验方案》两轮f8387fca/81d1edb0的范围与来源见[资格协议](protocol.json)；合成VisA PNQ旧NO_GO保持停止。
 
-此前已有[Motor内容范围下载](../crossworktree_direction_audit_v1/m2ad_content_receipt.json)与[正常迁移](../crossworktree_direction_audit_v1/m2ad_normal_transfer_download.json)。原cache在failure-led-agenda工作区保留，不覆盖；Good000/003/004/009/010与NG bending_1_036已有像素暴露，不能称Motor全新确认。后续qualification读取的对象同样登记用途。
+## 实验结果
 
-物理跨目录身份/Good→NG是否重复使用仍要官方来源；[issue5](https://github.com/hustCYQ/M2AD/issues/5)当前无回复。文件完备与同逻辑目录条件对应可单独通过，但不能由此认定独立physical-object split。M²AD灯ID不是已知数值光源标定；detectable不是独立人工可见性GT，不参与选灯/选样本。
+80正常＋80异常帧，16个逻辑目录各十灯，固定Motor/view000。原生像素指标与图像/组指标完整见[metrics](mechanism_results/evaluation/metrics.json)。
 
-下载工具：`python scripts/research/download_m2ad_archive.py --protocol research/outputs/pnq_m2ad_qualification_v1/protocol.json --out <outside-git-data-directory>`。分块校验可恢复，完整文件匹配官方LFS SHA后才删除冗余下载块；原archive保留。不会将原始数据/缓存加入Git。
+| Arm | FP/80正常 | FN/80异常 | Image AUROC | Group max AUROC | Pixel AP | AUPRO .30 |
+|---|---:|---:|---:|---:|---:|---:|
+| baseline | 1 | 79 | 61.17% | 64.06% | 3.10% | 83.72% |
+| reference_pca | 1 | 79 | 63.39% | 67.19% | 4.06% | 85.37% |
+| unpaired_cov | 1 | 79 | 62.88% | 62.50% | 3.71% | 85.25% |
+| paired_cov | 1 | 79 | 67.64% | 59.38% | 5.91% | 87.66% |
+| shuffled_cov | 1 | 79 | 66.20% | 62.50% | 5.08% | 87.24% |
 
+五臂报警图身份完全相同：正常Good/047的I07误报，异常hole_2_011的I07报警。7/8异常逻辑组十灯全部不报警，8/8组至少一灯漏报；normal any-alarm为1/8组。14个唯一逻辑组标注组件（其中12个小组件）的any-light/all-light/joint命中均为0；唯一异常帧报警不能写成已定位真实缺陷。区域命中要求normal校准像素阈值上覆盖≥10%，small≤0.1%原生面积。
 
-## 已核实的来源与版本差异
+paired的Pixel AP较baseline上升2.81pp，Image AUROC上升6.47pp，但group max AUROC下降4.69pp。AUPRO来自扫阈值曲线，组件命中使用固定normal校准阈值，二者不代表同一工作点。排序指标改善没有转化为固定校准点的实际检出收益，且未优于unpaired/shuffle的错误数。组级bootstrap三对照的五项错误计数差区间均[0,0]；它们只是固定refs/cal下按逻辑目录重采样，不建立物理独立性。
 
-[独立来源回执](source_audit.json)实际读取官方固定版本文本/元数据3.69MB：当前HF main仍05abc5d…、GitHub为a606aa0…；数据卡声明Apache-2.0，代码docs/LICENSE为GPLv2，二者不能混称。当前998目录/119760路径；旧72d6620f…为999/119880，唯一old-only组Holder/NG/damage_1_030，Dice/Good/033两版均缺失。差异原因未获作者说明，不能补齐或改当前样本数。issue5当前open/0评论；来源核验通过不等于物理独立性通过。
+[预设决定](mechanism_results/evaluation/decision.json)的三个失败门：无baseline FP下降；未严格减少相对unpaired的总帧错误；未严格减少相对shuffled的总帧错误。保护门未恶化不能替代这些必要收益门。结论仅限此固定配方/名单/校准，不由本结果否定所有真实配对思路，也不启动PNQ v2搜索。
 
-本轮下载遇到直接HTTPS长流过慢与官方hf_xet低吞吐，切换配置服务器Will流式访问同一官方URL，数据直接保存Mac；8并发、不在Will存储archive，不扩大模型预算。旧范围下载工具/来源/负结果原样保留。最终文件必须匹配HF LFS SHA再计完整。
+## 冻结设计与成本
 
-数据审计工具：`audit_m2ad_pnq.py --protocol <protocol> --archive <Motor.zip> --metadata <jsons.zip> --out <new-out>`；全member CRC+SHA、所有PNG header、12×10及split完整性、mask存在/尺寸、正常固定view解码/精确重复/几何screen。测试/GT只读取压缩成员字节与header，未decode像素。normal副本逐文件核SHA；输出逻辑角色仅candidate，不签physical split。几何筛查阈值预登记于协议，不用其自动证明身份。
+[条件计划](mechanism_plan.json)和[元数据名单](mechanism_roster.json)先于新图像结果读取冻结；文件审核后生成[运行协议](mechanism_protocol.json)与[哈希绑定名单](mechanism_cohort.json)。按固定SHA256排序，排除已知旧暴露Motor/Good000/003/004/009/010及NG bending_1_036，不因结果替换目录。
 
+4reference目录仅I01、各8个RGB旋转形成32张reference bank；10fit目录×10灯=100额外正常拟合图，8cal目录×10灯=80额外校准图，8Good+8NG query目录×10灯=160查询图。344唯一RGB输入、352唯一输入文件；另有数据资格阶段300正常图的像素读取，全部登记development exposure。**不是strict-K4 fitting，不把校准或资格读取隐藏到K4预算内。**
 
-## 用户允许的逻辑目录探索
+冻结DINOv2 ViT-S/14最后层、448输入、unit features、原baseline NN及rank8。五臂为controlled AnomalyDINO-style baseline、reference PCA、unpaired covariance、paired covariance、shuffled covariance；baseline做feature API和距离parity，不称本轮完整官方检测器复现。paired使用同目录十灯45对差分的未中心化second moment；unpaired/shuffle使用完全相同100fit图；shuffle每灯每图一次。无rematch/whitening/fusion/低O覆盖。
 
-用户最新明确选择“允许小规模探索：按官方逻辑目录分组，明确不声称物理独立确认”。因此物理独立门仍NOT_PASSED，但文件/配对技术检查和固定名单正常几何通过后可做逻辑目录探索。[条件冻结方案](mechanism_plan.json)和[元数据冻结名单](mechanism_roster.json)在新图像结果读取前按SHA256确定；已知历史暴露目录均排除，不因技术筛查或结果更换名单。固定Motor/view000/全部十灯；4reference(I01×8rotation)、10fit×10灯、8cal×10灯、8Good+8NG query×10灯。376计划forward（含4次API parity），cap400/1800秒/2GiB shared，零训练。
+每臂image/pixel阈值均由8normal cal逻辑组各十灯最大值的经验q95(linear)获得，strict >，不保证5%FPR。[全部预测/阈值seal](mechanism_results/prediction_seal.json)与零GT独立审计完成后才decode缺陷mask；不使用detectable选灯/样本。共享view mask是标注区域，不能当成逐灯人工可见性真值。
 
-五臂为controlled AnomalyDINO-style baseline、reference PCA、unpaired covariance、paired covariance、shuffled covariance，rank8与原NN匹配固定。paired使用同目录十灯全部45差分；unpaired/shuffle用相同100fit帧；shuffle每灯每图只用一次。baseline目前仅做feature API和距离代数parity，不称本轮官方完整复现。校准以8normal逻辑组各十灯最大值的经验q95；不保证5%FPR。先封存全部预测与阈值再decode GT；共享view mask不能解释为逐灯人工可见性。物理独立性未确认、十灯相关性和小样本限制保留。
+[实际执行](mechanism_results/execution.json)：376forward（372特征＋4 API parity），261.97秒shared、117,189,120 bytes peak torch allocated、API parity max0、零训练；cap400/1800秒/2GiB。GPU推理已结束并释放。CPU独立复核不增加forward。
 
-必须同时保护frame FP/FN、normal any-alarm、anomaly zero-alarm及any-miss组数、组件any/all/joint命中与PixelAP/AUPRO；FP须下降且严格优于unpaired/shuffle帧错误数。未满足即NO_GO_FIXED_RECIPE，不扫rank/换灯/换样本。若全部通过，也只称LOGICAL_DEVELOPMENT_SIGNAL_ONLY。VisA仍是课程主数据。
+## 数据与来源资格
 
+[下载回执](download_receipt.json)：官方HF ChengYuQi99/M2AD，revision05abc5d03167354a7ef98541236b5c0bd00abadf，Motor.zip共14,955,220,087bytes，SHA256 eeffdb29450b5ffc5cb9bbc85afa5010ee633eefb87c4515c0f20b74f93e3e0f，与官方LFS匹配。下载块合并验证后清除，原ZIP保留，未在Will落地完整数据。
 
-## 实际文件资格结果
+[完整文件审核](data_audit.json)：13,200文件CRC、12,000RGB与metadata逐路径一致，100目录均有12×10配置；所有PNG header、mask/seg存在/尺寸和split完整性通过，errors=[]。300normal view000解码，270/270几何筛查通过，所选22normal目录198/198通过；无精确跨目录重复。[清单](manifest.csv)、[成员哈希](member_hashes.json)、[几何](geometry.json)、[重复检查](duplicates.json)均冻结。几何是筛查，不证明配准真值或物理身份。
 
-[下载回执](download_receipt.json)确认完整14,955,220,087bytes及官方LFS SHA一致。[文件审核](data_audit.json)核13,200文件CRC、12,000RGB、100完整120配置目录、所有PNG header、300normal固定视角RGB；errors为空、270/270几何筛查通过、无精确跨目录重复。所有正常几何读取均登记development exposure，测试RGB/GT mask像素读取0。全量[成员哈希](member_hashes.json)和[清单](manifest.csv)冻结。
+[B独立数据审核](independent_data_review.json)核源/输出SHA、中央目录/metadata、300normal的encoded SHA/CRC/RGB SHA并重算270几何，最大差1.11e-16。B未重复整包15GB SHA/CRC，范围单列；审核阶段testRGB/GT mask像素0。[服务器输入审核](input_preflight.json)核352输入文件字节，模型启动前无GT decode。
 
-[B独立数据复核](independent_data_review.json)核源/输出SHA、中央目录与metadata、300normal的SHA/CRC/RGB hash及270几何；固定名单198/198通过，几何数值最大差1.11e-16。B没有重复整包15GB SHA/CRC，其核验范围单列。技术门PASS；physical门仍NOT_PASSED。
+[独立来源审核](source_audit.json)：当前全库998目录/119760路径；旧72d6620f…为999/119880，唯一旧有新无Holder/NG/damage_1_030，Dice/Good/033两版均无。删除原因未知，不补齐。数据卡Apache-2.0，代码docs/LICENSE GPLv2，不能混称。[作者issue5](https://github.com/hustCYQ/M2AD/issues/5)在本轮核查时open/0评论；跨目录复用同一实物仍未澄清。官方生成代码支持within-directory条件对应，不证明跨目录物理独立。旧cache/旧失败证据原样保留。
 
-[运行协议](mechanism_protocol.json)与[资格绑定名单](mechanism_cohort.json)在模型前冻结；[资源快照](resource_preflight.json)登记共享GPU。当前实验尚未运行，不把代码/数据PASS写成方法有效。完整archive、normal几何副本和418MB原始输入在Mac datasets固定revision目录保留，不进Git。
+## 独立复核与复现
+
+[B零GT机制复核](mechanism_results/independent_mechanism_review.json)：620 seal文件、376 ledger、372 features、240预测、完整cov/basis与全token投影、8组阈值通过；完整cov误差1.19e-16，投影/FAISS差最大6.42e-7（容差2e-6），无额外forward。
+
+[B独立评价复核](mechanism_results/independent_evaluation_review.json)：160帧/16逻辑组、8份唯一GT、700条component×light×arm、1945标量、原生131072 bins及65536敏感性、2000次组bootstrap和全部gates重算通过，最大差3.33e-16。工程核验PASS与科学NO_GO分别记录。
+
+工具：`download_m2ad_archive.py`→`audit_m2ad_pnq.py`→`prepare_m2ad_mechanism.py roster/bundle`→`pnq_m2ad_mechanism.py infer/evaluate`；独立checker为`audit_m2ad_archive.py`、`audit_m2ad_mechanism.py`、`audit_m2ad_evaluation.py --gt-open`。脚本位于`scripts/research/`，所有源码/辅助函数哈希见冻结协议。CPU回归21项＋10subtests通过；不读取GT选阈值或扫参。
+
+完整原始archive/normal资格副本/机制输入保留于Mac `/Users/kaigeliang/datasets/M2AD/05abc5d03167354a7ef98541236b5c0bd00abadf/`；完整模型特征、预测、bases、输入和原日志保留于服务器`/data/disk1/home/kgliang033/runs/pnq_m2ad_logical_v1_20261109/`（attempt01/source）。服务器Python为`/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python`。大数据/权重/缓存不进Git，Git仅存源码、协议、manifest、结果和审核回执。此阶段完成并停止，未合并dev/main、未发表/提交课程。

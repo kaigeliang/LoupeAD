@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_LOGICAL_EVALUATION_AUDIT_PASS",
+  "checker_sha256": "523d791a28c1134764ab391ad8fd52e0b0240acc3d06b8b041516530fb88ce49",
+  "run": "/data/disk1/home/kgliang033/runs/pnq_m2ad_logical_v1_20261109/attempt01",
+  "protocol_sha256": "459f8b404c35ed4c87b73cb77004bb026e1701799fff058321861e300267398d",
+  "prediction_seal_sha256": "ac21da7fe1b813d0010526a24caba7644ba5b46047832effa96fee70e4c68381",
+  "evaluation_output_sha256": {
+    "bootstrap.json": "2bef0914ef3a485956ddd4f16a00128925104483185af441262663d10c30c02e",
+    "groups.json": "b0ddc6e7e88776374dabd85c1c9f2b8dc7ff92c91d2d5b98e97d29bf9f960643",
+    "components.json": "b5c346f6c9f4968d8f6ece0853673f3c026d77944cf4333dbcb184a7784d235a",
+    "decision.json": "f247cc437a81103029f2010586d896fe310c4bc669348a702b04047ca48283b1",
+    "per_image.json": "6410db96a0ddf7e50600b86fa793736538f5b01c03f2a3768d3bcfaabeabcafd",
+    "metrics.json": "df12104dc4c440f5fda498bd08a16cde1c6092853f4f95dfedef7288b3f122fa"
+  },
+  "unique_gt_masks_read": 8,
+  "query_frames": 160,
+  "logical_query_groups": 16,
+  "component_arm_light_records": 700,
+  "scalar_checks": 1945,
+  "max_numeric_error": 3.3306690738754696e-16,
+  "bootstrap_draws": 2000,
+  "bootstrap_comparisons": 3,
+  "failed_gates": [
+    "no fewer frame errors than unpaired_cov",
+    "no fewer frame errors than shuffled_cov",
+    "no baseline FP reduction"
+  ],
+  "scientific_status": "NO_GO_FIXED_RECIPE",
+  "model_forwards": 0,
+  "seconds": 77.09379583597183,
+  "limitations": [
+    "No encoder rerun or independent physical specimen confirmation",
+    "Shared view masks are labelled regions, not per-light physical visibility truth",
+    "Standard cv2/scipy map rendering primitives shared; metric/count/resampling code independently written",
+    "Pixel metrics audited at frozen131072bins and65536 sensitivity, not exact continuous sorting"
+  ]
+}
