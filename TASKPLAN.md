@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：服务器产物归档与空间释放（2026-11-09）
+
+用户已批准此前具体清单：4.38GiB旧归档在Mac SHA一致后移除服务器副本；MVTec旧predictions及两轮NormalContext的features/banks/contexts共七目录转Mac、逐文件校验后才移除服务器副本。唯一执行协议见[归档协议](research/archive/20261109-server-storage-retention/protocol.json)。原数据、权重、环境、指标/日志/源码和AB016完整CropFusion依赖闭包保持；rgb448与MVTec features不在本轮删除范围。A在独立maintenance/server-storage-20261109（base795b55b）执行，B review_p0只读关键安全复核。AB016原工作区及未提交修改不卷入；本轮0GPU/0模型/0训练、不merge dev/main。先source manifest→四流传输→Mac完整SHA→B gate→remote完整重核→逐manifest退役→恢复回执。
+
 ## 当前：AB-016 检索条件证据解码器（实现与CPU资格完成，真实实验未运行）
 
 - 最新用户指令“开始实现吧”：覆盖冻结方案的代码实现、必要CPU行为/缓存官方一致性检查和任务分支push；本轮不启动辅助数据编码、训练、正式新检测臂评分、GPU或全量。旧设计及B审查原字节保留；实现契约单独记录，旧NOT_RUN不是本轮实现禁令。

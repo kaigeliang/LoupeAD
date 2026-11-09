@@ -1,0 +1,53 @@
+{
+  "status": "USER_APPROVED_ARCHIVE_THEN_RETIRE_SERVER_COPIES",
+  "authorization": "2026-11-09 user: \u6e05\u7406\u4e00\u4e0b\u5427, replying to the concrete 4.4GiB duplicate archive + 45GiB MVTec predictions + 15GiB old NormalContext cache proposal",
+  "host": "kliang-server",
+  "source_root": "/data/disk1/home/kgliang033",
+  "archive_root": "/Users/kaigeliang/datasets/server-research-archive-20261109",
+  "selected_directories": [
+    "projects/aiaa3201-mvtec-ad-baselines/runs/course_p1p2_mvtec_ad_v1/predictions",
+    "runs/normal_context_fp64_pilot_20261103/features",
+    "runs/normal_context_fp64_pilot_20261103/banks",
+    "runs/normal_context_fp64_pilot_20261103/contexts",
+    "runs/normal_context_v1_backend_20261102/features",
+    "runs/normal_context_v1_backend_20261102/banks",
+    "runs/normal_context_v1_backend_20261102/contexts"
+  ],
+  "protected_directories": [
+    "runs/crop_fusion_pilot_v1_20261104",
+    "runs/context_mixture_stageA_v1_20261107",
+    "runs/deep_position_control_stageA_v1_20261108",
+    "runs/retrieval_evidence_stage_a_v1_20261109",
+    "projects/aiaa3201-mvtec-ad-baselines/data",
+    "projects/aiaa3201-mvtec-ad-baselines/weights",
+    "projects/aiaa3201/data",
+    "projects/aiaa3201/weights",
+    "venvs",
+    "shared"
+  ],
+  "redundant_archive": {
+    "source": "server-cleanup-20261026/records.tar.gz",
+    "existing_local_copy": "/Users/kaigeliang/course/y3/cv/outputs/server_cleanup_20261026/records.tar.gz",
+    "bytes": 4707066196,
+    "sha256": "70d38a2916da8a9141cfb41b08e16c26bf7d5ebb8cf21124ec2e372e04658e0c"
+  },
+  "preserve": "All unselected siblings including metrics, protocols, logs, source, examples, scores and historical hashes; raw datasets, weights, environments and complete AB016 baseline dependency closure. rgb448 and14GiB MVTec features are NOT selected in this pass.",
+  "transfer_workers": 4,
+  "hash_workers": 2,
+  "minimum_local_free_after_archive_bytes": 34359738368,
+  "retirement_gates": [
+    "exact manifest before transfer retirement",
+    "local exact tree and every-file size/SHA256",
+    "independent scope/code review",
+    "remote exact tree/stat and every-file SHA256 immediately before deletion",
+    "explicit manifest-only unlink, no broad recursive removal",
+    "preserved AB016 dependency closure before/after"
+  ],
+  "recovery": "Restore selected relative trees from archive_root/payload to source_root using rsync -a; recheck manifest SHA before any old replay. Server binaries are intentionally retired; scalar historical findings unchanged.",
+  "GPU_calls": 0,
+  "model_forwards": 0,
+  "estimated_transfer_bytes": 63600000000,
+  "dependency_root": "/data/disk1/home/kgliang033/projects/retrieval-evidence-implementation-20261109-cpu04",
+  "dependency_inventory_sha256": "3ae33ed1d78c3c1a9f7f2aaa14a9725365d287e0baec163f0936c712a914807d",
+  "dependency_contract_sha256": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012"
+}
