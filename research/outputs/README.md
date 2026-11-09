@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [M²AD真实灯光逻辑组PNQ探索](pnq_m2ad_qualification_v1/README.md)：完整官方Motor数据与技术资格PASS、物理独立未确认；五臂均FP1/FN79，paired PixelAP3.10→5.91%但14组件无命中，NO_GO固定配方停止；376forward，独立核验PASS，VisA仍为课程主线。
+- [M²AD真实灯光逻辑组PNQ探索](pnq_m2ad_qualification_v1/README.md)：完整官方Motor数据与技术资格PASS、物理独立未确认；五臂均FP1/FN79，paired PixelAP3.10→5.91%但14组件无命中，NO_GO固定配方停止；376forward，独立核验PASS；CPU缓存补审计query NSC paired47.18%/shuffle46.98%，GT范数保留97.48%未转成检出，NO_GO不变，VisA仍为课程主线。
 
 - [VisA合成扰动PNQ代理](pnq_visa_proxy_v1/README.md)：两类K4/seed0，FP1→2、FN19不变；PixelAP上升但组件命中49→46，NO_GO固定配方停止；40新forward，独立核验PASS。
 

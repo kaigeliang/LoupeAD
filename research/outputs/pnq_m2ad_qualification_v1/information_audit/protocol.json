@@ -1,0 +1,53 @@
+{
+  "status": "FROZEN_POSTHOC_CPU_ONLY",
+  "runner_sha256": "292c3b9e2ddf3026f526a39635616a8699e8e1379d1874b9836d8c3e91039c1d",
+  "parent_protocol_sha256": "459f8b404c35ed4c87b73cb77004bb026e1701799fff058321861e300267398d",
+  "parent_prediction_seal_sha256": "ac21da7fe1b813d0010526a24caba7644ba5b46047832effa96fee70e4c68381",
+  "parent_bases_sha256": "83a98ef3dc4bc2ee1860c7a548b63db680037386b77d38e68728ae8e0eb87b31",
+  "parent_decision_sha256": "f247cc437a81103029f2010586d896fe310c4bc669348a702b04047ca48283b1",
+  "parent_result_commit": "53b92d39a73e3f17c73376e4a6a3e38e7c1897e1",
+  "source_notion": {
+    "page_id": "4137f217-7a27-81b8-877c-dc522656666f",
+    "page_edited_at": "2026-11-09T08:19:04.220Z",
+    "sections": [
+      "5.4 NSC",
+      "5.4 DL/DR and outside-GT residuals"
+    ],
+    "user_request": "\u770b\u770bnotion\u7684\u66f4\u65b0 \u5e76\u5b8c\u6210\u4e0b\u4e00\u6b65\u52a8\u4f5c"
+  },
+  "arms": [
+    "reference_pca",
+    "unpaired_cov",
+    "paired_cov",
+    "shuffled_cov"
+  ],
+  "rank": 8,
+  "lights": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "epsilon": 1e-12,
+  "bootstrap_seed": 20261109,
+  "bootstrap_draws": 2000,
+  "cpu_threads": 2,
+  "seconds_cap": 1200,
+  "model_forwards": 0,
+  "new_encoder_features": 0,
+  "gpu_calls": 0,
+  "basis_fits": 0,
+  "threshold_changes": 0,
+  "primary_NSC": "For each logical group, sum removed projected energy across all45pairs/all1024unit-feature tokens divided by (sum raw delta energy+eps), then macro over8groups. Groups with denominator<=eps are undefined; any such group makes full8group contrast undefined. cal8 and queryGood8 reported separately.",
+  "secondary_NSC": "Valid raw-energy>eps token ratio removed/(raw+eps), averaged tokens within pair,45pairs within group, then8groups; additionally pooled ratio-of-summed-energies reported distinctly.",
+  "DL_DR": "DL token=removed/(raw+eps); DR token=sqrt(remaining)/(sqrt(raw)+eps). Average valid tokens within frame, supported frames within group, then supported groups. Also report per-group pooled removed/(raw+eps), retained-energy/(raw+eps), sqrt(retained-energy/(raw+eps)) separately, macro over supported groups; support counts explicit.",
+  "regions": "Existing baseline foreground keep; GT1024>0 nearest448 then14x14 any-GT grid. Outside-GT is unlabelled product/structure/background, not pure background. Report native/coarse/kept GT counts and excluded fraction. No raw RGB decoding.",
+  "statistics": "2000 descriptive resamples of complete logical groups, primary normal group energy-ratio macro only; no DL/DR CIs. cal/query already exposed, only disjoint from basis fitting; physical independence unverified.",
+  "decision": "NO_GO_FIXED_RECIPE unchanged; post-hoc explanation cannot promote GO or authorize scans, training, new features or cross-class expansion."
+}
