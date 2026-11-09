@@ -7,6 +7,11 @@
 用户授权逻辑探索下冻结Motor/view000/十灯、4ref/10fit/8cal/8normal+8NG query目录，376forward/400cap、1800秒/2GiB shared、零训练。实际376forward/261.97秒，先封存预测/阈值并通过B零GT复核，再开启GT。当前COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：五臂均FP1/FN79，14组件any/all/joint命中均0；paired PixelAP3.10→5.91%但无报警收益，未优于unpaired/shuffle错误数。B独立数据/机制/1945项评价核验PASS，最大误差3.33e-16。固定配方停止，不调参/换样本/扩类；GPU已释放，原ZIP/输入/特征/预测/日志保留，不更新课程报告、不合并dev/main或对外提交。
 
 
+### PNQ-P1缓存信息审计（Notion更新后的下一步，执行中）
+
+用户要求“看看notion的更新 并完成下一步动作”。已读Notion PNQ-P1页面4137f2177a2781b8877cdc522656666f：仍写PLANNED/NOT_RUN，且§5.4 NSC/DL/DR与GT外对照尚未完整交付。基于53b92d3已封存缓存补CPU解释：cal8与queryGood8分别计算未参与basis fit目录的跨十灯45对NSC；queryNG8按原keep/GT coarse区域报告GT与GT外的DL/DR、raw/remaining residual能量。只用原四rank8子空间/原NN；0GPU/0forward/0训练/0阈值调整/0新数据。A实现，B review_p0独立复核；结果post-hoc development解释，不晋级GO、不改变NO_GO或物理资格，不自动扩类。完成后在原README及Notion原页面targeted同步，历史方案保留。
+
+
 ## PNQ-VisA 合成代理最小机制实验（2026-11-09）
 
 用户明确授权“以VisA为主…实现并跑最小机制实验”。A实现，B review_p0只读独立复核；沿用独立research/pnq-ad-public worktree，base4eadf51。入口：[PNQ-VisA](research/outputs/pnq_visa_proxy_v1/README.md)。冻结两类capsules/cashew、seed0/K4、128历史query+40cal、rank8/四臂、40计划/48cap forward、1800秒/2GiB shared GPU、零训练。仅合成扰动子空间，不称真实配对PNQ；cal20额外披露。A APPROVED_FOR_BOUNDED_PILOT；B预测/像素独立复核PASS，当前COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。实际40forward、279.40秒shared、零训练；FP1→2/FN19→19，PixelAP46.46→48.17%、组件命中49→46。预设三门失败，当前固定配方停止，不调参/扩类。预测阈值先seal后GT；每类FP/FN不增+总FP下降+PixelAP/AUPRO保护+优于aug PCA，否则停止固定版本不调参。AD2获取暂停不阻塞本实验。
