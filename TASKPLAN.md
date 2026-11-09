@@ -1,5 +1,10 @@
 # 当前状态与待办
 
+## PNQ-VisA 合成代理最小机制实验（2026-11-09）
+
+用户明确授权“以VisA为主…实现并跑最小机制实验”。A实现，B review_p0只读独立复核；沿用独立research/pnq-ad-public worktree，base4eadf51。入口：[PNQ-VisA](research/outputs/pnq_visa_proxy_v1/README.md)。冻结两类capsules/cashew、seed0/K4、128历史query+40cal、rank8/四臂、40计划/48cap forward、1800秒/2GiB shared GPU、零训练。仅合成扰动子空间，不称真实配对PNQ；cal20额外披露。A APPROVED_FOR_BOUNDED_PILOT；B预测/像素独立复核PASS，当前COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE。实际40forward、279.40秒shared、零训练；FP1→2/FN19→19，PixelAP46.46→48.17%、组件命中49→46。预设三门失败，当前固定配方停止，不调参/扩类。预测阈值先seal后GT；每类FP/FN不增+总FP下降+PixelAP/AUPRO保护+优于aug PCA，否则停止固定版本不调参。AD2获取暂停不阻塞本实验。
+
+
 ## AB-002：全部PR集成与分支清理（已完成）
 
 2026-11-03用户明确授权：“你现在先把我们所有的pr merge一下然后把分支都清理了吧”。这是本轮人工批准，覆盖当前17个open PR（#26、#28–43）的必要冲突/CI修复、按依赖合入dev和可恢复分支清理；不新增模型实验，不升级科学结论，不包含对外提交或覆盖未提交工作。
@@ -60,10 +65,6 @@
 研究评价维护（2026-10-25）：用户要求将研究价值、机制证据与baseline替换分开，标准已整理至[研究路线§7](docs/RESEARCH_SCOPE.md#7-继续收窄与停止条件)。当前ContextNormal保持原协议与原停止条件；新增框架不追溯改判、不追加实验。该文档变更只定义评价框架，不授权新实验；结果状态以对应回执和下表为准。
 
 Luna 滚动研究Goal（2026-10-27）：Goal目标是持续自主探索并验证报告范围内的异常检测/定位改进方向，完成强基线、必要负控制、完整模块消融、多seed及有资格的确认验证；单一候选诊断只是筛查阶段。每轮保留少量机制不同、证据可追溯的候选，先冻结小预算、可解释的最小辨别实验；支持则扩展完整验收，失败/信息不足只停止该候选，归档后提出下一条有依据路线。队列耗尽时从现有失败及原论文/官方实现继续构造候选，不做开放式文献盘点、无信息调参或简单恢复已停止路线。全部搜索样本登记为development；不得反复查看确认数据或降低门槛。只有所有预设研究闭环达到验收才可结束Goal；短期阻塞、候选耗尽或单轮NO_GO不等于Goal完成。
-
-## PNQ-VisA 合成代理最小机制实验（2026-11-09）
-
-用户明确授权“以VisA为主…实现并跑最小机制实验”。A实现，B review_p0只读独立复核；沿用独立research/pnq-ad-public worktree，base4eadf51。入口：[PNQ-VisA](research/outputs/pnq_visa_proxy_v1/README.md)。冻结两类capsules/cashew、seed0/K4、128历史query+40cal、rank8/四臂、40计划/48cap forward、1800秒/2GiB shared GPU、零训练。仅合成扰动子空间，不称真实配对PNQ；cal20额外披露。A APPROVED_FOR_BOUNDED_PILOT；B复核中。预测阈值先seal后GT；每类FP/FN不增+总FP下降+PixelAP/AUPRO保护+优于aug PCA，否则停止固定版本不调参。AD2获取暂停不阻塞本实验。
 
 ## PNQ-P0：公开数据资格（2026-11-09）
 

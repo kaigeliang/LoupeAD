@@ -1,0 +1,54 @@
+{
+  "status": "COMPLETE_VERIFIED_NO_GO_FIXED_RECIPE",
+  "frozen_infer_evaluate_commit": "402a847",
+  "source_sha256": {
+    "scripts/research/pnq_visa_proxy.py": "69a6ec8bde2cad6c6e8b5641d19be5e7a204571df7e8797cee2b349b178765af",
+    "scripts/research/summarize_pnq_visa_proxy.py": "8f52e5aea962aa476aae04614553babe095f5b02b4cccf46f95d65bc5b3ac6e5",
+    "tests/test_pnq_visa_proxy.py": "1cc08889117a4f7110bf0b50cbb3fed524fd0f1e2e151f95501c269f1e7d4d2f",
+    "scripts/research/audit_pnq_visa_proxy.py": "01ff770d4c544d1ab743f2f334e2260b009d99214e848d83679c5902d2b4dfd7",
+    "scripts/research/audit_pnq_visa_pixels.py": "58bd8ce42048deec995475371e78f92aded7e62be01a67e3e898c86a4b561e85"
+  },
+  "protocol_sha256": "2733c019ff0c5e6c0bbe9e91d200405816e51b818c234255ad274834ca79a818",
+  "tests_passed": 3,
+  "independent_prediction_and_pixel_audits": "PASS",
+  "bootstrap_independently_recomputed": false,
+  "max_pixel_bin_sensitivity": 0.0001730743849475136,
+  "visual_review": {
+    "type": "AI auxiliary review; not human labels",
+    "sources": [
+      "capsules/Data/Images/Normal/333.JPG",
+      "capsules/Data/Images/Anomaly/037.JPG",
+      "capsules/Data/Images/Anomaly/071.JPG",
+      "capsules/Data/Images/Anomaly/093.JPG"
+    ],
+    "evidence": "all synthetic PNQ image-decision changes and lost component-hit source images, no extra encoder"
+  },
+  "remote_run": "/data/disk1/home/kgliang033/runs/pnq_visa_proxy_v1_20261109/attempt01",
+  "outputs": {
+    "results/evaluate.log": "658e5d1c1faad747ab4251df8859b2a8da9ae926c02a1e55138dae5f542e5fe4",
+    "results/evaluation/bootstrap.json": "82694ed71fabca1e54e28554975b3a9c591482d992ddfa132150167520f21f5f",
+    "results/evaluation/components.json": "d1fb5d45b52a31fc62ce9afd5ed129d713885e41611f8b615844e43a029bca9a",
+    "results/evaluation/decision.json": "7df21084bfbf9de6dccc468f6071999e8a9b60801b0f8ab67be5835c636bab38",
+    "results/evaluation/metrics.json": "230e78667d7201b4b28f1de7c091026972067a77994ddf55fd2c9b28b3247b20",
+    "results/evaluation/per_image.json": "c7cd022f5d694f63919001cd92b849fb7cb7dc960a90937711f7bc4102a3ee32",
+    "results/execution.json": "07216e7e941e21a027f2432b3572269a98cc5b7665117d26071ae7b2f03ef7aa",
+    "results/infer.log": "273b538cd1ed47a6052b03d730ea9aba4a1fea5db88ea69c30c71373d98a0043",
+    "results/prediction_seal.json": "36076b38b13d6ab108e533aef072bf90fdaa60cfc2fac2ba82585692ec9109f9",
+    "results/review/pixels.json": "a591d45cd6f26793cf9449de4973d53e6068daed847ecd0aa8419d45642d94a1",
+    "results/review/predictions_and_decision.json": "8502672ad1c57dfc17414cf7c3b86a4beae53e078f93e98c51809c8b76ca1b45",
+    "results/selftest.log": "83047c799f2217ba1c80f144c8362bbfe7866c91c0c79ccc332dd90d33521dad",
+    "results/summary/changes.csv": "1601001f352037b146bc8ace2d941b8d95afd4e9bc4791de8b9353438325417a",
+    "results/summary/review_cases.json": "8bed69e3e09d118eb06f7c1673254a07f6da43ce187815bce501d709a09c951e",
+    "results/summary/review_cases.png": "4ddce3704ac7a3261033052b2f45177cebb318d45047bef9da39bba655b81a2c",
+    "results/summary/summary.json": "ec8d7c55b7f5635667a3b32e9d51c6b6b44085efb47d79117cffe518a7817583",
+    "results/thresholds.json": "947bc422d3282bd0bef2bd5dc39b4f49f4b4376a69377065bdd5c1300845e633"
+  },
+  "limitations": [
+    "Historical development, two classes, one reference seed",
+    "Only 32 query normals per class; no independent confirmation",
+    "Digital nuisance proxy, not physical paired observations",
+    "Pixel histograms are approximate, independent checks share standard render primitives",
+    "No deployment speed/isolated timing claim"
+  ],
+  "next_action": "Stop fixed recipe; do not tune rank/transforms/thresholds or expand classes to rescue failed gate"
+}

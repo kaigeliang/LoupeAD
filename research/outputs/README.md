@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [VisA合成扰动PNQ代理](pnq_visa_proxy_v1/README.md)：两类K4/seed0，FP1→2、FN19不变；PixelAP上升但组件命中49→46，NO_GO固定配方停止；40新forward，独立核验PASS。
+
 - [PNQ-P0公开数据资格准备](pnq_p0_public_v1/README.md)：审核工具与CPU合同检查；真实AD2文件未取得、Gate1未通过，零模型/GPU；状态见TASKPLAN。
 
 - [现代检测器冻结矩阵与独立确认](modern_confirmation_v1/README.md)：22组历史配对及MPDD六类独立确认完成；扩库充分覆盖净增稳健，局部退步对校准敏感，预设风险信号未通过跨类门槛。

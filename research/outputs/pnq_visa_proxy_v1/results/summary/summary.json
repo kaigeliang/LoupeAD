@@ -1,0 +1,151 @@
+{
+  "aggregate": [
+    {
+      "arm": "official",
+      "fp": 1,
+      "fn": 19,
+      "image_auroc_macro": 0.96484375,
+      "pixel_ap_macro": 0.4646290822111889,
+      "aupro_030_macro": 0.9634852178708868,
+      "component_hits": 49,
+      "joint_component_hits": 45,
+      "component_count": 103,
+      "mean_GT_token_retention": null
+    },
+    {
+      "arm": "clean_pca",
+      "fp": 2,
+      "fn": 18,
+      "image_auroc_macro": 0.970703125,
+      "pixel_ap_macro": 0.47525717257003613,
+      "aupro_030_macro": 0.9664342718844638,
+      "component_hits": 52,
+      "joint_component_hits": 48,
+      "component_count": 103,
+      "mean_GT_token_retention": 0.9505117272431285
+    },
+    {
+      "arm": "augmented_pca",
+      "fp": 2,
+      "fn": 18,
+      "image_auroc_macro": 0.970703125,
+      "pixel_ap_macro": 0.47522992376394346,
+      "aupro_030_macro": 0.9664311266607115,
+      "component_hits": 52,
+      "joint_component_hits": 48,
+      "component_count": 103,
+      "mean_GT_token_retention": 0.9504918311568353
+    },
+    {
+      "arm": "synthetic_pnq",
+      "fp": 2,
+      "fn": 19,
+      "image_auroc_macro": 0.9658203125,
+      "pixel_ap_macro": 0.48167193725340873,
+      "aupro_030_macro": 0.9662535528483367,
+      "component_hits": 46,
+      "joint_component_hits": 43,
+      "component_count": 103,
+      "mean_GT_token_retention": 0.9678208585077481
+    }
+  ],
+  "risk_bins": [
+    {
+      "arm": "clean_pca",
+      "observability_low": 0,
+      "observability_high": 0.25,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "clean_pca",
+      "observability_low": 0.25,
+      "observability_high": 0.5,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "clean_pca",
+      "observability_low": 0.5,
+      "observability_high": 0.75,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "clean_pca",
+      "observability_low": 0.75,
+      "observability_high": 1,
+      "anomaly_images": 64,
+      "misses": 18,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "augmented_pca",
+      "observability_low": 0,
+      "observability_high": 0.25,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "augmented_pca",
+      "observability_low": 0.25,
+      "observability_high": 0.5,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "augmented_pca",
+      "observability_low": 0.5,
+      "observability_high": 0.75,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "augmented_pca",
+      "observability_low": 0.75,
+      "observability_high": 1,
+      "anomaly_images": 64,
+      "misses": 18,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "synthetic_pnq",
+      "observability_low": 0,
+      "observability_high": 0.25,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "synthetic_pnq",
+      "observability_low": 0.25,
+      "observability_high": 0.5,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "synthetic_pnq",
+      "observability_low": 0.5,
+      "observability_high": 0.75,
+      "anomaly_images": 0,
+      "misses": 0,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    },
+    {
+      "arm": "synthetic_pnq",
+      "observability_low": 0.75,
+      "observability_high": 1,
+      "anomaly_images": 64,
+      "misses": 19,
+      "note": "fixed descriptive bins; no probability calibration or causal claim"
+    }
+  ],
+  "interpretation": "128 historically exposed development images, single fixed K4 reference group; exact metrics in evaluation, no independent confirmation"
+}
