@@ -18,3 +18,12 @@
 本轮下载遇到直接HTTPS长流过慢与官方hf_xet低吞吐，切换配置服务器Will流式访问同一官方URL，数据直接保存Mac；8并发、不在Will存储archive，不扩大模型预算。旧范围下载工具/来源/负结果原样保留。最终文件必须匹配HF LFS SHA再计完整。
 
 数据审计工具：`audit_m2ad_pnq.py --protocol <protocol> --archive <Motor.zip> --metadata <jsons.zip> --out <new-out>`；全member CRC+SHA、所有PNG header、12×10及split完整性、mask存在/尺寸、正常固定view解码/精确重复/几何screen。测试/GT只读取压缩成员字节与header，未decode像素。normal副本逐文件核SHA；输出逻辑角色仅candidate，不签physical split。几何筛查阈值预登记于协议，不用其自动证明身份。
+
+
+## 用户允许的逻辑目录探索
+
+用户最新明确选择“允许小规模探索：按官方逻辑目录分组，明确不声称物理独立确认”。因此物理独立门仍NOT_PASSED，但文件/配对技术检查和固定名单正常几何通过后可做逻辑目录探索。[条件冻结方案](mechanism_plan.json)和[元数据冻结名单](mechanism_roster.json)在新图像结果读取前按SHA256确定；已知历史暴露目录均排除，不因技术筛查或结果更换名单。固定Motor/view000/全部十灯；4reference(I01×8rotation)、10fit×10灯、8cal×10灯、8Good+8NG query×10灯。376计划forward（含4次API parity），cap400/1800秒/2GiB shared，零训练。
+
+五臂为controlled AnomalyDINO-style baseline、reference PCA、unpaired covariance、paired covariance、shuffled covariance，rank8与原NN匹配固定。paired使用同目录十灯全部45差分；unpaired/shuffle用相同100fit帧；shuffle每灯每图只用一次。baseline目前仅做feature API和距离代数parity，不称本轮官方完整复现。校准以8normal逻辑组各十灯最大值的经验q95；不保证5%FPR。先封存全部预测与阈值再decode GT；共享view mask不能解释为逐灯人工可见性。物理独立性未确认、十灯相关性和小样本限制保留。
+
+必须同时保护frame FP/FN、normal any-alarm、anomaly zero-alarm及any-miss组数、组件any/all/joint命中与PixelAP/AUPRO；FP须下降且严格优于unpaired/shuffle帧错误数。未满足即NO_GO_FIXED_RECIPE，不扫rank/换灯/换样本。若全部通过，也只称LOGICAL_DEVELOPMENT_SIGNAL_ONLY。VisA仍是课程主数据。
