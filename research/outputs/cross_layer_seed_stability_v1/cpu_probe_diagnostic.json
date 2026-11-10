@@ -1,0 +1,44 @@
+{
+  "status": "CPU_SINGLE_IMAGE_PARITY_DIAGNOSTIC",
+  "source": "previously qualified VisA candle normal calibration",
+  "forward_calls": 1,
+  "gt_reads": 0,
+  "gpu_calls": 0,
+  "cpu_threads": 6,
+  "forward_seconds": 0.5989809669554234,
+  "wall_seconds": 1.3530475129373372,
+  "peak_rss_kib": 745992,
+  "L12": {
+    "max_abs_error": 0.00045371055603027344,
+    "mean_abs_error": 1.2947762536729187e-05,
+    "p99_abs_error": 7.271766662597656e-05,
+    "fraction_over_2e-5": 0.1840634300595238,
+    "shape": [
+      1120,
+      384
+    ]
+  },
+  "L9": {
+    "max_abs_error": 0.001373291015625,
+    "mean_abs_error": 1.957495796446045e-05,
+    "p99_abs_error": 0.000118255615234375,
+    "fraction_over_2e-5": 0.32266322544642856,
+    "shape": [
+      1120,
+      384
+    ]
+  },
+  "grid": [
+    32,
+    35
+  ],
+  "tolerance": 2e-05,
+  "scientific_status": "BOTH_LAYERS_EXCEED_EXISTING_PARITY_TOLERANCE",
+  "source_sha256": "05ae6b52e66c830e347e9abfb88d373158aff1e83846224686e37973309685d8",
+  "limitations": [
+    "One previously exposed normal image; not a full encoder, geometry, or scoring validation",
+    "Cause of differences is undetermined; no GPU hardware or algorithm claim",
+    "Downstream metric changes not evaluated",
+    "No tolerance changes, no 256-view extraction"
+  ]
+}

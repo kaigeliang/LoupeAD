@@ -91,3 +91,5 @@ B3 完成并独立复核。固定两臂 L12+L9、L12+L6+L3：每类每层以20�
 评分wall 2500.51秒，输出约5.75GB；评价wall 462.52秒，采样父子RSS和峰值约7.57GB，可能重复计共享页且可能漏瞬时峰值。独立复核全部758条图像融合预测与8组bootstrap、封存链；每类抽1张正常test重算两臂逐元素一致。像素指标未独立重排全部GT像素，未重跑encoder或1NN。见[图像结果](b3_attempt01/b3_image_evaluation.json)、[像素结果](b3_attempt01/b3_pixel_evaluation.json)、[逐图变化](b3_attempt01/b3_paired_changes.csv)及[独立复核](b3_attempt01/independent_review.json)。
 
 下一步仅为[独立确认设计与资格准备](../cross_layer_independent_confirmation_v1/README.md)：候选 AD 2 物理场景及项目曝光尚未证明，协议为 DRAFT，未读取候选 test/GT 或运行评分。
+
+用户随后明确可继续使用已暴露数据；已启动 [原四类 seed 稳定性准备](../cross_layer_seed_stability_v1/README.md)，不称独立确认。

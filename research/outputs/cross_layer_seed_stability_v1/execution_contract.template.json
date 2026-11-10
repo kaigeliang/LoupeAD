@@ -1,0 +1,54 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "execution_permitted": false,
+  "user_authorization": "",
+  "max_forwards": 260,
+  "qualification_views": 4,
+  "reference_views": 256,
+  "qualification": "four existing A4 reference views, one per class at 45 degrees; L9 and L12 vs A4 saved cache, each max error <=2e-5; fail stops before 256 new refs",
+  "reference_outputs": "L9 and L12 float32, per-view source/preprocessed input SHA and ledger; these new references lack an independent official L12 cache, so no per-view historical parity claim",
+  "layers_extracted": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "layers_saved": [
+    9,
+    12
+  ],
+  "batch_size": 1,
+  "auto_retry": false,
+  "l12_atol": 2e-05,
+  "l9_atol": 2e-05,
+  "rtol": 0,
+  "max_seconds": 7200,
+  "max_gpu_gib": 8,
+  "max_ram_gib": 16,
+  "max_disk_gib": 12,
+  "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "inputs": {
+    "scripts/cross_layer_audit/seed_extract.py": "7762053c30277178305bfe006809b0091a4e6e4f80aa94675c55979fffcab2e8",
+    "scripts/cross_layer_audit/taps.py": "efc7d3ae123f7aacf9ddd4a1bd9ee01f321cecc800259b0c4f14dd5e6a15da39",
+    "scripts/cross_layer_audit/state.py": "404ae8232f87f01f4f00358d98881a6a6243eed1e9bbdf28bcb41a1190d9e100",
+    "scripts/cross_layer_audit/smoke.py": "63517ffc64f4ba399bb669cfa7d6b5849f1cf3cfca2c16d6c60b0cbe8268f688",
+    "scripts/cross_layer_audit/inspect_assets.py": "99b6191cc352f9959d28327419c18ecc8c5b7fb5099696459de4262400673e4a",
+    "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+    "research/outputs/cross_layer_seed_stability_v1/reference_preflight.json": "d3012b0780ba87190e2946fcbe5596bbc3793ac74e30ec20a036cdc58ede1f31",
+    "research/outputs/cross_layer_evidence_audit_v1/a4_attempt01/layer_feature_manifest.json": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+    "research/outputs/cross_layer_evidence_audit_v1/a4_attempt01/extraction_seal.json": "853b85c8e41b7227fd276f24fd24d1432df56a96a09a7dd60b44c6b6be7dfca4",
+    "research/course/crop_fusion_v2/selection_manifest.json": "70e4d5f032fa82b1cb6130e6c42f68ef6abc76464c07ec35943da71387b57fbe",
+    "research/outputs/context_mixture_pilot_v1/contract.json": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+    "research/outputs/cross_layer_evidence_audit_v1/full_execution_contract.attempt01.json": "76222c20e80c5509199cc645c2c26b3b9d7ad9bfc1fc4151444fcfe19329dbde"
+  },
+  "output": "/data/disk1/home/kgliang033/runs/cross_layer_seed_stability_v1/attempt01",
+  "budget_note": "Proposed ceilings carried from A.4, not an estimate or authorization; 256 two-layer raw bytes 880803840; 4 qualification outputs extra. CPU/GPU parity is not established for current environment. Wall, RAM and disk are checkpoint-based; individual operations may transiently exceed caps. PyTorch memory cap is not whole-GPU memory or driver usage.",
+  "post_extraction": "requires independent audit and separately frozen paired scoring before running image/pixel evaluation; no training, no new test RGB, no GT during extraction",
+  "retry_policy": "No resume or automatic retry in this attempt; any new attempt requires explicit authorization and preservation of prior ledger/failure evidence.",
+  "limitations": [
+    "four 45-degree samples cover only one existing reference per class and are not full-view validation",
+    "new references lack per-view official cached L12 parity",
+    "failed qualification preserves ledger STARTED and error receipt; any new attempt requires explicit authorization"
+  ]
+}

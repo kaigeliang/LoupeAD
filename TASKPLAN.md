@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Cross-Layer 已暴露数据 seed 稳定性
+
+用户确认历史数据可继续作为开发测试并要求开始；先固定原四类 reference seeds 1/2、L9/L12同读出与正常校准。[本轮准备](research/outputs/cross_layer_seed_stability_v1/README.md)确认32个新来源、256旋转视图、880803840 bytes两层原始payload；379 test/80cal特征可复用。2次单图CPU前向中L12超过既有2e-5，第二次诊断L12 max4.5371e-4、L9 max1.3733e-3，原因和下游影响未知，停止大批CPU提取。候选GPU合同默认禁用：四类各一旧45°资格、通过后256新视图，最多260 forward，独立复核及服务器14项CPU合成测试完成；未启动GPU或seed评价，真实启动需用户对GPU的明确命令。
+
 ## 当前：Cross-Layer 独立确认资格设计（DRAFT）
 
 用户要求按 Notion 第20节开始下一步；单独建立 [独立确认草案](research/outputs/cross_layer_independent_confirmation_v1/README.md)，不是重跑B3或启用新架构。MPDD、VisA12、MVTec AD历史测试均已项目暴露；MVTec AD 2 TESTpub为八类候选，项目曝光、scene/state分组、来源可得、角色清单与资源尚未资格化。L9/L12同读出、独立来源cal、scene单位和安全门仅为提案；独立review已反馈并修正FN后选、分组与权限问题。没有读取候选test元数据、RGB或GT，0新encoder/GPU/训练/评分。确认数据、正式预测与预算尚需资格化和单独授权；具体见草案与[桌面回执](research/outputs/cross_layer_independent_confirmation_v1/qualification_desk_review.json)。
