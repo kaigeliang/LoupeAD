@@ -65,7 +65,7 @@ def main(out, eval_contract_path):
  for r in priorrows:
   if r['source']==0 and r['threshold_mode']=='own': groups[(r['dataset'],r['image'])]=(r['label'],r['baseline_pred'])
  require(len(groups)==379 and set(groups)=={(r['dataset'],r['image']) for r in rows},'frozen group coverage')
- require(sum(v[0]==1 and v[1]==0 for v in groups.values())==18 and sum(v[0]==1 and v[1]==1 for v in groups.values())==110,'frozen FN/TP count')
+ require(sum(v[0]==1 and v[1]==0 for v in groups.values())==18 and sum(v[0]==1 and v[1]==1 for v in groups.values())==110 and sum(v[0]==0 and v[1]==1 for v in groups.values())==51 and sum(v[0]==0 and v[1]==0 for v in groups.values())==200,'frozen TP/FN/FP/TN counts')
  require(all(int(assets[k]['label'])==v[0] for k,v in groups.items()),'frozen GT label metadata mismatch')
  images=[];patch=[]
  for r in rows:
@@ -96,7 +96,7 @@ def main(out, eval_contract_path):
      images.append(row)
      for name,mask in [('zero',neg),('partial',(occ>0)&(occ<.5)&keep),('majority',(occ>=.5)&keep)]:
       x=d[mask];patch.append({'dataset':r['dataset'],'class_name':r['class_name'],'image':r['image'],'group':group,'projection':mode,'layer':l,'occupancy':name,'count':len(x),'distance_mean':float(x.mean()) if len(x) else None,'distance_q95':float(np.quantile(x,.95)) if len(x) else None})
- require(sum(v[0]==1 and v[1]==0 for v in groups.values())==18 and sum(v[0]==1 and v[1]==1 for v in groups.values())==110,'frozen FN/TP count')
+ require(sum(v[0]==1 and v[1]==0 for v in groups.values())==18 and sum(v[0]==1 and v[1]==1 for v in groups.values())==110 and sum(v[0]==0 and v[1]==1 for v in groups.values())==51 and sum(v[0]==0 and v[1]==0 for v in groups.values())==200,'frozen TP/FN/FP/TN counts')
  def csvwrite(path,values):
   with open(path,'w',newline='') as f:
    w=csv.DictWriter(f,fieldnames=list(values[0]));w.writeheader();w.writerows(values)
