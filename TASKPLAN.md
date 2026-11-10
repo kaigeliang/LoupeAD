@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前：Source-Level Mechanism Feasibility Phase 0（BLOCKED）
+## 当前：Source-Level Mechanism Feasibility Phase 0（BLOCKED，已做视觉检查）
 
-用户要求开始 Notion 第29节 Phase 0；四类715份正常相关特征NPZ与379个正常原图文件 SHA 均匹配，文件级每类4 base/8 replacement候选/20 cal、正常query分别100/100/23/28，4×8=32种组合仅是路径上限。物理source/scene/采集批次和近重复不能确认，采样精度门未冻结，Phase1 BLOCKED；0新增解码/GT/encoder/GPU/训练/评分。详见[资格审计](research/outputs/source_feasibility_audit_v1/README.md)。
+用户要求开始 Notion 第29节 Phase 0；四类715份正常相关特征NPZ与379个正常原图文件 SHA 均匹配，文件级每类4 base/8 replacement候选/20 cal、正常query分别100/100/23/28，4×8=32种组合仅是路径上限。物理source/scene/采集批次和近重复不能确认，采样精度门未冻结，Phase1 BLOCKED；0新增解码/GT/encoder/GPU/训练/评分。详见[资格审计](research/outputs/source_feasibility_audit_v1/README.md)。 用户随后授权视觉检查379张正常图，并查看32组跨角色高相似候选；未能证实或排除同一物理来源，详见[视觉回执](research/outputs/source_feasibility_audit_v1/visual_review.md)。
 
 ## 当前：Research Direction v3（文献 gap 审计完成 / 非平凡 gap 未确认）
 
