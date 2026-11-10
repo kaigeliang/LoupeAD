@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Source-Level Mechanism Feasibility Phase 0（BLOCKED）
+
+用户要求开始 Notion 第29节 Phase 0；四类715份正常相关特征NPZ与379个正常原图文件 SHA 均匹配，文件级每类4 base/8 replacement候选/20 cal、正常query分别100/100/23/28，4×8=32种组合仅是路径上限。物理source/scene/采集批次和近重复不能确认，采样精度门未冻结，Phase1 BLOCKED；0新增解码/GT/encoder/GPU/训练/评分。详见[资格审计](research/outputs/source_feasibility_audit_v1/README.md)。
+
 ## 当前：Research Direction v3（文献 gap 审计完成 / 非平凡 gap 未确认）
 
 用户要求开始 v3；按 Notion 第27节完成 selective/conformal/参考扰动定向审查。Lee & Kang 2026 的 reference bootstrap instability + selection 高度接近；正常数据可测波动，不保证可预测异常FN。A 的宽泛新颖性主张不成立，窄K4 source-replacement问题仍未验证；IEEE Access 全文PDF获取受阻。未运行模型、GPU或新实验。详见[v3审计](research/outputs/research_direction_audit_v3/README.md)。

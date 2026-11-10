@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Source-Level Mechanism Feasibility Phase 0](source_feasibility_audit_v1/README.md)：四类715缓存及379正常图文件SHA匹配；物理来源/近重复与样本精度未资格化，Phase 1 BLOCKED。
+
 - [Research Direction v3 — Research Gap Audit](research_direction_audit_v3/README.md)：reference resampling + query instability + selection 已有直接先例；区分无标签波动与异常错误风险，非平凡gap未确认，机制实验未运行。
 
 - [Research Direction Audit v2](research_direction_audit_v2/README.md)：既有失败机制和分数/阈值反事实、定向原论文排重完成；三个候选及最小机制实验均为草案、未运行，尚无原创性或新架构结论。
