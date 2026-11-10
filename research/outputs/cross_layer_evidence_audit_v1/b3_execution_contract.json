@@ -1,0 +1,49 @@
+{
+  "status": "B3_SCORE_CONTRACT_FROZEN",
+  "execution_permitted": true,
+  "authorization": "User: \u5f00\u542fstage B\u5427; Notion section 16.6 B2\u2192B3 exploratory gate passed",
+  "output_path": "/data/disk1/home/kgliang033/runs/cross_layer_b3_20261110/attempt01",
+  "scorer_sha256": "7677b13e1658fe2a3dcf42e7921767e6b44a347a0b1d6a6a7fe3d654a09155f9",
+  "b2_score_sha256": "b3f96866f2b91f35e4325e8b41e21f9400a0d21e3d65e6ce89876085654d1eab",
+  "core_sha256": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+  "manifest_sha256": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+  "b1_prediction_seal_sha256": "50dd15011fab4102eebdb73a3c7bfc059811452ceeb48b641170875f23c434b6",
+  "b2_prediction_seal_sha256": "819ca0ccfcff7ad3a2c3501a1e1295310af3989305ee0c2113d2b30df47627c4",
+  "b2_evaluation_seal_sha256": "8b3cf6a9eae6f9de69c7956f2ed8372afb68c704117cf8ea44ec035b790b5204",
+  "layers": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "arms": [
+    "L12_L9",
+    "L12_L6_L3"
+  ],
+  "semantics": {
+    "rank": "per-class layer empirical CDF over all normal calibration pixels, pixel-weighted",
+    "ties": "right-inclusive",
+    "calibration_self_included": true,
+    "fusion": "equal weights after ECDF",
+    "storage": "little-endian float32 after float64 averaging",
+    "fusion_image_score": "mean top 1 percent of full-resolution fusion pixels",
+    "baseline": "original L12 native top1 percent with B2 L12 q95",
+    "threshold": "per-class arm linear q95 of same 20 calibration images"
+  },
+  "limitations": [
+    "Larger calibration images contribute proportionally more pixels to ECDF",
+    "same 20 normal images fit ECDF and define q95; no leave-one-out or independent calibration",
+    "fusion full-resolution top1 differs from L12 native-grid top1, so image readout is a confound",
+    "historical test and GT were exposed during B1/B2; no independent confirmation",
+    "guard checkpoints are sampled, not hard real-time limits"
+  ],
+  "cpu_threads": 6,
+  "wall_seconds_max": 7200,
+  "ram_bytes_max": 17179869184,
+  "output_bytes_max": 12884901888,
+  "budget_basis": "Actual candle 20-normal 4-layer empirical banks plus one normal query: 35.32s, one-query 5.97s, peak RSS 1355596KiB; full 379 runtime and map compression not measured; upper bounds are checkpoint stop ceilings. Based on manifest dimensions, 16 float64 ECDF banks plus all float32 two-arm full-resolution maps have 8,153,874,432 bytes (7.594 GiB) raw payload before NPZ container overhead; actual compression and temporary allocations may differ.",
+  "no_automatic_retry": true,
+  "encoder_forwards": 0,
+  "gpu_calls": 0,
+  "gt_decodes": 0
+}
