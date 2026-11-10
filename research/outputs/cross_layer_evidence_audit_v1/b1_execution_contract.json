@@ -1,0 +1,36 @@
+{
+  "status": "B1_CPU_PREDICTION_EXECUTION_CONTRACT",
+  "authorization": "User: \u5f00\u542fstage B\u5427; Notion section 16 B1 frozen protocol",
+  "execution_permitted": true,
+  "scope": "379 historically exposed development test views, 128 reference rotations; four independent layers, no calibration",
+  "manifest_sha256": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+  "ria_prediction_sha256": "13c32c318ccadd79bd63c4c68957f0b12c9f4124968c590b70f938a64bde732f",
+  "ria_seal_sha256": "7db96164bb8957be03e0d4bd9fe0a003edcba4980c3b94e7267a080049ab4d61",
+  "core_sha256": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+  "scorer_sha256": "63178bbbc772d38fc809bb42bf8451860b0fe8dc916e558a1249743655974cba",
+  "device": "CPU, six threads, shared",
+  "wall_seconds_max": 7200,
+  "ram_bytes_max": 4294967296,
+  "output_bytes_max": 1073741824,
+  "l12_native_atol": 0.0,
+  "encoder_forwards": 0,
+  "gpu_calls": 0,
+  "gt_decodes_before_seal": 0,
+  "stop_rules": [
+    "identity/hash mismatch",
+    "L12 replay exceeds tolerance",
+    "wall, RAM or output budget",
+    "missing result",
+    "no automatic retry"
+  ],
+  "budget_basis": "One real sample including all four 32-view bank loads and searches took 10.07 seconds and 607 MiB peak RSS. Full 379-view runtime is not yet measured; limits are stopping ceilings, not forecasts.",
+  "l12_score_atol": 0.0,
+  "a4_seal_sha256": "853b85c8e41b7227fd276f24fd24d1432df56a96a09a7dd60b44c6b6be7dfca4",
+  "output_path": "/data/disk1/home/kgliang033/runs/cross_layer_b1_20261110/attempt01",
+  "layers": [
+    3,
+    6,
+    9,
+    12
+  ]
+}

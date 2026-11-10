@@ -57,3 +57,9 @@ Stage A预期的 manifest、缺失清单、四图逐元素资格和单图资源�
 共享 RTX A6000，最终seal时间减运行起点约 **789.65秒**（含preflight、图像读取/变换、hash、编码、压缩、保存和结束封存）；583次同步forward计时合计10.26秒、中位数0.01653秒，并非完整处理吞吐。PyTorch记录峰值allocated 122.13MiB、reserved 152.00MiB，不代表整卡或进程外显存。新run文件约 3,827,174,971 bytes，4份smoke另约25,699,498 bytes，均留服务器，不随Git提交。
 
 一次运行正常退出，没有发生真实中断，因此本次真实运行不能证明中断恢复；相关锁、ledger、未完成状态和篡改行为仅有合成测试。Full feature manifest记录中间层为 `get_intermediate_layers` 的 `norm=True` patch tokens、float32，未经检索前逐行L2。独立agent只读逐文件复核全部587份NPZ及对应原缓存SHA、四层shape/dtype/finite，L12全部与原缓存逐字节相同，16个原参考各8角齐全；seal、ledger、合同和manifest一致。独立审核未重跑encoder，详见[独立回执](a4_attempt01/independent_review.json)。没有启动Stage B、GT评价或算法选择。历史test仍属开发集。
+
+## Stage B1：CPU 资格与预GT评分准备
+
+用户授权「开启stage B吧」；按 Notion 第16节冻结协议，先对379张历史开发test的四层native距离封存，再读取GT。单个正常test、32个参考旋转视图 CPU 探针通过，L12 native grid 与 RIA attempt02 差为0；耗时10.07秒、峰值RSS 621592 KiB，不能代表全量性能。使用六线程共享CPU，预算上限7200秒、4GiB RAM、1GiB输出；不新增encoder或GPU。详细[资格回执](b1_preflight.json)、[执行合同](b1_execution_contract.json)。
+
+评分器经独立只读代码审查，核对A.4 seal/ledger、583+4与RIA test集合；每图同时要求L12 native grid及image score对原回执误差为0。合成检查覆盖Python优化模式非法授权、预算、零向量和单一相同token并列；并不证明所有真实并列的最近邻来源身份。当前不宣称379图评分或GT结果完成。
