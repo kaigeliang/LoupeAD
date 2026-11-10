@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Cross-Layer Evidence Audit v1（只读资产检查）
+
+用户要求开始实现最新 Notion 计划；独立分支 research/cross-layer-evidence-audit 基于0ccde11c。A只读检查及tap原语，B独立审查。587目标L12缓存hash/shape及尺寸grid通过，1761个L3/L6/L9 view尚无资格缓存；最多587目标view前向（smoke若不复用另计），三层未压缩payload 2.883GiB。7合成测试通过，真实extractor/逐元素L12 parity/耗时显存未资格化；0新encoder、GPU、训练、RGB或GT。详见[Stage A](research/outputs/cross_layer_evidence_audit_v1/README.md)；Stage B/C NOT RUN。
+
 ## 当前：Reference Contribution Attribution Audit v1
 
 用户要求开始实现 Notion 下一步。A实现、B独立只读复核；独立分支 research/reference-contribution-attribution 基于 RIA commit 37264277，不合并dev/main。用户后续明确授权后完成真实封存核验及历史GT CPU归因：459图、69.13秒、164交换案例，独立算术复核通过；投影差异和小FN样本限制下未达预声明继续调查门，无额外机制的独立证据。0encoder/GPU/训练/新RGB。唯一入口 [RCA实现](research/outputs/reference_contribution_attribution_v1/README.md)，含禁用契约与命令。
