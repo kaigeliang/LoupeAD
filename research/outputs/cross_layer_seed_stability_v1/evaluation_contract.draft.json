@@ -1,0 +1,33 @@
+{
+  "status": "DRAFT_AWAITING_PREDICTION_SEAL",
+  "execution_permitted": false,
+  "authorization": "用户明确要求在资格后继续seed稳定性测试",
+  "output_path": "/data/disk1/home/kgliang033/runs/cross_layer_seed_stability_v1/scoring_attempt01",
+  "scoring_contract_path": "/data/disk1/home/kgliang033/projects/cross-layer-seed-score-20261110/research/outputs/cross_layer_seed_stability_v1/scoring_contract.attempt01.json",
+  "evaluator_sha256": "ebdaff83d41ad6eb2766f3d4dbe65d701c3f3bac636c6aa8eb3a50b6f6896e7a",
+  "scorer_sha256": "aa846da2f6353a6e356938dfec8c78f4395bc45abe1b81a11f14c8a3ec587508",
+  "core_sha256": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+  "b2_scorer_sha256": "b3f96866f2b91f35e4325e8b41e21f9400a0d21e3d65e6ce89876085654d1eab",
+  "b2_evaluator_sha256": "2ca8a3d6550651c21a01a2af7bf0d19eb7a0411264d737e835b57158d503c20d",
+  "pixel_code_sha256": "0755b17c7e0ce47f244a5b9d577e4d4c589fde8fabc73ffce060fd4c3a31fb77",
+  "gt_loader_sha256": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+  "a4_manifest_sha256": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+  "scope_sha256": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+  "ria_image_seal_sha256": "b8b0f93c8ddf6656eed66317e3202603ec23d0d5912bc5c2c64898a207a23191",
+  "max_seconds": 7200,
+  "max_ram_gib": 16,
+  "max_disk_gib": 12,
+  "cpu_threads": 6,
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261109,
+    "unit": "paired images within class for each seed; same images repeated across seeds, not independent"
+  },
+  "limitations": [
+    "historical exposed cohort; references seed0/1/2 share the same test images",
+    "new reference L12 has no per-view historical official cache",
+    "pixel weights float32, exact tie grouping and AUPRO0.30",
+    "checkpoint resource budgets and sampled parent+worker RSS sum; possible double counting/shared pages",
+    "no automatic retry"
+  ]
+}
