@@ -89,3 +89,5 @@ B3 完成并独立复核。固定两臂 L12+L9、L12+L6+L3：每类每层以20�
 跨类代价明显：capsule FN由4升至11/15（两融合臂分别丢7/12个原TP）；candle FP由16升至32/37；pcb1 FN由8降至1/0但FP由21升至27。不可将较高macro Pixel AP写成无代价的检测改进。单seed、历史暴露、cal自复用及image读出混杂仍限制解释，未取得独立类别/采集组或seed确认；**Stage D 新架构门未满足，不设计新模块**。这不否定B1局部互补信号，但当前不能证明可重复的净收益。
 
 评分wall 2500.51秒，输出约5.75GB；评价wall 462.52秒，采样父子RSS和峰值约7.57GB，可能重复计共享页且可能漏瞬时峰值。独立复核全部758条图像融合预测与8组bootstrap、封存链；每类抽1张正常test重算两臂逐元素一致。像素指标未独立重排全部GT像素，未重跑encoder或1NN。见[图像结果](b3_attempt01/b3_image_evaluation.json)、[像素结果](b3_attempt01/b3_pixel_evaluation.json)、[逐图变化](b3_attempt01/b3_paired_changes.csv)及[独立复核](b3_attempt01/independent_review.json)。
+
+下一步仅为[独立确认设计与资格准备](../cross_layer_independent_confirmation_v1/README.md)：候选 AD 2 物理场景及项目曝光尚未证明，协议为 DRAFT，未读取候选 test/GT 或运行评分。

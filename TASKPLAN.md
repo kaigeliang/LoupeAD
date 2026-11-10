@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Cross-Layer 独立确认资格设计（DRAFT）
+
+用户要求按 Notion 第20节开始下一步；单独建立 [独立确认草案](research/outputs/cross_layer_independent_confirmation_v1/README.md)，不是重跑B3或启用新架构。MPDD、VisA12、MVTec AD历史测试均已项目暴露；MVTec AD 2 TESTpub为八类候选，项目曝光、scene/state分组、来源可得、角色清单与资源尚未资格化。L9/L12同读出、独立来源cal、scene单位和安全门仅为提案；独立review已反馈并修正FN后选、分组与权限问题。没有读取候选test元数据、RGB或GT，0新encoder/GPU/训练/评分。确认数据、正式预测与预算尚需资格化和单独授权；具体见草案与[桌面回执](research/outputs/cross_layer_independent_confirmation_v1/qualification_desk_review.json)。
+
 ## 当前：Cross-Layer Evidence Audit v1（B1–B3 完成）
 
 用户要求开始实现最新 Notion 计划；独立分支 research/cross-layer-evidence-audit 基于0ccde11c。初始A只读检查及tap原语，B独立审查。初始587目标L12缓存hash/shape及尺寸grid通过，1761个L3/L6/L9 view尚无资格缓存；最多587目标view前向（smoke若不复用另计），三层未压缩payload 2.883GiB。用户随后明确要求执行A.2：四类各1张cal、4次前向；四层保存/hash读回通过，L12逐元素误差0，独立只读复核通过。共享A6000 PyTorch峰allocated122.13MiB/reserved152MiB，wall16.58秒；仅四图smoke，未验证其余583视图或批处理。0训练/GT。用户随后明确要求进入A.4：按合同完成583新forward＋复用4 smoke，587份四层特征、L12全量逐元素误差0，独立只读逐文件审计通过；共享GPU、wall约789.65秒，实际运行未中断，真实中断恢复仍未验证。用户随后授权进入 Stage B：第16节 B1 协议生效，B1 完成并独立复核，L9在历史FN组显示探索性互补信号，达到预冻结B1→B2门；B2完成并独立复核，L9有探索性互补且伴随新增FP和TP损失，达到预冻结B2→B3门；B3固定融合与独立复核完成；总体FN减少但FP增加，capsule召回显著受损；Stage D新架构门未满足，不设计模块。详见[Cross-Layer Audit](research/outputs/cross_layer_evidence_audit_v1/README.md)。

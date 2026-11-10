@@ -1,0 +1,60 @@
+{
+  "status": "METADATA_DESK_REVIEW_ONLY",
+  "date": "2026-11-10",
+  "candidate": "MVTec AD 2 TESTpub, all eight classes, unqualified proposal",
+  "project_exposure": "UNRESOLVED; prior task says AD2 preparation only; no claim of global nonexposure or independence",
+  "this_agent_server_probe": {
+    "paths": [
+      "/data/disk1/home/kgliang033/projects/aiaa3201/data/mvtec_ad2",
+      "/data/disk1/home/kgliang033/projects/aiaa3201/data/mvtec_ad_2",
+      "/data/disk1/home/kgliang033/projects/aiaa3201-mvtec-ad2",
+      "/data/disk1/home/kgliang033/runs/mvtec_ad2"
+    ],
+    "result": "all four paths absent",
+    "limitation": "explicit path probe only; not an exhaustive server inventory"
+  },
+  "independent_review": "Scoped project/run/shared name search up to four directory levels found no AD2 name; not evidence of universal absence, no raw test or masks opened",
+  "mpdd": {
+    "status": "PREVIOUSLY_EXPOSED",
+    "test_images": 458,
+    "normal": 176,
+    "abnormal": 282,
+    "evidence_sha256": "413ab8db7a005f39d1f87102231360cf6cd1d5266ce5fd8afba923b140dc59b5",
+    "caution": "old pre-run exposure audit is a historical snapshot"
+  },
+  "other": {
+    "visa12": "previous project evaluation; not project-unseen",
+    "mvtec_ad_15": "previous project evaluation; not project-unseen",
+    "new_reference_seeds": "same test images, reference sensitivity only"
+  },
+  "official": {
+    "dataset_page": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2",
+    "paper": "https://www.mvtec.com/fileadmin/Redaktion/mvtec.com/company/research/datasets/MVTecAD2_arXiv_preprint_2503.21622v1.pdf",
+    "facts": "8 scenarios; test public and private parts; same physical scenes can have lighting variants; non-commercial CC BY-NC-SA 4.0"
+  },
+  "work_performed": {
+    "candidate_test_metadata_read": false,
+    "candidate_test_rgb_decoded": false,
+    "candidate_gt_decoded": false,
+    "new_forwards": 0,
+    "gpu_calls": 0,
+    "training_updates": 0,
+    "test_scores": 0,
+    "official_server_submissions": 0
+  },
+  "blocking_qualifications": [
+    "candidate source not materialized at probed paths",
+    "project exposure not exhausted",
+    "reliable scene/state provenance unknown",
+    "no test metadata or hash authorization",
+    "input role manifest and exact view count unknown",
+    "no normal-only parity or resource measurements",
+    "protocol proposed, not frozen"
+  ],
+  "independent_design_review": {
+    "status": "DRAFT_REVIEWED_NO_REMAINING_DESIGN_LEVEL_BLOCKER",
+    "review_scope": "metadata exposure classification; no outcome-based category selection; scene/state representative and grouping; independently denominated FPR and recall guards; normal calibration/reference source groups; fixed pixel kernel semantics and SHA; authorization boundaries",
+    "limitations": "not data qualification or independent scientific confirmation; exact source availability, provenance, project exposure, scene grouping, counts, pretraining overlap, normal-only parity and resources remain unknown",
+    "candidate_test_or_GT_read": false
+  }
+}

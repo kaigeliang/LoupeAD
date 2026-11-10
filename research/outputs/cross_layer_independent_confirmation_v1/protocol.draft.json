@@ -1,0 +1,77 @@
+{
+  "schema_version": "cross-layer-independent-confirmation-proposal-v1",
+  "status": "DRAFT_NOT_FROZEN_NO_EXECUTION",
+  "user_instruction": "看一下notion计划的更新并开始下一步",
+  "source_notion": "https://app.notion.com/p/4137f2177a27811ea1a3f1b8274b8080",
+  "source_section": "20.4",
+  "base_commit": "d5200de08aadbf287e8a038c80e704cdd378e9c7",
+  "scope_decision": "Design and metadata-only qualification; no test or mask decode, model scoring, encoder, GPU, training, benchmark submission",
+  "candidate": {
+    "dataset": "MVTec AD 2",
+    "cohort": "all eight official TESTpub categories, candidate only, exact eligible scene IDs and test counts not yet qualified",
+    "source": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2",
+    "paper": "https://www.mvtec.com/fileadmin/Redaktion/mvtec.com/company/research/datasets/MVTecAD2_arXiv_preprint_2503.21622v1.pdf",
+    "license": "CC BY-NC-SA 4.0 per official page; research-use compatibility to verify",
+    "physical_independence": "unknown; project exposure, scene/acquisition group and pretraining provenance qualification required",
+    "private_test": "excluded; no benchmark-server submission",
+    "historically_evaluated_datasets": "VisA12, MVTec AD 15 and MPDD cannot be represented as project-unseen; new reference seeds on same images are conditional sensitivity only"
+  },
+  "arms": [
+    "L12",
+    "L9"
+  ],
+  "frozen_method_proposal": {
+    "backbone": "A.4 frozen DINOv2 ViT-S/14 and wrapper; L9 block 9, L12 block 12; LayerNorm norm=True; patch tokens; retrieval row L2",
+    "reference": "Per class partition verified normal train source/physical groups first. Group representative = lexicographically smallest normalized POSIX relative image path in group; first 20 sorted group representatives = exactly 20 groups/images calibration. Remaining groups ranked by SHA256 UTF-8 of JSON [seed,dataset,category,group_id] encoded ensure_ascii=false,separators=(comma,colon); ties by group_id; seed 0 selects first 4 distinct groups as K4 source; each group representative then 8 fixed rotations. Fewer than 24 eligible disjoint groups => STOP.",
+    "calibration": "20 official train normals per class, lexicographically first eligible source groups before reference selection; same images for both arms but disjoint source/duplicate groups from references and test; each arm gets its own linear q95",
+    "primary_seed": 0,
+    "secondary_seeds": [
+      1,
+      2
+    ],
+    "test_role": "All eight categories TESTpub after independently qualified grouping, one representative per scene; no private data. All category membership frozen before model outcomes.",
+    "same_readout": "identical cross-position exact 1NN, half squared L2, query keep policy, native-grid top 1 percent mean image score, original projection and smoothing for maps; change only layer and per-layer normal q95; L12 original score and map parity mandatory. Pixel metrics are secondary, no pixel binary threshold; upsample native map via frozen linear interpolation, Gaussian sigma 4, original GT geometry; pixel AUROC/AP and AUPRO@0.30 per class and class macro; GT region physical group does not create independent statistical sample.",
+    "keep_policy": "dataset-specific official keep semantics must be determined from frozen wrapper before run; use the same mask for both arms, generated once by frozen L12 policy if enabled; unknown => STOP",
+    "seal": "all cal score thresholds, predictions, continuous native maps and identities with SHA sealed before opening GT; prior historical knowledge disclosed; do not submit private benchmark",
+    "no_posthoc_selection": "no test-selected layers, seeds, categories, thresholds, q95 variants or fusion",
+    "scene_unit": "One preselected representative per verified physical scene/state: lexicographically smallest normalized POSIX relative TESTpub image path per scene; grouping must be determined by trustworthy non-label provenance before predictions. No score/label/lighting result based selection. After seal, all available labels for a scene must agree; mixed or ambiguous scene label => STOP, not relabel. One scene -> one chosen-view score, one label, one alarm per layer; no per-view averaging. Blind operator to labels/path names where possible when grouping and committing IDs. Lexicographic choice can bias lighting distribution; inference is limited to selected views, not all lighting."
+  },
+  "proposed_gate": {
+    "status": "PROPOSAL_NOT_FROZEN",
+    "cohort": "all 8 categories selected before seeing outcomes; no class chosen by L12 FN or L9 score",
+    "eligibility": "only for category-level proportion gate: >=20 normal AND >=20 anomalous independent scenes according to post-seal labels, fixed a priori independent of predictions; report all classes and include all normal scenes in overall FP net. No eligibility based on baseline FN counts.",
+    "insufficient_data": "fewer than 3 label-count eligible categories, absent one label overall, no baseline FN overall, missing trustworthy scene IDs, mixed labels per scene, no 20 disjoint cal groups or no 4 disjoint reference groups => INCONCLUSIVE or STOP as appropriate; not PASS/FAIL",
+    "benefit": "at least ceil(2*n_eligible/3) label-count-eligible classes have positive net FN reduction (rescued baseline FN minus lost baseline TP); total net FN reduction among eligible classes >=3; category with 0 baseline FN contributes no positive rescue and is never silently removed",
+    "normal_cost": "across ALL categories, new FP <= removed FP; every class with >=20 normal independent scenes, irrespective of anomaly count, L9 FPR minus L12 FPR <= 0.05 absolute",
+    "harm": "every class with >=20 anomalous independent scenes, irrespective of normal count, L9 recall minus L12 recall >= -0.10 absolute",
+    "uncertainty": "2000 paired scene bootstrap, within each class and binary label stratum, seed20261109; report per-class and macro rates, aggregate counts, CI and invalid strata; CIs descriptive, no images/patches/lighting/seeds as independent clusters",
+    "seed_interpretation": "seed0 primary, seeds1/2 planned sensitivity only; same scenes not independent repeats and cannot rescue a failed seed0 gate",
+    "pixel": "secondary only; pixel AUROC/AP, four-connected GT regions, exact grouped score ties and linearly integrated AUPRO@0.30 per class and class macro; continuous map and no binary threshold, no alternate primary gate; bind and validate scripts/reference_influence/pixel.py SHA before execution",
+    "final_claim": "requires prospective dataset qualification, frozen protocol, explicit permission, independent review, and no tuning on evaluation outcomes",
+    "pixel_kernel_sha256": "0755b17c7e0ce47f244a5b9d577e4d4c589fde8fabc73ffce060fd4c3a31fb77"
+  },
+  "qualification_gate": [
+    "Official source, permitted usage and rights; no private benchmark interaction",
+    "Project-specific historical exposure audit across worktrees/runs/reports; record search scope and uncertainty",
+    "Train/cal/reference/test source identities, duplicates and scene/acquisition grouping; disclose pretrained backbone overlap cannot be excluded",
+    "Full non-decoded manifest with source path, bytes, cryptographic hash where authorized, roles and scene IDs, then independently audit splits",
+    "Grid and grayscale/RGB compatibility plus official wrapper/keep mask and L12 parity on normal-only qualification",
+    "Exact query/reference views, forward upper bound, cache reuse, storage, measured real-resource ceiling and stop rules before separate authorization",
+    "If dataset absent, inaccessible or scene grouping unresolved, preserve DRAFT and do not decode test or GT"
+  ],
+  "authorization": {
+    "prior_project_receipts_and_public_docs": "AUTHORIZED_READ_ONLY",
+    "candidate_test_metadata_hash": "NOT_YET_AUTHORIZED_FOR_AN_UNEXPOSED_CONFIRMATION_SET",
+    "candidate_test_rgb_or_gt": "NOT_GRANTED",
+    "encoder_gpu_execution": "NOT_GRANTED",
+    "training": "NOT_GRANTED",
+    "test_result_or_metric": "NOT_RUN"
+  },
+  "evidence": {
+    "a4_seal_sha256": "853b85c8e41b7227fd276f24fd24d1432df56a96a09a7dd60b44c6b6be7dfca4",
+    "b1_seal_sha256": "3d84ad6077e9ff6536eb0d51b92c2d91d1d871296ed9e4ba02df37251e019fe7",
+    "b2_seal_sha256": "8b3cf6a9eae6f9de69c7956f2ed8372afb68c704117cf8ea44ec035b790b5204",
+    "b3_seal_sha256": "661cbb26db3845b093f27cd788ea223cd855de3b0a7012b905155f00120feddc",
+    "mpdd_exposure_status_sha256": "413ab8db7a005f39d1f87102231360cf6cd1d5266ce5fd8afba923b140dc59b5"
+  }
+}
