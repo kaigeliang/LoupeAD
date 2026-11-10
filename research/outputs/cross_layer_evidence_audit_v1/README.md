@@ -38,4 +38,14 @@
 
 A.2结果 **FOUR_IMAGE_SMOKE_PASS**，仅说明四张正常cal的提取资格：L12与官方缓存逐元素完全相等；不证明其余视图、跨层检测收益或新方法有效。独立agent只读复核4份新NPZ及4份原缓存SHA、全部层shape/dtype/finite和L12 bitwise equality，未独立重跑encoder，见[独立复核](a2_attempt01/independent_review.json)、[原始回执](a2_attempt01/qualification.json)、[forward ledger](a2_attempt01/forward_ledger.json)。
 
-总wall **16.58s**（含源码和权重核验、模型加载、输入与文件写入）；逐图同步前向/特征转回时间 **1.357、0.015、0.017、0.020s**，首张包含冷启动/预热，四图不足以估算完整587-view吞吐。PyTorch peak allocated **122.13 MiB**、reserved **152.00 MiB**，不是整卡或进程外显存总量，不能当成未来大批量峰值。未实现/验证剩余583视图完整批处理、断点续传或Stage B/C；本次未授权额外前向。
+总wall **16.58s**（含源码和权重核验、模型加载、输入与文件写入）；逐图同步前向/特征转回时间 **1.357、0.015、0.017、0.020s**，首张包含冷启动/预热，四图不足以估算完整587-view吞吐。PyTorch peak allocated **122.13 MiB**、reserved **152.00 MiB**，不是整卡或进程外显存总量，不能当成未来大批量峰值。当时尚未实现剩余583视图完整批处理或断点续传；现已准备待验证的受控实现，见后续Stage A收尾。Stage B/C未运行，未授权额外前向。
+
+## Stage A 收尾：复用资格和完整执行准备
+
+用户要求完成Stage A后，对服务器4份 A.2 保存特征重新检查：四层shape/dtype/finite、文件SHA、输入身份与原L12 bitwise 一致，确认4个 smoke 与583个剩余view互斥、并集为587。剩余按角色是128 reference rotations、76 calibration、379 historical test。唯一逐view清单为[reuse plan](reuse_preflight01/reuse_plan.json) / [CSV](reuse_preflight01/remaining_views.csv)；新执行不会因此前4次自动获得授权。
+
+Stage A预期的 manifest、缺失清单、四图逐元素资格和单图资源测量均已交付。现有 smoke 的三个热身后前向均值0.01748秒；把它机械乘583约10.19秒，仅为GPU forward量级算术，不含输入解码、hash、模型加载、压缩写盘或并发波动，不能作为实际完工时间预测。若把四图含冷启动的总wall 16.58秒按每图线性外推约40.3分钟，也不是可靠的性能预测。需要实际全流程数据才能估算吞吐。剩余583 view若每个保存四层float32，raw tensor约 **3.818 GiB**；只保存新增三层则约2.864 GiB，均不含元数据及临时文件。四图共享A6000的PyTorch峰allocated122.13MiB/reserved152MiB不代表整卡或未来完整任务峰值。
+
+已准备[顺序batch=1提取器](../../../scripts/cross_layer_audit/extract_features.py)与[独占锁/持久ledger](../../../scripts/cross_layer_audit/state.py)：冻结输入及A.2权重/源码/身份，逐view原图和角度、预处理hash、原缓存、四层shape及L12逐元素校验；调用前持久STARTED，原子写出并验证后COMMITTED。续传只接受身份和hash一致的已提交数据；未知状态、孤儿或变更立即停止，不自动重试。起止重核封存和文件，失败日志保留；wall预算包含预检和停机时间。模板[full execution contract](full_execution_contract.template.json)默认禁用，预算只是建议上限（7200秒、8GiB GPU、16GiB RAM、12GiB输出），不是实测性能或运行授权。
+
+独立agent核对了[4+583清单与大小](reuse_independent_review.json)，并审阅源身份、资源门、续传状态及封存代码；本地及服务器各21项合成测试通过，覆盖复用篡改、锁冲突、未知前向、孤儿文件、预算、源权重身份与完成seal。**实际583图的wrapper/旋转/中断恢复尚无端到端实测**；锁取得前失败须由外部启动器保存stderr。该执行器仍是待最后运行前集成验证的准备，不可因四图A.2通过而宣称全量已资格化。阶段A的资产和四图资格已完成，见[Stage A回执](stagea_completion_receipt.json)；正式特征提取、Stage B/C、test评分/GT评价均未运行。

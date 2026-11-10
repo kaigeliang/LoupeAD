@@ -1,0 +1,47 @@
+{
+  "status": "STAGE_A_ASSET_AND_FOUR_VIEW_QUALIFICATION_COMPLETE",
+  "scope": "Stage A inventory, four-calibration extractor smoke, four-file reuse qualification; full extractor is prepared but full run and end-to-end model/rotation/resume not qualified",
+  "views_total": 587,
+  "smoke_reused": 4,
+  "remaining_forward_views_if_no_retry": 583,
+  "remaining_roles": {
+    "reference_rotations": 128,
+    "calibration": 76,
+    "historical_test": 379
+  },
+  "raw_three_layer_bytes_remaining": 3074752512,
+  "raw_four_layer_bytes_remaining": 4099670016,
+  "a2_forward_seconds": [
+    1.3570079379715025,
+    0.015160110080614686,
+    0.017265469999983907,
+    0.020015479996800423
+  ],
+  "a2_wall_seconds": 16.57734035793692,
+  "a2_gpu_peak_allocated_bytes": 128066560,
+  "a2_gpu_peak_reserved_bytes": 159383552,
+  "server_synthetic_tests": {
+    "count": 21,
+    "status": "PASS",
+    "elapsed_seconds": 2.549,
+    "new_forward": 0
+  },
+  "read_only_reuse_plan_sha256": "71295e27b4d1bd7837625047226eba4ac743c56dd7678c230ad9052449ad64e8",
+  "code_and_test_sha256": {
+    "scripts/cross_layer_audit/prepare_full.py": "d001efe6c15b573262a017142c1e33fadc5da06d1dbd5717dc5be2df8c09ad94",
+    "scripts/cross_layer_audit/extract_features.py": "bb2df6f95bc7282182f78ae98cf4ca899b01ba721c474fcac18a4b47c8b2a41e",
+    "scripts/cross_layer_audit/state.py": "404ae8232f87f01f4f00358d98881a6a6243eed1e9bbdf28bcb41a1190d9e100",
+    "scripts/cross_layer_audit/test_prepare_full.py": "04594d7c13d3f55ca3eae984af65ff52f04b5b75b951573fa9bce17f676de8f5",
+    "scripts/cross_layer_audit/test_extract.py": "2fc014f92523a8ed9d5bc7aca2bc99fd3ed8862bd20fda181d638eb6580cbcbb",
+    "scripts/cross_layer_audit/test_state.py": "78b8770ca7bd9e9abe67b3802d47d6f67586a0dc5768b807ac6a26bb0931a3c4"
+  },
+  "authorization": "User requests completion of Stage A; separate full 583-view execution not requested",
+  "full_execution_permitted": false,
+  "gpu_or_encoder_forward_this_turn": 0,
+  "rgb_or_gt_decodes_this_turn": 0,
+  "limitations": [
+    "Four calibration views are not representative full-cohort timing",
+    "Full extraction, actual 583-view rotation/preprocess, and interrupted wrapper workflow not executed",
+    "Execution template requires separate authorization and runtime review"
+  ]
+}
