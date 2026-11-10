@@ -17,8 +17,8 @@
 
 四类合计L12有59/251张正常图在至少一个替换下发生翻转，452/8032图像-bank配对发生翻转（0→1:150，1→0:302）；L9为73/251张、552/8032配对。每图的32个bank、不同bank的参考与query高度复用，配对比例仅是本有限文件矩阵的描述，不是独立样本、总体发生率或置信保证。L12的 capsule 平均绝对score变化约0.02198，单配对最大0.24048；不同类score和视觉构成差异存在，不据此认定物理来源/覆盖的因果效果。
 
-距离固定阈值≤2e-5的替换分数，L12有2个、L9有2个；其中L12 carpet一项为翻转。2e-5只是资格对照容差，不是所有替换的已证实误差上界，应对接近阈值的结果谨慎解释。结果包含[逐图逐bank记录](attempt02/file_replacement_records.json)、[逐类汇总](attempt02/summary.json)、[抽样对照](attempt02/parity_checks.json)。各类独立阈值是既有seed0正常cal q95；只测正常图的报警不稳定性，不能报告异常FN、检测收益或风险预测价值。
+距离固定阈值≤2e-5的替换分数，L12有2个、L9有2个；其中L12 carpet一项为翻转。2e-5只是资格对照容差，不是所有替换的已证实误差上界；四项阈值邻近结果均已独立重建完整K4 bank，score误差0且判定一致，包含这一个报警翻转。结果包含[逐图逐bank记录](attempt02/file_replacement_records.json)、[逐类汇总](attempt02/summary.json)、[抽样对照](attempt02/parity_checks.json)。各类独立阈值是既有seed0正常cal q95；只测正常图的报警不稳定性，不能报告异常FN、检测收益或风险预测价值。
 
 首次attempt01在SSH中断后无进程且无分数封存，仅candle和pcb1的处理进度写入[日志](attempt01/launch.log)，不可作为结果；保留[中断回执](attempt01/interruption_receipt.json)。手动建立相同范围attempt02并在脱离SSH的进程完整重算；没有GPU计算或自动无界重试。
 
-[独立复核](attempt02/independent_review.json)核对502逐图层记录、全部16,064项的身份、差分、固定阈值判定、逐类汇总及相关系数；另取四类各一张不同于资格样本的正常query、两层，独立重建8个32视图全bank，score误差均0、判断一致。未独立重算全部NN；LOO标准差使用生产记录，未独立重算。
+[独立复核](attempt02/independent_review.json)核对502逐图层记录、全部16,064项的身份、差分、固定阈值判定、逐类汇总及相关系数；另取四类各一张不同于资格样本的正常query、两层，独立重建8个32视图全bank，并追加4个阈值邻近案例，12个score误差均0、判断一致。未独立重算全部NN；LOO标准差使用生产记录，未独立重算。
