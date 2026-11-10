@@ -1,0 +1,29 @@
+{
+  "scope": "FILE_IDENTITY_NORMAL_ONLY_FIXED_K4",
+  "execution_permitted": true,
+  "authorization": "user: \u505a\u5427, after proposed file-level reference replacement diagnostic",
+  "output_path": "/data/disk1/home/kgliang033/runs/file_level_replacement_v1/attempt01",
+  "layers": [
+    12,
+    9
+  ],
+  "max_seconds": 7200,
+  "max_ram_gib": 16,
+  "max_disk_gib": 2,
+  "manifest": "research/outputs/source_feasibility_audit_v1/source_provenance_manifest.csv",
+  "input_sha256": {
+    "research/outputs/source_feasibility_audit_v1/source_provenance_manifest.csv": "3206adc4c4bed1e421066f31ac9376e8eef41fa40767820bf88d775664b7af93"
+  },
+  "script_sha256": "111f4b1b00c5831c3c26bea3e0d0eb3337fa0e73cc65fd9594dfcf9960570cf3",
+  "core_sha256": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+  "ria_seal_sha256": "7db96164bb8957be03e0d4bd9fe0a003edcba4980c3b94e7267a080049ab4d61",
+  "b2_seal_sha256": "819ca0ccfcff7ad3a2c3501a1e1295310af3989305ee0c2113d2b30df47627c4",
+  "rule": "seed0 4 distinct file references, replace one with each of seed1/2 eight candidates, 32 banks per class; same 8 rotations each; only 251 historical normal query; keep and thresholds frozen seed0, L12 primary L9 secondary",
+  "bounds": "file identity only; physical source/scene independence not established; no anomaly GT, encoder, GPU, training, re-calibration, parameter tuning or retries",
+  "stage": "full",
+  "b1_sha256": "63178bbbc772d38fc809bb42bf8451860b0fe8dc916e558a1249743655974cba",
+  "qualification_receipt": "research/outputs/file_level_replacement_v1/qualification01/qualification_receipt.json",
+  "qualification_sha256": "1bd8d064de265852f4bcbb7a08bfad0831b90568f5a4dc03b78f07c2fd0cd889",
+  "qualification_contract": "research/outputs/file_level_replacement_v1/qualification_contract.attempt01.json",
+  "qualification_contract_sha256": "1601686e2493439fadd4b716199c938a379346df5f75ef97cd1e49c520247973"
+}

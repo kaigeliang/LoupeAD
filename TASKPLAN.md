@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：File-Level Fixed-K4 Replacement（资格通过 / 全量运行中）
+
+用户同意视觉检查后提出的文件级参考替换开发诊断，物理来源独立未证明；251历史正常query、四类各32个固定K4替换、L12主/L9次、原B2阈值和keep冻结。四类资格及16个直接bank对照误差0；完整CPU诊断待完成，0新增encoder/GPU/GT/训练。见[本轮入口](research/outputs/file_level_replacement_v1/README.md)。
+
 ## 当前：Source-Level Mechanism Feasibility Phase 0（BLOCKED，已做视觉检查）
 
 用户要求开始 Notion 第29节 Phase 0；四类715份正常相关特征NPZ与379个正常原图文件 SHA 均匹配，文件级每类4 base/8 replacement候选/20 cal、正常query分别100/100/23/28，4×8=32种组合仅是路径上限。物理source/scene/采集批次和近重复不能确认，采样精度门未冻结，Phase1 BLOCKED；0新增解码/GT/encoder/GPU/训练/评分。详见[资格审计](research/outputs/source_feasibility_audit_v1/README.md)。 用户随后授权视觉检查379张正常图，并查看32组跨角色高相似候选；未能证实或排除同一物理来源，详见[视觉回执](research/outputs/source_feasibility_audit_v1/visual_review.md)。
