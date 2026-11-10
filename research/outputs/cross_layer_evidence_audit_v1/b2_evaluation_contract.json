@@ -1,0 +1,36 @@
+{
+  "status": "DRAFT_AWAITING_B2_PREDICTION_SEAL",
+  "execution_permitted": false,
+  "authorization": "User: \u5f00\u542fstage B\u5427; B1 exploratory gate passed",
+  "output_path": "/data/disk1/home/kgliang033/runs/cross_layer_b2_20261110/attempt01",
+  "score_contract_path": "/data/disk1/home/kgliang033/projects/cross-layer-b1-20261110/research/outputs/cross_layer_evidence_audit_v1/b2_execution_contract.json",
+  "evaluator_sha256": "2ca8a3d6550651c21a01a2af7bf0d19eb7a0411264d737e835b57158d503c20d",
+  "scorer_sha256": "b3f96866f2b91f35e4325e8b41e21f9400a0d21e3d65e6ce89876085654d1eab",
+  "core_sha256": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+  "pixel_code_sha256": "0755b17c7e0ce47f244a5b9d577e4d4c589fde8fabc73ffce060fd4c3a31fb77",
+  "gt_loader_sha256": "a0eb5a2b82813d4a1a47b051cc234f4380fd419a5934b7ec9fce36785eb5b818",
+  "b1_prediction_seal_sha256": "50dd15011fab4102eebdb73a3c7bfc059811452ceeb48b641170875f23c434b6",
+  "ria_seal_sha256": "7db96164bb8957be03e0d4bd9fe0a003edcba4980c3b94e7267a080049ab4d61",
+  "ria_image_seal_sha256": "b8b0f93c8ddf6656eed66317e3202603ec23d0d5912bc5c2c64898a207a23191",
+  "ria_pixel_seal_sha256": "e095a6769ff5e8df9c867960a971c84ba460de75fc1a04ce1d749b2430e35cfd",
+  "scope_contract_sha256": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+  "wall_seconds_max": 7200,
+  "ram_bytes_max": 17179869184,
+  "output_bytes_max": 12884901888,
+  "cpu_threads": 6,
+  "opencv_threads": 1,
+  "pixel_budget": "parent polls worker at 0.25s, combined sampled RSS includes shared pages twice; may stop conservatively; temp memmap files counted",
+  "gt_timing": "B1 used historical GT previously; B2 re-verifies all 1516 map digests and frozen predictions before opening masks for B2 metrics",
+  "no_auto_retry": true,
+  "bootstrap": {
+    "seed": 20261109,
+    "replicates": 2000,
+    "unit": "paired image within class",
+    "metrics": [
+      "image AUROC",
+      "image AP",
+      "recall",
+      "FPR"
+    ]
+  }
+}
