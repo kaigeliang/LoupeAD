@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Cross-Layer Evidence Audit v1](cross_layer_evidence_audit_v1/README.md)：A.4及B1–B3完成、独立复核；中间层有局部互补，固定融合总体FN下降但FP增加且capsule召回受损，Stage D新架构门未满足；单seed、历史开发集，融合与基线image读出不同。
+
 - [Reference Contribution Attribution Audit v1](reference_contribution_attribution_v1/README.md)：四类历史缓存及GT归因完成，独立算术复核通过；投影敏感、小FN且混杂，未达继续调查门。
 
 - [Reference Influence Audit v1](reference_influence_audit_v1/README.md)：四类缓存LOO完成，官方重放误差0，图像与像素评价完成；救回门固定假设NO-GO，历史开发集、单seed。
