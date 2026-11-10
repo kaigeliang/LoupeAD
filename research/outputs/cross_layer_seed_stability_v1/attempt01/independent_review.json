@@ -1,0 +1,20 @@
+{
+  "status": "REFERENCE_ASSET_INDEPENDENT_AUDIT_PASS",
+  "scope": "four qualification plus 256 reference files, read-only",
+  "extraction_seal_sha256": "253f1f9cae6cb873f800a51ed7dfbde14aa45f079847f1278e09342c2188d84a",
+  "manifest_sha256": "4b52cb9e29dacfe3ae8747473c0551f6ba834561be878aef026f95948ebebc16",
+  "qualification_l9_l12_max_abs_error": 0,
+  "qualification_views": 4,
+  "new_reference_views": 256,
+  "source_images": 32,
+  "ledger_committed": 260,
+  "checks": [
+    "all feature SHAs, float32 shape and finite values",
+    "source image SHA and 4x8 angles per class/seed",
+    "qualification L9/L12 arrays exactly equal A4"
+  ],
+  "limitations": [
+    "review did not decode/reprocess inputs or rerun encoder",
+    "new references lack independently cached official L12 tensors; no per-view official parity claim"
+  ]
+}

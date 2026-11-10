@@ -1,0 +1,32 @@
+{
+  "status": "SEED_SCORE_AUTHORIZED",
+  "execution_permitted": true,
+  "authorization": "用户明确要求GPU后继续seed稳定性测试，CPU-only fixed scoring",
+  "output_path": "/data/disk1/home/kgliang033/runs/cross_layer_seed_stability_v1/scoring_attempt01",
+  "seeds": [
+    1,
+    2
+  ],
+  "layers": [
+    9,
+    12
+  ],
+  "scorer_sha256": "aa846da2f6353a6e356938dfec8c78f4395bc45abe1b81a11f14c8a3ec587508",
+  "core_sha256": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+  "b1_scorer_sha256": "63178bbbc772d38fc809bb42bf8451860b0fe8dc916e558a1249743655974cba",
+  "a4_manifest_sha256": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+  "a4_seal_sha256": "853b85c8e41b7227fd276f24fd24d1432df56a96a09a7dd60b44c6b6be7dfca4",
+  "reference_seal_sha256": "253f1f9cae6cb873f800a51ed7dfbde14aa45f079847f1278e09342c2188d84a",
+  "extraction_contract_sha256": "8e41aa8dc2849cfa8e84b94082373af4021103d1dfa36035a537fe28b947c751",
+  "preflight_sha256": "d3012b0780ba87190e2946fcbe5596bbc3793ac74e30ec20a036cdc58ede1f31",
+  "ria_seal_sha256": "7db96164bb8957be03e0d4bd9fe0a003edcba4980c3b94e7267a080049ab4d61",
+  "b2_prediction_seal_sha256": "819ca0ccfcff7ad3a2c3501a1e1295310af3989305ee0c2113d2b30df47627c4",
+  "max_seconds": 7200,
+  "max_ram_gib": 16,
+  "max_disk_gib": 2,
+  "cpu_threads": 6,
+  "policy": "4 classes same 379 historical test, same 80 cal, same keep/native top1, per layer/class/seed normal q95; 160 cal first, then 758 test predictions sealed before evaluation; seeds reuse same images, no independent-sample claim; checkpoint resource ceilings",
+  "auto_retry": false,
+  "encoder_calls": 0,
+  "gpu_calls": 0
+}
