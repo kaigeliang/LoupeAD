@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前：Cross-Layer 已暴露数据 seed 稳定性
+## 当前：Cross-Layer 已暴露数据 seed 稳定性（评价完成，独立复核通过）
 
-用户确认历史数据可继续作为开发测试并要求开始；先固定原四类 reference seeds 1/2、L9/L12同读出与正常校准。[本轮准备](research/outputs/cross_layer_seed_stability_v1/README.md)确认32个新来源、256旋转视图、880803840 bytes两层原始payload；379 test/80cal特征可复用。2次单图CPU前向中L12超过既有2e-5，第二次诊断L12 max4.5371e-4、L9 max1.3733e-3，原因和下游影响未知，停止大批CPU提取。候选GPU合同默认禁用：四类各一旧45°资格、通过后256新视图，最多260 forward，独立复核及服务器14项CPU合成测试完成；未启动GPU或seed评价，真实启动需用户对GPU的明确命令。
+用户明确授权四类 GPU 资格后提取256个新参考视图；四类 L9/L12 parity 最大误差0，260次 forward 全提交、特征独立审计通过。seed 1/2 对同379 test、80 cal 完成 L9/L12 评价，预测先封存后读历史 GT；seed 1 L12→L9 FP/FN 70/21→55/28，seed 2 为55/11→77/10，误报与漏检权衡随参考选择变化。历史数据已曝光、同图跨 seed 非独立确认；Stage D 门原决定不变。详见[结果和范围](research/outputs/cross_layer_seed_stability_v1/README.md)。
 
 ## 当前：Cross-Layer 独立确认资格设计（DRAFT）
 
