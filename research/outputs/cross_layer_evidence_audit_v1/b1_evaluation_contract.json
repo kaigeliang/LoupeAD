@@ -1,0 +1,31 @@
+{
+  "status": "DRAFT_AWAITING_PREDICTION_SEAL",
+  "authorization": "User: \u5f00\u542fstage B\u5427; Notion section 16",
+  "evaluator_sha256": "f0824a40a544a863eaa11fc1be96920c93716007a48962de00449ad323a82db6",
+  "score_contract_path": "/data/disk1/home/kgliang033/projects/cross-layer-b1-20261110/research/outputs/cross_layer_evidence_audit_v1/b1_execution_contract.json",
+  "ria_image_seal_sha256": "b8b0f93c8ddf6656eed66317e3202603ec23d0d5912bc5c2c64898a207a23191",
+  "scope_contract_sha256": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012",
+  "area_geometry": "resize mask to encoder short-side 448 using cv2 INTER_AREA as float occupancy; crop right/bottom to 14-grid; mean each 14x14 block",
+  "nearest_geometry": "resize mask to encoder short-side 448 with INTER_NEAREST; crop right/bottom to 14-grid; INTER_NEAREST to grid",
+  "fn_group": "sealed RIA paired_changes.json source 0, own threshold; no re-thresholding",
+  "primary": "per-image AUROC/AP for kept occupancy >0 vs =0, paired differences L3/L6/L9 - L12, frozen FN group",
+  "bootstrap": {
+    "seed": 20261109,
+    "replicates": 2000,
+    "unit": "image",
+    "stratification": "class"
+  },
+  "secondary": [
+    "partial/majority counts and distributions",
+    "FN/TP/normal controls",
+    "GT area ratio and largest 4-connected component correlation",
+    "nearest sensitivity"
+  ],
+  "no_reselection": "no layer, threshold, fusion or score tuning on historical test",
+  "execution_permitted": false,
+  "prediction_output_path": "/data/disk1/home/kgliang033/runs/cross_layer_b1_20261110/attempt01",
+  "wall_seconds_max": 7200,
+  "ram_bytes_max": 4294967296,
+  "output_bytes_max": 1073741824,
+  "cpu_threads": 2
+}
