@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Research Direction Audit v2（审计完成 / 机制实验草案未运行）
+
+按用户要求完成已有 RIA/RCA/B1–B3/seed 失败机制归纳、封存分数与阈值交叉敏感性分析、定向原论文排重，提出三个机制候选及最小可证伪方案。参考来源与阈值耦合、GT已曝光；FastRef、SubspaceAD等构成强先例，不能直接宣称新方法。未训练或运行新机制实验、GPU或encoder；详见[审计入口](research/outputs/research_direction_audit_v2/README.md)。
+
 ## 当前：Cross-Layer 已暴露数据 seed 稳定性（评价完成，独立复核通过）
 
 用户明确授权四类 GPU 资格后提取256个新参考视图；四类 L9/L12 parity 最大误差0，260次 forward 全提交、特征独立审计通过。seed 1/2 对同379 test、80 cal 完成 L9/L12 评价，预测先封存后读历史 GT；seed 1 L12→L9 FP/FN 70/21→55/28，seed 2 为55/11→77/10，误报与漏检权衡随参考选择变化。历史数据已曝光、同图跨 seed 非独立确认；Stage D 门原决定不变。详见[结果和范围](research/outputs/cross_layer_seed_stability_v1/README.md)。

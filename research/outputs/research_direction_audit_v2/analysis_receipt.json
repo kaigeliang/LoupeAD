@@ -1,0 +1,12 @@
+{
+  "status": "POSTHOC_DESCRIPTIVE_SELF_CHECKED",
+  "input_b2_paired_sha256": "d7060f7fa6f40720b7486bec254f34a4fe62254e4ff0d30f228b6d3da7649c21",
+  "input_seed_paired_sha256": "52e79aa5329dfd7977ca9c180c52be35bf40e86ac9c549d49030ce9407b4fcf1",
+  "output_sha256": "7a43cc7e3192f86c353b3149920684f29b3e559440dcd7e5dacb3b21f065151c",
+  "n_seed_image_layer": 2274,
+  "groups": 16,
+  "comparison": "seed0 vs seed1/2, per class and layer on identical test images",
+  "rule": "p_ab = int(score_seed_a > threshold_seed_b); score_only_sufficient = p10==p11 and threshold_only_sufficient = p01==p11 for cases p00!=p11; both can hold, neither can hold",
+  "scope": "crossed thresholds are diagnostic counterfactuals with mismatched reference score distributions; counts are non-exclusive, not additive, not causal effects; no thresholds or method selected",
+  "code_sha256": "235933a89cfb704aaaa84b1a12eff3a6d8e1979836886ef7fbcdd48283cbab4e"
+}

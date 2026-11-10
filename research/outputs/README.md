@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Research Direction Audit v2](research_direction_audit_v2/README.md)：既有失败机制和分数/阈值反事实、定向原论文排重完成；三个候选及最小机制实验均为草案、未运行，尚无原创性或新架构结论。
+
 - [Cross-Layer Reference Seed Stability v1](cross_layer_seed_stability_v1/README.md)：四类 GPU 资格及256参考视图完成，seed 1/2 历史数据评价与独立图像算术复核通过；L9 对 L12 的误报与漏检交换随参考和类别改变，不能视作独立确认。
 
 - [Cross-Layer Evidence Audit v1](cross_layer_evidence_audit_v1/README.md)：A.4及B1–B3完成、独立复核；中间层有局部互补，固定融合总体FN下降但FP增加且capsule召回受损，Stage D新架构门未满足；单seed、历史开发集，融合与基线image读出不同。
