@@ -1,6 +1,6 @@
 # Cross-Layer Evidence Audit v1 — Stage A
 
-[Notion 计划](https://app.notion.com/p/4137f2177a27811ea1a3f1b8274b8080)。用户要求查看最新计划并开始实现；本轮完成只读资产盘点、资格门和多层 tap 的合成测试。状态 **ASSET_INVENTORY_COMPLETE / EXTRACTOR_NOT_QUALIFIED / NO_NEW_FORWARD**。这不是逐层表征或模型效果实验。
+[Notion 计划](https://app.notion.com/p/4137f2177a27811ea1a3f1b8274b8080)。用户要求查看最新计划并开始实现；本轮完成只读资产盘点、资格门和多层 tap 的合成测试。当前状态 **FOUR_IMAGE_SMOKE_PASS / FULL_EXTRACTION_NOT_RUN**；以下资产盘点为A.2前的历史状态。这不是逐层表征或模型效果实验。
 
 目标为四类 K4 seed0：128个参考旋转视图（16个原文件×8）、80张正常 calibration 和379张历史 test，共587个不同 view。实际逐一核对目标 L12 NPZ 的 SHA、dtype、内容有限性、记录的输入hash和shape；独立地按原始尺寸、短边448和右下裁剪验证全部grid。目标清单和 contract 的 SHA 绑定 RIA 封存；权重、AnomalyDINO wrapper、DINOv2 transformer 字节与历史冻结值一致。RGB的原图 SHA 是历史期望值，本轮未重读原图，input SHA 是缓存与清单一致，不是重新执行预处理。
 
@@ -21,4 +21,21 @@
 - 七项合成测试通过，覆盖零基索引、矩形网格、未授权拒绝、训练态/寄存器拒绝、显式L12容差、尺寸与封存篡改。独立只读复核见 [independent_review.json](independent_review.json)，未独立复跑模型或远端全部缓存。
 - 既有459图 Full-K4 cache score/parity 回执最大误差0，是历史缓存评分资格，不是本轮新提取的逐元素L12对齐。当前 [extractor_qualification.json](stagea_attempt02/extractor_qualification.json) 明确 NOT_QUALIFIED；真实模型 forward、逐元素容差和性能均未验证。
 
-本轮0 encoder forward、0 GPU、0训练、0新增RGB/GT解码。四类首张正常cal的[smoke候选](smoke_proposal.json)仅供制定方案，真实提取执行器、预先冻结的 L12 容差及GPU预算尚未完成，时间/显存无法在没有实际测量时给出。Stage B/C、完整提取与研究结论均 NOT RUN；历史test不得用于挑层或融合权重。
+上述资产盘点阶段0 encoder forward、0 GPU、0训练、0新增RGB/GT解码；后续已获准四张cal smoke，见下文。四类首张正常cal的[smoke候选](smoke_proposal.json)仅供制定方案，当时真实提取执行器、容差及GPU预算尚未完成；现四图smoke已实施，详情见下文。Stage B/C、完整提取与研究结论均 NOT RUN；历史test不得用于挑层或融合权重。
+
+## Stage A.2：四张正常 calibration 提取资格
+
+用户明确要求执行每类一张 calibration 的 A.2 smoke；[执行契约](a2_execution_contract.json)在运行前绑定4个身份、源码、权重、GPU UUID和预算，L12逐元素最大绝对误差预先固定为 `atol=2e-5, rtol=0`。本轮恰好4次 forward，四层同次提取；无 test/GT、无训练。执行使用共享 RTX A6000，同卡预先有约470 MiB其他进程，不宣称独占。
+
+| 类别 | Grid | 每层 tensor shape | L12最大绝对误差 |
+| --- | --- | --- | ---: |
+| capsule | 32×32 | 1024×384 | 0 |
+| carpet | 32×32 | 1024×384 | 0 |
+| candle | 32×35 | 1120×384 | 0 |
+| pcb1 | 32×41 | 1312×384 | 0 |
+
+四层均为有限的float32；CLS/register排除、冻结eval、`norm=True`、`torch.inference_mode()`，保存的是层输出而非后续检索的行L2特征。原图字节hash、预处理tensor hash/grid、原final缓存hash均一致；新NPZ保存后读回逐数组一致，文件SHA已绑定[特征manifest](a2_attempt01/layer_feature_manifest.json)。4份NPZ约25 MiB保留在服务器 `runs/cross_layer_evidence_audit_a2_20261110/attempt01/`，并未随Git提交。以后仅在新执行契约再次核对全部输入/模型/源码/hash兼容后可复用，不自动授权剩余583次。
+
+A.2结果 **FOUR_IMAGE_SMOKE_PASS**，仅说明四张正常cal的提取资格：L12与官方缓存逐元素完全相等；不证明其余视图、跨层检测收益或新方法有效。独立agent只读复核4份新NPZ及4份原缓存SHA、全部层shape/dtype/finite和L12 bitwise equality，未独立重跑encoder，见[独立复核](a2_attempt01/independent_review.json)、[原始回执](a2_attempt01/qualification.json)、[forward ledger](a2_attempt01/forward_ledger.json)。
+
+总wall **16.58s**（含源码和权重核验、模型加载、输入与文件写入）；逐图同步前向/特征转回时间 **1.357、0.015、0.017、0.020s**，首张包含冷启动/预热，四图不足以估算完整587-view吞吐。PyTorch peak allocated **122.13 MiB**、reserved **152.00 MiB**，不是整卡或进程外显存总量，不能当成未来大批量峰值。未实现/验证剩余583视图完整批处理、断点续传或Stage B/C；本次未授权额外前向。

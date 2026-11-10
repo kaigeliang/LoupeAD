@@ -2,7 +2,7 @@
 
 ## 当前：Cross-Layer Evidence Audit v1（只读资产检查）
 
-用户要求开始实现最新 Notion 计划；独立分支 research/cross-layer-evidence-audit 基于0ccde11c。A只读检查及tap原语，B独立审查。587目标L12缓存hash/shape及尺寸grid通过，1761个L3/L6/L9 view尚无资格缓存；最多587目标view前向（smoke若不复用另计），三层未压缩payload 2.883GiB。7合成测试通过，真实extractor/逐元素L12 parity/耗时显存未资格化；0新encoder、GPU、训练、RGB或GT。详见[Stage A](research/outputs/cross_layer_evidence_audit_v1/README.md)；Stage B/C NOT RUN。
+用户要求开始实现最新 Notion 计划；独立分支 research/cross-layer-evidence-audit 基于0ccde11c。A只读检查及tap原语，B独立审查。587目标L12缓存hash/shape及尺寸grid通过，1761个L3/L6/L9 view尚无资格缓存；最多587目标view前向（smoke若不复用另计），三层未压缩payload 2.883GiB。用户随后明确要求执行A.2：四类各1张cal、4次前向；四层保存/hash读回通过，L12逐元素误差0，独立只读复核通过。共享A6000 PyTorch峰allocated122.13MiB/reserved152MiB，wall16.58秒；仅四图smoke，未验证其余583视图或批处理。0训练/GT。详见[Stage A](research/outputs/cross_layer_evidence_audit_v1/README.md)；Stage B/C NOT RUN。
 
 ## 当前：Reference Contribution Attribution Audit v1
 
