@@ -63,3 +63,9 @@ Stage A预期的 manifest、缺失清单、四图逐元素资格和单图资源�
 用户授权「开启stage B吧」；按 Notion 第16节冻结协议，先对379张历史开发test的四层native距离封存，再读取GT。单个正常test、32个参考旋转视图 CPU 探针通过，L12 native grid 与 RIA attempt02 差为0；耗时10.07秒、峰值RSS 621592 KiB，不能代表全量性能。使用六线程共享CPU，预算上限7200秒、4GiB RAM、1GiB输出；不新增encoder或GPU。详细[资格回执](b1_preflight.json)、[执行合同](b1_execution_contract.json)。
 
 评分器经独立只读代码审查，核对A.4 seal/ledger、583+4与RIA test集合；每图同时要求L12 native grid及image score对原回执误差为0。合成检查覆盖Python优化模式非法授权、预算、零向量和单一相同token并列；并不证明所有真实并列的最近邻来源身份。当前不宣称379图评分或GT结果完成。
+
+## Stage B1：探索性表示审计
+
+B1 完成，满足预冻结 B1→B2 探索性推进门；B2尚未运行。CPU 对379张历史test的四层距离先封存（1570.04秒、peak RSS 659628 KiB），L12 native map与原RIA及image score逐图零误差；先完成预GT seal，随后读取已有GT。独立复核379输出及507输入特征哈希、18 FN/110 TP/51 FP/200 TN；独立读取18张FN mask并逐图重算四层两投影指标，重算36组bootstrap，均与回执一致。未独立重跑encoder或1NN。
+
+L9 vs L12 在18张FN的area投影：图内AUROC paired delta +0.03783（95% CI [0.02096, 0.05610]，13/18正），AP +0.10187（[0.03586, 0.16534]，15/18正）；capsule、candle、pcb1三类均为正，carpet无FN。nearest 16/18有效，AUROC +0.04719、AP +0.11658，同向；nearest candle AP均值移除一个样本后变为约 -0.001。正常TN及FN的zero-overlap响应亦有层间尺度差异；raw distance不可跨层直接比较，不能推断FPR是否增加。逐图排序优势不能归结于所有patch统一加性/正比例升高，但也不是可部署收益或独立泛化证明。[指标和案例](b1_attempt01/b1_audit.json)；[独立复核](b1_attempt01/independent_review.json)；[评价封存](b1_attempt01/b1_evaluation_seal.json)。

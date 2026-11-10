@@ -1,0 +1,22 @@
+{
+  "status": "INDEPENDENT_AUDIT_PASS_B1_B2_GATE_EXPLORATORY_PASS",
+  "scope": "Independent reviewer checked sealed artifacts; read all 18 historical FN GT masks; no encoder or intermediate layer 1NN rerun",
+  "prediction_seal_sha256": "50dd15011fab4102eebdb73a3c7bfc059811452ceeb48b641170875f23c434b6",
+  "evaluation_seal_sha256": "3d84ad6077e9ff6536eb0d51b92c2d91d1d871296ed9e4ba02df37251e019fe7",
+  "inputs_507_feature_hashes_verified": true,
+  "predictions_379_maps_hashes_and_l12_bitwise_verified": true,
+  "historical_groups": {
+    "FN": 18,
+    "TP": 110,
+    "FP": 51,
+    "TN": 200
+  },
+  "evaluation_36_summary_and_bootstrap_recalculated_max_error": 0,
+  "fn_18_gt_mask_sha_and_geometry_verified": true,
+  "fn_4_layers_two_projection_metrics_recalculated_valid": 136,
+  "fn_metrics_max_error": 0,
+  "l9_auroc_positive_fn": 13,
+  "l9_ap_positive_fn": 15,
+  "nearest_valid_fn": 16,
+  "caveat": "nearest candle AP mean loses positive direction after removing one sample; raw layer scales are not comparable; no independent rerun of 1NN or generalization confirmation"
+}
