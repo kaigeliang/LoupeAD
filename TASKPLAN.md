@@ -2,7 +2,7 @@
 
 ## 当前：Cross-Layer Evidence Audit v1（只读资产检查）
 
-用户要求开始实现最新 Notion 计划；独立分支 research/cross-layer-evidence-audit 基于0ccde11c。A只读检查及tap原语，B独立审查。587目标L12缓存hash/shape及尺寸grid通过，1761个L3/L6/L9 view尚无资格缓存；最多587目标view前向（smoke若不复用另计），三层未压缩payload 2.883GiB。用户随后明确要求执行A.2：四类各1张cal、4次前向；四层保存/hash读回通过，L12逐元素误差0，独立只读复核通过。共享A6000 PyTorch峰allocated122.13MiB/reserved152MiB，wall16.58秒；仅四图smoke，未验证其余583视图或批处理。0训练/GT。用户随后明确要求进入A.4：按合同完成583新forward＋复用4 smoke，587份四层特征、L12全量逐元素误差0，独立只读逐文件审计通过；共享GPU、wall约789.65秒，实际运行未中断，真实中断恢复仍未验证。用户随后授权进入 Stage B：第16节 B1 协议生效，B1 完成并独立复核，L9在历史FN组显示探索性互补信号，达到预冻结B1→B2门；B2完成并独立复核，L9有探索性互补且伴随新增FP和TP损失，达到预冻结B2→B3门；B3固定融合准备中。详见[Stage A](research/outputs/cross_layer_evidence_audit_v1/README.md)。
+用户要求开始实现最新 Notion 计划；独立分支 research/cross-layer-evidence-audit 基于0ccde11c。A只读检查及tap原语，B独立审查。587目标L12缓存hash/shape及尺寸grid通过，1761个L3/L6/L9 view尚无资格缓存；最多587目标view前向（smoke若不复用另计），三层未压缩payload 2.883GiB。用户随后明确要求执行A.2：四类各1张cal、4次前向；四层保存/hash读回通过，L12逐元素误差0，独立只读复核通过。共享A6000 PyTorch峰allocated122.13MiB/reserved152MiB，wall16.58秒；仅四图smoke，未验证其余583视图或批处理。0训练/GT。用户随后明确要求进入A.4：按合同完成583新forward＋复用4 smoke，587份四层特征、L12全量逐元素误差0，独立只读逐文件审计通过；共享GPU、wall约789.65秒，实际运行未中断，真实中断恢复仍未验证。用户随后授权进入 Stage B：第16节 B1 协议生效，B1 完成并独立复核，L9在历史FN组显示探索性互补信号，达到预冻结B1→B2门；B2完成并独立复核，L9有探索性互补且伴随新增FP和TP损失，达到预冻结B2→B3门；B3固定融合与独立复核完成；总体FN减少但FP增加，capsule召回显著受损；Stage D新架构门未满足，不设计模块。详见[Stage A](research/outputs/cross_layer_evidence_audit_v1/README.md)。
 
 ## 当前：Reference Contribution Attribution Audit v1
 

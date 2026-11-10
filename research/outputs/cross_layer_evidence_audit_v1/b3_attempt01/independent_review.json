@@ -1,0 +1,41 @@
+{
+  "status": "B3_INDEPENDENT_REVIEW_PASS_STAGE_D_GATE_NOT_MET",
+  "prediction_seal_sha256": "c80da9cfa543c60f6de7f4c1fc4452b9c916c7fcee7f0c01777732941ef41056",
+  "evaluation_seal_sha256": "661cbb26db3845b093f27cd788ea223cd855de3b0a7012b905155f00120feddc",
+  "banks_16_calibration_80_test_379_file_hashes_verified": true,
+  "all_459_two_arm_scores_verified": true,
+  "q95_8_recomputed": true,
+  "independent_fusion_reconstruction": "one test normal per class, 4 images, both arms bitwise equal; not all 379 or independent bank rebuild",
+  "image_rows_758_and_8_bootstrap_summaries_recomputed": true,
+  "l12_image_pixel_baselines_inherited_from_B2_verified": true,
+  "independent_full_pixel_sort": false,
+  "encoder_and_1nn_reexecuted": false,
+  "aggregate": {
+    "L12": {
+      "fp": 51,
+      "fn": 18
+    },
+    "L12_L9": {
+      "fp": 71,
+      "fn": 12,
+      "rescued_fn": 13,
+      "lost_tp": 7,
+      "new_fp": 26,
+      "removed_fp": 6
+    },
+    "L12_L6_L3": {
+      "fp": 72,
+      "fn": 15,
+      "rescued_fn": 15,
+      "lost_tp": 12,
+      "new_fp": 48,
+      "removed_fp": 27
+    }
+  },
+  "gate_reason": [
+    "cross-category recall/FPR costs including capsule FN increase and candle FP increase",
+    "single seed and exposed historical development cohort; no independent category or acquisition-group confirmation",
+    "calibration reuse and fusion-vs-baseline image-readout difference remain confounds",
+    "no new recovery architecture justified under frozen Stage D prerequisites"
+  ]
+}

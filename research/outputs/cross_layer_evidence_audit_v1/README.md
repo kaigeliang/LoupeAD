@@ -75,3 +75,17 @@ L9 vs L12 在18张FN的area投影：图内AUROC paired delta +0.03783（95% CI [
 B2 完成并经独立复核，满足预冻结的 B2→B3 探索门。每类20张正常cal的四层q95先封存，再封存379张test的四层距离及确定性像素map hash；B1之前已读取历史GT，这里保证的是B2评价前重新核验全部1,516张渲染hash，不声称整个研究从未见GT。四类L12 image/pixel/AUPRO及区域计数与RIA严格一致。B2评分wall 594.39秒，评价wall 989.81秒；评价采样父子RSS和峰值约7.71GB，可能重复计共享页，非物理内存唯一占用。
 
 按图合计，L12 FP/FN 51/18；L9 45/11，救回10个原FN、丢失3个原TP、新增13 FP、移除19 FP。L9按candle、pcb1、capsule、carpet的FP/FN分别为12/5、24/2、2/4、7/0；例如pcb1救回6 FN、丢失0 TP，新增8 FP、移除5 FP。各类图像/像素指标和2,000次图像单位bootstrap见[完整结果](b2_attempt01/b2_image_evaluation.json)、[像素结果](b2_attempt01/b2_pixel_evaluation.json)、[配对变化](b2_attempt01/b2_paired_changes.csv)及[独立复核](b2_attempt01/independent_review.json)。复核重算所有逐图分类及bootstrap，像素部分为L12基线对照而非独立重新排序全部GT像素；未重跑encoder或1NN。结果是历史开发证据，不证明泛化或融合有效。
+
+## Stage B3：固定等权融合与 Stage D 门
+
+B3 完成并独立复核。固定两臂 L12+L9、L12+L6+L3：每类每层以20张正常cal全部原分辨率像素构造right-inclusive ECDF，逐像素等权融合并存float32，每臂同一20张cal独立定q95。较大图因像素数贡献更大；同一cal同时定义ECDF和阈值，非独立校准。融合image score是全分辨率top1%，L12原对照是native-grid top1%，因此图像比较包含读出差异。GT及历史test在B1/B2已暴露；B3先封存自身预测再评价不改变其开发集性质。
+
+| 固定臂 | FP / FN（总计） | 原FN救回 | 原TP丢失 | 新增正常FP | 移除原FP | 四类macro Pixel AP |
+|---|---:|---:|---:|---:|---:|---:|
+| L12 | 51 / 18 | — | — | — | — | 40.49% |
+| L12+L9 | 71 / 12 | 13 | 7 | 26 | 6 | 41.39% |
+| L12+L6+L3 | 72 / 15 | 15 | 12 | 48 | 27 | 48.59% |
+
+跨类代价明显：capsule FN由4升至11/15（两融合臂分别丢7/12个原TP）；candle FP由16升至32/37；pcb1 FN由8降至1/0但FP由21升至27。不可将较高macro Pixel AP写成无代价的检测改进。单seed、历史暴露、cal自复用及image读出混杂仍限制解释，未取得独立类别/采集组或seed确认；**Stage D 新架构门未满足，不设计新模块**。这不否定B1局部互补信号，但当前不能证明可重复的净收益。
+
+评分wall 2500.51秒，输出约5.75GB；评价wall 462.52秒，采样父子RSS和峰值约7.57GB，可能重复计共享页且可能漏瞬时峰值。独立复核全部758条图像融合预测与8组bootstrap、封存链；每类抽1张正常test重算两臂逐元素一致。像素指标未独立重排全部GT像素，未重跑encoder或1NN。见[图像结果](b3_attempt01/b3_image_evaluation.json)、[像素结果](b3_attempt01/b3_pixel_evaluation.json)、[逐图变化](b3_attempt01/b3_paired_changes.csv)及[独立复核](b3_attempt01/independent_review.json)。
