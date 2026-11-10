@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前：File-Level Fixed-K4 Replacement（资格通过 / 全量运行中）
+## 当前：File-Level Fixed-K4 Replacement（计算完成 / 独立复核通过）
 
-用户同意视觉检查后提出的文件级参考替换开发诊断，物理来源独立未证明；251历史正常query、四类各32个固定K4替换、L12主/L9次、原B2阈值和keep冻结。四类资格及16个直接bank对照误差0；完整CPU诊断待完成，0新增encoder/GPU/GT/训练。见[本轮入口](research/outputs/file_level_replacement_v1/README.md)。
+用户同意视觉检查后提出的文件级参考替换开发诊断，物理来源独立未证明；251历史正常query、四类各32个固定K4替换、L12主/L9次、原B2阈值和keep冻结。四类资格及16个直接bank对照误差0；完整CPU诊断251正常query已完成，L12 59/251图至少一个替换报警翻转；原阈值固定、来源物理独立未知，独立复核全部算术及8个抽样全bank通过，0新增encoder/GPU/GT/训练。见[本轮入口](research/outputs/file_level_replacement_v1/README.md)。
 
 ## 当前：Source-Level Mechanism Feasibility Phase 0（BLOCKED，已做视觉检查）
 

@@ -1,0 +1,23 @@
+{
+  "status": "INDEPENDENT_RESULT_AUDIT_PASS_WITH_BOUNDED_NN_REPLAY",
+  "review_scope": "sealed inputs and output SHA, 502 query-layer records, 16064 replacement identities, delta and threshold decisions, per-class summary and three Spearman calculations",
+  "all_replacement_identity_and_arithmetic_verified": true,
+  "historical_direct_parity_records_verified": 16,
+  "independent_direct_full_bank_queries": 4,
+  "independent_direct_full_bank_layers": [12, 9],
+  "independent_direct_full_bank_checks": 8,
+  "independent_max_score_abs_error": 0.0,
+  "independent_decisions_match": 8,
+  "independent_direct_samples": [
+    {"class": "candle", "query": "candle/Data/Images/Normal/0569.JPG", "drop": "candle/Data/Images/Normal/0025.JPG", "add": "candle/Data/Images/Normal/0033.JPG"},
+    {"class": "pcb1", "query": "pcb1/Data/Images/Normal/0569.JPG", "drop": "pcb1/Data/Images/Normal/0025.JPG", "add": "pcb1/Data/Images/Normal/0033.JPG"},
+    {"class": "capsule", "query": "capsule/test/good/011.png", "drop": "capsule/train/good/021.png", "add": "capsule/train/good/027.png"},
+    {"class": "carpet", "query": "carpet/test/good/014.png", "drop": "carpet/train/good/021.png", "add": "carpet/train/good/027.png"}
+  ],
+  "independent_direct_seconds": 18.61,
+  "limitations": ["8 independent full-bank NN checks, not all 16064 scores", "LOO standard deviation was taken from producer records and not independently recalculated", "physical source independence and anomalies are not evaluated"],
+  "encoder_calls": 0,
+  "gpu_calls": 0,
+  "gt_reads": 0,
+  "provenance": "independent reviewer report transcribed; raw audit script and log not retained"
+}

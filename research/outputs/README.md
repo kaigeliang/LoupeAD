@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Fixed-K4 File-Level Replacement](file_level_replacement_v1/README.md)：251历史正常图、32文件替换bank/类，两层诊断及独立复核完成；来源物理独立未知、原阈值固定，未评价异常FN。
+
 - [Source-Level Mechanism Feasibility Phase 0](source_feasibility_audit_v1/README.md)：四类715缓存及379正常图文件SHA匹配；物理来源/近重复与样本精度未资格化，Phase 1 BLOCKED。
 
 - [Research Direction v3 — Research Gap Audit](research_direction_audit_v3/README.md)：reference resampling + query instability + selection 已有直接先例；区分无标签波动与异常错误风险，非平凡gap未确认，机制实验未运行。
