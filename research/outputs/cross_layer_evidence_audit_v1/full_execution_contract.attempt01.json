@@ -1,0 +1,37 @@
+{
+  "status": "AUTHORIZED_FULL_583",
+  "execution_permitted": true,
+  "user_authorization": "用户：进入a.4；复用四份smoke，按冻结清单提取剩余583视图，预算7200秒、GPU 8GiB、RAM 16GiB、输出12GiB、batch=1，不自动重试。",
+  "layers": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "max_new_forwards": 583,
+  "l12_atol": 2e-05,
+  "l12_rtol": 0,
+  "batch_size": 1,
+  "auto_retry": false,
+  "max_seconds": 7200,
+  "max_gpu_gib": 8,
+  "max_ram_gib": 16,
+  "max_disk_gib": 12,
+  "gpu_uuid": "33996de9-eec4-e94b-5ce9-97e14150f401",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "inputs": {
+    "scripts/cross_layer_audit/extract_features.py": "bb2df6f95bc7282182f78ae98cf4ca899b01ba721c474fcac18a4b47c8b2a41e",
+    "scripts/cross_layer_audit/state.py": "404ae8232f87f01f4f00358d98881a6a6243eed1e9bbdf28bcb41a1190d9e100",
+    "scripts/cross_layer_audit/prepare_full.py": "d001efe6c15b573262a017142c1e33fadc5da06d1dbd5717dc5be2df8c09ad94",
+    "scripts/cross_layer_audit/taps.py": "efc7d3ae123f7aacf9ddd4a1bd9ee01f321cecc800259b0c4f14dd5e6a15da39",
+    "scripts/cross_layer_audit/smoke.py": "63517ffc64f4ba399bb669cfa7d6b5849f1cf3cfca2c16d6c60b0cbe8268f688",
+    "scripts/cross_layer_audit/inspect_assets.py": "99b6191cc352f9959d28327419c18ecc8c5b7fb5099696459de4262400673e4a",
+    "research/outputs/cross_layer_evidence_audit_v1/reuse_preflight01/reuse_plan.json": "71295e27b4d1bd7837625047226eba4ac743c56dd7678c230ad9052449ad64e8",
+    "research/outputs/cross_layer_evidence_audit_v1/stagea_attempt02/layer_asset_manifest.json": "d2aa0b4e51c50aeccf72198028de1d7ce2021dfe279bfef7ac5b89549f2fb44c",
+    "research/outputs/cross_layer_evidence_audit_v1/a2_attempt01/qualification.json": "2bda41eaa4c261fbde166fdf009752d1c7680ccb74e8aaa9d5792e724880ec39",
+    "research/outputs/cross_layer_evidence_audit_v1/a2_execution_contract.json": "d34a56b6acdee778fc205aa7bfe9f834c2604ccb6057e105a877e870cd06a75f",
+    "research/course/source_snapshots.json": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9"
+  },
+  "output": "/data/disk1/home/kgliang033/runs/cross_layer_evidence_audit_full_20261110/attempt01",
+  "budget_status": "USER_AUTHORIZED_STAGE_A4; wall includes preflight and downtime"
+}
