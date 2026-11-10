@@ -69,3 +69,9 @@ Stage A预期的 manifest、缺失清单、四图逐元素资格和单图资源�
 B1 完成，满足预冻结 B1→B2 探索性推进门；B2尚未运行。CPU 对379张历史test的四层距离先封存（1570.04秒、peak RSS 659628 KiB），L12 native map与原RIA及image score逐图零误差；先完成预GT seal，随后读取已有GT。独立复核379输出及507输入特征哈希、18 FN/110 TP/51 FP/200 TN；独立读取18张FN mask并逐图重算四层两投影指标，重算36组bootstrap，均与回执一致。未独立重跑encoder或1NN。
 
 L9 vs L12 在18张FN的area投影：图内AUROC paired delta +0.03783（95% CI [0.02096, 0.05610]，13/18正），AP +0.10187（[0.03586, 0.16534]，15/18正）；capsule、candle、pcb1三类均为正，carpet无FN。nearest 16/18有效，AUROC +0.04719、AP +0.11658，同向；nearest candle AP均值移除一个样本后变为约 -0.001。正常TN及FN的zero-overlap响应亦有层间尺度差异；raw distance不可跨层直接比较，不能推断FPR是否增加。逐图排序优势不能归结于所有patch统一加性/正比例升高，但也不是可部署收益或独立泛化证明。[指标和案例](b1_attempt01/b1_audit.json)；[独立复核](b1_attempt01/independent_review.json)；[评价封存](b1_attempt01/b1_evaluation_seal.json)。
+
+## Stage B2：逐层校准与异常图
+
+B2 完成并经独立复核，满足预冻结的 B2→B3 探索门。每类20张正常cal的四层q95先封存，再封存379张test的四层距离及确定性像素map hash；B1之前已读取历史GT，这里保证的是B2评价前重新核验全部1,516张渲染hash，不声称整个研究从未见GT。四类L12 image/pixel/AUPRO及区域计数与RIA严格一致。B2评分wall 594.39秒，评价wall 989.81秒；评价采样父子RSS和峰值约7.71GB，可能重复计共享页，非物理内存唯一占用。
+
+按图合计，L12 FP/FN 51/18；L9 45/11，救回10个原FN、丢失3个原TP、新增13 FP、移除19 FP。L9按candle、pcb1、capsule、carpet的FP/FN分别为12/5、24/2、2/4、7/0；例如pcb1救回6 FN、丢失0 TP，新增8 FP、移除5 FP。各类图像/像素指标和2,000次图像单位bootstrap见[完整结果](b2_attempt01/b2_image_evaluation.json)、[像素结果](b2_attempt01/b2_pixel_evaluation.json)、[配对变化](b2_attempt01/b2_paired_changes.csv)及[独立复核](b2_attempt01/independent_review.json)。复核重算所有逐图分类及bootstrap，像素部分为L12基线对照而非独立重新排序全部GT像素；未重跑encoder或1NN。结果是历史开发证据，不证明泛化或融合有效。
