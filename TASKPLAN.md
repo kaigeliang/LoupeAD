@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Research Direction v3（文献 gap 审计完成 / 非平凡 gap 未确认）
+
+用户要求开始 v3；按 Notion 第27节完成 selective/conformal/参考扰动定向审查。Lee & Kang 2026 的 reference bootstrap instability + selection 高度接近；正常数据可测波动，不保证可预测异常FN。A 的宽泛新颖性主张不成立，窄K4 source-replacement问题仍未验证；IEEE Access 全文PDF获取受阻。未运行模型、GPU或新实验。详见[v3审计](research/outputs/research_direction_audit_v3/README.md)。
+
 ## 当前：Research Direction Audit v2（审计完成 / 机制实验草案未运行）
 
 按用户要求完成已有 RIA/RCA/B1–B3/seed 失败机制归纳、封存分数与阈值交叉敏感性分析、定向原论文排重，提出三个机制候选及最小可证伪方案。参考来源与阈值耦合、GT已曝光；FastRef、SubspaceAD等构成强先例，不能直接宣称新方法。未训练或运行新机制实验、GPU或encoder；详见[审计入口](research/outputs/research_direction_audit_v2/README.md)。

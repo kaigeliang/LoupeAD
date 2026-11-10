@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Research Direction v3 — Research Gap Audit](research_direction_audit_v3/README.md)：reference resampling + query instability + selection 已有直接先例；区分无标签波动与异常错误风险，非平凡gap未确认，机制实验未运行。
+
 - [Research Direction Audit v2](research_direction_audit_v2/README.md)：既有失败机制和分数/阈值反事实、定向原论文排重完成；三个候选及最小机制实验均为草案、未运行，尚无原创性或新架构结论。
 
 - [Cross-Layer Reference Seed Stability v1](cross_layer_seed_stability_v1/README.md)：四类 GPU 资格及256参考视图完成，seed 1/2 历史数据评价与独立图像算术复核通过；L9 对 L12 的误报与漏检交换随参考和类别改变，不能视作独立确认。
