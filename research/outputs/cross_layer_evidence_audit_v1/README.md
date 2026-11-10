@@ -1,6 +1,6 @@
 # Cross-Layer Evidence Audit v1 — Stage A
 
-[Notion 计划](https://app.notion.com/p/4137f2177a27811ea1a3f1b8274b8080)。用户要求查看最新计划并开始实现；本轮完成只读资产盘点、资格门和多层 tap 的合成测试。当前状态 **FOUR_IMAGE_SMOKE_PASS / FULL_EXTRACTION_NOT_RUN**；以下资产盘点为A.2前的历史状态。这不是逐层表征或模型效果实验。
+[Notion 计划](https://app.notion.com/p/4137f2177a27811ea1a3f1b8274b8080)。用户要求查看最新计划并开始实现；本轮完成只读资产盘点、资格门和多层 tap 的合成测试。当前状态 **FULL_EXTRACTION_COMPLETE / 独立保存特征审计通过**；以下资产盘点为A.2前的历史状态。这不是逐层表征或模型效果实验。
 
 目标为四类 K4 seed0：128个参考旋转视图（16个原文件×8）、80张正常 calibration 和379张历史 test，共587个不同 view。实际逐一核对目标 L12 NPZ 的 SHA、dtype、内容有限性、记录的输入hash和shape；独立地按原始尺寸、短边448和右下裁剪验证全部grid。目标清单和 contract 的 SHA 绑定 RIA 封存；权重、AnomalyDINO wrapper、DINOv2 transformer 字节与历史冻结值一致。RGB的原图 SHA 是历史期望值，本轮未重读原图，input SHA 是缓存与清单一致，不是重新执行预处理。
 
@@ -21,7 +21,7 @@
 - 七项合成测试通过，覆盖零基索引、矩形网格、未授权拒绝、训练态/寄存器拒绝、显式L12容差、尺寸与封存篡改。独立只读复核见 [independent_review.json](independent_review.json)，未独立复跑模型或远端全部缓存。
 - 既有459图 Full-K4 cache score/parity 回执最大误差0，是历史缓存评分资格，不是本轮新提取的逐元素L12对齐。当前 [extractor_qualification.json](stagea_attempt02/extractor_qualification.json) 明确 NOT_QUALIFIED；真实模型 forward、逐元素容差和性能均未验证。
 
-上述资产盘点阶段0 encoder forward、0 GPU、0训练、0新增RGB/GT解码；后续已获准四张cal smoke，见下文。四类首张正常cal的[smoke候选](smoke_proposal.json)仅供制定方案，当时真实提取执行器、容差及GPU预算尚未完成；现四图smoke已实施，详情见下文。Stage B/C、完整提取与研究结论均 NOT RUN；历史test不得用于挑层或融合权重。
+上述资产盘点阶段0 encoder forward、0 GPU、0训练、0新增RGB/GT解码；后续已获准四张cal smoke，见下文。四类首张正常cal的[smoke候选](smoke_proposal.json)仅供制定方案，当时真实提取执行器、容差及GPU预算尚未完成；现四图smoke已实施，详情见下文。当时 Stage B/C、完整提取与研究结论均 NOT RUN；A.4最新提取状态见文末，历史test不得用于挑层或融合权重。
 
 ## Stage A.2：四张正常 calibration 提取资格
 
@@ -38,7 +38,7 @@
 
 A.2结果 **FOUR_IMAGE_SMOKE_PASS**，仅说明四张正常cal的提取资格：L12与官方缓存逐元素完全相等；不证明其余视图、跨层检测收益或新方法有效。独立agent只读复核4份新NPZ及4份原缓存SHA、全部层shape/dtype/finite和L12 bitwise equality，未独立重跑encoder，见[独立复核](a2_attempt01/independent_review.json)、[原始回执](a2_attempt01/qualification.json)、[forward ledger](a2_attempt01/forward_ledger.json)。
 
-总wall **16.58s**（含源码和权重核验、模型加载、输入与文件写入）；逐图同步前向/特征转回时间 **1.357、0.015、0.017、0.020s**，首张包含冷启动/预热，四图不足以估算完整587-view吞吐。PyTorch peak allocated **122.13 MiB**、reserved **152.00 MiB**，不是整卡或进程外显存总量，不能当成未来大批量峰值。当时尚未实现剩余583视图完整批处理或断点续传；现已准备待验证的受控实现，见后续Stage A收尾。Stage B/C未运行，未授权额外前向。
+总wall **16.58s**（含源码和权重核验、模型加载、输入与文件写入）；逐图同步前向/特征转回时间 **1.357、0.015、0.017、0.020s**，首张包含冷启动/预热，四图不足以估算完整587-view吞吐。PyTorch peak allocated **122.13 MiB**、reserved **152.00 MiB**，不是整卡或进程外显存总量，不能当成未来大批量峰值。当时尚未实现剩余583视图完整批处理或断点续传；现已准备待验证的受控实现，见后续Stage A收尾。当时 Stage B/C未运行，且未授权额外前向；后续 A.4 已另行授权。
 
 ## Stage A 收尾：复用资格和完整执行准备
 
@@ -48,4 +48,12 @@ Stage A预期的 manifest、缺失清单、四图逐元素资格和单图资源�
 
 已准备[顺序batch=1提取器](../../../scripts/cross_layer_audit/extract_features.py)与[独占锁/持久ledger](../../../scripts/cross_layer_audit/state.py)：冻结输入及A.2权重/源码/身份，逐view原图和角度、预处理hash、原缓存、四层shape及L12逐元素校验；调用前持久STARTED，原子写出并验证后COMMITTED。续传只接受身份和hash一致的已提交数据；未知状态、孤儿或变更立即停止，不自动重试。起止重核封存和文件，失败日志保留；wall预算包含预检和停机时间。模板[full execution contract](full_execution_contract.template.json)默认禁用，预算只是建议上限（7200秒、8GiB GPU、16GiB RAM、12GiB输出），不是实测性能或运行授权。
 
-独立agent核对了[4+583清单与大小](reuse_independent_review.json)，并审阅源身份、资源门、续传状态及封存代码；本地及服务器各21项合成测试通过，覆盖复用篡改、锁冲突、未知前向、孤儿文件、预算、源权重身份与完成seal。**实际583图的wrapper/旋转/中断恢复尚无端到端实测**；锁取得前失败须由外部启动器保存stderr。该执行器仍是待最后运行前集成验证的准备，不可因四图A.2通过而宣称全量已资格化。阶段A的资产和四图资格已完成，见[Stage A回执](stagea_completion_receipt.json)；正式特征提取、Stage B/C、test评分/GT评价均未运行。
+独立agent核对了[4+583清单与大小](reuse_independent_review.json)，并审阅源身份、资源门、续传状态及封存代码；本地及服务器各21项合成测试通过，覆盖复用篡改、锁冲突、未知前向、孤儿文件、预算、源权重身份与完成seal。当时实际583图的wrapper、旋转和中断恢复尚无端到端实测；锁取得前失败须由外部启动器保存stderr。阶段A资产和四图资格见[Stage A回执](stagea_completion_receipt.json)；后续A.4运行状态见文末，Stage B/C、test评分/GT评价均未运行。
+
+## Stage A.4：完整特征提取（独立保存特征审计通过）
+
+用户明确要求进入 A.4，授权[执行契约](full_execution_contract.attempt01.json)：复用四图、最多583次新forward、batch1、7200秒、8GiB GPU、16GiB RAM和12GiB输出。一次运行完成583次新forward且583条ledger均为COMMITTED，复用四份A.2，生成587条唯一视图的[特征manifest](a4_attempt01/layer_feature_manifest.json)及[提取seal](a4_attempt01/extraction_seal.json)。四类每类32个参考旋转和20cal，test为132/132/55/60；逐新view在生成时执行L12与冻结官方缓存的逐元素比较，运行回执最大绝对误差0，`atol=2e-5`。0训练、0 GT解码、0方法评分。
+
+共享 RTX A6000，最终seal时间减运行起点约 **789.65秒**（含preflight、图像读取/变换、hash、编码、压缩、保存和结束封存）；583次同步forward计时合计10.26秒、中位数0.01653秒，并非完整处理吞吐。PyTorch记录峰值allocated 122.13MiB、reserved 152.00MiB，不代表整卡或进程外显存。新run文件约 3,827,174,971 bytes，4份smoke另约25,699,498 bytes，均留服务器，不随Git提交。
+
+一次运行正常退出，没有发生真实中断，因此本次真实运行不能证明中断恢复；相关锁、ledger、未完成状态和篡改行为仅有合成测试。Full feature manifest记录中间层为 `get_intermediate_layers` 的 `norm=True` patch tokens、float32，未经检索前逐行L2。独立agent只读逐文件复核全部587份NPZ及对应原缓存SHA、四层shape/dtype/finite，L12全部与原缓存逐字节相同，16个原参考各8角齐全；seal、ledger、合同和manifest一致。独立审核未重跑encoder，详见[独立回执](a4_attempt01/independent_review.json)。没有启动Stage B、GT评价或算法选择。历史test仍属开发集。
