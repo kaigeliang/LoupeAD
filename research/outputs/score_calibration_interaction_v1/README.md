@@ -2,6 +2,19 @@
 
 状态：**M1/M3完成、M2四类资格与完整正常校准交互完成 / 独立结果复核通过**。用户要求按 Notion 第33节开始下一步；本轮只复用已曝光正常数据与既有封存图，不读异常GT、不做新1NN/encoder/GPU/训练，不改第32节固定阈值。原物理来源资格仍 BLOCKED，同一 query 跨32个 bank 是重复测量。
 
+## M5：强基线与描述性增量比较
+
+用户授权 M5；运行前冻结 [合同](m5_attempt01/execution_contract.json)（提交 `066e93a0`），仅使用已封存的 251 张历史正常 query，按四类分别做 L12 留一 query 交叉验证。连续目标为同一 query 32 个固定 bank 的平均 |score delta|，另一个目标为联合报警翻转比例。固定 ridge alpha=1；每折只用训练 query 的均值/标准差、回归系数和截距；无特征选择，32 个 bank 不拆分。对照训练均值、固定 seed 的训练标签随机抽样、raw score + absolute margin，以及再加入 LOO SD + ordinary bootstrap SD 的强基线；增量组再加入 replacement SD/MAD。LOQO 训练均值随留出真值反向变化，其秩相关天然接近 −1，不能视作排序能力；仅将其作为 MAE/RMSE 对照。rank range 因预先使用全体 query 排名，只作同样本描述，未进入 LOQO；阈值变化幅度在同类各 query 相同，不提供图间辨别。完整结果见[单变量相关](m5_attempt01/m5_univariate_correlations.csv)、[逐图预测](m5_attempt01/m5_loqo_predictions.csv)、[模型比较](m5_attempt01/m5_model_comparison.csv)、[执行回执](m5_attempt01/m5_execution_receipt.json)、[独立复核](m5_attempt01/m5_independent_review.json)。
+
+| 类别 | 连续扰动：强基线 → 加 replacement，MAE | 连续扰动：MAE 相对下降 | 联合翻转率：强基线 → 加 replacement，MAE | 联合翻转率：MAE 相对下降 |
+|---|---:|---:|---:|---:|
+| candle | 0.00212 → 0.00081 | 61.9% | 0.07711 → 0.07700 | 0.1% |
+| pcb1 | 0.00183 → 0.00112 | 38.6% | 0.07476 → 0.07111 | 4.9% |
+| capsule | 0.00528 → 0.00173 | 67.3% | 0.14833 → 0.15443 | −4.1% |
+| carpet | 0.00043 → 0.00027 | 38.6% | 0.05218 → 0.05060 | 3.0% |
+
+连续目标与 replacement SD/MAD 都由同一32个替换分数组成，幅度改善体现同源数学信息，不能称可事先预测、独立新信息或未来来源上的增益。对联合报警翻转率没有跨类一致的明显增益；强基线自身也不总优于简单基线。Capsule 23、carpet 28 query 仅描述，不判模型优胜。留一 query 并未隔离同一批 reference bank、校准和采集来源，也没有独立异常风险标签；该结果不能证明机制因果或方法价值。M4/M5 支持保留为历史正常工作点的诊断，而不支持目前晋升新方法；严格物理 source 资格依旧 BLOCKED，不自动进入方法开发。0 新 NN/encoder/GPU/GT。
+
 ## M4：Mechanism Discrimination Audit
 
 只读复用封存 M1/M2/M3，先校验哈希链、502 条 query-layer、16,064 个 bank 的身份、分数、阈值及四格报警；未调用新 NN、encoder、GPU 或异常 GT。每个图像的 32 bank 是重复测量，按类和层描述。L12 replacement SD 与 raw score / absolute margin / LOO SD / bootstrap SD 的 Spearman：candle 0.509 / -0.314 / 0.557 / 0.406；pcb1 0.486 / -0.130 / 0.612 / 0.611；capsule 0.224 / -0.088 / 0.967 / 0.897；carpet 0.750 / 0.233 / 0.652 / 0.740。它们是同源同图描述，不能证明独立增量或预测能力；L9 bootstrap 未评价，L9 LOO 仅生产者回执。

@@ -1,6 +1,10 @@
 # 当前状态与待办
 
-## 当前：M4 机制判别审计（完成，独立复核通过）
+## 当前：M5 强基线与信息增量（完成，独立复核通过）
+
+四类251历史正常query，L12按query留一比较简单分数/阈值距离、LOO/bootstrap和同源replacement统计。连续扰动拟合改善但目标与特征同源；联合翻转率未见跨类一致明显增益；小样本与来源限制不能用于异常风险或新方法声明。仅CPU读取封存结果，0新NN/encoder/GPU/GT；详见[结果入口](research/outputs/score_calibration_interaction_v1/README.md)。
+
+## 历史：M4 机制判别审计（完成，独立复核通过）
 
 按 Notion 第36节只读核验并分析251历史正常query、两层和32个固定替换bank；哈希、query/bank/阈值全对齐，按query计算波动、LOO/bootstrap关联及四格报警重叠。类别关联和工作点方向不同，未证明独立增量或异常风险；M5未运行，物理来源独立仍未知。0新NN/encoder/GPU/GT。见[本轮入口](research/outputs/score_calibration_interaction_v1/README.md)。
 
