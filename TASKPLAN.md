@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Historical Evidence × Prior-Art Experimental Audit（初轮完成 / 文献资格未完）
+
+按Notion第39节重读历史与SGCAD原文，构建先行工作实验矩阵和竞争解释，提出两项待资格化最小机制诊断。DCP-SFR监督和消融已核验；SGCAD图表/代码与部分方法配置待核；不称完全排重或选定方法；0新增训练/模型前向/GPU/GT。见[唯一入口](research/outputs/historical_prior_art_audit_v1/README.md)。
+
 ## 当前：M5 强基线与信息增量（完成，独立复核通过）
 
 四类251历史正常query，L12按query留一比较简单分数/阈值距离、LOO/bootstrap和同源replacement统计。连续扰动拟合改善但目标与特征同源；联合翻转率未见跨类一致明显增益；小样本与来源限制不能用于异常风险或新方法声明。仅CPU读取封存结果，0新NN/encoder/GPU/GT；详见[结果入口](research/outputs/score_calibration_interaction_v1/README.md)。

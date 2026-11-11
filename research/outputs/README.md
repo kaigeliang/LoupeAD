@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Historical Evidence × Prior-Art Experimental Audit](historical_prior_art_audit_v1/README.md)：历史实验、SGCAD机制与先行工作对照的初轮审计；DCP-SFR全文已核，SGCAD部分图表待核。
+
 - [Score Perturbation × Calibration Interaction](score_calibration_interaction_v1/README.md)：M1–M5连续分数、文件bootstrap、校准四格、机制判别及强基线比较完成独立复核；历史文件级诊断，不评异常FN或物理来源泛化。
 
 - [Fixed-K4 File-Level Replacement](file_level_replacement_v1/README.md)：251历史正常图、32文件替换bank/类，两层诊断及独立复核完成；来源物理独立未知、原阈值固定，未评价异常FN。
