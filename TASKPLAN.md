@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：B3全分辨率读出/融合混杂（完成，独立复核通过）
+
+按用户要求资格化并重渲染379图×L9/L12，758渲染SHA一致；80 cal先封存各臂阈值，配对native/render/ECDF/B3融合。历史FP/FN随读出和重校准及融合各自变化；阶段对照非因果归因，独立来源未知。0新增NN/encoder/GPU/原始GT；见[审计入口](research/outputs/b3_readout_confound_v1/README.md)。
+
 ## 当前：两项 Evidence Mechanism 最小诊断（独立复核通过）
 
 远端459跨层地图和379裁块地图SHA、cal阈值及身份资格通过；冻结合同后CPU replay：A四类128异常图的L9−L12图内AP方向不一致，预定探索门未过；B W→Hi新增23正常FP中9例分数未升，存在阈值相关算术作用。历史开发集，无新NN/encoder/GPU/原始GT；统一全分辨率重渲染尚未运行。见[诊断入口](research/outputs/evidence_mechanism_diagnostic_v1/README.md)。

@@ -1,0 +1,40 @@
+{
+  "status": "INDEPENDENT_READONLY_REVIEW_PASS",
+  "checks": {
+    "new_q95": 16,
+    "original_b3_q95": 8,
+    "query_predictions": 379,
+    "arms": 7,
+    "class_arm_metrics": 28,
+    "paired_comparisons": 20,
+    "assertions": 8123,
+    "rank_bank_sha256_verified": 8,
+    "independent_real_images": 8,
+    "full_vs_top_ecdf_real_image_layer_checks": 16,
+    "full_vs_top_max_error": 0.0,
+    "raw_vs_producer_sample_max_error": 2.78e-17,
+    "rank_vs_producer_sample_max_error": 1.1920929e-07,
+    "rank_l9_all_379_min_abs_threshold_margin": 8.65e-06,
+    "rank_l12_all_379_min_abs_threshold_margin": 3.86e-06
+  },
+  "reviewed_sha256": {
+    "calibration_scores.json": "33765567f9a474898396ae8b208e23edc44924501cc4cbd084eb7a9b5c60ea72",
+    "thresholds.json": "148db4f735795850e6ecfbd34027fd88cb5cfa4180b3564b9e466e3d13d6cadc",
+    "calibration_seal.json": "d08b37b4afe8180412d51dfe80b09ba889ec8aeed2366eebbe9a8556edc73e78",
+    "test_scores.json": "1540948de36f8d0df3b21afba6e785504f6a9bf5d2d6a0b1ae47c811cc4e74a0",
+    "prediction_seal.json": "3cad8d8705499de04a29d1ce4493ef1944df453ab8182e1dbb84d24099df33a8",
+    "paired_predictions.csv": "f72a3f65ca728e6b6a946d804298493f13da9284b841dc397355e37201db2cfa",
+    "analysis.json": "b7d5a357bd6d893bf8e41087a5087f3753f82efb83acce4079d0559840bd2760"
+  },
+  "limits": [
+    "Independent raw/render/rank recomputation is sampled: eight images, not all 459",
+    "Observed sample error is not a global numerical error bound",
+    "Self-included ECDF banks and recalibration; paired changes are noncausal",
+    "Historical exposed images and unknown physical source independence",
+    "No new NN encoder GPU or raw GT"
+  ],
+  "nn_calls": 0,
+  "encoder_calls": 0,
+  "gpu_calls": 0,
+  "raw_gt_reads": 0
+}

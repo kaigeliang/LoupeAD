@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [B3全分辨率读出/融合混杂审计](b3_readout_confound_v1/README.md)：封存地图资格、统一重渲染与逐臂校准配对诊断。
+
 - [两项 Evidence Mechanism 最小诊断](evidence_mechanism_diagnostic_v1/README.md)：封存资产资格、同读出跨层及裁块阈值分解，历史开发诊断。
 
 - [Historical Evidence × Prior-Art Experimental Audit](historical_prior_art_audit_v1/README.md)：历史实验、SGCAD机制与先行工作对照的初轮审计；DCP-SFR全文已核，SGCAD部分图表待核。

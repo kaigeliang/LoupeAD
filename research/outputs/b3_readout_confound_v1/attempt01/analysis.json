@@ -1,0 +1,292 @@
+{
+  "status": "READOUT_CONFOUND_DESCRIPTION_REQUIRES_REVIEW",
+  "source_prediction_seal_sha256": "3cad8d8705499de04a29d1ce4493ef1944df453ab8182e1dbb84d24099df33a8",
+  "paired_csv_sha256": "f72a3f65ca728e6b6a946d804298493f13da9284b841dc397355e37201db2cfa",
+  "classes": {
+    "mvtec_ad/capsule": {
+      "n_normal": 23,
+      "n_anomaly": 32,
+      "results": {
+        "native_L12": {
+          "fp": 5,
+          "fn": 4,
+          "image_auroc": 0.8926630434782609
+        },
+        "render_L12": {
+          "fp": 4,
+          "fn": 8,
+          "image_auroc": 0.8790760869565217
+        },
+        "rank_L12": {
+          "fp": 3,
+          "fn": 11,
+          "image_auroc": 0.8614130434782609
+        },
+        "render_L9": {
+          "fp": 2,
+          "fn": 5,
+          "image_auroc": 0.9483695652173914
+        },
+        "rank_L9": {
+          "fp": 2,
+          "fn": 11,
+          "image_auroc": 0.9293478260869565
+        },
+        "fusion_L12_L9": {
+          "fp": 2,
+          "fn": 11,
+          "image_auroc": 0.9130434782608695
+        },
+        "fusion_L12_L6_L3": {
+          "fp": 0,
+          "fn": 15,
+          "image_auroc": 0.9279891304347826
+        },
+        "native_L12_to_render_L12": {
+          "new_fp": 0,
+          "removed_fp": 1,
+          "rescued_fn": 0,
+          "lost_tp": 4
+        },
+        "render_L12_to_rank_L12": {
+          "new_fp": 0,
+          "removed_fp": 1,
+          "rescued_fn": 0,
+          "lost_tp": 3
+        },
+        "rank_L12_to_fusion_L12_L9": {
+          "new_fp": 0,
+          "removed_fp": 1,
+          "rescued_fn": 1,
+          "lost_tp": 1
+        },
+        "render_L9_to_render_L12": {
+          "new_fp": 2,
+          "removed_fp": 0,
+          "rescued_fn": 0,
+          "lost_tp": 3
+        },
+        "native_L12_to_fusion_L12_L9": {
+          "new_fp": 0,
+          "removed_fp": 3,
+          "rescued_fn": 0,
+          "lost_tp": 7
+        }
+      }
+    },
+    "mvtec_ad/carpet": {
+      "n_normal": 28,
+      "n_anomaly": 32,
+      "results": {
+        "native_L12": {
+          "fp": 9,
+          "fn": 0,
+          "image_auroc": 1.0
+        },
+        "render_L12": {
+          "fp": 7,
+          "fn": 0,
+          "image_auroc": 1.0
+        },
+        "rank_L12": {
+          "fp": 6,
+          "fn": 0,
+          "image_auroc": 1.0
+        },
+        "render_L9": {
+          "fp": 7,
+          "fn": 0,
+          "image_auroc": 1.0
+        },
+        "rank_L9": {
+          "fp": 7,
+          "fn": 0,
+          "image_auroc": 1.0
+        },
+        "fusion_L12_L9": {
+          "fp": 10,
+          "fn": 0,
+          "image_auroc": 1.0
+        },
+        "fusion_L12_L6_L3": {
+          "fp": 8,
+          "fn": 0,
+          "image_auroc": 0.9988839285714286
+        },
+        "native_L12_to_render_L12": {
+          "new_fp": 0,
+          "removed_fp": 2,
+          "rescued_fn": 0,
+          "lost_tp": 0
+        },
+        "render_L12_to_rank_L12": {
+          "new_fp": 0,
+          "removed_fp": 1,
+          "rescued_fn": 0,
+          "lost_tp": 0
+        },
+        "rank_L12_to_fusion_L12_L9": {
+          "new_fp": 4,
+          "removed_fp": 0,
+          "rescued_fn": 0,
+          "lost_tp": 0
+        },
+        "render_L9_to_render_L12": {
+          "new_fp": 1,
+          "removed_fp": 1,
+          "rescued_fn": 0,
+          "lost_tp": 0
+        },
+        "native_L12_to_fusion_L12_L9": {
+          "new_fp": 2,
+          "removed_fp": 1,
+          "rescued_fn": 0,
+          "lost_tp": 0
+        }
+      }
+    },
+    "visa/candle": {
+      "n_normal": 100,
+      "n_anomaly": 32,
+      "results": {
+        "native_L12": {
+          "fp": 16,
+          "fn": 6,
+          "image_auroc": 0.9228125
+        },
+        "render_L12": {
+          "fp": 18,
+          "fn": 3,
+          "image_auroc": 0.93625
+        },
+        "rank_L12": {
+          "fp": 20,
+          "fn": 3,
+          "image_auroc": 0.9303125
+        },
+        "render_L9": {
+          "fp": 23,
+          "fn": 1,
+          "image_auroc": 0.9634375
+        },
+        "rank_L9": {
+          "fp": 36,
+          "fn": 0,
+          "image_auroc": 0.959375
+        },
+        "fusion_L12_L9": {
+          "fp": 32,
+          "fn": 0,
+          "image_auroc": 0.948125
+        },
+        "fusion_L12_L6_L3": {
+          "fp": 37,
+          "fn": 0,
+          "image_auroc": 0.9734375
+        },
+        "native_L12_to_render_L12": {
+          "new_fp": 2,
+          "removed_fp": 0,
+          "rescued_fn": 3,
+          "lost_tp": 0
+        },
+        "render_L12_to_rank_L12": {
+          "new_fp": 2,
+          "removed_fp": 0,
+          "rescued_fn": 1,
+          "lost_tp": 1
+        },
+        "rank_L12_to_fusion_L12_L9": {
+          "new_fp": 12,
+          "removed_fp": 0,
+          "rescued_fn": 3,
+          "lost_tp": 0
+        },
+        "render_L9_to_render_L12": {
+          "new_fp": 3,
+          "removed_fp": 8,
+          "rescued_fn": 0,
+          "lost_tp": 2
+        },
+        "native_L12_to_fusion_L12_L9": {
+          "new_fp": 16,
+          "removed_fp": 0,
+          "rescued_fn": 6,
+          "lost_tp": 0
+        }
+      }
+    },
+    "visa/pcb1": {
+      "n_normal": 100,
+      "n_anomaly": 32,
+      "results": {
+        "native_L12": {
+          "fp": 21,
+          "fn": 8,
+          "image_auroc": 0.8521875
+        },
+        "render_L12": {
+          "fp": 25,
+          "fn": 3,
+          "image_auroc": 0.9034375
+        },
+        "rank_L12": {
+          "fp": 23,
+          "fn": 1,
+          "image_auroc": 0.9225
+        },
+        "render_L9": {
+          "fp": 29,
+          "fn": 2,
+          "image_auroc": 0.939375
+        },
+        "rank_L9": {
+          "fp": 39,
+          "fn": 0,
+          "image_auroc": 0.9415625
+        },
+        "fusion_L12_L9": {
+          "fp": 27,
+          "fn": 1,
+          "image_auroc": 0.9534375
+        },
+        "fusion_L12_L6_L3": {
+          "fp": 27,
+          "fn": 0,
+          "image_auroc": 0.9365625
+        },
+        "native_L12_to_render_L12": {
+          "new_fp": 4,
+          "removed_fp": 0,
+          "rescued_fn": 5,
+          "lost_tp": 0
+        },
+        "render_L12_to_rank_L12": {
+          "new_fp": 1,
+          "removed_fp": 3,
+          "rescued_fn": 2,
+          "lost_tp": 0
+        },
+        "rank_L12_to_fusion_L12_L9": {
+          "new_fp": 6,
+          "removed_fp": 2,
+          "rescued_fn": 0,
+          "lost_tp": 0
+        },
+        "render_L9_to_render_L12": {
+          "new_fp": 7,
+          "removed_fp": 11,
+          "rescued_fn": 1,
+          "lost_tp": 2
+        },
+        "native_L12_to_fusion_L12_L9": {
+          "new_fp": 8,
+          "removed_fp": 2,
+          "rescued_fn": 7,
+          "lost_tp": 0
+        }
+      }
+    }
+  },
+  "limits": "Historical exposed images; 20 calibration images also form self-included CDF banks; each step separately recalibrated. Sequential paired description is not causal attribution; no independent source or anomaly-risk generalization."
+}
