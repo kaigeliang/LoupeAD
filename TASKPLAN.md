@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：M2 固定 K4 校准交互（执行器与四类资格）
+
+用户明确要求先完成执行器和小样本parity，通过后运行完整正常校准分析；继续限定四类正常cal/query、文件级参考、L12主/L9次、0新encoder/GPU/异常GT，先封存所有bank校准分数/阈值再读取已封存正常query分数。最新原runs盘约7.4GiB可用，采用启动≥3GiB、运行中≥0.5GiB、总输出≤2GiB、CPU6线程、16GiB RAM和总7200秒；四类资格合成测试/独立静审完成，真实资格运行准备中。合同及结果入口[Score Calibration Interaction](research/outputs/score_calibration_interaction_v1/README.md)。
+
 ## 当前：Score Perturbation × Calibration Interaction（M1完成 / M2 BLOCKED）
 
 按 Notion 第33节完成 M1 251正常query×32文件bank×两层连续分数/排序分析及独立复核；另复用RIA逐来源地图精确穷举L12四文件bootstrap，全量独立复核通过。M2 464缓存/80 cal keep和旧map重放资产独立核验通过，单替换bank校准分数尚无、parity与新1NN NOT RUN；11月11日原runs磁盘仅约83MiB可用，2GiB候选输出预算未通过，/tmp空间未资格化。0新NN/GPU/encoder/GT；物理来源独立仍未知。详见[结果入口](research/outputs/score_calibration_interaction_v1/README.md)。
