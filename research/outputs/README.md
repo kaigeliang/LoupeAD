@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [Score Perturbation × Calibration Interaction](score_calibration_interaction_v1/README.md)：M1连续分数/排序和L12文件bootstrap独立复核；M2校准资产通过、替换bank评分未运行，原输出盘空间预检BLOCKED。
+- [Score Perturbation × Calibration Interaction](score_calibration_interaction_v1/README.md)：M1连续分数/排序、L12文件bootstrap及M2正常calibration四格交互均完成独立复核；历史文件级诊断，不评异常FN或物理来源泛化。
 
 - [Fixed-K4 File-Level Replacement](file_level_replacement_v1/README.md)：251历史正常图、32文件替换bank/类，两层诊断及独立复核完成；来源物理独立未知、原阈值固定，未评价异常FN。
 

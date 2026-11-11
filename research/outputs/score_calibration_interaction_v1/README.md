@@ -1,6 +1,6 @@
 # Score Perturbation × Calibration Interaction
 
-状态：**M1完成及独立复核通过 / M3已有分数基线和L12文件bootstrap完成 / M2资产预检通过、数值资格与正式运行未执行**。用户要求按 Notion 第33节开始下一步；本轮只复用已曝光正常数据与既有封存图，不读异常GT、不做新1NN/encoder/GPU/训练，不改第32节固定阈值。原物理来源资格仍 BLOCKED，同一 query 跨32个 bank 是重复测量。
+状态：**M1/M3完成、M2四类资格与完整正常校准交互完成 / 独立结果复核通过**。用户要求按 Notion 第33节开始下一步；本轮只复用已曝光正常数据与既有封存图，不读异常GT、不做新1NN/encoder/GPU/训练，不改第32节固定阈值。原物理来源资格仍 BLOCKED，同一 query 跨32个 bank 是重复测量。
 
 ## M1：连续分数和排序
 
@@ -25,7 +25,7 @@
 
 [完整文件bootstrap](m3_file_bootstrap.json)、[汇总](m3_bootstrap_summary.json)。[独立审计](independent_review.json)：M1全部502逐图层记录、16,064项配对、8组/256个bank排序及9,684项数值重算最大误差0；L12 bootstrap独立重算251张图3,765个子集，score误差0、均值/SD最大误差8.33e−17；不声称新NN或异常GT复核。
 
-## M2：资产预检和明确未运行边界
+## M2：授权前资产预检（历史）
 
 [M2资产回执](m2_asset_preflight.json)在服务器只读检查464份特征：128 base参考视图、256候选参考视图、80 normal calibration；全部SHA、grid、L9/L12 shape、float32、finite通过。80个cal的RIA与B2 sealed keep全相同，从B2旧map按原native top1%重放两层分数均0误差；4类20cal在已有manifest中与query/reference的**文件身份**互斥。上述文件和数组及keep、旧分数由独立reviewer再检查；相同文件身份不代表采集来源独立。预检耗时38.42秒，峰RSS 48,128 KiB，无新NN/GT/encoder/GPU。
 
@@ -35,6 +35,32 @@ RIA仅有seed0的L12四来源cal距离；新seed1/2的cal仅有两个整K4 bank�
 
 2026-11-11 09:40/09:41 Asia/Shanghai的只读服务器检查：原 `/data/disk1/.../runs` 挂载仅 **87,117,824 bytes 可用（约83 MiB）**，低于拟议2 GiB上限，因此原输出路径资源预检 **BLOCKED**；同次 `/tmp` 所在根分区显示约84 GiB可用，但权限/配额、生命周期、容量预留与迁移尚未资格化，不据此宣称可执行。磁盘读数会变化。不得清理其他任务数据或覆盖封存运行；只在未来新执行前重查并资格化输出位置。用户本轮授权M1与M2预检，不自动启动新的calibration 1NN。
 
-## 继续 / 停止判断
+## 授权前的继续 / 停止判断
 
 **M1/M3 描述完成；M2 BLOCKED / NOT RUN；研究方向 NOT DECIDED。** M1 有连续扰动和类别差异，但既有query已曝光、无严格 held-out、普通bootstrap和replacement共享原参考、LOO存在数学耦合；因此不满足“跨类别稳定、超越强基线且可迁移”的方法证据，更不能宣称简单基线已解释全部变化。若继续，应先完成真实输出空间资格，审阅独立执行器和具体合同，再做正常cal的小规模数值资格；仍不能用这些数据宣称独立来源或异常FN预测。
+
+
+## M2：用户授权后的执行与 2×2 正常图结果
+
+用户明确要求“先完成执行器和小样本 parity，通过后再运行完整校准分析”。执行器与合同先冻结、经独立静审；四类各1张 normal calibration，两层各2个替换完整K4 direct，加baseline共16项替换对照，地图/score误差均0，资格耗时89.12秒，峰RSS 1,359,348 KiB。资格回执独立核查通过但未独立重跑NN，不能代表全体5120个cal替换score均独立直接复算。随后一次完整CPU运行完成，wall 467.83秒，峰RSS 921,844 KiB；两阶段合计2040次reference-distance查询（qualification 120＋full 1920），0 encoder/GPU/训练/异常GT。
+
+80张 normal calibration 的 5120个K4 replacement score 和256个逐bank/层 linear q95先封存，再读取原有251正常query×32 bank×2层的16,064个已封存分数，构造同图同bank配对：`D00=(S0>T0)`、`D10=(S1>T0)`、`D01=(S0>T1)`、`D11=(S1>T1)`。原和新阈值分别由相应bank的20张normal cal计算，cal/query在文件身份层互斥，物理来源独立未证明。两个交叉格只作代数诊断，不是可部署方案、独立样本或因果干预；20张cal也不提供5% FPR保证。
+
+| 类别 / L12 | base 正常报警数 | 各bank S1/T1 正常报警数范围 | S1/T0 相对base翻转配对数 | S0/T1 相对base翻转配对数 | S1/T1 相对base翻转配对数 | 至少一种S1/T1翻转的图 |
+|---|---:|---:|---:|---:|---:|---:|
+| candle | 16/100 | 9–33 | 161 | 176 | 219 | 35/100 |
+| pcb1 | 21/100 | 10–31 | 155 | 123 | 195 | 30/100 |
+| capsule | 5/23 | 2–9 | 112 | 69 | 93 | 12/23 |
+| carpet | 9/28 | 6–10 | 24 | 11 | 30 | 4/28 |
+
+总L12：`S1/T0` 452/8032配对翻转，`S0/T1` 379/8032，`S1/T1` 537/8032；后者新增报警272、移除265，81/251正常图至少一种bank发生翻转。每图32个bank重复出现，三个数的事件可重叠，**不能相加也不是独立观测数**。candle重校准后替换bank的报警范围由固定T0的8–18变为9–33；capsule由2–11变为2–9。这说明calibration可抵消也可放大同一文件替换下的判断变化，不证明单一因果机制。L9完整逐类和逐图结果在[汇总](m2_summary01/m2_summary.json)及[逐图](m2_summary01/m2_query_metrics.csv)。
+
+示例：capsule L12替换bank的T1相对原T0的平均变化为+0.02442，范围约−0.03153至+0.15289；这只是32个高度相关bank的描述，不能把极端值视为独立校准样本。signed margin的`m11−m10−m01+m00`在定义上恒等0（浮点误差范围），不能声称一个新的连续交互机制；二元判定的交互可以非零，但仅为工作点的非加性描述。query级2000次bootstrap的区间条件于固定32个bank和固定calibration，未覆盖采集来源或20张cal的不确定性，且图片独立性未证明。
+
+[完整运行seal](m2_attempt01/execution_seal.json)、[calibration seal](m2_attempt01/calibration_seal.json)、[cal和阈值](m2_attempt01/thresholds.json)、[逐bank四格](m2_attempt01/interaction_records.json)；[合成/资格和合同](m2_qualification01/qualification_seal.json)、[真实执行合同](m2_execution_contract.attempt01.json)。原 runs 空间启动时约7.4 GiB可用，运行中仍监控剩余空间；单次运行上限和安全余量均未触发。
+
+结论：**正常文件级 score 与校准工作点都可能随bank改变；这不支持独立物理来源泛化、不证明异常FN或可靠性预测，研究方向仍未通过方法门。**
+
+[独立结果复核](m2_attempt01/independent_review.json)重算全部5120个calibration score的q95汇总、256阈值、16,064组四格/身份与8组各2000次query-bootstrap；另对每类一张未用于资格的正常cal、每层两个bank重建16个完整K4 score和8个base score，误差0；再对16个阈值邻近case中的2个，逐例独立重算query及决定q95的2张cal，共6次full-bank 1NN，阈值及判定一致。未重跑全部5120个NN或所有邻近case；不读取GT、不运行encoder/GPU。
+
+测试环境说明：执行器 min组合、四格判定和 tied q95 的合成检查在服务器指定环境通过；本机运行四格合成检查时因缺少 faiss import 失败，不将本机环境记为通过。独立review只核算已封存记录和抽样完整K4，未重算所有NN。

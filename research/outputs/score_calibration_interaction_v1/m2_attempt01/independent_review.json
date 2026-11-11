@@ -1,0 +1,59 @@
+{
+  "status": "INDEPENDENT_M2_RESULT_AUDIT_PASS_WITH_BOUNDED_FULL_BANK_CHECK",
+  "execution_seal_sha256": "f9d53584ae7443f4aa8865c3e2a26cc224b76c88f74f8d36ca06085174d0222c",
+  "calibration_seal_sha256": "73a0f88e2ba04b758b8847cb4bc563ccbc1d302292a4a37fac3550765a21227f",
+  "interaction_records_sha256": "3308b798128e03d5b92af7ac53125301e051b0fa1decc429c6435df005806a83",
+  "summary_sha256": "1536ae002f84e96c624dd9ef8a43c3533d13a2a20993e9c6fcc77d2580c8c84a",
+  "full_calibration_scores_checked": 5120,
+  "q95_thresholds_recomputed": 256,
+  "query_layer_records_checked": 502,
+  "all_four_cell_pairs_checked": 16064,
+  "bootstrap_groups": 8,
+  "bootstrap_replicates_per_group": 2000,
+  "max_q95_abs_error": 0.0,
+  "independent_full_bank_calibration_scores": 16,
+  "independent_full_bank_base_scores": 8,
+  "independent_full_bank_max_score_error": 0.0,
+  "independent_full_bank_decisions_match": 16,
+  "independent_full_bank_calibration_seconds": 55.31,
+  "near_threshold_cases_total": 16,
+  "near_threshold_cases_independently_checked": 2,
+  "near_threshold_additional_full_bank_searches": 6,
+  "near_threshold_score_and_q95_max_error": 0.0,
+  "near_threshold_decisions_match": 2,
+  "near_threshold_samples": [
+    {
+      "class_name": "pcb1",
+      "layer": 12,
+      "query": "pcb1/Data/Images/Normal/0796.JPG",
+      "drop": "pcb1/Data/Images/Normal/0029.JPG",
+      "add": "pcb1/Data/Images/Normal/0030.JPG",
+      "q95_order_statistics_calibration_images": [
+        "0014.JPG",
+        "0009.JPG"
+      ]
+    },
+    {
+      "class_name": "carpet",
+      "layer": 9,
+      "query": "carpet/test/good/026.png",
+      "drop": "carpet/train/good/021.png",
+      "add": "carpet/train/good/025.png",
+      "q95_order_statistics_calibration_images": [
+        "007.png",
+        "017.png"
+      ]
+    }
+  ],
+  "independent_near_threshold_seconds": 7.43,
+  "limitations": [
+    "independent nearest-neighbor replay is sampled and does not cover all 5120 calibration or 16064 query scores",
+    "only 2 of 16 threshold-near cases independently recalculated",
+    "LOO and physical-source provenance not requalified",
+    "results are conditional on historical normal-only files and fixed banks"
+  ],
+  "gt_reads": 0,
+  "encoder_calls": 0,
+  "gpu_calls": 0,
+  "review_provenance": "independent reviewer result transcribed; raw audit scripts/logs not retained"
+}
