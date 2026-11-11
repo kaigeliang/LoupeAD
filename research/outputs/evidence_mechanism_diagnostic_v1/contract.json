@@ -1,0 +1,17 @@
+{
+ "status":"FROZEN_BEFORE_DIAGNOSTIC", "scope":"four historical exposed development classes; 251 normal and 128 anomalous queries; 20 normal calibration per class; K4 seed0; no new NN/encoder/GPU/training or raw RGB/GT read; existing sealed labels and patch metrics allowed",
+ "A": {
+  "estimand":"within-image L9 minus L12 patch AP on all 128 previously exposed anomalous images, area-projected GT, valid if positive and negative retained patches; this is within-image rank discrimination, not evidence preservation causality; B2 layer image decisions use identical native-grid top1% and per-layer normal q95",
+  "controls":"L12, L9; identical test identities, native score aggregation, reference/cal identities and area projection; report all classes, n invalid, L12 FN and TP strata as descriptive only; report L9 added and removed image alarms and normal false alarms by class",
+  "diagnostic_screen":"Among classes with >=3 valid paired anomalies, >=3 classes must have positive median AP difference AND pooled paired mean remains >0 after deleting the single largest positive paired delta. This is an explicit exploratory robustness screen, not a scientific discovery threshold or estimate of generalization; absent qualifying samples yields INCONCLUSIVE. Report all signed effects and abnormal/normal alarm tradeoffs regardless.",
+  "limits":"This restricted screen uses already scored maps. It does not isolate B3 fusion/readout/ECDF confounds or establish independent anomaly evidence. No full-resolution rerender or new GT."
+ },
+ "B":{
+  "estimand":"normal test within-class 2x2 cross score-threshold decisions for W_map_top1 to CropFusion_K and LoFusion_K to CropFusion_K, same full-map top1 readout; 251 normal images, 20 cal per class, linear q95 independently per arm",
+  "cells":"d00=S0>T0, d10=S1>T0, d01=S0>T1, d11=S1>T1; diagnostic arithmetic cross cells only, no causal claim",
+  "diagnostic_screen":"For W to Hi, if >=25% of new joint FP (d00=0,d11=1) have S1<=S0 then pure score-increase explanation insufficient; if >=25% have d10=1 then score increase sufficient at old threshold for some. Report n, uncertainty/absence and every class including zero-denominator. Thresholds on same scale only for these full-map arms; compare Lo to Hi separately. Threshold fractions are heuristics not causal effect sizes."
+ },
+ "stops":["invalid seal hash or cross-record identity","q95 calibration mismatch >1e-12","duplicate or missing query","nonfinite score/metric","unreadable immutable input","disk below 1GiB"],
+ "resources":{"CPU_threads":1,"wall_seconds_max":300,"ram_gib_max":2,"output_mib_max":50,"gpu":0,"encoder":0,"new_NN":0,"raw_GT_decodes":0},
+ "report":"No held-out physical-source or future anomaly-risk inference; anomaly subset path-first, all historical labels exposed. No hypothesis tuning from observed metrics or train/test role reuse."
+}
