@@ -1,0 +1,18 @@
+{
+  "status": "FROZEN_BEFORE_M5_RESULT",
+  "authorization": "User requested M5 strong-baseline and incremental-information comparison on current plan",
+  "scope": "L12 only; 251 previously exposed normal queries in four classes; 32 fixed repeated banks per query; existing M1-M4 records only",
+  "targets": {"mean_abs_score_delta":"M1 mean over banks of absolute replacement score minus base score", "joint_flip_rate":"M2 fraction of banks where joint score and threshold decision differs from base"},
+  "features": {"simple":["base_score","absolute_margin"],"strong":["base_score","absolute_margin","loo_sd","bootstrap_sd_l12"],"strong_plus_replacement":["base_score","absolute_margin","loo_sd","bootstrap_sd_l12","replacement_sd","replacement_mad"],"univariate_descriptive_only":["rank_range","threshold_shift_abs_mean","score_flip_rate","threshold_flip_rate"]},
+  "controls": ["training-fold mean", "fixed-seed random training-label draw per held-out query"],
+  "evaluation": "LOQO separately per class and target; ridge alpha=1 on training-fold standardized predictors, unpenalized intercept; constants become zero; no selection; no fitting on held-out query; no feature clipping. All rows and all banks for the held-out query stay together.",
+  "metrics": ["Pearson", "Spearman", "Kendall tau-b as tie-aware ranking agreement", "MAE", "RMSE", "MAE relative reduction against simple and strong"],
+  "descriptive_single_variables": "Pearson, Spearman, Kendall tau-b per target and feature; constants reported null",
+  "rank_range_boundary": "precomputed across all queries within bank, so transductive; univariate descriptive only, excluded from LOQO features",
+  "coupling": "replacement SD/MAD use same bank scores as both targets; retrospective same-source association, not an independent prospective predictor; target/four-cell features excluded from main LOQO",
+  "threshold_shift": "same 32 bank thresholds for every query in a class; class-level shift is constant and cannot explain within-class differences",
+  "random_seed": 20261111,
+  "budget": {"cpu_only":true,"max_wall_seconds":300,"max_output_mib":100,"minimum_free_gib":1,"gpu":0,"new_nn":0,"encoder":0,"ground_truth_reads":0},
+  "stops": ["missing or mismatched SHA/key/schema", "unexpected duplicate query", "nonfinite input", "insufficient disk", "output directory already has results"],
+  "interpretation": "MVTec capsule n=23 and carpet n=28 descriptive only; no model superiority or future anomaly-risk claims. LOQO does not establish generalization to unseen reference sources, independent query populations, or abnormal cases."
+}
