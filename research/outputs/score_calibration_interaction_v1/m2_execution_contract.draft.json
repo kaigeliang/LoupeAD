@@ -1,0 +1,40 @@
+{
+  "status": "DRAFT_PREPARATION_ONLY_NOT_EXECUTABLE",
+  "execution_permitted": false,
+  "scope": "normal-only file-level fixed-K4 calibration interaction; no physical-source claim",
+  "input_roles": "80 historical normal calibration images (20/class), 251 already-scored historical normal query images, 4 base + 8 replacement reference files per class; 8 rotations grouped by file; identity and hash from source_feasibility_audit_v1",
+  "layers": [
+    12,
+    9
+  ],
+  "baseline": "same feature SHA, query keep, grid, frozen detector, native top1% readout, original seed0 q95; no test/GT driven selection",
+  "qualification": "one predetermined calibration image/class, L12 and L9, verify seed0 baseline against B2 and two 4-file replacement banks/class/layer with full-bank exact search, preserve score/map SHA and record elapsed/peak; failure STOP; 0 automatic retries",
+  "qualification_additional_full_bank_searches": 24,
+  "full_source_distance_searches": 1920,
+  "full_source_distances": "80 calibration x 12 reference files x 2 layers, each file includes 8 views; if the four qualification results are not persisted and reused, this total deliberately permits recomputing them",
+  "total_worst_case_searches_including_qualification": 2040,
+  "replacement_calibration_scores": 5120,
+  "base_calibration_scores": 160,
+  "replacement_thresholds": 256,
+  "preexisting_normal_query_layer_bank_pairs": 16064,
+  "proposed_cpu_threads_max": 6,
+  "proposed_total_wall_seconds_max": 7200,
+  "proposed_ram_gib_max": 16,
+  "proposed_output_gib_max": 2,
+  "encoder_calls_max": 0,
+  "gpu_calls_max": 0,
+  "anomaly_gt_reads_max": 0,
+  "stops": [
+    "separate execution authorization and finalized code/source/input SHA binding not obtained",
+    "no 2 GiB output headroom with additional operating margin",
+    "physical source identity or independent confirmation is asserted",
+    "80 calibration and 251 query identity overlap or a heldout role mismatch",
+    "any input hash/grid/shape/keep mismatch",
+    "qualification direct K4 map/score mismatch above 2e-5 or changed decision",
+    "wall/RAM/output ceiling",
+    "unknown interruption state; no automatic retry"
+  ],
+  "evaluation": "seal all bank-specific normal calibration scores and thresholds before joining sealed historical normal query scores; report S0/T0,S1/T0,S0/T1,S1/T1; cross-score threshold cells are descriptive only and cannot be added into causal contributions",
+  "budget_note": "proposed limits; disk and throughput not qualified; full implementation, pilot parity and independent review not yet done",
+  "qualification_source_searches": 96
+}

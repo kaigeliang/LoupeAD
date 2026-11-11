@@ -1,0 +1,45 @@
+{
+  "status": "INDEPENDENT_M1_AND_M3_NUMERICAL_REVIEW_PASS",
+  "m1_audit_sha256": "fc42b09b99bfeb4dd699eb3052c8d1802fe9f581cd2859e307b5de6f8223ba48",
+  "m3_file_bootstrap_sha256": "950c24196ef9a37b43814acb09fa0fa2a9ec9cb9d9b006c9fa03d7fd60989978",
+  "m3_bootstrap_summary_sha256": "8f14edab4be840b3f2fbf94624d12af13cf8936fb9822f58b466ed7ce9e39cc9",
+  "m1_checks": {
+    "query_layer_records": 502,
+    "replacement_score_pairs": 16064,
+    "class_layer_groups": 8,
+    "bank_rank_correlations": 256,
+    "numerical_checks": 9684,
+    "maximum_error": 0.0
+  },
+  "m3_checks": {
+    "normal_queries": 251,
+    "source_subsets_scores": 3765,
+    "weighted_draws_per_query": 256,
+    "subset_score_max_error": 0.0,
+    "bootstrap_mean_sd_max_error": 8.33e-17,
+    "l12_producer_loo_sd_max_error": 0.0
+  },
+  "limits": [
+    "M1 and M3 use existing sealed normal records, not new NN",
+    "LOO-SD was independently recomputed for L12 from RIA; L9 LOO-SD remains producer-reported",
+    "bootstrap on four image files can have fewer than four unique files and does not establish physical-source independence",
+    "prior data already exposed, not independent confirmation"
+  ],
+  "review_provenance": "independent agent executed read-only checks; report transcribed; temporary verification scripts and logs not retained",
+  "gt_reads": 0,
+  "nn_calls": 0,
+  "encoder_calls": 0,
+  "gpu_calls": 0,
+  "m2_asset_preflight": {
+    "status": "PASS_INDEPENDENT_READONLY",
+    "asset_preflight_sha256": "9164dc6725b57adc858a4e55b86fa493b95454befd7814234d9d080349f209be",
+    "feature_files_hash_and_tensor_verified": 464,
+    "base_reference_views": 128,
+    "replacement_reference_views": 256,
+    "calibration_features": 80,
+    "calibration_keep_RIA_B2_exact": 80,
+    "calibration_saved_B2_native_score_exact": 80,
+    "no_new_nn_or_encoder": true,
+    "scope_limit": "asset inspection only; replacement-bank calibration score numerical parity and execution not run"
+  }
+}

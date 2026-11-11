@@ -1,0 +1,41 @@
+{
+  "status": "L12_EXACT_EMPIRICAL_FILE_BOOTSTRAP_DESCRIPTIVE",
+  "source_sha256": "950c24196ef9a37b43814acb09fa0fa2a9ec9cb9d9b006c9fa03d7fd60989978",
+  "n_query": 251,
+  "n_draws_per_query": 256,
+  "results": [
+    {
+      "class_name": "candle",
+      "queries": 100,
+      "bootstrap_sd_median": 0.009968313296508022,
+      "bootstrap_sd_mean": 0.010746650248135994,
+      "spearman_bootstrap_sd_vs_replacement_mean_abs_delta": 0.31416741674167414,
+      "spearman_bootstrap_sd_vs_replacement_score_sd": 0.4057365736573657
+    },
+    {
+      "class_name": "pcb1",
+      "queries": 100,
+      "bootstrap_sd_median": 0.010237028728328126,
+      "bootstrap_sd_mean": 0.0110228065752472,
+      "spearman_bootstrap_sd_vs_replacement_mean_abs_delta": 0.4592499249924992,
+      "spearman_bootstrap_sd_vs_replacement_score_sd": 0.6107170717071707
+    },
+    {
+      "class_name": "capsule",
+      "queries": 23,
+      "bootstrap_sd_median": 0.02236683313715164,
+      "bootstrap_sd_mean": 0.03898178166670519,
+      "spearman_bootstrap_sd_vs_replacement_mean_abs_delta": 0.8715415019762847,
+      "spearman_bootstrap_sd_vs_replacement_score_sd": 0.8972332015810277
+    },
+    {
+      "class_name": "carpet",
+      "queries": 28,
+      "bootstrap_sd_median": 0.004254253877548905,
+      "bootstrap_sd_mean": 0.005179258310912629,
+      "spearman_bootstrap_sd_vs_replacement_mean_abs_delta": 0.7657361795292829,
+      "spearman_bootstrap_sd_vs_replacement_score_sd": 0.7400109469074986
+    }
+  ],
+  "limitation": "bootstrap resamples four original reference file identities, K unique may be less than4; target is same-query observed replacement, not independent heldout risk; no predictive/generalization claim; L9 source-distance cache unavailable"
+}

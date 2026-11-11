@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：Score Perturbation × Calibration Interaction（M1完成 / M2 BLOCKED）
+
+按 Notion 第33节完成 M1 251正常query×32文件bank×两层连续分数/排序分析及独立复核；另复用RIA逐来源地图精确穷举L12四文件bootstrap，全量独立复核通过。M2 464缓存/80 cal keep和旧map重放资产独立核验通过，单替换bank校准分数尚无、parity与新1NN NOT RUN；11月11日原runs磁盘仅约83MiB可用，2GiB候选输出预算未通过，/tmp空间未资格化。0新NN/GPU/encoder/GT；物理来源独立仍未知。详见[结果入口](research/outputs/score_calibration_interaction_v1/README.md)。
+
 ## 当前：File-Level Fixed-K4 Replacement（计算完成 / 独立复核通过）
 
 用户同意视觉检查后提出的文件级参考替换开发诊断，物理来源独立未证明；251历史正常query、四类各32个固定K4替换、L12主/L9次、原B2阈值和keep冻结。四类资格及16个直接bank对照误差0；完整CPU诊断251正常query已完成，L12 59/251图至少一个替换报警翻转；原阈值固定、来源物理独立未知，独立复核全部算术及8个抽样全bank通过，0新增encoder/GPU/GT/训练。见[本轮入口](research/outputs/file_level_replacement_v1/README.md)。

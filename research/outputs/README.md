@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [Score Perturbation × Calibration Interaction](score_calibration_interaction_v1/README.md)：M1连续分数/排序和L12文件bootstrap独立复核；M2校准资产通过、替换bank评分未运行，原输出盘空间预检BLOCKED。
+
 - [Fixed-K4 File-Level Replacement](file_level_replacement_v1/README.md)：251历史正常图、32文件替换bank/类，两层诊断及独立复核完成；来源物理独立未知、原阈值固定，未评价异常FN。
 
 - [Source-Level Mechanism Feasibility Phase 0](source_feasibility_audit_v1/README.md)：四类715缓存及379正常图文件SHA匹配；物理来源/近重复与样本精度未资格化，Phase 1 BLOCKED。

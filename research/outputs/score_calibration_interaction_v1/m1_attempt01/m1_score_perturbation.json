@@ -1,0 +1,1592 @@
+{
+  "status": "M1_COMPLETE_NORMAL_ONLY_REQUIRES_REVIEW",
+  "source_seal_sha256": "11e78471c0458b438563509271e74674454ce1ba8f1bad8232eaffdd3d48afbb",
+  "source_records_sha256": "9c8021fa7c26b1170905f8b5369465ee81a90fd8dee086f9eacf5678be940df1",
+  "contract_sha256": "d0b80a61d5f20a4d94c6ca1a5ae2c33f7dd895f3b62190880cdbe15eb9d1138f",
+  "script_sha256": "cdbb3bf2e249c4f2634eb9cf4f12615b52740598aaa6b63a9b3b581fbc4ce816",
+  "scope": "251 previously exposed normal query; 32 file replacement banks per class; L12 primary L9 secondary; no GT or NN; query-bank values descriptive, not independent",
+  "definitions": {
+    "signed_margin": "score-threshold; signed margin change equals score change because threshold is fixed",
+    "abs_margin_delta": "abs(replacement score-threshold)-abs(base score-threshold)",
+    "score_sd": "population ddof=0 over 32 replacement banks",
+    "score_mad": "median absolute deviation from median over 32 replacement banks, no scaling",
+    "rank": "average tie ranks across normal queries within same class and layer; compare same bank across queries; rank range over 32 banks",
+    "correlation": "query-level Spearman with average tie ranks; residual is rank residual correlation after OLS adjustment for baseline score and absolute threshold margin; descriptive, not causal or out-of-sample",
+    "loo": "K3 producer SD, originally not independently recomputed",
+    "m3_unavailable": "ordinary image bootstrap not evaluated in this M1 output; reconstructable for L12 from separately sealed RIA per-source maps; L9 source-distance unavailable; random rejection has no prespecified budget"
+  },
+  "classes": [
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "layer": 12,
+      "delta_stats": {
+        "mean": -0.0010639034076170494,
+        "median": -0.0003314925865693513,
+        "p90": 0.008168431303717878,
+        "p95": 0.011209025166251423,
+        "max": 0.04166921431368045
+      },
+      "absolute_delta_stats": {
+        "mean": 0.006195288932120259,
+        "median": 0.00425468385219574,
+        "p90": 0.014238133755597187,
+        "p95": 0.01852425160733132,
+        "max": 0.04512590169906616
+      },
+      "absolute_margin_delta_stats": {
+        "mean": -0.0004138127875260311,
+        "median": -0.00019593130458483987,
+        "p90": 0.008045069466937664,
+        "p95": 0.011618284068324339,
+        "max": 0.04166921431368045
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9175997599759975
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.943102310231023
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9733693369336932
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9527752775277527
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9596759675967595
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9564716471647164
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9554755475547554
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9652445244524451
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9189438943894388
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.921080108010801
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9650525052505249
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9504710471047103
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9408460846084608
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.965088508850885
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9554635463546354
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9665646564656464
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9225202520252024
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.9337893789378936
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.969240924092409
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9592559255925591
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9395739573957393
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9654245424542452
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9497509750975096
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9640324032403239
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9280288028802879
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.9230003000300029
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9620162016201619
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9285328532853285
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9245364536453644
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9608640864086406
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9403180318031803
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9638283828382838
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.5256645664566456,
+        "absolute_threshold_margin": -0.3225202520252025,
+        "loo_sd_producer": 0.4316831683168316,
+        "observed_replacement_sd": 0.9157155715571555,
+        "observed_replacement_mad": 0.8335673567356735,
+        "loo_sd_residual_rank_control_score_and_margin": 0.4595739673392282
+      }
+    },
+    {
+      "dataset": "visa",
+      "class_name": "candle",
+      "layer": 9,
+      "delta_stats": {
+        "mean": -0.00016050124710256453,
+        "median": -1.2595545161857291e-05,
+        "p90": 0.008566662398251608,
+        "p95": 0.011256676234982228,
+        "max": 0.025583191351457063
+      },
+      "absolute_delta_stats": {
+        "mean": 0.005379248144613071,
+        "median": 0.00411162457682869,
+        "p90": 0.01169320805506272,
+        "p95": 0.014757553284818467,
+        "max": 0.03628915819254788
+      },
+      "absolute_margin_delta_stats": {
+        "mean": 0.0003673262356526477,
+        "median": 0.00031690841371362355,
+        "p90": 0.008309863914142948,
+        "p95": 0.011448662118478229,
+        "max": 0.03628915819254788
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9321692169216921
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.9434263426342633
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9587758775877586
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9024662466246623
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.938085808580858
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9174557455745574
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9425382538253825
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0023.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9653765376537653
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9335493549354935
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.9152115211521151
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9512271227122711
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9013981398139813
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9314731473147314
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9112751275127512
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9157035703570356
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0025.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9442544254425441
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9280528052805279
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.9189678967896788
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9274407440744074
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.8945454545454545
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9015781578157815
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.8922532253225322
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9257485748574855
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0028.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9447104710471046
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9318091809180918
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0031.JPG",
+          "spearman": 0.9300930093009301
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0032.JPG",
+          "spearman": 0.937101710171017
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0033.JPG",
+          "spearman": 0.8902490249024901
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9260126012601259
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9192919291929192
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0036.JPG",
+          "spearman": 0.939045904590459
+        },
+        {
+          "drop": "candle/Data/Images/Normal/0029.JPG",
+          "add": "candle/Data/Images/Normal/0037.JPG",
+          "spearman": 0.954995499549955
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.40477647764776475,
+        "absolute_threshold_margin": -0.3753255325532553,
+        "loo_sd_producer": 0.418073807380738,
+        "observed_replacement_sd": 0.8896969696969695,
+        "observed_replacement_mad": 0.787158715871587,
+        "loo_sd_residual_rank_control_score_and_margin": 0.4141331651590925
+      }
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "layer": 12,
+      "delta_stats": {
+        "mean": -0.002306450436321589,
+        "median": -0.001816702576783992,
+        "p90": 0.007023570170769317,
+        "p95": 0.010271668778016003,
+        "max": 0.038116771441239566
+      },
+      "absolute_delta_stats": {
+        "mean": 0.006389510545593042,
+        "median": 0.004428038230309121,
+        "p90": 0.013648372200819166,
+        "p95": 0.018364563011206113,
+        "max": 0.0676045028062967
+      },
+      "absolute_margin_delta_stats": {
+        "mean": 0.0006379585433751354,
+        "median": 0.0008260470170241077,
+        "p90": 0.009620422124862672,
+        "p95": 0.013344129003011235,
+        "max": 0.042134126791587276
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.8775757575757575
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.7849624962496249
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.903270327032703
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9481188118811881
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9139393939393939
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.8914011401140113
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.8973417341734172
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9163276327632762
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9359615961596157
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.8595019501950194
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9312331233123312
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9397899789978997
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9543354335433543
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9470147014701469
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9378097809780978
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9238163816381637
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9132553255325532
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.8387278727872786
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9184638463846384
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9353735373537353
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9493429342934292
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.928004800480048
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9331413141314131
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9129552955295528
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9367536753675367
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.8528412841284126
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9403180318031803
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9601200120012
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9557155715571557
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9600960096009601
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9455985598559855
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9326372637263725
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.5367776777677767,
+        "absolute_threshold_margin": -0.1743174317431743,
+        "loo_sd_producer": 0.4755475547554755,
+        "observed_replacement_sd": 0.871131113111311,
+        "observed_replacement_mad": 0.7598319831983198,
+        "loo_sd_residual_rank_control_score_and_margin": 0.46188425525967525
+      }
+    },
+    {
+      "dataset": "visa",
+      "class_name": "pcb1",
+      "layer": 9,
+      "delta_stats": {
+        "mean": -0.0037200290057808148,
+        "median": -0.0035615001733486362,
+        "p90": 0.005297897412226748,
+        "p95": 0.008493489256271957,
+        "max": 0.025944608908433198
+      },
+      "absolute_delta_stats": {
+        "mean": 0.0065782400872558345,
+        "median": 0.005309288318340585,
+        "p90": 0.01377266943454742,
+        "p95": 0.016841771740179774,
+        "max": 0.05401964141772342
+      },
+      "absolute_margin_delta_stats": {
+        "mean": 0.00187765050500345,
+        "median": 0.0018116510831392846,
+        "p90": 0.01094121657885038,
+        "p95": 0.01409443834653269,
+        "max": 0.030110295002277077
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9323972397239723
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.8843084308430842
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.959075907590759
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9583798379837983
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9259645964596459
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9056345634563456
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9248844884488446
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0023.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9499789978997899
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.928136813681368
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.889024902490249
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9498229822982298
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9506390639063905
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9481188118811881
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9323852385238524
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9403540354035402
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0025.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9420102010201018
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9253885388538853
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.8707830783078307
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9397659765976596
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9315811581158115
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9482388238823881
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9184998499849985
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9413261326132614
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0028.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9285928592859284
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0030.JPG",
+          "spearman": 0.9548514851485147
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0031.JPG",
+          "spearman": 0.8629462946294629
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0032.JPG",
+          "spearman": 0.9475067506750673
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0033.JPG",
+          "spearman": 0.9489228922892288
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0034.JPG",
+          "spearman": 0.9482388238823881
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0035.JPG",
+          "spearman": 0.9395499549954994
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0036.JPG",
+          "spearman": 0.9440864086408639
+        },
+        {
+          "drop": "pcb1/Data/Images/Normal/0029.JPG",
+          "add": "pcb1/Data/Images/Normal/0037.JPG",
+          "spearman": 0.9500390039003899
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.3837263726372637,
+        "absolute_threshold_margin": -0.1897269726972697,
+        "loo_sd_producer": 0.1412061206120612,
+        "observed_replacement_sd": 0.6608220822082208,
+        "observed_replacement_mad": 0.5283048304830482,
+        "loo_sd_residual_rank_control_score_and_margin": 0.17387886620100726
+      }
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "layer": 12,
+      "delta_stats": {
+        "mean": 0.007770024717825909,
+        "median": -0.0006412833929062001,
+        "p90": 0.03626216202974321,
+        "p95": 0.12469164058566096,
+        "max": 0.24048211872577668
+      },
+      "absolute_delta_stats": {
+        "mean": 0.021981547861967397,
+        "median": 0.006543964147567749,
+        "p90": 0.06841304302215576,
+        "p95": 0.12469164058566096,
+        "max": 0.24048211872577668
+      },
+      "absolute_margin_delta_stats": {
+        "mean": 0.008622208033566888,
+        "median": 0.0015925487875937672,
+        "p90": 0.037980832159519196,
+        "p95": 0.07658124387264252,
+        "max": 0.13463998258113846
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.47332015810276684
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.5217391304347826
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.5
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.567193675889328
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.5138339920948617
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.40019762845849804
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.8606719367588934
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.516798418972332
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.908102766798419
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.9762845849802372
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.882411067193676
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.9110671936758895
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.9357707509881423
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.7539525691699605
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.8774703557312253
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.9654150197628459
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.8913043478260869
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.974308300395257
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.8488142292490118
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.9179841897233202
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.9239130434782609
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.7519762845849803
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.8715415019762847
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.9782608695652174
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.9229249011857708
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.9426877470355731
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.8092885375494071
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.8073122529644269
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.8626482213438734
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.6541501976284586
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.75
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.9209486166007905
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.2628458498023716,
+        "absolute_threshold_margin": -0.06620553359683795,
+        "loo_sd_producer": 0.9308300395256918,
+        "observed_replacement_sd": 0.9733201581027668,
+        "observed_replacement_mad": 0.5800395256916997,
+        "loo_sd_residual_rank_control_score_and_margin": 0.9345952211103264
+      }
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "capsule",
+      "layer": 9,
+      "delta_stats": {
+        "mean": 0.005888019526458307,
+        "median": -0.0006198540329933125,
+        "p90": 0.02322086542844773,
+        "p95": 0.08414929136633872,
+        "max": 0.12542662620544434
+      },
+      "absolute_delta_stats": {
+        "mean": 0.013924876956836037,
+        "median": 0.0048463031649589455,
+        "p90": 0.03935856074094772,
+        "p95": 0.08414929136633872,
+        "max": 0.12542662620544434
+      },
+      "absolute_margin_delta_stats": {
+        "mean": 0.003364413140098685,
+        "median": 0.0011039465665817205,
+        "p90": 0.017116895318031317,
+        "p95": 0.040545736476779,
+        "max": 0.05969697326421741
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.4891304347826087
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.5642292490118578
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.4782608695652174
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.6294466403162056
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.58300395256917
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.6284584980237155
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.7519762845849803
+        },
+        {
+          "drop": "capsule/train/good/020.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.5948616600790514
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.8735177865612648
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.9347826086956521
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.8369565217391305
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.9594861660079053
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.9436758893280633
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.9436758893280633
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.8349802371541503
+        },
+        {
+          "drop": "capsule/train/good/021.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.9456521739130436
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.8468379446640316
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.9367588932806324
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.8478260869565217
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.9723320158102767
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.9357707509881423
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.9397233201581027
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.824110671936759
+        },
+        {
+          "drop": "capsule/train/good/022.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.9377470355731227
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/024.png",
+          "spearman": 0.8359683794466403
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/025.png",
+          "spearman": 0.8962450592885376
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/026.png",
+          "spearman": 0.8300395256916996
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/027.png",
+          "spearman": 0.884387351778656
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/028.png",
+          "spearman": 0.8478260869565217
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/029.png",
+          "spearman": 0.8932806324110673
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/030.png",
+          "spearman": 0.6996047430830039
+        },
+        {
+          "drop": "capsule/train/good/023.png",
+          "add": "capsule/train/good/031.png",
+          "spearman": 0.8527667984189724
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.23221343873517786,
+        "absolute_threshold_margin": -0.19762845849802374,
+        "loo_sd_producer": 0.9377470355731227,
+        "observed_replacement_sd": 0.9871541501976285,
+        "observed_replacement_mad": 0.2341897233201581,
+        "loo_sd_residual_rank_control_score_and_margin": 0.9390784557225047
+      }
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "layer": 12,
+      "delta_stats": {
+        "mean": 0.00043753061243998116,
+        "median": 0.00043392181396484375,
+        "p90": 0.004670707881450652,
+        "p95": 0.0062311075627803775,
+        "max": 0.025153121352195745
+      },
+      "absolute_delta_stats": {
+        "mean": 0.0029513893482674444,
+        "median": 0.001837292313575753,
+        "p90": 0.0062907859683036735,
+        "p95": 0.009353344887495042,
+        "max": 0.025153121352195745
+      },
+      "absolute_margin_delta_stats": {
+        "mean": -0.00015827357170305128,
+        "median": -0.0003284505009651384,
+        "p90": 0.0041206717491149986,
+        "p95": 0.006099545210599886,
+        "max": 0.025153121352195745
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.9611384783798578
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.9600437876299945
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.990695128626163
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.918992884510126
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.9496442255062943
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.9594964422550629
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.9529282977558841
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.9578544061302682
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.9578544061302682
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.9748221127531472
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.9879584017515052
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.9299397920087575
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.9567597153804049
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.9518336070060207
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.9715380405035577
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.9430760810071154
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.9512862616310892
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.9293924466338259
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.9540229885057472
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.8899835796387521
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.918992884510126
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.9403393541324575
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.9184455391351943
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.918992884510126
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.916256157635468
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.9217296113847838
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.9627805145046523
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.8675424192665572
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.9211822660098522
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.9222769567597153
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.9080459770114943
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.9381499726327313
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.6392993979200876,
+        "absolute_threshold_margin": 0.3420908593322386,
+        "loo_sd_producer": 0.6157635467980295,
+        "observed_replacement_sd": 0.9282977558839628,
+        "observed_replacement_mad": 0.7673782156540777,
+        "loo_sd_residual_rank_control_score_and_margin": 0.3210217735012004
+      }
+    },
+    {
+      "dataset": "mvtec_ad",
+      "class_name": "carpet",
+      "layer": 9,
+      "delta_stats": {
+        "mean": 0.0002449024269091231,
+        "median": 1.641809940338551e-05,
+        "p90": 0.004401072859764099,
+        "p95": 0.006025806069374071,
+        "max": 0.01528449952602387
+      },
+      "absolute_delta_stats": {
+        "mean": 0.0026231909769454174,
+        "median": 0.0020334511995315427,
+        "p90": 0.005465485155582421,
+        "p95": 0.007117061316966999,
+        "max": 0.01528449952602387
+      },
+      "absolute_margin_delta_stats": {
+        "mean": 0.00027346469594963956,
+        "median": 0.0002335518598556574,
+        "p90": 0.0040085643529891996,
+        "p95": 0.0055185273289680425,
+        "max": 0.01528449952602387
+      },
+      "bank_rank_correlations": [
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.9129720853858784
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.8877941981390256
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.8746579091406678
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.8894362342638205
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.920087575259989
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.8949096880131362
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.849480021893815
+        },
+        {
+          "drop": "carpet/train/good/020.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.8024083196496988
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.9540229885057472
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.9551176792556102
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.9293924466338259
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.9573070607553366
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.9633278598795839
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.9337712096332785
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.9578544061302682
+        },
+        {
+          "drop": "carpet/train/good/021.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.9129720853858784
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.9813902572523261
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.9545703338806788
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.9677066228790366
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.9655172413793103
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.9480021893814996
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.9786535303776682
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.9496442255062943
+        },
+        {
+          "drop": "carpet/train/good/022.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.9376026272577997
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/024.png",
+          "spearman": 0.9392446633825944
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/025.png",
+          "spearman": 0.950191570881226
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/026.png",
+          "spearman": 0.9485495347564312
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/027.png",
+          "spearman": 0.9490968801313627
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/028.png",
+          "spearman": 0.9354132457580733
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/029.png",
+          "spearman": 0.9310344827586207
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/030.png",
+          "spearman": 0.9436234263820471
+        },
+        {
+          "drop": "carpet/train/good/023.png",
+          "add": "carpet/train/good/031.png",
+          "spearman": 0.896551724137931
+        }
+      ],
+      "m3_spearman": {
+        "baseline_score": 0.47947454844006565,
+        "absolute_threshold_margin": -0.05747126436781609,
+        "loo_sd_producer": 0.7033388067870826,
+        "observed_replacement_sd": 0.9370552818828681,
+        "observed_replacement_mad": 0.840175150519978,
+        "loo_sd_residual_rank_control_score_and_margin": 0.6445861654063317
+      }
+    }
+  ],
+  "files": {
+    "m1_query_metrics.csv": "6b49f707d1e567a5846075643f73228104269dd8d1afa5d8c126a279c73d7e6d",
+    "m1_class_summary.csv": "e2532396bd8fb5e94fcb89bbdb65636cf731d97339e18b48c05716d7fba9cd40"
+  }
+}
