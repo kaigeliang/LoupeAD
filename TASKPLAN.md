@@ -1,6 +1,10 @@
 # 当前状态与待办
 
-## 当前：M2 固定 K4 校准交互（全量完成，独立复核通过）
+## 当前：M4 机制判别审计（完成，独立复核通过）
+
+按 Notion 第36节只读核验并分析251历史正常query、两层和32个固定替换bank；哈希、query/bank/阈值全对齐，按query计算波动、LOO/bootstrap关联及四格报警重叠。类别关联和工作点方向不同，未证明独立增量或异常风险；M5未运行，物理来源独立仍未知。0新NN/encoder/GPU/GT。见[本轮入口](research/outputs/score_calibration_interaction_v1/README.md)。
+
+## 历史：M2 固定 K4 校准交互（全量完成，独立复核通过）
 
 用户明确要求先完成执行器和小样本parity，通过后运行完整正常校准分析；继续限定四类正常cal/query、文件级参考、L12主/L9次、0新encoder/GPU/异常GT，先封存所有bank校准分数/阈值再读取已封存正常query分数。最新原runs盘约7.4GiB可用，采用启动≥3GiB、运行中≥0.5GiB、总输出≤2GiB、CPU6线程、16GiB RAM和总7200秒；四类真实资格16个替换direct及baseline地图误差0，独立回执复核通过，80正常cal/256替换阈值先封存，251历史正常query的16,064两层四格及独立算术/抽样全bank复核通过。合同及结果入口[Score Calibration Interaction](research/outputs/score_calibration_interaction_v1/README.md)。
 

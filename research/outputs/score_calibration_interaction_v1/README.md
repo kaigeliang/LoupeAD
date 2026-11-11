@@ -2,6 +2,21 @@
 
 状态：**M1/M3完成、M2四类资格与完整正常校准交互完成 / 独立结果复核通过**。用户要求按 Notion 第33节开始下一步；本轮只复用已曝光正常数据与既有封存图，不读异常GT、不做新1NN/encoder/GPU/训练，不改第32节固定阈值。原物理来源资格仍 BLOCKED，同一 query 跨32个 bank 是重复测量。
 
+## M4：Mechanism Discrimination Audit
+
+只读复用封存 M1/M2/M3，先校验哈希链、502 条 query-layer、16,064 个 bank 的身份、分数、阈值及四格报警；未调用新 NN、encoder、GPU 或异常 GT。每个图像的 32 bank 是重复测量，按类和层描述。L12 replacement SD 与 raw score / absolute margin / LOO SD / bootstrap SD 的 Spearman：candle 0.509 / -0.314 / 0.557 / 0.406；pcb1 0.486 / -0.130 / 0.612 / 0.611；capsule 0.224 / -0.088 / 0.967 / 0.897；carpet 0.750 / 0.233 / 0.652 / 0.740。它们是同源同图描述，不能证明独立增量或预测能力；L9 bootstrap 未评价，L9 LOO 仅生产者回执。
+
+| 类别 / L12 | query数 | score-only 翻转 | threshold-only 翻转 | joint 翻转 | joint − score，query bootstrap 95% CI |
+|---|---:|---:|---:|---:|---:|
+| candle | 100 | 5.03% | 5.50% | 6.84% | [0.09, 3.53]百分点 |
+| pcb1 | 100 | 4.84% | 3.84% | 6.09% | [0.09, 2.47]百分点 |
+| capsule | 23 | 15.22% | 9.38% | 12.64% | [-7.07, 1.91]百分点 |
+| carpet | 28 | 2.68% | 1.23% | 3.35% | [-0.89, 2.23]百分点 |
+
+bootstrap 按 query 重采样、固定 bank 与校准集，未覆盖物理来源或校准不确定性；capsule 极低精度。四格的交叉格是诊断反事实，score/threshold 同时变化时有单因素翻转被抵消，也有两者单独均不翻转但联合翻转；连续 margin 交互恒等为零，不能作因果归因。当前只能观测文件级正常分数波动和工作点翻转；未来异常错误风险未观测。类别差异和同源关联尚不足以断言简单基线已解释全部变化，也不足以宣称独立信息；M5 尚未运行，物理 source 独立性 UNKNOWN。
+
+[逐图特征](m4_attempt01/m4_query_level_features.csv) · [逐类汇总](m4_attempt01/m4_class_mechanism_summary.csv) · [四格重叠](m4_attempt01/m4_factor_overlap.json) · [敏感性与封存核验](m4_attempt01/m4_sensitivity_audit.json) · [独立复核](m4_attempt01/m4_independent_review.json)。
+
 ## M1：连续分数和排序
 
 绑定 [第32节运行封存](../file_level_replacement_v1/attempt02/execution_seal.json) 与 records SHA，按251张正常query×两层×32个文件级K4替换，共16,064配对。替换bank在同类同层的query间完全一致；native top1%、keep和seed0 q95不变。分位数是整个有限query×bank矩阵的**描述分位数**，不是将配对当独立样本所估计的置信区间。

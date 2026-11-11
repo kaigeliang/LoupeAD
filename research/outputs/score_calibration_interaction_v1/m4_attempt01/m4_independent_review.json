@@ -1,0 +1,30 @@
+{
+  "status": "INDEPENDENT_M4_READONLY_NUMERICAL_REVIEW_PASS",
+  "review_method": "independent agent recomputed from sealed M1 M2 M3 inputs; independent Spearman via rankdata plus Pearson",
+  "checks": {
+    "input_hashes_verified": 26,
+    "query_layer_records": 502,
+    "bank_cells_identity_and_four_decisions": 16064,
+    "numeric_checks": 14714,
+    "class_layer_overlap_groups": 8,
+    "paired_query_bootstrap_replicates_per_group": 2000,
+    "result": "PASS"
+  },
+  "reviewed_files_sha256": {
+    "m4_class_mechanism_summary.csv": "6b1fe4baee1a9f66f3bd43ec67c4e2e7c7618a17d486cc9a26ac4e490a731663",
+    "m4_factor_overlap.json": "d4e327bc1185a5e93549bdc3a17e9c76fb6db03fcdd604323b8d269436bc184c",
+    "m4_query_level_features.csv": "0b7ba17ccc11a0584a27585a353e7ea3bf61a5f694547caad68e4f8199eecb09",
+    "m4_sensitivity_audit.json": "dfd8940eb68ceb7f6ed2faf243161f95a2aadc3e5740be72591af95e33cc0dd5"
+  },
+  "limitations": [
+    "No new nearest-neighbor search independently rerun",
+    "No GPU encoder or GT",
+    "L9 LOO producer only; L9 bootstrap unavailable",
+    "Normal historically exposed queries; banks are repeated measurements; physical source independence unknown",
+    "Cross cells descriptive not causal"
+  ],
+  "nn_calls": 0,
+  "gpu_calls": 0,
+  "encoder_calls": 0,
+  "gt_reads": 0
+}
