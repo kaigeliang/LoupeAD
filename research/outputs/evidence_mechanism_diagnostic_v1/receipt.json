@@ -1,0 +1,197 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_REQUIRES_REVIEW",
+  "contract_sha256": "8e40f07a9615b5842d69a5b2c116793782512d33ad591af7f86cc612dca0eac6",
+  "script_sha256": "b126d3c5cd8aacdadc5bf61421a6adf023ec9249b8ae81923cedcdd50b1b9418",
+  "input_seal_sha256": {
+    "cross_layer_evidence_audit_v1/b1_attempt01/prediction_seal.json": "50dd15011fab4102eebdb73a3c7bfc059811452ceeb48b641170875f23c434b6",
+    "cross_layer_evidence_audit_v1/b1_attempt01/b1_evaluation_seal.json": "3d84ad6077e9ff6536eb0d51b92c2d91d1d871296ed9e4ba02df37251e019fe7",
+    "cross_layer_evidence_audit_v1/b2_attempt01/calibration_seal.json": "28829155d003e44aca8426b926154daf3759fc0088b5cbf4f52f871ffcf30fe0",
+    "cross_layer_evidence_audit_v1/b2_attempt01/prediction_seal.json": "819ca0ccfcff7ad3a2c3501a1e1295310af3989305ee0c2113d2b30df47627c4",
+    "cross_layer_evidence_audit_v1/b2_attempt01/b2_evaluation_seal.json": "8b3cf6a9eae6f9de69c7956f2ed8372afb68c704117cf8ea44ec035b790b5204",
+    "crop_fusion_pilot_v1/evidence/score_seal.json": "73846fcf715dfd64e39c168260a5153e66275b8cc09ce4b79cffab34669829f0",
+    "crop_fusion_pilot_v1/evidence/evaluation_seal.json": "489e5b253df3d4658495c2d928e7a6f0f3edf8c8f5049a060e0d5fef9a6bcdd5"
+  },
+  "remote_map_hash_preflight": "379 B1 test and 80 B2 calibration NPZ verified against existing manifests, remote only",
+  "A": {
+    "by_class": {
+      "mvtec_ad/capsule": {
+        "normal_n": 23,
+        "anomaly_n": 32,
+        "valid_ap_pairs": 32,
+        "invalid_ap_pairs": 0,
+        "ap_delta_mean": 0.05454913101580675,
+        "ap_delta_median": 0.040706352601752954,
+        "ap_delta_positive": 21,
+        "l12_fp": 5,
+        "l9_fp": 2,
+        "l12_fn": 4,
+        "l9_fn": 4,
+        "fn_saved": 1,
+        "tp_lost": 1
+      },
+      "mvtec_ad/carpet": {
+        "normal_n": 28,
+        "anomaly_n": 32,
+        "valid_ap_pairs": 32,
+        "invalid_ap_pairs": 0,
+        "ap_delta_mean": -0.014221546679497744,
+        "ap_delta_median": -0.014106328914992528,
+        "ap_delta_positive": 14,
+        "l12_fp": 9,
+        "l9_fp": 7,
+        "l12_fn": 0,
+        "l9_fn": 0,
+        "fn_saved": 0,
+        "tp_lost": 0
+      },
+      "visa/candle": {
+        "normal_n": 100,
+        "anomaly_n": 32,
+        "valid_ap_pairs": 32,
+        "invalid_ap_pairs": 0,
+        "ap_delta_mean": -0.04648063534095907,
+        "ap_delta_median": -0.04911709666119546,
+        "ap_delta_positive": 10,
+        "l12_fp": 16,
+        "l9_fp": 12,
+        "l12_fn": 6,
+        "l9_fn": 5,
+        "fn_saved": 3,
+        "tp_lost": 2
+      },
+      "visa/pcb1": {
+        "normal_n": 100,
+        "anomaly_n": 32,
+        "valid_ap_pairs": 32,
+        "invalid_ap_pairs": 0,
+        "ap_delta_mean": 0.0037234256651300025,
+        "ap_delta_median": -0.0019182588769092943,
+        "ap_delta_positive": 15,
+        "l12_fp": 21,
+        "l9_fp": 24,
+        "l12_fn": 8,
+        "l9_fn": 2,
+        "fn_saved": 6,
+        "tp_lost": 0
+      }
+    },
+    "valid_ap_pairs": 128,
+    "pooled_mean_delta": -0.0006074063348800165,
+    "pooled_mean_without_largest_positive": -0.0035539459682356104,
+    "qualifying_classes": 4,
+    "positive_medians": 1,
+    "exploratory_screen_pass": false
+  },
+  "B": {
+    "by_class_and_comparison": {
+      "mvtec_ad/capsule/W_map_top1": {
+        "n": 23,
+        "base_fp": 4,
+        "joint_fp": 6,
+        "new_fp": 2,
+        "removed_fp": 0,
+        "new_fp_score_not_increased": 0,
+        "new_fp_score_only_sufficient": 0,
+        "threshold_only_flip": 3,
+        "score_only_flip": 1
+      },
+      "mvtec_ad/capsule/LoFusion_K": {
+        "n": 23,
+        "base_fp": 6,
+        "joint_fp": 6,
+        "new_fp": 0,
+        "removed_fp": 0,
+        "new_fp_score_not_increased": 0,
+        "new_fp_score_only_sufficient": 0,
+        "threshold_only_flip": 1,
+        "score_only_flip": 0
+      },
+      "mvtec_ad/carpet/W_map_top1": {
+        "n": 28,
+        "base_fp": 7,
+        "joint_fp": 11,
+        "new_fp": 4,
+        "removed_fp": 0,
+        "new_fp_score_not_increased": 4,
+        "new_fp_score_only_sufficient": 0,
+        "threshold_only_flip": 15,
+        "score_only_flip": 2
+      },
+      "mvtec_ad/carpet/LoFusion_K": {
+        "n": 28,
+        "base_fp": 9,
+        "joint_fp": 11,
+        "new_fp": 3,
+        "removed_fp": 1,
+        "new_fp_score_not_increased": 0,
+        "new_fp_score_only_sufficient": 3,
+        "threshold_only_flip": 1,
+        "score_only_flip": 4
+      },
+      "visa/candle/W_map_top1": {
+        "n": 100,
+        "base_fp": 18,
+        "joint_fp": 30,
+        "new_fp": 12,
+        "removed_fp": 0,
+        "new_fp_score_not_increased": 3,
+        "new_fp_score_only_sufficient": 1,
+        "threshold_only_flip": 18,
+        "score_only_flip": 3
+      },
+      "visa/candle/LoFusion_K": {
+        "n": 100,
+        "base_fp": 21,
+        "joint_fp": 30,
+        "new_fp": 9,
+        "removed_fp": 0,
+        "new_fp_score_not_increased": 2,
+        "new_fp_score_only_sufficient": 1,
+        "threshold_only_flip": 7,
+        "score_only_flip": 3
+      },
+      "visa/pcb1/W_map_top1": {
+        "n": 100,
+        "base_fp": 25,
+        "joint_fp": 24,
+        "new_fp": 5,
+        "removed_fp": 6,
+        "new_fp_score_not_increased": 2,
+        "new_fp_score_only_sufficient": 1,
+        "threshold_only_flip": 19,
+        "score_only_flip": 14
+      },
+      "visa/pcb1/LoFusion_K": {
+        "n": 100,
+        "base_fp": 17,
+        "joint_fp": 24,
+        "new_fp": 7,
+        "removed_fp": 0,
+        "new_fp_score_not_increased": 1,
+        "new_fp_score_only_sufficient": 2,
+        "threshold_only_flip": 14,
+        "score_only_flip": 3
+      }
+    },
+    "W_to_Hi_pooled": {
+      "new_fp": 23,
+      "not_increased": 9,
+      "score_only_sufficient": 2,
+      "not_increased_fraction": 0.391304347826087,
+      "score_only_sufficient_fraction": 0.08695652173913043,
+      "threshold_explanation_screen": true,
+      "score_explanation_screen": false
+    }
+  },
+  "outputs_sha256": {
+    "a_query.csv": "d81ff9ca644ee3d6a89f914a6bf0db583a4114b8a4c45bf334b3fa14dc4c7b58",
+    "b_normal_cells.csv": "493fc17b69f2a9a8d424945a2e2814344bcc6d0132875df86f939b522e60ded6"
+  },
+  "limits": "No held-out physical-source or future anomaly-risk inference; anomaly subset path-first, all historical labels exposed. No hypothesis tuning from observed metrics or train/test role reuse.",
+  "nn_calls": 0,
+  "encoder_calls": 0,
+  "gpu_calls": 0,
+  "raw_gt_decodes": 0,
+  "wall_seconds": 0.027914708000025712,
+  "max_rss_kib": 47248.0
+}

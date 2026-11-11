@@ -1,0 +1,33 @@
+{
+  "status": "INDEPENDENT_READONLY_NUMERICAL_REVIEW_PASS",
+  "checks": {
+    "a_query_rows": 379,
+    "b_normal_four_cell_rows": 502,
+    "assertions": 10326,
+    "independent_q95_groups": 40,
+    "q95_max_abs_error": 1.11e-16,
+    "gate_replay": "PASS",
+    "input_output_hashes": "PASS",
+    "remote_map_files_sha_verified": {
+      "crosslayer_test": 379,
+      "crosslayer_calibration": 80,
+      "crop_test": 379
+    }
+  },
+  "reviewed_files_sha256": {
+    "contract.json": "8e40f07a9615b5842d69a5b2c116793782512d33ad591af7f86cc612dca0eac6",
+    "a_query.csv": "d81ff9ca644ee3d6a89f914a6bf0db583a4114b8a4c45bf334b3fa14dc4c7b58",
+    "b_normal_cells.csv": "493fc17b69f2a9a8d424945a2e2814344bcc6d0132875df86f939b522e60ded6",
+    "receipt.json": "2fcd21c956864cf0f9f16467d6189d1c42afad95942163f37d8a0c344737cb7f"
+  },
+  "limitations": [
+    "A uses existing native-grid readout and area patch AP; no full-resolution replay or causal proof",
+    "B four cells are arithmetic counterfactuals",
+    "Historical exposed test, physical source independence unknown, small classes",
+    "No independent NN rerun, raw GT decode, encoder or GPU"
+  ],
+  "nn_calls": 0,
+  "encoder_calls": 0,
+  "gpu_calls": 0,
+  "raw_gt_decodes": 0
+}

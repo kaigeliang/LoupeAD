@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：两项 Evidence Mechanism 最小诊断（独立复核通过）
+
+远端459跨层地图和379裁块地图SHA、cal阈值及身份资格通过；冻结合同后CPU replay：A四类128异常图的L9−L12图内AP方向不一致，预定探索门未过；B W→Hi新增23正常FP中9例分数未升，存在阈值相关算术作用。历史开发集，无新NN/encoder/GPU/原始GT；统一全分辨率重渲染尚未运行。见[诊断入口](research/outputs/evidence_mechanism_diagnostic_v1/README.md)。
+
 ## 当前：Historical Evidence × Prior-Art Experimental Audit（初轮完成 / 文献资格未完）
 
 按Notion第39节重读历史与SGCAD原文，构建先行工作实验矩阵和竞争解释，提出两项待资格化最小机制诊断。DCP-SFR监督和消融已核验；SGCAD图表/代码与部分方法配置待核；不称完全排重或选定方法；0新增训练/模型前向/GPU/GT。见[唯一入口](research/outputs/historical_prior_art_audit_v1/README.md)。
