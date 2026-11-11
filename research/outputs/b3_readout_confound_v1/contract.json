@@ -1,0 +1,45 @@
+{
+  "status": "FROZEN_PRE_EXECUTION",
+  "execution_permitted": true,
+  "scope": "four historical exposed classes; 80 calibration, 379 test; L9/L12, no raw GT, no new NN/encoder/GPU",
+  "script_sha256": "836df4ddc09d0f1c354d667c72536dbe4bb66a16f6250008c4501c35483a8a79",
+  "inputs": {
+    "cross_layer_evidence_audit_full_20261110/attempt01/layer_feature_manifest.json": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+    "cross_layer_b1_20261110/attempt01/prediction_seal.json": "50dd15011fab4102eebdb73a3c7bfc059811452ceeb48b641170875f23c434b6",
+    "cross_layer_b2_20261110/attempt01/calibration_predictions.json": "ee7a182d0b6643c0ca5135040bec88f35ff8e5e7db0f8e2e7cb62aa86129e70b",
+    "cross_layer_b2_20261110/attempt01/calibration_seal.json": "28829155d003e44aca8426b926154daf3759fc0088b5cbf4f52f871ffcf30fe0",
+    "cross_layer_b2_20261110/attempt01/test_predictions.json": "81207a574a671dac7f3433738e4d602c75c6af6f92bd54a7509a36c27348c3d0",
+    "cross_layer_b2_20261110/attempt01/prediction_seal.json": "819ca0ccfcff7ad3a2c3501a1e1295310af3989305ee0c2113d2b30df47627c4",
+    "cross_layer_b3_20261110/attempt01/rank_banks.json": "55c2a9def09ff2d5ff107b8c7095ed207a27617705571569be388e6fcb54d25f",
+    "cross_layer_b3_20261110/attempt01/calibration_seal.json": "51b56a8b60270c10ee402fa4abb9011f4d30208a03db4a1f139be21072a77439",
+    "cross_layer_b3_20261110/attempt01/calibration_predictions.json": "bed18eb68d3eb5436a1648633438a69494c7ebd02d0656448c2dde57506d548f",
+    "cross_layer_b3_20261110/attempt01/thresholds.json": "2a4c91b2fde73df82187692f8f85ab20f54ce588b78236948a6c451bc1b7efe8",
+    "cross_layer_b3_20261110/attempt01/test_predictions.json": "593bed7129077c0c5ea45a25b13b49fc207b59b6c21f59c15d5c038d6009dd13",
+    "cross_layer_b3_20261110/attempt01/prediction_seal.json": "c80da9cfa543c60f6de7f4c1fc4452b9c916c7fcee7f0c01777732941ef41056"
+  },
+  "pipeline": [
+    "native L12 baseline",
+    "full-resolution L12 and L9 raw maps top1",
+    "same rendered L12 and L9 right-inclusive original B3 pixel-weighted ECDF top1",
+    "existing sealed B3 L12_L9 and L12_L6_L3 fusion scores"
+  ],
+  "render": "cv2 INTER_LINEAR to original H,W then scipy gaussian sigma=4, float64; validate all 758 test map SHA against B2",
+  "rank": "original B3 same-cal self-included ECDF bank; extract top1 raw pixels then right-inclusive CDF each; float32 then mean; per-class true full-image parity for first calibration in both layers",
+  "calibration": "same 20 normal cal per class; each arm q95 linear independently; seal all thresholds before test scores and join only previously sealed historical labels",
+  "comparison": "paired FP/FN, same query classes, per class and total, raw AUROC; no threshold exchange across arms; stage changes also recalibrate so no causal attribution; original B3 baseline retained",
+  "resources": {
+    "cpu_threads": 1,
+    "gpu": 0,
+    "nn": 0,
+    "encoder": 0,
+    "raw_GT_reads": 0,
+    "wall_seconds_max": 3600,
+    "ram_bytes_max": 8589934592,
+    "output_bytes_max": 104857600,
+    "free_start_min_bytes": 1073741824,
+    "free_stop_min_bytes": 536870912
+  },
+  "wall_seconds_max": 3600,
+  "ram_bytes_max": 8589934592,
+  "limitations": "Previously exposed normal and path-first anomalous images. No held-out physical-source or anomaly risk claim; empirical calibration and banks same 20 normals."
+}
