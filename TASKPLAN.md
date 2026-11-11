@@ -2,7 +2,7 @@
 
 ## 当前：M2 固定 K4 校准交互（执行器与四类资格）
 
-用户明确要求先完成执行器和小样本parity，通过后运行完整正常校准分析；继续限定四类正常cal/query、文件级参考、L12主/L9次、0新encoder/GPU/异常GT，先封存所有bank校准分数/阈值再读取已封存正常query分数。最新原runs盘约7.4GiB可用，采用启动≥3GiB、运行中≥0.5GiB、总输出≤2GiB、CPU6线程、16GiB RAM和总7200秒；四类资格合成测试/独立静审完成，真实资格运行准备中。合同及结果入口[Score Calibration Interaction](research/outputs/score_calibration_interaction_v1/README.md)。
+用户明确要求先完成执行器和小样本parity，通过后运行完整正常校准分析；继续限定四类正常cal/query、文件级参考、L12主/L9次、0新encoder/GPU/异常GT，先封存所有bank校准分数/阈值再读取已封存正常query分数。最新原runs盘约7.4GiB可用，采用启动≥3GiB、运行中≥0.5GiB、总输出≤2GiB、CPU6线程、16GiB RAM和总7200秒；四类真实资格16个替换direct及baseline地图误差0，独立回执复核通过，正式正常cal评分准备中。合同及结果入口[Score Calibration Interaction](research/outputs/score_calibration_interaction_v1/README.md)。
 
 ## 当前：Score Perturbation × Calibration Interaction（M1完成 / M2 BLOCKED）
 
