@@ -54,7 +54,7 @@ def geometry(project, pins):
     return bindings['compute_background_mask'], bindings['dists2map']
 
 
-def replay(protocol, home, out):
+def replay(protocol, home, out, categories=None, label=0):
     start = time.monotonic()
     p = read(protocol)
     pins = p['inputs']
@@ -80,7 +80,9 @@ def replay(protocol, home, out):
     norm = lambda x: torch.nn.functional.normalize(torch.from_numpy(x).cuda(), dim=1)
     all_rows, native, smoothed, keep_arrays, verified_maps = [], [], [], [], []
     reference_views = 0
-    for category in p['cohort']:
+    categories = tuple(p['cohort'] if categories is None else categories)
+    assert categories and len(set(categories)) == len(categories) and set(categories) <= set(p['cohort'])
+    for category in categories:
         configurations = [f'{p["config"]}_s{seed}' for seed in p['seeds']]
         reference_ids = [manifest['classes'][category]['references'][str(seed)]['4'] for seed in p['seeds']]
         assert all(len(x) == 4 and len(set(x)) == 4 for x in reference_ids)
@@ -107,11 +109,11 @@ def replay(protocol, home, out):
             source = read(old / relative, detail_hashes[relative])
             details.append(({x['image']: x for x in source['inputs']['inputs']},
                             {x['image']: x for x in source['predictions']}))
-        queries = sorted((x for x in history['rows'] if x['label'] == 0 and x['category'] == category),
+        queries = sorted((x for x in history['rows'] if x['label'] == label and x['category'] == category),
                          key=lambda x: x['image'])
         assert {x['image'] for x in queries} == {
             x['image'] for x in manifest['samples']
-            if x['class_name'] == category and x['role'] == 'test' and x['label'] == 0
+            if x['class_name'] == category and x['role'] == 'test' and x['label'] == label
         }
         for row in queries:
             assert time.monotonic() - start < 600
@@ -164,13 +166,16 @@ def replay(protocol, home, out):
             keep_arrays.append(keep)
             verified_maps.append(case_hashes)
         print(category, len(queries), 'original map SHA matched', flush=True)
-    assert len(all_rows) == 602 and reference_views == 576
+    if label == 0 and categories == tuple(p['cohort']):
+        assert len(all_rows) == 602 and reference_views == 576
+    assert reference_views == 96 * len(categories)
     assert time.monotonic() - start < 600
     assert torch.cuda.max_memory_allocated() < max_bytes
     arrays = out / 'arrays.npz'
     np.savez_compressed(arrays, native=native, smoothed=smoothed, keep=keep_arrays)
     receipt = dict(
-        status='EXACT_NORMAL_MAP_REPLAY', protocol_sha256=digest(protocol.read_bytes()),
+        status='EXACT_NORMAL_MAP_REPLAY' if label == 0 else 'EXACT_ANOMALY_MAP_REPLAY',
+        protocol_sha256=digest(protocol.read_bytes()),
         replay_sha256=digest(Path(__file__).read_bytes()), arrays_sha256=digest(arrays.read_bytes()),
         n_queries=len(all_rows), n_reference_views=reference_views, n_maps=3 * len(all_rows),
         map_hashes_sha256=digest(json.dumps(verified_maps, separators=(',', ':')).encode()),
@@ -186,6 +191,8 @@ if __name__ == '__main__':
     parser.add_argument('protocol', type=Path)
     parser.add_argument('home', type=Path)
     parser.add_argument('out', type=Path)
+    parser.add_argument('--categories', nargs='+')
+    parser.add_argument('--label', choices=(0, 1), type=int, default=0)
     args = parser.parse_args()
     args.out.mkdir(exist_ok=False)
-    replay(args.protocol, args.home, args.out)
+    replay(args.protocol, args.home, args.out, args.categories, args.label)
