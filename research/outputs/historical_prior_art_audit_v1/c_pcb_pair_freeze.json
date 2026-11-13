@@ -1,0 +1,12 @@
+{
+  "status": "RGB_GEOMETRY_FROZEN_BEFORE_MAPS_AND_GT",
+  "geometry_sha256": "ff1bc2a555323b22e961719757f0913a1a17b9880d4bd0eed9bb711839b8ba08",
+  "geometry_root": "kliang-server:runs/visa_c_pcb_pairs_20261113/geometry",
+  "panels_sha256": {
+    "pcb3": "0f3a4ca1614f518ec2f009fef7b01097e543ebf0e2b4459877b5ddf4149d6191",
+    "pcb4": "1edd45c466afe08a51eea98c58561eca3222992367846b73e7af23f7de93e2ce"
+  },
+  "rgb_check": "Eight fixed rows and their 40 counterpart assignments were visually inspected. Transferred boxes follow the visible connectors, components and mounting holes in these rows. pcb4 anomaly062 has an empty connector footprint corresponding to the populated USB slot in its normals. Variants in chip markings, illumination and wear are visible. This spot check establishes plausible design-slot and surface-family correspondence, without specimen or chemical material identity and without individual visual verification of all assignments.",
+  "supplemental_detection_check": "All 100 anomalies and 101 historical normals per class, regardless of registration eligibility. Use seed43 native distance top10 mean as baseline. For the two frozen penalty arms multiply seed43 native distances by 1-0.25*min(p17,p29), or by 1-0.25*p17 respectively, before top10 aggregation; p is midrank divided by number of kept tokens and zero outside keep. Compare TP, lost original TP and gains with exactly five alerts on the same 101 historical normals in each arm and class. Use the midpoint between fifth and sixth normal scores only when distinct; a cutoff tie invalidates that comparison. Reusing the normal cohort establishes a descriptive equal-FP budget. GT affects neither scores nor cutoffs. This check is a fixed diagnostic, with zero image-encoder forward or training.",
+  "regional_metrics_clarification": "Report paired wins for raw seed43 area-weighted distance and seed43 percentile separately. Compare the frozen two-seed penalty with both seed43 percentile and single-seed percentile penalty. At least 80% unique slot means only one slot meets that fraction. Warp the anchor mask to each counterpart and normalize equal area by fractional token overlap. Reject whole component if fewer than five pass coverage. Pose and surface matching uses only the geometry freeze, without selecting alternatives after GT."
+}
