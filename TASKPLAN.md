@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前：A/B 机制资格复审（完成，只读自检）
+## 当前：A/B 机制资格及 Main Conference 主张筛查（完成，只读自检）
 
-统一读出下的全异常图局部指标未过原探索门，参考 seed 和 raw/ECDF 读出均改变救回图。整合已有 DCP-SFR 核验，补核 SubspaceAD、SGCAD 等及 CFF、光伏跨层检索先例。建议 A 暂缓晋升，仅保留可证伪的缺陷类型问题，B 保留为工作点对照。无新增评分或训练。文献边界、独立验证重启条件和课程缺口见[资格复审](research/outputs/historical_prior_art_audit_v1/README.md#7-机制资格复审2026-11-13)。
+统一读出的历史局部指标未过门，15 张任一 seed 救回图只有 1 张三个 seed 都救回。DT-FS 与 Beyond Benchmark Scores 覆盖同预算融合和宽泛层扫描。建议 A 暂缓晋升，唯一待证问题为同件真实缺陷响应相对正常重拍是否随层深改变，数据配对尚未资格化。B 保留为工作点对照。无新增评分或训练。见[资格复审及论文筛查](research/outputs/historical_prior_art_audit_v1/README.md)。
 
 ## 当前：B3全分辨率读出/融合混杂（完成，独立复核通过）
 
