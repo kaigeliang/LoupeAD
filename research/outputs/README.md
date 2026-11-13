@@ -8,7 +8,7 @@
 
 - [两项 Evidence Mechanism 最小诊断](evidence_mechanism_diagnostic_v1/README.md)：封存资产资格、同读出跨层及裁块阈值分解，历史开发诊断。
 
-- [Historical Evidence × Prior-Art Experimental Audit](historical_prior_art_audit_v1/README.md)：A/B 资格结论、先行工作及 VisA 下一候选筛查。
+- [Historical Evidence × Prior-Art Experimental Audit](historical_prior_art_audit_v1/README.md)：A/B 资格结论、先行工作及候选 C 的 VisA 正常图空间复现。
 
 - [Score Perturbation × Calibration Interaction](score_calibration_interaction_v1/README.md)：M1–M5连续分数、文件bootstrap、校准四格、机制判别及强基线比较完成独立复核；历史文件级诊断，不评异常FN或物理来源泛化。
 

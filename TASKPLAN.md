@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前：VisA 下一候选筛查（完成，自检）
+## 当前：VisA 候选 C 正常图位置复现（完成，独立算术复核通过）
 
-基于扩展六类 602 张封存正常图，类内前 5% 的 AD 三个 seed 配置对重合 50/90，AD 与模板/AE/AnomalyCLIP 对重合 32/270。优先检查 C 的同位置复现和正常/缺陷可分性；尚无方法晋级。下一关先核验同图三 seed 的 native 距离与坐标资产，旧两例有换 seed 后峰值位移。共同漏检及多类型部分命中保留为评价组。零新模型前向、训练或 GPU。见[筛查回执](research/outputs/historical_prior_art_audit_v1/README.md#9-下一候选筛查)。
+按用户“开始吧”复用封存特征，602 正常图 × 三 seed 共 1,806 张地图逐文件 SHA 与历史一致。四个 PCB 类通过 native 复现门，两类 macaroni 对照覆盖不足。六类宏平均重合 55.10%，比强单 seed 高 2.14 pp，区间涵盖 2 pp 门槛；历史高分组未体现同等增益。C 进入真实缺陷配对准备，Main Conference 方法资格待证。既有同模板对照曾错配部件，下一关是分数盲的同部件、材质、姿态资格清单。零新 encoder 前向、训练或 GT 读取，GPU 仅重放检索。见[完整结果](research/outputs/historical_prior_art_audit_v1/README.md#visa-正常高分位置复现结果)。
 
 ## 当前：VisA 裁块正常响应与阈值复审（完成，独立算术复核通过）
 

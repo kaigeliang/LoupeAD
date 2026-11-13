@@ -40,11 +40,12 @@ def analyze_class(rows, values, keep):
     tops, quantiles, consensus, ties = [], [], [], []
     for maps, support in zip(values.reshape(n, 3, -1), valid, strict=True):
         selected = [top(v, support) for v in maps]
-        ranks = np.zeros_like(maps, dtype=np.float64)
-        ranks[:, support] = rankdata(maps[:, support], axis=1) / support.sum()
-        selected_consensus, tie = top(ranks[:2].mean(axis=0), support)
+        # Twice the average rank is integral, so equal rank sums stay exactly tied.
+        ranks = np.zeros_like(maps, dtype=np.int64)
+        ranks[:, support] = (2 * rankdata(maps[:, support], axis=1)).astype(np.int64)
+        selected_consensus, tie = top(ranks[:2].sum(axis=0), support)
         tops.append(np.array([x[0] for x in selected]))
-        quantiles.append(ranks[2])
+        quantiles.append(ranks[2] / (2 * support.sum()))
         consensus.append(selected_consensus)
         ties.append([tie, *[x[1] for x in selected]])
     tops, quantiles, consensus = map(np.asarray, (tops, quantiles, consensus))
@@ -148,10 +149,22 @@ def evaluate(protocol, replay, arrays, out):
             recurrence_classes.append(category)
             if hm and h['n_matched'] >= 3 and hm['overlap'] > max(hm['geometry'], hm['cross']):
                 hard_classes.append(category)
-    gains = {s: float(np.mean([r['all']['overlap'] - r['all'][s] for r in summary.values()]))
-             for s in ('single17', 'single29')}
+    native_rows = readouts['native']['rows']
+    rng = np.random.default_rng(20261113)
+    arms = ('single17', 'single29')
+    by_image = {r['image']: r for r in history}
+    class_gains = []
+    draws = []
+    for category in p['cohort']:
+        values = np.array([[r['overlap'] - r[arm] for arm in arms]
+                           for r in native_rows if by_image[r['image']]['category'] == category])
+        class_gains.append(values.mean(axis=0))
+        draws.append(values[rng.integers(len(values), size=(5000, len(values)))].mean(axis=1))
+    gains = dict(zip(arms, np.mean(class_gains, axis=0).tolist(), strict=True))
+    intervals = dict(zip(arms, np.percentile(np.mean(draws, axis=0), [2.5, 97.5], axis=0).T.tolist(), strict=True))
     gates = dict(recurrence_classes=recurrence_classes, hard_classes=hard_classes,
-                 recurrence_pass=len(hard_classes) >= 4, gain=gains, gain_pass=min(gains.values()) >= .02)
+                 recurrence_pass=len(hard_classes) >= 4, gain=gains, gain_interval=intervals,
+                 gain_pass=min(gains.values()) >= .02)
     gates['advance'] = gates['recurrence_pass'] and gates['gain_pass']
     result = dict(protocol_sha256=sha(protocol), replay_sha256=sha(replay), arrays_sha256=sha(arrays),
                   analyzer_sha256=sha(Path(__file__)), gates=gates, readouts=readouts)
