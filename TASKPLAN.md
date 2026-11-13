@@ -2,7 +2,7 @@
 
 ## 当前：A/B 机制资格及 Main Conference 主张筛查（完成，只读自检）
 
-统一读出的历史局部指标未过门，15 张任一 seed 救回图只有 1 张三个 seed 都救回。DT-FS 与 Beyond Benchmark Scores 覆盖同预算融合和宽泛层扫描。建议 A 暂缓晋升，唯一待证问题为同件真实缺陷响应相对正常重拍是否随层深改变，数据配对尚未资格化。B 保留为工作点对照。无新增评分或训练。见[资格复审及论文筛查](research/outputs/historical_prior_art_audit_v1/README.md)。
+用户明确 VisA 为研究主数据集。先用 candle/pcb1 封存数据调查 GT 局部响应与匹配正常区域，后续主评估目标为 VisA12。VisA 两类历史图中，13 张任一 seed 救回图只有 1 张三个 seed 都救回；历史结果只作开发证据。DT-FS 与 Beyond Benchmark Scores 覆盖同预算融合和宽泛层扫描，A 暂缓晋升。外部配对只用于补充同件真实缺陷响应机制，B 保留为工作点对照。无新增评分或训练。见[资格复审及论文筛查](research/outputs/historical_prior_art_audit_v1/README.md#8-main-conference-主张筛查)。
 
 ## 当前：B3全分辨率读出/融合混杂（完成，独立复核通过）
 

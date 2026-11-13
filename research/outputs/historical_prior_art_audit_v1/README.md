@@ -113,6 +113,14 @@
 
 ## 8. Main Conference 主张筛查
 
+**主数据集为 VisA。** 论文的主效应、强基线、消融和停止判据均先在 VisA 上定义。VisA 12 类是研究主评估的目标范围，当前有跨层回执的是 candle 和 pcb1 的固定历史小试，每类异常只包含路径排序前 32 张。课程报告仍按任务书以原六类为主表。以下四类混合历史结果只作探索性背景，独立数据及同件实拍用于补充验证。
+
+### VisA 上能先做什么
+
+只读重聚合封存预测中的 VisA 部分，共 264 张历史图（200 正常、64 异常），每图三个 K4 reference seed。L9 相对同 seed L12 分别救回 9/3/8 张、丢失 2/5/0 个原 TP、新增 12/14/31 个 FP、移除 13/23/7 个 FP。13 张曾被救回的唯一图像中，1 张 pcb1 三个 seed 均被救回。pcb1 的 32 张异常图里，seed 0 native 图内 AP 差均值 +0.0037、中位数 −0.0019；candle 对应为 −0.0465、−0.0491。当前先用这两类定位证据与误报的来源，不能据此挑出 pcb1 作为确认对象或外推到 VisA12。
+
+下一步先按 VisA 官方 1cls 清单盘点 L9/L12 特征、native 距离图、keep、GT 投影及各参考 seed 的覆盖。用已有封存图按预定区域定义，比较 GT 区域相对同图非 GT、以及类别、面积与位置匹配的正常区域的排序；加错配 mask 作为空间特异性负对照，逐类保留新增 FP 和原 TP 损失。正常图匹配规则和效应判据在新分析前固定。只有局部优势超过正常对照且跨类别、参考 seed 与投影方向可复现，才考虑补齐 VisA12 同协议评估。VisA 既有测试已有项目曝光，完整主表依然是 benchmark 证据；独立确认单列。
+
 ### 救回能否跨参考选择复现
 
 按 dataset/class/image 连接 [seed 0 封存判断](../cross_layer_evidence_audit_v1/b2_attempt01/b2_paired_changes.csv) 与 [seed 1/2 封存判断](../cross_layer_seed_stability_v1/scoring_attempt01/paired.csv)。四类 379 张图，三套 K4 参考，L9/L12 共 2,274 行。核验图像键无重复、标签一致、L9 行原 baseline 判断与同 seed L12 一致，逐 seed 交换总数与既有回执一致。以下并集与交集单位均为唯一图像。
@@ -140,4 +148,4 @@
 2. 主比较固定 L9、L12，同网格、同区域及同距离。对每个工件和层，比较缺陷前后在固定区域的距离是否超过该区域的正常重拍距离；以同工件、同位置比较的胜率作为跨层效应，ties 计 0.5，按工件聚合。用正常区域、空白处理以及像素/梯度差分检验成像和处理伪影。[已有空间特异性工作](https://arxiv.org/html/2608.15090v1)使用错配 mask 控制热点偶然重合，可作定位负对照。配对正常图只用于机制诊断。实际检测另用不含待检工件的 K4，包含同源索引的单层、同邻居联合匹配与独立匹配等强对照；统一正常预算，另报固定正常工作点的 FP、FN、原 TP 损失及区域定位。
 3. 在确认前固定一个主要效应、最小实际差异、工件数和区间精度。若优势在固定对应后消失，或正常空白也出现同幅度响应，缺陷特异性假设不推进。若仅受控配对成立、实际 K4 不保留，最多形成适用边界结论。要把它写成主会方法贡献，还需展示一个由该机制导出的设计选择，在独立真实数据上胜过同预算强基线。
 
-数据的下一道门是**真实缺陷状态 × 正常重复采集**能否按物理 ID 配对。[MVTec AD 2](https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2)适合独立外部验证及光照变化，尚无本项目可核实的同件缺陷前后与正常重拍记录。[PCAD](https://openaccess.thecvf.com/content/WACV2025W/ASTAD/papers/Maack_PCAD_A_Real-World_Dataset_for_6D_Pose_Industrial_Anomaly_Detection_WACVW_2025_paper.pdf)公开说明含移除/互换实体部件、匹配姿态，适合作为结构缺陷候选；[既有本地核查](../../../docs/RESEARCH_SCOPE.md)没有确认真实档案的同件身份及正常重复拍摄，也不能把结构结果外推到表面缺陷。[DeepPCB 作者说明](https://github.com/tangsanli5201/DeepPCB)给出对齐模板与框标注，明确含人工添加缺陷，可做流程对照，无法提供所需真实前后配对。若公开来源无法满足，实际进展取决于能否取得带 provenance 的小规模受控采集。本轮只查文献和历史记录，未接触任何候选确认数据或运行新模型。
+外部机制验证需先核验**真实缺陷状态 × 正常重复采集**能否按物理 ID 配对。VisA 上的区域对照可检验缺陷定位特异性，同件前后因果主张还需要合格配对。[MVTec AD 2](https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2)可作为外部光照验证候选，尚无本项目可核实的同件缺陷前后与正常重拍记录。[PCAD](https://openaccess.thecvf.com/content/WACV2025W/ASTAD/papers/Maack_PCAD_A_Real-World_Dataset_for_6D_Pose_Industrial_Anomaly_Detection_WACVW_2025_paper.pdf)公开说明含移除/互换实体部件、匹配姿态，可补充结构缺陷机制；[既有本地核查](../../../docs/RESEARCH_SCOPE.md)尚未确认真实档案的同件身份及正常重复拍摄。[DeepPCB 作者说明](https://github.com/tangsanli5201/DeepPCB)给出对齐模板与框标注并含人工添加缺陷，可作流程对照。配对资格只影响因果主张和外部确认，不是 VisA 证据审计的前置条件。本轮未接触候选确认数据或运行新模型。
