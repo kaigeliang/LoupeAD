@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_BEFORE_COHORT_REGISTRATION_OR_GT",
+  "base": "08bea415",
+  "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "scope": "All 201 historical test images each in pcb3/pcb4. Classes chosen for visible component landmarks in fixed hash-selected RGB contact sheets. No anomaly scores, masks or heatmaps used for geometry. This is a development diagnostic.",
+  "geometry": {
+    "pcb3": {
+      "anchor": "pcb3/Data/Images/Normal/0755.JPG",
+      "orientation_landmarks": [[113,140,178,187],[115,244,185,287],[276,138,329,179],[271,250,333,292]],
+      "slots": {
+        "clear_emitter": {"box":[322,147,402,214],"appearance":"clear plastic lens and metal leads"},
+        "dark_emitter": {"box":[321,220,396,282],"appearance":"dark plastic lens and metal leads"},
+        "central_ic": {"box":[199,145,263,213],"appearance":"black IC package and metal pins"},
+        "trim_pot": {"box":[195,212,260,294],"appearance":"blue plastic trimmer and metallic adjustment head"},
+        "header": {"box":[72,163,152,249],"appearance":"parallel exposed metal pins and dark header housing"},
+        "board_hole": {"box":[153,187,190,237],"appearance":"blue solder mask surrounding black hole"}
+      }
+    },
+    "pcb4": {
+      "anchor": "pcb4/Data/Images/Normal/0971.JPG",
+      "orientation_landmarks": [[113,83,169,138],[304,84,359,143],[112,254,171,315],[310,262,361,318]],
+      "slots": {
+        "usb": {"box":[93,133,179,257],"appearance":"metal USB shell and plastic port"},
+        "central_ic": {"box":[249,187,312,283],"appearance":"black IC package and metal pins"},
+        "middle_passive": {"box":[216,181,254,274],"appearance":"ceramic passive with exposed metal pads"},
+        "right_passive": {"box":[307,163,352,253],"appearance":"ceramic passive with exposed metal pads"},
+        "upper_resistor": {"box":[215,88,255,180],"appearance":"dark resistor with exposed metal pads"},
+        "top_left_hole": {"box":[120,87,161,132],"appearance":"board mounting hole and surrounding metal pad"},
+        "top_right_hole": {"box":[309,87,349,133],"appearance":"board mounting hole and surrounding metal pad"},
+        "bottom_left_hole": {"box":[119,267,161,314],"appearance":"board mounting hole and surrounding metal pad"},
+        "bottom_right_hole": {"box":[310,266,351,315],"appearance":"board mounting hole and surrounding metal pad"}
+      }
+    }
+  },
+  "registration": "SHA-check each RGB and resize to common448. Fit ECC affine from identity for both 0 and 180 initial pose at 224 pixels, then map back to original 448 canvas. Accept an orientation only when ECC >=0.80, at least 3 of 4 landmark ZNCC >=0.55, median landmark ZNCC >=0.68, affine singular values in [0.82,1.22], local rotation within 15 degrees and translation norm <=60 px on the 448 canvas. Select the passing orientation by median landmark ZNCC. If two pass and differ by <0.10, reject as ambiguous. RGB visual spot-check from fixed hash order in both cohorts and both classes, plus orientation and boundary cases. Exact material composition and physical identity unavailable; require visible corresponding component and surface family.",
+  "pairing": "Within class and accepted orientation, nominate five normal images nearest in pre-normalization pose using landmark displacement RMS, excluding the anchor and exact decoded duplicates. Their pose RMS must be <=28 px. Freeze candidate and exclusion list before reading maps or masks. Define all slots in anchor coordinates once. A test GT component is eligible when at least 80% of its area lands inside exactly one fixed slot after geometric projection. Transfer that identical mask geometry to the five RGB-qualified normal counterparts. Any projection with <90% area retained, clipped support or <2 native tokens with positive area is excluded and counted.",
+  "evaluation": "Use exact historical common448 K4 maps from saved features, seeds 17/29/43. Evaluate area-weighted region distances and recurrence in transferred masks at native 32x32. Compare seed43 rank of raw region mean, single seed17 region percentile, and two-seed recurrence defined as mean of min(seed17,seed29) within-keep percentiles, weighted by mask area (excluded tokens have percentile zero). Each eligible GT component compared with its five normal counterparts, ties 0.5. Match per query, aggregate by original anomaly image within class. Compare a fixed score equal to seed43 region percentile minus 0.25 times two-seed recurrence against seed43 percentile alone and the same single-seed penalty. Readouts are diagnostic because ROI comes from GT. Advance only if at least 10 eligible original anomaly images in each class and both classes improve >=0.05 paired wins over both controls; otherwise keep recurrence as reliability observation if data-qualified or declare data coverage insufficient. Freeze cohort before reading scores and GT; no fit, threshold sweep, new model forward, or training."
+}
