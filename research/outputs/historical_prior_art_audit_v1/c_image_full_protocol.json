@@ -1,0 +1,26 @@
+{
+  "status": "FROZEN_BEFORE_FULL_VISA_IMAGE_SCREEN",
+  "base_commit": "920193c9",
+  "remaining_classes": ["candle", "capsules", "cashew", "chewinggum", "fryum", "pipe_fryum"],
+  "seeds": [17, 29, 43],
+  "test_counts": [200, 160, 150, 150, 150, 150],
+  "pins": {
+    "old_manifest": "cfcbff0b036ae99856cae89e7b6477315e1a2befb97fd3168e7451e3cdbd078b",
+    "visa12_manifest": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "historical_scores": "04f46f10d471555ac347105bffe25d4af694a1a93adffb00bc92635eb00084de",
+    "materialization": "38a43468836c0eaf074bc586d47b418975f81525f88a4e69d29c624e74a9b7f0",
+    "source_snapshots": "f46ac34f65df79e274037d5398330fa105f49cb9fcb778dfda0237cc2562ced9",
+    "encoder": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "loader": "cdc61604ff29ca8a41c5256546106aa6fdba8378572a8bb9266447dc0e45f028",
+    "retired_feature_hashes": "7b91e3bee84cf7e4a91ffcf2b5a3998b8ffc45287b77b7a96e7af19b8acfc252",
+    "previous_six_scores": "8798608784aab84936ce0193ae247011def6d3e7081cc0e746e25ea94de56ead",
+    "spatial_protocol": "920ac6e836a9dfe68c0709dfee2dc81d728f6997de3a154fef484371cf3262cd"
+  },
+  "budget": {
+    "forward_cap": 1528,
+    "wall_seconds": 600,
+    "peak_allocated_bytes": 2147483648
+  },
+  "recovery": "Use exact historical SHA of every query and reference feature. The canonical hashes are extracted from the Oct 26 deletion journal, deduplicating verification and retirement rows by filename stem. Accept stored or compressed NPZ serialization. Reuse exact-hash cached features from original and known restoration roots. Otherwise run the frozen original DINOv2-S/14 encoder with exact original common448 input, one view per query and eight views per K4 reference. Use original mask and retrieval. Require exact historical scores, keep fraction and strict historical decisions for every seed. Verify map bytes when reconstructing the old map encoding. Keep only compact native maps and receipts.",
+  "comparison": "Historical VisA12 test split. Preserve previous six classes and all score formulas. Arm 0 seed43 native top10 mean, arm 1 use original 0.25 multiplicative penalty based on seed17 percentile, arm 2 use original 0.25 penalty based on min of seed17 and seed29 within-kept midrank percentiles. Fixed 5 FP/class for continuity even when the available normal cohort has 50 or 60 rather than 100 images. Threshold midpoint of normal ranks 5 and 6, strict greater-than. Report per-class/total TP, lost and gained TP, and equal-class macro image AUROC. Do not optimize penalty, read GT masks or train. Historical normals serve both to select and count the matched-FP point. Report original and extended six-class cohorts separately as well as the combined VisA12 result."
+}
