@@ -1,0 +1,27 @@
+{
+  "status": "FROZEN_BEFORE_SPATIAL_COMPARISON",
+  "base_commit": "1555f12a",
+  "cohort": ["macaroni1", "macaroni2", "pcb1", "pcb2", "pcb3", "pcb4"],
+  "seeds": [17, 29, 43],
+  "config": "ad_common448_k4",
+  "inputs": {
+    "history_sha256": "88fb919beca63bb12570952a4f0340a2226ed395f653cbecd6f4e122914d2f08",
+    "query_cache_receipt_sha256": "126492d24b3519fc9e1e0e29fb8201c4c54ab9c2b73135cac177f364a03370ca",
+    "reference_cache_receipt_sha256": "5b5c9f6305e00df98e59ce2801cda02855d98995d3cc058f3ab80f7cf4d45d96",
+    "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "backbones_sha256": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540",
+    "utils_sha256": "8762ee1e6333f07720766381c064e0235440001e9b1889bd8d399984948b729b",
+    "identity_sha256": "81069c6b52d2346b8b5d3f5f876ef0bcb7783b97dadc0ae0e3009db1982d3ba3"
+  },
+  "asset_gate": {
+    "method": "Read-only inputs. Repackage each query cache tensor in memory to verify original feature NPZ hash. Validate reference features against both receipts and original metadata. Replay the original cosine-min, query keep, float64 map resize/smoothing and float32 NPZ export in memory. Compare every map and metadata SHA against historical detail, every top10 score and decision exactly, and original keep area. Stop on the first mismatch.",
+    "budget": "602 exposed normal images, 72 reference images x 8 views, 1806 original map replays, shared CUDA nearest-neighbor only, 600 seconds, 2 GiB torch allocated, no encoder/model forward, training, or GT read. Preserve only compact native and keep arrays, no historical writes."
+  },
+  "spatial_gate": {
+    "discovery": "Seeds 17/29 only. For each keep grid, rank both native distance maps among kept tokens, average percentile ranks, select ten highest. Evaluate seed43 top10 hits /10 and mean seed43 within-keep percentile. Break equal values by increasing row-major index, and report discovery/evaluation cutoff ties.",
+    "controls": "Same-image geometry null uses exact expected overlap given counts per 8x8 token tile and foreground boundary ring (1, 2, >=3 grid steps using square erosion). Cross-image null transplants the same ten coordinates into five same-class normal images with nearest mean seed17/29 score among images with all ten positions kept, keep area within 10 percentage points, and exact boundary-ring match at no fewer than eight positions. Never use seed43 score or outcome to choose controls. Report support and omit cross-image effects where fewer than five qualify. Report overlap with each single discovery seed and smoothed-map sensitivity (max per non-overlapping 14x14 block; use same support and geometry controls).",
+    "primary": "All 602 normals, plus hard group fixed from discovery only (top ten in BOTH 17 and 29 within class). Report the analogous top-five intersection as sensitivity. Equal image weighting, class-level effects, stratified image bootstrap percentile intervals for the six-class macro pooled effects. No search over parameters.",
+    "decision": "Spatial recurrence passes only if >=4 classes each have >=80% matched-control coverage over all normals and mean native overlap beats BOTH geometry controls by >=0.10, and the discovery-hard group has >=3 eligible images in at least four of those classes with positive mean excess against both controls. To justify using recurrence beyond the simple strong baseline, also report macro overlap gain over each single-seed top10, with a 0.02 point floor on the smaller of the two gains for advancing to defect qualification. Failure of the recurrence gate stops this C as a method candidate. Failure of only the gain gate leaves a reliability observation.",
+    "independent_status": "All historical development images and seed43 were previously exposed. Image bootstrap is descriptive; source grouping remains unknown. This only assesses spatial recurrence, not defect discrimination."
+  }
+}
