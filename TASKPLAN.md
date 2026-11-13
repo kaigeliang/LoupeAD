@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：VisA 下一候选筛查（完成，自检）
+
+基于扩展六类 602 张封存正常图，类内前 5% 的 AD 三个 seed 配置对重合 50/90，AD 与模板/AE/AnomalyCLIP 对重合 32/270。优先检查 C 的同位置复现和正常/缺陷可分性；尚无方法晋级。下一关先核验同图三 seed 的 native 距离与坐标资产，旧两例有换 seed 后峰值位移。共同漏检及多类型部分命中保留为评价组。零新模型前向、训练或 GPU。见[筛查回执](research/outputs/historical_prior_art_audit_v1/README.md#9-下一候选筛查)。
+
 ## 当前：VisA 裁块正常响应与阈值复审（完成，独立算术复核通过）
 
 用户确认 A 收尾并授权复审 B。VisA 两类 Whole→Hi 新增 17 FP，11 个只换阈值可触发，6 个需分数与阈值同换；旧热点升分 5/17，新热点升分 16/17，后者在稳定 TN 中也常见。旧六类固定 clean 阈值的位移新增 Whole/Lo/Hi 30/108/134 次 FP。保留 B 为可靠性诊断，暂不晋级 Main Conference 方法主线。0 新检索、前向、训练或 GPU。见[专项复审](research/outputs/crop_fusion_pilot_v1/README.md#visa-专项正常响应与阈值复审)。
