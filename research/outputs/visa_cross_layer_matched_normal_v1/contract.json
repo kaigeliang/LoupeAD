@@ -1,0 +1,40 @@
+{
+  "scope": "VisA candle and pcb1 historical exposed cohort, 100 normal plus first 32 anomalous per class, K4 reference seeds 0/1/2",
+  "authorization": "User requested matched normal sealed-map comparison and cross-reference-seed repeatability; no model training.",
+  "script_sha256": "ba3f00aacc83738645d3bb36197cb685c0d1e80aca68a57eacc1a247ea14880e",
+  "projection_code_sha256": "12dbf02e6c1998b406f5b40c1fb64494646f193cd39284e91196f451b3ea9103",
+  "paths": {
+    "b1": "runs/cross_layer_b1_20261110/attempt01",
+    "b2": "runs/cross_layer_b2_20261110/attempt01",
+    "newer": "runs/cross_layer_seed_stability_v1/scoring_attempt01",
+    "scope": "projects/reference-influence-audit-20261109/research/outputs/context_mixture_pilot_v1/contract.json",
+    "a4": "runs/cross_layer_evidence_audit_full_20261110/attempt01/layer_feature_manifest.json"
+  },
+  "input_sha256": {
+    "runs/cross_layer_b1_20261110/attempt01/prediction_seal.json": "50dd15011fab4102eebdb73a3c7bfc059811452ceeb48b641170875f23c434b6",
+    "runs/cross_layer_b1_20261110/attempt01/b1_evaluation_seal.json": "3d84ad6077e9ff6536eb0d51b92c2d91d1d871296ed9e4ba02df37251e019fe7",
+    "runs/cross_layer_seed_stability_v1/scoring_attempt01/prediction_seal.json": "c5188ac87520a4eb7d424218233e7045d861b8590e4764ab69514f4fded4c731",
+    "runs/cross_layer_seed_stability_v1/scoring_attempt01/evaluation_seal.json": "b2f2dfe61073b69a1573a31695d4c6a5df6e38bd249cc2f1f75af0c70ec9a013",
+    "runs/cross_layer_b2_20261110/attempt01/b2_evaluation_seal.json": "8b3cf6a9eae6f9de69c7956f2ed8372afb68c704117cf8ea44ec035b790b5204",
+    "runs/cross_layer_evidence_audit_full_20261110/attempt01/layer_feature_manifest.json": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+    "projects/reference-influence-audit-20261109/research/outputs/context_mixture_pilot_v1/contract.json": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012"
+  },
+  "primary": "Area projection with B1 keep; transfer exact positive footprint at identical native grid coordinates to all same-class historical normal test images whose keep covers it. Negatives for both images equal intersection of keeps minus positives. Per-pair AUC with midties, then paired layer deltas for defect and normal maps; equal matched normal weights within each anomaly, equal anomaly weights within class.",
+  "primary_interaction": "(defect L9 AUC minus defect L12 AUC) minus (normal L9 AUC minus normal L12 AUC)",
+  "sensitivity": "B1 nearest projection on all eligible cases, and both projections on common anomaly cohort. No matching by score, sample dropping beyond positive or shared support checks, or retuning.",
+  "direction_screen": "Both actual defect delta and interaction positive in every one of 6 class/seed cells in area, and in both projections on the same anomaly cohort (eligible normal pools may differ). Descriptive gate; 95% intervals are unadjusted uncertainty summaries and separate from direction.",
+  "bootstrap_seed": 20261113,
+  "bootstrap_replicates": 4000,
+  "bootstrap_units": "crossed anomaly and normal images within class, shared weights across seeds and projections, fixed observed match graph, reject draws lacking eligible normal support for a sampled matched anomaly",
+  "budget": {
+    "encoder_forwards": 0,
+    "training_updates": 0,
+    "gpu": 0,
+    "nn": 0,
+    "rgb_decodes": 0,
+    "historical_gt_masks": 64,
+    "cpu_threads_max": 2,
+    "wall_seconds_max": 180,
+    "output_max_bytes": 1048576
+  }
+}
