@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：A/B 机制资格复审（完成，只读自检）
+
+统一读出下的全异常图局部指标未过原探索门，参考 seed 和 raw/ECDF 读出均改变救回图。整合已有 DCP-SFR 核验，补核 SubspaceAD、SGCAD 等及 CFF、光伏跨层检索先例。建议 A 暂缓晋升，仅保留可证伪的缺陷类型问题，B 保留为工作点对照。无新增评分或训练。文献边界、独立验证重启条件和课程缺口见[资格复审](research/outputs/historical_prior_art_audit_v1/README.md#7-机制资格复审2026-11-13)。
+
 ## 当前：B3全分辨率读出/融合混杂（完成，独立复核通过）
 
 按用户要求资格化并重渲染379图×L9/L12，758渲染SHA一致；80 cal先封存各臂阈值，配对native/render/ECDF/B3融合。历史FP/FN随读出和重校准及融合各自变化；阶段对照非因果归因，独立来源未知。0新增NN/encoder/GPU/原始GT；见[审计入口](research/outputs/b3_readout_confound_v1/README.md)。

@@ -1,6 +1,6 @@
 # Historical Evidence × Prior-Art Experimental Audit
 
-状态：**初轮证据审计及候选设计完成；SGCAD 图表/代码和部分先行工作完整配置仍未完成，创新性和方法选择未定。** 对照 Notion §39。读取已有实验回执及论文文本，未做新模型前向、评分、训练、GPU 或 GT 读取；历史测试均已曝光。外部资料检索截至 2026-11-11。作者声明、项目观测和我们的假设分别标注，所有候选都只是下一轮待冻结设计。
+2026-11-13 资格复审建议：**A 保留为有反例的诊断问题，暂缓晋升为论文主方法；B 保留为工作点对照。** 依据同读出局部证据、参考 seed 敏感性、B3 全图回放和先行工作的补充核对，见 [§7](#7-机制资格复审2026-11-13)。只读回执及封存表的描述性统计，0 新模型前向、评分、训练、GPU 或 GT 读取。以下 §1–6 为 2026-11-11 初轮审计；其中后续计划以 §7 与实际运行回执为准。
 
 ## 1. SGCAD 原文机制核对
 
@@ -61,3 +61,52 @@
 4. 冻结各候选量化通过门及具体计算预算，并做缓存资格检查；本审计不授权或声称已运行后续实验。
 
 独立复核：B 独立复查历史链、核对主要混杂和反例；已按B意见修正 nearest 投影和 SGCAD 记号冲突；DCP PDF 由A补充读取与表格视觉核验，B审查先于该补充，未冒充全部文献独立复现。
+
+## 7. 机制资格复审（2026-11-13）
+
+### 已有证据与反例
+
+| 证据 | 固定对照与结果 | 仍待判别 |
+|---|---|---|
+| B1：历史 L12 漏检 | 18 张中 L9 图内 AP 的 area 投影均值差 +0.10187，15/18 为正。nearest 投影仅 16 张有效，去掉一个 candle 后均值约 −0.001 | 按 L12 FN 条件化，投影及个例敏感。图内 AP 描述缺陷区和同图非缺陷区的排序 |
+| 同读出最小 A | 相同 native top1% 读出、既有 area 投影，128 张异常中只有 capsule 的类内 AP 差中位数为正，未过预设至少 3/4 类门槛。总体均值差 −0.00061，去掉最大正差后 −0.00355 | 反对 L9 的普遍局部优势，允许预先定义的缺陷类型有条件互补 |
+| B2 参考敏感性 | seed 0/1/2 的 L12→L9 FP/FN 分别为 51/18→45/11、70/21→55/28、55/11→77/10。pcb1 在 seed 1/2 的 Pixel AP 均下降 | 相同测试图和正常校准图反复使用，评估的是 reference 身份敏感性 |
+| B3 全图读出 | 固定 L12 后切换 native→rendered raw→ECDF，capsule 的 FN 为 4→8→11；L12+L9 融合仍为 11。四类从 L12 ECDF 到融合新增/移除 FP 22/3、救回/丢失 TP 4/1 | 每臂各自重估 q95，且同一批 20 张正常图同时用于 ECDF bank 和阈值。顺序差异无法拆成独立因果贡献 |
+| Hi/Lo 裁块 | 同 full-map top1% 读出的 Whole→Hi 新增 23 个 FP，其中 9 个分数没有升高，2 个只换分数并固定 Whole 阈值就会翻转。相对官方 native 的 Hi 结果 71/7、Lo 53/10 | 9 个翻转需要阈值变化；正常纹理、边缘或结构的响应来源尚未识别。两个 Whole 对照的 FP 口径不同 |
+| PCA_NN | 旧六类 clean 的 AD-P→PCA_NN 提高 Image AUROC 和 Pixel AP，AUPRO@0.05 下滑，联合门未过 | 子空间可改变检测与定位的权衡；本地 PCA+1NN 与论文的 PCA 残差方法不同 |
+| M1–M5 | 文件替换和校准都能移动正常工作点；加入同源扰动统计，对联合翻转率没有一致的跨类增量 | 只观测了历史正常 query；物理来源独立性和异常 FN 风险未知 |
+
+回执：[B1–B3](../cross_layer_evidence_audit_v1/README.md)、[参考 seed](../cross_layer_seed_stability_v1/README.md)、[最小 A/B](../evidence_mechanism_diagnostic_v1/README.md)、[全图 B3](../b3_readout_confound_v1/README.md)、[Hi/Lo](../crop_fusion_pilot_v1/README.md)、[PCA_NN](../course_p3_subspace_v1/README.md)、[M1–M5](../score_calibration_interaction_v1/README.md)。
+
+**本次新增的只读逐图核对。** 按 dataset/class/image/label 连接 [B3 预测](../b3_readout_confound_v1/attempt01/paired_predictions.csv) 和 [最小 A 定位表](../evidence_mechanism_diagnostic_v1/a_query.csv)，两表各 379 个唯一键且全匹配。在各自读出下比较 L12→L9，按原表的二值预测统计 0→1 和 1→0。
+
+| L12→L9 | 新增 / 移除 FP | 救回 FN / 丢失 TP | 救回图中 native 图内 AP 上升 |
+|---|---:|---:|---:|
+| 同 rendered raw | 20 / 13 | 7 / 1 | 7 / 7 |
+| 同 rendered ECDF | 40 / 8 | 6 / 2 | 4 / 6 |
+
+两种读出共有 3 张救回图、17 张新增 FP 图。raw 的 7 张救回均伴随 native 图内 AP 上升，给出了值得保留的局部线索。它们是事后按救回选出的样本，图内排序改善也不能保证触发报警的热点位于 GT 内。两种读出各自定义 L12 漏检集合，重叠数反映工作点依赖。本段是 A 自检的描述性重算；原回执的独立核验范围按原文。
+
+### 原文对照与排重
+
+| 原文及核对范围 | 机制、实验和对当前主张的约束 |
+|---|---|
+| [DCP-SFR](https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Defect_Cue-Preserved_Structural_Feature_Refinement_for_Few-Shot_Anomaly_Detection_CVPR_2026_paper.html) §3–4、Table 2（沿用 §2 的全文复核） | 早期 cue 放大、定位重建和边界细化已有直接先例。使用跨域训练及异常/像素监督；逐模块消融支持作者方法。冻结 K4 1NN 的局部证据存留仍需要本项目自己的控制 |
+| [SubspaceAD](https://arxiv.org/html/2602.23013v1#S4.SS7) §4.7 Table 3、App. F | 同一 4-shot PCA 残差框架中已做 DINOv2-G 中间七层、末七层、末层和 concat 消融。VisA 中间七层平均 I-AUROC 94.5，末层 89.1。作者列出缺失器件与正常变化/杂乱背景的失败例。中间层有效、无需训练均已有先例 |
+| [AnomalyDINO](https://arxiv.org/html/2405.14529) §3、§4.2、App. C.2 | 正常参考 patch 1NN，官方读出是 native patch top1% 均值。作者已对比分辨率、mask/rotation、native max 与渲染 max，并报告 cable/transistor 前景错剔、旋转可能遮蔽方向缺陷。项目的 full-map top1% 和 q95 应单列 |
+| [UniAD](https://arxiv.org/html/2206.03687) §§3.3、4.2、4.6、App. C | 224² 输入，固定 EfficientNet-B4 的四个 stage 对齐并拼接成 14² 网格；用全量正常训练共享重建模型，1000 epochs、五个评价 seed，消融 query embedding、neighbor mask、feature jitter。提供重建 shortcut 的对照解释，训练预算与少样本检索不同 |
+| [SGCAD](https://www.researchgate.net/publication/403189411_Semantically_Guided_Counterfactual_Model_for_Multiclass_Anomaly_Detection) 作者稿 §III、§IV.B/D/G | 多类正常数据训练重建；DBB 的双尺度及 CFO 的遮挡后残差修正覆盖宽泛的细节保存、误报偏差主张。作者明确指出 LOCO 的 Screw bag 小结构异常表现弱、提示数敏感及训练类固定。正式图表逐格、代码和校准子集规模仍待核 |
+| [Calibrated Feature Fusion](https://www.mdpi.com/1424-8220/26/7/2164) §§3.2、4.1、4.3–4.4 | 直接研究跨阶段尺度/语义不对齐。CLIP ViT-L/14@336，跨数据集训练 affine adapter，有 Focal/Dice 及阶段对齐损失；目标 K1/2/4 用于推理适配。Table 4 对照无 CFF、affine、MLP；四样本 MVTec affine 的分割 AP 57.9，无 CFF 为 54.9。其 feature alignment 与项目的正常分数 ECDF/q95 是不同环节 |
+| [Structure-Aware Photovoltaic EL Anomaly Detection with Frozen DINOv2](https://www.mdpi.com/2071-1050/18/20/10677) §§3.4–3.7、4.6–4.8，补充表索引 | 已扫描相同 L3/L6/L9/L12，在冻结 ViT-S/14 上结合 L9 全局、L6 局部检索及正常验证图 ECDF。PVEL-AD 的正常训练图、框级定位、异常验证用于融合权重和阈值选择，均与本项目不同。迁移分数饱和及有局部命中仍漏检已有实证先例 |
+
+### 判别方案及停止条件
+
+仅保留一个可重启的 A 问题：**固定检索协议后，预先定义的缺陷类型中，中间层在同一缺陷位置的排序优势能否跨参考来源保持，并超过面积及位置匹配的正常区域响应？** 竞争解释是读出和参考覆盖改变排序或工作点，或中间层对正常边缘也有同幅度提升。
+
+现有历史筛查已失败。若未来有先验可定义的缺陷类型和合格的独立来源，先用固定 L9/L12、相同网格/keep/距离/读出、两种事前规定的 GT 投影，按全体合格缺陷报告成对局部排序，并设同图非 GT 及匹配正常区域两个反证。原 L12 FN 仅作次级分层。用同参考预算的不同来源重复，正常 ECDF（若使用）与阈值分开估计。报警比较用独立正常校准冻结的同目标 FPR，实际 FP、FN、救回、TP 丢失按类报告。局部排序与图像报警分别判定。
+
+独立样本量、缺陷分层、最低局部效应、可接受 FP/TP 代价须在接触确认结果前冻结。若优势受单图、单类、参考 seed 或 GT 投影驱动，或同样出现在正常匹配区，停止 A 的主方法推进。即使局部机制通过，工作点若有明显恶化也停在诊断阶段。已有 [确认资格草案](../cross_layer_independent_confirmation_v1/README.md)；候选数据暴露及来源资格仍待建立。本轮保留 B 的阈值四格作对照，B 的正常热点机制和相对先行工作的贡献也未达到主线资格。
+
+### 课程独立交付
+
+以 VisA 原六类为新版课程主表，VisA12 及经典 MVTec 为扩展。Part 3 可用已实现的裁块融合和失败分析。先对照 [课程任务书核查](../../../docs/COURSE_REQUIREMENTS.md) 建立 K1/2/4/8 × seeds 0/1/2 的参考身份和回执对照，模板、官方 Part 2 和 Part 3 同参考，排序前 20 张正常图只供 demo 校准。报告应同时给未改官方 Part 2 与同读出 Whole 消融、六类图像/像素 AUROC 和稳定性、同设备效率、5 个困难例。旧裁块旧 seed 和已曝光四类实验不能填新版主表。GitHub 元数据确认仓库目前为 private。报告逐表回执、真实成员/贡献、demo 打包及人工验收仍待完成或核验。Canvas 提交及任务书在 LMS 的状态未核验。
