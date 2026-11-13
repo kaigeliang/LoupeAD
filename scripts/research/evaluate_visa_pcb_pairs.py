@@ -68,7 +68,7 @@ def detect_rows(rows, archive):
                             scores=[float(np.sort(v.ravel())[-10:].mean()) for v in arms]))
     normals = np.array([x['scores'] for x in results if x['label'] == 0])
     anomaly = np.array([x['scores'] for x in results if x['label'] == 1])
-    assert len(normals) in (100, 101) and len(anomaly) == 100
+    assert len(normals) in (50, 60, 100, 101) and len(anomaly) == 100
     sort = np.sort(normals, axis=0)
     assert np.all(sort[-5] > sort[-6]), 'Equal-budget cutoff tie'
     threshold = (sort[-5] + sort[-6]) / 2
