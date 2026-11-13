@@ -254,6 +254,23 @@ AD 是 AnomalyDINO common448 K4 seeds 17/29/43。其他配置为 common448 模�
 
 原两类图像级 TP 净增 2 张，额外四类净减 5 张。双 seed 在六类中救回 6 张、丢失 9 张。单 seed 救回和丢失各 4 张。配方的绝对表现接近基线，六类复算未见总体增益。此工作点用同一批历史正常图定阈值和比较，属于描述性结果。真实缺陷区域的配对结论覆盖 pcb3 与 pcb4，六类图像级对照不涉及区域可分性。
 
-其余六类 candle、capsules、cashew、chewinggum、fryum、pipe_fryum 共 960 张历史测试图。原基线目录中的三 seed 地图 NPZ 为 0，common448 特征 NPZ 有 3 个单图副本。检查已知研究缓存及归档路径后，仍缺全量同协议资产。因此 VisA12 总体结果未定，后续须恢复所缺缓存或用原冻结模型补取特征，并验证历史分数。旧缓存盘点及六类来源可追溯至[课程资产核查](../../../docs/COURSE_REQUIREMENTS.md#4-缓存复用按两个数据集实际文件盘点)和[机器回执](c_image_screen_six_result.json)。
+其余六类 candle、capsules、cashew、chewinggum、fryum、pipe_fryum 共 960 张历史测试图。原基线目录中的三 seed 地图 NPZ 为 0，common448 特征 NPZ 有 3 个单图副本。检查已知研究缓存及归档路径后，仍缺全量同协议资产。该轮仍缺 VisA12 总体结果。后续补齐见[完整 VisA12 复查](#visa12-完整图像级复查)。旧缓存盘点及六类来源可追溯至[课程资产核查](../../../docs/COURSE_REQUIREMENTS.md#4-缓存复用按两个数据集实际文件盘点)和[机器回执](c_image_screen_six_result.json)。
 
 既有 2,406 张正常与两类异常地图继续复用。新增四类 1,200 张异常地图的回放逐张匹配历史 SHA，用时 47.33 秒，零新 encoder 前向或训练。独立复核核对了全部 1,202 个图像 ID、18 个工作点、三臂共 180,600 个异常与正常分数对以及 pcb3/4 逐图历史一致性。逐图分数保留于服务器，汇总与哈希见机器回执。复现用[评估脚本](../../../scripts/research/evaluate_visa_c_image_screen.py)读取三份封存地图回执。
+
+
+### VisA12 完整图像级复查
+
+**固定双 seed 惩罚在完整 VisA12 上仍略低于原基线。** 按用户要求补齐 candle、capsules、cashew、chewinggum、fryum、pipe_fryum 六类，沿用已测六类的配方。完整队列覆盖官方 VisA12 划分中的 2,162 张历史测试图，含 962 正常与 1,200 异常。固定 K4、reference seeds 17/29/43、0.25 乘法惩罚及每类 5 个 FP。正常图少的类这一工作点为 10%，正常图最多的类约为 5%。每臂用同一批历史正常图定阈值和统计 FP。宏 AUROC 对 12 类等权。[执行前协议](c_image_full_protocol.json) · [汇总和哈希](c_image_full_result.json)
+
+| 范围 | 固定 FP | 原始 TP | 单 seed TP | 双 seed TP | 原始／单 seed／双 seed 宏 AUROC |
+|---|---:|---:|---:|---:|---|
+| 本轮补齐的原六类 | 30 | 508 | 509 | 507 | 94.97%／94.89%／94.86% |
+| 已测扩展六类 | 30 | 319 | 319 | 316 | 87.55%／87.33%／87.42% |
+| **VisA12** | **60** | **827** | **828** | **823** | **91.26%／91.11%／91.14%** |
+
+双 seed 相对原始分数救回 7 张、丢失 11 张，净减 4 张。12 类中 cashew、macaroni1、pcb4 的 TP 增加，fryum、pipe_fryum、macaroni2、pcb2、pcb3 下降，其余四类持平。单 seed 多检出 1 张，宏 AUROC 低 0.15 个百分点。此结果评价固定配方的图像级表现，区域可分性证据仍来自先前 PCB 配对。C 的正常响应位置复现保留为可靠性诊断，固定惩罚的主线资格结论保持。
+
+本轮使用旧退役日志的历史 SHA，逐份核验 960 个查询与 568 个参考旋转特征。450 个来自旧诊断或原缓存，1,078 个用原冻结 DINOv2-S/14 补取，所有特征哈希匹配。2,880 张重建地图逐张匹配历史哈希，原始分数、keep 面积和旧判断一致。共享 A6000 回放 234.59 秒，PyTorch 峰值 269,777,920 字节，零训练和 GT 掩膜读取。初次合并触发旧评价器的零前向检查，修正为核对本次已授权的前向账本后复算，地图无需重建。独立复核覆盖全部图像身份、36 个阈值、逐类 AUROC 和补齐六类的 2,880 个图像分数，分数最大误差约 1.11e−16。
+
+[补取和重放脚本](../../../scripts/research/recover_visa_c_original.py) · [完整评价脚本](../../../scripts/research/evaluate_visa_c_full.py)。服务器 `kliang-server:runs/visa_c_full_20261114/` 保留原历史特征 SHA 清单、紧凑地图、回放回执及 `eval_checked/full_evaluation.json` 逐图账本。

@@ -5,9 +5,7 @@ import io
 import json
 from pathlib import Path
 
-import cv2
 import numpy as np
-from PIL import Image
 from scipy.stats import rankdata
 
 
@@ -44,6 +42,8 @@ def maps(root, protocol_sha, *, expected_forwards=0):
 
 
 def transformed(mask, matrix, inverse):
+    import cv2
+
     flags = cv2.INTER_NEAREST | (cv2.WARP_INVERSE_MAP if inverse else 0)
     return cv2.warpAffine(mask, np.asarray(matrix), (448, 448), flags=flags)
 
@@ -82,6 +82,9 @@ def detect_rows(rows, archive):
 
 
 def assess_regions(rows, slots, archive, samples, rgb_root):
+    import cv2
+    from PIL import Image
+
     regions = []
     for row in rows.values():
         if not row['label'] or row['rejection']:
@@ -138,6 +141,8 @@ def assess_regions(rows, slots, archive, samples, rgb_root):
 
 
 def evaluate(paths):
+    import cv2
+
     protocol_sha = digest(paths.spatial_protocol.read_bytes())
     freeze = json.loads(paths.freeze.read_bytes())
     qualification = json.loads(checked(paths.pairs, freeze['geometry_sha256']))

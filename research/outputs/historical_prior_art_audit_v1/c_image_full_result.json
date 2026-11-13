@@ -1,0 +1,601 @@
+{
+  "protocol_sha256": "502aba251ee7de2a8dfe54faf86254b6a4ec7a2aac4bd4bbbe84d910dc316c25",
+  "evaluator_sha256": "366d50d8d95d6c101daeaaa0388430f337472a84588f3384c5d0d66345ebf548",
+  "producer_sha256": "2d7b0b20604e561725aa13aff192c5fe654054ca38ccaaf14f95bd58884455e0",
+  "original_replay_sha256": "19aaafd39de9c8b45cea5d62c250433ab64e8955f36cf4f389f5dcea4ffcf0bb",
+  "prior_six_sha256": "8798608784aab84936ce0193ae247011def6d3e7081cc0e746e25ea94de56ead",
+  "recovery": {
+    "status": "VISA_ORIGINAL_SIX_SCORE_REPLAY",
+    "protocol_sha256": "920ac6e836a9dfe68c0709dfee2dc81d728f6997de3a154fef484371cf3262cd",
+    "recovery_protocol_sha256": "502aba251ee7de2a8dfe54faf86254b6a4ec7a2aac4bd4bbbe84d910dc316c25",
+    "replay_sha256": "47053f426e8ad49cf2f5112dfa7953ceab43bd4b0639c82fe118fe2824d89b23",
+    "arrays_sha256": "539308b3561d52dbb2d0a39af907f65fc5a0a74d0ad53c49e9b6ec6d82c7f25f",
+    "n_queries": 960,
+    "n_maps": 2880,
+    "n_reference_views": 568,
+    "encoder_forwards": 1078,
+    "training": 0,
+    "gt_read": 0,
+    "counters": {
+      "fresh": 1078,
+      "cached": 450,
+      "map_sha_exact": 2880,
+      "map_sha_unmatched": 0
+    },
+    "by_class": {
+      "candle": {
+        "fresh": 123,
+        "cached": 173,
+        "map_sha_exact": 600,
+        "map_sha_unmatched": 0
+      },
+      "capsules": {
+        "fresh": 113,
+        "cached": 143,
+        "map_sha_exact": 480,
+        "map_sha_unmatched": 0
+      },
+      "cashew": {
+        "fresh": 112,
+        "cached": 134,
+        "map_sha_exact": 450,
+        "map_sha_unmatched": 0
+      },
+      "chewinggum": {
+        "fresh": 246,
+        "cached": 0,
+        "map_sha_exact": 450,
+        "map_sha_unmatched": 0
+      },
+      "fryum": {
+        "fresh": 238,
+        "cached": 0,
+        "map_sha_exact": 450,
+        "map_sha_unmatched": 0
+      },
+      "pipe_fryum": {
+        "fresh": 246,
+        "cached": 0,
+        "map_sha_exact": 450,
+        "map_sha_unmatched": 0
+      }
+    },
+    "elapsed_seconds": 234.5874237739481,
+    "torch_peak_allocated_bytes": 269777920,
+    "device": "NVIDIA RTX A6000"
+  },
+  "totals": {
+    "original_six": {
+      "fp": [
+        30,
+        30,
+        30
+      ],
+      "tp": [
+        508,
+        509,
+        507
+      ],
+      "lost": [
+        0,
+        1,
+        2
+      ],
+      "gained": [
+        0,
+        2,
+        1
+      ],
+      "macro_auroc": [
+        0.9496722222222224,
+        0.9489444444444444,
+        0.9485999999999999
+      ]
+    },
+    "extended_six": {
+      "fp": [
+        30,
+        30,
+        30
+      ],
+      "tp": [
+        319,
+        319,
+        316
+      ],
+      "lost": [
+        0,
+        4,
+        9
+      ],
+      "gained": [
+        0,
+        4,
+        6
+      ],
+      "macro_auroc": [
+        0.8754798679867987,
+        0.8732815181518152,
+        0.8742120462046206
+      ]
+    },
+    "visa12": {
+      "fp": [
+        60,
+        60,
+        60
+      ],
+      "tp": [
+        827,
+        828,
+        823
+      ],
+      "lost": [
+        0,
+        5,
+        11
+      ],
+      "gained": [
+        0,
+        6,
+        7
+      ],
+      "macro_auroc": [
+        0.9125760451045105,
+        0.9111129812981297,
+        0.9114060231023101
+      ]
+    }
+  },
+  "score_order": [
+    "raw_seed43",
+    "seed17_penalty",
+    "two_seed_penalty"
+  ],
+  "comparisons": {
+    "candle": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        75,
+        75,
+        75
+      ],
+      "threshold": [
+        0.1947571098804474,
+        0.14694289370461522,
+        0.14784453352820437
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "gained": [
+        0,
+        0,
+        0
+      ],
+      "auroc": [
+        0.9475,
+        0.9478,
+        0.9484
+      ],
+      "counts": {
+        "0": 100,
+        "1": 100
+      }
+    },
+    "capsules": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        88,
+        89,
+        88
+      ],
+      "threshold": [
+        0.1556710362434387,
+        0.11759037693011093,
+        0.12106888005978991
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "gained": [
+        0,
+        1,
+        0
+      ],
+      "auroc": [
+        0.9683333333333334,
+        0.9686666666666667,
+        0.969
+      ],
+      "counts": {
+        "0": 60,
+        "1": 100
+      }
+    },
+    "cashew": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        71,
+        72,
+        72
+      ],
+      "threshold": [
+        0.17850713133811952,
+        0.13556690231244817,
+        0.13602068197934183
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "gained": [
+        0,
+        1,
+        1
+      ],
+      "auroc": [
+        0.8874,
+        0.8872,
+        0.8854
+      ],
+      "counts": {
+        "0": 50,
+        "1": 100
+      }
+    },
+    "chewinggum": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        95,
+        95,
+        95
+      ],
+      "threshold": [
+        0.19151660203933715,
+        0.14574222235342799,
+        0.14657129341538147
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "gained": [
+        0,
+        0,
+        0
+      ],
+      "auroc": [
+        0.9836,
+        0.9838,
+        0.9838
+      ],
+      "counts": {
+        "0": 50,
+        "1": 100
+      }
+    },
+    "fryum": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        95,
+        95,
+        94
+      ],
+      "threshold": [
+        0.14260592460632326,
+        0.10892300611841119,
+        0.11002285817786464
+      ],
+      "lost": [
+        0,
+        0,
+        1
+      ],
+      "gained": [
+        0,
+        0,
+        0
+      ],
+      "auroc": [
+        0.9658,
+        0.9656,
+        0.9654
+      ],
+      "counts": {
+        "0": 50,
+        "1": 100
+      }
+    },
+    "pipe_fryum": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        84,
+        83,
+        83
+      ],
+      "threshold": [
+        0.2138109177350998,
+        0.1628712166987964,
+        0.16326456566131203
+      ],
+      "lost": [
+        0,
+        1,
+        1
+      ],
+      "gained": [
+        0,
+        0,
+        0
+      ],
+      "auroc": [
+        0.9454,
+        0.9406,
+        0.9396
+      ],
+      "counts": {
+        "0": 50,
+        "1": 100
+      }
+    },
+    "macaroni1": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        50,
+        52,
+        51
+      ],
+      "threshold": [
+        0.14943000972270964,
+        0.1129269939974386,
+        0.11395483677215737
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "gained": [
+        0,
+        2,
+        1
+      ],
+      "auroc": [
+        0.856,
+        0.859,
+        0.8611
+      ],
+      "counts": {
+        "0": 100,
+        "1": 100
+      }
+    },
+    "macaroni2": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        30,
+        29,
+        25
+      ],
+      "threshold": [
+        0.17866112291812897,
+        0.136204356396733,
+        0.13864830499343028
+      ],
+      "lost": [
+        0,
+        2,
+        5
+      ],
+      "gained": [
+        0,
+        1,
+        0
+      ],
+      "auroc": [
+        0.7862,
+        0.7726,
+        0.7751
+      ],
+      "counts": {
+        "0": 100,
+        "1": 100
+      }
+    },
+    "pcb1": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        53,
+        53,
+        53
+      ],
+      "threshold": [
+        0.19598402380943297,
+        0.15147112218302816,
+        0.15158614235870274
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "gained": [
+        0,
+        0,
+        0
+      ],
+      "auroc": [
+        0.9098,
+        0.9089,
+        0.9081
+      ],
+      "counts": {
+        "0": 100,
+        "1": 100
+      }
+    },
+    "pcb2": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        42,
+        42,
+        41
+      ],
+      "threshold": [
+        0.18514059782028197,
+        0.1409602101062551,
+        0.14150581712540194
+      ],
+      "lost": [
+        0,
+        0,
+        1
+      ],
+      "gained": [
+        0,
+        0,
+        0
+      ],
+      "auroc": [
+        0.8088,
+        0.8081,
+        0.8082
+      ],
+      "counts": {
+        "0": 100,
+        "1": 100
+      }
+    },
+    "pcb3": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        67,
+        66,
+        65
+      ],
+      "threshold": [
+        0.18048621118068695,
+        0.1377975768159474,
+        0.1389600556899636
+      ],
+      "lost": [
+        0,
+        2,
+        3
+      ],
+      "gained": [
+        0,
+        1,
+        1
+      ],
+      "auroc": [
+        0.9255445544554456,
+        0.9247524752475248,
+        0.922970297029703
+      ],
+      "counts": {
+        "0": 101,
+        "1": 100
+      }
+    },
+    "pcb4": {
+      "fp": [
+        5,
+        5,
+        5
+      ],
+      "tp": [
+        77,
+        77,
+        81
+      ],
+      "threshold": [
+        0.21210155189037322,
+        0.15992229696588675,
+        0.16293906329500288
+      ],
+      "lost": [
+        0,
+        0,
+        0
+      ],
+      "gained": [
+        0,
+        0,
+        4
+      ],
+      "auroc": [
+        0.9665346534653465,
+        0.9663366336633663,
+        0.9698019801980198
+      ],
+      "counts": {
+        "0": 101,
+        "1": 100
+      }
+    }
+  },
+  "status": "VISA12_FIXED_SCORE_SCREEN_COMPLETE",
+  "full_evaluation_sha256": "fd168b945c6c1e58ef1ca412e1b56bf8ae6150f30bab5b7be02aa7a9d16fd4de",
+  "remote_run": "kliang-server:runs/visa_c_full_20261114",
+  "full_evaluation_path": "eval_checked/full_evaluation.json",
+  "independent_review": {
+    "test_ids": 2162,
+    "cutoffs": 36,
+    "anomaly_normal_pairs_per_arm": 96200,
+    "original_six_scores_recomputed": 2880,
+    "max_abs_score_error": 1.1102230246251565e-16,
+    "scope": "Independent image identities, native midranks, score arithmetic, historical original scores, threshold, decisions and AUROC. Historical map parity receipt verified. Encoder and map regeneration were performed once by the producer."
+  }
+}
