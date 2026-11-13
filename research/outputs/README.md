@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [VisA 裁块正常响应与阈值复审](crop_fusion_pilot_v1/README.md#visa-专项正常响应与阈值复审)：封存小试工作点、同坐标热图、旧六类固定阈值下的扰动复算，B 暂不晋级。
+
 - [VisA 跨层缺陷区域与匹配正常区域对照](visa_cross_layer_matched_normal_v1/README.md)：candle/pcb1 同位置同面积及固定图对、负 patch 诊断；A 未过继续门。
 
 - [B3全分辨率读出/融合混杂审计](b3_readout_confound_v1/README.md)：封存地图资格、统一重渲染与逐臂校准配对诊断。
