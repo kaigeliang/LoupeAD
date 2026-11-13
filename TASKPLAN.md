@@ -4,6 +4,8 @@
 
 用户授权只用封存地图比较同位置同面积的缺陷与正常区域，K4 seeds 0/1/2。792 NPZ、64 历史 GT 核验通过。area 主分析 0/6 单元同时有正缺陷排序增益和正交互；pcb1 排序增益跨 seed 出现，缺陷特异性依赖 GT 投影。保留诊断结论，暂缓扩类与融合。0 新检索、前向、训练或 GPU。见[完整对照](research/outputs/visa_cross_layer_matched_normal_v1/README.md)。
 
+固定图对与负 patch 的后续诊断完成，独立算术复核通过。pcb1 共有正 patch 的真实排序三个 seed 均提高，交互为 +4.21/+6.35/−0.84 pp，三个区间均跨零，未过 3/3 继续门。固定图对缩小投影差距，固定负 patch 后仍存在，area 新纳入的正 patch 可算术分解该差距。A 主线资格审查结束，保留诊断证据。B 不自动晋级。0 新检索、前向、训练或 GPU。见[固定图对结果](research/outputs/visa_cross_layer_matched_normal_v1/README.md#固定图对与负-patch-的后续诊断)。
+
 ## 当前：A/B 机制资格及 Main Conference 主张筛查（完成，只读自检）
 
 用户明确 VisA 为研究主数据集，主评估目标为 VisA12。VisA 两类历史图中，13 张任一 seed 救回图只有 1 张三个 seed 都救回；历史结果只作开发证据。DT-FS 与 Beyond Benchmark Scores 覆盖同预算融合和宽泛层扫描，A 暂缓晋升。外部配对只用于补充同件真实缺陷响应机制，B 保留为工作点对照。见[资格复审及论文筛查](research/outputs/historical_prior_art_audit_v1/README.md#8-main-conference-主张筛查)。
