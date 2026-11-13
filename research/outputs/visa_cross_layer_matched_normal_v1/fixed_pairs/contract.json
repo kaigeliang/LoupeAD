@@ -1,0 +1,46 @@
+{
+  "scope": "VisA candle and pcb1 historical exposed cohort, 100 normal plus first 32 anomalous per class, K4 reference seeds 0/1/2",
+  "projection_code_sha256": "12dbf02e6c1998b406f5b40c1fb64494646f193cd39284e91196f451b3ea9103",
+  "paths": {
+    "b1": "runs/cross_layer_b1_20261110/attempt01",
+    "b2": "runs/cross_layer_b2_20261110/attempt01",
+    "newer": "runs/cross_layer_seed_stability_v1/scoring_attempt01",
+    "scope": "projects/reference-influence-audit-20261109/research/outputs/context_mixture_pilot_v1/contract.json",
+    "a4": "runs/cross_layer_evidence_audit_full_20261110/attempt01/layer_feature_manifest.json"
+  },
+  "input_sha256": {
+    "runs/cross_layer_b1_20261110/attempt01/prediction_seal.json": "50dd15011fab4102eebdb73a3c7bfc059811452ceeb48b641170875f23c434b6",
+    "runs/cross_layer_b1_20261110/attempt01/b1_evaluation_seal.json": "3d84ad6077e9ff6536eb0d51b92c2d91d1d871296ed9e4ba02df37251e019fe7",
+    "runs/cross_layer_seed_stability_v1/scoring_attempt01/prediction_seal.json": "c5188ac87520a4eb7d424218233e7045d861b8590e4764ab69514f4fded4c731",
+    "runs/cross_layer_seed_stability_v1/scoring_attempt01/evaluation_seal.json": "b2f2dfe61073b69a1573a31695d4c6a5df6e38bd249cc2f1f75af0c70ec9a013",
+    "runs/cross_layer_b2_20261110/attempt01/b2_evaluation_seal.json": "8b3cf6a9eae6f9de69c7956f2ed8372afb68c704117cf8ea44ec035b790b5204",
+    "runs/cross_layer_evidence_audit_full_20261110/attempt01/layer_feature_manifest.json": "6896ae1a48379acf63bb6af6fcdec07cf11ca95242dfc0ace56c26c775190326",
+    "projects/reference-influence-audit-20261109/research/outputs/context_mixture_pilot_v1/contract.json": "0c8422def0cac6e0f80a462f1f806942b2e1e1ab20663481be696244fb0a9012"
+  },
+  "bootstrap_seed": 20261113,
+  "bootstrap_replicates": 4000,
+  "bootstrap_units": "crossed anomaly and normal images within class, shared weights across seeds and projections, fixed observed match graph, reject draws lacking eligible normal support for a sampled matched anomaly",
+  "budget": {
+    "encoder_forwards": 0,
+    "training_updates": 0,
+    "gpu": 0,
+    "nn": 0,
+    "rgb_decodes": 0,
+    "historical_gt_masks": 64,
+    "cpu_threads_max": 2,
+    "wall_seconds_max": 180,
+    "output_max_bytes": 1048576
+  },
+  "authorization": "User requested fixed-pair projection diagnostic on the prior sealed VisA cohort.",
+  "script_sha256": "7476098e34c6d2c712ee4f3d0ab3ad9699e1ed90f0f57448192b74d08f544768",
+  "loader_sha256": "ba3f00aacc83738645d3bb36197cb685c0d1e80aca68a57eacc1a247ea14880e",
+  "primary": "Use same eligible anomaly cohort across stages: both projections have positives and at least one normal keep covers their union, with at least one shared negative outside the union. All eligible normals per stage, equally weighted within anomaly, then equal anomaly weight within class.",
+  "nesting": [
+    "Projection-specific eligible normals and negatives on fixed anomaly cohort.",
+    "Common eligible normal pairs, each projection still excludes only its own positives from negatives.",
+    "Common eligible normal pairs and identical negatives: keep intersection minus positive union."
+  ],
+  "decomposition": "On the final pair and negative pool, compare shared, area-only and nearest-only footprints against the same negatives. Empty subsets have no effect estimate. Verify per-pair positive-count weighted mixture of each projection from these parts for each map and layer.",
+  "continuation_screen": "pcb1 on shared positive patches, identical pairs and negatives: all seeds 0/1/2 must have strict positive L9-L12 defect AUC delta and strict positive defect-minus-normal interaction. candle is a counterexample check. This is a descriptive continuation screen on exposed data; absence or failure closes A as a method candidate in this research pass.",
+  "contrast": "nearest-minus-area gap at each nested stage; only final gap has paired intervals. Sequential changes are order-specific diagnostics, not separate causal effects."
+}
