@@ -1,0 +1,183 @@
+{
+  "freeze_sha256": "89f764b5d8f3c53699a7166d56998bde0f645cd29faa714465c9eb175991d7b1",
+  "evaluator_sha256": "2ecf58f486df014cb973bdbcf6ff678aaa79db11b0a0c39aaf17ca573102c27d",
+  "classes": {
+    "pcb3": {
+      "detection": {
+        "fp": [
+          5,
+          5,
+          5
+        ],
+        "tp": [
+          67,
+          66,
+          65
+        ],
+        "threshold": [
+          0.18048621118068695,
+          0.1377975768159474,
+          0.1389600556899636
+        ],
+        "lost": [
+          0,
+          2,
+          3
+        ],
+        "gained": [
+          0,
+          1,
+          1
+        ]
+      },
+      "region": {
+        "eligible_images": 21,
+        "eligible_regions": 29,
+        "paired_wins": [
+          0.9214285714285714,
+          0.8595238095238096,
+          0.8309523809523811,
+          0.8214285714285714
+        ],
+        "component_dispositions": {
+          "no_unique_slot": 87,
+          "eligible": 29,
+          "anchor_coverage": 32,
+          "normal_coverage": 5
+        },
+        "eligible_slots": {
+          "header": 9,
+          "central_ic": 11,
+          "clear_emitter": 1,
+          "dark_emitter": 1,
+          "trim_pot": 7
+        }
+      },
+      "geometry": {
+        "n_images": 201,
+        "normal_aligned": 56,
+        "anomaly_aligned": 43,
+        "qualified_anomalies": 42,
+        "normal_counterparts": 41,
+        "max_normal_reuse": 21,
+        "reviewed": [
+          "pcb3/Data/Images/Anomaly/090.JPG",
+          "pcb3/Data/Images/Anomaly/040.JPG",
+          "pcb3/Data/Images/Anomaly/085.JPG",
+          "pcb3/Data/Images/Anomaly/038.JPG"
+        ]
+      }
+    },
+    "pcb4": {
+      "detection": {
+        "fp": [
+          5,
+          5,
+          5
+        ],
+        "tp": [
+          77,
+          77,
+          81
+        ],
+        "threshold": [
+          0.21210155189037322,
+          0.15992229696588675,
+          0.16293906329500288
+        ],
+        "lost": [
+          0,
+          0,
+          0
+        ],
+        "gained": [
+          0,
+          0,
+          4
+        ]
+      },
+      "region": {
+        "eligible_images": 54,
+        "eligible_regions": 127,
+        "paired_wins": [
+          0.9935038212815991,
+          0.9566813639035863,
+          0.9440946502057613,
+          0.9393621399176953
+        ],
+        "component_dispositions": {
+          "eligible": 127,
+          "anchor_coverage": 122,
+          "normal_coverage": 30,
+          "no_unique_slot": 77
+        },
+        "eligible_slots": {
+          "top_right_hole": 1,
+          "usb": 76,
+          "central_ic": 5,
+          "upper_resistor": 15,
+          "middle_passive": 14,
+          "right_passive": 16
+        }
+      },
+      "geometry": {
+        "n_images": 201,
+        "normal_aligned": 99,
+        "anomaly_aligned": 75,
+        "qualified_anomalies": 74,
+        "normal_counterparts": 70,
+        "max_normal_reuse": 21,
+        "reviewed": [
+          "pcb4/Data/Images/Anomaly/021.JPG",
+          "pcb4/Data/Images/Anomaly/080.JPG",
+          "pcb4/Data/Images/Anomaly/062.JPG",
+          "pcb4/Data/Images/Anomaly/090.JPG"
+        ]
+      }
+    }
+  },
+  "enough_regions": true,
+  "regional_gate_pass": false,
+  "status": "STOP_FIXED_CANDIDATE_C_PENALTY",
+  "geometry_sha256": "ff1bc2a555323b22e961719757f0913a1a17b9880d4bd0eed9bb711839b8ba08",
+  "evaluation_sha256": "282368ada69d9a9202c6d678b70678051aa3c17eb96c49b229787dacfb9f02a8",
+  "anomaly_replay_sha256": "0175dd115aa9f03032ff5a654d2ca868e642bfc568f63704f6651718154ea449",
+  "anomaly_replay": {
+    "status": "EXACT_ANOMALY_MAP_REPLAY",
+    "protocol_sha256": "920ac6e836a9dfe68c0709dfee2dc81d728f6997de3a154fef484371cf3262cd",
+    "replay_sha256": "8c90963c58ff25c4ae9a331dcbc1225a162ab4e2e1db8b9c4a16f9f42b6f59a1",
+    "arrays_sha256": "28c0af9691844b90ce1d742c9b011f8b7315d2ccb5f9e6e19044bee07a34dd01",
+    "n_queries": 200,
+    "n_reference_views": 192,
+    "n_maps": 600,
+    "map_hashes_sha256": "221ff2c652d15742332a1be16bc6fd5ef0b60d651735bd331611396ae42e3408",
+    "encoder_forwards": 0,
+    "training": 0,
+    "gt_read": 0,
+    "elapsed_seconds": 19.960823563858867,
+    "torch_peak_allocated_bytes": 178790400,
+    "device": "NVIDIA RTX A6000"
+  },
+  "run_root": "kliang-server:runs/visa_c_pcb_pairs_20261113",
+  "detection_columns": [
+    "seed43_raw",
+    "seed17_penalty",
+    "two_seed_penalty"
+  ],
+  "regional_columns": [
+    "seed43_raw",
+    "seed43_percentile",
+    "seed17_penalty",
+    "two_seed_penalty"
+  ],
+  "independent_review": {
+    "n_images": 402,
+    "registration_attempts": 804,
+    "eligible_assignments": 580,
+    "additional_rejected_assignments": 2,
+    "cutoffs": 6,
+    "components": 509,
+    "eligible_components": 156,
+    "scope": "Recomputed stored geometry decisions, pair IDs, regional score ordering and arithmetic, and image-level cutoffs/decisions. No separate RGB inspection, encoder, retrieval or mask warp."
+  }
+}

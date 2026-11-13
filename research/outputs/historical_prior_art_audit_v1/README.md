@@ -1,6 +1,6 @@
 # Historical Evidence × Prior-Art Experimental Audit
 
-2026-11-13 资格复审：**A 已结束主方法资格审查，B 保留为可靠性诊断，暂不晋级。** 同读出、B3 回放和课程缺口见 [§7](#7-机制资格复审2026-11-13)；Main Conference 主张、逐图 seed 复现和配对数据资格见 [§8](#8-main-conference-主张筛查)。B 的阈值与空间证据见[VisA 裁块复审](../crop_fusion_pilot_v1/README.md#visa-专项正常响应与阈值复审)。[§9](#9-下一候选筛查)记录 VisA 候选 C 的初筛、空间复现和真实缺陷配对资格。以下 §1–6 为 2026-11-11 初轮审计；其中后续计划以更新和实际运行回执为准。
+2026-11-13 资格复审：**A 已结束主方法资格审查，B 保留为可靠性诊断，暂不晋级。** 同读出、B3 回放和课程缺口见 [§7](#7-机制资格复审2026-11-13)；Main Conference 主张、逐图 seed 复现和配对数据资格见 [§8](#8-main-conference-主张筛查)。B 的阈值与空间证据见[VisA 裁块复审](../crop_fusion_pilot_v1/README.md#visa-专项正常响应与阈值复审)。[§9](#9-下一候选筛查)记录 VisA 候选 C 的初筛、空间复现和真实缺陷检出对照。以下 §1–6 为 2026-11-11 初轮审计；其中后续计划以更新和实际运行回执为准。
 
 ## 1. SGCAD 原文机制核对
 
@@ -217,3 +217,21 @@ AD 是 AnomalyDINO common448 K4 seeds 17/29/43。其他配置为 common448 模�
 真实缺陷的资格核查覆盖四个 PCB 类的 VisA manifest（402 正常、400 异常）及既有定位回执。manifest 缺少部件、材质和实体配对标识。[pcb3 既有部件审查](../crossworktree_direction_audit_v1/bright_part_overlap_audit.json)在 100 张异常中找到 6 个同模板且面积合格的候选，唯一与 GT 相交的配对因板朝向差异落在另一部件上，验证通过数为 0。[pcb4 的 095 病例](../crossworktree_direction_audit_v1/pcb4_chip_trace_review.json)可作保护用反例，来自另一 CLIP 配置。[现存字节一致的病例地图](../crossworktree_direction_audit_v1/missing_support_recovery_receipt.json)只覆盖四个 PCB 类共 7 张按原失败选出的异常图，无法作完整对照。下一步应先冻结至少两个 PCB 类的部件、材质与姿态对应清单，按 RGB 及结构核验并记录排除，封存后才连接 GT 和分数。检出保护及 Main Conference 方法资格目前待证。
 
 复现时用[地图重放器](../../../scripts/research/replay_visa_c_spatial.py)执行冻结协议，已有服务器回放保存在 `runs/visa_c_spatial_20261113/replay/`。用[分析脚本](../../../scripts/research/analyze_visa_c_spatial.py)依次传入协议、`replay.json`、`arrays.npz` 及新输出路径。服务器保留 `analysis.json`（初版）和 `analysis_exact.json`（整数秩和修订版），两版哈希见机器回执。
+
+
+### VisA PCB 配对与缺陷检出结果
+
+**候选 C 的固定高响应惩罚未通过晋级门槛。** 保留正常图同位置复现的可靠性观察。用 pcb3 和 pcb4 做真实缺陷对照，因为两类 RGB 有可辨认的部件、安装孔和姿态标志。以原始 RGB 固定部件位置与可见表面类型，逐图比较 0° 与 180° 配准，核对多个标志。每张异常图最多选五张姿态接近的正常图。两类均纳入全部 100 异常和 101 正常进行几何筛查。配对在读取地图和 GT 前封存。详见[协议](c_pcb_pair_protocol.json)和[封存回执](c_pcb_pair_freeze.json)。
+
+| 类别 | 可配五张正常图的异常图 | GT 和传输面积合格的异常图／组件 | 区域胜率，原始距离／原百分位／单 seed 惩罚／双 seed 惩罚 | 每类 5 FP 的 TP，原始／单 seed／双 seed |
+|---|---:|---:|---|---|
+| pcb3 | 42/100 | 21／29 | 92.14%／85.95%／83.10%／82.14% | 67／66／65 |
+| pcb4 | 74/100 | 54／127 | 99.35%／95.67%／94.41%／93.94% | 77／77／81 |
+
+区域胜率比较异常 GT 组件与五个同设计位置、相同投影区域的正常对照，先按异常图聚合。双 seed 惩罚在 pcb3 比原百分位低 3.81 个百分点、比单 seed 低 0.95 点，pcb4 分别低 1.73、0.47 点。两类均达到 10 图的预定资格门槛。pcb4 原百分位已有 95.67%，从该点最多只能再升 4.33 点，低于预设 5 点门槛。这一上限不改变两类实际回落的方向。
+
+图像级比较覆盖两类全部 402 图，按每臂同一批 101 张正常图定恰好 5 个误报。与原 seed43 相比，双 seed 惩罚在 pcb3 丢失 3 个原 TP、救回 1 个，在 pcb4 保住 77 个原 TP、救回 4 个。该工作点是历史样本上的等预算比较。图像臂使用乘法惩罚，区域臂使用百分位减法，两者结果不能作直接归因。
+
+旧的 pcb3/053 只通过 180° 配准，因无同方向正常对照被排除。pcb4/063 只有两张合格正常图。人工智能审图抽查了 8 张异常图及其 40 个配对，确认抽查中的设计位置和表面类型对应。实体工件身份、真实材料成分与近重复未核实。几何筛查后 pcb3/pcb4 合格候选占 42%／74%，同一正常图最多作为 21 张异常图的对照，pcb4 合格组件 76/127 来自 USB 区域。配对结果适用于这个已曝光、受筛选的子集。
+
+独立复算核对 402 图、804 个方向判定、580 个合格配对、509 个 GT 组件去留、156 个合格组件的区域胜率和 6 个工作点，未另行重算地图与 mask 变换。602 张正常图沿用上轮回放，200 张异常图的 600 张地图与历史 SHA 逐张一致。共享 GPU 只重放检索，异常回放 19.96 秒，零 encoder 前向和训练。CPU 配对、回放与评价代码见[配对器](../../../scripts/research/qualify_visa_pcb_pairs.py)、[回放器](../../../scripts/research/replay_visa_c_spatial.py)及[评价器](../../../scripts/research/evaluate_visa_pcb_pairs.py)。逐图结果与审图面板保留在 `kliang-server:runs/visa_c_pcb_pairs_20261113/`，汇总与哈希见[机器回执](c_pcb_pair_result.json)。
