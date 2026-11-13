@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [VisA 跨层缺陷区域与匹配正常区域对照](visa_cross_layer_matched_normal_v1/README.md)：candle/pcb1 三个 reference seed 的同位置、同面积对照；主投影方向筛查未通过。
+
 - [B3全分辨率读出/融合混杂审计](b3_readout_confound_v1/README.md)：封存地图资格、统一重渲染与逐臂校准配对诊断。
 
 - [两项 Evidence Mechanism 最小诊断](evidence_mechanism_diagnostic_v1/README.md)：封存资产资格、同读出跨层及裁块阈值分解，历史开发诊断。
