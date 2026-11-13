@@ -21,10 +21,11 @@ def checked(path, expected):
     return payload
 
 
-def maps(root, protocol_sha):
+def maps(root, protocol_sha, *, expected_forwards=0):
     metadata = json.loads((root / 'replay.json').read_bytes())
     assert metadata['protocol_sha256'] == protocol_sha
-    assert metadata['encoder_forwards'] == metadata['training'] == metadata['gt_read'] == 0
+    assert metadata['encoder_forwards'] == expected_forwards
+    assert metadata['training'] == metadata['gt_read'] == 0
     assert metadata['n_maps'] == 3 * len(metadata['rows'])
     with np.load(io.BytesIO(checked(root / 'arrays.npz', metadata['arrays_sha256'])), allow_pickle=False) as z:
         native, keep = z['native'], z['keep']

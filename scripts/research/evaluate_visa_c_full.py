@@ -27,7 +27,11 @@ def run(args):
     receipt = json.loads(raw_receipt)
     assert receipt['status'] == 'VISA_ORIGINAL_SIX_SCORE_REPLAY'
     assert receipt['recovery_protocol_sha256'] == digest(protocol)
-    archive = maps(args.replay, pins['spatial_protocol'])
+    counters = receipt['counters']
+    assert counters['fresh'] + counters['cached'] == 1528
+    assert 0 <= counters['fresh'] <= p['budget']['forward_cap']
+    assert counters['map_sha_exact'] == 2880 and counters['map_sha_unmatched'] == 0
+    archive = maps(args.replay, pins['spatial_protocol'], expected_forwards=counters['fresh'])
     original = {}
     for category in p['remaining_classes']:
         rows = [r for r in receipt['rows'] if r['category'] == category]
