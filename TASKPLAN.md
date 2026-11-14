@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：SubspaceAD 与 HiFusion 同参考对照（运行中）
+
+用户授权复现已有方法并与 HiFusion 比较。VisA12 clean、K4、seed 17/29/43，2,162 测试图、144 参考位置及 1,200 异常掩码身份核验通过；官方 SubspaceAD commit `ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7`、DINOv2-G 权重 SHA256 `c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051`。目录 [subspacead_matched_v1](research/outputs/subspacead_matched_v1/) 保存协议与适配；服务器 `runs/subspacead_comparison_20261114` 串行执行，单元独立保存，显存不足等待或失败停止。candle/seed17 已完成：SubspaceAD/HiFusion I-AUROC 94.36/96.54%，按同一测试正常图 5 FP 中点规则 TP 61/80；不是独立确认或部署校准。像素分辨率及模型预算不同，不作无条件等协议结论；其余单元运行中，未做独立复核。
+
 ## 当前：VisA12 正常校准高响应覆盖（完成，独立复核通过）
 
 macaroni2 校准 RGB 与叠图已见同类曲边、尖端和垫面细线。测试热点峰值、过线面积同时超出两臂各自校准最大值且同一图稳定跨三 seed 的，macaroni2 有 3 张，chewinggum 与 pcb1 各 1 张。锁定原阈值，零新推理和训练。[覆盖诊断](research/outputs/p3_crop_boundary_v1/README.md#正常校准图的高响应覆盖)。

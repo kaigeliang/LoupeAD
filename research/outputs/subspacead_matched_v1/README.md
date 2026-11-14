@@ -1,0 +1,15 @@
+# SubspaceAD 与 HiFusion 同参考对照（运行中）
+
+用户授权在 VisA12 比较作者 SubspaceAD 与已有 HiFusion。状态：**运行中，不是完整实验或独立确认**。执行身份和配置见 [protocol.json](protocol.json)；控制器逐类别、逐 seed 保存结果，失败停止。服务器目录 `runs/subspacead_comparison_20261114`，RTX A6000 共享运行。
+
+作者代码 [SubspaceAD](https://github.com/CLendering/SubspaceAD)，commit `ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7`。基于原版，用 [补丁](matched_main.patch) 保存逐图原始分数、以数值等价的数组累计替代逐像素 Python 标量列表，并附加 Pixel AP；模型、拟合和作者评价公式未有意修改。通过只包含对应参考图的目录适配 12 类、seed 17/29/43 的 HiFusion K4 参考。2,162 测试图、144 参考位置与 1,200 异常掩码经 SHA256 或二值一致性检查，均通过。测试集此前用于开发，不能叫独立确认。
+
+权重 `facebook/dinov2-with-registers-giant` 的 SHA256 已核验；作者设定 672、七个中间层取均值、每张参考 30 个旋转增强、PCA 方差 99%。HiFusion 是 ViT-S/14、448 全图及原图裁块，预算、几何、校准、读出不同。同参考测试控制了身份，不代表同模型或计算预算。像素评价分别在 672 和 448 上计算，不是完全同协议对比。
+
+## 已完成：candle / seed 17
+
+200 张测试图、100 正常 / 100 异常，同 4 张参考。SubspaceAD 的 I-AUROC **94.36%**，HiFusion **96.54%**。测试正常图按第五和第六高分中点选出各方法的 5 FP 工作点，SubspaceAD 检出 **61/100**，HiFusion **80/100**；此点使用测试正常图，仅作诊断。此前曾临时使用第六高分作阈值，产生 72/83 的数字，现已更正，AUROC 未受影响。[SubspaceAD 逐图分数](subspace_candle_seed17.csv)。
+
+作者 SubspaceAD 在 672 网格上 Pixel AP 22.96%、Pixel AUROC 99.43%、AUPRO@0.30 98.23%；HiFusion 的 448 地图依次为 35.49%、98.61%、97.58%。分辨率、投影、后处理和具体统计实现不同，像素数字只作协议差异明确的观察。
+
+仅自检，尚未独立复核。后续应验算各单元标签、样本数、逐类指标与阈值 tie；逐 seed 汇总仅在所有 12 类完成后生成，不用局部类别作为全量结果。
