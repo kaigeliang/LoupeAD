@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE_INDEPENDENTLY_REVIEWED",
+  "prior_calibrated_pixel_receipt_sha256": "9462811ec71c18a303ecd771731627d8bd89dd09b766098447eb85d1b7a0024e",
+  "scope": "VisA12 clean K4 seeds 17/29/43, 600 unique normal threshold-calibration and 962 test normals. Every image repeats over all three seeds. Raw maps and pixel cutoffs reused.",
+  "test_count_parity": "All per-image normal test counts exact to prior sealed outputs. Each of 72 arm cells has exactly 501 calibration FP pixels.",
+  "comparison": "At least one pixel over cutoff incidence and mean pixel count conditional on exceeding multiply to pixel FPR. Symmetric two-term decomposition; descriptive. Unique-normal-image rank sums counts over seeds. Trim ranks separately within each split, removing ceil(N*fraction).",
+  "seed43": "Frozen original fully calibrated image + locked pixel gate is primary; standalone pixel and fixed-5-FP image gate are secondary.",
+  "new_model_forwards": 0,
+  "training_updates": 0,
+  "independent_review": "PASS for 72 arm cell calibration totals, all test normal counts, per-cohort/class frequency and extent arithmetic, matched tail trims and seed43 joint outcomes including leave-largest-out.",
+  "artifacts": {
+    "added.json.gz": "75544428b2f4c067325ff77e489ac0abcc469f2a75abd6c5e1f9c6ce5c6f8be7",
+    "original.json.gz": "e5d2a45f4ab38867762f39c95d30f5769144de2440956894af1d44ad8522948c",
+    "summary.json": "e07e6211c32fe79d732ecb2f77e7b33e58f96d688994dc19bf707266e2d1098f"
+  }
+}

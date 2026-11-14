@@ -111,6 +111,38 @@ python scripts/research/summarize_visa12_hifusion.py --frozen "$FROZEN" \
 
 [新增六类封存阈值](evidence/visa12_hifusion_v1/calibrated_pixels/added/thresholds.json) · [原六类封存阈值](evidence/visa12_hifusion_v1/calibrated_pixels/original/thresholds.json) · [逐类逐 seed 汇总](evidence/visa12_hifusion_v1/calibrated_pixels/summary.json) · [复现回执](evidence/visa12_hifusion_v1/calibrated_pixels/receipt.json)。复用全部封存热图，仅 CPU 回放，零模型前向和训练。复现先用 scripts/research/evaluate_visa12_calibrated_pixels.py 的 calibrate 阶段输出阈值，再用 test 阶段产生逐图计数。scripts/research/summarize_visa12_calibrated_pixels.py 聚合两组结果。
 
+### 像素误报漂移与 seed 43 类别贡献
+
+**测试像素误报的增量主要发生在已经出现越阈像素的正常图上。** 对 600 张封存正常校准图和 962 张测试正常图逐图重放原阈值，每张图在 3 个 seed 各有一个结果。“有误报”指至少 1 个像素过线。
+
+| 范围 | 方法 | 图像×seed 有误报比例，校准 → 测试 | 有误报时平均像素数，校准 → 测试 | 测试像素 FPR / 校准 |
+|---|---|---:|---:|---:|
+| 新增六类 | HiFusion | 10.89% → 11.79% | 92 → 179 | 2.10× |
+| 新增六类 | LoFusion | 10.22% → 13.73% | 98 → 178 | 2.45× |
+| 完整十二类 | HiFusion | 10.50% → 11.43% | 95 → 195 | 2.23× |
+| 完整十二类 | LoFusion | 10.17% → 12.86% | 99 → 190 | 2.43× |
+
+FPR 等于“有误报比例 × 有误报时的平均像素比例”。按两个替换顺序平均分解，新增六类 Hi／Lo 的 FPR 增量中 89%／66% 来自每次越阈时标出的像素更多；完整十二类为 89%／73%。这是描述性分解。全十二类中位数的峰值相对阈值只从 Hi 0.760→0.766、Lo 0.765→0.768，top1% 均值的中位数变化更小。
+
+- 新增六类 602 张测试正常图中，Hi 的 479 张、Lo 的 465 张在三个 seed 都没有越阈像素。各方法最高的 10 张图累计贡献了 44.2%／40.3% 的误报像素。macaroni2 单类贡献了 45.0%／43.6%。两种方法最大单图都是 macaroni2/0569.JPG，合计 2,875／2,671 个误报像素×seed。
+- 在校准和测试正常图中分别去掉最高的约 5% 原图，按同一原图三个 seed 的总误报像素数排序，新增六类保留部分的测试／校准 FPR 比仍为 1.43×／2.36×。完整十二类为 1.49×／2.23×。逐类别分别裁剪再宏平均也保留差距。增量呈上尾主导；即使去掉最极端的一小批图，剩余过线图仍贡献了更多误报。这个裁剪是事后诊断。
+- 这些热图说明了误报增量出现在哪一段分布。其数据成因仍未验证，50 张正常校准图对罕见热点的覆盖程度也有待单独检验。
+
+**seed 43 的收益主要集中在三个类别。** 新增六类在图像与像素阈值都只用正常图校准时，Hi 净多命中 57 个区域，六类宏平均 +2.35 pp。
+
+| 类别 | Hi / Lo 联合区域命中数 | Hi−Lo |
+|---|---:|---:|
+| pcb4 | 55 / 27 | +28 |
+| pcb1 | 122 / 108 | +14 |
+| macaroni2 | 229 / 217 | +12 |
+| macaroni1 | 395 / 391 | +4 |
+| pcb3 | 87 / 84 | +3 |
+| pcb2 | 106 / 110 | −4 |
+
+pcb4 的 +28 来自 21 张净改善图，单图最大 +6。去掉 pcb4 后，仍为 +29 个区域、+1.60 pp。一起去掉 pcb4、pcb1、macaroni2 后，只剩 +3 个区域、+0.11 pp。全十二类 seed 43 净增 +100，原六类贡献 +43，其中 pipe_fryum 贡献 +31。所有区域数均是同一固定工作点下的配对描述。
+
+[逐图正常热图回放](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/added.json.gz) · [完整汇总](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/summary.json) · [核验回执](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/receipt.json)。复现入口为 scripts/research/audit_visa12_normal_pixel_drift.py 和 scripts/research/summarize_visa12_normal_pixel_drift.py。零新增推理或训练。
+
 ## 1. 先理解结果与局限
 
 原六类 `candle/capsules/cashew/chewinggum/fryum/pipe_fryum`，K=4、seed=17/29/43，clean、dim_070、bright_130、shift_12_m8。每类50 normal-fit和50 normal-threshold另计，不能宣传为仅使用4张正常图。960张不同测试图反复用于各条件/seed，重复判断不是独立样本；这些图已用于方法开发，不能重标为独立确认集。
