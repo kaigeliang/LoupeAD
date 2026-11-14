@@ -20,4 +20,16 @@
 
 150 张测试图、50 正常 / 100 异常，同 4 张参考。SubspaceAD / HiFusion 图像 AUROC 为 **98.64% / 94.80%**；按测试正常图 5 FP 中点规则，TP 为 **94 / 83**。这是 HiFusion 低于 SubspaceAD 的反例，不能省略。[逐图分数](subspace_cashew_seed17.csv)及[对照回执](partial_comparison.json)。原运行中断原因未知，第二次在独立输出目录完整完成。
 
+## 已完成：chewinggum / seed 17
+
+150 张测试图、50 正常 / 100 异常。SubspaceAD / HiFusion 图像 AUROC 为 **99.22% / 98.58%**；按测试正常图 5 FP 中点规则，TP 为 **100 / 96**。[逐图分数](subspace_chewinggum_seed17.csv)及[对照回执](partial_comparison.json)。
+
+## 已完成：fryum / seed 17
+
+150 张测试图、50 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **97.04% / 98.38%**；按测试正常图 5 FP 中点规则，TP 为 **94 / 97**。[逐图分数](subspace_fryum_seed17.csv)及[对照回执](partial_comparison.json)。
+
+## 已完成：macaroni1 / seed 17
+
+200 张测试图、100 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **94.33% / 92.44%**；按测试正常图 5 FP 中点规则，TP 为 **65 / 72**。排序优势和该工作点检出优势方向不同。[逐图分数](subspace_macaroni1_seed17.csv)及[对照回执](partial_comparison.json)。
+
 仅自检，尚未独立复核。后续应验算各单元标签、样本数、逐类指标与阈值 tie；逐 seed 汇总仅在所有 12 类完成后生成，不用局部类别作为全量结果。

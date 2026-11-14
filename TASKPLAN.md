@@ -2,7 +2,7 @@
 
 ## 当前：SubspaceAD 与 HiFusion 同参考对照（运行中）
 
-用户授权复现已有方法并与 HiFusion 比较。VisA12 clean、K4、seed 17/29/43，2,162 测试图、144 参考位置及 1,200 异常掩码身份核验通过；官方 SubspaceAD commit `ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7`、DINOv2-G 权重 SHA256 `c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051`。目录 [subspacead_matched_v1](research/outputs/subspacead_matched_v1/) 保存协议与适配；服务器 `runs/subspacead_comparison_20261114` 串行执行，单元独立保存，显存不足等待或失败停止。candle/seed17 与 capsules/seed17 已完成：SubspaceAD/HiFusion I-AUROC 分别 94.36/96.54% 和 97.35/99.55%，按同一测试正常图 5 FP 中点规则 TP 分别 61/80 和 86/99；不是独立确认或部署校准。像素分辨率及模型预算不同，不作无条件等协议结论；cashew 原运行中断原因未知，保留日志并以 tmux/独立输出重试成功：SubspaceAD/HiFusion I-AUROC 98.64/94.80%，5 FP 中点 TP 94/83，为 HiFusion 低于对照的反例。其余单元排队，未做独立复核。
+用户授权复现已有方法并与 HiFusion 比较。VisA12 clean、K4、seed 17/29/43，2,162 测试图、144 参考位置及 1,200 异常掩码身份核验通过；官方 SubspaceAD commit `ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7`、DINOv2-G 权重 SHA256 `c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051`。目录 [subspacead_matched_v1](research/outputs/subspacead_matched_v1/) 保存协议与适配；服务器 `runs/subspacead_comparison_20261114` 串行执行，单元独立保存，显存不足等待或失败停止。candle/seed17 与 capsules/seed17 已完成：SubspaceAD/HiFusion I-AUROC 分别 94.36/96.54% 和 97.35/99.55%，按同一测试正常图 5 FP 中点规则 TP 分别 61/80 和 86/99；不是独立确认或部署校准。像素分辨率及模型预算不同，不作无条件等协议结论；cashew 原运行中断原因未知，保留日志并以 tmux/独立输出重试成功：SubspaceAD/HiFusion I-AUROC 98.64/94.80%，5 FP 中点 TP 94/83，为 HiFusion 低于对照的反例。seed17 另完成 chewinggum、fryum、macaroni1，前六类详见本轮入口；其余单元排队，未做独立复核。
 
 ## 当前：VisA12 正常校准高响应覆盖（完成，独立复核通过）
 
