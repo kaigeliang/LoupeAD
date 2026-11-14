@@ -56,7 +56,7 @@
 
 - [允许变化/验收规则资格审查](normality_spec_qualification_v1/README.md)：AB-006由A直接完成；LogicQA/Echo/SCAN构成直接先例，公开规则存在但当前VisA规格绑定未资格化，不将通用“增加规则/语义”立项；零新实验。
 
-- [跨版本方法、失败与未完成证据图谱](research_evidence_map_v1/README.md)：AB-005只读综合；覆盖登记工作区168结果目录，保留阳性/固定负结果/不确定/资格未满足的区别，识别重复选题与尚未闭合的问题；本轮零新实验。
+- [跨版本方法、失败与未完成证据图谱](research_evidence_map_v1/README.md)：AB-005只读综合；覆盖登记工作区168结果目录，保留阳性/固定负结果/不确定/资格未满足的区别，识别重复选题与尚未闭合的问题；含 [VisA12 与历史最佳结果复查](research_evidence_map_v1/README.md#7-截至-2026-11-14-的最佳实测结果复查)。
 
 - [现代检测器冻结矩阵与独立确认](modern_confirmation_v1/README.md)：22组历史配对及MPDD六类独立确认完成；扩库充分覆盖净增稳健，局部退步对校准敏感，预设风险信号未通过跨类门槛。
 

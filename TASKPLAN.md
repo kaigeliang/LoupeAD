@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：历史最佳表现复查（完成）
+
+完整 VisA12 基线最高图像 AUROC 为 AnomalyDINO native448 K8 的 93.51%，Pixel AP 最高为 common448 K8 的 42.95%。按每类固定 5 FP 重放同一批 VisA12，K4→K8 的 common448 三 seed 分别多检出 19／37／34 张，独立复核通过，参考预算加倍。原六类 HiFusion 的 clean 表现与 EA_split 的四条件综合表现均有可保留的收益，仍有对应误报和类别代价。零新模型前向或训练。见[历史最佳结果复查](research/outputs/research_evidence_map_v1/README.md#7-截至-2026-11-14-的最佳实测结果复查)。
+
 ## 当前：VisA12 候选 C 固定配方复查（完成，独立复核通过）
 
 全部 2,162 张历史测试图，每类 5 FP。原始、单 seed、双 seed 共检出 827／828／823 张，宏 AUROC 91.26%／91.11%／91.14%。补齐六类双 seed 净减 1 张，全 12 类净减 4 张。450 个历史缓存与 1,078 个原冻结模型前向逐份匹配原特征 SHA，2,880 张重建地图逐张匹配历史 SHA，零训练。见[VisA12 完整图像级复查](research/outputs/historical_prior_art_audit_v1/README.md#visa12-完整图像级复查)。
