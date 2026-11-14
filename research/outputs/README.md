@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [VisA12 HiFusion 固定误报扩展](p3_crop_boundary_v1/README.md#visa12-hifusion-固定误报扩展)：完整 clean K4 三 seed，新增六类保留相对 Whole 的检出及定位收益；LoFusion 保留大部分定位收益。
+- [VisA12 HiFusion 固定误报扩展](p3_crop_boundary_v1/README.md#visa12-hifusion-固定误报扩展)：完整 clean K4 三 seed，新增六类保留相对 Whole 的检出及定位收益；LoFusion 保留大部分定位收益。附 Hi–Lo 的逐图分数支持及像素阈值回放。
 
 - [VisA 裁块正常响应与阈值复审](crop_fusion_pilot_v1/README.md#visa-专项正常响应与阈值复审)：封存小试工作点、同坐标热图、旧六类固定阈值下的扰动复算，B 暂不晋级。
 

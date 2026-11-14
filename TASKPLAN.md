@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：VisA12 Hi–Lo 热图归因（完成，独立复核通过）
+
+完整十二类有 92／33 次 Hi-only／Lo-only 图像×seed 判定。新增六类的 68 次 Hi-only 中，52 次有 GT 内图像分数正贡献。原像素阈值下 33 次命中至少一个缺陷区域，34 次全图无像素越阈。原联合区域命中 Hi／Lo 28.17%／28.19%，同等测试正常像素误报预算下 32.05%／30.33%。只读封存 CPU 回放，零新前向或训练。[配对诊断](research/outputs/p3_crop_boundary_v1/README.md#hifusion-与-lofusion-配对热图归因)。
+
 ## 当前：VisA12 HiFusion 固定误报扩展（完成，独立复核通过）
 
 用户授权沿用历史 HiFusion clean 配方，固定 K4 和每类每 seed 5 FP，对照 Whole 同读出及 LoFusion。新增六类 Hi 对 Whole 多检出 47 / 68 / 72 张，Pixel AP 34.56%→41.29%，AUPRO@0.05 68.45%→77.73%，18/18 单元均提高；对 Lo 多检出 19 / 16 / 11 张，联合区域命中约 28.2% 持平。复用原六类封存，新增 21,402 个冻结前向视图和 891 个正常图一致性视图，训练更新 0。见[完整结果](research/outputs/p3_crop_boundary_v1/README.md#visa12-hifusion-固定误报扩展)。

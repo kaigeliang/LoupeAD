@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETE_INDEPENDENTLY_REVIEWED",
+  "image_working_point": "Prior clean VisA12 K4 seeds 17/29/43, 5 FP per category, seed and arm.",
+  "calibrated_pixel_working_point": "Frozen arm-specific rank49 from 50 calibration normal map maxima.",
+  "matched_pixel_working_point": "Per category/seed/arm use floor(test-normal pixels / 20000) false-positive pixels; strict > midpoint in float64.",
+  "scope": "1200 anomaly images x 3 seeds; test normals only set descriptive matched operating points.",
+  "spatial_attribution": "Swap map values inside and outside 448x448 GT, final top/max IQR fits, and image threshold. Average all 24 factor orders. Fusion-branch IQR scaling is already in the maps. Optional 3px 8-neighbor dilation for attribution only.",
+  "execution": {
+    "new_model_forwards": 0,
+    "training_updates": 0
+  },
+  "numeric_revision": "Use float64 comparisons against midpoints of float32 scores at the matched pixel operating point. Final output uses the corrected CPU replay.",
+  "independent_review": {
+    "paired_anomaly_rows": 3600,
+    "matched_pixel_cells_with_exact_budget": 36,
+    "historical_rank49_region_parity": "Per-cell standalone/joint region counts and transitions match the prior seals.",
+    "raw_map_spot": "Three pcb1/s17 Hi-only Shapley checks match <1e-8. Matched pixel cutoffs and hits match exactly."
+  },
+  "source_sha256": "67207e6e56700577fed345ed13e945fb565dcc12020bdaee612cf0117d7adc9d",
+  "prior_receipt_sha256": "eebeabac45bbb88f357cb46fe8b3ebf73f0ed6f9905034255be6c1745b792eb2",
+  "artifacts": {
+    "original.json.gz": "95029ce583a2b56034682fbfe84504689f5643204a56e316cd9b6020076d8819",
+    "added.json.gz": "f1772b1143bb4c03accd3572857b3d2f35bc3a92c6cf64dca7900c851a5cfc25",
+    "summary.json": "b7531dd79332a5ed3191c948f6c298feb860ce9a797de4a3a4cd570220d77860"
+  }
+}
