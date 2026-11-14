@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：VisA12 正常校准高响应覆盖（完成，独立复核通过）
+
+macaroni2 校准 RGB 与叠图已见同类曲边、尖端和垫面细线。测试热点峰值、过线面积同时超出两臂各自校准最大值且同一图稳定跨三 seed 的，macaroni2 有 3 张，chewinggum 与 pcb1 各 1 张。锁定原阈值，零新推理和训练。[覆盖诊断](research/outputs/p3_crop_boundary_v1/README.md#正常校准图的高响应覆盖)。
+
 ## 当前：VisA macaroni2 正常热点叠图（完成，独立复核通过）
 
 复用本类 100 张测试正常图的 600 张热图。前五张高误报图同 seed Hi–Lo 非空像素掩码 IoU 中位数 0.745，两臂各自跨 seed 约 0.565；复核同位置边缘、亮点、底板细线及低误报对照。零新增推理和训练。[结果](research/outputs/p3_crop_boundary_v1/README.md#macaroni2-正常图热点叠图)。

@@ -161,6 +161,27 @@ pcb4 的 +28 来自 21 张净改善图，单图最大 +6。去掉 pcb4 后，仍
 
 [全量重叠与逐图计数](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/macaroni2_hotspots.json.gz) · [独立复核回执](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/macaroni2_hotspots_receipt.json)。叠图留在本地，复现入口为 scripts/research/audit_macaroni2_hotspots.py。零新前向、零训练。
 
+#### 正常校准图的高响应覆盖
+
+沿用 VisA12 clean、K4、seed 17/29/43、两臂的封存像素阈值。对 600 张 threshold-calibration 正常图与 962 张测试正常图，逐类别、seed、方法比较过线面积与热图峰值。严格事件要求同一张测试正常图在同一个 seed 同时满足四项：Hi、Lo 的过线面积与峰值各自严格超过其 50 张校准图最大值。持续性按同一原图 ID 检查。这里的峰值除以所在单元的固定阈值，只为便于读表。
+
+**macaroni2 的校准图已包含类似通心粉弯边、尖端、阴影和绿色垫面细线。观测到的缺口是响应强度和面积。** 校准图 0269、0578 已在边缘或开口旁过线，0212、0361、0644 的 RGB 中可见类似细斜线。它们各自全图六张热图合计只有 0、46、0 个过线像素，46 个像素的位置未单独归因。逐图形态对照是定性检查，未标注结构类别或像素边界。校准最高误报图 0269 的六张热图合计 610 个误报像素，测试最高的 0569 合计 5,546 个，约 9.1×。六个方法×seed 单元各自的校准面积最大值为 104–203 像素，测试最大值为 644–1,157 像素；对应峰值最大值的范围是阈值的 1.064–1.127× 和 1.544–1.634×。各单元的最大值可来自不同图片。
+
+| 类别 | 严格事件同一图至少 2 seed | 严格事件同一图全 3 seed | 校准 / 测试最大单图误报像素×seed×方法 |
+|---|---:|---:|---:|
+| macaroni2 | 8 | 3 | 610 / 5,546 |
+| chewinggum | 2 | 1 | 1,235 / 6,704 |
+| pcb1 | 2 | 1 | 1,079 / 4,769 |
+| macaroni1 | 2 | 0 | 1,077 / 4,052 |
+| pcb2 | 2 | 0 | 1,084 / 1,757 |
+| candle | 1 | 0 | 463 / 3,524 |
+
+其余六类在至少 2 seed 的严格判据下均为 0。面积单独看时，candle 有 4 张图三个 seed 都高于两臂各自校准最大面积，峰值条件未同时达到。chewinggum/342 的稳定过线区域在糖片表面，pcb1/0920 则落在板左侧灰底上的深色痕迹。其他类复现的是校准响应尾部的缺口，叠图中的结构各异。
+
+将各类测试正常池均匀抽到 50 张且保持原校准集合不动，保留至少一张已观察到的三 seed 严格事件图的精确概率为 macaroni2 87.9%、chewinggum 100%（原本 50 张）、pcb1 50.0%。这是测试样本量敏感性检查，校准重新抽样后的泛化未验证。响应差异本身无法区分校准样本量、采集差异、结构强度和样本空间配置。
+
+[十二类明细](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/calibration_coverage.json) · [独立复核回执](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/calibration_coverage_receipt.json)。叠图留在本地。复现入口为 scripts/research/audit_visa12_calibration_coverage.py 与 scripts/research/render_visa12_calibration_coverage.py。零新推理、零训练。
+
 ## 1. 先理解结果与局限
 
 原六类 `candle/capsules/cashew/chewinggum/fryum/pipe_fryum`，K=4、seed=17/29/43，clean、dim_070、bright_130、shift_12_m8。每类50 normal-fit和50 normal-threshold另计，不能宣传为仅使用4张正常图。960张不同测试图反复用于各条件/seed，重复判断不是独立样本；这些图已用于方法开发，不能重标为独立确认集。
