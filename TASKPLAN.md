@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：VisA12 HiFusion 固定误报扩展（完成，独立复核通过）
+
+用户授权沿用历史 HiFusion clean 配方，固定 K4 和每类每 seed 5 FP，对照 Whole 同读出及 LoFusion。新增六类 Hi 对 Whole 多检出 47 / 68 / 72 张，Pixel AP 34.56%→41.29%，AUPRO@0.05 68.45%→77.73%，18/18 单元均提高；对 Lo 多检出 19 / 16 / 11 张，联合区域命中约 28.2% 持平。复用原六类封存，新增 21,402 个冻结前向视图和 891 个正常图一致性视图，训练更新 0。见[完整结果](research/outputs/p3_crop_boundary_v1/README.md#visa12-hifusion-固定误报扩展)。
+
 ## 当前：历史最佳表现复查（完成）
 
 完整 VisA12 基线最高图像 AUROC 为 AnomalyDINO native448 K8 的 93.51%，Pixel AP 最高为 common448 K8 的 42.95%。按每类固定 5 FP 重放同一批 VisA12，K4→K8 的 common448 三 seed 分别多检出 19／37／34 张，独立复核通过，参考预算加倍。原六类 HiFusion 的 clean 表现与 EA_split 的四条件综合表现均有可保留的收益，仍有对应误报和类别代价。零新模型前向或训练。见[历史最佳结果复查](research/outputs/research_evidence_map_v1/README.md#7-截至-2026-11-14-的最佳实测结果复查)。

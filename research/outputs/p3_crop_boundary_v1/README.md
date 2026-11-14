@@ -4,6 +4,65 @@
 
 用户已复核本机阶段，并授权B在服务器接续。先读[server-v2实际结果与下一方向](#server-v2-实际结果失败解释与下一方向)；下文原交接的本机安排和缺项属于历史。TAI缓存仅部分复制到kgliangserver后停止，本轮在独立目录重建所需两类。Git 保存代码、冻结协议、逐图分数、小型结果、失败记录、审计回执和代表图；原图及大型地图另存服务器。`evidence/` 是原件的逐字节快照，其中 LOCAL_ONLY、未 push、旧绝对路径及早期 NOT_RUN 属于历史记录，不能覆盖后续回执。它们是复现附件，不是并列的当前状态入口。[发布清单](publication_manifest.json)列出每个原路径、大小、SHA256 和未入 Git 项。
 
+## VisA12 HiFusion 固定误报扩展
+
+**2026-11-14。HiFusion 在新增六类同时保住了相对 Whole 的检出与热图定位收益。** 新增六类相比 LoFusion 也更容易检出异常，但报警后的缺陷区域命中率相当。用旧六类封存结果加新增六类冻结推理，覆盖全部 VisA12 clean，零训练。
+
+| Cohort | 方法 | 每 seed TP（17 / 29 / 43） | 召回 | 图像 AUROC | Pixel AP | AUPRO@0.05 | 联合区域命中 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 原六类 | Whole | 551 / 530 / 519 | 88.89% | 96.24% | 48.59% | 81.64% | 57.16% |
+| 原六类 | LoFusion | 553 / 544 / 541 | 91.00% | 97.49% | 53.63% | 85.27% | 64.03% |
+| 原六类 | HiFusion | 555 / 544 / 552 | 91.72% | 97.57% | 54.07% | 86.41% | 65.09% |
+| 新增六类 | Whole | 370 / 357 / 361 | 60.44% | 88.86% | 34.56% | 68.45% | 22.44% |
+| 新增六类 | LoFusion | 398 / 409 / 422 | 68.28% | 92.00% | 40.51% | 77.22% | 28.19% |
+| 新增六类 | HiFusion | 417 / 425 / 433 | 70.83% | 92.53% | 41.29% | 77.73% | 28.17% |
+| 全十二类 | Whole | 921 / 887 / 880 | 74.67% | 92.55% | 41.58% | 75.04% | 39.80% |
+| 全十二类 | LoFusion | 951 / 953 / 963 | 79.64% | 94.75% | 47.07% | 81.25% | 46.11% |
+| 全十二类 | HiFusion | 972 / 969 / 985 | 81.28% | 95.05% | 47.68% | 82.07% | 46.63% |
+
+新增六类对 Whole 净增 47 / 68 / 72 张 TP，分别救回 61 / 76 / 77 张、丢失 14 / 8 / 5 张原 TP。HiFusion 在 18/18 类别×seed 单元提高 Pixel AP 和 AUPRO@0.05，检出为 16 胜、1 平、1 负。PCB4 seed17 的 TP 从 93 降到 87，丢掉的 6 张没有补回来。
+
+新增六类对 LoFusion 净增 19 / 16 / 11 张 TP，三 seed 平均召回高 2.56 个百分点，配对条件区间 [1.39, 3.72] pp。Pixel AP 和 AUPRO@0.05 分别高 0.79 和 0.51 pp。LoFusion 保留了 HiFusion 相对 Whole 的大部分定位增益。新增六类的联合区域命中为 Hi 28.17%、Lo 28.19%，小区域单独像素命中为 Hi 20.89%、Lo 21.23%。高清裁块的额外定位收益主要体现在热图排序指标。
+
+| 新增类别 | Hi−Whole TP（17 / 29 / 43） | Hi−Lo TP（17 / 29 / 43） | Hi−Whole Pixel AP | Hi−Whole AUPRO@0.05 |
+|---|---:|---:|---:|---:|
+| macaroni1 | +13 / +17 / +15 | +4 / +3 / +1 | +6.60 pp | +6.91 pp |
+| macaroni2 | +6 / +19 / +21 | −2 / +4 / +4 | +7.96 pp | +14.99 pp |
+| pcb1 | +16 / +5 / +18 | +3 / −1 / +3 | +4.31 pp | +4.72 pp |
+| pcb2 | +9 / +12 / +13 | +4 / +11 / +5 | +7.54 pp | +8.99 pp |
+| pcb3 | +9 / +7 / +5 | +7 / +1 / −4 | +6.44 pp | +11.11 pp |
+| pcb4 | −6 / +8 / 0 | +3 / −2 / +2 | +7.58 pp | +8.98 pp |
+
+用原 rank49 正常校准阈值测试新增六类时，Whole / Lo / Hi 的 seed 平均 TP 为 342.0 / 394.0 / 397.7，FP 为 36.0 / 35.7 / 36.7。完整十二类的宏召回为 68.92% / 76.64% / 76.56%，宏 FPR 为 5.46% / 5.73% / 5.38%。因此固定测试正常预算下的 Hi 对 Lo 检出增益，到了独立正常校准工作点就明显缩小。**Main Conference 可以把 HiFusion 作为 VisA clean 的强对照，现有证据支持继续研究裁块收益的来源。** 高清细节的独立定位贡献、照明/位移鲁棒性和外部泛化仍缺支撑。
+
+### 协议、复现与读表
+
+- [冻结协议](evidence/visa12_hifusion_v1/protocol.json)；[汇总](evidence/visa12_hifusion_v1/summary.json)；[原六类明细](evidence/visa12_hifusion_v1/original/metrics.json)；[新增六类明细](evidence/visa12_hifusion_v1/added/metrics.json)；[执行与复核回执](evidence/visa12_hifusion_v1/receipt.json)。
+- 2,162 张不同测试图，原六类 960 张（600 异常、360 正常），新增六类 1,202 张（600 异常、602 正常）。K4、seeds 17/29/43，每类另外使用 50 张正常图拟合尺度、50 张定历史校准阈值。三个 seed 复用同批测试图。
+- Whole 与两个融合臂统一用 448 全图读出。Hi 用原图四裁块，Lo 用先缩至 448 再拉回原尺寸的四裁块；共享 Whole 前景 mask、相同裁块位置、平滑、归一化和融合规则。Hi–Lo 是保留原图细节的受控对照。
+- 图像主表固定每类、每个 seed、每臂 5 FP。阈值从同批测试正常图的第 5/6 名确定。正常图数量随类别变化，原六类 / 新增六类每 seed 各 30 FP，对应汇总 FPR 8.33% / 4.98%；完整 VisA12 每 seed 60 FP，汇总 FPR 6.24%。另报只用 50 张阈值校准正常图取 rank49 的实际测试误报。
+- Pixel AP 和 AUPRO 对所有热图独立评价，包含正常图和异常图背景。联合命中要求图像在 5 FP 工作点报警且某个缺陷区域有像素越过正常校准最大值阈值。联合命中仍使用逐臂像素阈值，明细同时给出正常图像素 FPR。像素指标取类×seed 等权均值。
+- 从仓库根目录复现。 `FROZEN` points to the tracked `crop6_v1` evidence folder. `CROP6_ARCHIVE` is the complete TAI archive. `RGB_UNION` exposes all 12 class directories, `PROJECT` supplies the verified DINOv2 and AnomalyDINO sources and pretrained weights, and `PARITY` is the normal-only fixture bound by the execution receipt. 先创建 `RUN` 目录并选择可用 CUDA 卡。完整参数见三个入口的 `--help`。
+
+```bash
+manifest=research/course/visa12_v1/manifest.json
+old_manifest="$FROZEN/assets/manifest.json"
+python scripts/research/run_visa12_hifusion.py --frozen "$FROZEN" \
+  --manifest "$manifest" --archive "$old_manifest" --project "$PROJECT" \
+  --rgb "$RGB_UNION" --output "$RUN" --parity "$PARITY"
+python scripts/research/evaluate_visa12_hifusion.py --cohort original --frozen "$FROZEN" \
+  --manifest "$manifest" --archive-manifest "$old_manifest" --source "$CROP6_ARCHIVE" \
+  --output "$ORIGINAL"
+python scripts/research/evaluate_visa12_hifusion.py --cohort added --frozen "$FROZEN" \
+  --manifest "$manifest" --archive-manifest "$old_manifest" --source "$RUN" \
+  --rgb "$RGB_UNION" --output "$ADDED"
+python scripts/research/summarize_visa12_hifusion.py --frozen "$FROZEN" \
+  --manifest "$manifest" --archive-manifest "$old_manifest" --original "$ORIGINAL" \
+  --added "$ADDED" --output "$SUMMARY"
+```
+
+新增六类中，macaroni1 和 pcb1 各 24 张测试图有历史试验暴露，其余 1,154 张历史暴露未确立。三 seed 是同批图像的重复检索。阈值条件下的配对区间以异常原图为单位按类重采样，保持三 seed 配对，不估计阈值重选或类别抽样的不确定性。范围是 VisA clean 和固定配方。独立复核核对了全部 108 个固定 FP 单元、600 张新增异常掩码、原六类 432 项定位数值及 pcb1/seed17 的独立原始热图重算。
+
 ## 1. 先理解结果与局限
 
 原六类 `candle/capsules/cashew/chewinggum/fryum/pipe_fryum`，K=4、seed=17/29/43，clean、dim_070、bright_130、shift_12_m8。每类50 normal-fit和50 normal-threshold另计，不能宣传为仅使用4张正常图。960张不同测试图反复用于各条件/seed，重复判断不是独立样本；这些图已用于方法开发，不能重标为独立确认集。

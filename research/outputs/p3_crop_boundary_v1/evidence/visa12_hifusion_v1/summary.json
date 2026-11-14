@@ -1,0 +1,5634 @@
+{
+  "scope": "clean historical category extension",
+  "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "cohorts": {
+    "original": {
+      "classes": [
+        "candle",
+        "capsules",
+        "cashew",
+        "chewinggum",
+        "fryum",
+        "pipe_fryum"
+      ],
+      "test_positive": 600,
+      "test_normal": 360,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.8888888888888888,
+              "fpr": 0.0888888888888889,
+              "auroc": 0.9624333333333333,
+              "ap": 0.9779514167345275,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 551,
+                  "FN": 49,
+                  "FP": 30,
+                  "TN": 330
+                },
+                "29": {
+                  "TP": 530,
+                  "FN": 70,
+                  "FP": 30,
+                  "TN": 330
+                },
+                "43": {
+                  "TP": 519,
+                  "FN": 81,
+                  "FP": 30,
+                  "TN": 330
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.8083333333333332,
+              "fpr": 0.04925925925925926,
+              "auroc": 0.9624333333333333,
+              "ap": 0.9779514167345275,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 522,
+                  "FN": 78,
+                  "FP": 17,
+                  "TN": 343
+                },
+                "29": {
+                  "TP": 447,
+                  "FN": 153,
+                  "FP": 11,
+                  "TN": 349
+                },
+                "43": {
+                  "TP": 486,
+                  "FN": 114,
+                  "FP": 23,
+                  "TN": 337
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.48592732927341686,
+            "pixel_auroc": 0.986342843403031,
+            "aupro_005": 0.8164059744884857,
+            "aupro_030": 0.9562271840686947,
+            "component_any_hit": 0.572196220275602,
+            "component_mean_coverage": 0.4698871630783564,
+            "gated_component_any_hit": 0.5716150952174895,
+            "small_component_any_hit": 0.465076892860804,
+            "normal_image_pixel_fpr": 4.0062683059334846e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9172222222222222,
+              "fpr": 0.0888888888888889,
+              "auroc": 0.975724074074074,
+              "ap": 0.9849420193400259,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 555,
+                  "FN": 45,
+                  "FP": 30,
+                  "TN": 330
+                },
+                "29": {
+                  "TP": 544,
+                  "FN": 56,
+                  "FP": 30,
+                  "TN": 330
+                },
+                "43": {
+                  "TP": 552,
+                  "FN": 48,
+                  "FP": 30,
+                  "TN": 330
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.8683333333333334,
+              "fpr": 0.046481481481481485,
+              "auroc": 0.975724074074074,
+              "ap": 0.9849420193400259,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 533,
+                  "FN": 67,
+                  "FP": 17,
+                  "TN": 343
+                },
+                "29": {
+                  "TP": 524,
+                  "FN": 76,
+                  "FP": 19,
+                  "TN": 341
+                },
+                "43": {
+                  "TP": 506,
+                  "FN": 94,
+                  "FP": 18,
+                  "TN": 342
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.5406642751763413,
+            "pixel_auroc": 0.9881199602407479,
+            "aupro_005": 0.8640793908433393,
+            "aupro_030": 0.9689839901905677,
+            "component_any_hit": 0.652970936971045,
+            "component_mean_coverage": 0.5571406918216232,
+            "gated_component_any_hit": 0.650850020419084,
+            "small_component_any_hit": 0.5506997370511756,
+            "normal_image_pixel_fpr": 3.746811224489796e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9099999999999999,
+              "fpr": 0.0888888888888889,
+              "auroc": 0.9749444444444444,
+              "ap": 0.9844814790515684,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 553,
+                  "FN": 47,
+                  "FP": 30,
+                  "TN": 330
+                },
+                "29": {
+                  "TP": 544,
+                  "FN": 56,
+                  "FP": 30,
+                  "TN": 330
+                },
+                "43": {
+                  "TP": 541,
+                  "FN": 59,
+                  "FP": 30,
+                  "TN": 330
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.8761111111111111,
+              "fpr": 0.055185185185185184,
+              "auroc": 0.9749444444444444,
+              "ap": 0.9844814790515684,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 548,
+                  "FN": 52,
+                  "FP": 18,
+                  "TN": 342
+                },
+                "29": {
+                  "TP": 519,
+                  "FN": 81,
+                  "FP": 20,
+                  "TN": 340
+                },
+                "43": {
+                  "TP": 510,
+                  "FN": 90,
+                  "FP": 23,
+                  "TN": 337
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.5362506787211132,
+            "pixel_auroc": 0.9881102971394602,
+            "aupro_005": 0.8526992731280219,
+            "aupro_030": 0.9664186364704671,
+            "component_any_hit": 0.6415852804182964,
+            "component_mean_coverage": 0.5457341429140853,
+            "gated_component_any_hit": 0.6403068052904489,
+            "small_component_any_hit": 0.5369724358069103,
+            "normal_image_pixel_fpr": 4.0860799614984874e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 16,
+              "lost_TP": 12,
+              "removed_FP": 10,
+              "new_FP": 10
+            },
+            "29": {
+              "rescued_FN": 23,
+              "lost_TP": 9,
+              "removed_FP": 10,
+              "new_FP": 10
+            },
+            "43": {
+              "rescued_FN": 36,
+              "lost_TP": 3,
+              "removed_FP": 9,
+              "new_FP": 9
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 145,
+              "lost": 15,
+              "gated_gained": 140,
+              "gated_lost": 18
+            },
+            "29": {
+              "gained": 250,
+              "lost": 10,
+              "gated_gained": 246,
+              "gated_lost": 10
+            },
+            "43": {
+              "gained": 122,
+              "lost": 37,
+              "gated_gained": 124,
+              "gated_lost": 36
+            }
+          },
+          "cell_wins": {
+            "TP": 14,
+            "pixel_ap": 18,
+            "pixel_auroc": 17,
+            "aupro_005": 18,
+            "aupro_030": 18
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 14,
+              "lost_TP": 12,
+              "removed_FP": 10,
+              "new_FP": 10
+            },
+            "29": {
+              "rescued_FN": 22,
+              "lost_TP": 8,
+              "removed_FP": 10,
+              "new_FP": 10
+            },
+            "43": {
+              "rescued_FN": 29,
+              "lost_TP": 7,
+              "removed_FP": 10,
+              "new_FP": 10
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 116,
+              "lost": 11,
+              "gated_gained": 111,
+              "gated_lost": 13
+            },
+            "29": {
+              "gained": 221,
+              "lost": 13,
+              "gated_gained": 220,
+              "gated_lost": 13
+            },
+            "43": {
+              "gained": 97,
+              "lost": 26,
+              "gated_gained": 98,
+              "gated_lost": 25
+            }
+          },
+          "cell_wins": {
+            "TP": 14,
+            "pixel_ap": 18,
+            "pixel_auroc": 18,
+            "aupro_005": 18,
+            "aupro_030": 18
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 7,
+              "lost_TP": 5,
+              "removed_FP": 6,
+              "new_FP": 6
+            },
+            "29": {
+              "rescued_FN": 5,
+              "lost_TP": 5,
+              "removed_FP": 5,
+              "new_FP": 5
+            },
+            "43": {
+              "rescued_FN": 12,
+              "lost_TP": 1,
+              "removed_FP": 4,
+              "new_FP": 4
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 47,
+              "lost": 22,
+              "gated_gained": 49,
+              "gated_lost": 25
+            },
+            "29": {
+              "gained": 59,
+              "lost": 27,
+              "gated_gained": 57,
+              "gated_lost": 28
+            },
+            "43": {
+              "gained": 47,
+              "lost": 33,
+              "gated_gained": 47,
+              "gated_lost": 32
+            }
+          },
+          "cell_wins": {
+            "TP": 8,
+            "pixel_ap": 12,
+            "pixel_auroc": 11,
+            "aupro_005": 14,
+            "aupro_030": 14
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.015,
+          0.042222222222222223
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.008888888888888887,
+          0.033888888888888885
+        ],
+        "HiFusion_vs_LoFusion": [
+          0.0005555555555555559,
+          0.013888888888888888
+        ]
+      }
+    },
+    "added": {
+      "classes": [
+        "macaroni1",
+        "macaroni2",
+        "pcb1",
+        "pcb2",
+        "pcb3",
+        "pcb4"
+      ],
+      "test_positive": 600,
+      "test_normal": 602,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.6044444444444443,
+              "fpr": 0.04983498349834984,
+              "auroc": 0.8886386138613862,
+              "ap": 0.8949704434408294,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 370,
+                  "FN": 230,
+                  "FP": 30,
+                  "TN": 572
+                },
+                "29": {
+                  "TP": 357,
+                  "FN": 243,
+                  "FP": 30,
+                  "TN": 572
+                },
+                "43": {
+                  "TP": 361,
+                  "FN": 239,
+                  "FP": 30,
+                  "TN": 572
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.57,
+              "fpr": 0.05992299229922993,
+              "auroc": 0.8886386138613862,
+              "ap": 0.8949704434408294,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 359,
+                  "FN": 241,
+                  "FP": 44,
+                  "TN": 558
+                },
+                "29": {
+                  "TP": 326,
+                  "FN": 274,
+                  "FP": 23,
+                  "TN": 579
+                },
+                "43": {
+                  "TP": 341,
+                  "FN": 259,
+                  "FP": 41,
+                  "TN": 561
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.3455868148010721,
+            "pixel_auroc": 0.9789248405729549,
+            "aupro_005": 0.6844535934911916,
+            "aupro_030": 0.8945076347491506,
+            "component_any_hit": 0.23906838187092408,
+            "component_mean_coverage": 0.1562063157737739,
+            "gated_component_any_hit": 0.22441230625105563,
+            "small_component_any_hit": 0.16041090392149068,
+            "normal_image_pixel_fpr": 4.1571298292935165e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7083333333333334,
+              "fpr": 0.04983498349834984,
+              "auroc": 0.9253184818481848,
+              "ap": 0.9289240060114063,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 417,
+                  "FN": 183,
+                  "FP": 30,
+                  "TN": 572
+                },
+                "29": {
+                  "TP": 425,
+                  "FN": 175,
+                  "FP": 30,
+                  "TN": 572
+                },
+                "43": {
+                  "TP": 433,
+                  "FN": 167,
+                  "FP": 30,
+                  "TN": 572
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6627777777777779,
+              "fpr": 0.06104510451045105,
+              "auroc": 0.9253184818481848,
+              "ap": 0.9289240060114063,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 381,
+                  "FN": 219,
+                  "FP": 36,
+                  "TN": 566
+                },
+                "29": {
+                  "TP": 387,
+                  "FN": 213,
+                  "FP": 30,
+                  "TN": 572
+                },
+                "43": {
+                  "TP": 425,
+                  "FN": 175,
+                  "FP": 44,
+                  "TN": 558
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.41294022345151604,
+            "pixel_auroc": 0.9835928762004195,
+            "aupro_005": 0.7772681837553004,
+            "aupro_030": 0.935575574193658,
+            "component_any_hit": 0.29768831138753576,
+            "component_mean_coverage": 0.21615664342881213,
+            "gated_component_any_hit": 0.281689365620043,
+            "small_component_any_hit": 0.20885716899512358,
+            "normal_image_pixel_fpr": 4.790900058197784e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.6827777777777778,
+              "fpr": 0.04983498349834984,
+              "auroc": 0.9200133113311332,
+              "ap": 0.9233761757967751,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 398,
+                  "FN": 202,
+                  "FP": 30,
+                  "TN": 572
+                },
+                "29": {
+                  "TP": 409,
+                  "FN": 191,
+                  "FP": 30,
+                  "TN": 572
+                },
+                "43": {
+                  "TP": 422,
+                  "FN": 178,
+                  "FP": 30,
+                  "TN": 572
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6566666666666667,
+              "fpr": 0.05937843784378438,
+              "auroc": 0.9200133113311332,
+              "ap": 0.9233761757967751,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 400,
+                  "FN": 200,
+                  "FP": 42,
+                  "TN": 560
+                },
+                "29": {
+                  "TP": 396,
+                  "FN": 204,
+                  "FP": 31,
+                  "TN": 571
+                },
+                "43": {
+                  "TP": 386,
+                  "FN": 214,
+                  "FP": 34,
+                  "TN": 568
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.40509033538817857,
+            "pixel_auroc": 0.9835704731780781,
+            "aupro_005": 0.7722063474035797,
+            "aupro_030": 0.9334038725821758,
+            "component_any_hit": 0.29917178256771115,
+            "component_mean_coverage": 0.21823095424295513,
+            "gated_component_any_hit": 0.2819050002444564,
+            "small_component_any_hit": 0.21229859753071795,
+            "normal_image_pixel_fpr": 5.4115892695774675e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 61,
+              "lost_TP": 14,
+              "removed_FP": 7,
+              "new_FP": 7
+            },
+            "29": {
+              "rescued_FN": 76,
+              "lost_TP": 8,
+              "removed_FP": 13,
+              "new_FP": 13
+            },
+            "43": {
+              "rescued_FN": 77,
+              "lost_TP": 5,
+              "removed_FP": 13,
+              "new_FP": 13
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 188,
+              "lost": 33,
+              "gated_gained": 190,
+              "gated_lost": 34
+            },
+            "29": {
+              "gained": 172,
+              "lost": 45,
+              "gated_gained": 157,
+              "gated_lost": 46
+            },
+            "43": {
+              "gained": 237,
+              "lost": 23,
+              "gated_gained": 233,
+              "gated_lost": 22
+            }
+          },
+          "cell_wins": {
+            "TP": 16,
+            "pixel_ap": 18,
+            "pixel_auroc": 18,
+            "aupro_005": 18,
+            "aupro_030": 18
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 47,
+              "lost_TP": 19,
+              "removed_FP": 7,
+              "new_FP": 7
+            },
+            "29": {
+              "rescued_FN": 62,
+              "lost_TP": 10,
+              "removed_FP": 10,
+              "new_FP": 10
+            },
+            "43": {
+              "rescued_FN": 72,
+              "lost_TP": 11,
+              "removed_FP": 11,
+              "new_FP": 11
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 167,
+              "lost": 19,
+              "gated_gained": 170,
+              "gated_lost": 19
+            },
+            "29": {
+              "gained": 196,
+              "lost": 26,
+              "gated_gained": 174,
+              "gated_lost": 29
+            },
+            "43": {
+              "gained": 185,
+              "lost": 32,
+              "gated_gained": 186,
+              "gated_lost": 31
+            }
+          },
+          "cell_wins": {
+            "TP": 16,
+            "pixel_ap": 18,
+            "pixel_auroc": 18,
+            "aupro_005": 18,
+            "aupro_030": 18
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 24,
+              "lost_TP": 5,
+              "removed_FP": 5,
+              "new_FP": 5
+            },
+            "29": {
+              "rescued_FN": 23,
+              "lost_TP": 7,
+              "removed_FP": 6,
+              "new_FP": 6
+            },
+            "43": {
+              "rescued_FN": 21,
+              "lost_TP": 10,
+              "removed_FP": 4,
+              "new_FP": 4
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 69,
+              "lost": 62,
+              "gated_gained": 63,
+              "gated_lost": 58
+            },
+            "29": {
+              "gained": 28,
+              "lost": 71,
+              "gated_gained": 30,
+              "gated_lost": 64
+            },
+            "43": {
+              "gained": 82,
+              "lost": 21,
+              "gated_gained": 78,
+              "gated_lost": 22
+            }
+          },
+          "cell_wins": {
+            "TP": 14,
+            "pixel_ap": 17,
+            "pixel_auroc": 12,
+            "aupro_005": 12,
+            "aupro_030": 10
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.08277777777777778,
+          0.12500000000000003
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.05944444444444445,
+          0.09833333333333331
+        ],
+        "HiFusion_vs_LoFusion": [
+          0.01388888888888889,
+          0.037222222222222226
+        ]
+      }
+    },
+    "all": {
+      "classes": [
+        "candle",
+        "capsules",
+        "cashew",
+        "chewinggum",
+        "fryum",
+        "macaroni1",
+        "macaroni2",
+        "pcb1",
+        "pcb2",
+        "pcb3",
+        "pcb4",
+        "pipe_fryum"
+      ],
+      "test_positive": 1200,
+      "test_normal": 962,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7466666666666666,
+              "fpr": 0.06936193619361936,
+              "auroc": 0.9255359735973597,
+              "ap": 0.9364609300876785,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 921,
+                  "FN": 279,
+                  "FP": 60,
+                  "TN": 902
+                },
+                "29": {
+                  "TP": 887,
+                  "FN": 313,
+                  "FP": 60,
+                  "TN": 902
+                },
+                "43": {
+                  "TP": 880,
+                  "FN": 320,
+                  "FP": 60,
+                  "TN": 902
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6891666666666666,
+              "fpr": 0.0545911257792446,
+              "auroc": 0.9255359735973597,
+              "ap": 0.9364609300876785,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 881,
+                  "FN": 319,
+                  "FP": 61,
+                  "TN": 901
+                },
+                "29": {
+                  "TP": 773,
+                  "FN": 427,
+                  "FP": 34,
+                  "TN": 928
+                },
+                "43": {
+                  "TP": 827,
+                  "FN": 373,
+                  "FP": 64,
+                  "TN": 898
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.4157570720372445,
+            "pixel_auroc": 0.9826338419879931,
+            "aupro_005": 0.7504297839898385,
+            "aupro_030": 0.9253674094089226,
+            "component_any_hit": 0.4056323010732631,
+            "component_mean_coverage": 0.31304673942606515,
+            "gated_component_any_hit": 0.3980137007342726,
+            "small_component_any_hit": 0.3127438983911473,
+            "normal_image_pixel_fpr": 4.081699067613501e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.8127777777777779,
+              "fpr": 0.06936193619361936,
+              "auroc": 0.9505212779611294,
+              "ap": 0.9569330126757163,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 972,
+                  "FN": 228,
+                  "FP": 60,
+                  "TN": 902
+                },
+                "29": {
+                  "TP": 969,
+                  "FN": 231,
+                  "FP": 60,
+                  "TN": 902
+                },
+                "43": {
+                  "TP": 985,
+                  "FN": 215,
+                  "FP": 60,
+                  "TN": 902
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7655555555555557,
+              "fpr": 0.053763292995966265,
+              "auroc": 0.9505212779611294,
+              "ap": 0.9569330126757163,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 914,
+                  "FN": 286,
+                  "FP": 53,
+                  "TN": 909
+                },
+                "29": {
+                  "TP": 911,
+                  "FN": 289,
+                  "FP": 49,
+                  "TN": 913
+                },
+                "43": {
+                  "TP": 931,
+                  "FN": 269,
+                  "FP": 62,
+                  "TN": 900
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.47680224931392867,
+            "pixel_auroc": 0.9858564182205838,
+            "aupro_005": 0.8206737872993197,
+            "aupro_030": 0.952279782192113,
+            "component_any_hit": 0.4753296241792904,
+            "component_mean_coverage": 0.38664866762521777,
+            "gated_component_any_hit": 0.4662696930195635,
+            "small_component_any_hit": 0.37977845302314955,
+            "normal_image_pixel_fpr": 4.26885564134379e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7963888888888889,
+              "fpr": 0.06936193619361936,
+              "auroc": 0.9474788778877888,
+              "ap": 0.9539288274241718,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 951,
+                  "FN": 249,
+                  "FP": 60,
+                  "TN": 902
+                },
+                "29": {
+                  "TP": 953,
+                  "FN": 247,
+                  "FP": 60,
+                  "TN": 902
+                },
+                "43": {
+                  "TP": 963,
+                  "FN": 237,
+                  "FP": 60,
+                  "TN": 902
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7663888888888889,
+              "fpr": 0.05728181151448478,
+              "auroc": 0.9474788778877888,
+              "ap": 0.9539288274241718,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 948,
+                  "FN": 252,
+                  "FP": 60,
+                  "TN": 902
+                },
+                "29": {
+                  "TP": 915,
+                  "FN": 285,
+                  "FP": 51,
+                  "TN": 911
+                },
+                "43": {
+                  "TP": 896,
+                  "FN": 304,
+                  "FP": 57,
+                  "TN": 905
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.4706705070546459,
+            "pixel_auroc": 0.9858403851587693,
+            "aupro_005": 0.8124528102658009,
+            "aupro_030": 0.9499112545263215,
+            "component_any_hit": 0.4703785314930038,
+            "component_mean_coverage": 0.3819825485785202,
+            "gated_component_any_hit": 0.46110590276745267,
+            "small_component_any_hit": 0.3746355166688141,
+            "normal_image_pixel_fpr": 4.7488346155379774e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 77,
+              "lost_TP": 26,
+              "removed_FP": 17,
+              "new_FP": 17
+            },
+            "29": {
+              "rescued_FN": 99,
+              "lost_TP": 17,
+              "removed_FP": 23,
+              "new_FP": 23
+            },
+            "43": {
+              "rescued_FN": 113,
+              "lost_TP": 8,
+              "removed_FP": 22,
+              "new_FP": 22
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 333,
+              "lost": 48,
+              "gated_gained": 330,
+              "gated_lost": 52
+            },
+            "29": {
+              "gained": 422,
+              "lost": 55,
+              "gated_gained": 403,
+              "gated_lost": 56
+            },
+            "43": {
+              "gained": 359,
+              "lost": 60,
+              "gated_gained": 357,
+              "gated_lost": 58
+            }
+          },
+          "cell_wins": {
+            "TP": 30,
+            "pixel_ap": 36,
+            "pixel_auroc": 35,
+            "aupro_005": 36,
+            "aupro_030": 36
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 61,
+              "lost_TP": 31,
+              "removed_FP": 17,
+              "new_FP": 17
+            },
+            "29": {
+              "rescued_FN": 84,
+              "lost_TP": 18,
+              "removed_FP": 20,
+              "new_FP": 20
+            },
+            "43": {
+              "rescued_FN": 101,
+              "lost_TP": 18,
+              "removed_FP": 21,
+              "new_FP": 21
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 283,
+              "lost": 30,
+              "gated_gained": 281,
+              "gated_lost": 32
+            },
+            "29": {
+              "gained": 417,
+              "lost": 39,
+              "gated_gained": 394,
+              "gated_lost": 42
+            },
+            "43": {
+              "gained": 282,
+              "lost": 58,
+              "gated_gained": 284,
+              "gated_lost": 56
+            }
+          },
+          "cell_wins": {
+            "TP": 30,
+            "pixel_ap": 36,
+            "pixel_auroc": 36,
+            "aupro_005": 36,
+            "aupro_030": 36
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 31,
+              "lost_TP": 10,
+              "removed_FP": 11,
+              "new_FP": 11
+            },
+            "29": {
+              "rescued_FN": 28,
+              "lost_TP": 12,
+              "removed_FP": 11,
+              "new_FP": 11
+            },
+            "43": {
+              "rescued_FN": 33,
+              "lost_TP": 11,
+              "removed_FP": 8,
+              "new_FP": 8
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 116,
+              "lost": 84,
+              "gated_gained": 112,
+              "gated_lost": 83
+            },
+            "29": {
+              "gained": 87,
+              "lost": 98,
+              "gated_gained": 87,
+              "gated_lost": 92
+            },
+            "43": {
+              "gained": 129,
+              "lost": 54,
+              "gated_gained": 125,
+              "gated_lost": 54
+            }
+          },
+          "cell_wins": {
+            "TP": 22,
+            "pixel_ap": 29,
+            "pixel_auroc": 23,
+            "aupro_005": 26,
+            "aupro_030": 24
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.05388888888888889,
+          0.0788888888888889
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.03833333333333334,
+          0.06138888888888889
+        ],
+        "HiFusion_vs_LoFusion": [
+          0.01,
+          0.023062499999999903
+        ]
+      }
+    }
+  },
+  "by_class": {
+    "candle": {
+      "classes": [
+        "candle"
+      ],
+      "test_positive": 100,
+      "test_normal": 100,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7433333333333333,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9399666666666665,
+              "ap": 0.9479872838122466,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 85,
+                  "FN": 15,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 64,
+                  "FN": 36,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 74,
+                  "FN": 26,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6966666666666667,
+              "fpr": 0.04,
+              "auroc": 0.9399666666666665,
+              "ap": 0.9479872838122466,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 81,
+                  "FN": 19,
+                  "FP": 4,
+                  "TN": 96
+                },
+                "29": {
+                  "TP": 44,
+                  "FN": 56,
+                  "FP": 0,
+                  "TN": 100
+                },
+                "43": {
+                  "TP": 84,
+                  "FN": 16,
+                  "FP": 8,
+                  "TN": 92
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.29839529842102847,
+            "pixel_auroc": 0.9832210542170298,
+            "aupro_005": 0.8863554857783927,
+            "aupro_030": 0.9660469455368697,
+            "component_any_hit": 0.6143654114365411,
+            "component_mean_coverage": 0.5638091258070554,
+            "gated_component_any_hit": 0.6108786610878661,
+            "small_component_any_hit": 0.6213206046141607,
+            "normal_image_pixel_fpr": 3.0525882227891154e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.75,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9533666666666667,
+              "ap": 0.9566267533197489,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 80,
+                  "FN": 20,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 64,
+                  "FN": 36,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 81,
+                  "FN": 19,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.8333333333333334,
+              "fpr": 0.08,
+              "auroc": 0.9533666666666667,
+              "ap": 0.9566267533197489,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 87,
+                  "FN": 13,
+                  "FP": 6,
+                  "TN": 94
+                },
+                "29": {
+                  "TP": 75,
+                  "FN": 25,
+                  "FP": 9,
+                  "TN": 91
+                },
+                "43": {
+                  "TP": 88,
+                  "FN": 12,
+                  "FP": 9,
+                  "TN": 91
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.3620846976312457,
+            "pixel_auroc": 0.9856753073913067,
+            "aupro_005": 0.9130832055657776,
+            "aupro_030": 0.9752583416422201,
+            "component_any_hit": 0.6854951185495118,
+            "component_mean_coverage": 0.638368067694394,
+            "gated_component_any_hit": 0.6771269177126918,
+            "small_component_any_hit": 0.6833731105807478,
+            "normal_image_pixel_fpr": 4.4742506377551015e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7300000000000001,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9531666666666667,
+              "ap": 0.9560175965854553,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 77,
+                  "FN": 23,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 62,
+                  "FN": 38,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 80,
+                  "FN": 20,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.8133333333333334,
+              "fpr": 0.07333333333333333,
+              "auroc": 0.9531666666666667,
+              "ap": 0.9560175965854553,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 89,
+                  "FN": 11,
+                  "FP": 6,
+                  "TN": 94
+                },
+                "29": {
+                  "TP": 66,
+                  "FN": 34,
+                  "FP": 7,
+                  "TN": 93
+                },
+                "43": {
+                  "TP": 89,
+                  "FN": 11,
+                  "FP": 9,
+                  "TN": 91
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.3394588504205756,
+            "pixel_auroc": 0.9855702004279642,
+            "aupro_005": 0.9148815694559884,
+            "aupro_030": 0.9763521942968652,
+            "component_any_hit": 0.687587168758717,
+            "component_mean_coverage": 0.6404817508056401,
+            "gated_component_any_hit": 0.6799163179916318,
+            "small_component_any_hit": 0.6865552903739061,
+            "normal_image_pixel_fpr": 4.836309523809524e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 3,
+              "lost_TP": 8,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 6,
+              "lost_TP": 6,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 8,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 13,
+              "lost": 3,
+              "gated_gained": 10,
+              "gated_lost": 6
+            },
+            "29": {
+              "gained": 94,
+              "lost": 0,
+              "gated_gained": 90,
+              "gated_lost": 0
+            },
+            "43": {
+              "gained": 9,
+              "lost": 11,
+              "gated_gained": 11,
+              "gated_lost": 10
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 1,
+              "lost_TP": 9,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 5,
+              "lost_TP": 7,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 7,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 12,
+              "lost": 3,
+              "gated_gained": 7,
+              "gated_lost": 5
+            },
+            "29": {
+              "gained": 91,
+              "lost": 0,
+              "gated_gained": 90,
+              "gated_lost": 0
+            },
+            "43": {
+              "gained": 12,
+              "lost": 7,
+              "gated_gained": 13,
+              "gated_lost": 6
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 5,
+              "lost_TP": 2,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "29": {
+              "rescued_FN": 4,
+              "lost_TP": 2,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "43": {
+              "rescued_FN": 2,
+              "lost_TP": 1,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 3,
+              "lost": 2,
+              "gated_gained": 6,
+              "gated_lost": 4
+            },
+            "29": {
+              "gained": 5,
+              "lost": 2,
+              "gated_gained": 3,
+              "gated_lost": 3
+            },
+            "43": {
+              "gained": 2,
+              "lost": 9,
+              "gated_gained": 2,
+              "gated_lost": 8
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 0,
+            "aupro_030": 0
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          -0.03999999999999999,
+          0.04999999999999999
+        ],
+        "LoFusion_vs_W_same_readout": [
+          -0.056666666666666664,
+          0.02666666666666667
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.006666666666666667,
+          0.04666666666666666
+        ]
+      }
+    },
+    "capsules": {
+      "classes": [
+        "capsules"
+      ],
+      "test_positive": 100,
+      "test_normal": 60,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9333333333333332,
+              "fpr": 0.08333333333333333,
+              "auroc": 0.9765,
+              "ap": 0.9863265261619668,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 93,
+                  "FN": 7,
+                  "FP": 5,
+                  "TN": 55
+                },
+                "29": {
+                  "TP": 93,
+                  "FN": 7,
+                  "FP": 5,
+                  "TN": 55
+                },
+                "43": {
+                  "TP": 94,
+                  "FN": 6,
+                  "FP": 5,
+                  "TN": 55
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7866666666666667,
+              "fpr": 0.022222222222222223,
+              "auroc": 0.9765,
+              "ap": 0.9863265261619668,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 91,
+                  "FN": 9,
+                  "FP": 2,
+                  "TN": 58
+                },
+                "29": {
+                  "TP": 68,
+                  "FN": 32,
+                  "FP": 0,
+                  "TN": 60
+                },
+                "43": {
+                  "TP": 77,
+                  "FN": 23,
+                  "FP": 2,
+                  "TN": 58
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.40486534651218936,
+            "pixel_auroc": 0.9818209089165286,
+            "aupro_005": 0.8608524820416132,
+            "aupro_030": 0.9637152534125258,
+            "component_any_hit": 0.535031847133758,
+            "component_mean_coverage": 0.31476439250657656,
+            "gated_component_any_hit": 0.535031847133758,
+            "small_component_any_hit": 0.28112449799196787,
+            "normal_image_pixel_fpr": 7.861217403628118e-06
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9866666666666667,
+              "fpr": 0.08333333333333333,
+              "auroc": 0.9941111111111111,
+              "ap": 0.9965307829375035,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 99,
+                  "FN": 1,
+                  "FP": 5,
+                  "TN": 55
+                },
+                "29": {
+                  "TP": 98,
+                  "FN": 2,
+                  "FP": 5,
+                  "TN": 55
+                },
+                "43": {
+                  "TP": 99,
+                  "FN": 1,
+                  "FP": 5,
+                  "TN": 55
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.84,
+              "fpr": 0.005555555555555556,
+              "auroc": 0.9941111111111111,
+              "ap": 0.9965307829375035,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 92,
+                  "FN": 8,
+                  "FP": 1,
+                  "TN": 59
+                },
+                "29": {
+                  "TP": 90,
+                  "FN": 10,
+                  "FP": 0,
+                  "TN": 60
+                },
+                "43": {
+                  "TP": 70,
+                  "FN": 30,
+                  "FP": 0,
+                  "TN": 60
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.45737684876599705,
+            "pixel_auroc": 0.9815338870876292,
+            "aupro_005": 0.9157681922959106,
+            "aupro_030": 0.9750235098632339,
+            "component_any_hit": 0.6284501061571125,
+            "component_mean_coverage": 0.44293790604475003,
+            "gated_component_any_hit": 0.6284501061571125,
+            "small_component_any_hit": 0.4056224899598393,
+            "normal_image_pixel_fpr": 3.9859693877551016e-06
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9766666666666666,
+              "fpr": 0.08333333333333333,
+              "auroc": 0.9935,
+              "ap": 0.9960792774623651,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 99,
+                  "FN": 1,
+                  "FP": 5,
+                  "TN": 55
+                },
+                "29": {
+                  "TP": 98,
+                  "FN": 2,
+                  "FP": 5,
+                  "TN": 55
+                },
+                "43": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 5,
+                  "TN": 55
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.85,
+              "fpr": 0.011111111111111112,
+              "auroc": 0.9935,
+              "ap": 0.9960792774623651,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 94,
+                  "FN": 6,
+                  "FP": 2,
+                  "TN": 58
+                },
+                "29": {
+                  "TP": 86,
+                  "FN": 14,
+                  "FP": 0,
+                  "TN": 60
+                },
+                "43": {
+                  "TP": 75,
+                  "FN": 25,
+                  "FP": 0,
+                  "TN": 60
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.468181382432642,
+            "pixel_auroc": 0.9828434850755382,
+            "aupro_005": 0.8984332632293003,
+            "aupro_030": 0.9712160104959123,
+            "component_any_hit": 0.6220806794055203,
+            "component_mean_coverage": 0.4202886033163679,
+            "gated_component_any_hit": 0.6220806794055203,
+            "small_component_any_hit": 0.3815261044176707,
+            "normal_image_pixel_fpr": 6.172716482426304e-06
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 6,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 5,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 5,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 20,
+              "lost": 1,
+              "gated_gained": 20,
+              "gated_lost": 1
+            },
+            "29": {
+              "gained": 33,
+              "lost": 1,
+              "gated_gained": 33,
+              "gated_lost": 1
+            },
+            "43": {
+              "gained": 7,
+              "lost": 14,
+              "gated_gained": 7,
+              "gated_lost": 14
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 2,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 6,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 5,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 2,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 18,
+              "lost": 0,
+              "gated_gained": 18,
+              "gated_lost": 0
+            },
+            "29": {
+              "gained": 26,
+              "lost": 2,
+              "gated_gained": 26,
+              "gated_lost": 2
+            },
+            "43": {
+              "gained": 9,
+              "lost": 10,
+              "gated_gained": 9,
+              "gated_lost": 10
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "43": {
+              "rescued_FN": 3,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 4,
+              "lost": 3,
+              "gated_gained": 4,
+              "gated_lost": 3
+            },
+            "29": {
+              "gained": 8,
+              "lost": 0,
+              "gated_gained": 8,
+              "gated_lost": 0
+            },
+            "43": {
+              "gained": 0,
+              "lost": 6,
+              "gated_gained": 0,
+              "gated_lost": 6
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 0,
+            "pixel_auroc": 0,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.019999999999999997,
+          0.09333333333333334
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.016666666666666666,
+          0.07666666666666666
+        ],
+        "HiFusion_vs_LoFusion": [
+          0.0,
+          0.02333333333333333
+        ]
+      }
+    },
+    "cashew": {
+      "classes": [
+        "cashew"
+      ],
+      "test_positive": 100,
+      "test_normal": 50,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.8166666666666668,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9280666666666667,
+              "ap": 0.9665745278323477,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 84,
+                  "FN": 16,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 87,
+                  "FN": 13,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 74,
+                  "FN": 26,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6466666666666666,
+              "fpr": 0.02,
+              "auroc": 0.9280666666666667,
+              "ap": 0.9665745278323477,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 68,
+                  "FN": 32,
+                  "FP": 1,
+                  "TN": 49
+                },
+                "29": {
+                  "TP": 65,
+                  "FN": 35,
+                  "FP": 1,
+                  "TN": 49
+                },
+                "43": {
+                  "TP": 61,
+                  "FN": 39,
+                  "FP": 1,
+                  "TN": 49
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.651545110558772,
+            "pixel_auroc": 0.9946594891034639,
+            "aupro_005": 0.8490057538915791,
+            "aupro_030": 0.9715611402629856,
+            "component_any_hit": 0.4705882352941176,
+            "component_mean_coverage": 0.33760924651970053,
+            "gated_component_any_hit": 0.4705882352941176,
+            "small_component_any_hit": 0.28030303030303033,
+            "normal_image_pixel_fpr": 3.089126275510204e-06
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.8366666666666666,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9417333333333334,
+              "ap": 0.9730886294250584,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 83,
+                  "FN": 17,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 89,
+                  "FN": 11,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 79,
+                  "FN": 21,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7000000000000001,
+              "fpr": 0.006666666666666667,
+              "auroc": 0.9417333333333334,
+              "ap": 0.9730886294250584,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 73,
+                  "FN": 27,
+                  "FP": 0,
+                  "TN": 50
+                },
+                "29": {
+                  "TP": 77,
+                  "FN": 23,
+                  "FP": 1,
+                  "TN": 49
+                },
+                "43": {
+                  "TP": 60,
+                  "FN": 40,
+                  "FP": 0,
+                  "TN": 50
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.688084715335909,
+            "pixel_auroc": 0.9957798601168498,
+            "aupro_005": 0.892219850176123,
+            "aupro_030": 0.9797109095312931,
+            "component_any_hit": 0.5751633986928105,
+            "component_mean_coverage": 0.44334038137910636,
+            "gated_component_any_hit": 0.5708061002178649,
+            "small_component_any_hit": 0.35606060606060613,
+            "normal_image_pixel_fpr": 1.2688669217687074e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.8333333333333334,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9405999999999999,
+              "ap": 0.9719910706947094,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 85,
+                  "FN": 15,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 90,
+                  "FN": 10,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 75,
+                  "FN": 25,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7200000000000001,
+              "fpr": 0.02666666666666667,
+              "auroc": 0.9405999999999999,
+              "ap": 0.9719910706947094,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 80,
+                  "FN": 20,
+                  "FP": 2,
+                  "TN": 48
+                },
+                "29": {
+                  "TP": 79,
+                  "FN": 21,
+                  "FP": 2,
+                  "TN": 48
+                },
+                "43": {
+                  "TP": 57,
+                  "FN": 43,
+                  "FP": 0,
+                  "TN": 50
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.6854202252632321,
+            "pixel_auroc": 0.9956582858522106,
+            "aupro_005": 0.8873457447720597,
+            "aupro_030": 0.9780157324824184,
+            "component_any_hit": 0.5642701525054467,
+            "component_mean_coverage": 0.4314209259821859,
+            "gated_component_any_hit": 0.5642701525054467,
+            "small_component_any_hit": 0.35984848484848486,
+            "normal_image_pixel_fpr": 1.8102944302721088e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 1,
+              "lost_TP": 2,
+              "removed_FP": 3,
+              "new_FP": 3
+            },
+            "29": {
+              "rescued_FN": 4,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 7,
+              "lost_TP": 2,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 19,
+              "lost": 0,
+              "gated_gained": 17,
+              "gated_lost": 0
+            },
+            "29": {
+              "gained": 17,
+              "lost": 1,
+              "gated_gained": 17,
+              "gated_lost": 1
+            },
+            "43": {
+              "gained": 14,
+              "lost": 1,
+              "gated_gained": 14,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 2,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 4,
+              "lost_TP": 1,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 6,
+              "lost_TP": 5,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 15,
+              "lost": 0,
+              "gated_gained": 15,
+              "gated_lost": 0
+            },
+            "29": {
+              "gained": 20,
+              "lost": 2,
+              "gated_gained": 20,
+              "gated_lost": 2
+            },
+            "43": {
+              "gained": 11,
+              "lost": 1,
+              "gated_gained": 11,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 0,
+              "lost_TP": 2,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 1,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 4,
+              "lost_TP": 0,
+              "removed_FP": 0,
+              "new_FP": 0
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 5,
+              "lost": 1,
+              "gated_gained": 4,
+              "gated_lost": 2
+            },
+            "29": {
+              "gained": 2,
+              "lost": 4,
+              "gated_gained": 2,
+              "gated_lost": 4
+            },
+            "43": {
+              "gained": 4,
+              "lost": 1,
+              "gated_gained": 4,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 2,
+            "aupro_030": 2
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          -0.013333333333333334,
+          0.04999999999999999
+        ],
+        "LoFusion_vs_W_same_readout": [
+          -0.013333333333333334,
+          0.046666666666666676
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.016666666666666666,
+          0.02333333333333333
+        ]
+      }
+    },
+    "chewinggum": {
+      "classes": [
+        "chewinggum"
+      ],
+      "test_positive": 100,
+      "test_normal": 50,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9533333333333333,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9816666666666666,
+              "ap": 0.9915154130697084,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 94,
+                  "FN": 6,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.9499999999999998,
+              "fpr": 0.11333333333333334,
+              "auroc": 0.9816666666666666,
+              "ap": 0.9915154130697084,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 94,
+                  "FN": 6,
+                  "FP": 7,
+                  "TN": 43
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.6710580978124413,
+            "pixel_auroc": 0.9955315841212342,
+            "aupro_005": 0.7745567952499135,
+            "aupro_030": 0.945360977074233,
+            "component_any_hit": 0.7552083333333334,
+            "component_mean_coverage": 0.6960945699310167,
+            "gated_component_any_hit": 0.7552083333333334,
+            "small_component_any_hit": 0.6712121212121213,
+            "normal_image_pixel_fpr": 0.00011100924744897958
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9633333333333333,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9864,
+              "ap": 0.9937210845586814,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.96,
+              "fpr": 0.08666666666666667,
+              "auroc": 0.9864,
+              "ap": 0.9937210845586814,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 6,
+                  "TN": 44
+                },
+                "29": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 4,
+                  "TN": 46
+                },
+                "43": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 3,
+                  "TN": 47
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.7282743751292221,
+            "pixel_auroc": 0.9960826727747901,
+            "aupro_005": 0.820683755662396,
+            "aupro_030": 0.9580659099829857,
+            "component_any_hit": 0.8385416666666666,
+            "component_mean_coverage": 0.7812485206725501,
+            "gated_component_any_hit": 0.8385416666666666,
+            "small_component_any_hit": 0.7848484848484848,
+            "normal_image_pixel_fpr": 0.00010702327806122449
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9633333333333333,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9870666666666666,
+              "ap": 0.9942007978082174,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.9666666666666667,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9870666666666666,
+              "ap": 0.9942007978082174,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 3,
+                  "TN": 47
+                },
+                "29": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 7,
+                  "TN": 43
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.718137225215158,
+            "pixel_auroc": 0.996083559556109,
+            "aupro_005": 0.8039079743391139,
+            "aupro_030": 0.9544813382830458,
+            "component_any_hit": 0.8239583333333332,
+            "component_mean_coverage": 0.7766205511757014,
+            "gated_component_any_hit": 0.8239583333333332,
+            "small_component_any_hit": 0.7636363636363637,
+            "normal_image_pixel_fpr": 0.00010569462159863946
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 2,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 2,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 51,
+              "lost": 1,
+              "gated_gained": 51,
+              "gated_lost": 1
+            },
+            "29": {
+              "gained": 20,
+              "lost": 0,
+              "gated_gained": 20,
+              "gated_lost": 0
+            },
+            "43": {
+              "gained": 13,
+              "lost": 3,
+              "gated_gained": 13,
+              "gated_lost": 3
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 2,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 1,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 28,
+              "lost": 2,
+              "gated_gained": 28,
+              "gated_lost": 2
+            },
+            "29": {
+              "gained": 19,
+              "lost": 0,
+              "gated_gained": 19,
+              "gated_lost": 0
+            },
+            "43": {
+              "gained": 21,
+              "lost": 0,
+              "gated_gained": 21,
+              "gated_lost": 0
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 0,
+              "lost_TP": 1,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "43": {
+              "rescued_FN": 1,
+              "lost_TP": 0,
+              "removed_FP": 0,
+              "new_FP": 0
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 25,
+              "lost": 1,
+              "gated_gained": 25,
+              "gated_lost": 1
+            },
+            "29": {
+              "gained": 2,
+              "lost": 1,
+              "gated_gained": 2,
+              "gated_lost": 1
+            },
+            "43": {
+              "gained": 0,
+              "lost": 11,
+              "gated_gained": 0,
+              "gated_lost": 11
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 3,
+            "pixel_auroc": 2,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          -0.006666666666666666,
+          0.03333333333333333
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.0,
+          0.026666666666666665
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.01,
+          0.01
+        ]
+      }
+    },
+    "fryum": {
+      "classes": [
+        "fryum"
+      ],
+      "test_positive": 100,
+      "test_normal": 50,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9466666666666667,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9688,
+              "ap": 0.9866675568728528,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 94,
+                  "FN": 6,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.91,
+              "fpr": 0.04666666666666667,
+              "auroc": 0.9688,
+              "ap": 0.9866675568728528,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 88,
+                  "FN": 12,
+                  "FP": 1,
+                  "TN": 49
+                },
+                "29": {
+                  "TP": 91,
+                  "FN": 9,
+                  "FP": 3,
+                  "TN": 47
+                },
+                "43": {
+                  "TP": 94,
+                  "FN": 6,
+                  "FP": 3,
+                  "TN": 47
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.4068149660035519,
+            "pixel_auroc": 0.9703601868362403,
+            "aupro_005": 0.6890925839477822,
+            "aupro_030": 0.9210289168517981,
+            "component_any_hit": 0.430316091954023,
+            "component_mean_coverage": 0.3453307461976339,
+            "gated_component_any_hit": 0.430316091954023,
+            "small_component_any_hit": 0.35189873417721523,
+            "normal_image_pixel_fpr": 1.1360012755102042e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9700000000000001,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9838666666666667,
+              "ap": 0.9923426011462034,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 98,
+                  "FN": 2,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.9133333333333334,
+              "fpr": 0.04,
+              "auroc": 0.9838666666666667,
+              "ap": 0.9923426011462034,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 86,
+                  "FN": 14,
+                  "FP": 1,
+                  "TN": 49
+                },
+                "29": {
+                  "TP": 93,
+                  "FN": 7,
+                  "FP": 2,
+                  "TN": 48
+                },
+                "43": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 3,
+                  "TN": 47
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.46171941565443975,
+            "pixel_auroc": 0.975580648917202,
+            "aupro_005": 0.7587119705298133,
+            "aupro_030": 0.9460594987939172,
+            "component_any_hit": 0.47126436781609193,
+            "component_mean_coverage": 0.38555228424446003,
+            "gated_component_any_hit": 0.47126436781609193,
+            "small_component_any_hit": 0.39493670886075954,
+            "normal_image_pixel_fpr": 1.913265306122449e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9666666666666667,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9824,
+              "ap": 0.9922054588136575,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 98,
+                  "FN": 2,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.9333333333333332,
+              "fpr": 0.04,
+              "auroc": 0.9824,
+              "ap": 0.9922054588136575,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 89,
+                  "FN": 11,
+                  "FP": 1,
+                  "TN": 49
+                },
+                "29": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 3,
+                  "TN": 47
+                },
+                "43": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 2,
+                  "TN": 48
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.44864019899691554,
+            "pixel_auroc": 0.9743121745027103,
+            "aupro_005": 0.749272847093423,
+            "aupro_030": 0.9433768353181673,
+            "component_any_hit": 0.4834770114942529,
+            "component_mean_coverage": 0.3970987484337307,
+            "gated_component_any_hit": 0.4834770114942529,
+            "small_component_any_hit": 0.4075949367088607,
+            "normal_image_pixel_fpr": 1.7139668367346938e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 3,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 3,
+              "lost_TP": 1,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 3,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 14,
+              "lost": 4,
+              "gated_gained": 14,
+              "gated_lost": 4
+            },
+            "29": {
+              "gained": 40,
+              "lost": 1,
+              "gated_gained": 40,
+              "gated_lost": 1
+            },
+            "43": {
+              "gained": 15,
+              "lost": 7,
+              "gated_gained": 15,
+              "gated_lost": 7
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 2,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 3,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 3,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 21,
+              "lost": 2,
+              "gated_gained": 21,
+              "gated_lost": 2
+            },
+            "29": {
+              "gained": 50,
+              "lost": 1,
+              "gated_gained": 50,
+              "gated_lost": 1
+            },
+            "43": {
+              "gained": 11,
+              "lost": 5,
+              "gated_gained": 11,
+              "gated_lost": 5
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 2,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 0,
+              "lost": 9,
+              "gated_gained": 0,
+              "gated_lost": 9
+            },
+            "29": {
+              "gained": 6,
+              "lost": 16,
+              "gated_gained": 6,
+              "gated_lost": 16
+            },
+            "43": {
+              "gained": 7,
+              "lost": 5,
+              "gated_gained": 7,
+              "gated_lost": 5
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          -0.006666666666666665,
+          0.06
+        ],
+        "LoFusion_vs_W_same_readout": [
+          -0.006666666666666666,
+          0.05333333333333333
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.006666666666666666,
+          0.016666666666666666
+        ]
+      }
+    },
+    "pipe_fryum": {
+      "classes": [
+        "pipe_fryum"
+      ],
+      "test_positive": 100,
+      "test_normal": 50,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.94,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9795999999999999,
+              "ap": 0.9886371926580422,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 99,
+                  "FN": 1,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 88,
+                  "FN": 12,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.86,
+              "fpr": 0.05333333333333334,
+              "auroc": 0.9795999999999999,
+              "ap": 0.9886371926580422,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 99,
+                  "FN": 1,
+                  "FP": 4,
+                  "TN": 46
+                },
+                "29": {
+                  "TP": 83,
+                  "FN": 17,
+                  "FP": 2,
+                  "TN": 48
+                },
+                "43": {
+                  "TP": 76,
+                  "FN": 24,
+                  "FP": 2,
+                  "TN": 48
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.4828851563325181,
+            "pixel_auroc": 0.9924638372236897,
+            "aupro_005": 0.838572746021634,
+            "aupro_030": 0.969649871273755,
+            "component_any_hit": 0.6276674025018396,
+            "component_mean_coverage": 0.5617148975081552,
+            "gated_component_any_hit": 0.6276674025018396,
+            "small_component_any_hit": 0.5846023688663283,
+            "normal_image_pixel_fpr": 7.653061224489796e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9966666666666667,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9948666666666667,
+              "ap": 0.9973422646529594,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 100,
+                  "FN": 0,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 100,
+                  "FN": 0,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 99,
+                  "FN": 1,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.9633333333333334,
+              "fpr": 0.06,
+              "auroc": 0.9948666666666667,
+              "ap": 0.9973422646529594,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 99,
+                  "FN": 1,
+                  "FP": 3,
+                  "TN": 47
+                },
+                "29": {
+                  "TP": 92,
+                  "FN": 8,
+                  "FP": 3,
+                  "TN": 47
+                },
+                "43": {
+                  "TP": 98,
+                  "FN": 2,
+                  "FP": 3,
+                  "TN": 47
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.546445598541235,
+            "pixel_auroc": 0.9940673851567099,
+            "aupro_005": 0.8840093708300145,
+            "aupro_030": 0.9797857713297562,
+            "component_any_hit": 0.7189109639440766,
+            "component_mean_coverage": 0.6513969908944786,
+            "gated_component_any_hit": 0.7189109639440766,
+            "small_component_any_hit": 0.679357021996616,
+            "normal_image_pixel_fpr": 3.723559736394558e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9899999999999999,
+              "fpr": 0.10000000000000002,
+              "auroc": 0.9929333333333333,
+              "ap": 0.9963946729450055,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 100,
+                  "FN": 0,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "29": {
+                  "TP": 100,
+                  "FN": 0,
+                  "FP": 5,
+                  "TN": 45
+                },
+                "43": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.9733333333333333,
+              "fpr": 0.08,
+              "auroc": 0.9929333333333333,
+              "ap": 0.9963946729450055,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 100,
+                  "FN": 0,
+                  "FP": 4,
+                  "TN": 46
+                },
+                "29": {
+                  "TP": 95,
+                  "FN": 5,
+                  "FP": 3,
+                  "TN": 47
+                },
+                "43": {
+                  "TP": 97,
+                  "FN": 3,
+                  "FP": 5,
+                  "TN": 45
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.5576661899981563,
+            "pixel_auroc": 0.9941940774222296,
+            "aupro_005": 0.8623542398782456,
+            "aupro_030": 0.9750697079463939,
+            "component_any_hit": 0.6681383370125092,
+            "component_mean_coverage": 0.6084942777708858,
+            "gated_component_any_hit": 0.6681383370125092,
+            "small_component_any_hit": 0.6226734348561759,
+            "normal_image_pixel_fpr": 4.9691751700680274e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 1,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 5,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 11,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 28,
+              "lost": 6,
+              "gated_gained": 28,
+              "gated_lost": 6
+            },
+            "29": {
+              "gained": 46,
+              "lost": 7,
+              "gated_gained": 46,
+              "gated_lost": 7
+            },
+            "43": {
+              "gained": 64,
+              "lost": 1,
+              "gated_gained": 64,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 1,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 5,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 10,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 22,
+              "lost": 4,
+              "gated_gained": 22,
+              "gated_lost": 4
+            },
+            "29": {
+              "gained": 15,
+              "lost": 8,
+              "gated_gained": 15,
+              "gated_lost": 8
+            },
+            "43": {
+              "gained": 33,
+              "lost": 3,
+              "gated_gained": 33,
+              "gated_lost": 3
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 2,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 10,
+              "lost": 6,
+              "gated_gained": 10,
+              "gated_lost": 6
+            },
+            "29": {
+              "gained": 36,
+              "lost": 4,
+              "gated_gained": 36,
+              "gated_lost": 4
+            },
+            "43": {
+              "gained": 34,
+              "lost": 1,
+              "gated_gained": 34,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 0,
+            "pixel_auroc": 0,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.03,
+          0.08666666666666666
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.02333333333333333,
+          0.07999999999999996
+        ],
+        "HiFusion_vs_LoFusion": [
+          0.0,
+          0.016666666666666666
+        ]
+      }
+    },
+    "macaroni1": {
+      "classes": [
+        "macaroni1"
+      ],
+      "test_positive": 100,
+      "test_normal": 100,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.5666666666666665,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8807,
+              "ap": 0.8862966142448562,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 59,
+                  "FN": 41,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 48,
+                  "FN": 52,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 63,
+                  "FN": 37,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.54,
+              "fpr": 0.05666666666666667,
+              "auroc": 0.8807,
+              "ap": 0.8862966142448562,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 59,
+                  "FN": 41,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 25,
+                  "FN": 75,
+                  "FP": 2,
+                  "TN": 98
+                },
+                "43": {
+                  "TP": 78,
+                  "FN": 22,
+                  "FP": 10,
+                  "TN": 90
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.17347282405550593,
+            "pixel_auroc": 0.9927305737091379,
+            "aupro_005": 0.800008896506502,
+            "aupro_030": 0.921905634325569,
+            "component_any_hit": 0.3433667781493868,
+            "component_mean_coverage": 0.29688121655805455,
+            "gated_component_any_hit": 0.330546265328874,
+            "small_component_any_hit": 0.3396118721461187,
+            "normal_image_pixel_fpr": 4.2533615008503394e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7166666666666668,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9225333333333333,
+              "ap": 0.9305079987285673,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 72,
+                  "FN": 28,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 65,
+                  "FN": 35,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 78,
+                  "FN": 22,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7633333333333333,
+              "fpr": 0.07333333333333333,
+              "auroc": 0.9225333333333333,
+              "ap": 0.9305079987285673,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 80,
+                  "FN": 20,
+                  "FP": 7,
+                  "TN": 93
+                },
+                "29": {
+                  "TP": 59,
+                  "FN": 41,
+                  "FP": 3,
+                  "TN": 97
+                },
+                "43": {
+                  "TP": 90,
+                  "FN": 10,
+                  "FP": 12,
+                  "TN": 88
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.23943023671490007,
+            "pixel_auroc": 0.9963319112364678,
+            "aupro_005": 0.869094766188058,
+            "aupro_030": 0.9610627747110342,
+            "component_any_hit": 0.4632107023411371,
+            "component_mean_coverage": 0.4264951171515943,
+            "gated_component_any_hit": 0.45206243032329985,
+            "small_component_any_hit": 0.4606164383561644,
+            "normal_image_pixel_fpr": 4.494180484693877e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.6900000000000001,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9162666666666667,
+              "ap": 0.9246881720556918,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 68,
+                  "FN": 32,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 62,
+                  "FN": 38,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 77,
+                  "FN": 23,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7233333333333333,
+              "fpr": 0.06,
+              "auroc": 0.9162666666666667,
+              "ap": 0.9246881720556918,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 71,
+                  "FN": 29,
+                  "FP": 6,
+                  "TN": 94
+                },
+                "29": {
+                  "TP": 62,
+                  "FN": 38,
+                  "FP": 4,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 84,
+                  "FN": 16,
+                  "FP": 8,
+                  "TN": 92
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.23536347579979155,
+            "pixel_auroc": 0.9961099485337571,
+            "aupro_005": 0.8625898095491714,
+            "aupro_030": 0.9566795187460665,
+            "component_any_hit": 0.4336677814938685,
+            "component_mean_coverage": 0.396686166004463,
+            "gated_component_any_hit": 0.4280936454849498,
+            "small_component_any_hit": 0.43036529680365293,
+            "normal_image_pixel_fpr": 3.9145541028911564e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 13,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 19,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 16,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 100,
+              "lost": 0,
+              "gated_gained": 97,
+              "gated_lost": 0
+            },
+            "29": {
+              "gained": 39,
+              "lost": 13,
+              "gated_gained": 44,
+              "gated_lost": 12
+            },
+            "43": {
+              "gained": 89,
+              "lost": 0,
+              "gated_gained": 90,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 10,
+              "lost_TP": 1,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 16,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 17,
+              "lost_TP": 3,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 57,
+              "lost": 5,
+              "gated_gained": 59,
+              "gated_lost": 4
+            },
+            "29": {
+              "gained": 52,
+              "lost": 5,
+              "gated_gained": 56,
+              "gated_lost": 5
+            },
+            "43": {
+              "gained": 65,
+              "lost": 2,
+              "gated_gained": 72,
+              "gated_lost": 3
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 5,
+              "lost_TP": 1,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 3,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 3,
+              "lost_TP": 2,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 48,
+              "lost": 0,
+              "gated_gained": 43,
+              "gated_lost": 1
+            },
+            "29": {
+              "gained": 2,
+              "lost": 23,
+              "gated_gained": 2,
+              "gated_lost": 21
+            },
+            "43": {
+              "gained": 26,
+              "lost": 0,
+              "gated_gained": 24,
+              "gated_lost": 4
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 2,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.09666666666666666,
+          0.21
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.07,
+          0.18000000000000005
+        ],
+        "HiFusion_vs_LoFusion": [
+          0.0033333333333333322,
+          0.05333333333333333
+        ]
+      }
+    },
+    "macaroni2": {
+      "classes": [
+        "macaroni2"
+      ],
+      "test_positive": 100,
+      "test_normal": 100,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.35666666666666663,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8063333333333332,
+              "ap": 0.8113248361678779,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 43,
+                  "FN": 57,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 29,
+                  "FN": 71,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 35,
+                  "FN": 65,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.5366666666666666,
+              "fpr": 0.11333333333333333,
+              "auroc": 0.8063333333333332,
+              "ap": 0.8113248361678779,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 59,
+                  "FN": 41,
+                  "FP": 12,
+                  "TN": 88
+                },
+                "29": {
+                  "TP": 48,
+                  "FN": 52,
+                  "FP": 10,
+                  "TN": 90
+                },
+                "43": {
+                  "TP": 54,
+                  "FN": 46,
+                  "FP": 12,
+                  "TN": 88
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.1269225148867201,
+            "pixel_auroc": 0.9833372643600432,
+            "aupro_005": 0.6738778086334715,
+            "aupro_030": 0.9028614010489919,
+            "component_any_hit": 0.265406162464986,
+            "component_mean_coverage": 0.2085338562425566,
+            "gated_component_any_hit": 0.219187675070028,
+            "small_component_any_hit": 0.2685385169186465,
+            "normal_image_pixel_fpr": 7.589950042517008e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.51,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8756666666666667,
+              "ap": 0.8769477933311004,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 49,
+                  "FN": 51,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 48,
+                  "FN": 52,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 56,
+                  "FN": 44,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6966666666666667,
+              "fpr": 0.1566666666666667,
+              "auroc": 0.8756666666666667,
+              "ap": 0.8769477933311004,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 64,
+                  "FN": 36,
+                  "FP": 14,
+                  "TN": 86
+                },
+                "29": {
+                  "TP": 65,
+                  "FN": 35,
+                  "FP": 16,
+                  "TN": 84
+                },
+                "43": {
+                  "TP": 80,
+                  "FN": 20,
+                  "FP": 17,
+                  "TN": 83
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.20647366935425193,
+            "pixel_auroc": 0.9931248537111115,
+            "aupro_005": 0.8237334310777878,
+            "aupro_030": 0.9516781309645813,
+            "component_any_hit": 0.3942577030812324,
+            "component_mean_coverage": 0.3479519185355655,
+            "gated_component_any_hit": 0.32633053221288516,
+            "small_component_any_hit": 0.3974082073434125,
+            "normal_image_pixel_fpr": 0.00015797725340136053
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.49,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8717666666666667,
+              "ap": 0.8721321160201274,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 51,
+                  "FN": 49,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 44,
+                  "FN": 56,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 52,
+                  "FN": 48,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6966666666666667,
+              "fpr": 0.13333333333333333,
+              "auroc": 0.8717666666666667,
+              "ap": 0.8721321160201274,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 68,
+                  "FN": 32,
+                  "FP": 14,
+                  "TN": 86
+                },
+                "29": {
+                  "TP": 67,
+                  "FN": 33,
+                  "FP": 17,
+                  "TN": 83
+                },
+                "43": {
+                  "TP": 74,
+                  "FN": 26,
+                  "FP": 9,
+                  "TN": 91
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.19392589596744655,
+            "pixel_auroc": 0.9928902152374267,
+            "aupro_005": 0.8227004205136982,
+            "aupro_030": 0.9523096095890523,
+            "component_any_hit": 0.39775910364145656,
+            "component_mean_coverage": 0.3494961486003574,
+            "gated_component_any_hit": 0.3291316526610644,
+            "small_component_any_hit": 0.40028797696184304,
+            "normal_image_pixel_fpr": 0.00016558381164965985
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 10,
+              "lost_TP": 4,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 22,
+              "lost_TP": 3,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 21,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 45,
+              "lost": 4,
+              "gated_gained": 46,
+              "gated_lost": 10
+            },
+            "29": {
+              "gained": 81,
+              "lost": 3,
+              "gated_gained": 65,
+              "gated_lost": 7
+            },
+            "43": {
+              "gained": 68,
+              "lost": 3,
+              "gated_gained": 60,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 11,
+              "lost_TP": 3,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 17,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 19,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 49,
+              "lost": 4,
+              "gated_gained": 47,
+              "gated_lost": 4
+            },
+            "29": {
+              "gained": 97,
+              "lost": 1,
+              "gated_gained": 76,
+              "gated_lost": 6
+            },
+            "43": {
+              "gained": 52,
+              "lost": 4,
+              "gated_gained": 46,
+              "gated_lost": 2
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 0,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 6,
+              "lost_TP": 2,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "43": {
+              "rescued_FN": 5,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 7,
+              "lost": 11,
+              "gated_gained": 3,
+              "gated_lost": 10
+            },
+            "29": {
+              "gained": 10,
+              "lost": 28,
+              "gated_gained": 11,
+              "gated_lost": 23
+            },
+            "43": {
+              "gained": 23,
+              "lost": 6,
+              "gated_gained": 18,
+              "gated_lost": 3
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 1,
+            "aupro_030": 1
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.09,
+          0.22
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.07666666666666667,
+          0.19333333333333333
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.009999999999999998,
+          0.04999999999999999
+        ]
+      }
+    },
+    "pcb1": {
+      "classes": [
+        "pcb1"
+      ],
+      "test_positive": 100,
+      "test_normal": 100,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.6433333333333332,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9262666666666667,
+              "ap": 0.9278981993043166,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 62,
+                  "FN": 38,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 72,
+                  "FN": 28,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 59,
+                  "FN": 41,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7066666666666667,
+              "fpr": 0.06333333333333334,
+              "auroc": 0.9262666666666667,
+              "ap": 0.9278981993043166,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 76,
+                  "FN": 24,
+                  "FP": 11,
+                  "TN": 89
+                },
+                "29": {
+                  "TP": 67,
+                  "FN": 33,
+                  "FP": 2,
+                  "TN": 98
+                },
+                "43": {
+                  "TP": 69,
+                  "FN": 31,
+                  "FP": 6,
+                  "TN": 94
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.8408977531690406,
+            "pixel_auroc": 0.9932420493801133,
+            "aupro_005": 0.8003914250438001,
+            "aupro_030": 0.9337951356620161,
+            "component_any_hit": 0.28641975308641976,
+            "component_mean_coverage": 0.15944463480893892,
+            "gated_component_any_hit": 0.27530864197530863,
+            "small_component_any_hit": 0.14227642276422767,
+            "normal_image_pixel_fpr": 5.188403486394558e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7733333333333334,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9476999999999999,
+              "ap": 0.940923761179266,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 78,
+                  "FN": 22,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 77,
+                  "FN": 23,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 77,
+                  "FN": 23,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7366666666666667,
+              "fpr": 0.04666666666666667,
+              "auroc": 0.9476999999999999,
+              "ap": 0.940923761179266,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 68,
+                  "FN": 32,
+                  "FP": 3,
+                  "TN": 97
+                },
+                "29": {
+                  "TP": 79,
+                  "FN": 21,
+                  "FP": 7,
+                  "TN": 93
+                },
+                "43": {
+                  "TP": 74,
+                  "FN": 26,
+                  "FP": 4,
+                  "TN": 96
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.8839890173155166,
+            "pixel_auroc": 0.9937058585317994,
+            "aupro_005": 0.8475748622973495,
+            "aupro_030": 0.947085380274083,
+            "component_any_hit": 0.36172839506172844,
+            "component_mean_coverage": 0.23675568123906032,
+            "gated_component_any_hit": 0.35925925925925933,
+            "small_component_any_hit": 0.1991869918699187,
+            "normal_image_pixel_fpr": 5.718205250850341e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.7566666666666667,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9482666666666667,
+              "ap": 0.9422805994797395,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 75,
+                  "FN": 25,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 78,
+                  "FN": 22,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 74,
+                  "FN": 26,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.7533333333333333,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.9482666666666667,
+              "ap": 0.9422805994797395,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 79,
+                  "FN": 21,
+                  "FP": 6,
+                  "TN": 94
+                },
+                "29": {
+                  "TP": 76,
+                  "FN": 24,
+                  "FP": 4,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 71,
+                  "FN": 29,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.877401090417045,
+            "pixel_auroc": 0.9937361173198113,
+            "aupro_005": 0.8464231406857219,
+            "aupro_030": 0.9474609881669843,
+            "component_any_hit": 0.3493827160493827,
+            "component_mean_coverage": 0.21543828137427093,
+            "gated_component_any_hit": 0.3444444444444444,
+            "small_component_any_hit": 0.19308943089430897,
+            "normal_image_pixel_fpr": 5.3926844175170066e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 16,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 6,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 18,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 16,
+              "lost": 2,
+              "gated_gained": 20,
+              "gated_lost": 2
+            },
+            "29": {
+              "gained": 19,
+              "lost": 0,
+              "gated_gained": 18,
+              "gated_lost": 0
+            },
+            "43": {
+              "gained": 28,
+              "lost": 0,
+              "gated_gained": 32,
+              "gated_lost": 0
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 13,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 6,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 17,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 15,
+              "lost": 1,
+              "gated_gained": 17,
+              "gated_lost": 1
+            },
+            "29": {
+              "gained": 20,
+              "lost": 0,
+              "gated_gained": 18,
+              "gated_lost": 0
+            },
+            "43": {
+              "gained": 21,
+              "lost": 4,
+              "gated_gained": 26,
+              "gated_lost": 4
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 3,
+              "lost_TP": 0,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 1,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 4,
+              "lost_TP": 1,
+              "removed_FP": 0,
+              "new_FP": 0
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 2,
+              "lost": 2,
+              "gated_gained": 4,
+              "gated_lost": 2
+            },
+            "29": {
+              "gained": 2,
+              "lost": 3,
+              "gated_gained": 2,
+              "gated_lost": 2
+            },
+            "43": {
+              "gained": 11,
+              "lost": 0,
+              "gated_gained": 10,
+              "gated_lost": 0
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 0,
+            "aupro_005": 2,
+            "aupro_030": 0
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.08,
+          0.18666666666666668
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.06666666666666667,
+          0.16666666666666663
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.003333333333333333,
+          0.03666666666666667
+        ]
+      }
+    },
+    "pcb2": {
+      "classes": [
+        "pcb2"
+      ],
+      "test_positive": 100,
+      "test_normal": 100,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.5766666666666667,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8583666666666666,
+              "ap": 0.8835463231734413,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 57,
+                  "FN": 43,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 63,
+                  "FN": 37,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 53,
+                  "FN": 47,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.62,
+              "fpr": 0.08,
+              "auroc": 0.8583666666666666,
+              "ap": 0.8835463231734413,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 69,
+                  "FN": 31,
+                  "FP": 10,
+                  "TN": 90
+                },
+                "29": {
+                  "TP": 54,
+                  "FN": 46,
+                  "FP": 2,
+                  "TN": 98
+                },
+                "43": {
+                  "TP": 63,
+                  "FN": 37,
+                  "FP": 12,
+                  "TN": 88
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.27318332334228024,
+            "pixel_auroc": 0.9621971398331955,
+            "aupro_005": 0.6492462630233483,
+            "aupro_030": 0.8560051341801852,
+            "component_any_hit": 0.2662192393736018,
+            "component_mean_coverage": 0.14109734581816596,
+            "gated_component_any_hit": 0.2550335570469799,
+            "small_component_any_hit": 0.12154696132596683,
+            "normal_image_pixel_fpr": 5.145222151360545e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.6900000000000001,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8971,
+              "ap": 0.9185236226531367,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 66,
+                  "FN": 34,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 75,
+                  "FN": 25,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 66,
+                  "FN": 34,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.65,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8971,
+              "ap": 0.9185236226531367,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 72,
+                  "FN": 28,
+                  "FP": 7,
+                  "TN": 93
+                },
+                "29": {
+                  "TP": 55,
+                  "FN": 45,
+                  "FP": 2,
+                  "TN": 98
+                },
+                "43": {
+                  "TP": 68,
+                  "FN": 32,
+                  "FP": 6,
+                  "TN": 94
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.348553402255505,
+            "pixel_auroc": 0.9681000036745161,
+            "aupro_005": 0.7391056987203498,
+            "aupro_030": 0.9076549966139652,
+            "component_any_hit": 0.28299776286353473,
+            "component_mean_coverage": 0.14959985616199944,
+            "gated_component_any_hit": 0.2740492170022371,
+            "small_component_any_hit": 0.12338858195211787,
+            "normal_image_pixel_fpr": 2.0627391581632653e-05
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.6233333333333334,
+              "fpr": 0.05000000000000001,
+              "auroc": 0.8850999999999999,
+              "ap": 0.9043242405992645,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 62,
+                  "FN": 38,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "29": {
+                  "TP": 64,
+                  "FN": 36,
+                  "FP": 5,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 61,
+                  "FN": 39,
+                  "FP": 5,
+                  "TN": 95
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.66,
+              "fpr": 0.07333333333333333,
+              "auroc": 0.8850999999999999,
+              "ap": 0.9043242405992645,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 76,
+                  "FN": 24,
+                  "FP": 11,
+                  "TN": 89
+                },
+                "29": {
+                  "TP": 53,
+                  "FN": 47,
+                  "FP": 2,
+                  "TN": 98
+                },
+                "43": {
+                  "TP": 69,
+                  "FN": 31,
+                  "FP": 9,
+                  "TN": 91
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.3375720905138421,
+            "pixel_auroc": 0.9679923879822075,
+            "aupro_005": 0.7317592249597067,
+            "aupro_030": 0.9044624175326798,
+            "component_any_hit": 0.32662192393736017,
+            "component_mean_coverage": 0.19153706612782576,
+            "gated_component_any_hit": 0.31096196868008946,
+            "small_component_any_hit": 0.15837937384898712,
+            "normal_image_pixel_fpr": 4.9924266581632655e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 11,
+              "lost_TP": 2,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "29": {
+              "rescued_FN": 13,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 13,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 15,
+              "lost": 5,
+              "gated_gained": 14,
+              "gated_lost": 4
+            },
+            "29": {
+              "gained": 3,
+              "lost": 20,
+              "gated_gained": 4,
+              "gated_lost": 18
+            },
+            "43": {
+              "gained": 24,
+              "lost": 2,
+              "gated_gained": 23,
+              "gated_lost": 2
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 7,
+              "lost_TP": 2,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "29": {
+              "rescued_FN": 5,
+              "lost_TP": 4,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 8,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 30,
+              "lost": 1,
+              "gated_gained": 28,
+              "gated_lost": 1
+            },
+            "29": {
+              "gained": 2,
+              "lost": 13,
+              "gated_gained": 3,
+              "gated_lost": 11
+            },
+            "43": {
+              "gained": 37,
+              "lost": 1,
+              "gated_gained": 32,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 6,
+              "lost_TP": 2,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "29": {
+              "rescued_FN": 11,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 5,
+              "lost_TP": 0,
+              "removed_FP": 0,
+              "new_FP": 0
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 1,
+              "lost": 20,
+              "gated_gained": 2,
+              "gated_lost": 19
+            },
+            "29": {
+              "gained": 4,
+              "lost": 10,
+              "gated_gained": 4,
+              "gated_lost": 10
+            },
+            "43": {
+              "gained": 0,
+              "lost": 14,
+              "gated_gained": 4,
+              "gated_lost": 14
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.06333333333333332,
+          0.17
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.0066666666666666645,
+          0.09333333333333334
+        ],
+        "HiFusion_vs_LoFusion": [
+          0.029999999999999995,
+          0.10999999999999999
+        ]
+      }
+    },
+    "pcb3": {
+      "classes": [
+        "pcb3"
+      ],
+      "test_positive": 100,
+      "test_normal": 101,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.59,
+              "fpr": 0.049504950495049514,
+              "auroc": 0.8836633663366337,
+              "ap": 0.8955501524808458,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 56,
+                  "FN": 44,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "29": {
+                  "TP": 59,
+                  "FN": 41,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 62,
+                  "FN": 38,
+                  "FP": 5,
+                  "TN": 96
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.48,
+              "fpr": 0.016501650165016504,
+              "auroc": 0.8836633663366337,
+              "ap": 0.8955501524808458,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 49,
+                  "FN": 51,
+                  "FP": 4,
+                  "TN": 97
+                },
+                "29": {
+                  "TP": 45,
+                  "FN": 55,
+                  "FP": 1,
+                  "TN": 100
+                },
+                "43": {
+                  "TP": 50,
+                  "FN": 50,
+                  "FP": 0,
+                  "TN": 101
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.407355708326409,
+            "pixel_auroc": 0.9658705478404143,
+            "aupro_005": 0.6064380072438392,
+            "aupro_030": 0.8696957890974938,
+            "component_any_hit": 0.22332233223322331,
+            "component_mean_coverage": 0.1137866530628671,
+            "gated_component_any_hit": 0.21672167216721672,
+            "small_component_any_hit": 0.08460236886632826,
+            "normal_image_pixel_fpr": 1.1527081439011249e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.66,
+              "fpr": 0.049504950495049514,
+              "auroc": 0.9246204620462045,
+              "ap": 0.9259892063432886,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 65,
+                  "FN": 35,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "29": {
+                  "TP": 66,
+                  "FN": 34,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 67,
+                  "FN": 33,
+                  "FP": 5,
+                  "TN": 96
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.5299999999999999,
+              "fpr": 0.026402640264026403,
+              "auroc": 0.9246204620462045,
+              "ap": 0.9259892063432886,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 47,
+                  "FN": 53,
+                  "FP": 3,
+                  "TN": 98
+                },
+                "29": {
+                  "TP": 52,
+                  "FN": 48,
+                  "FP": 2,
+                  "TN": 99
+                },
+                "43": {
+                  "TP": 60,
+                  "FN": 40,
+                  "FP": 3,
+                  "TN": 98
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.4717544325247813,
+            "pixel_auroc": 0.969027507929653,
+            "aupro_005": 0.7175224067568822,
+            "aupro_030": 0.9200022109805951,
+            "component_any_hit": 0.21122112211221122,
+            "component_mean_coverage": 0.11183563299680731,
+            "gated_component_any_hit": 0.20572057205720573,
+            "small_component_any_hit": 0.06429780033840947,
+            "normal_image_pixel_fpr": 4.341154778743181e-06
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.6466666666666666,
+              "fpr": 0.049504950495049514,
+              "auroc": 0.9182508250825082,
+              "ap": 0.9215325101281678,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 58,
+                  "FN": 42,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "29": {
+                  "TP": 65,
+                  "FN": 35,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 71,
+                  "FN": 29,
+                  "FP": 5,
+                  "TN": 96
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.5333333333333333,
+              "fpr": 0.026402640264026403,
+              "auroc": 0.9182508250825082,
+              "ap": 0.9215325101281678,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 51,
+                  "FN": 49,
+                  "FP": 3,
+                  "TN": 98
+                },
+                "29": {
+                  "TP": 59,
+                  "FN": 41,
+                  "FP": 3,
+                  "TN": 98
+                },
+                "43": {
+                  "TP": 50,
+                  "FN": 50,
+                  "FP": 2,
+                  "TN": 99
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.4677482796477059,
+            "pixel_auroc": 0.9687626641348519,
+            "aupro_005": 0.6980200574747474,
+            "aupro_030": 0.9125808168622479,
+            "component_any_hit": 0.2343234323432343,
+            "component_mean_coverage": 0.13515857171452572,
+            "gated_component_any_hit": 0.22552255225522555,
+            "small_component_any_hit": 0.08460236886632826,
+            "normal_image_pixel_fpr": 1.356610868357244e-05
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 11,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 8,
+              "lost_TP": 1,
+              "removed_FP": 3,
+              "new_FP": 3
+            },
+            "43": {
+              "rescued_FN": 8,
+              "lost_TP": 3,
+              "removed_FP": 3,
+              "new_FP": 3
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 0,
+              "lost": 20,
+              "gated_gained": 1,
+              "gated_lost": 16
+            },
+            "29": {
+              "gained": 25,
+              "lost": 2,
+              "gated_gained": 21,
+              "gated_lost": 2
+            },
+            "43": {
+              "gained": 4,
+              "lost": 18,
+              "gated_gained": 4,
+              "gated_lost": 18
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 6,
+              "lost_TP": 4,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 8,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 11,
+              "lost_TP": 2,
+              "removed_FP": 3,
+              "new_FP": 3
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 10,
+              "lost": 1,
+              "gated_gained": 13,
+              "gated_lost": 2
+            },
+            "29": {
+              "gained": 22,
+              "lost": 1,
+              "gated_gained": 18,
+              "gated_lost": 1
+            },
+            "43": {
+              "gained": 1,
+              "lost": 21,
+              "gated_gained": 1,
+              "gated_lost": 21
+            }
+          },
+          "cell_wins": {
+            "TP": 3,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 7,
+              "lost_TP": 0,
+              "removed_FP": 0,
+              "new_FP": 0
+            },
+            "29": {
+              "rescued_FN": 3,
+              "lost_TP": 2,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 2,
+              "lost_TP": 6,
+              "removed_FP": 0,
+              "new_FP": 0
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 0,
+              "lost": 29,
+              "gated_gained": 0,
+              "gated_lost": 26
+            },
+            "29": {
+              "gained": 5,
+              "lost": 3,
+              "gated_gained": 6,
+              "gated_lost": 4
+            },
+            "43": {
+              "gained": 7,
+              "lost": 1,
+              "gated_gained": 7,
+              "gated_lost": 1
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          0.023333333333333334,
+          0.12
+        ],
+        "LoFusion_vs_W_same_readout": [
+          0.01666666666666666,
+          0.10000000000000002
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.019999999999999997,
+          0.04333333333333335
+        ]
+      }
+    },
+    "pcb4": {
+      "classes": [
+        "pcb4"
+      ],
+      "test_positive": 100,
+      "test_normal": 101,
+      "arms": {
+        "W_same_readout": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.8933333333333334,
+              "fpr": 0.049504950495049514,
+              "auroc": 0.9765016501650164,
+              "ap": 0.965206535273639,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 93,
+                  "FN": 7,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "29": {
+                  "TP": 86,
+                  "FN": 14,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 89,
+                  "FN": 11,
+                  "FP": 5,
+                  "TN": 96
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.5366666666666666,
+              "fpr": 0.0297029702970297,
+              "auroc": 0.9765016501650164,
+              "ap": 0.965206535273639,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 47,
+                  "FN": 53,
+                  "FP": 2,
+                  "TN": 99
+                },
+                "29": {
+                  "TP": 87,
+                  "FN": 13,
+                  "FP": 6,
+                  "TN": 95
+                },
+                "43": {
+                  "TP": 27,
+                  "FN": 73,
+                  "FP": 1,
+                  "TN": 100
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.251688765026477,
+            "pixel_auroc": 0.9761714683148249,
+            "aupro_005": 0.5767591604961883,
+            "aupro_030": 0.8827827141806481,
+            "component_any_hit": 0.04967602591792656,
+            "component_mean_coverage": 0.017494188152060122,
+            "gated_component_any_hit": 0.04967602591792656,
+            "small_component_any_hit": 0.005889281507656066,
+            "normal_image_pixel_fpr": 1.6131336507375227e-05
+          }
+        },
+        "HiFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.9,
+              "fpr": 0.049504950495049514,
+              "auroc": 0.9842904290429043,
+              "ap": 0.9806516538330796,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 87,
+                  "FN": 13,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "29": {
+                  "TP": 94,
+                  "FN": 6,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 89,
+                  "FN": 11,
+                  "FP": 5,
+                  "TN": 96
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.6,
+              "fpr": 0.013201320132013201,
+              "auroc": 0.9842904290429043,
+              "ap": 0.9806516538330796,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 50,
+                  "FN": 50,
+                  "FP": 2,
+                  "TN": 99
+                },
+                "29": {
+                  "TP": 77,
+                  "FN": 23,
+                  "FP": 0,
+                  "TN": 101
+                },
+                "43": {
+                  "TP": 53,
+                  "FN": 47,
+                  "FP": 2,
+                  "TN": 99
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.32744058254414127,
+            "pixel_auroc": 0.9812671221189696,
+            "aupro_005": 0.6665779374913754,
+            "aupro_030": 0.925969951617689,
+            "component_any_hit": 0.07271418286537078,
+            "component_mean_coverage": 0.02430165448784588,
+            "gated_component_any_hit": 0.07271418286537078,
+            "small_component_any_hit": 0.008244994110718494,
+            "normal_image_pixel_fpr": 2.384346374688489e-06
+          }
+        },
+        "LoFusion": {
+          "image": {
+            "fixed_fp": {
+              "recall": 0.89,
+              "fpr": 0.049504950495049514,
+              "auroc": 0.9804290429042904,
+              "ap": 0.97529941649766,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 84,
+                  "FN": 16,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "29": {
+                  "TP": 96,
+                  "FN": 4,
+                  "FP": 5,
+                  "TN": 96
+                },
+                "43": {
+                  "TP": 87,
+                  "FN": 13,
+                  "FP": 5,
+                  "TN": 96
+                }
+              }
+            },
+            "rank49": {
+              "recall": 0.5733333333333334,
+              "fpr": 0.013201320132013201,
+              "auroc": 0.9804290429042904,
+              "ap": 0.97529941649766,
+              "counts_by_seed": {
+                "17": {
+                  "TP": 55,
+                  "FN": 45,
+                  "FP": 2,
+                  "TN": 99
+                },
+                "29": {
+                  "TP": 79,
+                  "FN": 21,
+                  "FP": 1,
+                  "TN": 100
+                },
+                "43": {
+                  "TP": 38,
+                  "FN": 62,
+                  "FP": 1,
+                  "TN": 100
+                }
+              }
+            }
+          },
+          "pixel": {
+            "pixel_ap": 0.3185311799832406,
+            "pixel_auroc": 0.9819315058604147,
+            "aupro_005": 0.671745431238433,
+            "aupro_030": 0.9269298845960251,
+            "component_any_hit": 0.05327573794096472,
+            "component_mean_coverage": 0.02106949163628792,
+            "gated_component_any_hit": 0.05327573794096472,
+            "small_component_any_hit": 0.00706713780918728,
+            "normal_image_pixel_fpr": 2.548784055701489e-06
+          }
+        }
+      },
+      "comparisons": {
+        "HiFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 0,
+              "lost_TP": 6,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 8,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "43": {
+              "rescued_FN": 1,
+              "lost_TP": 1,
+              "removed_FP": 2,
+              "new_FP": 2
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 12,
+              "lost": 2,
+              "gated_gained": 12,
+              "gated_lost": 2
+            },
+            "29": {
+              "gained": 5,
+              "lost": 7,
+              "gated_gained": 5,
+              "gated_lost": 7
+            },
+            "43": {
+              "gained": 24,
+              "lost": 0,
+              "gated_gained": 24,
+              "gated_lost": 0
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "LoFusion_vs_W_same_readout": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 0,
+              "lost_TP": 9,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "29": {
+              "rescued_FN": 10,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 0,
+              "lost_TP": 2,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 6,
+              "lost": 7,
+              "gated_gained": 6,
+              "gated_lost": 7
+            },
+            "29": {
+              "gained": 3,
+              "lost": 6,
+              "gated_gained": 3,
+              "gated_lost": 6
+            },
+            "43": {
+              "gained": 9,
+              "lost": 0,
+              "gated_gained": 9,
+              "gated_lost": 0
+            }
+          },
+          "cell_wins": {
+            "TP": 1,
+            "pixel_ap": 3,
+            "pixel_auroc": 3,
+            "aupro_005": 3,
+            "aupro_030": 3
+          }
+        },
+        "HiFusion_vs_LoFusion": {
+          "by_seed": {
+            "17": {
+              "rescued_FN": 3,
+              "lost_TP": 0,
+              "removed_FP": 2,
+              "new_FP": 2
+            },
+            "29": {
+              "rescued_FN": 0,
+              "lost_TP": 2,
+              "removed_FP": 1,
+              "new_FP": 1
+            },
+            "43": {
+              "rescued_FN": 2,
+              "lost_TP": 0,
+              "removed_FP": 1,
+              "new_FP": 1
+            }
+          },
+          "joint_by_seed": {
+            "17": {
+              "gained": 11,
+              "lost": 0,
+              "gated_gained": 11,
+              "gated_lost": 0
+            },
+            "29": {
+              "gained": 5,
+              "lost": 4,
+              "gated_gained": 5,
+              "gated_lost": 4
+            },
+            "43": {
+              "gained": 15,
+              "lost": 0,
+              "gated_gained": 15,
+              "gated_lost": 0
+            }
+          },
+          "cell_wins": {
+            "TP": 2,
+            "pixel_ap": 3,
+            "pixel_auroc": 0,
+            "aupro_005": 0,
+            "aupro_030": 0
+          }
+        }
+      },
+      "conditional_fixed_fp_recall_delta_95": {
+        "HiFusion_vs_W_same_readout": [
+          -0.013333333333333332,
+          0.03
+        ],
+        "LoFusion_vs_W_same_readout": [
+          -0.026666666666666665,
+          0.019999999999999997
+        ],
+        "HiFusion_vs_LoFusion": [
+          -0.006666666666666667,
+          0.03
+        ]
+      }
+    }
+  },
+  "fixed_fp_boundary_ties": [],
+  "bootstrap": "10000 draws; class-stratified paired anomaly image bootstrap; fixed realized thresholds and fixed seeds",
+  "missing_448_mask": [],
+  "max_histogram_difference": 0.00033208529539796583,
+  "max_independent_score_replay_error": 0.0,
+  "summary_source_sha256": "e35c2d112cadffab7b3b163773a5ab33daa4c5f94143af5f53164e9d5c84c2d0",
+  "input_sha256": {
+    "original": "ea181ddd259a71e8046655bb7c2cf9b807d39f4fcb476de4e7929cd3312ec8f4",
+    "added": "5d33057efd9f2026d3f35f2125a48f0cb3ef76daeff7b06a3695f4f9dc13c82d"
+  }
+}

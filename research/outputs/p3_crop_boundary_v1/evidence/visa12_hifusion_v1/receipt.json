@@ -1,0 +1,55 @@
+{
+  "status": "COMPLETE_INDEPENDENTLY_REVIEWED",
+  "training_updates": 0,
+  "test_images": 2162,
+  "added_forward_views": 21402,
+  "normal_cross_host_parity_forward_views": 891,
+  "model_source_python_files_matching_archive": 155,
+  "fixed_5fp_cells": 108,
+  "score_replay_max_abs_error": 0.0,
+  "histogram_sensitivity_max_abs_delta": 0.00033208529539796583,
+  "independent_review": {
+    "status": "PASS",
+    "score_export_and_confusion_cells": 108,
+    "original_localization_checks_against_historical_csv": 432,
+    "additional_masks_sha_dimensions_and_binary_count_verified": 600,
+    "added_448_positive_pixels_by_class": {
+      "macaroni1": 14511,
+      "macaroni2": 11688,
+      "pcb1": 186942,
+      "pcb2": 82900,
+      "pcb3": 101835,
+      "pcb4": 265372
+    },
+    "added_raw_map_replay": {
+      "class": "pcb1",
+      "seed": 17,
+      "arms": [
+        "Whole",
+        "HiFusion",
+        "LoFusion"
+      ],
+      "max_abs_difference": 0.0
+    },
+    "aggregate": "Reproduced cohort and class macro metrics, per-seed confusion matrices, image and region pair transitions and cell-win counts."
+  },
+  "original_remote_archive": "TAI:/mnt/data/kaigeliang/p3_native_crop6_v1_20261023",
+  "added_raw_maps": {
+    "host": "kliang-server",
+    "path": "/tmp/visa12_hifusion_20261114.Zc4TbzHo",
+    "named_link": "~/runs/visa12_hifusion_v1_20261114",
+    "storage_scope": "Retained in host run directory; not tracked by Git or mirrored to TAI."
+  },
+  "compact_backup_and_normal_parity_fixture": "TAI:/mnt/data/kaigeliang/visa12_hifusion_20261114.8NorD0Hg/compact",
+  "partial_evaluation_attempt": "Original CPU evaluator first exited on a missing limits argument. Rerun from the unchanged archive computed all results independently. No scoring or result selection was affected.",
+  "artifacts": {
+    "added/metrics.json": "5d33057efd9f2026d3f35f2125a48f0cb3ef76daeff7b06a3695f4f9dc13c82d",
+    "added/test_scores.json.gz": "1e217d00e5a0d71d7607f5294d93638279a3be38c5bd2d75b1a02498cf4a7e18",
+    "execution.json": "d896448c9d6445bcc5c76db0dfadd97e7fcdf15225a7cfe293b6e591c77cddd3",
+    "original/metrics.json": "ea181ddd259a71e8046655bb7c2cf9b807d39f4fcb476de4e7929cd3312ec8f4",
+    "original/test_scores.json.gz": "d189d0c47d4547af6fe99d0729be65c00c47b9b3e71e6dceecfd7b1ccbfc5f3e",
+    "protocol.json": "3838709d37a7de7d741e91bd133a8bf5e802d7fca4e615e5ae0f780c9e01c962",
+    "run_receipt.json": "667b1949f04a555f8b8e99004314354000b1cd02b74af97d8b62ff7bada11e6b",
+    "summary.json": "61fdf078caef731e9aace1c32b1e2f006e2782eeab0c763270a82ae7797064f2"
+  }
+}
