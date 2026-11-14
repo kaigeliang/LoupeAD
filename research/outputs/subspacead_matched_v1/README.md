@@ -16,4 +16,8 @@
 
 160 张测试图、60 正常 / 100 异常，同 4 张参考。SubspaceAD / HiFusion 图像 AUROC 为 **97.35% / 99.55%**；按测试正常图 5 FP 中点规则，TP 为 **86 / 99**。完整逐图身份验证见 [对照回执](partial_comparison.json)，[SubspaceAD 分数](subspace_capsules_seed17.csv)。此工作点不代表正常校准后结果。
 
+## 已完成：cashew / seed 17
+
+150 张测试图、50 正常 / 100 异常，同 4 张参考。SubspaceAD / HiFusion 图像 AUROC 为 **98.64% / 94.80%**；按测试正常图 5 FP 中点规则，TP 为 **94 / 83**。这是 HiFusion 低于 SubspaceAD 的反例，不能省略。[逐图分数](subspace_cashew_seed17.csv)及[对照回执](partial_comparison.json)。原运行中断原因未知，第二次在独立输出目录完整完成。
+
 仅自检，尚未独立复核。后续应验算各单元标签、样本数、逐类指标与阈值 tie；逐 seed 汇总仅在所有 12 类完成后生成，不用局部类别作为全量结果。
