@@ -32,4 +32,28 @@
 
 200 张测试图、100 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **94.33% / 92.44%**；按测试正常图 5 FP 中点规则，TP 为 **65 / 72**。排序优势和该工作点检出优势方向不同。[逐图分数](subspace_macaroni1_seed17.csv)及[对照回执](partial_comparison.json)。
 
+## 已完成：macaroni2 / seed 17
+
+200 张测试图、100 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **80.27% / 86.35%**；按测试正常图 5 FP 中点规则，TP 为 **16 / 49**。[逐图分数](subspace_macaroni2_seed17.csv)及[对照回执](partial_comparison.json)。
+
+## 已完成：pcb1 / seed 17
+
+200 张测试图、100 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **94.33% / 94.32%**；按测试正常图 5 FP 中点规则，TP 为 **63 / 78**。[逐图分数](subspace_pcb1_seed17.csv)及[对照回执](partial_comparison.json)。
+
+## 已完成：pcb2 / seed 17
+
+200 张测试图、100 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **91.51% / 90.38%**；按测试正常图 5 FP 中点规则，TP 为 **47 / 66**。[逐图分数](subspace_pcb2_seed17.csv)及[对照回执](partial_comparison.json)。
+
+## 已完成：pcb3 / seed 17
+
+201 张测试图、101 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **89.14% / 91.17%**；按测试正常图 5 FP 中点规则，TP 为 **48 / 65**。[逐图分数](subspace_pcb3_seed17.csv)及[对照回执](partial_comparison.json)。
+
+## 已完成：pcb4 / seed 17
+
+201 张测试图、101 正常 / 100 异常。同参考下 SubspaceAD / HiFusion 图像 AUROC 为 **97.86% / 97.97%**；按测试正常图 5 FP 中点规则，TP 为 **92 / 87**。[逐图分数](subspace_pcb4_seed17.csv)及[对照回执](partial_comparison.json)。
+
+## seed 17：VisA12 图像级结果
+
+12 类共 2,162 张测试图，按类别等权的 SubspaceAD / HiFusion AUROC 为 **94.3525% / 95.0332%**。每类以测试正常图第五、第六高分中点固定 5 FP，全部 12 类无边界并列，SubspaceAD / HiFusion 分别检出 **864 / 972** 张异常图（1,200 张异常）。这是测试集工作点诊断，不是正常校准部署结果；同一批图在不同 seed 间重复使用。逐类结果、分母和阈值见[对照回执](partial_comparison.json)。pipe_fryum 的完整评价已完成；seed 29 已启动、seed 43 排队。用户要求不再监控；服务器 tmux 会话 `subspacead_compare_20261115`，控制器日志 `controller_resume.log`，失败会停止。
+
 仅自检，尚未独立复核。后续应验算各单元标签、样本数、逐类指标与阈值 tie；逐 seed 汇总仅在所有 12 类完成后生成，不用局部类别作为全量结果。
