@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [正常位移增强校准：六类探索结果](shift_calibration_v1/README.md)：位移误报明显下降但召回损失较大，当前不建议直接替代。
+
 - [VisA12 HiFusion 固定误报扩展](p3_crop_boundary_v1/README.md#visa12-hifusion-固定误报扩展)：完整 clean K4 三 seed，新增六类保留相对 Whole 的检出及定位收益；LoFusion 保留大部分定位收益。附 Hi–Lo 的逐图归因、像素校准和误报分布诊断。
 
 - [VisA 裁块正常响应与阈值复审](crop_fusion_pilot_v1/README.md#visa-专项正常响应与阈值复审)：封存小试工作点、同坐标热图、旧六类固定阈值下的扰动复算，B 暂不晋级。

@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：正常位移增强校准（完成，标量自检通过）
+
+用户要求试验降低 HiFusion 误报并尽量保持召回；原六类 K4、三个 seed、50 个正常组，固定 clean / (+12,−8) / (−12,+8) 每图最大分数的第49顺位阈值。位移 FPR 18.06→3.33%，Recall 88.89→76.22%；clean FPR 4.65→2.33%，Recall 86.83→75.06%，capsules 位移 Recall 87.33→48.67%。仅抬阈值，不改排序，召回保护不成立；不推荐直接替代。数据为已暴露历史测试，测试位移方向在增强族内。5,870 encoder 视图、0训练，18 clean 分数 parity 最大差 8.66e−6；90 阈值/计数单元标量自检通过，不称独立模型重跑。完整规则与结果见[正常位移增强校准](research/outputs/shift_calibration_v1/README.md)。
+
 ## 当前：SubspaceAD 与 HiFusion 同参考对照（运行中）
 
 用户授权复现已有方法并与 HiFusion 比较。VisA12 clean、K4、seed 17/29/43，2,162 测试图、144 参考位置及 1,200 异常掩码身份核验通过；官方 SubspaceAD commit `ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7`、DINOv2-G 权重 SHA256 `c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051`。目录 [subspacead_matched_v1](research/outputs/subspacead_matched_v1/) 保存协议与适配；服务器 `runs/subspacead_comparison_20261114` 串行执行，单元独立保存，显存不足等待或失败停止。candle/seed17 与 capsules/seed17 已完成：SubspaceAD/HiFusion I-AUROC 分别 94.36/96.54% 和 97.35/99.55%，按同一测试正常图 5 FP 中点规则 TP 分别 61/80 和 86/99；不是独立确认或部署校准。像素分辨率及模型预算不同，不作无条件等协议结论；cashew 原运行中断原因未知，保留日志并以 tmux/独立输出重试成功：SubspaceAD/HiFusion I-AUROC 98.64/94.80%，5 FP 中点 TP 94/83，为 HiFusion 低于对照的反例。seed17 VisA12 已完成：SubspaceAD/HiFusion 类别等权 I-AUROC 94.3525/95.0332%，测试正常图每类 5 FP 中点工作点 TP 864/972；seed29 已启动，seed43 排队，未做独立复核。用户要求停止监控，让队列继续运行；tmux 会话 `subspacead_compare_20261115`，失败停止，查看 `controller_resume.log`。

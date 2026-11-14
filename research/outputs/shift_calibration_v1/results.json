@@ -1,0 +1,3126 @@
+{
+  "scope": "six historical development classes, K4, three reference seeds, same test images repeatedly exposed; existing +12/-8 test transform included in calibration transform family",
+  "protocol_sha256": "6b33dce0c5eaf6f307519846441ebfb9d31407e19bb5b85d74c7af38aae15d2c",
+  "calibration_seal_sha256": "9c6bfa9976dd527668369584420cf823f2831e65e8a0f5deb6fac2d3043050f9",
+  "evaluation_index_sha256": "234a54e3796511011999ff47a01347b0878acf23c7c3aca34efd90140294a75a",
+  "summaries": {
+    "clean": {
+      "old": {
+        "macro_fpr": 0.046481481481481485,
+        "macro_recall": 0.8683333333333334,
+        "TP": 1563,
+        "FN": 237,
+        "FP": 54,
+        "TN": 1026
+      },
+      "new": {
+        "macro_fpr": 0.02333333333333333,
+        "macro_recall": 0.7505555555555555,
+        "TP": 1351,
+        "FN": 449,
+        "FP": 28,
+        "TN": 1052
+      },
+      "removed_fp": 26,
+      "lost_tp": 212
+    },
+    "dim_070": {
+      "old": {
+        "macro_fpr": 0.048148148148148155,
+        "macro_recall": 0.8672222222222222,
+        "TP": 1561,
+        "FN": 239,
+        "FP": 54,
+        "TN": 1026
+      },
+      "new": {
+        "macro_fpr": 0.02388888888888889,
+        "macro_recall": 0.7533333333333334,
+        "TP": 1356,
+        "FN": 444,
+        "FP": 28,
+        "TN": 1052
+      },
+      "removed_fp": 26,
+      "lost_tp": 205
+    },
+    "bright_130": {
+      "old": {
+        "macro_fpr": 0.10925925925925926,
+        "macro_recall": 0.8711111111111112,
+        "TP": 1568,
+        "FN": 232,
+        "FP": 118,
+        "TN": 962
+      },
+      "new": {
+        "macro_fpr": 0.04277777777777778,
+        "macro_recall": 0.7461111111111111,
+        "TP": 1343,
+        "FN": 457,
+        "FP": 51,
+        "TN": 1029
+      },
+      "removed_fp": 67,
+      "lost_tp": 225
+    },
+    "shift_12_m8": {
+      "old": {
+        "macro_fpr": 0.18055555555555555,
+        "macro_recall": 0.8888888888888888,
+        "TP": 1600,
+        "FN": 200,
+        "FP": 181,
+        "TN": 899
+      },
+      "new": {
+        "macro_fpr": 0.03333333333333334,
+        "macro_recall": 0.7622222222222222,
+        "TP": 1372,
+        "FN": 428,
+        "FP": 40,
+        "TN": 1040
+      },
+      "removed_fp": 141,
+      "lost_tp": 228
+    }
+  },
+  "cells": [
+    {
+      "class": "candle",
+      "seed": 17,
+      "condition": "clean",
+      "old": {
+        "TP": 87,
+        "FN": 13,
+        "FP": 6,
+        "TN": 94,
+        "recall": 0.87,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 82,
+        "FN": 18,
+        "FP": 5,
+        "TN": 95,
+        "recall": 0.82,
+        "fpr": 0.05
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0046.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/010.JPG",
+        "candle/Data/Images/Anomaly/011.JPG",
+        "candle/Data/Images/Anomaly/014.JPG",
+        "candle/Data/Images/Anomaly/022.JPG",
+        "candle/Data/Images/Anomaly/051.JPG"
+      ],
+      "old_threshold": 2.4847818739822896,
+      "new_threshold": 2.8774610663853424
+    },
+    {
+      "class": "candle",
+      "seed": 17,
+      "condition": "dim_070",
+      "old": {
+        "TP": 88,
+        "FN": 12,
+        "FP": 7,
+        "TN": 93,
+        "recall": 0.88,
+        "fpr": 0.07
+      },
+      "new": {
+        "TP": 84,
+        "FN": 16,
+        "FP": 6,
+        "TN": 94,
+        "recall": 0.84,
+        "fpr": 0.06
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0306.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/013.JPG",
+        "candle/Data/Images/Anomaly/014.JPG",
+        "candle/Data/Images/Anomaly/022.JPG",
+        "candle/Data/Images/Anomaly/036.JPG"
+      ],
+      "old_threshold": 2.4847818739822896,
+      "new_threshold": 2.8774610663853424
+    },
+    {
+      "class": "candle",
+      "seed": 17,
+      "condition": "bright_130",
+      "old": {
+        "TP": 86,
+        "FN": 14,
+        "FP": 11,
+        "TN": 89,
+        "recall": 0.86,
+        "fpr": 0.11
+      },
+      "new": {
+        "TP": 81,
+        "FN": 19,
+        "FP": 8,
+        "TN": 92,
+        "recall": 0.81,
+        "fpr": 0.08
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0306.JPG",
+        "candle/Data/Images/Normal/0811.JPG",
+        "candle/Data/Images/Normal/0619.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/034.JPG",
+        "candle/Data/Images/Anomaly/036.JPG",
+        "candle/Data/Images/Anomaly/038.JPG",
+        "candle/Data/Images/Anomaly/045.JPG",
+        "candle/Data/Images/Anomaly/056.JPG"
+      ],
+      "old_threshold": 2.4847818739822896,
+      "new_threshold": 2.8774610663853424
+    },
+    {
+      "class": "candle",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 88,
+        "FN": 12,
+        "FP": 9,
+        "TN": 91,
+        "recall": 0.88,
+        "fpr": 0.09
+      },
+      "new": {
+        "TP": 82,
+        "FN": 18,
+        "FP": 8,
+        "TN": 92,
+        "recall": 0.82,
+        "fpr": 0.08
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0755.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/011.JPG",
+        "candle/Data/Images/Anomaly/013.JPG",
+        "candle/Data/Images/Anomaly/019.JPG",
+        "candle/Data/Images/Anomaly/034.JPG",
+        "candle/Data/Images/Anomaly/036.JPG",
+        "candle/Data/Images/Anomaly/038.JPG"
+      ],
+      "old_threshold": 2.4847818739822896,
+      "new_threshold": 2.8774610663853424
+    },
+    {
+      "class": "candle",
+      "seed": 29,
+      "condition": "clean",
+      "old": {
+        "TP": 75,
+        "FN": 25,
+        "FP": 9,
+        "TN": 91,
+        "recall": 0.75,
+        "fpr": 0.09
+      },
+      "new": {
+        "TP": 62,
+        "FN": 38,
+        "FP": 4,
+        "TN": 96,
+        "recall": 0.62,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0617.JPG",
+        "candle/Data/Images/Normal/0306.JPG",
+        "candle/Data/Images/Normal/0952.JPG",
+        "candle/Data/Images/Normal/0811.JPG",
+        "candle/Data/Images/Normal/0688.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/002.JPG",
+        "candle/Data/Images/Anomaly/010.JPG",
+        "candle/Data/Images/Anomaly/013.JPG",
+        "candle/Data/Images/Anomaly/015.JPG",
+        "candle/Data/Images/Anomaly/019.JPG",
+        "candle/Data/Images/Anomaly/022.JPG",
+        "candle/Data/Images/Anomaly/027.JPG",
+        "candle/Data/Images/Anomaly/036.JPG",
+        "candle/Data/Images/Anomaly/041.JPG",
+        "candle/Data/Images/Anomaly/042.JPG",
+        "candle/Data/Images/Anomaly/044.JPG",
+        "candle/Data/Images/Anomaly/053.JPG",
+        "candle/Data/Images/Anomaly/062.JPG"
+      ],
+      "old_threshold": 2.1137129243204877,
+      "new_threshold": 2.8182589480984057
+    },
+    {
+      "class": "candle",
+      "seed": 29,
+      "condition": "dim_070",
+      "old": {
+        "TP": 72,
+        "FN": 28,
+        "FP": 7,
+        "TN": 93,
+        "recall": 0.72,
+        "fpr": 0.07
+      },
+      "new": {
+        "TP": 63,
+        "FN": 37,
+        "FP": 3,
+        "TN": 97,
+        "recall": 0.63,
+        "fpr": 0.03
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0214.JPG",
+        "candle/Data/Images/Normal/0306.JPG",
+        "candle/Data/Images/Normal/0952.JPG",
+        "candle/Data/Images/Normal/0811.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/002.JPG",
+        "candle/Data/Images/Anomaly/010.JPG",
+        "candle/Data/Images/Anomaly/011.JPG",
+        "candle/Data/Images/Anomaly/013.JPG",
+        "candle/Data/Images/Anomaly/019.JPG",
+        "candle/Data/Images/Anomaly/022.JPG",
+        "candle/Data/Images/Anomaly/036.JPG",
+        "candle/Data/Images/Anomaly/044.JPG",
+        "candle/Data/Images/Anomaly/053.JPG"
+      ],
+      "old_threshold": 2.1137129243204877,
+      "new_threshold": 2.8182589480984057
+    },
+    {
+      "class": "candle",
+      "seed": 29,
+      "condition": "bright_130",
+      "old": {
+        "TP": 75,
+        "FN": 25,
+        "FP": 13,
+        "TN": 87,
+        "recall": 0.75,
+        "fpr": 0.13
+      },
+      "new": {
+        "TP": 68,
+        "FN": 32,
+        "FP": 8,
+        "TN": 92,
+        "recall": 0.68,
+        "fpr": 0.08
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0469.JPG",
+        "candle/Data/Images/Normal/0306.JPG",
+        "candle/Data/Images/Normal/0811.JPG",
+        "candle/Data/Images/Normal/0619.JPG",
+        "candle/Data/Images/Normal/0488.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/013.JPG",
+        "candle/Data/Images/Anomaly/016.JPG",
+        "candle/Data/Images/Anomaly/027.JPG",
+        "candle/Data/Images/Anomaly/034.JPG",
+        "candle/Data/Images/Anomaly/036.JPG",
+        "candle/Data/Images/Anomaly/041.JPG",
+        "candle/Data/Images/Anomaly/045.JPG"
+      ],
+      "old_threshold": 2.1137129243204877,
+      "new_threshold": 2.8182589480984057
+    },
+    {
+      "class": "candle",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 72,
+        "FN": 28,
+        "FP": 7,
+        "TN": 93,
+        "recall": 0.72,
+        "fpr": 0.07
+      },
+      "new": {
+        "TP": 62,
+        "FN": 38,
+        "FP": 5,
+        "TN": 95,
+        "recall": 0.62,
+        "fpr": 0.05
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0952.JPG",
+        "candle/Data/Images/Normal/0488.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/002.JPG",
+        "candle/Data/Images/Anomaly/012.JPG",
+        "candle/Data/Images/Anomaly/013.JPG",
+        "candle/Data/Images/Anomaly/015.JPG",
+        "candle/Data/Images/Anomaly/016.JPG",
+        "candle/Data/Images/Anomaly/036.JPG",
+        "candle/Data/Images/Anomaly/041.JPG",
+        "candle/Data/Images/Anomaly/044.JPG",
+        "candle/Data/Images/Anomaly/045.JPG",
+        "candle/Data/Images/Anomaly/062.JPG"
+      ],
+      "old_threshold": 2.1137129243204877,
+      "new_threshold": 2.8182589480984057
+    },
+    {
+      "class": "candle",
+      "seed": 43,
+      "condition": "clean",
+      "old": {
+        "TP": 88,
+        "FN": 12,
+        "FP": 9,
+        "TN": 91,
+        "recall": 0.88,
+        "fpr": 0.09
+      },
+      "new": {
+        "TP": 81,
+        "FN": 19,
+        "FP": 5,
+        "TN": 95,
+        "recall": 0.81,
+        "fpr": 0.05
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0214.JPG",
+        "candle/Data/Images/Normal/0046.JPG",
+        "candle/Data/Images/Normal/0779.JPG",
+        "candle/Data/Images/Normal/0488.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/010.JPG",
+        "candle/Data/Images/Anomaly/011.JPG",
+        "candle/Data/Images/Anomaly/018.JPG",
+        "candle/Data/Images/Anomaly/019.JPG",
+        "candle/Data/Images/Anomaly/034.JPG",
+        "candle/Data/Images/Anomaly/056.JPG",
+        "candle/Data/Images/Anomaly/058.JPG"
+      ],
+      "old_threshold": 2.280369328638006,
+      "new_threshold": 2.9113610351221664
+    },
+    {
+      "class": "candle",
+      "seed": 43,
+      "condition": "dim_070",
+      "old": {
+        "TP": 88,
+        "FN": 12,
+        "FP": 7,
+        "TN": 93,
+        "recall": 0.88,
+        "fpr": 0.07
+      },
+      "new": {
+        "TP": 81,
+        "FN": 19,
+        "FP": 4,
+        "TN": 96,
+        "recall": 0.81,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0400.JPG",
+        "candle/Data/Images/Normal/0046.JPG",
+        "candle/Data/Images/Normal/0488.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/010.JPG",
+        "candle/Data/Images/Anomaly/015.JPG",
+        "candle/Data/Images/Anomaly/019.JPG",
+        "candle/Data/Images/Anomaly/034.JPG",
+        "candle/Data/Images/Anomaly/056.JPG",
+        "candle/Data/Images/Anomaly/058.JPG",
+        "candle/Data/Images/Anomaly/059.JPG"
+      ],
+      "old_threshold": 2.280369328638006,
+      "new_threshold": 2.9113610351221664
+    },
+    {
+      "class": "candle",
+      "seed": 43,
+      "condition": "bright_130",
+      "old": {
+        "TP": 85,
+        "FN": 15,
+        "FP": 15,
+        "TN": 85,
+        "recall": 0.85,
+        "fpr": 0.15
+      },
+      "new": {
+        "TP": 76,
+        "FN": 24,
+        "FP": 9,
+        "TN": 91,
+        "recall": 0.76,
+        "fpr": 0.09
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0107.JPG",
+        "candle/Data/Images/Normal/0394.JPG",
+        "candle/Data/Images/Normal/0214.JPG",
+        "candle/Data/Images/Normal/0469.JPG",
+        "candle/Data/Images/Normal/0525.JPG",
+        "candle/Data/Images/Normal/0208.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/002.JPG",
+        "candle/Data/Images/Anomaly/014.JPG",
+        "candle/Data/Images/Anomaly/019.JPG",
+        "candle/Data/Images/Anomaly/038.JPG",
+        "candle/Data/Images/Anomaly/045.JPG",
+        "candle/Data/Images/Anomaly/048.JPG",
+        "candle/Data/Images/Anomaly/052.JPG",
+        "candle/Data/Images/Anomaly/056.JPG",
+        "candle/Data/Images/Anomaly/057.JPG"
+      ],
+      "old_threshold": 2.280369328638006,
+      "new_threshold": 2.9113610351221664
+    },
+    {
+      "class": "candle",
+      "seed": 43,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 86,
+        "FN": 14,
+        "FP": 11,
+        "TN": 89,
+        "recall": 0.86,
+        "fpr": 0.11
+      },
+      "new": {
+        "TP": 79,
+        "FN": 21,
+        "FP": 7,
+        "TN": 93,
+        "recall": 0.79,
+        "fpr": 0.07
+      },
+      "removed_fp_images": [
+        "candle/Data/Images/Normal/0751.JPG",
+        "candle/Data/Images/Normal/0306.JPG",
+        "candle/Data/Images/Normal/0215.JPG",
+        "candle/Data/Images/Normal/0811.JPG"
+      ],
+      "lost_tp_images": [
+        "candle/Data/Images/Anomaly/002.JPG",
+        "candle/Data/Images/Anomaly/011.JPG",
+        "candle/Data/Images/Anomaly/018.JPG",
+        "candle/Data/Images/Anomaly/027.JPG",
+        "candle/Data/Images/Anomaly/036.JPG",
+        "candle/Data/Images/Anomaly/054.JPG",
+        "candle/Data/Images/Anomaly/059.JPG"
+      ],
+      "old_threshold": 2.280369328638006,
+      "new_threshold": 2.9113610351221664
+    },
+    {
+      "class": "capsules",
+      "seed": 17,
+      "condition": "clean",
+      "old": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 1,
+        "TN": 59,
+        "recall": 0.92,
+        "fpr": 0.016666666666666666
+      },
+      "new": {
+        "TP": 41,
+        "FN": 59,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.41,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "capsules/Data/Images/Normal/303.JPG"
+      ],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/015.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/026.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/034.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/036.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/056.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/076.JPG",
+        "capsules/Data/Images/Anomaly/081.JPG",
+        "capsules/Data/Images/Anomaly/086.JPG",
+        "capsules/Data/Images/Anomaly/087.JPG",
+        "capsules/Data/Images/Anomaly/088.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/091.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/094.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 3.3355600266970256,
+      "new_threshold": 10.683671597202707
+    },
+    {
+      "class": "capsules",
+      "seed": 17,
+      "condition": "dim_070",
+      "old": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 1,
+        "TN": 59,
+        "recall": 0.91,
+        "fpr": 0.016666666666666666
+      },
+      "new": {
+        "TP": 41,
+        "FN": 59,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.41,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "capsules/Data/Images/Normal/303.JPG"
+      ],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/015.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/026.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/036.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/056.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/076.JPG",
+        "capsules/Data/Images/Anomaly/081.JPG",
+        "capsules/Data/Images/Anomaly/086.JPG",
+        "capsules/Data/Images/Anomaly/087.JPG",
+        "capsules/Data/Images/Anomaly/088.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/091.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/094.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 3.3355600266970256,
+      "new_threshold": 10.683671597202707
+    },
+    {
+      "class": "capsules",
+      "seed": 17,
+      "condition": "bright_130",
+      "old": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 1,
+        "TN": 59,
+        "recall": 0.91,
+        "fpr": 0.016666666666666666
+      },
+      "new": {
+        "TP": 41,
+        "FN": 59,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.41,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "capsules/Data/Images/Normal/303.JPG"
+      ],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/009.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/015.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/018.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/034.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/036.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/056.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/081.JPG",
+        "capsules/Data/Images/Anomaly/086.JPG",
+        "capsules/Data/Images/Anomaly/087.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/091.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/094.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 3.3355600266970256,
+      "new_threshold": 10.683671597202707
+    },
+    {
+      "class": "capsules",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 16,
+        "TN": 44,
+        "recall": 0.92,
+        "fpr": 0.26666666666666666
+      },
+      "new": {
+        "TP": 46,
+        "FN": 54,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.46,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "capsules/Data/Images/Normal/062.JPG",
+        "capsules/Data/Images/Normal/179.JPG",
+        "capsules/Data/Images/Normal/324.JPG",
+        "capsules/Data/Images/Normal/484.JPG",
+        "capsules/Data/Images/Normal/303.JPG",
+        "capsules/Data/Images/Normal/469.JPG",
+        "capsules/Data/Images/Normal/320.JPG",
+        "capsules/Data/Images/Normal/580.JPG",
+        "capsules/Data/Images/Normal/402.JPG",
+        "capsules/Data/Images/Normal/427.JPG",
+        "capsules/Data/Images/Normal/333.JPG",
+        "capsules/Data/Images/Normal/457.JPG",
+        "capsules/Data/Images/Normal/286.JPG",
+        "capsules/Data/Images/Normal/178.JPG",
+        "capsules/Data/Images/Normal/479.JPG",
+        "capsules/Data/Images/Normal/196.JPG"
+      ],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/025.JPG",
+        "capsules/Data/Images/Anomaly/027.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/033.JPG",
+        "capsules/Data/Images/Anomaly/034.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/040.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/042.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/076.JPG",
+        "capsules/Data/Images/Anomaly/077.JPG",
+        "capsules/Data/Images/Anomaly/086.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/094.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG"
+      ],
+      "old_threshold": 3.3355600266970256,
+      "new_threshold": 10.683671597202707
+    },
+    {
+      "class": "capsules",
+      "seed": 29,
+      "condition": "clean",
+      "old": {
+        "TP": 90,
+        "FN": 10,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.9,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 41,
+        "FN": 59,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.41,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/018.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/025.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/033.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/036.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/056.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/081.JPG",
+        "capsules/Data/Images/Anomaly/086.JPG",
+        "capsules/Data/Images/Anomaly/087.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/091.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/095.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG",
+        "capsules/Data/Images/Anomaly/098.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 3.9572496462667126,
+      "new_threshold": 12.062601632968594
+    },
+    {
+      "class": "capsules",
+      "seed": 29,
+      "condition": "dim_070",
+      "old": {
+        "TP": 89,
+        "FN": 11,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.89,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 41,
+        "FN": 59,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.41,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/018.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/025.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/033.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/036.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/056.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/081.JPG",
+        "capsules/Data/Images/Anomaly/087.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/095.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG",
+        "capsules/Data/Images/Anomaly/098.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 3.9572496462667126,
+      "new_threshold": 12.062601632968594
+    },
+    {
+      "class": "capsules",
+      "seed": 29,
+      "condition": "bright_130",
+      "old": {
+        "TP": 90,
+        "FN": 10,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.9,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 44,
+        "FN": 56,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.44,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/015.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/018.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/025.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/033.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/036.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/042.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/087.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/095.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG",
+        "capsules/Data/Images/Anomaly/098.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 3.9572496462667126,
+      "new_threshold": 12.062601632968594
+    },
+    {
+      "class": "capsules",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 95,
+        "FN": 5,
+        "FP": 10,
+        "TN": 50,
+        "recall": 0.95,
+        "fpr": 0.16666666666666666
+      },
+      "new": {
+        "TP": 47,
+        "FN": 53,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.47,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "capsules/Data/Images/Normal/062.JPG",
+        "capsules/Data/Images/Normal/484.JPG",
+        "capsules/Data/Images/Normal/303.JPG",
+        "capsules/Data/Images/Normal/402.JPG",
+        "capsules/Data/Images/Normal/427.JPG",
+        "capsules/Data/Images/Normal/457.JPG",
+        "capsules/Data/Images/Normal/286.JPG",
+        "capsules/Data/Images/Normal/178.JPG",
+        "capsules/Data/Images/Normal/479.JPG",
+        "capsules/Data/Images/Normal/196.JPG"
+      ],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/000.JPG",
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/010.JPG",
+        "capsules/Data/Images/Anomaly/011.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/025.JPG",
+        "capsules/Data/Images/Anomaly/027.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/030.JPG",
+        "capsules/Data/Images/Anomaly/031.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/033.JPG",
+        "capsules/Data/Images/Anomaly/034.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/036.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/039.JPG",
+        "capsules/Data/Images/Anomaly/040.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/042.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/065.JPG",
+        "capsules/Data/Images/Anomaly/077.JPG",
+        "capsules/Data/Images/Anomaly/086.JPG",
+        "capsules/Data/Images/Anomaly/087.JPG",
+        "capsules/Data/Images/Anomaly/089.JPG",
+        "capsules/Data/Images/Anomaly/090.JPG",
+        "capsules/Data/Images/Anomaly/092.JPG",
+        "capsules/Data/Images/Anomaly/093.JPG",
+        "capsules/Data/Images/Anomaly/094.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/097.JPG"
+      ],
+      "old_threshold": 3.9572496462667126,
+      "new_threshold": 12.062601632968594
+    },
+    {
+      "class": "capsules",
+      "seed": 43,
+      "condition": "clean",
+      "old": {
+        "TP": 70,
+        "FN": 30,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.7,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 50,
+        "FN": 50,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.5,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 5.1653280157787655,
+      "new_threshold": 7.896132350548373
+    },
+    {
+      "class": "capsules",
+      "seed": 43,
+      "condition": "dim_070",
+      "old": {
+        "TP": 70,
+        "FN": 30,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.7,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 50,
+        "FN": 50,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.5,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/026.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/096.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 5.1653280157787655,
+      "new_threshold": 7.896132350548373
+    },
+    {
+      "class": "capsules",
+      "seed": 43,
+      "condition": "bright_130",
+      "old": {
+        "TP": 67,
+        "FN": 33,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.67,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 51,
+        "FN": 49,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.51,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/004.JPG",
+        "capsules/Data/Images/Anomaly/006.JPG",
+        "capsules/Data/Images/Anomaly/007.JPG",
+        "capsules/Data/Images/Anomaly/015.JPG",
+        "capsules/Data/Images/Anomaly/016.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/021.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/043.JPG",
+        "capsules/Data/Images/Anomaly/044.JPG",
+        "capsules/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 5.1653280157787655,
+      "new_threshold": 7.896132350548373
+    },
+    {
+      "class": "capsules",
+      "seed": 43,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 75,
+        "FN": 25,
+        "FP": 4,
+        "TN": 56,
+        "recall": 0.75,
+        "fpr": 0.06666666666666667
+      },
+      "new": {
+        "TP": 53,
+        "FN": 47,
+        "FP": 0,
+        "TN": 60,
+        "recall": 0.53,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "capsules/Data/Images/Normal/062.JPG",
+        "capsules/Data/Images/Normal/303.JPG",
+        "capsules/Data/Images/Normal/402.JPG",
+        "capsules/Data/Images/Normal/286.JPG"
+      ],
+      "lost_tp_images": [
+        "capsules/Data/Images/Anomaly/001.JPG",
+        "capsules/Data/Images/Anomaly/002.JPG",
+        "capsules/Data/Images/Anomaly/003.JPG",
+        "capsules/Data/Images/Anomaly/005.JPG",
+        "capsules/Data/Images/Anomaly/008.JPG",
+        "capsules/Data/Images/Anomaly/012.JPG",
+        "capsules/Data/Images/Anomaly/013.JPG",
+        "capsules/Data/Images/Anomaly/014.JPG",
+        "capsules/Data/Images/Anomaly/017.JPG",
+        "capsules/Data/Images/Anomaly/019.JPG",
+        "capsules/Data/Images/Anomaly/020.JPG",
+        "capsules/Data/Images/Anomaly/022.JPG",
+        "capsules/Data/Images/Anomaly/023.JPG",
+        "capsules/Data/Images/Anomaly/028.JPG",
+        "capsules/Data/Images/Anomaly/032.JPG",
+        "capsules/Data/Images/Anomaly/033.JPG",
+        "capsules/Data/Images/Anomaly/034.JPG",
+        "capsules/Data/Images/Anomaly/035.JPG",
+        "capsules/Data/Images/Anomaly/037.JPG",
+        "capsules/Data/Images/Anomaly/038.JPG",
+        "capsules/Data/Images/Anomaly/041.JPG",
+        "capsules/Data/Images/Anomaly/077.JPG"
+      ],
+      "old_threshold": 5.1653280157787655,
+      "new_threshold": 7.896132350548373
+    },
+    {
+      "class": "cashew",
+      "seed": 17,
+      "condition": "clean",
+      "old": {
+        "TP": 73,
+        "FN": 27,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.73,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 59,
+        "FN": 41,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.59,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Anomaly/004.JPG",
+        "cashew/Data/Images/Anomaly/010.JPG",
+        "cashew/Data/Images/Anomaly/013.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/055.JPG",
+        "cashew/Data/Images/Anomaly/058.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/086.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.705289331545585,
+      "new_threshold": 3.6790494281126978
+    },
+    {
+      "class": "cashew",
+      "seed": 17,
+      "condition": "dim_070",
+      "old": {
+        "TP": 72,
+        "FN": 28,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.72,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 59,
+        "FN": 41,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.59,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/004.JPG",
+        "cashew/Data/Images/Anomaly/010.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/046.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/055.JPG",
+        "cashew/Data/Images/Anomaly/058.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/086.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.705289331545585,
+      "new_threshold": 3.6790494281126978
+    },
+    {
+      "class": "cashew",
+      "seed": 17,
+      "condition": "bright_130",
+      "old": {
+        "TP": 73,
+        "FN": 27,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.73,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 58,
+        "FN": 42,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.58,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/004.JPG",
+        "cashew/Data/Images/Anomaly/009.JPG",
+        "cashew/Data/Images/Anomaly/047.JPG",
+        "cashew/Data/Images/Anomaly/049.JPG",
+        "cashew/Data/Images/Anomaly/050.JPG",
+        "cashew/Data/Images/Anomaly/051.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/057.JPG",
+        "cashew/Data/Images/Anomaly/058.JPG",
+        "cashew/Data/Images/Anomaly/074.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/087.JPG",
+        "cashew/Data/Images/Anomaly/088.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.705289331545585,
+      "new_threshold": 3.6790494281126978
+    },
+    {
+      "class": "cashew",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 80,
+        "FN": 20,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.8,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 60,
+        "FN": 40,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.6,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/000.JPG",
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Anomaly/003.JPG",
+        "cashew/Data/Images/Anomaly/004.JPG",
+        "cashew/Data/Images/Anomaly/008.JPG",
+        "cashew/Data/Images/Anomaly/013.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/046.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/055.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/066.JPG",
+        "cashew/Data/Images/Anomaly/076.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/082.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/086.JPG",
+        "cashew/Data/Images/Anomaly/087.JPG",
+        "cashew/Data/Images/Anomaly/088.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.705289331545585,
+      "new_threshold": 3.6790494281126978
+    },
+    {
+      "class": "cashew",
+      "seed": 29,
+      "condition": "clean",
+      "old": {
+        "TP": 77,
+        "FN": 23,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.77,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 61,
+        "FN": 39,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.61,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "cashew/Data/Images/Normal/050.JPG"
+      ],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/003.JPG",
+        "cashew/Data/Images/Anomaly/008.JPG",
+        "cashew/Data/Images/Anomaly/021.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/048.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/054.JPG",
+        "cashew/Data/Images/Anomaly/058.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/076.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/082.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/088.JPG",
+        "cashew/Data/Images/Anomaly/089.JPG"
+      ],
+      "old_threshold": 2.6368420370661445,
+      "new_threshold": 4.689487146696353
+    },
+    {
+      "class": "cashew",
+      "seed": 29,
+      "condition": "dim_070",
+      "old": {
+        "TP": 77,
+        "FN": 23,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.77,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 60,
+        "FN": 40,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.6,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "cashew/Data/Images/Normal/050.JPG"
+      ],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/003.JPG",
+        "cashew/Data/Images/Anomaly/008.JPG",
+        "cashew/Data/Images/Anomaly/011.JPG",
+        "cashew/Data/Images/Anomaly/013.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/048.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/054.JPG",
+        "cashew/Data/Images/Anomaly/058.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/076.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/082.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/088.JPG",
+        "cashew/Data/Images/Anomaly/089.JPG"
+      ],
+      "old_threshold": 2.6368420370661445,
+      "new_threshold": 4.689487146696353
+    },
+    {
+      "class": "cashew",
+      "seed": 29,
+      "condition": "bright_130",
+      "old": {
+        "TP": 77,
+        "FN": 23,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.77,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 56,
+        "FN": 44,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.56,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "cashew/Data/Images/Normal/050.JPG",
+        "cashew/Data/Images/Normal/367.JPG",
+        "cashew/Data/Images/Normal/344.JPG"
+      ],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Anomaly/003.JPG",
+        "cashew/Data/Images/Anomaly/046.JPG",
+        "cashew/Data/Images/Anomaly/047.JPG",
+        "cashew/Data/Images/Anomaly/048.JPG",
+        "cashew/Data/Images/Anomaly/049.JPG",
+        "cashew/Data/Images/Anomaly/050.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/057.JPG",
+        "cashew/Data/Images/Anomaly/058.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/066.JPG",
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/074.JPG",
+        "cashew/Data/Images/Anomaly/076.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/082.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/087.JPG",
+        "cashew/Data/Images/Anomaly/088.JPG",
+        "cashew/Data/Images/Anomaly/089.JPG"
+      ],
+      "old_threshold": 2.6368420370661445,
+      "new_threshold": 4.689487146696353
+    },
+    {
+      "class": "cashew",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 83,
+        "FN": 17,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.83,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 61,
+        "FN": 39,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.61,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "cashew/Data/Images/Normal/050.JPG"
+      ],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/003.JPG",
+        "cashew/Data/Images/Anomaly/008.JPG",
+        "cashew/Data/Images/Anomaly/010.JPG",
+        "cashew/Data/Images/Anomaly/021.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/046.JPG",
+        "cashew/Data/Images/Anomaly/048.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/054.JPG",
+        "cashew/Data/Images/Anomaly/055.JPG",
+        "cashew/Data/Images/Anomaly/056.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/068.JPG",
+        "cashew/Data/Images/Anomaly/070.JPG",
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/076.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/082.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/087.JPG",
+        "cashew/Data/Images/Anomaly/088.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.6368420370661445,
+      "new_threshold": 4.689487146696353
+    },
+    {
+      "class": "cashew",
+      "seed": 43,
+      "condition": "clean",
+      "old": {
+        "TP": 60,
+        "FN": 40,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.6,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 53,
+        "FN": 47,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.53,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/044.JPG",
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/076.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/084.JPG",
+        "cashew/Data/Images/Anomaly/086.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.348041583506999,
+      "new_threshold": 2.9124549635359083
+    },
+    {
+      "class": "cashew",
+      "seed": 43,
+      "condition": "dim_070",
+      "old": {
+        "TP": 59,
+        "FN": 41,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.59,
+        "fpr": 0.0
+      },
+      "new": {
+        "TP": 55,
+        "FN": 45,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.55,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/072.JPG",
+        "cashew/Data/Images/Anomaly/080.JPG",
+        "cashew/Data/Images/Anomaly/086.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.348041583506999,
+      "new_threshold": 2.9124549635359083
+    },
+    {
+      "class": "cashew",
+      "seed": 43,
+      "condition": "bright_130",
+      "old": {
+        "TP": 64,
+        "FN": 36,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.64,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 59,
+        "FN": 41,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.59,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/004.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/050.JPG",
+        "cashew/Data/Images/Anomaly/052.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.348041583506999,
+      "new_threshold": 2.9124549635359083
+    },
+    {
+      "class": "cashew",
+      "seed": 43,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 69,
+        "FN": 31,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.69,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 59,
+        "FN": 41,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.59,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "cashew/Data/Images/Normal/130.JPG"
+      ],
+      "lost_tp_images": [
+        "cashew/Data/Images/Anomaly/001.JPG",
+        "cashew/Data/Images/Anomaly/005.JPG",
+        "cashew/Data/Images/Anomaly/021.JPG",
+        "cashew/Data/Images/Anomaly/044.JPG",
+        "cashew/Data/Images/Anomaly/045.JPG",
+        "cashew/Data/Images/Anomaly/065.JPG",
+        "cashew/Data/Images/Anomaly/070.JPG",
+        "cashew/Data/Images/Anomaly/082.JPG",
+        "cashew/Data/Images/Anomaly/087.JPG",
+        "cashew/Data/Images/Anomaly/090.JPG"
+      ],
+      "old_threshold": 2.348041583506999,
+      "new_threshold": 2.9124549635359083
+    },
+    {
+      "class": "chewinggum",
+      "seed": 17,
+      "condition": "clean",
+      "old": {
+        "TP": 96,
+        "FN": 4,
+        "FP": 6,
+        "TN": 44,
+        "recall": 0.96,
+        "fpr": 0.12
+      },
+      "new": {
+        "TP": 88,
+        "FN": 12,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.88,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/461.JPG",
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG",
+        "chewinggum/Data/Images/Anomaly/072.JPG",
+        "chewinggum/Data/Images/Anomaly/073.JPG",
+        "chewinggum/Data/Images/Anomaly/086.JPG",
+        "chewinggum/Data/Images/Anomaly/094.JPG"
+      ],
+      "old_threshold": 1.6449226730076545,
+      "new_threshold": 5.406487580787024
+    },
+    {
+      "class": "chewinggum",
+      "seed": 17,
+      "condition": "dim_070",
+      "old": {
+        "TP": 96,
+        "FN": 4,
+        "FP": 6,
+        "TN": 44,
+        "recall": 0.96,
+        "fpr": 0.12
+      },
+      "new": {
+        "TP": 88,
+        "FN": 12,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.88,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/461.JPG",
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG",
+        "chewinggum/Data/Images/Anomaly/072.JPG",
+        "chewinggum/Data/Images/Anomaly/073.JPG",
+        "chewinggum/Data/Images/Anomaly/086.JPG",
+        "chewinggum/Data/Images/Anomaly/094.JPG"
+      ],
+      "old_threshold": 1.6449226730076545,
+      "new_threshold": 5.406487580787024
+    },
+    {
+      "class": "chewinggum",
+      "seed": 17,
+      "condition": "bright_130",
+      "old": {
+        "TP": 95,
+        "FN": 5,
+        "FP": 13,
+        "TN": 37,
+        "recall": 0.95,
+        "fpr": 0.26
+      },
+      "new": {
+        "TP": 76,
+        "FN": 24,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.76,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/213.JPG",
+        "chewinggum/Data/Images/Normal/461.JPG",
+        "chewinggum/Data/Images/Normal/006.JPG",
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/228.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/367.JPG",
+        "chewinggum/Data/Images/Normal/239.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/284.JPG",
+        "chewinggum/Data/Images/Normal/497.JPG",
+        "chewinggum/Data/Images/Normal/272.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/027.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/029.JPG",
+        "chewinggum/Data/Images/Anomaly/032.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG",
+        "chewinggum/Data/Images/Anomaly/038.JPG",
+        "chewinggum/Data/Images/Anomaly/070.JPG",
+        "chewinggum/Data/Images/Anomaly/071.JPG",
+        "chewinggum/Data/Images/Anomaly/072.JPG",
+        "chewinggum/Data/Images/Anomaly/075.JPG",
+        "chewinggum/Data/Images/Anomaly/084.JPG",
+        "chewinggum/Data/Images/Anomaly/086.JPG",
+        "chewinggum/Data/Images/Anomaly/091.JPG",
+        "chewinggum/Data/Images/Anomaly/094.JPG",
+        "chewinggum/Data/Images/Anomaly/095.JPG",
+        "chewinggum/Data/Images/Anomaly/097.JPG",
+        "chewinggum/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 1.6449226730076545,
+      "new_threshold": 5.406487580787024
+    },
+    {
+      "class": "chewinggum",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 100,
+        "FN": 0,
+        "FP": 46,
+        "TN": 4,
+        "recall": 1.0,
+        "fpr": 0.92
+      },
+      "new": {
+        "TP": 90,
+        "FN": 10,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.9,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/352.JPG",
+        "chewinggum/Data/Images/Normal/104.JPG",
+        "chewinggum/Data/Images/Normal/337.JPG",
+        "chewinggum/Data/Images/Normal/213.JPG",
+        "chewinggum/Data/Images/Normal/276.JPG",
+        "chewinggum/Data/Images/Normal/402.JPG",
+        "chewinggum/Data/Images/Normal/166.JPG",
+        "chewinggum/Data/Images/Normal/013.JPG",
+        "chewinggum/Data/Images/Normal/050.JPG",
+        "chewinggum/Data/Images/Normal/400.JPG",
+        "chewinggum/Data/Images/Normal/461.JPG",
+        "chewinggum/Data/Images/Normal/377.JPG",
+        "chewinggum/Data/Images/Normal/006.JPG",
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/384.JPG",
+        "chewinggum/Data/Images/Normal/260.JPG",
+        "chewinggum/Data/Images/Normal/435.JPG",
+        "chewinggum/Data/Images/Normal/405.JPG",
+        "chewinggum/Data/Images/Normal/087.JPG",
+        "chewinggum/Data/Images/Normal/130.JPG",
+        "chewinggum/Data/Images/Normal/392.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/143.JPG",
+        "chewinggum/Data/Images/Normal/389.JPG",
+        "chewinggum/Data/Images/Normal/181.JPG",
+        "chewinggum/Data/Images/Normal/309.JPG",
+        "chewinggum/Data/Images/Normal/012.JPG",
+        "chewinggum/Data/Images/Normal/367.JPG",
+        "chewinggum/Data/Images/Normal/344.JPG",
+        "chewinggum/Data/Images/Normal/486.JPG",
+        "chewinggum/Data/Images/Normal/460.JPG",
+        "chewinggum/Data/Images/Normal/239.JPG",
+        "chewinggum/Data/Images/Normal/342.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/284.JPG",
+        "chewinggum/Data/Images/Normal/098.JPG",
+        "chewinggum/Data/Images/Normal/446.JPG",
+        "chewinggum/Data/Images/Normal/482.JPG",
+        "chewinggum/Data/Images/Normal/093.JPG",
+        "chewinggum/Data/Images/Normal/244.JPG",
+        "chewinggum/Data/Images/Normal/497.JPG",
+        "chewinggum/Data/Images/Normal/272.JPG",
+        "chewinggum/Data/Images/Normal/307.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG",
+        "chewinggum/Data/Images/Normal/245.JPG",
+        "chewinggum/Data/Images/Normal/084.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/027.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/031.JPG",
+        "chewinggum/Data/Images/Anomaly/032.JPG",
+        "chewinggum/Data/Images/Anomaly/033.JPG",
+        "chewinggum/Data/Images/Anomaly/037.JPG",
+        "chewinggum/Data/Images/Anomaly/073.JPG",
+        "chewinggum/Data/Images/Anomaly/086.JPG",
+        "chewinggum/Data/Images/Anomaly/094.JPG"
+      ],
+      "old_threshold": 1.6449226730076545,
+      "new_threshold": 5.406487580787024
+    },
+    {
+      "class": "chewinggum",
+      "seed": 29,
+      "condition": "clean",
+      "old": {
+        "TP": 97,
+        "FN": 3,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.97,
+        "fpr": 0.08
+      },
+      "new": {
+        "TP": 87,
+        "FN": 13,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.87,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/284.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/027.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG",
+        "chewinggum/Data/Images/Anomaly/037.JPG",
+        "chewinggum/Data/Images/Anomaly/072.JPG",
+        "chewinggum/Data/Images/Anomaly/073.JPG",
+        "chewinggum/Data/Images/Anomaly/075.JPG",
+        "chewinggum/Data/Images/Anomaly/086.JPG"
+      ],
+      "old_threshold": 1.9476383069271204,
+      "new_threshold": 5.6707871231205615
+    },
+    {
+      "class": "chewinggum",
+      "seed": 29,
+      "condition": "dim_070",
+      "old": {
+        "TP": 97,
+        "FN": 3,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.97,
+        "fpr": 0.08
+      },
+      "new": {
+        "TP": 87,
+        "FN": 13,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.87,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/284.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/027.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG",
+        "chewinggum/Data/Images/Anomaly/037.JPG",
+        "chewinggum/Data/Images/Anomaly/072.JPG",
+        "chewinggum/Data/Images/Anomaly/073.JPG",
+        "chewinggum/Data/Images/Anomaly/075.JPG",
+        "chewinggum/Data/Images/Anomaly/086.JPG"
+      ],
+      "old_threshold": 1.9476383069271204,
+      "new_threshold": 5.6707871231205615
+    },
+    {
+      "class": "chewinggum",
+      "seed": 29,
+      "condition": "bright_130",
+      "old": {
+        "TP": 94,
+        "FN": 6,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.94,
+        "fpr": 0.08
+      },
+      "new": {
+        "TP": 78,
+        "FN": 22,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.78,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/239.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/284.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/029.JPG",
+        "chewinggum/Data/Images/Anomaly/032.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG",
+        "chewinggum/Data/Images/Anomaly/037.JPG",
+        "chewinggum/Data/Images/Anomaly/038.JPG",
+        "chewinggum/Data/Images/Anomaly/070.JPG",
+        "chewinggum/Data/Images/Anomaly/071.JPG",
+        "chewinggum/Data/Images/Anomaly/072.JPG",
+        "chewinggum/Data/Images/Anomaly/075.JPG",
+        "chewinggum/Data/Images/Anomaly/084.JPG",
+        "chewinggum/Data/Images/Anomaly/090.JPG",
+        "chewinggum/Data/Images/Anomaly/091.JPG",
+        "chewinggum/Data/Images/Anomaly/097.JPG"
+      ],
+      "old_threshold": 1.9476383069271204,
+      "new_threshold": 5.6707871231205615
+    },
+    {
+      "class": "chewinggum",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 25,
+        "TN": 25,
+        "recall": 0.99,
+        "fpr": 0.5
+      },
+      "new": {
+        "TP": 89,
+        "FN": 11,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.89,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/276.JPG",
+        "chewinggum/Data/Images/Normal/402.JPG",
+        "chewinggum/Data/Images/Normal/013.JPG",
+        "chewinggum/Data/Images/Normal/050.JPG",
+        "chewinggum/Data/Images/Normal/400.JPG",
+        "chewinggum/Data/Images/Normal/377.JPG",
+        "chewinggum/Data/Images/Normal/006.JPG",
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/384.JPG",
+        "chewinggum/Data/Images/Normal/260.JPG",
+        "chewinggum/Data/Images/Normal/087.JPG",
+        "chewinggum/Data/Images/Normal/392.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/181.JPG",
+        "chewinggum/Data/Images/Normal/012.JPG",
+        "chewinggum/Data/Images/Normal/239.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/284.JPG",
+        "chewinggum/Data/Images/Normal/093.JPG",
+        "chewinggum/Data/Images/Normal/497.JPG",
+        "chewinggum/Data/Images/Normal/272.JPG",
+        "chewinggum/Data/Images/Normal/307.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG",
+        "chewinggum/Data/Images/Normal/084.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/027.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/031.JPG",
+        "chewinggum/Data/Images/Anomaly/033.JPG",
+        "chewinggum/Data/Images/Anomaly/037.JPG",
+        "chewinggum/Data/Images/Anomaly/072.JPG",
+        "chewinggum/Data/Images/Anomaly/073.JPG",
+        "chewinggum/Data/Images/Anomaly/086.JPG"
+      ],
+      "old_threshold": 1.9476383069271204,
+      "new_threshold": 5.6707871231205615
+    },
+    {
+      "class": "chewinggum",
+      "seed": 43,
+      "condition": "clean",
+      "old": {
+        "TP": 95,
+        "FN": 5,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.95,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.91,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/029.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG"
+      ],
+      "old_threshold": 1.9452356617504458,
+      "new_threshold": 4.524399397620214
+    },
+    {
+      "class": "chewinggum",
+      "seed": 43,
+      "condition": "dim_070",
+      "old": {
+        "TP": 95,
+        "FN": 5,
+        "FP": 5,
+        "TN": 45,
+        "recall": 0.95,
+        "fpr": 0.1
+      },
+      "new": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.91,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/104.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/029.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG"
+      ],
+      "old_threshold": 1.9452356617504458,
+      "new_threshold": 4.524399397620214
+    },
+    {
+      "class": "chewinggum",
+      "seed": 43,
+      "condition": "bright_130",
+      "old": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 7,
+        "TN": 43,
+        "recall": 0.91,
+        "fpr": 0.14
+      },
+      "new": {
+        "TP": 83,
+        "FN": 17,
+        "FP": 0,
+        "TN": 50,
+        "recall": 0.83,
+        "fpr": 0.0
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/104.JPG",
+        "chewinggum/Data/Images/Normal/148.JPG",
+        "chewinggum/Data/Images/Normal/260.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/244.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/027.JPG",
+        "chewinggum/Data/Images/Anomaly/029.JPG",
+        "chewinggum/Data/Images/Anomaly/032.JPG",
+        "chewinggum/Data/Images/Anomaly/034.JPG",
+        "chewinggum/Data/Images/Anomaly/070.JPG",
+        "chewinggum/Data/Images/Anomaly/075.JPG",
+        "chewinggum/Data/Images/Anomaly/099.JPG"
+      ],
+      "old_threshold": 1.9452356617504458,
+      "new_threshold": 4.524399397620214
+    },
+    {
+      "class": "chewinggum",
+      "seed": 43,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 26,
+        "TN": 24,
+        "recall": 0.99,
+        "fpr": 0.52
+      },
+      "new": {
+        "TP": 93,
+        "FN": 7,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.93,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "chewinggum/Data/Images/Normal/104.JPG",
+        "chewinggum/Data/Images/Normal/276.JPG",
+        "chewinggum/Data/Images/Normal/013.JPG",
+        "chewinggum/Data/Images/Normal/050.JPG",
+        "chewinggum/Data/Images/Normal/400.JPG",
+        "chewinggum/Data/Images/Normal/377.JPG",
+        "chewinggum/Data/Images/Normal/006.JPG",
+        "chewinggum/Data/Images/Normal/384.JPG",
+        "chewinggum/Data/Images/Normal/260.JPG",
+        "chewinggum/Data/Images/Normal/392.JPG",
+        "chewinggum/Data/Images/Normal/467.JPG",
+        "chewinggum/Data/Images/Normal/389.JPG",
+        "chewinggum/Data/Images/Normal/181.JPG",
+        "chewinggum/Data/Images/Normal/012.JPG",
+        "chewinggum/Data/Images/Normal/239.JPG",
+        "chewinggum/Data/Images/Normal/369.JPG",
+        "chewinggum/Data/Images/Normal/284.JPG",
+        "chewinggum/Data/Images/Normal/093.JPG",
+        "chewinggum/Data/Images/Normal/244.JPG",
+        "chewinggum/Data/Images/Normal/497.JPG",
+        "chewinggum/Data/Images/Normal/272.JPG",
+        "chewinggum/Data/Images/Normal/307.JPG",
+        "chewinggum/Data/Images/Normal/487.JPG",
+        "chewinggum/Data/Images/Normal/245.JPG",
+        "chewinggum/Data/Images/Normal/084.JPG"
+      ],
+      "lost_tp_images": [
+        "chewinggum/Data/Images/Anomaly/025.JPG",
+        "chewinggum/Data/Images/Anomaly/026.JPG",
+        "chewinggum/Data/Images/Anomaly/028.JPG",
+        "chewinggum/Data/Images/Anomaly/031.JPG",
+        "chewinggum/Data/Images/Anomaly/033.JPG",
+        "chewinggum/Data/Images/Anomaly/037.JPG"
+      ],
+      "old_threshold": 1.9452356617504458,
+      "new_threshold": 4.524399397620214
+    },
+    {
+      "class": "fryum",
+      "seed": 17,
+      "condition": "clean",
+      "old": {
+        "TP": 86,
+        "FN": 14,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.86,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 86,
+        "FN": 14,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.86,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.1767667451834662,
+      "new_threshold": 2.1767667451834662
+    },
+    {
+      "class": "fryum",
+      "seed": 17,
+      "condition": "dim_070",
+      "old": {
+        "TP": 87,
+        "FN": 13,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.87,
+        "fpr": 0.02
+      },
+      "new": {
+        "TP": 87,
+        "FN": 13,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.87,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.1767667451834662,
+      "new_threshold": 2.1767667451834662
+    },
+    {
+      "class": "fryum",
+      "seed": 17,
+      "condition": "bright_130",
+      "old": {
+        "TP": 93,
+        "FN": 7,
+        "FP": 8,
+        "TN": 42,
+        "recall": 0.93,
+        "fpr": 0.16
+      },
+      "new": {
+        "TP": 93,
+        "FN": 7,
+        "FP": 8,
+        "TN": 42,
+        "recall": 0.93,
+        "fpr": 0.16
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.1767667451834662,
+      "new_threshold": 2.1767667451834662
+    },
+    {
+      "class": "fryum",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 87,
+        "FN": 13,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.87,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 87,
+        "FN": 13,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.87,
+        "fpr": 0.06
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.1767667451834662,
+      "new_threshold": 2.1767667451834662
+    },
+    {
+      "class": "fryum",
+      "seed": 29,
+      "condition": "clean",
+      "old": {
+        "TP": 93,
+        "FN": 7,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.93,
+        "fpr": 0.04
+      },
+      "new": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.91,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/352.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/039.JPG",
+        "fryum/Data/Images/Anomaly/097.JPG"
+      ],
+      "old_threshold": 1.1120341501415432,
+      "new_threshold": 1.4573033729138543
+    },
+    {
+      "class": "fryum",
+      "seed": 29,
+      "condition": "dim_070",
+      "old": {
+        "TP": 95,
+        "FN": 5,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.95,
+        "fpr": 0.04
+      },
+      "new": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.91,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/352.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/038.JPG",
+        "fryum/Data/Images/Anomaly/039.JPG",
+        "fryum/Data/Images/Anomaly/097.JPG",
+        "fryum/Data/Images/Anomaly/098.JPG"
+      ],
+      "old_threshold": 1.1120341501415432,
+      "new_threshold": 1.4573033729138543
+    },
+    {
+      "class": "fryum",
+      "seed": 29,
+      "condition": "bright_130",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 18,
+        "TN": 32,
+        "recall": 0.99,
+        "fpr": 0.36
+      },
+      "new": {
+        "TP": 96,
+        "FN": 4,
+        "FP": 7,
+        "TN": 43,
+        "recall": 0.96,
+        "fpr": 0.14
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/023.JPG",
+        "fryum/Data/Images/Normal/352.JPG",
+        "fryum/Data/Images/Normal/104.JPG",
+        "fryum/Data/Images/Normal/337.JPG",
+        "fryum/Data/Images/Normal/166.JPG",
+        "fryum/Data/Images/Normal/013.JPG",
+        "fryum/Data/Images/Normal/400.JPG",
+        "fryum/Data/Images/Normal/367.JPG",
+        "fryum/Data/Images/Normal/398.JPG",
+        "fryum/Data/Images/Normal/369.JPG",
+        "fryum/Data/Images/Normal/098.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/031.JPG",
+        "fryum/Data/Images/Anomaly/036.JPG",
+        "fryum/Data/Images/Anomaly/098.JPG"
+      ],
+      "old_threshold": 1.1120341501415432,
+      "new_threshold": 1.4573033729138543
+    },
+    {
+      "class": "fryum",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 6,
+        "TN": 44,
+        "recall": 0.92,
+        "fpr": 0.12
+      },
+      "new": {
+        "TP": 89,
+        "FN": 11,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.89,
+        "fpr": 0.08
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/087.JPG",
+        "fryum/Data/Images/Normal/482.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/036.JPG",
+        "fryum/Data/Images/Anomaly/079.JPG",
+        "fryum/Data/Images/Anomaly/098.JPG"
+      ],
+      "old_threshold": 1.1120341501415432,
+      "new_threshold": 1.4573033729138543
+    },
+    {
+      "class": "fryum",
+      "seed": 43,
+      "condition": "clean",
+      "old": {
+        "TP": 95,
+        "FN": 5,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.95,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.92,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/324.JPG",
+        "fryum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/010.JPG",
+        "fryum/Data/Images/Anomaly/039.JPG",
+        "fryum/Data/Images/Anomaly/097.JPG"
+      ],
+      "old_threshold": 1.746994680383552,
+      "new_threshold": 2.474706048076562
+    },
+    {
+      "class": "fryum",
+      "seed": 43,
+      "condition": "dim_070",
+      "old": {
+        "TP": 97,
+        "FN": 3,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.97,
+        "fpr": 0.04
+      },
+      "new": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 1,
+        "TN": 49,
+        "recall": 0.92,
+        "fpr": 0.02
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/039.JPG",
+        "fryum/Data/Images/Anomaly/088.JPG",
+        "fryum/Data/Images/Anomaly/090.JPG",
+        "fryum/Data/Images/Anomaly/097.JPG",
+        "fryum/Data/Images/Anomaly/098.JPG"
+      ],
+      "old_threshold": 1.746994680383552,
+      "new_threshold": 2.474706048076562
+    },
+    {
+      "class": "fryum",
+      "seed": 43,
+      "condition": "bright_130",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 17,
+        "TN": 33,
+        "recall": 0.99,
+        "fpr": 0.34
+      },
+      "new": {
+        "TP": 96,
+        "FN": 4,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.96,
+        "fpr": 0.06
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/352.JPG",
+        "fryum/Data/Images/Normal/104.JPG",
+        "fryum/Data/Images/Normal/337.JPG",
+        "fryum/Data/Images/Normal/013.JPG",
+        "fryum/Data/Images/Normal/228.JPG",
+        "fryum/Data/Images/Normal/324.JPG",
+        "fryum/Data/Images/Normal/181.JPG",
+        "fryum/Data/Images/Normal/309.JPG",
+        "fryum/Data/Images/Normal/367.JPG",
+        "fryum/Data/Images/Normal/398.JPG",
+        "fryum/Data/Images/Normal/239.JPG",
+        "fryum/Data/Images/Normal/446.JPG",
+        "fryum/Data/Images/Normal/244.JPG",
+        "fryum/Data/Images/Normal/245.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/079.JPG",
+        "fryum/Data/Images/Anomaly/090.JPG",
+        "fryum/Data/Images/Anomaly/094.JPG"
+      ],
+      "old_threshold": 1.746994680383552,
+      "new_threshold": 2.474706048076562
+    },
+    {
+      "class": "fryum",
+      "seed": 43,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 94,
+        "FN": 6,
+        "FP": 5,
+        "TN": 45,
+        "recall": 0.94,
+        "fpr": 0.1
+      },
+      "new": {
+        "TP": 88,
+        "FN": 12,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.88,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [
+        "fryum/Data/Images/Normal/352.JPG",
+        "fryum/Data/Images/Normal/400.JPG",
+        "fryum/Data/Images/Normal/487.JPG"
+      ],
+      "lost_tp_images": [
+        "fryum/Data/Images/Anomaly/010.JPG",
+        "fryum/Data/Images/Anomaly/024.JPG",
+        "fryum/Data/Images/Anomaly/036.JPG",
+        "fryum/Data/Images/Anomaly/092.JPG",
+        "fryum/Data/Images/Anomaly/096.JPG",
+        "fryum/Data/Images/Anomaly/098.JPG"
+      ],
+      "old_threshold": 1.746994680383552,
+      "new_threshold": 2.474706048076562
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 17,
+      "condition": "clean",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.99,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.99,
+        "fpr": 0.06
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.9331692744551385,
+      "new_threshold": 3.0485112407482995
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 17,
+      "condition": "dim_070",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.99,
+        "fpr": 0.08
+      },
+      "new": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.99,
+        "fpr": 0.08
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.9331692744551385,
+      "new_threshold": 3.0485112407482995
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 17,
+      "condition": "bright_130",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.99,
+        "fpr": 0.04
+      },
+      "new": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.99,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.9331692744551385,
+      "new_threshold": 3.0485112407482995
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 17,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.99,
+        "fpr": 0.08
+      },
+      "new": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.99,
+        "fpr": 0.08
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 2.9331692744551385,
+      "new_threshold": 3.0485112407482995
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 29,
+      "condition": "clean",
+      "old": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.92,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.92,
+        "fpr": 0.06
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 1.95537560583553,
+      "new_threshold": 1.95537560583553
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 29,
+      "condition": "dim_070",
+      "old": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.91,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.91,
+        "fpr": 0.06
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 1.95537560583553,
+      "new_threshold": 1.95537560583553
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 29,
+      "condition": "bright_130",
+      "old": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.92,
+        "fpr": 0.04
+      },
+      "new": {
+        "TP": 92,
+        "FN": 8,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.92,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 1.95537560583553,
+      "new_threshold": 1.95537560583553
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 29,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.91,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 91,
+        "FN": 9,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.91,
+        "fpr": 0.06
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [],
+      "old_threshold": 1.95537560583553,
+      "new_threshold": 1.95537560583553
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 43,
+      "condition": "clean",
+      "old": {
+        "TP": 98,
+        "FN": 2,
+        "FP": 3,
+        "TN": 47,
+        "recall": 0.98,
+        "fpr": 0.06
+      },
+      "new": {
+        "TP": 95,
+        "FN": 5,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.95,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [
+        "pipe_fryum/Data/Images/Normal/104.JPG"
+      ],
+      "lost_tp_images": [
+        "pipe_fryum/Data/Images/Anomaly/018.JPG",
+        "pipe_fryum/Data/Images/Anomaly/073.JPG",
+        "pipe_fryum/Data/Images/Anomaly/085.JPG"
+      ],
+      "old_threshold": 2.1295905344033277,
+      "new_threshold": 2.411567284931477
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 43,
+      "condition": "dim_070",
+      "old": {
+        "TP": 98,
+        "FN": 2,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.98,
+        "fpr": 0.08
+      },
+      "new": {
+        "TP": 96,
+        "FN": 4,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.96,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [
+        "pipe_fryum/Data/Images/Normal/104.JPG",
+        "pipe_fryum/Data/Images/Normal/006.JPG"
+      ],
+      "lost_tp_images": [
+        "pipe_fryum/Data/Images/Anomaly/073.JPG",
+        "pipe_fryum/Data/Images/Anomaly/085.JPG"
+      ],
+      "old_threshold": 2.1295905344033277,
+      "new_threshold": 2.411567284931477
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 43,
+      "condition": "bright_130",
+      "old": {
+        "TP": 98,
+        "FN": 2,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.98,
+        "fpr": 0.04
+      },
+      "new": {
+        "TP": 96,
+        "FN": 4,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.96,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [],
+      "lost_tp_images": [
+        "pipe_fryum/Data/Images/Anomaly/018.JPG",
+        "pipe_fryum/Data/Images/Anomaly/085.JPG"
+      ],
+      "old_threshold": 2.1295905344033277,
+      "new_threshold": 2.411567284931477
+    },
+    {
+      "class": "pipe_fryum",
+      "seed": 43,
+      "condition": "shift_12_m8",
+      "old": {
+        "TP": 99,
+        "FN": 1,
+        "FP": 4,
+        "TN": 46,
+        "recall": 0.99,
+        "fpr": 0.08
+      },
+      "new": {
+        "TP": 97,
+        "FN": 3,
+        "FP": 2,
+        "TN": 48,
+        "recall": 0.97,
+        "fpr": 0.04
+      },
+      "removed_fp_images": [
+        "pipe_fryum/Data/Images/Normal/013.JPG",
+        "pipe_fryum/Data/Images/Normal/367.JPG"
+      ],
+      "lost_tp_images": [
+        "pipe_fryum/Data/Images/Anomaly/074.JPG",
+        "pipe_fryum/Data/Images/Anomaly/088.JPG"
+      ],
+      "old_threshold": 2.1295905344033277,
+      "new_threshold": 2.411567284931477
+    }
+  ]
+}
