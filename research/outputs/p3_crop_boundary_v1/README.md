@@ -88,6 +88,29 @@ python scripts/research/summarize_visa12_hifusion.py --frozen "$FROZEN" \
 
 [逐图归因原六类](evidence/visa12_hifusion_v1/support/original.json.gz) · [逐图归因新增六类](evidence/visa12_hifusion_v1/support/added.json.gz) · [逐类与逐 seed 汇总](evidence/visa12_hifusion_v1/support/summary.json) · [独立复核回执](evidence/visa12_hifusion_v1/support/receipt.json)。封存重放入口为 scripts/research/audit_visa12_hifusion_support.py，两组汇总入口为 scripts/research/summarize_visa12_hifusion_support.py，完整参数见各自的 --help。36 个类别×seed 单元的两臂均精确达到相同像素误报预算。仅 CPU 回放，零新前向和训练。
 
+### 正常校准像素预算固定回放
+
+**新增六类保留小幅平均区域命中优势。** Hi 相比 Lo，在旧等图像误报工作点多 0.85 pp。图像与像素阈值都仅用正常校准时，多 0.49 pp，三个 reference seed 中只有 seed 43 的宏命中率领先。
+
+全 VisA12 clean，K4，seed 17／29／43。每类只用原封存的 50 张 threshold-normal 热图，各方法各 seed 把最高 501 个像素留在阈值上方（10,035,200 像素里的约 0.005%）。取第 501 与 502 大像素分数的 float64 中点，严格大于算命中。72 个类别×seed×方法单元全都恰好达到预算。阈值文件在读测试掩码前封存并做哈希核对，测试时逐单元沿用原阈值。历史 50 张 fit-normal 拟合、融合权重和图像分数保持原值。区域采用 448×448 标注的 8 连通区域，超过阈值任一像素即命中。下表为类别×seed 等权平均，最后一列为累计配对区域命中差。
+
+| 范围 | 图像报警条件 | Hi 区域命中 | Lo 区域命中 | Hi−Lo 净区域数 |
+|---|---|---:|---:|---:|
+| 新增六类 | 所有异常图 | 39.26% | 38.89% | +32 |
+| 新增六类 | 上轮固定每类每 seed 5 个图像 FP | 36.02% | 35.17% | +58 |
+| 新增六类 | 原正常校准 rank49 图像阈值 | 36.74% | 36.25% | +43 |
+| 完整十二类 | 所有异常图 | 56.47% | 55.11% | +176 |
+| 完整十二类 | 上轮固定每类每 seed 5 个图像 FP | 54.54% | 53.00% | +197 |
+| 完整十二类 | 原正常校准 rank49 图像阈值 | 53.65% | 52.74% | +150 |
+
+新增六类共 7,224 个区域×seed 实例。在固定 5 个图像 FP 时，Hi 多命中 184 个、Lo 多命中 126 个。三 seed 的宏差值为 +0.89／+0.14／+1.52 pp，18 个类别×seed 单元中 10 胜、1 平、7 负。原来 68 次 Hi-only 报警中，45 次命中至少一个缺陷区域，这一数字在原像素 rank49 下是 33 次。此前直接对齐测试正常像素误报的回放是 +1.71 pp，这次正常校准的锁阈值约保留一半宏差值。
+
+图像阈值也只用正常校准时，新增六类三 seed 的宏差值为 −0.17／−0.71／+2.35 pp，Hi / Lo 累计图像检出 1193／1182 次，图像误报 110／107 次。Hi 优势主要由 pcb1、pcb4 等贡献，pcb2 三个 seed 的联合区域命中都低于 Lo。
+
+**像素预算从校准到测试发生漂移。** 新增六类测试正常像素的累计 FPR 为 Hi **0.01050%**、Lo **0.01221%**（38,055／44,245 个误报像素，分母 362,471,424 个像素×seed）。分别约为校准预算的 2.1／2.4 倍。Hi 的平均区域命中略强、实际正常像素误报略少，但三 seed 复用同一批测试图，类别与种子之间差值不稳定。
+
+[新增六类封存阈值](evidence/visa12_hifusion_v1/calibrated_pixels/added/thresholds.json) · [原六类封存阈值](evidence/visa12_hifusion_v1/calibrated_pixels/original/thresholds.json) · [逐类逐 seed 汇总](evidence/visa12_hifusion_v1/calibrated_pixels/summary.json) · [复现回执](evidence/visa12_hifusion_v1/calibrated_pixels/receipt.json)。复用全部封存热图，仅 CPU 回放，零模型前向和训练。复现先用 scripts/research/evaluate_visa12_calibrated_pixels.py 的 calibrate 阶段输出阈值，再用 test 阶段产生逐图计数。scripts/research/summarize_visa12_calibrated_pixels.py 聚合两组结果。
+
 ## 1. 先理解结果与局限
 
 原六类 `candle/capsules/cashew/chewinggum/fryum/pipe_fryum`，K=4、seed=17/29/43，clean、dim_070、bright_130、shift_12_m8。每类50 normal-fit和50 normal-threshold另计，不能宣传为仅使用4张正常图。960张不同测试图反复用于各条件/seed，重复判断不是独立样本；这些图已用于方法开发，不能重标为独立确认集。

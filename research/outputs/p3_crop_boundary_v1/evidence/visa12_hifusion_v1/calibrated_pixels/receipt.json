@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE_INDEPENDENTLY_REVIEWED",
+  "condition": "clean",
+  "K": 4,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "normal_threshold_images_per_class": 50,
+  "pixels_per_calibration_cell": 10035200,
+  "pixel_fp_target": 501,
+  "calibration_exact_arm_cells": 72,
+  "pixel_cutoff_rule": "Only normal_threshold rows. Flatten maps within each class/reference seed/arm. Strict > midpoint of order positions 501 and 502 descending using float64.",
+  "cutoff_seal": "Both SHA256 values were captured locally before evaluation. Reverified remotely, files set read-only before starting test processes, then compared against the receipts after test.",
+  "test": "2162 distinct images; 1200 anomalous and 962 normal. Report ungated, frozen test-normal image5fp, and frozen normal calibration image rank49. No test-time threshold adjustment.",
+  "test_metrics": "Component any-hit (8-connected 448 mask), small area <=196. Macro across equally weighted category-seed cells; normal pixel FP also reports pooled counts and FPR. Reused test IDs across seeds.",
+  "cpu_only": true,
+  "new_model_forwards": 0,
+  "training_updates": 0,
+  "manifest_sha256": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+  "prior_support_summary_sha256": "b7531dd79332a5ed3191c948f6c298feb860ce9a797de4a3a4cd570220d77860",
+  "runtime_sources": {
+    "evaluate_visa12_calibrated_pixels.py": "694aeca6a58537f9cc790cffe221da99dd95bc5bb2b0fbb6e23da9c81ebb4ef1",
+    "audit_visa12_hifusion_support.py": "67207e6e56700577fed345ed13e945fb565dcc12020bdaee612cf0117d7adc9d",
+    "evaluate_visa12_hifusion.py": "d14973641f3935713408f49b4628ab29c51625a6653ec123ab684af3879e1b22",
+    "run_visa12_hifusion.py": "39001471e14fd0a146dd2b42f0797c9203e5d44ca82f7fb66ac1035142925624"
+  },
+  "threshold_sha256_before_test": {
+    "original": "1f45052fc56f3b5cffbc48fca8f171c7c2a0fe9f16d0100cefd4fab11ab2a647",
+    "added": "94d128d190ef8456098a291f31754a48e1e6b698f2c710cd9f2df72ee92372c1"
+  },
+  "artifacts": {
+    "added/test.json.gz": "38c12244f7f367fb7e1ee75d7b97f8842613844050c1eaa18ac65544ddbbd121",
+    "added/thresholds.json": "94d128d190ef8456098a291f31754a48e1e6b698f2c710cd9f2df72ee92372c1",
+    "original/test.json.gz": "22bde93968cbc5c777e5b1c76cf1da04cdfb5ed20bdcfaef61000b1e0d4da55f",
+    "original/thresholds.json": "1f45052fc56f3b5cffbc48fca8f171c7c2a0fe9f16d0100cefd4fab11ab2a647",
+    "summary.json": "c76a13af3a913d18d63a66f4f255c42c19b348fe0e349964e72b16fc4715ad11"
+  },
+  "independent_review": {
+    "status": "PASS",
+    "paired_anomaly_rows": 3600,
+    "calibration_arm_cells_at_exact_budget": 72,
+    "pcb1_seed17_raw_map_parity": "Exact cutoff, normal FP pixel counts, and ungated / fixed-image / calibrated-image region hit counts in both arms.",
+    "aggregation": "Recomputed by cohort, seed, class and cell including small regions. Verified all normal threshold IDs disjoint from fit and test roles.",
+    "chronology": "Original host verified cutoff seal log and read-only file. Additional host cutoff predated test according to local staged timestamps and test-to-cutoff hash binding; independent remote chronology recheck timed out after the successful raw spot audit."
+  }
+}
