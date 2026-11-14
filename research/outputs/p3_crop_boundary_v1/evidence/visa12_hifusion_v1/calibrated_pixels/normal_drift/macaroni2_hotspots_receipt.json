@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE_INDEPENDENTLY_REVIEWED",
+  "source_sha256": "4ea420b2e252dcd470b157679e31fe0f3fa81084dabd09b928ac196ad433b933",
+  "all_100_maps_metrics_sha256": "7bcdab3b39230b1ba605d33292f9018bfa6aea44a5af4608c20814447fec9493",
+  "scope": "100 macaroni2 clean test normals; K4 seeds 17/29/43; HiFusion and LoFusion; locked normal-calibration pixel thresholds. Eight RGB overlays selected from sealed FP counts before examining RGB.",
+  "selection": "5 highest total FP pixels across both arms and 3 seeds; smallest total with all six nonempty; smallest positive total; first lexicographic zero.",
+  "overlap": "Locked-coordinate Jaccard medians conditional on both masks nonempty. The separate top2007 and majority seed overlap fields are diagnostic.",
+  "score_alignment": "Raw map/scale receipts, 600 per-map FP count matches, and SHA256 match of all eight displayed original RGB source files. PIL RGB bilinear to 448 matches the map canvas.",
+  "review": "Independent visual review of all eight panels; 42 FP counts, all-six intersections, and defined same-seed Jaccard at 7 source images independently match raw maps; cohort medians and sealed per-map counts checked.",
+  "local_only_images": {
+    "macaroni2_controls.jpg": "b0c990ecdc22aea5ececf9985ba3d6bf1f9b5748193569ba16f2cba11373decb",
+    "macaroni2_top_hotspots.jpg": "479c7527acf14bfc0fe1198de42fdc06bcaa367321789c19c8f5e92e5a69b348"
+  },
+  "new_model_forwards": 0,
+  "training_updates": 0
+}

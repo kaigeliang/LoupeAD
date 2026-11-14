@@ -143,6 +143,24 @@ pcb4 的 +28 来自 21 张净改善图，单图最大 +6。去掉 pcb4 后，仍
 
 [逐图正常热图回放](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/added.json.gz) · [完整汇总](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/summary.json) · [核验回执](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/receipt.json)。复现入口为 scripts/research/audit_visa12_normal_pixel_drift.py 和 scripts/research/summarize_visa12_normal_pixel_drift.py。零新增推理或训练。
 
+#### Macaroni2 正常图热点叠图
+
+在同一张 448×448 RGB 上叠加两臂三个 seed 的封存热图。白框表示超过上一轮各臂的正常校准像素阈值，十字是峰值。用分数／阈值作为各面板共同的颜色尺度。按两臂三个 seed 的误报像素总和预选前五张测试正常图，覆盖本类全部误报像素的 51.84%；另预选全六臂都活跃且总误报最小的图、最小非零图和编号最前的全零图。
+
+| 比较 | 全 100 张正常图，双方非空的比较数 / IoU 中位数 | 误报最多五张，双方非空的比较数 / IoU 中位数 |
+|---|---:|---:|
+| 同一 seed，Hi 对 Lo | 61/300 · 0.706 | 14/15 · 0.745 |
+| Hi 跨 seed | 42/300 · 0.336 | 13/15 · 0.565 |
+| Lo 跨 seed | 48/300 · 0.357 | 13/15 · 0.565 |
+
+- **0569** 六张图都沿左下通心粉左侧轮廓过线，共有 451 个像素在六张图中同时越阈。**0187** 六张图都落在左上通心粉尖端旁一处浅色点附近，共有 418 个像素同时越阈。
+- **0394** 的高响应沿绿色垫面上的细斜线，seed 17/29 两臂都过线，seed 43 两臂均低于阈值。**0286** 两臂从下方两块通心粉之间的暗区，转到附近左侧通心粉尖端。**0159** 有多处过线，Hi 峰值一直在左下开口附近，Lo 峰值会在候选位置之间变化。
+- **0178** 的 6 张图都在左上通心粉内部同一个小斑点附近越阈，各图仅 89–132 像素。**0621** 只有 Lo seed 43 有 6 个像素过线。**0011** 六张均未过线，较高响应仍可落在通心粉边缘附近。
+
+同一个 seed 下两臂多半共享热点。更换 reference seed 时，部分位置持续，其他热点会缩小、换位置或消失。低误报对照说明同一位置反复变亮也可以只产生很小的过线区域。图像可判定热点贴合哪些结构，斜线和浅色点的来源未验证。
+
+[全量重叠与逐图计数](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/macaroni2_hotspots.json.gz) · [独立复核回执](evidence/visa12_hifusion_v1/calibrated_pixels/normal_drift/macaroni2_hotspots_receipt.json)。叠图留在本地，复现入口为 scripts/research/audit_macaroni2_hotspots.py。零新前向、零训练。
+
 ## 1. 先理解结果与局限
 
 原六类 `candle/capsules/cashew/chewinggum/fryum/pipe_fryum`，K=4、seed=17/29/43，clean、dim_070、bright_130、shift_12_m8。每类50 normal-fit和50 normal-threshold另计，不能宣传为仅使用4张正常图。960张不同测试图反复用于各条件/seed，重复判断不是独立样本；这些图已用于方法开发，不能重标为独立确认集。
