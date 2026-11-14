@@ -1,0 +1,74 @@
+{
+  "version": "visa12-hifusion-v1",
+  "dataset": "VisA",
+  "condition": "clean",
+  "scope": "Historical development and category extension",
+  "original_classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "added_classes": [
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "arms": {
+    "Whole": "W_same_readout",
+    "HiFusion": "HiFusion",
+    "LoFusion": "LoFusion"
+  },
+  "K": 4,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "maps_and_scores": "Frozen clean crop6-v1. Whole/paired Hi and Lo crops, shared legacy whole PCA mask, sigma4. Equal Whole/Crop map weights after per-branch top-1% IQR scale fitting. Each arm scores max of the top-1% and max z scores on the full-resolution map.",
+  "example_roles": "Use ordered K4 reference IDs, p3_normal_split, and class tests in the sealed VisA12 manifest. Reuse original-six clean maps and scores. Encode additional-six images with the same frozen DINOv2.",
+  "calibration": {
+    "fit_normal_per_class": 50,
+    "threshold_normal_per_class": 50,
+    "secondary_image_threshold": "49th ascending normal-calibration arm score; strict >"
+  },
+  "primary_image_working_point": {
+    "false_positives_per_class_seed_arm": 5,
+    "normal_pool": "Matched test normal images, descriptive working point",
+    "threshold": "midpoint of the fifth and sixth descending test normal scores; strict >",
+    "boundary_tie": "Report any realized shortfall without tuning the threshold"
+  },
+  "localization": {
+    "ungated": [
+      "Pixel AP",
+      "Pixel AUROC",
+      "AUPRO@0.05",
+      "AUPRO@0.30"
+    ],
+    "pixel_histogram_bins": [
+      65536,
+      131072
+    ],
+    "histogram_max_abs_delta": 0.001,
+    "masks": "Source luminance > 0, nearest 448x448, 8-connected regions; all negatives included",
+    "secondary": "Region any-hit and mean coverage at each arm's 49th ascending calibration score of map maxima; report standalone and gated by the primary image threshold, and the normal-image pixel FPR. Small area <=196 px."
+  },
+  "report": "Report each seed, category and cohort (original six, added six, all twelve). Use class-seed macro metrics and pooled counts within seed. Seed repetitions use identical test images. Report saved/rescinded detections vs Whole and Hi vs Lo separately.",
+  "training_updates": 0,
+  "planned_added_forward_views": 21402,
+  "normal_parity_forward_views": 891,
+  "source_pins": {
+    "visa12_manifest": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "crop6_protocol": "8286675a76c49506f572848194ae6cc8f09ed675adef497916631c92eb7532e9",
+    "crop6_asset_manifest": "44052e584d86d32adafb3e69e1397d955f76eb05f6ae005623bf53696e414529",
+    "crop6_score_receipt": "ca6eceb8e73732195e75773d5579cfcb0cf26a1c790f2d324331a10be29cb235",
+    "dinov2_weights": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "anomalydino_backbones_py": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540"
+  },
+  "conditional_image_interval": "10,000 class-stratified paired anomaly-image bootstrap draws; share the sampled image indices across methods and seeds; keep the realized test-normal thresholds, seeds, and evaluated classes fixed."
+}
