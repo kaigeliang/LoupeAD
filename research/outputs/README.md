@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [HiFusion × SubspaceAD 互补及融合探索](hifusion_subspace_complement_v1/README.md)：有独有检出和误报，固定融合在交叉拆分中未稳定同时改善误报与召回。
+
 - [SubspaceAD 与 HiFusion：VisA12 同参考对照](subspacead_matched_v1/README.md)：36 个类别×seed 完成，图像评分和身份自检；像素协议不同。
 
 - [正常位移增强校准：六类探索结果](shift_calibration_v1/README.md)：位移误报明显下降但召回损失较大，当前不建议直接替代。

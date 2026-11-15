@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：HiFusion × SubspaceAD 逐图互补与融合探索（完成，算术自检通过）
+
+VisA12 clean、K4、3 seed，复用 36 个同参考封存逐图分数。固定测试正常图每类5 FP时，Hi-only/Sub-only异常为167/59、113/68、154/70；OR提高召回同时增加FP，AND降低FP同时损失大量召回。按测试正常图固定二分交叉拟合 median/IQR 与顺序统计阈值，Hi FPR/Recall为3.72/72.93%，mean-z为3.65/72.18%，OR为5.90/79.78%，AND为1.50/53.58%；当前无稳定同时提升。全部测试已暴露，正常测试标签用于探索性拆分，非独立确认；无 SubspaceAD 独立校准分数或完整热图。事后整批测试正常拟合下mean-z同5FP有所提升，不能作部署性能。无新前向/训练，72拆分×6臂和36 oracle×4臂标量自检通过。详见[配对与融合探索](research/outputs/hifusion_subspace_complement_v1/README.md)。
+
 ## 当前：正常位移增强校准（完成，标量自检通过）
 
 用户要求试验降低 HiFusion 误报并尽量保持召回；原六类 K4、三个 seed、50 个正常组，固定 clean / (+12,−8) / (−12,+8) 每图最大分数的第49顺位阈值。位移 FPR 18.06→3.33%，Recall 88.89→76.22%；clean FPR 4.65→2.33%，Recall 86.83→75.06%，capsules 位移 Recall 87.33→48.67%。仅抬阈值，不改排序，召回保护不成立；不推荐直接替代。数据为已暴露历史测试，测试位移方向在增强族内。5,870 encoder 视图、0训练，18 clean 分数 parity 最大差 8.66e−6；90 阈值/计数单元标量自检通过，不称独立模型重跑。完整规则与结果见[正常位移增强校准](research/outputs/shift_calibration_v1/README.md)。
