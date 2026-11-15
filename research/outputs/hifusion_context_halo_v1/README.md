@@ -13,3 +13,5 @@ capsules、chewinggum、candle；K4；seed17/29/43；clean 与 shift_12_m8；50 
 A实现，B只读复核设计与代码；算术复核不等于独立模型复现。原worktree迁移后.git绝对路径失效，使用显式git-dir/work-tree操作，不修改其他工作树。
 
 远端独立目录 `/mnt/data/kaigeliang/hifusion_context_halo_20261115`。复用已有 Python环境只读（torch2.1.0+cu121）；没有安装或修改依赖。协议对称记录微小正负像素差为数值不确定。8412为固定完整forward计数；实际计数以score_seal为准。
+
+独立标量审计脚本 `audit.py` 由B编写、A审阅，自检PASS；正式审计待结果完成后运行 `python audit.py --root <run_dir> --expected-protocol-sha256 <protocol_sha> > independent_scalar_audit.json`。不调用producer/evaluator，实现独立混淆表、配对转移、AUC/AP、rank49和宏平均复算；像素仅核对汇总算术，不冒称独立像素重算。
