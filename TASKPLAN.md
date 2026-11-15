@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：HiFusion context-halo 小试（RUNNING）
+
+用户本聊天授权“你启动实验试一下吧”。A实现、B只读复核；base ecbbc5128cea538be19a0988be000f457dd06e5b；研究分支 research/cross-layer-evidence-audit。范围：capsules/chewinggum/candle、seed17/29/43、clean/shift、K4+50fit+50threshold；单一5/7扩大上下文，uniform与overlap-weighted对照，原Whole/Hi/Lo缓存只读。预算单GPU90分钟、12000forward、8GiB显存/输出、0训练；失败不扩类/扫参数。人工门槛 COVERED_BY_EXISTING_AUTHORIZATION，A技术决定 APPROVED；B设计/实现只读复核通过，CPU预检通过，TAI GPU0已启动，预期8412视图；原数据均已暴露，无confirmation。方案与复现唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。
+
 ## 当前：HiFusion 正常位置上界修正（VisA12 clean + 原六类扰动完成，自检通过）
 
 用户要求不做双模型融合，改进 HiFusion 并对比 baseline。固定以50张 fit-normal 的每位置 HiFusion map 90分位为正常上界并扣除，另以50 threshold-normal rank49校准。VisA12 clean×3 seed：候选 vs Hi FPR 3.86/5.38%、Recall 69.89/76.56%、Image AUROC 94.39/95.05%、Pixel AP 46.32/47.68%；固定测试5FP Recall 79.53/81.28%。原六类位移 FPR 17.46/18.06%、Recall 86.06/88.89%，没有有效解决位移误报；macaroni2 clean Recall 69.67→26.67%。不推荐替换。原六类扩展在看到新增六类结果后追加，候选未改；所有测试为已暴露development，新增六类未测扰动。两个阶段均0新前向/训练，全量原图像分数重放误差0，540混淆表与72 sampled map算术自检通过；未独立重跑encoder/全像素排序。详见[位置上界对照](research/outputs/hifusion_normal_prior_v1/README.md)。
