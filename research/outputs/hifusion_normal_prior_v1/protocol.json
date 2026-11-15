@@ -1,0 +1,13 @@
+{
+  "status": "FROZEN_BEFORE_NEW_SCORING",
+  "purpose": "normal-only spatial upper-envelope correction to HiFusion",
+  "population": "six additional VisA classes macaroni1, macaroni2, pcb1, pcb2, pcb3, pcb4, clean, historical development test; 1202 images; three reference seeds 17/29/43",
+  "candidate": "M=original HiFusion map; Q(x)=linear empirical 90th percentile of M(x) on the 50 fit-normal images; candidate map=max(M-Q,0), same fixed rule for all classes/seeds",
+  "score": "candidate max of top-1-percent and maximum, each robust median/IQR standardized using same 50 fit-normal images; no zero-IQR rescue",
+  "calibration": "independent 50 threshold-normal images, candidate 49th ascending score, strict >; HiFusion and Whole retain frozen respective thresholds",
+  "also_report": "per-method threshold selected on same test normals for exactly 5 FP as retrospective diagnostic, not deployable; image AUROC, AP, Recall/FPR, pixel AP/AUROC/PRO@0.05/0.30, paired transitions",
+  "reuse": "stored W/H/L maps for each image and seed; reconstruct original HiFusion with frozen scale, verify stored original score parity; no new model forward, no training",
+  "baseline": ["HiFusion", "W_same_readout"],
+  "criterion": "exploratory; report all classes and seeds; no pre-existing success claim; preserve losses, any flat FPR/recall as inconclusive",
+  "known_limitations": "fixed spatial coordinates and 50 fit normal images may suppress defects at common normal hotspots; same 50 fit normals build Q and normalize scores; no source independence proof; no noisy/shift evaluation; historical exposed test, not confirmation"
+}

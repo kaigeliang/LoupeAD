@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：HiFusion 正常位置上界修正（VisA12 clean + 原六类扰动完成，自检通过）
+
+用户要求不做双模型融合，改进 HiFusion 并对比 baseline。固定以50张 fit-normal 的每位置 HiFusion map 90分位为正常上界并扣除，另以50 threshold-normal rank49校准。VisA12 clean×3 seed：候选 vs Hi FPR 3.86/5.38%、Recall 69.89/76.56%、Image AUROC 94.39/95.05%、Pixel AP 46.32/47.68%；固定测试5FP Recall 79.53/81.28%。原六类位移 FPR 17.46/18.06%、Recall 86.06/88.89%，没有有效解决位移误报；macaroni2 clean Recall 69.67→26.67%。不推荐替换。原六类扩展在看到新增六类结果后追加，候选未改；所有测试为已暴露development，新增六类未测扰动。两个阶段均0新前向/训练，全量原图像分数重放误差0，540混淆表与72 sampled map算术自检通过；未独立重跑encoder/全像素排序。详见[位置上界对照](research/outputs/hifusion_normal_prior_v1/README.md)。
+
 ## 当前：HiFusion × SubspaceAD 逐图互补与融合探索（完成，算术自检通过）
 
 VisA12 clean、K4、3 seed，复用 36 个同参考封存逐图分数。固定测试正常图每类5 FP时，Hi-only/Sub-only异常为167/59、113/68、154/70；OR提高召回同时增加FP，AND降低FP同时损失大量召回。按测试正常图固定二分交叉拟合 median/IQR 与顺序统计阈值，Hi FPR/Recall为3.72/72.93%，mean-z为3.65/72.18%，OR为5.90/79.78%，AND为1.50/53.58%；当前无稳定同时提升。全部测试已暴露，正常测试标签用于探索性拆分，非独立确认；无 SubspaceAD 独立校准分数或完整热图。事后整批测试正常拟合下mean-z同5FP有所提升，不能作部署性能。无新前向/训练，72拆分×6臂和36 oracle×4臂标量自检通过。详见[配对与融合探索](research/outputs/hifusion_subspace_complement_v1/README.md)。

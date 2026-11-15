@@ -1,0 +1,11 @@
+{
+  "status": "WRITTEN_AFTER_SCORE_SEAL_BEFORE_GT_EVALUATION",
+  "evaluator_sha256": "e2edbe340b265bc1a1c5f1c7f121ed4275cfb26079f0018b7180abd6e98777f7",
+  "protocol_sha256": "ec3b6d1d486d8cecff615d3905420db011af3f0be20492ee8b47482d6b3ab597",
+  "baseline_metrics_sha256": "5d33057efd9f2026d3f35f2125a48f0cb3ef76daeff7b06a3695f4f9dc13c82d",
+  "image_metrics": "AUROC/AP; rank49 calibrated Recall/FPR; test-normal fixed 5FP as retrospective diagnostic",
+  "pixel_metrics": "candidate 448 scores with original GT 448 nearest, all normal zero masks, global per class hist65536/131072 convergence <.001; baseline frozen pixel metrics",
+  "negative_result_rule": "publish all 18 cells, both gains and losses; do not tune quantile",
+  "scope": "six classes only; no independent confirmation, no shift",
+  "timing_note": "Protocol and metric intent fixed before producer; evaluation implementation and plan written after score seal, before inspecting candidate scores or loading test GT in this work. Historical test already exposed; no prospective preregistration."
+}

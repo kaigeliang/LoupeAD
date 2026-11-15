@@ -1,0 +1,17 @@
+{
+  "status": "POST_HOC_EXPANSION_BEFORE_ORIGINAL_SCORE_SEAL",
+  "original_six_plan_sha256": "89e2de8e4a2ef10c302c2285fd1e303cb82c8c9044a08f20788cefebf4a3fc78",
+  "evaluator_sha256": "fe2eb54390b8c495236079a9bf9dd28e963cf102e692a9ff51394df5f8b2c734",
+  "test_sources": {
+    "evaluation/index.json": "234a54e3796511011999ff47a01347b0878acf23c7c3aca34efd90140294a75a",
+    "evaluation/masks.npz": "854ad7ccdd0c52431b9352c6203cd679e71582ddf326d5a0bf4baf9c86cc1e47",
+    "evaluation/results/pixel_metrics.csv": "6992a85bda6f0cb92b867d5c39aa18670e3f87e3a2c9184b36f66aa9f2543557",
+    "evaluation/results/image_metrics.csv": "b10f38b76d2759761467bf406b4c970d53290a2a730455746cd213c191c1ba88",
+    "evaluate.py": "0864df34b31c259c19958e30e4916efe695914838078b796a19a2cc356f01234"
+  },
+  "conditions": "clean/dim/bright/shift; always report all conditions and per class/seed",
+  "histogram": "65536 vs131072 bins, tolerance .001",
+  "selection": "no changes to candidate after observing added-six results",
+  "limitations": "six previously exposed classes, expansion after observed initial result, not independent confirmation",
+  "test_workpoint": "5FP rank midpoint; strict >, ties may yield fewer and are reported"
+}
