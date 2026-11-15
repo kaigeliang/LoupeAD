@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前：HiFusion context-halo 小试（RUNNING）
+## 当前：HiFusion context-halo 小试（kgliangserver RUNNING）
 
-用户本聊天授权“你启动实验试一下吧”。A实现、B只读复核；base ecbbc5128cea538be19a0988be000f457dd06e5b；研究分支 research/cross-layer-evidence-audit。范围：capsules/chewinggum/candle、seed17/29/43、clean/shift、K4+50fit+50threshold；单一5/7扩大上下文，uniform与overlap-weighted对照，原Whole/Hi/Lo缓存只读。预算单GPU90分钟、12000forward、8GiB显存/输出、0训练；失败不扩类/扫参数。人工门槛 COVERED_BY_EXISTING_AUTHORIZATION，A技术决定 APPROVED；B设计/实现只读复核通过，CPU预检通过，TAI GPU0已启动，预期8412视图；原数据均已暴露，无confirmation。方案与复现唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。
+用户本聊天授权“你启动实验试一下吧”。A实现、B只读复核；base ecbbc5128cea538be19a0988be000f457dd06e5b；研究分支 research/cross-layer-evidence-audit。范围：capsules/chewinggum/candle、seed17/29/43、clean/shift、K4+50fit+50threshold；单一5/7扩大上下文，uniform与overlap-weighted对照，原Whole/Hi/Lo缓存只读。预算单GPU90分钟、12000forward、8GiB显存/输出、0训练；失败不扩类/扫参数。人工门槛 COVERED_BY_EXISTING_AUTHORIZATION，A技术决定 APPROVED；B设计/实现只读复核通过，CPU预检通过，按用户纠正转kgliangserver GPU0，TAI GPU停止且capsules封存复用，跨机器397视图parity通过；8412为有效视图、实际总计算至少9787且精确数未知，后续TAI仅CPU；原数据均已暴露，无confirmation。方案与复现唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。
 
 ## 当前：HiFusion 正常位置上界修正（VisA12 clean + 原六类扰动完成，自检通过）
 
