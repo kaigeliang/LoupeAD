@@ -1,5 +1,13 @@
 # 当前状态与待办
 
+## 当前：固定双尺度召回折中（候选COMPLETE / Subspace补测RUNNING）
+
+用户2026-11-16明确授权“保住clean召回、保留位移提升，在kgliangserver试一个方案；主对照baseline和SubspaceAD”。单一固定0.5×50fit标准化HiFusion分数+0.5×标准化HaloWeighted分数，另50clean normal校准，不扫参/扩类。主对照为same-ref square448原生patch读出的AnomalyDINO_controlled（非官方aspect预处理）与SubspaceAD；AD_P/HF/Halo仅消融。历史三类×三seed开发数据，非确认。5%上限实际macroFPR4.67%时，clean候选88.78%对受控baseline83.44%、Subspace81.78%，shift84.56%对受控baseline83.56%，Subspace shift待补；相对HF clean−1.89pp、Halo shift−2.33pp，未完全保住。clean-normal校准候选shift FPR17.07%高于受控baseline11.81%，不能称部署误报已改善。
+
+A负责固定实现/整合；B `/root/experiment_review`只读独立审核。候选在kgliangserver CPU完成，0新encoder/训练；21444标量独立比较PASS、最大误差2.22e−16，未重算bootstrap/encoder。Subspace补同源shift test+50clean cal+2clean parity/类/seed，4248预计前向，4300/6h硬上限、单cell1h、不自动重试，giant/672与候选small/448预算不相等。现有授权覆盖此小试，A技术APPROVED，B源码/协议审查PASS；不涉及报告发布或dev/main合并。
+
+唯一入口：[固定双尺度](research/outputs/hifusion_dualscale_v1/README.md)。任务分支`research/cross-layer-evidence-audit`，基于076d26f6；本聊天维护当前worktree，B只读。候选kg运行根`~/runs/hifusion_dualscale_20261116`。首次补测PID1722329在prepare阶段发现原PCA两遍漏计，0forward停止、EXIT143保留。追加execution plan仅修预算常量；新隔离根`~/runs/hifusion_dualscale_subspace_20261116`，tmux `cv_dualscale_subspace_20261116`，日志`run.log`；GPU实时状态需检查。下一步：A确认模型开始推理并收集Subspace完整封存后评价，保留任何失败；不自动根据已看到的候选结果调权重。
+
 ## 当前：HiFusion context-halo 小试（COMPLETE / NO_GO）
 
 用户授权启动后，按用户纠正把剩余GPU推理迁至kgliangserver，TAI GPU停止，保留capsules并在TAI CPU评价。三类×三seed：clean Hi/U/W FPR 5.74/5.48/5.81%、Recall 87.78/85.89/85.67%；shift FPR 30.11/8.74/8.00%、Recall 89.56/85.22/85.11%。两臂明显降位移误报但损失召回和独立/门控定位；capsules clean误报上升，candle召回损失较大。联合门失败，不替代、不自动扩类/扫参。独立标量审计PASS，90混淆/配对/AUC/AP，非模型或像素独立重跑。保留8412有效视图，实际总计算至少9787且精确值未知，0训练。唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。 用户随后授权等FPR诊断：实际macro4.67%下clean Hi/U/W Recall90.67/88.11/87.56%，shift78.22/85.89/86.89%；位移加权+8.67pp主要来自capsules，但paired image bootstrap95%区间[-2.33,+10.44]pp跨0，clean退化，低FPR无一致增益；测试正常选阈值，仅诊断。0新前向/训练，原联合门NO_GO保持。

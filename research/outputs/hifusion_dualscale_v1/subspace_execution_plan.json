@@ -1,0 +1,30 @@
+{
+  "status": "APPROVED_OPERATIONAL_CORRECTION",
+  "original_protocol_sha256": "2f21acc5fdba1f4b9dba8de091716359a32fa6f505485d9339a8ef09da651ecd",
+  "original_extension_sha256": "3d919fc2dbce2a25e47b409e40d80c7d15174d95085964cfda2462d64c07ffc3",
+  "wrapper_sha256": "1eeb5dc5289832ceb8463535027212ebbff6c627dd3cc8641befb284c2bfe65b",
+  "pca_source_sha256": "e83e7b20eba67a691fa45da46ab49305f174ad05fec454414a684843b41396f6",
+  "reason": "Native streaming PCA re-extracts all124 reference views twice (mean,cov). Original3132 estimate omitted second pass. Keep native randomness and computation unchanged.",
+  "expected_forward_views": 4248,
+  "per_cell": {
+    "capsules": 462,
+    "chewinggum": 452,
+    "candle": 502
+  },
+  "max_forward_views": 4300,
+  "max_cell_forward_views": 512,
+  "max_wall_hours": 6,
+  "max_cell_wall_seconds": 3600,
+  "automatic_retries": 0,
+  "scope": "Same3classes3seeds, unchanged data/formula/hyperparameters; user experiment authorization covers operational correction",
+  "run_directory": "~/runs/hifusion_dualscale_subspace_20261116",
+  "stopped_attempt": {
+    "run_directory": "~/runs/hifusion_dualscale_20261116",
+    "controller_pid": 1722329,
+    "exit_code": 143,
+    "stage": "prepare: RGB transformation; no cell log, query manifest or preflight seal existed, no model child",
+    "new_encoder_forwards": 0,
+    "evidence": "run.log EXIT_CODE=143, live process/GPU checks; frozen original source/protocol retained"
+  },
+  "review": "B confirmed native two-pass code; first 3132 audit missed second pass and is superseded for compute only"
+}
