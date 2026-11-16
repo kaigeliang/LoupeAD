@@ -1,20 +1,20 @@
 # 当前状态与待办
 
-## 当前：HiFusion 上下文参考选择结构小试（RUNNING / 结果未出）
+## 当前：HiFusion 上下文参考选择结构小试（COMPLETE / 不建议替换）
 
-用户2026-11-16明确授权在kgliangserver试结构候选，与baseline/SubspaceAD比较clean/shift的Image AUROC及同FPR召回。固定ContextRouteHi：每个细节crop以5/7大视野descriptor选K4中的1张reference，再在该source的原4/7高分辨率细节bank自由1NN，接原HF地图融合/读出；没有新图像分数混合。DetailRouteHi为相同source瓶颈的细节descriptor控制，原HF全bank逐图parity；controlled baseline仍为same-ref square448 native patch读出，非official aspect预处理。三类×三seed，全部历史开发数据，50fit+50clean cal，参数不扫、不扩类。
+用户授权的三类×三seed结构小试及Subspace对照全部完成，0训练，候选14472、Subspace4248前向。clean AUROC/同FPR召回：ContextRoute97.53/88.78%，受控baseline96.37/83.44%，Subspace96.71/81.78%；shift分别96.08/81.67%、95.89/83.56%、64.56/15.78%。同FPR实际macro4.667%。候选clean有收益，但shift召回低于baseline1.89pp；DetailRoute消融两条件均略好，未证明大视野选择的额外贡献。固定clean阈值候选shift FPR19.67%高于baseline11.81%，不能称误报问题已解决。
 
-A实现/整合、B只读独立审核；49code/input hashes及三脚本compile通过，技术APPROVED，用户授权已覆盖。baseline/Subspace是主要比较，HF检查原能力；AUROC、nominal5%上限Recall、calibrated FPR/Recall、逐类/paired TP与路由诊断齐报。14472精确前向/0训练，GPU8GiB、producer4h、含排队/评价/等待对照总6h、磁盘16GiB、无自动重试。旧Subspace继续且完整9cell封存后复用，不重复跑。
+A实现/整合、B只读独立复核；90AUROC/450混淆/360配对表/50macro统计，4219标量误差0、65文件hash通过。Subspace异常下降未见ID/label/公式错误，但仅18clean parity非全量模型复现，不泛化方法鲁棒性。服务器大地图hash与510张shift RGB像素核验另见runtime_audit。所有数据仍为历史development；不扫参/扩类/重试。
 
-唯一入口：[结构小试](research/outputs/hifusion_context_route_v1/README.md)。任务分支`research/cross-layer-evidence-audit`，base6e7b736f，当前worktree由A维护，B不写共享文件。kg根`~/runs/hifusion_context_route_20261116`，tmux `cv_context_route_20261116`，运行状态`controller_status.json`与`produce.log`；已实际GPU推理，controller1734062/producer1734065，capsules41/420记录、累计1233前向，原参数HF/native parity与subset检查通过（快照），完整refit parity/指标待完成。下一步A待封存后审核结果；失败保留证据，不按test修改候选。未改报告、未合并dev/main。
+唯一入口：[结构小试结果](research/outputs/hifusion_context_route_v1/README.md)。kg运行根`~/runs/hifusion_context_route_20261116`，controller COMPLETE_REVIEW_REQUIRED，源码/协议/负结果保留。任务分支research/cross-layer-evidence-audit；未修改报告、未合并dev/main。当前不再启动新实验；后续方向需另据用户指令。
 
-## 当前：固定双尺度召回折中（候选COMPLETE / Subspace补测RUNNING）
+## 当前：固定双尺度召回折中（候选COMPLETE / Subspace补测已完成）
 
 用户2026-11-16明确授权“保住clean召回、保留位移提升，在kgliangserver试一个方案；主对照baseline和SubspaceAD”。单一固定0.5×50fit标准化HiFusion分数+0.5×标准化HaloWeighted分数，另50clean normal校准，不扫参/扩类。主对照为same-ref square448原生patch读出的AnomalyDINO_controlled（非官方aspect预处理）与SubspaceAD；AD_P/HF/Halo仅消融。历史三类×三seed开发数据，非确认。5%上限实际macroFPR4.67%时，clean候选88.78%对受控baseline83.44%、Subspace81.78%，shift84.56%对受控baseline83.56%，Subspace shift待补；相对HF clean−1.89pp、Halo shift−2.33pp，未完全保住。clean-normal校准候选shift FPR17.07%高于受控baseline11.81%，不能称部署误报已改善。
 
 A负责固定实现/整合；B `/root/experiment_review`只读独立审核。候选在kgliangserver CPU完成，0新encoder/训练；21444标量独立比较PASS、最大误差2.22e−16，未重算bootstrap/encoder。Subspace补同源shift test+50clean cal+2clean parity/类/seed，4248预计前向，4300/6h硬上限、单cell1h、不自动重试，giant/672与候选small/448预算不相等。现有授权覆盖此小试，A技术APPROVED，B源码/协议审查PASS；不涉及报告发布或dev/main合并。
 
-唯一入口：[固定双尺度](research/outputs/hifusion_dualscale_v1/README.md)。任务分支`research/cross-layer-evidence-audit`，基于076d26f6；本聊天维护当前worktree，B只读。候选kg运行根`~/runs/hifusion_dualscale_20261116`。首次补测PID1722329在prepare阶段发现原PCA两遍漏计，0forward停止、EXIT143保留。追加execution plan仅修预算常量；第二次在prepare发现原giant无用attention保留的显存开销，0forward停止/EXIT143。当前隔离根`~/runs/hifusion_dualscale_memory_20261116`，tmux `cv_dualscale_memory_20261116`，日志`run.log`；显存wrapper强制eager、关闭无用attention输出、禁mask/specular/viz、封存实际导入SHA，batch1前两张parity即时检查后才继续新query。B源码/补丁审核PASS；510张shift图和全部输入预检通过，controller1724859、capsules/seed17 CUDA模型进程1725319已启动（时刻快照），capsules/seed17已完成462前向、两图parity误差0，seed29进行中（本次核验）；尚不能汇总Subspace shift。下一步：A确认模型开始推理并收集Subspace完整封存后评价，保留任何失败；不自动根据已看到的候选结果调权重。
+唯一入口：[固定双尺度](research/outputs/hifusion_dualscale_v1/README.md)。任务分支`research/cross-layer-evidence-audit`，基于076d26f6；本聊天维护当前worktree，B只读。候选kg运行根`~/runs/hifusion_dualscale_20261116`。首次补测PID1722329在prepare阶段发现原PCA两遍漏计，0forward停止、EXIT143保留。追加execution plan仅修预算常量；第二次在prepare发现原giant无用attention保留的显存开销，0forward停止/EXIT143。当前隔离根`~/runs/hifusion_dualscale_memory_20261116`，tmux `cv_dualscale_memory_20261116`，日志`run.log`；显存wrapper强制eager、关闭无用attention输出、禁mask/specular/viz、封存实际导入SHA，batch1前两张parity即时检查后才继续新query。B源码/补丁审核PASS；510张shift图和全部输入预检通过，controller1724859、capsules/seed17 CUDA模型进程1725319已启动（时刻快照），capsules/seed17已完成462前向、两图parity误差0，seed29进行中（本次核验）；尚不能汇总Subspace shift。该段为启动时快照；Subspace现已9/9完成，其完整分数/封存与审计见上方结构小试入口。不自动根据已看到的候选结果调权重。
 
 用户追加Image AUROC比较：同三类×三seed clean 候选/baseline/Subspace为97.69/96.37/96.71%，shift候选/baseline为96.82/95.89%，Subspace全矩阵待完成。0新前向，A以秩公式/逐对比较自检99个AUROC误差0、46输入哈希通过；不冒称独立审核，完整表与限制仍在上述唯一入口。
 

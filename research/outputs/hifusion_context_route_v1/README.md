@@ -1,6 +1,6 @@
 # HiFusion 上下文参考选择：结构小试
 
-用户2026-11-16明确授权在kgliangserver试“把大视野结构性加入HiFusion”，主要对照baseline/SubspaceAD，观察clean与位移的Image AUROC和同FPR召回。此版为单一固定开发实验，未出结果，不根据测试表现选权重或改路由。
+用户2026-11-16明确授权在kgliangserver试“把大视野结构性加入HiFusion”，主要对照baseline/SubspaceAD，观察clean与位移的Image AUROC和同FPR召回。此版为单一固定开发实验，现已完成。clean宏平均优于两个主对照，但shift同FPR召回低于受控baseline；大视野方案又弱于细节路由消融，不建议直接替换，也不宣称结构收益成立。不根据测试表现选权重或改路由。
 
 ## 固定结构
 
@@ -23,7 +23,23 @@ capsules、chewinggum、candle，K4，seed17/29/43；三seed复用同一图像�
 
 ## 执行与核验
 
-当前：已在kgliangserver实际GPU推理，capsules前41/420 query完成、累计1233前向，逐query原HF/native parity和subset距离检查通过（启动快照）；完整拟合/结果待完成。见[启动回执](launch.json)。tmux `cv_context_route_20261116`，运行根`~/runs/hifusion_context_route_20261116`。`controller_status.json`为运行状态，`produce.log`为推理进度。完成后自动评价，若Subspace未完成则只等其封存补齐，不再占用本候选GPU；对照失败/超时保留已有候选结果并停止等待。当前无结果，不作方法有效判断。
+当前：两任务全部完成，controller为`COMPLETE_REVIEW_REQUIRED`，候选14472、Subspace4248前向，0训练。结构任务耗时3231秒（含等待对照），没有自动重试；原先两次Subspace准备阶段0forward停止记录保留。完整[结果](results.json)、[评分封存](score_seal.json)、[独立数值审计](independent_result_audit.json)。运行根仍为kgliangserver `~/runs/hifusion_context_route_20261116`，Subspace完整小分数/receipt保存在本目录`subspace/`，大地图留服务器。
+
+| 方法 | clean AUROC | clean Recall@同FPR | shift AUROC | shift Recall@同FPR |
+|---|---:|---:|---:|---:|
+| AnomalyDINO，同几何受控 | 96.37% | 83.44% | 95.89% | 83.56% |
+| SubspaceAD | 96.71% | 81.78% | 64.56% | 15.78% |
+| **ContextRouteHi 新结构** | **97.53%** | **88.78%** | **96.08%** | **81.67%** |
+| DetailRouteHi 消融 | 97.60% | 89.89% | 96.35% | 83.33% |
+| 原HiFusion | 97.80% | 90.67% | 96.05% | 78.22% |
+
+表为三类×三seed类别宏平均；同FPR实际macro4.667%，每cell各方法FP完全相同。候选clean比受控baseline AUROC/Recall +1.16/+5.33pp、比Subspace+0.82/+7.00pp；shift比baseline +0.19/−1.89pp。三seed中shift召回对baseline分别持平/−1.67/−4.00pp，因此不能称同时超越两个主对照。相比DetailRoute，候选clean/shift AUROC−0.07/−0.26pp、Recall−1.11/−1.67pp，未证明扩大视野的额外收益。
+
+正常clean阈值冻结后，候选clean FPR/Recall 5.19/85.78%，shift19.67/87.67%；baseline分别8.93/82.78%、11.81/83.56%。shift仍以更多误报换更高召回，不能把等FPR或AUROC结果写成部署误报改善。
+
+Subspace shift的逐类AUROC为capsules82.39%、chewinggum61.93%、candle49.36%，同FPR召回38.33/6.33/2.67%。独立审核未发现label/ID错配、分数方向或指标计算错误；正常分数显著抬升，与异常分数分离度下降。每cell两张clean parity共18张误差0，仍不是全clean或encoder/PCA独立重跑，不将本配置与扰动下的失效泛化成SubspaceAD普遍不鲁棒。
+
+B独立重算90AUROC、450混淆矩阵、360配对TP表、50macro统计；4219标量比较误差0、65本地文件哈希通过。A服务器复核2293项文件hash（包含bank/normalfit大地图），510张shift PNG与从原RGB重做位移的像素全部精确一致；3960条原HF分数parity最大误差5.18e−5、原生baseline误差0、subset距离不等式违反量0。[运行完整性回执](runtime_audit.json)。两类审计都不是新的模型重跑。
 
 [冻结协议](protocol.json)、[生成分数](produce.py)、[评价](evaluate.py)、[有界调度](controller.py)、[依赖封存](dependencies.json)。B独立只读审阅了方案、实现、评价、原core/geometry及预算：49个代码/输入哈希匹配，三脚本compile通过。修复fresh refit HF分数/阈值决定parity、指定GPU UUID、controller总时限、Subspace输出→preflight→memory plan封存链后，最终技术PASS；这是启动前审查，不是模型独立复现或结果审核。
 
