@@ -6,7 +6,7 @@
 
 A负责固定实现/整合；B `/root/experiment_review`只读独立审核。候选在kgliangserver CPU完成，0新encoder/训练；21444标量独立比较PASS、最大误差2.22e−16，未重算bootstrap/encoder。Subspace补同源shift test+50clean cal+2clean parity/类/seed，4248预计前向，4300/6h硬上限、单cell1h、不自动重试，giant/672与候选small/448预算不相等。现有授权覆盖此小试，A技术APPROVED，B源码/协议审查PASS；不涉及报告发布或dev/main合并。
 
-唯一入口：[固定双尺度](research/outputs/hifusion_dualscale_v1/README.md)。任务分支`research/cross-layer-evidence-audit`，基于076d26f6；本聊天维护当前worktree，B只读。候选kg运行根`~/runs/hifusion_dualscale_20261116`。首次补测PID1722329在prepare阶段发现原PCA两遍漏计，0forward停止、EXIT143保留。追加execution plan仅修预算常量；新隔离根`~/runs/hifusion_dualscale_subspace_20261116`，tmux `cv_dualscale_subspace_20261116`，日志`run.log`；GPU实时状态需检查。下一步：A确认模型开始推理并收集Subspace完整封存后评价，保留任何失败；不自动根据已看到的候选结果调权重。
+唯一入口：[固定双尺度](research/outputs/hifusion_dualscale_v1/README.md)。任务分支`research/cross-layer-evidence-audit`，基于076d26f6；本聊天维护当前worktree，B只读。候选kg运行根`~/runs/hifusion_dualscale_20261116`。首次补测PID1722329在prepare阶段发现原PCA两遍漏计，0forward停止、EXIT143保留。追加execution plan仅修预算常量；第二次在prepare发现原giant无用attention保留的显存开销，0forward停止/EXIT143。当前隔离根`~/runs/hifusion_dualscale_memory_20261116`，tmux `cv_dualscale_memory_20261116`，日志`run.log`；显存wrapper强制eager、关闭无用attention输出、禁mask/specular/viz、封存实际导入SHA，batch1前两张parity即时检查后才继续新query。B源码/补丁审核PASS；510张shift图和全部输入预检通过，controller1724859、capsules/seed17 CUDA模型进程1725319已启动（时刻快照），early parity待完成。下一步：A确认模型开始推理并收集Subspace完整封存后评价，保留任何失败；不自动根据已看到的候选结果调权重。
 
 ## 当前：HiFusion context-halo 小试（COMPLETE / NO_GO）
 

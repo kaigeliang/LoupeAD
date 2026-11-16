@@ -1,0 +1,31 @@
+{
+  "status": "APPROVED_MEMORY_CORRECTION",
+  "bindings": {
+    "protocol.json": "2f21acc5fdba1f4b9dba8de091716359a32fa6f505485d9339a8ef09da651ecd",
+    "subspace_extension.py": "3d919fc2dbce2a25e47b409e40d80c7d15174d95085964cfda2462d64c07ffc3",
+    "subspace_memory_execute.py": "21980262729ad4626759d34a8edb7a3587d125d64b8083ac86cc08ca52fb00b3"
+  },
+  "original_extractor_sha256": "dda412ea5553da5a992ffa33fec5a7f5cb0d975d891be17f64baa855143faa3a",
+  "patched_extractor_sha256": "dbfb890abfc9a66d5a7ab587e455cbf14e16804c9e81325258b57aae1c7152e6",
+  "pca_source_sha256": "e83e7b20eba67a691fa45da46ab49305f174ad05fec454414a684843b41396f6",
+  "change": "Force eager attention; do not retain unused attention outputs; saliency return is zero placeholder with mask/specular/viz prohibited. Hidden states/PCA/scoring/dtype/batch/RNG unchanged. First2 existing clean query scores must pass tolerance before any new query. Limited parity, not universal equivalence proof.",
+  "expected_forward_views": 4248,
+  "max_forward_views": 4300,
+  "max_wall_hours": 6,
+  "max_cell_wall_seconds": 3600,
+  "max_cell_views": 512,
+  "max_gpu_fraction": 0.48,
+  "automatic_retries": 0,
+  "run_directory": "~/runs/hifusion_dualscale_memory_20261116",
+  "stopped_attempt": {
+    "directory": "~/runs/hifusion_dualscale_subspace_20261116",
+    "pid": 1723912,
+    "exit_code": 143,
+    "new_encoder_forwards": 0,
+    "stage": "PNG preparation; no child/cell logs; old source/output preserved"
+  },
+  "prepared_png_reuse": "Only if decoded array exactly matches freshly transformed original RGB; each output hash sealed",
+  "evaluation": "same scientific inputs, formulas and comparisons as frozen protocol; original budget corrected separately; final receipt must bind this plan",
+  "batch_size": 1,
+  "review": "B independently reconstructed patched extractor SHA, verified bindings, import/mode guards and early parity; PASS"
+}
