@@ -26,6 +26,22 @@
 
 clean-normal校准后，候选clean FPR/Recall为5.56%/87.11%，shift为17.07%/88.56%；受控baseline分别8.93%/82.78%、11.81%/83.56%。候选位移FPR仍更高，不能将ROC优势写成部署误报改善。逐cell、配对得失TP与敏感性见[结果](results.json)。
 
+## Image AUROC 补充比较
+
+用户随后要求补看Image AUROC，复用同一批封存连续分数，不选阈值、0新前向。先每类计算AUROC、每seed对三类等权macro，再报三seed均值±样本标准差（百分数，std单位pp）；不能把三类结果与旧VisA12总体表混比。
+
+| 方法 | clean Image AUROC | shift Image AUROC |
+|---|---:|---:|
+| AnomalyDINO，同几何受控 | 96.37 ± 0.82 | 95.89 ± 1.09 |
+| SubspaceAD | 96.71 ± 0.35 | 全矩阵待完成 |
+| **固定双尺度** | **97.69 ± 0.73** | **96.82 ± 0.83** |
+| HiFusion（消融） | 97.80 ± 0.61 | 96.05 ± 0.74 |
+| ContextHaloWeighted（消融） | 97.35 ± 0.88 | 97.03 ± 0.95 |
+
+候选clean对baseline/Subspace为+1.32/+0.97pp，shift对baseline+0.93pp；这三项宏平均差在三个seed中方向相同，但不是独立样本显著性证明。并非所有类都胜：clean chewinggum低于Subspace约0.42pp，shift chewinggum低于baseline约0.11pp。相对HF，clean AUROC只低0.11pp、shift高0.76pp；全曲线AUROC接近并不意味着5% FPR处召回完全保住，更不代表固定clean阈值下误报受控。
+
+[补算脚本](auroc.py)、[完整逐类/seed结果](auroc_results.json)：A自检用平均秩公式与正负逐对比较（ties记0.5）核99个AUROC，最大误差0，46份输入哈希通过；没有新增B独立审核，不混用此前Recall独立审核范围。Subspace服务器状态本次检查已完成capsules/seed17，462前向、两图parity误差0，seed29进行中；仅一单元不进入shift总体表。
+
 ## 执行与证据
 
 [冻结协议](protocol.json)、[正常评分](score.py)、[评分封存](score_seal.json)、[评价](evaluate.py)。候选运行根为kgliangserver `~/runs/hifusion_dualscale_20261116`。首次补测准备阶段发现预算漏计PCA第二遍，在0模型前向时主动停止（EXIT143），原目录与源码保留；第二次准备又发现giant全部attention输出超过当前显存预算，仍在0forward主动停止并保留EXIT143。当前补测隔离根为`~/runs/hifusion_dualscale_memory_20261116`，tmux `cv_dualscale_memory_20261116`，日志`run.log`。SSH直连曾因MaxStartups拒绝，恢复持久连接；未迁移计算至TAI。
