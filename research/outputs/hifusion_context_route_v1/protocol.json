@@ -1,0 +1,120 @@
+{
+  "id": "hifusion-context-source-route-v1",
+  "authorization": "2026-11-16 user: \u5728kgliangserver\u4e0a\u8bd5\u4e00\u4e0b\u8fd9\u4e2a\u7ed3\u6784\u65b9\u6848\uff0c\u5bf9\u6bd4baseline\u548cSubspaceAD\uff0cclean\u548c\u4f4d\u79fbImage AUROC\u4e0e\u76f8\u540cFPR\u53ec\u56de",
+  "classes": [
+    "capsules",
+    "chewinggum",
+    "candle"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "conditions": [
+    "clean",
+    "shift_12_m8"
+  ],
+  "K": 4,
+  "candidate": "ContextRouteHi",
+  "source_route": "query each corner halo5/7 at448 -> token-L2 then mean then descriptor-L2; compare cosine to each source reference prototype pooled over4halo crops x8rot xalltokens; choose top1 source, exact tie manifest order; detail4/7 remains448 and freely matches all4detail crops x8rot tokens of selected source. No spatial correspondence and no global-context score fusion.",
+  "control": "DetailRouteHi: identical source bottleneck using detail descriptor/prototype; same detail bank, no extra forwards",
+  "backbone": "one frozen DINOv2 ViT-S/14, same small checkpoint",
+  "maps": "same whole branch, foreground mask, overlap average and Gaussian sigma4 as original; original0.5W/IQR_W+0.5H/IQR_H map fusion retained; context only selects source, not a new image-score mixture",
+  "readout": "each arm independently fits W/H top1% IQR, fused top1%/max median+IQR on same50fit normals; image score max(z(top),z(max)); threshold rank49of50clean cal strict>",
+  "primary_comparators": [
+    "AnomalyDINO_controlled",
+    "SubspaceAD"
+  ],
+  "ablations": [
+    "HiFusion",
+    "DetailRouteHi"
+  ],
+  "baseline_definition": "AnomalyDINO native patch all-position top1% mean, same-reference square448 controlled geometry, NOT official aspect-preserving preprocessing",
+  "subspace_source": "reuse already running ~/runs/hifusion_dualscale_memory_20261116, giant672/30rot/PCA99%; same reference IDs and queries, unequal model/compute budget",
+  "metrics": [
+    "Image AUROC macro per class then seed mean/sample std",
+    "Recall at nominal5% percell FP cap floor(.05*n_normal); actualFPR reported",
+    "1/2/10% FPR sensitivity",
+    "clean-normal calibrated FPR/recall",
+    "paired gained/lost TP versus each comparator",
+    "source selection frequencies/margins; normal versus anomaly raw-distance lift"
+  ],
+  "threshold_note": "Test-normal chosen equalFPR points are ROC diagnostics only, not deployment guarantees",
+  "scope": "historically exposed3class development; no independent confirmation, no test-driven tuning",
+  "budgets": {
+    "encoder_views": 14472,
+    "reference_views": 2592,
+    "query_views": 11880,
+    "unique_query_records": 1320,
+    "training_updates": 0,
+    "query_views_each": 9,
+    "producer_wall_seconds": 14400,
+    "controller_total_wall_seconds": 21600,
+    "gpu_allocated_bytes_cap": 8589934592,
+    "disk_bytes_cap": 17179869184,
+    "retry": 0
+  },
+  "sanity": [
+    "restricted token1NN >= fullbank up to2e-6",
+    "all-row old-param HF/native parity",
+    "all-row refit HF score/threshold-decision parity",
+    "GT loaded only after candidate score seal"
+  ],
+  "hypothesis_limit": "Hard source restriction cannot reduce raw distance. Any FP/recall improvement must follow relative separation and normal-only calibration; local query versus globally pooled reference prototype is a heuristic, not physical context correspondence.",
+  "stopping": "resource/sanity failure stops own task, no retries/retuning; do not touch existing Subspace job",
+  "code_hashes": {
+    "produce.py": "c9076cd341754eac2dd6dd149efa09401aa326ea5c192240a49cc0d3e4ed3931",
+    "controller.py": "906d60342865b266cca6f7d67f74a375bfb5b289c2af3a9581b47cf23b6d0784",
+    "evaluate.py": "7f8fd93458c1ff09197e5e0f36008adfbb97b5cc7fbce089a1b4f31039d81e0b",
+    "collect_dependencies.py": "0c88a409c3bf03b083d01c55b5123f9f2f3a833a52de68db36594ae175be5674"
+  },
+  "input_hashes": {
+    "inputs/labels.json": "234a54e3796511011999ff47a01347b0878acf23c7c3aca34efd90140294a75a",
+    "inputs/manifest.json": "44052e584d86d32adafb3e69e1397d955f76eb05f6ae005623bf53696e414529",
+    "inputs/candle/halo_scores.json": "3402fac963e177ba7100786e9c7d57f986d9a3192270e7bba2eb16ede10772f8",
+    "inputs/candle/baseline_29_scores.json": "5b0315e732db3a40aaf13d92140f95042ec0250baad8ae7005e636c3efb70d97",
+    "inputs/candle/baseline_17_parameters.json": "7c88d793862766fb79300eab3b04ea0e144450a507d2f7d5c37a19ab33f0640d",
+    "inputs/candle/baseline_17_scores.json": "c320ad488e93350d222dcace1b5ff51e5c644211e0333d228dd34a71740fe91f",
+    "inputs/candle/subspace_43_clean.csv": "2b3db9e4b0235b1a814e7911d0d1814e10032ddb924a12ff69b5aa6f8c186c7a",
+    "inputs/candle/baseline_43_scores.json": "109776a437e53c9ad1462d17d8150ede93387d7ff8e0133f036772ba51bccc41",
+    "inputs/candle/halo_index.json": "999519d2f1087dce7710cbe408d035d52cef5aa6676f0a4488e335b87c5a6153",
+    "inputs/candle/baseline_43_native_top.npy": "ac9696adc432c7afb837ca5ef032661afd5d07bc8dcd84accfdc4d69d4094125",
+    "inputs/candle/baseline_29_native_top.npy": "ff277c29f006ad485b3d733c9c40fe84b7bd734a4a32338faa9fe15159803fc0",
+    "inputs/candle/subspace_29_clean.csv": "02158301647680f1d404b4d27655b49b0e4212be896aa880360e42de81b66f9d",
+    "inputs/candle/baseline_29_parameters.json": "1ec8a1c8e205bc3b2f96de1a06ddc8725de1baf9f2494f469e92c9d2852012a7",
+    "inputs/candle/subspace_17_clean.csv": "9b3e466bd41daa65cd57f77bf1a1d11de28af64c2e3e134811770a40b107af2f",
+    "inputs/candle/baseline_17_native_top.npy": "a9a1e4eda437830a1a226eadba24d3aeaa816f22af5168a84741c943053892bc",
+    "inputs/candle/baseline_43_parameters.json": "960634754a8482c12a51a61586cedd9e54a1efe29213da09d546701662feb339",
+    "inputs/capsules/halo_scores.json": "f1c8a60c51ddc8411e05a0962c1e6cb811b0c5ed5eb400cd13e375d94d4b01e8",
+    "inputs/capsules/baseline_29_scores.json": "fb407716da6c2fed7c357016758dca6f9c4cfb40b3262b7d70256f58eeb0e6bf",
+    "inputs/capsules/baseline_17_parameters.json": "e061dff1e0155691791cf2c44aef25d732c8bb19a992c9cccadd0e07056468aa",
+    "inputs/capsules/baseline_17_scores.json": "1ff4182bafe8d047abff4bf0b57f3776916b8ea6d389ac2d6511e192c0af5e79",
+    "inputs/capsules/subspace_43_clean.csv": "786f4cfb4219065a18c074ed438a35908c7fa24ad4ffc10b3efbd9b502c2c78d",
+    "inputs/capsules/baseline_43_scores.json": "9f648365c2122b3a399d4eb8a535614743dc29381e76bcd513f7b3eff698e60c",
+    "inputs/capsules/halo_index.json": "5cf4a2aafc4fa18bab8b56b21cd715feb86d258e97cb34c7e56505f00065f951",
+    "inputs/capsules/baseline_43_native_top.npy": "57ad2147119c847026a3e9cfe740471d80f871dc33cee065b0b681c2d904a43f",
+    "inputs/capsules/baseline_29_native_top.npy": "e5073a3989a9eed273129789c5f6629bd631e7b8b66d28b7800a9c7744fcd4fd",
+    "inputs/capsules/subspace_29_clean.csv": "9336f32f6ba658df921f46a2fd25117c02350c4756993a8b327618e873b9c774",
+    "inputs/capsules/baseline_29_parameters.json": "735f6cc9e3583c2f0dd0bb8315b651e48316573c427d6c18d5e4e70b6175bb05",
+    "inputs/capsules/subspace_17_clean.csv": "781f4498a9a729d3565cf9e9d8ae68a57e1bddb765e20ffae871f65df8285eb4",
+    "inputs/capsules/baseline_17_native_top.npy": "1ce6e77adf03122683fc186f8c485b2d1f11952a84226fca80817a30c7e83dcf",
+    "inputs/capsules/baseline_43_parameters.json": "0c71f8c37fb05e9af2aa8d0f64e446ebc79eccc774cddc2d16a18aeeedc79cfd",
+    "inputs/chewinggum/halo_scores.json": "c53ce556396152a81b3252e4bb5be518bf36cefa52bd458eea901115bb1b96ae",
+    "inputs/chewinggum/baseline_29_scores.json": "b35741e55fa02e4091b71772045892a9b6573aa8bda0bebdf314a4663e35d185",
+    "inputs/chewinggum/baseline_17_parameters.json": "ac4b78651468c8cbce2ab5d32ea95e48b8e04ec828ebc5d00d9d7e9c0fcb66b1",
+    "inputs/chewinggum/baseline_17_scores.json": "1c39b18216f8dea966959b24cbeff343decf18e2b495d50cfda384e8d46dce87",
+    "inputs/chewinggum/subspace_43_clean.csv": "8e83354c98eed5145710e5da95abf47ee9f8f5b681f61db3e0b4df1d15aa694c",
+    "inputs/chewinggum/baseline_43_scores.json": "1b26596dece013c63cd0c14931375b2dc62b6352031d0e3f0544e7cd15441a92",
+    "inputs/chewinggum/halo_index.json": "0240c721606370fb60fd53057983e3691ae763ff36a5f847145a24b424841a4f",
+    "inputs/chewinggum/baseline_43_native_top.npy": "4875438cd4a6d80e5ebcdd932fb67a78849e5ed1aef9b7e915e8832cef2a03dd",
+    "inputs/chewinggum/baseline_29_native_top.npy": "28d6fc8d8760a6c3486ee6c55181f37a0c444c3f2922557f1359b061cad8df16",
+    "inputs/chewinggum/subspace_29_clean.csv": "33484f7ffdf40ecc3f3860effc1819633777b83bca0e8d1fd992719e95c90148",
+    "inputs/chewinggum/baseline_29_parameters.json": "7bcbb09b26d8023c4d7ac0de3ecc60ef46365afb687c060d7aaa17d36f05f5bf",
+    "inputs/chewinggum/subspace_17_clean.csv": "689b7197cad53fa07f470c392c833447758d87f4a6d06d53fdd004c4baff3c17",
+    "inputs/chewinggum/baseline_17_native_top.npy": "d2f84c65760b9720ef675afa3e480496ce7b168c43022732643ed9e2899222e3",
+    "inputs/chewinggum/baseline_43_parameters.json": "08eb8eb20051b18bbbe0faf75c67b1f5e2c0063663a897e05d05ca2bab06e103",
+    "dependencies.json": "0c9cb54b9700f8da9d270fb8e50c42046b6dba9bfb5d38cdef1368a6d6cf8f81"
+  },
+  "subspace_memory_plan_sha256": "e518b35cb667ea09185f7533791b50958355ce497d6a22f405d4e2a86f98a46d"
+}

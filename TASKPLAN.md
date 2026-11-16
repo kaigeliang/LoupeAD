@@ -1,5 +1,13 @@
 # 当前状态与待办
 
+## 当前：HiFusion 上下文参考选择结构小试（RUNNING / 结果未出）
+
+用户2026-11-16明确授权在kgliangserver试结构候选，与baseline/SubspaceAD比较clean/shift的Image AUROC及同FPR召回。固定ContextRouteHi：每个细节crop以5/7大视野descriptor选K4中的1张reference，再在该source的原4/7高分辨率细节bank自由1NN，接原HF地图融合/读出；没有新图像分数混合。DetailRouteHi为相同source瓶颈的细节descriptor控制，原HF全bank逐图parity；controlled baseline仍为same-ref square448 native patch读出，非official aspect预处理。三类×三seed，全部历史开发数据，50fit+50clean cal，参数不扫、不扩类。
+
+A实现/整合、B只读独立审核；49code/input hashes及三脚本compile通过，技术APPROVED，用户授权已覆盖。baseline/Subspace是主要比较，HF检查原能力；AUROC、nominal5%上限Recall、calibrated FPR/Recall、逐类/paired TP与路由诊断齐报。14472精确前向/0训练，GPU8GiB、producer4h、含排队/评价/等待对照总6h、磁盘16GiB、无自动重试。旧Subspace继续且完整9cell封存后复用，不重复跑。
+
+唯一入口：[结构小试](research/outputs/hifusion_context_route_v1/README.md)。任务分支`research/cross-layer-evidence-audit`，base6e7b736f，当前worktree由A维护，B不写共享文件。kg根`~/runs/hifusion_context_route_20261116`，tmux `cv_context_route_20261116`，运行状态`controller_status.json`与`produce.log`；已实际GPU推理，controller1734062/producer1734065，capsules41/420记录、累计1233前向，原参数HF/native parity与subset检查通过（快照），完整refit parity/指标待完成。下一步A待封存后审核结果；失败保留证据，不按test修改候选。未改报告、未合并dev/main。
+
 ## 当前：固定双尺度召回折中（候选COMPLETE / Subspace补测RUNNING）
 
 用户2026-11-16明确授权“保住clean召回、保留位移提升，在kgliangserver试一个方案；主对照baseline和SubspaceAD”。单一固定0.5×50fit标准化HiFusion分数+0.5×标准化HaloWeighted分数，另50clean normal校准，不扫参/扩类。主对照为same-ref square448原生patch读出的AnomalyDINO_controlled（非官方aspect预处理）与SubspaceAD；AD_P/HF/Halo仅消融。历史三类×三seed开发数据，非确认。5%上限实际macroFPR4.67%时，clean候选88.78%对受控baseline83.44%、Subspace81.78%，shift84.56%对受控baseline83.56%，Subspace shift待补；相对HF clean−1.89pp、Halo shift−2.33pp，未完全保住。clean-normal校准候选shift FPR17.07%高于受控baseline11.81%，不能称部署误报已改善。
