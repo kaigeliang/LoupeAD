@@ -1,6 +1,6 @@
 # HiFusion context-halo 有限开发实验
 
-状态：RUNNING_ON_KGLIANGSERVER。按用户纠正，TAI原GPU进程已停止；capsules完整420条独立封存，chewinggum未完成输出隔离保留。kgliangserver GPU0（UUID GPU-33996de9-eec4-e94b-5ce9-97e14150f401）继续chewinggum/candle推理，跨机器新halo网格parity与shift keep检查PASS；TAI只承担后续CPU校准与评价。尚无候选效果结论。用户于本聊天明确要求“你启动实验试一下吧”。
+状态：COMPLETE / NO_GO。三类×三seed×clean/shift推理、CPU评价和独立标量审计已完成。两候选降低位移FPR，但损失召回与定位，不替代原HiFusion，不自动扩类或调参。用户于本聊天明确要求“你启动实验试一下吧”。
 
 单一假设：扩大裁块上下文可能改善正常与异常排序；重叠区加权的额外价值单独对照。原 4/7 宽高改为 5/7、仍为四角 448 输入，相同结构的线性采样密度为原来的 0.8。ContextHaloUniform 均匀拼接；ContextHaloWeighted 使用距 crop 边缘 0/1/2 token 对应 0.25/0.625/1 的权重归一化拼接，再用原 foreground 与 sigma4。单crop覆盖处权重会抵消，不能声称直接清除反射补边或识别物理有效像素。Whole 保留相同 0.5 标准化系数。
 
@@ -23,3 +23,21 @@ A实现，B只读复核设计与代码；算术复核不等于独立模型复现
 原方法协议与代码不改；`migration_protocol.json`约束执行位置和输入/新脚本，`migration_finalize_plan.json`冻结CPU封存与审计脚本。GPU完成后 `migration_controller.py` 自动回传小网格，TAI CPU执行 `migration_calibrate.py`、原 `evaluate_run.py`、`migration_audit.py`。本机controller状态与日志不进入Git；`COMPLETED_REVIEW_REQUIRED`之后仍需解读结果。
 
 计算量：capsules保留2714前向＋kg剩余5698＝8412个有效视图；kg另含397迁移parity。TAI最后日志3692只是已执行下界，包含废弃chewinggum；本轮实际计算至少9787视图，精确总数未知。不能把8412称作本轮总计算量。原12000上限以内保留余量，不以中断为由重开无限预算。封存中实际总数为null、有效视图单列，审计按分账核对。
+
+## 实验结果与结论
+
+范围为capsules、chewinggum、candle三类×三参考seed的等权宏平均。与同范围原HiFusion比较；不能将这里的30.11%位移FPR与此前六类18.06%混用。全部为历史development。
+
+| 方法 | clean FPR | clean Recall | shift FPR | shift Recall |
+|---|---:|---:|---:|---:|
+| Whole 同读出 | 5.85% | 81.11% | 6.89% | 82.22% |
+| 原HiFusion | 5.74% | 87.78% | 30.11% | 89.56% |
+| LoFusion | 6.15% | 87.67% | 24.89% | 89.11% |
+| 扩大上下文＋均匀融合 | 5.48% | 85.89% | 8.74% | 85.22% |
+| 扩大上下文＋重叠加权 | 5.81% | 85.67% | 8.00% | 85.11% |
+
+均匀/加权位移FPR下降21.37/22.11个百分点，但Recall下降4.33/4.44个百分点；clean Recall下降1.89/2.11个百分点。加权在clean的macro FPR还略升。位移时均匀移除109、新增7次FP，救回8、丢失47次TP；加权移除112、新增5次FP，救回8、丢失48次TP。这些是图像×seed判断，非独立图像数。
+
+反例：capsules clean FPR从0.56%升至两臂2.78%；candle clean Recall从83.33%降至77.33%/77.00%，shift从82%降至75.67%/75%。独立与image-gated PixelAP/AUPRO5的macro均有退化，不能声称定位保护。Weighted相对Uniform进一步降位移FPR约0.74pp，同时Recall低约0.11pp，未建立无代价加权收益。两臂有明确联合门失败，研究判定NO_GO，而非仅由数值不确定造成未通过。
+
+机器结果：[results.json](results.json)；分数封存：[score_seal.json](score_seal.json)；kg GPU封存：[gpu_seal.json](gpu_seal.json)；独立标量审计：[independent_scalar_audit.json](independent_scalar_audit.json)。审计PASS：90张混淆表、90组配对转移、90组独立AUC/AP，1534标量比较，最大误差8.88e−16；像素仅汇总算术复核，没有独立模型重跑。后续不自动启动其他候选。

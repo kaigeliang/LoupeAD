@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前：HiFusion context-halo 小试（kgliangserver RUNNING）
+## 当前：HiFusion context-halo 小试（COMPLETE / NO_GO）
 
-用户本聊天授权“你启动实验试一下吧”。A实现、B只读复核；base ecbbc5128cea538be19a0988be000f457dd06e5b；研究分支 research/cross-layer-evidence-audit。范围：capsules/chewinggum/candle、seed17/29/43、clean/shift、K4+50fit+50threshold；单一5/7扩大上下文，uniform与overlap-weighted对照，原Whole/Hi/Lo缓存只读。预算单GPU90分钟、12000forward、8GiB显存/输出、0训练；失败不扩类/扫参数。人工门槛 COVERED_BY_EXISTING_AUTHORIZATION，A技术决定 APPROVED；B设计/实现只读复核通过，CPU预检通过，按用户纠正转kgliangserver GPU0，TAI GPU停止且capsules封存复用，跨机器397视图parity通过；8412为有效视图、实际总计算至少9787且精确数未知，后续TAI仅CPU；原数据均已暴露，无confirmation。方案与复现唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。
+用户授权启动后，按用户纠正把剩余GPU推理迁至kgliangserver，TAI GPU停止，保留capsules并在TAI CPU评价。三类×三seed：clean Hi/U/W FPR 5.74/5.48/5.81%、Recall 87.78/85.89/85.67%；shift FPR 30.11/8.74/8.00%、Recall 89.56/85.22/85.11%。两臂明显降位移误报但损失召回和独立/门控定位；capsules clean误报上升，candle召回损失较大。联合门失败，不替代、不自动扩类/扫参。独立标量审计PASS，90混淆/配对/AUC/AP，非模型或像素独立重跑。保留8412有效视图，实际总计算至少9787且精确值未知，0训练。唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。
 
 ## 当前：HiFusion 正常位置上界修正（VisA12 clean + 原六类扰动完成，自检通过）
 

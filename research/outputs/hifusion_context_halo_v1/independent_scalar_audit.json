@@ -1,0 +1,192 @@
+{
+  "status": "PASS",
+  "audit_kind": "independent_scalar_and_identity_audit",
+  "claim_boundary": "No encoder, feature matching, map construction, mask decoding, pixel ranking or histogram recomputation. Pixel summary arithmetic only; not independent model reproduction or human review.",
+  "self_tests": {
+    "auc_pairwise": true,
+    "ap_ties": true,
+    "strict_threshold": true,
+    "transitions": true
+  },
+  "checks": {
+    "scalar_comparisons": 1534,
+    "file_hashes": 288,
+    "confusion_tables": 90,
+    "paired_transition_tables": 90,
+    "pairwise_auc": 90,
+    "threshold_group_ap": 90,
+    "pixel_summary_arithmetic_only": 40
+  },
+  "max_scalar_absolute_error": 8.881784197001252e-16,
+  "classes": [
+    "capsules",
+    "chewinggum",
+    "candle"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "conditions": [
+    "clean",
+    "shift_12_m8"
+  ],
+  "cells": 18,
+  "unique_test_images": 510,
+  "thresholds_checked": 45,
+  "effective_forward_images": 8412,
+  "actual_forward_images_exact": null,
+  "actual_forward_images_lower_bound": 9787,
+  "summary": {
+    "clean": {
+      "Whole": {
+        "image": {
+          "auroc": 0.9660444444444445,
+          "ap": 0.9752764076813075,
+          "fpr": 0.058518518518518525,
+          "recall": 0.8111111111111111
+        },
+        "transitions": {
+          "new_fp": 11,
+          "removed_fp": 16,
+          "gained_tp": 18,
+          "lost_tp": 78
+        }
+      },
+      "HiFusion": {
+        "image": {
+          "auroc": 0.9779592592592592,
+          "ap": 0.9822928736053116,
+          "fpr": 0.0574074074074074,
+          "recall": 0.8777777777777778
+        },
+        "transitions": {
+          "new_fp": 0,
+          "removed_fp": 0,
+          "gained_tp": 0,
+          "lost_tp": 0
+        }
+      },
+      "LoFusion": {
+        "image": {
+          "auroc": 0.9779111111111111,
+          "ap": 0.9820992239520131,
+          "fpr": 0.061481481481481484,
+          "recall": 0.8766666666666666
+        },
+        "transitions": {
+          "new_fp": 8,
+          "removed_fp": 7,
+          "gained_tp": 15,
+          "lost_tp": 16
+        }
+      },
+      "ContextHaloUniform": {
+        "image": {
+          "auroc": 0.9739407407407408,
+          "ap": 0.9790356606238395,
+          "fpr": 0.054814814814814816,
+          "recall": 0.8588888888888888
+        },
+        "transitions": {
+          "new_fp": 7,
+          "removed_fp": 11,
+          "gained_tp": 14,
+          "lost_tp": 31
+        }
+      },
+      "ContextHaloWeighted": {
+        "image": {
+          "auroc": 0.973525925925926,
+          "ap": 0.9786548513887028,
+          "fpr": 0.05814814814814814,
+          "recall": 0.8566666666666667
+        },
+        "transitions": {
+          "new_fp": 8,
+          "removed_fp": 9,
+          "gained_tp": 12,
+          "lost_tp": 31
+        }
+      }
+    },
+    "shift_12_m8": {
+      "Whole": {
+        "image": {
+          "auroc": 0.9633296296296296,
+          "ap": 0.9732997077596965,
+          "fpr": 0.06888888888888889,
+          "recall": 0.8222222222222222
+        },
+        "transitions": {
+          "new_fp": 9,
+          "removed_fp": 121,
+          "gained_tp": 18,
+          "lost_tp": 84
+        }
+      },
+      "HiFusion": {
+        "image": {
+          "auroc": 0.9605296296296297,
+          "ap": 0.9716828714143566,
+          "fpr": 0.3011111111111111,
+          "recall": 0.8955555555555557
+        },
+        "transitions": {
+          "new_fp": 0,
+          "removed_fp": 0,
+          "gained_tp": 0,
+          "lost_tp": 0
+        }
+      },
+      "LoFusion": {
+        "image": {
+          "auroc": 0.9701222222222222,
+          "ap": 0.9775097535417875,
+          "fpr": 0.2488888888888889,
+          "recall": 0.8911111111111111
+        },
+        "transitions": {
+          "new_fp": 25,
+          "removed_fp": 53,
+          "gained_tp": 14,
+          "lost_tp": 18
+        }
+      },
+      "ContextHaloUniform": {
+        "image": {
+          "auroc": 0.9698888888888888,
+          "ap": 0.9762600932556084,
+          "fpr": 0.0874074074074074,
+          "recall": 0.8522222222222222
+        },
+        "transitions": {
+          "new_fp": 7,
+          "removed_fp": 109,
+          "gained_tp": 8,
+          "lost_tp": 47
+        }
+      },
+      "ContextHaloWeighted": {
+        "image": {
+          "auroc": 0.9702666666666667,
+          "ap": 0.9763977290735948,
+          "fpr": 0.08,
+          "recall": 0.8511111111111112
+        },
+        "transitions": {
+          "new_fp": 5,
+          "removed_fp": 112,
+          "gained_tp": 8,
+          "lost_tp": 48
+        }
+      }
+    }
+  },
+  "protocol_sha256": "5fd18b2760d98b4d893ac9708ab41bbb80944d10de5b853f0174949a606fac18",
+  "score_seal_sha256": "654656c1f6d75012e692525135cdec28cc54bcebe8f948577b36103a6ddc1709",
+  "results_sha256": "ec0b2b4a2c902b1d1b38381eb1a38fac6cf5f7de8ebe24d3021ae01738904968",
+  "audit_script_sha256": "dded027acdd842f8f001e4f0059e2dd9b7024d338eb035e776b534d830429885",
+  "elapsed_seconds": 0.8115708362311125
+}
