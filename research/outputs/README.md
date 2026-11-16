@@ -1,6 +1,6 @@
 # 实验结果索引
 
-- [HiFusion context-halo 小试](hifusion_context_halo_v1/README.md)：三类×三seed完成，独立标量审计PASS；位移FPR 30.11→8.74/8.00%，Recall89.56→85.22/85.11%，clean召回与定位退化，NO_GO。
+- [HiFusion context-halo 小试](hifusion_context_halo_v1/README.md)：三类×三seed完成，独立标量审计PASS；位移FPR 30.11→8.74/8.00%，Recall89.56→85.22/85.11%，clean召回与定位退化，原联合门NO_GO；追加等FPR诊断显示位移有条件召回收益，尚非普遍或部署改善。
 - [HiFusion 正常位置上界修正：VisA12 对照](hifusion_normal_prior_v1/README.md)：clean误报下降但召回和像素 AP 下降，原六类位移误报几乎未改善。
 
 - [HiFusion × SubspaceAD 互补及融合探索](hifusion_subspace_complement_v1/README.md)：有独有检出和误报，固定融合在交叉拆分中未稳定同时改善误报与召回。

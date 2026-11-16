@@ -1,0 +1,35 @@
+{
+  "kind": "posthoc_equal_fpr_diagnostic",
+  "primary_nominal_fpr": 0.05,
+  "sensitivity_nominal_fpr": [
+    0.01,
+    0.02,
+    0.1
+  ],
+  "classes": [
+    "capsules",
+    "chewinggum",
+    "candle"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "conditions": [
+    "clean",
+    "shift_12_m8"
+  ],
+  "arms": [
+    "Whole",
+    "HiFusion",
+    "LoFusion",
+    "ContextHaloUniform",
+    "ContextHaloWeighted"
+  ],
+  "threshold": "strict score>threshold; threshold is (floor(alpha*n_normal)+1)th highest TEST-normal score; retain ties together; report actual FPR and integer counts; no interpolation for primary",
+  "bootstrap": "2000 paired stratified image-resamples within class; same source-image draws shared across seeds and conditions; classes fixed; reference banks not re-trained; percentile95 CI for primary recall delta vs HiFusion",
+  "scope": "historical exposed test labels used to choose operating points, diagnostic only, no deployable threshold or independent confirmation",
+  "new_model_forwards": 0,
+  "training_updates": 0
+}

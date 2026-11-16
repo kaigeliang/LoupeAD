@@ -2,7 +2,7 @@
 
 ## 当前：HiFusion context-halo 小试（COMPLETE / NO_GO）
 
-用户授权启动后，按用户纠正把剩余GPU推理迁至kgliangserver，TAI GPU停止，保留capsules并在TAI CPU评价。三类×三seed：clean Hi/U/W FPR 5.74/5.48/5.81%、Recall 87.78/85.89/85.67%；shift FPR 30.11/8.74/8.00%、Recall 89.56/85.22/85.11%。两臂明显降位移误报但损失召回和独立/门控定位；capsules clean误报上升，candle召回损失较大。联合门失败，不替代、不自动扩类/扫参。独立标量审计PASS，90混淆/配对/AUC/AP，非模型或像素独立重跑。保留8412有效视图，实际总计算至少9787且精确值未知，0训练。唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。
+用户授权启动后，按用户纠正把剩余GPU推理迁至kgliangserver，TAI GPU停止，保留capsules并在TAI CPU评价。三类×三seed：clean Hi/U/W FPR 5.74/5.48/5.81%、Recall 87.78/85.89/85.67%；shift FPR 30.11/8.74/8.00%、Recall 89.56/85.22/85.11%。两臂明显降位移误报但损失召回和独立/门控定位；capsules clean误报上升，candle召回损失较大。联合门失败，不替代、不自动扩类/扫参。独立标量审计PASS，90混淆/配对/AUC/AP，非模型或像素独立重跑。保留8412有效视图，实际总计算至少9787且精确值未知，0训练。唯一入口：[context-halo](research/outputs/hifusion_context_halo_v1/README.md)。 用户随后授权等FPR诊断：实际macro4.67%下clean Hi/U/W Recall90.67/88.11/87.56%，shift78.22/85.89/86.89%；位移加权+8.67pp主要来自capsules，但paired image bootstrap95%区间[-2.33,+10.44]pp跨0，clean退化，低FPR无一致增益；测试正常选阈值，仅诊断。0新前向/训练，原联合门NO_GO保持。
 
 ## 当前：HiFusion 正常位置上界修正（VisA12 clean + 原六类扰动完成，自检通过）
 

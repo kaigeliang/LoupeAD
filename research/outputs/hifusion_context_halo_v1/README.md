@@ -41,3 +41,27 @@ A实现，B只读复核设计与代码；算术复核不等于独立模型复现
 反例：capsules clean FPR从0.56%升至两臂2.78%；candle clean Recall从83.33%降至77.33%/77.00%，shift从82%降至75.67%/75%。独立与image-gated PixelAP/AUPRO5的macro均有退化，不能声称定位保护。Weighted相对Uniform进一步降位移FPR约0.74pp，同时Recall低约0.11pp，未建立无代价加权收益。两臂有明确联合门失败，研究判定NO_GO，而非仅由数值不确定造成未通过。
 
 机器结果：[results.json](results.json)；分数封存：[score_seal.json](score_seal.json)；kg GPU封存：[gpu_seal.json](gpu_seal.json)；独立标量审计：[independent_scalar_audit.json](independent_scalar_audit.json)。审计PASS：90张混淆表、90组配对转移、90组独立AUC/AP，1534标量比较，最大误差8.88e−16；像素仅汇总算术复核，没有独立模型重跑。后续不自动启动其他候选。
+
+## 等 FPR 召回诊断（用户追加授权，纯CPU）
+
+复用同一封存逐图分数。预先指定名义5%为主比较，1%/2%/10%为敏感性；每类每seed使用测试正常图第(floor(alpha*N)+1)高分作阈值、严格大于。阈值依赖测试正常标签，仅ROC工作点诊断，不能当部署阈值或独立确认。没有新增模型前向/训练，没有修改原normal-only结果与原联合门判定。
+
+主比较实际FPR：capsules3/60=5%、chewinggum2/50=4%、candle5/100=5%；三类宏平均4.67%。每个class×seed×condition的FP在五种方法之间完全相同，无边界正常分数并列。原图510张、seed重复。
+
+| 方法 | clean召回（FPR宏平均4.67%） | shift召回（同FPR） |
+|---|---:|---:|
+| Whole同读出 | 87.78% | 84.78% |
+| 原HiFusion | 90.67% | 78.22% |
+| LoFusion | 89.56% | 85.11% |
+| 扩大上下文＋均匀 | 88.11% | 85.89% |
+| 扩大上下文＋加权 | 87.56% | 86.89% |
+
+相同FP预算下，加权shift相对HiFusion净多78次TP判断（救回86、丢失8），召回+8.67pp；clean净少28次（救回5、丢失33），召回−3.11pp。这不是仅靠抬高阈值降低误报，存在本批位移工作点的排序收益；但不能宣称普遍优势。
+
+位移收益主要来自capsules：Hi/U/W召回67.67/90.67/92.33%；chewinggum94.33/95.00/95.33%；candle72.67/72.00/73.00%。三seed宏增益均正，但seed复用同图。按原图normal/anomaly分层、各seed/condition共享抽样的2000次paired bootstrap，Weighted−HiFusion位移召回差95% percentile区间[-2.33,+10.44]pp，跨0；条件性结果，不是跨新类别或新参考库泛化区间。
+
+敏感性：实际FPR0.33%时shift加权比Hi低0.11pp，1.89%时高0.56pp，10%时高3.67pp；不存在全区间ROC支配。主4.67%时加权相对LoFusion仅+1.78pp；10%时LoFusion93.00%高于加权92.00%。
+
+结论：保留为**位移场景的候选收益**，原normal-only联合门NO_GO保持。不能仅据此判定已经得到更好的部署方法。工作点/复采样规则见[equal_fpr_plan.json](equal_fpr_plan.json)，复算入口[equal_fpr.py](equal_fpr.py)，结果[equal_fpr_results.json](equal_fpr_results.json)。
+
+[等FPR独立标量审计](equal_fpr_audit.json) PASS：72cell×5arm共360阈值/工作点，4560标量比较；逐cell五臂FP完全相同，最大误差2.22e−16。bootstrap区间保持条件性解释，非独立测试确认。

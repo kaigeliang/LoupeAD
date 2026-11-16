@@ -1,0 +1,241 @@
+{
+  "status": "PASS",
+  "audit_type": "independent_scalar_equal_fpr",
+  "checked_cell_arm_thresholds": 360,
+  "cells": 72,
+  "scalar_checks": 4560,
+  "hashes_checked": 28,
+  "maximum_absolute_error": 2.220446049250313e-16,
+  "actual_fp_equal_across_all_arms_in_every_cell": true,
+  "primary_class_means": {
+    "capsules": {
+      "clean": {
+        "Whole": {
+          "recall": 0.9266666666666667,
+          "fpr": 0.05000000000000001
+        },
+        "HiFusion": {
+          "recall": 0.9866666666666667,
+          "fpr": 0.05000000000000001
+        },
+        "LoFusion": {
+          "recall": 0.9766666666666666,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloUniform": {
+          "recall": 0.9633333333333333,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloWeighted": {
+          "recall": 0.9666666666666667,
+          "fpr": 0.05000000000000001
+        }
+      },
+      "shift_12_m8": {
+        "Whole": {
+          "recall": 0.8633333333333333,
+          "fpr": 0.05000000000000001
+        },
+        "HiFusion": {
+          "recall": 0.6766666666666667,
+          "fpr": 0.05000000000000001
+        },
+        "LoFusion": {
+          "recall": 0.8633333333333333,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloUniform": {
+          "recall": 0.9066666666666666,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloWeighted": {
+          "recall": 0.9233333333333333,
+          "fpr": 0.05000000000000001
+        }
+      }
+    },
+    "chewinggum": {
+      "clean": {
+        "Whole": {
+          "recall": 0.9433333333333334,
+          "fpr": 0.04
+        },
+        "HiFusion": {
+          "recall": 0.9566666666666667,
+          "fpr": 0.04
+        },
+        "LoFusion": {
+          "recall": 0.9566666666666667,
+          "fpr": 0.04
+        },
+        "ContextHaloUniform": {
+          "recall": 0.9499999999999998,
+          "fpr": 0.04
+        },
+        "ContextHaloWeighted": {
+          "recall": 0.9466666666666667,
+          "fpr": 0.04
+        }
+      },
+      "shift_12_m8": {
+        "Whole": {
+          "recall": 0.9266666666666667,
+          "fpr": 0.04
+        },
+        "HiFusion": {
+          "recall": 0.9433333333333334,
+          "fpr": 0.04
+        },
+        "LoFusion": {
+          "recall": 0.9499999999999998,
+          "fpr": 0.04
+        },
+        "ContextHaloUniform": {
+          "recall": 0.9499999999999998,
+          "fpr": 0.04
+        },
+        "ContextHaloWeighted": {
+          "recall": 0.9533333333333333,
+          "fpr": 0.04
+        }
+      }
+    },
+    "candle": {
+      "clean": {
+        "Whole": {
+          "recall": 0.7633333333333333,
+          "fpr": 0.05000000000000001
+        },
+        "HiFusion": {
+          "recall": 0.7766666666666667,
+          "fpr": 0.05000000000000001
+        },
+        "LoFusion": {
+          "recall": 0.7533333333333333,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloUniform": {
+          "recall": 0.73,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloWeighted": {
+          "recall": 0.7133333333333334,
+          "fpr": 0.05000000000000001
+        }
+      },
+      "shift_12_m8": {
+        "Whole": {
+          "recall": 0.7533333333333334,
+          "fpr": 0.05000000000000001
+        },
+        "HiFusion": {
+          "recall": 0.7266666666666667,
+          "fpr": 0.05000000000000001
+        },
+        "LoFusion": {
+          "recall": 0.7400000000000001,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloUniform": {
+          "recall": 0.7200000000000001,
+          "fpr": 0.05000000000000001
+        },
+        "ContextHaloWeighted": {
+          "recall": 0.73,
+          "fpr": 0.05000000000000001
+        }
+      }
+    }
+  },
+  "primary_summary": {
+    "clean": {
+      "Whole": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8777777777777778,
+        "FP": 30,
+        "TP": 790,
+        "gained_tp_vs_HiFusion": 16,
+        "lost_tp_vs_HiFusion": 42
+      },
+      "HiFusion": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.9066666666666667,
+        "FP": 30,
+        "TP": 816,
+        "gained_tp_vs_HiFusion": 0,
+        "lost_tp_vs_HiFusion": 0
+      },
+      "LoFusion": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8955555555555557,
+        "FP": 30,
+        "TP": 806,
+        "gained_tp_vs_HiFusion": 7,
+        "lost_tp_vs_HiFusion": 17
+      },
+      "ContextHaloUniform": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8811111111111111,
+        "FP": 30,
+        "TP": 793,
+        "gained_tp_vs_HiFusion": 7,
+        "lost_tp_vs_HiFusion": 30
+      },
+      "ContextHaloWeighted": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8755555555555555,
+        "FP": 30,
+        "TP": 788,
+        "gained_tp_vs_HiFusion": 5,
+        "lost_tp_vs_HiFusion": 33
+      }
+    },
+    "shift_12_m8": {
+      "Whole": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8477777777777777,
+        "FP": 30,
+        "TP": 763,
+        "gained_tp_vs_HiFusion": 74,
+        "lost_tp_vs_HiFusion": 15
+      },
+      "HiFusion": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.7822222222222222,
+        "FP": 30,
+        "TP": 704,
+        "gained_tp_vs_HiFusion": 0,
+        "lost_tp_vs_HiFusion": 0
+      },
+      "LoFusion": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8511111111111112,
+        "FP": 30,
+        "TP": 766,
+        "gained_tp_vs_HiFusion": 64,
+        "lost_tp_vs_HiFusion": 2
+      },
+      "ContextHaloUniform": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8588888888888888,
+        "FP": 30,
+        "TP": 773,
+        "gained_tp_vs_HiFusion": 80,
+        "lost_tp_vs_HiFusion": 11
+      },
+      "ContextHaloWeighted": {
+        "fpr": 0.04666666666666666,
+        "recall": 0.8688888888888889,
+        "FP": 30,
+        "TP": 782,
+        "gained_tp_vs_HiFusion": 86,
+        "lost_tp_vs_HiFusion": 8
+      }
+    }
+  },
+  "bootstrap_review": "Code reviewed: stratified normal/anomaly sampling by original image, shared draws across 3 seeds, both conditions and all arms, thresholds re-estimated inside each bootstrap; fixed classes and reference banks. Not independently recomputed in this scalar audit.",
+  "limitations": "Posthoc TEST-normal threshold selection; not deployable calibration or independent confirmation; no model or pixel evaluation rerun.",
+  "results_sha256": "84aafd03eb3c4806d880a6642d1aeeace52e46a56b7f803be41ff56d13ea62d5",
+  "plan_sha256": "7bd8bb7c7ad7cfbb696d99737856f06c6bbee11648232209327439f796c0592f",
+  "script_sha256": "c03d3fcd92e4ff7358355ae5bb1f0028ac72f1254ebd4e85efb94f49f5701b7b"
+}
