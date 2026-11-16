@@ -1,0 +1,118 @@
+{
+  "version": "visa12-shot-comparison-v1",
+  "classes": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "shots": [
+    1,
+    4
+  ],
+  "conditions": [
+    "clean",
+    "shift_12_m8"
+  ],
+  "arms": [
+    "AnomalyDINO_controlled",
+    "SubspaceAD",
+    "HiFusion",
+    "ContextRouteHi"
+  ],
+  "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "small_forward_views": 60012,
+  "subspace_forward_views": 30186,
+  "small_wall_seconds": 43200,
+  "subspace_wall_seconds": 129600,
+  "total_wall_seconds": 183600,
+  "disk_cap_bytes": 34359738368,
+  "reuse_shift_classes": [
+    "candle",
+    "capsules",
+    "chewinggum"
+  ],
+  "training_updates": 0,
+  "method": "Frozen ContextRouteHi top1 source selection by paired5/7 halo; detail4/7 and original HF readout; K1 identical to HF.",
+  "reference_protocol": "Existing manifest K1 and K4, seeds17/29/43; K1 exactly K4[:1].",
+  "normal_budget": "HF/Context: K refs plus 50 normal_fit plus 50 clean threshold normals. Controlled baseline/Subspace no fit50, threshold50 only. Not strict total-K-shot.",
+  "metrics": "Macro classes then seeds. Image AUROC and Recall@FPR<=1/2/5/10%; primary5%; threshold descending normal score at floor(alpha*N), strict >; report realized FPR. Secondary fixed clean-cal rank49 threshold on both conditions.",
+  "limitations": [
+    "Exposed VisA development; no independent confirmation.",
+    "Controlled AnomalyDINO square448 native top1% is not official aspect-preserving baseline; Subspace author giant672 defaults differ in backbone/resolution.",
+    "Additional normal fitting budget; cannot claim strict paper K-shot reproduction.",
+    "Seed sample std is not independent-test confidence interval.",
+    "K1 ContextRoute is a structural identity, not an independent improvement.",
+    "Same-FPR from test normals is descriptive ROC analysis, not deployable threshold.",
+    "Subspace shifted scores use qualified attention-output suppression; preserve prior parity limitation."
+  ],
+  "authorization": "User explicitly requested full VisA12 K1/K4 four methods on kgliangserver; clean/shift scope carried forward. No hyperparameter selection or automatic reruns.",
+  "code_hashes": {
+    "controller.py": "3443d3f3103d5c8c37ef20cbda239ab7b2bf836260a9351fe6feabd13f3ed38f",
+    "evaluate.py": "e3a497c3a366350d763f23f67371129bbbe272d69d99f03a4aa7ca2bd18900a9",
+    "prepare.py": "f50fabb2e212127e1874b41b16bbc83fb239e7b35ad59c7b936fe422c4c3db35",
+    "produce.py": "52e832fa447688956e3a6d8f4febaa36ae71ff942060190f62b6104d60632e15",
+    "route_core.py": "0a600256784e37ea88d17f7455faf7fe1604f4333782bcc9242260f88f2258ee",
+    "run_subspace.py": "adc553c114fa89f043c13412544d4cef7a00f4f7ad72f85b42d8c288d93e89e3",
+    "subspace_image_only.py": "4ad77e5aa7059e2f7372c50c1313785b33ad6b19aa0e1dd7331189bd7650ab3f"
+  },
+  "input_hashes": {
+    "inputs/candle/subspace_17_clean.csv": "9b3e466bd41daa65cd57f77bf1a1d11de28af64c2e3e134811770a40b107af2f",
+    "inputs/candle/subspace_29_clean.csv": "02158301647680f1d404b4d27655b49b0e4212be896aa880360e42de81b66f9d",
+    "inputs/candle/subspace_43_clean.csv": "2b3db9e4b0235b1a814e7911d0d1814e10032ddb924a12ff69b5aa6f8c186c7a",
+    "inputs/capsules/subspace_17_clean.csv": "781f4498a9a729d3565cf9e9d8ae68a57e1bddb765e20ffae871f65df8285eb4",
+    "inputs/capsules/subspace_29_clean.csv": "9336f32f6ba658df921f46a2fd25117c02350c4756993a8b327618e873b9c774",
+    "inputs/capsules/subspace_43_clean.csv": "786f4cfb4219065a18c074ed438a35908c7fa24ad4ffc10b3efbd9b502c2c78d",
+    "inputs/cashew/subspace_17_clean.csv": "ea07ce47ae4833c69dac687e137cacb26d05a43c12325f7c73065eb96ca9a64b",
+    "inputs/cashew/subspace_29_clean.csv": "b47f97713dbe579917188719fb9a8457a8ee29386f5b03be5d5781e6970cba68",
+    "inputs/cashew/subspace_43_clean.csv": "ebb2ea6e4bd68b78591b6b36a4a1af417df34f8df47a7f6a5d285d53fee454f1",
+    "inputs/chewinggum/subspace_17_clean.csv": "689b7197cad53fa07f470c392c833447758d87f4a6d06d53fdd004c4baff3c17",
+    "inputs/chewinggum/subspace_29_clean.csv": "33484f7ffdf40ecc3f3860effc1819633777b83bca0e8d1fd992719e95c90148",
+    "inputs/chewinggum/subspace_43_clean.csv": "8e83354c98eed5145710e5da95abf47ee9f8f5b681f61db3e0b4df1d15aa694c",
+    "inputs/fryum/subspace_17_clean.csv": "d65ca6f7b87e01052db7f04bffd76b4179aeb706ee0254c8fa94d553268911b7",
+    "inputs/fryum/subspace_29_clean.csv": "fade381d42d40addb57a13d153ac2a70a95b393a75683ff253695814702ea3dd",
+    "inputs/fryum/subspace_43_clean.csv": "8983c2e9ef730d89a02fe7e24e9d53d1d880374eb4feba996712bfd0e816fd4c",
+    "inputs/full_manifest.json": "044eccf099784b82fe9cdf29f4a8ca13dd59896eddffbdf0c81f9bfa58e2228c",
+    "inputs/macaroni1/subspace_17_clean.csv": "0148102467bb58b0c58d5bf78dea95397d6dc587697e569b2fc247346566ecc8",
+    "inputs/macaroni1/subspace_29_clean.csv": "8d851abc50d306f8fa98761eaeb093aceff15303239ca47559aeb03997832a42",
+    "inputs/macaroni1/subspace_43_clean.csv": "6353ac897cc4cb3ff35045805dda0956d6a2ce3cba35f795686a5cedc8b74ce2",
+    "inputs/macaroni2/subspace_17_clean.csv": "7d529c00ec8c3285f545db094bb555d8294b57e9f7bcee73b5b3717c06b45c3a",
+    "inputs/macaroni2/subspace_29_clean.csv": "3ac4875157eee22a16b5b0af64bec367ba9360795972c71690effac3c94da465",
+    "inputs/macaroni2/subspace_43_clean.csv": "76c396730934c1583b83a3a010190a2d7e9713a61a0377b8aaa96a0984241f55",
+    "inputs/manifest.json": "85538cc8f93b51a543980c04d8df71f2f93560cf54279daaf0c6fc693140a773",
+    "inputs/old_hifusion.json": "e281150195092992149e0e57575a99c11397e4ea1b6e251619f3ee70cd4db45a",
+    "inputs/pcb1/subspace_17_clean.csv": "d68b03fe6e2e21d1af216f1ae3adeab0fb6eb171dc104702267cd62b0b3e38db",
+    "inputs/pcb1/subspace_29_clean.csv": "e586134cf1c33ecfb2dc98c1ff26496600ce44a4fc0f1ab1500fbb62282bdef7",
+    "inputs/pcb1/subspace_43_clean.csv": "c3007ef7450b9c3277869fb3a69ae914874f0753541ca8f046fdf7717f0e2d4f",
+    "inputs/pcb2/subspace_17_clean.csv": "c03289ce2ee853c22c10ee59cb58bf67d70049df801deb29391087e919b01121",
+    "inputs/pcb2/subspace_29_clean.csv": "f2148d6ecbdb1c12fd8ffa8872ebc8f25e17e0417248bf56eae75416a90343ca",
+    "inputs/pcb2/subspace_43_clean.csv": "d9547c08b04c80ab0e70a10af82e222468751209b660e0a0196241faa509e645",
+    "inputs/pcb3/subspace_17_clean.csv": "595886adaf1f4062f5dbc60b9311bbf0d72afed9a58a1310400d149073c0c8b6",
+    "inputs/pcb3/subspace_29_clean.csv": "aa71315757ec43a95352098bafd919530ec040dbc6fbaa7da5161446291d0a82",
+    "inputs/pcb3/subspace_43_clean.csv": "22f16f18b967d0660b59533a62ab7a5e12659cfdd3fb44b759ed768d575397be",
+    "inputs/pcb4/subspace_17_clean.csv": "667442003cbd1718cb9a3a2f4efe1fcbda2b0669113d25a273244f4dba747743",
+    "inputs/pcb4/subspace_29_clean.csv": "4ab72659e2222d4df71b42c573d8d87f61ba9f397820e72433afb316f56ba788",
+    "inputs/pcb4/subspace_43_clean.csv": "cd95746d582d90ef66391c82082407e0df36054cdd3a7e32728ae2d2b383057b",
+    "inputs/pipe_fryum/subspace_17_clean.csv": "037a3b81acf583448b9a514d0a71d173038f1d01a4afd2f2b0e28092652b492f",
+    "inputs/pipe_fryum/subspace_29_clean.csv": "8038b6450455bd487c89ba0c4f0c1bff2ad3d00f89e55ec54dd96ee231ec9c62",
+    "inputs/pipe_fryum/subspace_43_clean.csv": "2e0fe19f43e1e4e4f858483db3f7fb5785bc480804d5d2943b15d7e1a9fb04ca"
+  },
+  "prior_subspace_hashes": {
+    "subspace_memory_plan.json": "e518b35cb667ea09185f7533791b50958355ce497d6a22f405d4e2a86f98a46d",
+    "subspace/preflight.json": "9060a7a2f548d43ea5f9ff3ffee251f4cb92678b3c2c8929f749f6048cd811dd",
+    "subspace/controller_receipt.json": "7e45ab5eeeb871493d231a344bb028d2e11499558b1ee15383579184f1b52920"
+  }
+}

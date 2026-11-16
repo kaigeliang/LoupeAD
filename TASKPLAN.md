@@ -1,5 +1,9 @@
 # 当前状态与待办
 
+## 当前：完整 VisA12 × 1/4-shot 四方法对比（CPU_PREPARING / GPU_AUTOLAUNCH_ARMED）
+
+用户 2026-11-16 明确授权把原 HiFusion、受控 AnomalyDINO baseline、SubspaceAD 与 ContextRouteHi 扩展到全部十二类、K1/K4；延续 clean/shift。A实现，B关键代码独立复核；服务器 kgliangserver。沿用已有 seeds17/29/43、嵌套参考及50fit/50cal；披露额外正常图，K1 ContextRoute恒等HiFusion。主表 Image AUROC、Recall@FPR≤5%与实际FPR，附固定clean校准阈值的位移结果。预算小模型60012与Subspace30186新前向，0训练；小模型12h/Subspace36h/总51h，单元失败停机无自动重试。独立代码审核PASS、46个绑定hash核验通过；CPU正在生成/逐像素核对2162张位移图，tmux cv_visa12_shots_20261116已启动自动门控，CPU preflight封存后自动进入GPU，当前尚未新GPU前向。单一入口：[实验协议与运行](research/outputs/visa12_shot_comparison_v1/README.md)。
+
 ## 当前：HiFusion 上下文参考选择结构小试（COMPLETE / 不建议替换）
 
 用户授权的三类×三seed结构小试及Subspace对照全部完成，0训练，候选14472、Subspace4248前向。clean AUROC/同FPR召回：ContextRoute97.53/88.78%，受控baseline96.37/83.44%，Subspace96.71/81.78%；shift分别96.08/81.67%、95.89/83.56%、64.56/15.78%。同FPR实际macro4.667%。候选clean有收益，但shift召回低于baseline1.89pp；DetailRoute消融两条件均略好，未证明大视野选择的额外贡献。固定clean阈值候选shift FPR19.67%高于baseline11.81%，不能称误报问题已解决。
