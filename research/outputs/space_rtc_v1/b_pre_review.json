@@ -1,0 +1,74 @@
+{
+  "task": "AB-009 SPACE-RTC",
+  "reviewer": "B / baseline_audit",
+  "status": "PASS_PRELAUNCH_CODE_AND_PROTOCOL",
+  "created_at": "2026-11-04T11:09:31.852505+08:00",
+  "worktree": "/Users/kaigeliang/course/y3/cv/project/space-rtc",
+  "source_sha256": {
+    "scripts/space_rtc/model.py": "2dcafd4c6b9e44981ab809e5b335c829de5476033a8221fafbe7172992b55185",
+    "scripts/space_rtc/run.py": "c70f46c1db226cba733c65c891b8aebd1d35c9ac1fcefc50fe3c602301610b02",
+    "scripts/space_rtc/check.py": "5cf0e6045fca57be0e85671a7a347b2f2af6f54f2c4cd251609034cf80063873",
+    "scripts/space_rtc/launch.py": "4d6af759eda9347d44044ba88d802fc927782783f6b68ee039e27ba4f57d6e77",
+    "scripts/space_rtc/evaluate.py": "311c5c009efe5cee09c52c32d7c817eebe41f78f17217d5e5ab1f75ae9379a15",
+    "research/outputs/space_rtc_v1/protocol.json": "8edde9871415cc9dabacf5c7474acdcfd04452988330028a47c577fa4bdd3c0e",
+    "research/outputs/space_rtc_v1/README.md": "515147ee5cac5d57de977007082a321f906baaf64994dda0f4b911c5afc14059"
+  },
+  "blocking_findings": [],
+  "resolved_findings": [
+    "Protocol/source/manifest identity bound through formal contract; steps, warmup, asset/data paths and cuda:0 verified.",
+    "Single-use launch supervisor enforces cumulative formal-pipeline deadline and fail-without-retry; stage execution binds the same contract and requires supervisor state.",
+    "Active CUDA device is selected, so synchronization and resource queries address the executing device.",
+    "All raw calibration and map-normalization outputs with ordered identities are saved and prediction-sealed, supporting threshold/normalization replay without new forwards.",
+    "Evaluator checks contract/source hashes, complete query×arm×condition identity, cohort class/label, checkpoint identity, both calibration thresholds and all mask bytes before first GT decode.",
+    "Extra-view global-step phase and all 144 class/condition FP/FN gates are explicitly documented.",
+    "Transformed empty GT is counted and labelled GT_TRANSFORM_EMPTY_UNASSESSABLE instead of NO_GT_SUPPORT."
+  ],
+  "technical_verdict": "No blocking error found in the four-arm mathematical implementation, intended stop-gradients, student/criterion EMA separation, shared initialization/optimizer warmup fork, augmentation RNG, calibration roles or declared decision rules. Approved for A to freeze and execute this bounded paper-reimplementation pilot, not for any outcome claim.",
+  "independent_checks": {
+    "synthetic_loss_gradient_gate_ema_rng_checkpoint_checks": 293,
+    "synthetic_counts_and_source_cluster_bootstrap_checks": 68,
+    "synthetic_evaluation_records": 3584,
+    "final_python_files_AST_pass": 5,
+    "new_real_model_forwards": 0,
+    "new_training": 0,
+    "new_real_image_reads": 0,
+    "new_gt_reads": 0,
+    "gpu_operations": 0,
+    "server_access": 0,
+    "shared_worktree_edits": 0,
+    "loss_checks_receipt_sha256": "1f30309fdb84fbcd72bf8c06617868c612152fe87d2092b9f27b085050805185",
+    "evaluation_checks_receipt_sha256": "30a9e70a21070c7aabdd0c0cf0686fef264cb4443695267e20d3f26b339e2d6e",
+    "final_evaluator_delta": "The last GT-empty branch was reviewed directly after the synthetic evaluator checks; numerical/bootstrapping code unchanged."
+  },
+  "qualification_and_scope": {
+    "implementation": "PAPER_REIMPLEMENTATION; official SPACE code not located/verified",
+    "student_weight_ema": "Online student for training, shadow .999 for FM and deployment is a disclosed implementation choice, not verified author semantics.",
+    "normal_budget_per_class": {
+      "model_training": 4,
+      "map_normalization": 8,
+      "threshold_calibration": 20
+    },
+    "query_sources": 128,
+    "query_normals": 64,
+    "query_anomalies": 64,
+    "conditions": 7,
+    "reference_and_training_seed": 0,
+    "training": "10k steps per class/arm with 5k shared warmup; 50k actual formal steps, 80k independent-arm equivalent; fixed final checkpoint.",
+    "main_gate": "RTC pooled six-condition FP strictly below all three controls, FN no higher, plus all clean/per-condition/per-class FP/FN protections; 144 gates.",
+    "dataset_role": "Historically exposed development, not independent confirmation."
+  },
+  "remaining_limits": [
+    "A-reported 14 CPU architecture/asset checks, manifest data checks and 32-step GPU smoke were not independently rerun by B; this receipt does not certify remote deployment bytes or GPU outcomes.",
+    "Published SPACE scores, full training convergence, EMA author semantics and full FE layer specification remain unverified.",
+    "Map support uses the declared 256-grid positive-area GT resize and nearest rotation, not native-resolution localization equivalence; reflective image-border peaks are reported with valid support separately.",
+    "The same gate policy does not guarantee identical numerical masks across independently trained arms.",
+    "FP/FN gates and source-paired intervals do not quantify independent training/reference-seed uncertainty; positive findings would remain a short development pilot.",
+    "Saved model forward counters describe training-loop operations; auxiliary cache/reload/normalization/prediction/smoke costs must also be included in final total accounting."
+  ],
+  "runtime_requirement": "A must construct the frozen deployment contract using these final source/protocol hashes plus exact prepared manifest and assets before launch, and preserve smoke/failure evidence separately.",
+  "asset_identity_as_reported_by_A": {
+    "asset_commit": "fcab5146f84ae17597044ad5ddf1656ccf805401",
+    "teacher_sha256": "a66e1513cbc252e7907531ef4536155e338a48e8edf3a5e6a66498f661414b9c",
+    "common_sha256": "0c40d52b7999cfca890ad42dc8171ed538f37c7e1d0f4b669db834ee5232fee8"
+  }
+}
