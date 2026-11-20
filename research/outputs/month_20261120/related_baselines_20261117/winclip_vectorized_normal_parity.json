@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "scope": "3 classes, K1/4/8, one normal calibration per class; direct library forward vs cached encoding and vectorized aggregation",
+  "timing_note": "different scopes and shared GPU, not end-to-end speed comparison",
+  "results": [
+    {
+      "class": "candle",
+      "k": 1,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.204342805314809,
+      "vector_scoring_only_s": 0.05725206807255745
+    },
+    {
+      "class": "candle",
+      "k": 4,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.7136826920323074,
+      "vector_scoring_only_s": 0.006181659176945686
+    },
+    {
+      "class": "candle",
+      "k": 8,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.0530636780895293,
+      "vector_scoring_only_s": 0.006460345350205898
+    },
+    {
+      "class": "capsules",
+      "k": 1,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.0574993141926825,
+      "vector_scoring_only_s": 0.0062478650361299515
+    },
+    {
+      "class": "capsules",
+      "k": 4,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.068880141247064,
+      "vector_scoring_only_s": 0.0061783334240317345
+    },
+    {
+      "class": "capsules",
+      "k": 8,
+      "score_abs_max": 0.0,
+      "map_abs_max": 4.470348358154297e-08,
+      "direct_including_encoding_s": 3.0658628111705184,
+      "vector_scoring_only_s": 0.006459212861955166
+    },
+    {
+      "class": "cashew",
+      "k": 1,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.1148649379611015,
+      "vector_scoring_only_s": 0.006089667323976755
+    },
+    {
+      "class": "cashew",
+      "k": 4,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.1572257690131664,
+      "vector_scoring_only_s": 0.00621282821521163
+    },
+    {
+      "class": "cashew",
+      "k": 8,
+      "score_abs_max": 0.0,
+      "map_abs_max": 2.9802322387695312e-08,
+      "direct_including_encoding_s": 3.07911838311702,
+      "vector_scoring_only_s": 0.0063680317252874374
+    }
+  ]
+}
