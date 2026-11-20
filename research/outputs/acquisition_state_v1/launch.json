@@ -1,0 +1,21 @@
+{
+  "status": "RUNNING_AT_LAUNCH",
+  "date_user_timezone": "2026-11-04 Asia/Shanghai",
+  "freeze_commit": "f6ef8a5b9838b4a62e7b82e880cd74c6d9157ddf",
+  "server": "kliang-server",
+  "gpu_uuid": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "device": "NVIDIA RTX A6000",
+  "pid_snapshot": 1712594,
+  "timeout_pid_snapshot": 1712593,
+  "remote_run": "/data/disk1/home/kgliang033/runs/acquisition_state_v1_20261104",
+  "protocol_sha256": "5712b697488390f60aa6718bafb1e5c38a60f82e205a0c46a6d0ceae711de913",
+  "outer_timeout_seconds": 3600,
+  "command": "timeout 3600s /data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python -u source/acquisition_state.py predict --protocol source/protocol.json --run attempt01",
+  "cpu_selftest": {
+    "status": "PASS",
+    "tests": 10,
+    "model_forwards": 0
+  },
+  "B_preflight": "review/final_pre_review.json",
+  "PR": "https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/48"
+}

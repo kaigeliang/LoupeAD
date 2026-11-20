@@ -1,5 +1,38 @@
 # 当前状态与待办
 
+## 当前：SPACE正文审查与改进设计（完成，未运行）
+
+用户要求先研究SPACE及可改进点。A已核arXiv v1方法、评分、实施说明与附录伪代码；[唯一结果入口](research/outputs/space_review_v1/README.md)。SPACE本身用max，不套用AnomalyDINO top15失效。提出正常拍摄变化下的师生残差传输一致性，门控单独消融，必须击败同增强普通蒸馏；r0=0时二者等价，正常稳定不保证缺陷保护。
+
+状态PAPER_REVIEW_COMPLETE / OFFICIAL_CODE_NOT_LOCATED / DESIGN_ONLY；有界搜索未定位可核验作者仓库，未称读过官方代码或确认SPACE已出现假设失效。0模型/训练/性能重算；A自检，未派B。保留上一版设计而不直接移植异常特征增量；后续需实现/资产资格及同预算基线，不自动训练、合并或改报告。
+
+## 缺陷增量守恒适配（设计完成，未运行）
+
+用户要求先核对已做工作，再提出解决当前鲁棒性问题的新方法。A直接完成有界历史排重、三个作者摘要核查与[完整方法/消融/停止方案](research/outputs/defect_increment_design_v1/README.md)。冻结DINO后的小适配器拟通过正常/局部编辑×clean/扰动四元组保护局部增量，同时控制正常上尾，使用独立cal重新校准局部max。适配器、合成训练和一致性均有先例，全球原创及效用未建立。
+
+状态DESIGN_ONLY / NOT_RUN；A自检，0模型/训练/性能重算，未派B。拟K4正常来源训练、原128历史query含64正常、强简单对照与完整正常代价；运行超参数/资产预算尚未冻结，未排队，不自动重启旧方案。原AB-008结果与缓存分析保留；当前仍沿research/acquisition-state / draft PR48（依赖47/46/45），不合并dev/main或改报告。
+
+上一阶段：用户授权的新增错误缓存拆分已完成，A直接CPU分析/自检（非B独立审核），[唯一分析入口](research/outputs/acquisition_state_v1/cache_attribution/README.md)。896官方分数精确重放、768配对含64正常来源；9新增FP分为4次边界越界、1次距离×mask交互、4次有效域距离变化；8新增FN的GT均未被mask删去，5次总降分主要来自无GT支持格。保留全部正常代价、旋转投影敏感度和逐例证据；0模型/训练/原图解码，旧阈值及结果不变，不自动运行新方法。
+
+2026-11-04最新指令先分析官方方法再考虑改进：A完成[基线链路与配对失效分析](research/outputs/acquisition_state_v1/baseline_diagnosis.md)，直接重算已封存CSV、自检，不称独立审核。新增9次FP/8次FN涉及8正常/5异常来源；本次0模型forward，AB-008固定版本继续停止，后续先定位边界、mask、距离与聚合的贡献，不自动续跑新方法。
+
+## AB-008：拍摄条件鲁棒性（完成、固定版本停止）
+
+用户2026-11-04授权实验，随后明确主目标为拍摄条件鲁棒性并选择光照、旋转和轻微模糊。A端到端实现/执行，B完成独立协议、源码与数值审核，无用户转交微任务。
+
+| 项目 | 当前状态 |
+|---|---|
+| 分支 / 依赖 | research/acquisition-state、project/acquisition-state；冻结f6ef8a5；[draft PR48](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/48)，依赖PR47/46/45，不自动合并 |
+| 范围 | 两类K4/seed0，128历史query（64正常）×7条件＋40clean cal；各臂clean-only q95跨条件固定；无未见确认资格 |
+| 结果 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；六扰动候选FP/FN16/87，对四旋转score_mean15/99、map_mean17/86；93门中11失败。相对map_mean未建立新增价值，不能只据少12次FN称成功 |
+| 失效 | bright新增FN、+12°相对map_mean新增FN、组合相对score_mean新增FP；cashew074/dim贡献格全无GT支持，非缺陷救回单列 |
+| 成本 | 4092forward、零训练/反传；预测375.75秒含bank/检索/IO、不含load；allocated峰值936MiB，GPU已释放；原6000forward/3600秒/24GiB限额未触发 |
+| 核验 | A CPU10行为检查；B预审209公式检查；独立预测52490、评价763060检查，432全bank FP64距离和28GT几何；判决一致。AI审图范围见唯一结果入口，不冒称人工/全模型重现 |
+| 交付 | [完整结果、方法、失败个案与复现](research/outputs/acquisition_state_v1/README.md)；完整特征/地图大缓存远端保留，本地逐图CSV无损gzip封装 |
+| 决定 / 下一步 | A技术验收完成，科学NO_GO；19张变化卡已由B全部AI审图，正常/非GT证据完整保留。停止固定状态选择，不扩参或自动续跑，不修改报告/提交成果；结果归档到任务分支 |
+
+AB-007内容转移在用户改目标后停止实施：0forward，只建分支及只读检查；旧设计原样保留。本轮实验授权由用户明确新指令覆盖，无待人工审批动作。
+
 ## AB-007：从旧失败提出双向局部内容转移（设计完成、未运行）
 
 用户2026-11-04要求继续找值得解决且不重复的问题，先想清方法与验证方案，能由A完成的直接做，明确“先别跑实验”。本次只交付科学设计，覆盖历史自动续题/运行授权；不启动新实验或B微任务。

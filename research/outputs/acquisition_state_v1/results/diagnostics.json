@@ -1,0 +1,222 @@
+{
+  "status": "POST_SEAL_DESCRIPTIVE_ONLY",
+  "state_histograms": [
+    {
+      "class_name": "capsules",
+      "condition": "clean",
+      "state_counts": {
+        "0": 49,
+        "3": 10,
+        "6": 5
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "dim",
+      "state_counts": {
+        "0": 33,
+        "6": 31
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "bright",
+      "state_counts": {
+        "0": 18,
+        "3": 44,
+        "6": 2
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "rotate_plus",
+      "state_counts": {
+        "0": 42,
+        "3": 18,
+        "6": 3,
+        "7": 1
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "rotate_minus",
+      "state_counts": {
+        "0": 38,
+        "3": 20,
+        "6": 6
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "blur",
+      "state_counts": {
+        "0": 28,
+        "1": 19,
+        "3": 4,
+        "4": 9,
+        "7": 4
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "combined",
+      "state_counts": {
+        "0": 27,
+        "1": 20,
+        "3": 1,
+        "6": 10,
+        "7": 5,
+        "8": 1
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "clean",
+      "state_counts": {
+        "0": 50,
+        "3": 11,
+        "6": 3
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "dim",
+      "state_counts": {
+        "0": 19,
+        "6": 45
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "bright",
+      "state_counts": {
+        "0": 9,
+        "3": 55
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "rotate_plus",
+      "state_counts": {
+        "0": 41,
+        "1": 5,
+        "3": 12,
+        "4": 3,
+        "6": 3
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "rotate_minus",
+      "state_counts": {
+        "0": 43,
+        "1": 9,
+        "3": 2,
+        "4": 3,
+        "6": 7
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "blur",
+      "state_counts": {
+        "0": 2,
+        "1": 34,
+        "2": 11,
+        "4": 7,
+        "5": 2,
+        "7": 7,
+        "8": 1
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "combined",
+      "state_counts": {
+        "1": 6,
+        "2": 8,
+        "6": 4,
+        "7": 17,
+        "8": 29
+      }
+    }
+  ],
+  "no_visible_GT": [],
+  "performance_reselection": false,
+  "scope": "derived only from frozen predictions and evaluator; no new encoder or threshold fitting",
+  "decision_changes_vs_map_mean": [
+    {
+      "id": "capsules/Data/Images/Anomaly/037.JPG",
+      "condition": "rotate_plus",
+      "label": "1",
+      "alarm": "False",
+      "peak_GT": "True",
+      "top_any_GT": "True",
+      "trim_state": "6"
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/037.JPG",
+      "condition": "combined",
+      "label": "1",
+      "alarm": "True",
+      "peak_GT": "True",
+      "top_any_GT": "True",
+      "trim_state": "8"
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/087.JPG",
+      "condition": "rotate_plus",
+      "label": "1",
+      "alarm": "False",
+      "peak_GT": "True",
+      "top_any_GT": "True",
+      "trim_state": "6"
+    },
+    {
+      "id": "capsules/Data/Images/Normal/457.JPG",
+      "condition": "combined",
+      "label": "0",
+      "alarm": "False",
+      "peak_GT": "False",
+      "top_any_GT": "False",
+      "trim_state": "7"
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/062.JPG",
+      "condition": "blur",
+      "label": "1",
+      "alarm": "True",
+      "peak_GT": "False",
+      "top_any_GT": "True",
+      "trim_state": "5"
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/064.JPG",
+      "condition": "clean",
+      "label": "1",
+      "alarm": "True",
+      "peak_GT": "False",
+      "top_any_GT": "True",
+      "trim_state": "3"
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/074.JPG",
+      "condition": "clean",
+      "label": "1",
+      "alarm": "False",
+      "peak_GT": "False",
+      "top_any_GT": "True",
+      "trim_state": "3"
+    },
+    {
+      "id": "cashew/Data/Images/Anomaly/074.JPG",
+      "condition": "bright",
+      "label": "1",
+      "alarm": "False",
+      "peak_GT": "False",
+      "top_any_GT": "False",
+      "trim_state": "3"
+    }
+  ],
+  "cal_threshold_equal_to_map_mean_both_classes": true
+}

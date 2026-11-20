@@ -1,5 +1,11 @@
 # 实验结果索引
 
+- [SPACE正文核查与残差传输一致性设计](space_review_v1/README.md)：公式/附录审查完成，官方代码未定位；提出检测残差一致性的可证伪候选及同视图蒸馏强对照。DESIGN_ONLY，0实验，不把AnomalyDINO的失败当SPACE已验证问题。
+
+- [缺陷增量守恒适配：方法草案](defect_increment_design_v1/README.md)：DESIGN_ONLY / NOT_RUN；历史排重后提出四元组局部增量保护＋正常上尾控制；明确与既有合成头/一致性/共享状态的区别、强消融及迁移风险。0新实验，全球原创性与效果未建立。
+
+- [拍摄条件鲁棒性：共享参考成像状态](acquisition_state_v1/README.md)：AB-008 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；两类128历史query含64正常、7条件、clean阈值固定。六扰动FP/FN16/87，对四旋转分数均值15/99、热图均值17/86；11门失败，新状态机制未建立。4092forward、两阶段独立数值审核通过，背景/非GT救回单列。 后续[缓存归因](acquisition_state_v1/cache_attribution/README.md)完成：0forward，17次新增错误及全部正常配对、组件交换和插值敏感度保留。
+
 - [双向局部内容转移：方法与验证设计](reciprocal_evidence_design_v1/README.md)：AB-007设计完成，DESIGN_ONLY / NOT_RUN；从正常热点与单向替换失败提出两方向内容交换假设，固定正常校准、来源排除、强对照与停止条件；零新实验，不是已验证结果或全球原创性结论。
 
 - [允许变化/验收规则资格审查](normality_spec_qualification_v1/README.md)：AB-006由A直接完成；LogicQA/Echo/SCAN构成直接先例，公开规则存在但当前VisA规格绑定未资格化，不将通用“增加规则/语义”立项；零新实验。

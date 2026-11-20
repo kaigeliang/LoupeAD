@@ -1,0 +1,245 @@
+{
+  "scope": "A self-check, existing sealed scores only; zero model forwards",
+  "source": "research/outputs/acquisition_state_v1/results/evaluation/per_image.csv.gz",
+  "source_sha256": "4c34a1260971686232f594994eedd68096e28d6d1865e82da548fb2fad53aa8b",
+  "experiment_commit": "9bcd680e1bbe504e2b3044d105eb017d67317e1f",
+  "by_condition": [
+    {
+      "condition": "clean",
+      "FP": 1,
+      "FN": 19,
+      "new_FP": 0,
+      "new_FN": 0,
+      "fixed_FP": 0,
+      "rescued_FN": 0
+    },
+    {
+      "condition": "dim",
+      "FP": 1,
+      "FN": 19,
+      "new_FP": 0,
+      "new_FN": 0,
+      "fixed_FP": 0,
+      "rescued_FN": 0
+    },
+    {
+      "condition": "bright",
+      "FP": 1,
+      "FN": 18,
+      "new_FP": 0,
+      "new_FN": 0,
+      "fixed_FP": 0,
+      "rescued_FN": 1
+    },
+    {
+      "condition": "rotate_plus",
+      "FP": 1,
+      "FN": 14,
+      "new_FP": 1,
+      "new_FN": 3,
+      "fixed_FP": 1,
+      "rescued_FN": 8
+    },
+    {
+      "condition": "rotate_minus",
+      "FP": 5,
+      "FN": 16,
+      "new_FP": 5,
+      "new_FN": 2,
+      "fixed_FP": 1,
+      "rescued_FN": 5
+    },
+    {
+      "condition": "blur",
+      "FP": 2,
+      "FN": 14,
+      "new_FP": 2,
+      "new_FN": 1,
+      "fixed_FP": 1,
+      "rescued_FN": 6
+    },
+    {
+      "condition": "combined",
+      "FP": 1,
+      "FN": 14,
+      "new_FP": 1,
+      "new_FN": 2,
+      "fixed_FP": 1,
+      "rescued_FN": 7
+    }
+  ],
+  "new_errors": [
+    {
+      "id": "capsules/Data/Images/Anomaly/000.JPG",
+      "condition": "rotate_plus",
+      "label": 1,
+      "clean_score": 0.16534318327903746,
+      "score": 0.15168633858362834,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/012.JPG",
+      "condition": "rotate_plus",
+      "label": 1,
+      "clean_score": 0.15990546345710754,
+      "score": 0.14290427764256794,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/035.JPG",
+      "condition": "rotate_plus",
+      "label": 1,
+      "clean_score": 0.1556950072447459,
+      "score": 0.14026907682418824,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Normal/594.JPG",
+      "condition": "rotate_plus",
+      "label": 0,
+      "clean_score": 0.14236905972162883,
+      "score": 0.15700761874516805,
+      "threshold": 0.15310464451710384,
+      "peak_GT": false,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/004.JPG",
+      "condition": "rotate_minus",
+      "label": 1,
+      "clean_score": 0.178512305021286,
+      "score": 0.1390570282936096,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/095.JPG",
+      "condition": "rotate_minus",
+      "label": 1,
+      "clean_score": 0.1698176125685374,
+      "score": 0.15222988526026407,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Normal/168.JPG",
+      "condition": "rotate_minus",
+      "label": 0,
+      "clean_score": 0.13540899753570557,
+      "score": 0.1546070178349813,
+      "threshold": 0.15310464451710384,
+      "peak_GT": false,
+      "peak_valid_fraction": 0.0
+    },
+    {
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "condition": "rotate_minus",
+      "label": 0,
+      "clean_score": 0.14672160347302754,
+      "score": 0.16415712833404542,
+      "threshold": 0.15310464451710384,
+      "peak_GT": false,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Normal/333.JPG",
+      "condition": "rotate_minus",
+      "label": 0,
+      "clean_score": 0.15055703322092692,
+      "score": 0.15460784832636515,
+      "threshold": 0.15310464451710384,
+      "peak_GT": false,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Normal/594.JPG",
+      "condition": "rotate_minus",
+      "label": 0,
+      "clean_score": 0.14236905972162883,
+      "score": 0.15671446720759075,
+      "threshold": 0.15310464451710384,
+      "peak_GT": false,
+      "peak_valid_fraction": 0.0
+    },
+    {
+      "id": "cashew/Data/Images/Normal/006.JPG",
+      "condition": "rotate_minus",
+      "label": 0,
+      "clean_score": 0.15171800553798676,
+      "score": 0.18423161506652833,
+      "threshold": 0.1818869823217392,
+      "peak_GT": false,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/000.JPG",
+      "condition": "blur",
+      "label": 1,
+      "clean_score": 0.16534318327903746,
+      "score": 0.1465930938720703,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "cashew/Data/Images/Normal/050.JPG",
+      "condition": "blur",
+      "label": 0,
+      "clean_score": 0.12531812489032745,
+      "score": 0.1931699752807617,
+      "threshold": 0.1818869823217392,
+      "peak_GT": false,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "cashew/Data/Images/Normal/098.JPG",
+      "condition": "blur",
+      "label": 0,
+      "clean_score": 0.153540176153183,
+      "score": 0.18904733657836914,
+      "threshold": 0.1818869823217392,
+      "peak_GT": false,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/000.JPG",
+      "condition": "combined",
+      "label": 1,
+      "clean_score": 0.16534318327903746,
+      "score": 0.13423251310984294,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Anomaly/012.JPG",
+      "condition": "combined",
+      "label": 1,
+      "clean_score": 0.15990546345710754,
+      "score": 0.13863682746887207,
+      "threshold": 0.15310464451710384,
+      "peak_GT": true,
+      "peak_valid_fraction": 1.0
+    },
+    {
+      "id": "capsules/Data/Images/Normal/525.JPG",
+      "condition": "combined",
+      "label": 0,
+      "clean_score": 0.1254912495613098,
+      "score": 0.15626734097798664,
+      "threshold": 0.15310464451710384,
+      "peak_GT": false,
+      "peak_valid_fraction": 1.0
+    }
+  ],
+  "unique_new_FP": 8,
+  "unique_new_FN": 5
+}
