@@ -2,6 +2,16 @@
 
 少量正常参考图上的工业异常检测与定位：经典正常建模、foundation-model 基线及有依据的鲁棒性改进。
 
+## Collaborator starting points
+
+The active collaboration branch is `dev`. The repository default `main` is an older course snapshot; switch to `dev` before using the links below. The repository is private, so collaborators need access.
+
+- [Current paper source](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/docs/hifusion-paper-current/report/hifusion) — the designated manuscript, developed in a separate branch and [PR #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57).
+- [HiCrop method and collaboration guide](docs/HICROP_COLLABORATION.md) — model, research status, source locations and known execution dependencies.
+- [Baseline comparison metrics](research/outputs/baseline_metrics_20261120/README.md) and [research results index](research/outputs/README.md).
+
+The newest local/global candidate is a research prototype: its archived scripts depend on the original server environment. Its development results are not an independently reproduced or equal-compute SOTA claim.
+
 日常只从这三个入口阅读，不必遍历 `docs/`：
 
 | 想了解什么 | 唯一入口 |
