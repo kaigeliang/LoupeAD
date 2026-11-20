@@ -17,6 +17,7 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 双层共享正常组合解释 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：128历史开发图，候选FN39/FP5对官方51/4、rawdual42/4；GT支持救回同rawdual为6，新增1正常误报和更多非GT救回。独立101881项核验通过，固定配方停止 | [结果、逐图归因与复现](coupled_normal_simplex_v1/README.md) |
 | 简单双层补检互斥余集验证 | COMPLETE_VERIFIED / PASS_BINARY_COUNTS_ONLY：182历史暴露余集×3参考，FN102→94、FP7不变；8救回/6图均cashew，7次GT格支持、1次背景峰/边界非GT。33,397独立检查通过，不称未见confirmation | [结果、全部变化图与复现](two_layer_disjoint_v1/README.md) |
 | 闭合峰补检小试 | C2PR NO_GO：FN51→43但FP4→7；简单双层对照FN42/FP4，仅开发线索，9次救回中3次由非GT背景峰支持；零新encoder/NN | [方法、对照与结果](closed_peak_rescue_v1/README.md) |
 | 失败逐图与正常对照 | COMPLETE：128 query＋40cal正常＋24参考；官方22张曾漏检、2张曾误报。区分局部证据未报警、正常热点混淆、阈值翻转与弱响应；零新模型调用 | [逐图浏览与结论](per_image_failure_v1/README.md) |

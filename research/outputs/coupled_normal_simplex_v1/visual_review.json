@@ -1,0 +1,271 @@
+{
+  "status": "AI_VISUAL_REVIEW_COMPLETE",
+  "reviewer": "A",
+  "method": "Actual view_image inspection of six contact sheets containing all22 original rendered cards; source cards preserved/hash-bound. No formal human annotation.",
+  "coverage": {
+    "cards": 22,
+    "candidate_changed_records": 13,
+    "candidate_rescued_FN": 12,
+    "added_normal_FP": 1,
+    "highest_margin_normal_controls": 6
+  },
+  "non_GT_candidate_classification": {
+    "BACKGROUND_ONLY": 3,
+    "OBJECT_NON_GT": 1,
+    "OBJECT_NON_GT_GT_ADJACENT": 1,
+    "MIXED_NON_GT": 1
+  },
+  "limits": "Grid/RGB visual attribution is coarse and descriptive, not causal proof or a semantic mask. All64 normal query sources were numerically evaluated; only the prespecified hardest normal/changed cards were viewed in this round.",
+  "cards": [
+    {
+      "file": "cards/d0a6699a413e96b3.jpg",
+      "id": "capsules/Data/Images/Anomaly/038.JPG",
+      "seed": 0,
+      "sha256": "bddfce60c31fe8e1872065d731ed5e09f4229cbab2960c6fba4f71930733900c",
+      "classification": "GT_GRID_SUPPORTED",
+      "observation": "左上胶囊端部触发格与GT相交；rawdual也救回。"
+    },
+    {
+      "file": "cards/4f674fa8d39be0cf.jpg",
+      "id": "capsules/Data/Images/Anomaly/093.JPG",
+      "seed": 0,
+      "sha256": "23d76be58eb5787041483f7bda578bf1c9833b54aed4e6438e87f2cb1c9be65a",
+      "classification": "GT_GRID_SUPPORTED",
+      "observation": "中左胶囊处触发格与GT相交；rawdual未过阈值。"
+    },
+    {
+      "file": "cards/9f67b51d93f12a81.jpg",
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "seed": 0,
+      "sha256": "3d4302b3071f2665541fb4f21db8f487db79020100c272ae8647f987cdce5846",
+      "classification": "NORMAL_CONTROL_NO_NEW_ALARM",
+      "observation": "整图正常标签保留；最高候选分数低于门槛。"
+    },
+    {
+      "file": "cards/acb805abac9e099f.jpg",
+      "id": "capsules/Data/Images/Anomaly/008.JPG",
+      "seed": 1,
+      "sha256": "860a10656bdefd78496f848f031b1614e6146e2264f7d01424441b85b5a6f0b9",
+      "classification": "GT_GRID_SUPPORTED",
+      "observation": "中央偏右胶囊缺陷处触发格与GT相交。"
+    },
+    {
+      "file": "cards/1959fff5bc951895.jpg",
+      "id": "capsules/Data/Images/Anomaly/087.JPG",
+      "seed": 1,
+      "sha256": "04b4057158e49bfe684dda8ed020ed03f8dc990c9e1f7c8d77f756182657fadc",
+      "classification": "GT_GRID_SUPPORTED",
+      "observation": "中央横向胶囊的两个触发格均有GT支持。"
+    },
+    {
+      "file": "cards/fba213dad2363dda.jpg",
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "seed": 1,
+      "sha256": "4a5f740172fb946cef9bc6903b8378d4fa2f81e82839b119e8cf6520b867df33",
+      "classification": "NORMAL_BACKGROUND_NEAR_BOUNDARY_FP",
+      "observation": "唯一新增正常FP；热点在上方胶囊附近的背景暗点/边缘邻域，不能把正常标签改成污染。"
+    },
+    {
+      "file": "cards/7fcf98ef51a1de85.jpg",
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "seed": 2,
+      "sha256": "67bbe539df45a6439f21ce77dddcb6ca111b7baf0ef3ccf580d40726e311ee16",
+      "classification": "RETAINED_OFFICIAL_FP",
+      "observation": "本参考组原官方已误报；候选补检未额外触发，保留原FP。"
+    },
+    {
+      "file": "cards/bedf5e5b4463a141.jpg",
+      "id": "cashew/Data/Images/Anomaly/059.JPG",
+      "seed": 0,
+      "sha256": "dc34b6c04f7aea9eee6be4052cd4a3be124dd97b377bdb66de802d07c282fbf5",
+      "classification": "LOST_RAW_GT_RESCUE",
+      "observation": "rawdual在右上GT附近触发，候选同区域残差未过自身cal门槛。"
+    },
+    {
+      "file": "cards/201b93c89b205178.jpg",
+      "id": "cashew/Data/Images/Anomaly/064.JPG",
+      "seed": 0,
+      "sha256": "9d6fac8b6cd212f8ca08b6f39a650b4299a785b96333cb5431f81fbc53a13a2b",
+      "classification": "BACKGROUND_ONLY",
+      "observation": "全部触发格在图像左缘、远离腰果的背景小亮物；真正GT位于腰果上。"
+    },
+    {
+      "file": "cards/c30812709b2e3682.jpg",
+      "id": "cashew/Data/Images/Normal/098.JPG",
+      "seed": 0,
+      "sha256": "a71d99675487e354216e918359060f20ba0a9d19afac7db0416dd24b2005dfd4",
+      "classification": "NORMAL_CONTROL_NO_NEW_ALARM",
+      "observation": "候选组内最高正常margin样本，表面/边缘热点未过阈值。"
+    },
+    {
+      "file": "cards/dead975f48b9bca8.jpg",
+      "id": "cashew/Data/Images/Anomaly/007.JPG",
+      "seed": 1,
+      "sha256": "e7976a7c2e47746c0dde21c1df72d8ecaaa6fe262a40ae1049349beb821c6873",
+      "classification": "LOST_RAW_GT_RESCUE",
+      "observation": "rawdual下方GT格报警，候选保留响应但未过阈值。"
+    },
+    {
+      "file": "cards/66f5a48501c00fd5.jpg",
+      "id": "cashew/Data/Images/Anomaly/010.JPG",
+      "seed": 1,
+      "sha256": "fa9d600ceaa707ae05dbbaac5dbaab1ebd513ffa801afe410fdef2a3a08da905",
+      "classification": "LOST_RAW_GT_RESCUE",
+      "observation": "rawdual中央上方GT格报警，候选未过阈值。"
+    },
+    {
+      "file": "cards/399dda66ab24930c.jpg",
+      "id": "cashew/Data/Images/Anomaly/064.JPG",
+      "seed": 1,
+      "sha256": "1ac2aa0a680edb8e216bad71c4d01a912f1eaee5b7b084ca7fe5a67a14ff97c7",
+      "classification": "BACKGROUND_ONLY",
+      "observation": "唯一触发格仍在图像左缘背景小亮物，无GT支持。"
+    },
+    {
+      "file": "cards/4503bb2db9180995.jpg",
+      "id": "cashew/Data/Images/Anomaly/070.JPG",
+      "seed": 1,
+      "sha256": "1042fca41fde3269380fc1738efaf10261a708ca766c4eed67e8d4a5246c59fb",
+      "classification": "OBJECT_NON_GT",
+      "observation": "触发于腰果右上端非GT表面区域；GT在右下，不是背景-only。"
+    },
+    {
+      "file": "cards/ee837e64a762acfd.jpg",
+      "id": "cashew/Data/Images/Normal/392.JPG",
+      "seed": 1,
+      "sha256": "9e4cc5f4900917a39feb7198c240163c9fd2411083966a6c0cccc9e9f2a72d62",
+      "classification": "NORMAL_CONTROL_NO_NEW_ALARM",
+      "observation": "表面热点和下方孤立背景响应可见，均未过候选阈值。"
+    },
+    {
+      "file": "cards/7ae440a7ee01544c.jpg",
+      "id": "cashew/Data/Images/Anomaly/001.JPG",
+      "seed": 2,
+      "sha256": "fb3df783d6a23e1e3437502e1c61c1fc6f2377e770f19ef3c00812885b011eba",
+      "classification": "OBJECT_NON_GT_GT_ADJACENT",
+      "observation": "触发格在腰果底部、与GT相邻但不相交；不称纯背景，也不以邻近替代实际GT支持。"
+    },
+    {
+      "file": "cards/69a45bd0c8832dd2.jpg",
+      "id": "cashew/Data/Images/Anomaly/007.JPG",
+      "seed": 2,
+      "sha256": "1f3e0ab94b5ffcb2f2ed0f552f05906c505f9c471eaf69974138efe0f57b229d",
+      "classification": "GT_GRID_SUPPORTED",
+      "observation": "底部缺陷格触发；rawdual与候选均救回。"
+    },
+    {
+      "file": "cards/2dc07eca588b8f2f.jpg",
+      "id": "cashew/Data/Images/Anomaly/046.JPG",
+      "seed": 2,
+      "sha256": "091427ba6ace4390242343c0c12b58fabcc4eda95d4273dae22b72ccfb1f88cd",
+      "classification": "GT_GRID_SUPPORTED",
+      "observation": "左侧缺陷处两个触发格均与GT相交。"
+    },
+    {
+      "file": "cards/f8fa746404706c05.jpg",
+      "id": "cashew/Data/Images/Anomaly/059.JPG",
+      "seed": 2,
+      "sha256": "eb5da7d0895a7faea7bc43005ca83159ceb3b48c8b27e3d8971a4340328bcb1e",
+      "classification": "LOST_RAW_GT_RESCUE",
+      "observation": "右上缺陷已有rawdual报警，候选未过门槛。"
+    },
+    {
+      "file": "cards/13f2e030d78905ee.jpg",
+      "id": "cashew/Data/Images/Anomaly/064.JPG",
+      "seed": 2,
+      "sha256": "0dbebd259cf323c5d90c1c2d27bed9e0213539a72cbebabd6eb400b9b6d5d168",
+      "classification": "BACKGROUND_ONLY",
+      "observation": "两触发格仍在图像左缘背景小亮物，与腰果GT不相交。"
+    },
+    {
+      "file": "cards/cc7c2892d802f479.jpg",
+      "id": "cashew/Data/Images/Anomaly/072.JPG",
+      "seed": 2,
+      "sha256": "54dc03dea82075d540ad744806a971025eb40f9ff1058cadff6b893de6db2773",
+      "classification": "MIXED_NON_GT",
+      "observation": "两个触发格跨腰果左侧边界/邻近背景，GT小点在其他位置；不是严格背景-only。"
+    },
+    {
+      "file": "cards/b9811f44f21c32fb.jpg",
+      "id": "cashew/Data/Images/Normal/389.JPG",
+      "seed": 2,
+      "sha256": "e05813a498a36a89995e0c523eab9be335391e63fc71c7aa008b1d0584b50a1f",
+      "classification": "NORMAL_CONTROL_NO_NEW_ALARM",
+      "observation": "表面/凹口及边缘热点可见，最高候选分数仍低于门槛。"
+    }
+  ],
+  "paired_raw_comparison": {
+    "additional_over_raw": [
+      {
+        "id": "capsules/Data/Images/Anomaly/008.JPG",
+        "seed": 1,
+        "label": 1,
+        "GT_class": "GT_GRID_SUPPORTED"
+      },
+      {
+        "id": "capsules/Data/Images/Anomaly/087.JPG",
+        "seed": 1,
+        "label": 1,
+        "GT_class": "GT_GRID_SUPPORTED"
+      },
+      {
+        "id": "capsules/Data/Images/Anomaly/093.JPG",
+        "seed": 0,
+        "label": 1,
+        "GT_class": "GT_GRID_SUPPORTED"
+      },
+      {
+        "id": "capsules/Data/Images/Normal/303.JPG",
+        "seed": 1,
+        "label": 0,
+        "GT_class": "NORMAL_FP"
+      },
+      {
+        "id": "cashew/Data/Images/Anomaly/001.JPG",
+        "seed": 2,
+        "label": 1,
+        "GT_class": "NON_GT_REQUIRES_VISUAL"
+      },
+      {
+        "id": "cashew/Data/Images/Anomaly/046.JPG",
+        "seed": 2,
+        "label": 1,
+        "GT_class": "GT_GRID_SUPPORTED"
+      },
+      {
+        "id": "cashew/Data/Images/Anomaly/070.JPG",
+        "seed": 1,
+        "label": 1,
+        "GT_class": "NON_GT_REQUIRES_VISUAL"
+      },
+      {
+        "id": "cashew/Data/Images/Anomaly/072.JPG",
+        "seed": 2,
+        "label": 1,
+        "GT_class": "NON_GT_REQUIRES_VISUAL"
+      }
+    ],
+    "lost_raw_rescues": [
+      {
+        "id": "cashew/Data/Images/Anomaly/007.JPG",
+        "seed": 1,
+        "GT_class": "GT_GRID_SUPPORTED"
+      },
+      {
+        "id": "cashew/Data/Images/Anomaly/010.JPG",
+        "seed": 1,
+        "GT_class": "GT_GRID_SUPPORTED"
+      },
+      {
+        "id": "cashew/Data/Images/Anomaly/059.JPG",
+        "seed": 0,
+        "GT_class": "GT_GRID_SUPPORTED"
+      },
+      {
+        "id": "cashew/Data/Images/Anomaly/059.JPG",
+        "seed": 2,
+        "GT_class": "GT_GRID_SUPPORTED"
+      }
+    ]
+  }
+}
