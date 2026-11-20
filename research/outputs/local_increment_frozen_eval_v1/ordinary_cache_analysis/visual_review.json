@@ -1,0 +1,36 @@
+{
+  "status": "A_AI_REVIEW_ALL_NORMAL_ALERT_CARDS",
+  "pages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cases": 26,
+  "newFP_cases": 14,
+  "scope": "All26 normal observations alerted by official or ordinary_top across7conditions; includes all14 newFP includingclean. All64normal/64anomaly sources evaluated numerically. Not human annotation.",
+  "findings": {
+    "capsules/303": "top1-2 peaks at normal capsule/contour structures, score curves especially peaky; clean/dim/bright/blur topcells away from image border. combined loses alert only after invalid/edge deletion.",
+    "capsules/525": "rotate_plus topcells mix interior/object and edge; removal of invalid/edgecells insufficient to cancel.",
+    "capsules/594": "combined bottom image-border contributors; deletion cancels alert.",
+    "cashew/272": "compact patch of object-interior response acrossclean/bright/rotate_plus/blur/combined; all contributing cells fully valid and off image-edge.",
+    "cashew/309": "blur normal object contour/interior responses; fully valid and off image-edge."
+  },
+  "limitation": "RGB re-rendering illustrative, coarse grids, no new semantic ground truth. Scores plotted normalized to each arm own normal-cal threshold; not absolute distance growth.",
+  "image_sha256": {
+    "page_008.jpg": "9edebadeb0fe13e02bbaba206dfdd9214570b31891b98bb119182ed5ff178884",
+    "page_004.jpg": "2b7f37263fb664c99c9349bda04c8109cd9ee886e6d2cfc70726154bfec76291",
+    "page_005.jpg": "a529f2e1fd715fec5d01935d9b1c5fc8de3da6c9dd4e6287abc9f0af1694cea2",
+    "page_007.jpg": "e2edfdef49d02962b42634a691a787d62b7965c3f5bc6aaa4c96ee73a0b211f7",
+    "page_006.jpg": "f314e0e55c9c2fe467ab2537adfea304f2b12f539ca714105aad9ee953c455d8",
+    "page_002.jpg": "8dd55c4d18e09829b251b49120048263a20767c39de3604d567b6b5d92e3b700",
+    "page_003.jpg": "538f49ae3107550e848fd59bb30b2a8e7e0bfa3e0a0d668811329abf1a15e9ff",
+    "page_001.jpg": "cc50e7a3a7ab8071821f54b3c30e87550f1fd4d1d852334e7ba8ca40963d30b9",
+    "page_000.jpg": "90925d6e1b581fcc3461cba3a96e6bf446f415d1d923d58bfd2a9dcde9de5740"
+  }
+}

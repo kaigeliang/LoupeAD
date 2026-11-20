@@ -1,0 +1,366 @@
+{
+  "status": "CPU_CACHE_COVERAGE_AUDIT",
+  "classes": [
+    {
+      "class_name": "capsules",
+      "reference_sources": [
+        "capsules/Data/Images/Normal/023.JPG",
+        "capsules/Data/Images/Normal/025.JPG",
+        "capsules/Data/Images/Normal/028.JPG",
+        "capsules/Data/Images/Normal/029.JPG"
+      ],
+      "reference_tokens": 49152,
+      "reference_rotations": 8,
+      "cal_sources": 20,
+      "cal_kept_tokens": 15422,
+      "selection": [
+        {
+          "condition": "clean",
+          "top_k": 15,
+          "common": 10,
+          "union": 20
+        },
+        {
+          "condition": "dim",
+          "top_k": 15,
+          "common": 10,
+          "union": 20
+        },
+        {
+          "condition": "bright",
+          "top_k": 15,
+          "common": 11,
+          "union": 19
+        },
+        {
+          "condition": "rotate_plus",
+          "top_k": 15,
+          "common": 8,
+          "union": 22
+        },
+        {
+          "condition": "rotate_minus",
+          "top_k": 15,
+          "common": 11,
+          "union": 19
+        },
+        {
+          "condition": "blur",
+          "top_k": 15,
+          "common": 9,
+          "union": 21
+        },
+        {
+          "condition": "combined",
+          "top_k": 15,
+          "common": 11,
+          "union": 19
+        }
+      ],
+      "caveat": "cal20 clean kept tokens versusK4x8rot fullbank are unequal pools; nearest diagnostic, not augmented-bank result or semantic equivalence"
+    },
+    {
+      "class_name": "cashew",
+      "reference_sources": [
+        "cashew/Data/Images/Normal/024.JPG",
+        "cashew/Data/Images/Normal/025.JPG",
+        "cashew/Data/Images/Normal/026.JPG",
+        "cashew/Data/Images/Normal/027.JPG"
+      ],
+      "reference_tokens": 34816,
+      "reference_rotations": 8,
+      "cal_sources": 20,
+      "cal_kept_tokens": 6170,
+      "selection": [
+        {
+          "condition": "clean",
+          "top_k": 10,
+          "common": 9,
+          "union": 11
+        },
+        {
+          "condition": "dim",
+          "top_k": 10,
+          "common": 10,
+          "union": 10
+        },
+        {
+          "condition": "bright",
+          "top_k": 10,
+          "common": 9,
+          "union": 11
+        },
+        {
+          "condition": "rotate_plus",
+          "top_k": 10,
+          "common": 8,
+          "union": 12
+        },
+        {
+          "condition": "rotate_minus",
+          "top_k": 10,
+          "common": 8,
+          "union": 12
+        },
+        {
+          "condition": "blur",
+          "top_k": 10,
+          "common": 9,
+          "union": 11
+        },
+        {
+          "condition": "combined",
+          "top_k": 10,
+          "common": 9,
+          "union": 11
+        }
+      ],
+      "caveat": "cal20 clean kept tokens versusK4x8rot fullbank are unequal pools; nearest diagnostic, not augmented-bank result or semantic equivalence"
+    }
+  ],
+  "coverage": [
+    {
+      "class_name": "capsules",
+      "condition": "clean",
+      "space": "official",
+      "tokens": 15,
+      "closer_cal_tokens": 13,
+      "cal_ref_ratio_min_median_max": [
+        0.41450634987604074,
+        0.7249461863271225,
+        1.2056479496058985
+      ],
+      "median_closer_cal_sources": 3.0,
+      "nearest_ref_sources": {
+        "capsules/Data/Images/Normal/028.JPG": 5,
+        "capsules/Data/Images/Normal/023.JPG": 5,
+        "capsules/Data/Images/Normal/029.JPG": 2,
+        "capsules/Data/Images/Normal/025.JPG": 3
+      },
+      "nearest_cal_sources": {
+        "capsules/Data/Images/Normal/019.JPG": 1,
+        "capsules/Data/Images/Normal/005.JPG": 1,
+        "capsules/Data/Images/Normal/001.JPG": 1,
+        "capsules/Data/Images/Normal/004.JPG": 1,
+        "capsules/Data/Images/Normal/002.JPG": 1,
+        "capsules/Data/Images/Normal/009.JPG": 1,
+        "capsules/Data/Images/Normal/008.JPG": 5,
+        "capsules/Data/Images/Normal/010.JPG": 1,
+        "capsules/Data/Images/Normal/012.JPG": 1,
+        "capsules/Data/Images/Normal/003.JPG": 1,
+        "capsules/Data/Images/Normal/007.JPG": 1
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "clean",
+      "space": "ordinary",
+      "tokens": 15,
+      "closer_cal_tokens": 13,
+      "cal_ref_ratio_min_median_max": [
+        0.35066072999451886,
+        0.7189996856513314,
+        1.2363395325040765
+      ],
+      "median_closer_cal_sources": 2.0,
+      "nearest_ref_sources": {
+        "capsules/Data/Images/Normal/028.JPG": 8,
+        "capsules/Data/Images/Normal/023.JPG": 5,
+        "capsules/Data/Images/Normal/029.JPG": 1,
+        "capsules/Data/Images/Normal/025.JPG": 1
+      },
+      "nearest_cal_sources": {
+        "capsules/Data/Images/Normal/017.JPG": 1,
+        "capsules/Data/Images/Normal/005.JPG": 1,
+        "capsules/Data/Images/Normal/001.JPG": 1,
+        "capsules/Data/Images/Normal/004.JPG": 1,
+        "capsules/Data/Images/Normal/012.JPG": 2,
+        "capsules/Data/Images/Normal/009.JPG": 1,
+        "capsules/Data/Images/Normal/008.JPG": 4,
+        "capsules/Data/Images/Normal/010.JPG": 1,
+        "capsules/Data/Images/Normal/019.JPG": 1,
+        "capsules/Data/Images/Normal/003.JPG": 1,
+        "capsules/Data/Images/Normal/007.JPG": 1
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "nonclean",
+      "space": "official",
+      "tokens": 90,
+      "closer_cal_tokens": 62,
+      "cal_ref_ratio_min_median_max": [
+        0.3174040932445316,
+        0.7903436093914402,
+        2.124259991978598
+      ],
+      "median_closer_cal_sources": 2.0,
+      "nearest_ref_sources": {
+        "capsules/Data/Images/Normal/028.JPG": 28,
+        "capsules/Data/Images/Normal/023.JPG": 28,
+        "capsules/Data/Images/Normal/029.JPG": 13,
+        "capsules/Data/Images/Normal/025.JPG": 21
+      },
+      "nearest_cal_sources": {
+        "capsules/Data/Images/Normal/017.JPG": 2,
+        "capsules/Data/Images/Normal/005.JPG": 9,
+        "capsules/Data/Images/Normal/001.JPG": 7,
+        "capsules/Data/Images/Normal/004.JPG": 2,
+        "capsules/Data/Images/Normal/012.JPG": 7,
+        "capsules/Data/Images/Normal/009.JPG": 4,
+        "capsules/Data/Images/Normal/010.JPG": 7,
+        "capsules/Data/Images/Normal/008.JPG": 15,
+        "capsules/Data/Images/Normal/019.JPG": 9,
+        "capsules/Data/Images/Normal/022.JPG": 3,
+        "capsules/Data/Images/Normal/003.JPG": 5,
+        "capsules/Data/Images/Normal/007.JPG": 3,
+        "capsules/Data/Images/Normal/002.JPG": 4,
+        "capsules/Data/Images/Normal/018.JPG": 4,
+        "capsules/Data/Images/Normal/014.JPG": 5,
+        "capsules/Data/Images/Normal/021.JPG": 2,
+        "capsules/Data/Images/Normal/000.JPG": 2
+      }
+    },
+    {
+      "class_name": "capsules",
+      "condition": "nonclean",
+      "space": "ordinary",
+      "tokens": 90,
+      "closer_cal_tokens": 60,
+      "cal_ref_ratio_min_median_max": [
+        0.3659262077472567,
+        0.8111463177543935,
+        1.9852913147899096
+      ],
+      "median_closer_cal_sources": 2.0,
+      "nearest_ref_sources": {
+        "capsules/Data/Images/Normal/028.JPG": 34,
+        "capsules/Data/Images/Normal/025.JPG": 14,
+        "capsules/Data/Images/Normal/029.JPG": 14,
+        "capsules/Data/Images/Normal/023.JPG": 28
+      },
+      "nearest_cal_sources": {
+        "capsules/Data/Images/Normal/017.JPG": 4,
+        "capsules/Data/Images/Normal/005.JPG": 8,
+        "capsules/Data/Images/Normal/001.JPG": 4,
+        "capsules/Data/Images/Normal/004.JPG": 3,
+        "capsules/Data/Images/Normal/012.JPG": 9,
+        "capsules/Data/Images/Normal/009.JPG": 3,
+        "capsules/Data/Images/Normal/008.JPG": 15,
+        "capsules/Data/Images/Normal/010.JPG": 7,
+        "capsules/Data/Images/Normal/019.JPG": 9,
+        "capsules/Data/Images/Normal/003.JPG": 5,
+        "capsules/Data/Images/Normal/007.JPG": 3,
+        "capsules/Data/Images/Normal/015.JPG": 2,
+        "capsules/Data/Images/Normal/006.JPG": 1,
+        "capsules/Data/Images/Normal/002.JPG": 2,
+        "capsules/Data/Images/Normal/018.JPG": 4,
+        "capsules/Data/Images/Normal/014.JPG": 5,
+        "capsules/Data/Images/Normal/000.JPG": 2,
+        "capsules/Data/Images/Normal/021.JPG": 3,
+        "capsules/Data/Images/Normal/022.JPG": 1
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "clean",
+      "space": "official",
+      "tokens": 10,
+      "closer_cal_tokens": 10,
+      "cal_ref_ratio_min_median_max": [
+        0.5225577929147488,
+        0.6893406084403704,
+        0.8344481978074576
+      ],
+      "median_closer_cal_sources": 5.0,
+      "nearest_ref_sources": {
+        "cashew/Data/Images/Normal/025.JPG": 4,
+        "cashew/Data/Images/Normal/024.JPG": 6
+      },
+      "nearest_cal_sources": {
+        "cashew/Data/Images/Normal/017.JPG": 6,
+        "cashew/Data/Images/Normal/016.JPG": 2,
+        "cashew/Data/Images/Normal/018.JPG": 1,
+        "cashew/Data/Images/Normal/001.JPG": 1
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "clean",
+      "space": "ordinary",
+      "tokens": 10,
+      "closer_cal_tokens": 10,
+      "cal_ref_ratio_min_median_max": [
+        0.5258909105547271,
+        0.6678060137732582,
+        0.8350545620856525
+      ],
+      "median_closer_cal_sources": 5.0,
+      "nearest_ref_sources": {
+        "cashew/Data/Images/Normal/025.JPG": 5,
+        "cashew/Data/Images/Normal/024.JPG": 4,
+        "cashew/Data/Images/Normal/026.JPG": 1
+      },
+      "nearest_cal_sources": {
+        "cashew/Data/Images/Normal/017.JPG": 3,
+        "cashew/Data/Images/Normal/001.JPG": 3,
+        "cashew/Data/Images/Normal/016.JPG": 3,
+        "cashew/Data/Images/Normal/018.JPG": 1
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "nonclean",
+      "space": "official",
+      "tokens": 60,
+      "closer_cal_tokens": 60,
+      "cal_ref_ratio_min_median_max": [
+        0.49950717815628143,
+        0.679545242695925,
+        0.9356501991377261
+      ],
+      "median_closer_cal_sources": 5.0,
+      "nearest_ref_sources": {
+        "cashew/Data/Images/Normal/026.JPG": 4,
+        "cashew/Data/Images/Normal/025.JPG": 15,
+        "cashew/Data/Images/Normal/024.JPG": 41
+      },
+      "nearest_cal_sources": {
+        "cashew/Data/Images/Normal/017.JPG": 31,
+        "cashew/Data/Images/Normal/016.JPG": 14,
+        "cashew/Data/Images/Normal/018.JPG": 2,
+        "cashew/Data/Images/Normal/001.JPG": 12,
+        "cashew/Data/Images/Normal/010.JPG": 1
+      }
+    },
+    {
+      "class_name": "cashew",
+      "condition": "nonclean",
+      "space": "ordinary",
+      "tokens": 60,
+      "closer_cal_tokens": 60,
+      "cal_ref_ratio_min_median_max": [
+        0.49669825824371716,
+        0.6907968205831534,
+        0.9054938024493924
+      ],
+      "median_closer_cal_sources": 5.0,
+      "nearest_ref_sources": {
+        "cashew/Data/Images/Normal/025.JPG": 15,
+        "cashew/Data/Images/Normal/024.JPG": 41,
+        "cashew/Data/Images/Normal/026.JPG": 4
+      },
+      "nearest_cal_sources": {
+        "cashew/Data/Images/Normal/017.JPG": 24,
+        "cashew/Data/Images/Normal/001.JPG": 20,
+        "cashew/Data/Images/Normal/016.JPG": 12,
+        "cashew/Data/Images/Normal/018.JPG": 3,
+        "cashew/Data/Images/Normal/010.JPG": 1
+      }
+    }
+  ],
+  "max_fullbank_replay_error": 6.85048383707032e-07,
+  "selected_tokens": 218,
+  "normal_query_rows": 448,
+  "interpretation": "Distinguish numerical patch similarity, visual similarity, memory coverage and image-cal tail. No threshold/weight/bank changes; no new detector evaluation."
+}

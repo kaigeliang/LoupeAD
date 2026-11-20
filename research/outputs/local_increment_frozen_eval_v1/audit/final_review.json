@@ -1,0 +1,487 @@
+{
+  "status": "INDEPENDENT_RESULT_AUDIT_PASS_SCIENTIFIC_NO_GO_FIXED_RECIPE",
+  "receipt_sha256": "39ee8821d9639cdbec054b9dd804b0dfda12e8adf553d2d268f7016bd791c165",
+  "synced_remote_sha256": {
+    "audit_source.py": "c3f1507ff7a49eeb0d2c7157b3c49ca09de3c320cd2125a2299460b7d2bfb9a9",
+    "distance_samples.json": "953e1d00198ad540886ce1a71284077e902f1f10bf4562bf30a50bd336757170",
+    "metrics_recompute.json": "c42e45a2974b03378d0af92fbc2c9e9b864c5e8d751fd09f49ae8815a375389b",
+    "receipt.json": "39ee8821d9639cdbec054b9dd804b0dfda12e8adf553d2d268f7016bd791c165"
+  },
+  "audit_log_sha256": "4385f2c55063831f8f5bc8f678d10ac34d2e1ca40e4097d6c1ab3e67512058cd",
+  "auditor_sha256": "c3f1507ff7a49eeb0d2c7157b3c49ca09de3c320cd2125a2299460b7d2bfb9a9",
+  "checks": 504313,
+  "numeric_values": 556525506,
+  "input_files_start_end_verified": 4496,
+  "audit_seconds": 202.63150375778787,
+  "max_full_bank_distance_error": 1.0151277965372851e-06,
+  "failed_boolean_gates": 38,
+  "total_boolean_gates": 96,
+  "new_model_forwards_by_auditor": 0,
+  "new_GPU_calls_by_auditor": 0,
+  "new_training_updates_by_auditor": 0,
+  "native_GT_decodes_by_auditor": 0,
+  "old_proxy_reaudit": false,
+  "original_proxy_status": "PROXY_COLLAPSE_STOP unchanged",
+  "pooled": [
+    {
+      "FN": 19,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "official",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 0,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 14,
+      "FP": 7,
+      "anomaly": 64,
+      "arm": "raw_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 9,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 16,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "raw_two_layer",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 0,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 15,
+      "FP": 3,
+      "anomaly": 64,
+      "arm": "rotation_map_mean",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 15,
+      "FP": 3,
+      "anomaly": 64,
+      "arm": "rotation_score_mean",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 9,
+      "FP": 2,
+      "anomaly": 64,
+      "arm": "ordinary_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 10,
+      "FP": 4,
+      "anomaly": 64,
+      "arm": "ordinary_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 4,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 8,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "protected_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 13,
+      "FP": 5,
+      "anomaly": 64,
+      "arm": "protected_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 8,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 12,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "shuffled_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 4,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 21,
+      "FP": 5,
+      "anomaly": 64,
+      "arm": "shuffled_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 15,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 7,
+      "FP": 3,
+      "anomaly": 64,
+      "arm": "synthetic_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 9,
+      "FP": 7,
+      "anomaly": 64,
+      "arm": "synthetic_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 7,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 95,
+      "FP": 11,
+      "anomaly": 384,
+      "arm": "official",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 17,
+      "new_FN": 8,
+      "new_FP": 9,
+      "normal": 384
+    },
+    {
+      "FN": 89,
+      "FP": 46,
+      "anomaly": 384,
+      "arm": "raw_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 64,
+      "new_FN": 22,
+      "new_FP": 19,
+      "normal": 384
+    },
+    {
+      "FN": 87,
+      "FP": 17,
+      "anomaly": 384,
+      "arm": "raw_two_layer",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 23,
+      "new_FN": 15,
+      "new_FP": 15,
+      "normal": 384
+    },
+    {
+      "FN": 86,
+      "FP": 17,
+      "anomaly": 384,
+      "arm": "rotation_map_mean",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 20,
+      "new_FN": 8,
+      "new_FP": 5,
+      "normal": 384
+    },
+    {
+      "FN": 99,
+      "FP": 15,
+      "anomaly": 384,
+      "arm": "rotation_score_mean",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 23,
+      "new_FN": 16,
+      "new_FP": 3,
+      "normal": 384
+    },
+    {
+      "FN": 54,
+      "FP": 22,
+      "anomaly": 384,
+      "arm": "ordinary_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 24,
+      "new_FN": 9,
+      "new_FP": 12,
+      "normal": 384
+    },
+    {
+      "FN": 64,
+      "FP": 36,
+      "anomaly": 384,
+      "arm": "ordinary_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 38,
+      "new_FN": 13,
+      "new_FP": 18,
+      "normal": 384
+    },
+    {
+      "FN": 54,
+      "FP": 24,
+      "anomaly": 384,
+      "arm": "protected_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 38,
+      "new_FN": 19,
+      "new_FP": 19,
+      "normal": 384
+    },
+    {
+      "FN": 82,
+      "FP": 36,
+      "anomaly": 384,
+      "arm": "protected_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 55,
+      "new_FN": 17,
+      "new_FP": 17,
+      "normal": 384
+    },
+    {
+      "FN": 77,
+      "FP": 8,
+      "anomaly": 384,
+      "arm": "shuffled_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 32,
+      "new_FN": 22,
+      "new_FP": 4,
+      "normal": 384
+    },
+    {
+      "FN": 132,
+      "FP": 27,
+      "anomaly": 384,
+      "arm": "shuffled_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 99,
+      "new_FN": 26,
+      "new_FP": 13,
+      "normal": 384
+    },
+    {
+      "FN": 38,
+      "FP": 31,
+      "anomaly": 384,
+      "arm": "synthetic_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 29,
+      "new_FN": 6,
+      "new_FP": 21,
+      "normal": 384
+    },
+    {
+      "FN": 56,
+      "FP": 58,
+      "anomaly": 384,
+      "arm": "synthetic_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 59,
+      "new_FN": 10,
+      "new_FP": 25,
+      "normal": 384
+    }
+  ],
+  "worst": {
+    "official": {
+      "FN_sources": 24,
+      "FP_sources": 9
+    },
+    "ordinary_max": {
+      "FN_sources": 16,
+      "FP_sources": 18
+    },
+    "ordinary_top": {
+      "FN_sources": 13,
+      "FP_sources": 11
+    },
+    "protected_max": {
+      "FN_sources": 22,
+      "FP_sources": 17
+    },
+    "protected_top": {
+      "FN_sources": 17,
+      "FP_sources": 12
+    },
+    "raw_max": {
+      "FN_sources": 25,
+      "FP_sources": 18
+    },
+    "raw_two_layer": {
+      "FN_sources": 23,
+      "FP_sources": 12
+    },
+    "rotation_map_mean": {
+      "FN_sources": 20,
+      "FP_sources": 6
+    },
+    "rotation_score_mean": {
+      "FN_sources": 24,
+      "FP_sources": 5
+    },
+    "shuffled_max": {
+      "FN_sources": 33,
+      "FP_sources": 13
+    },
+    "shuffled_top": {
+      "FN_sources": 21,
+      "FP_sources": 3
+    },
+    "synthetic_max": {
+      "FN_sources": 14,
+      "FP_sources": 24
+    },
+    "synthetic_top": {
+      "FN_sources": 10,
+      "FP_sources": 17
+    }
+  },
+  "key_contrasts": [
+    {
+      "GT_supported_losses": 10,
+      "GT_supported_rescues": 51,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "official",
+      "new_FN": 10,
+      "new_FP": 17,
+      "nonGT_rescues": 0,
+      "removed_FP": 4,
+      "rescued_FN": 51
+    },
+    {
+      "GT_supported_losses": 10,
+      "GT_supported_rescues": 43,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "raw_two_layer",
+      "new_FN": 10,
+      "new_FP": 16,
+      "nonGT_rescues": 0,
+      "removed_FP": 9,
+      "rescued_FN": 43
+    },
+    {
+      "GT_supported_losses": 12,
+      "GT_supported_rescues": 12,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "ordinary_top",
+      "new_FN": 12,
+      "new_FP": 11,
+      "nonGT_rescues": 0,
+      "removed_FP": 9,
+      "rescued_FN": 12
+    },
+    {
+      "GT_supported_losses": 24,
+      "GT_supported_rescues": 31,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "official",
+      "new_FN": 24,
+      "new_FP": 33,
+      "nonGT_rescues": 6,
+      "removed_FP": 8,
+      "rescued_FN": 37
+    },
+    {
+      "GT_supported_losses": 25,
+      "GT_supported_rescues": 26,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "raw_two_layer",
+      "new_FN": 25,
+      "new_FP": 28,
+      "nonGT_rescues": 4,
+      "removed_FP": 9,
+      "rescued_FN": 30
+    },
+    {
+      "GT_supported_losses": 23,
+      "GT_supported_rescues": 7,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "ordinary_max",
+      "new_FN": 25,
+      "new_FP": 12,
+      "nonGT_rescues": 0,
+      "removed_FP": 12,
+      "rescued_FN": 7
+    }
+  ],
+  "interpretation": [
+    "Primary protected_max does not meet reduced-FN-without-extra-FP goal: noncleanFP/FN36/82 versusofficial11/95 andordinary_max36/64.",
+    "Against same-readout ordinary_max, primary has18moreFN at identical36FP across six shifts; clean5FP/13FN is worse thanordinary4/10. Do not generalize this count comparison into all-source or population dominance.",
+    "Prespecified secondary protected_top has clean1FP/8FN versusofficial1/19 andordinary_top2/9: retain this clean-sample positive. Under sixshifts it ties ordinary_top at54FN but adds2FP(24vs22); it is not a substitute primary success.",
+    "Primaryvsordinary_max:7rescues(allGTsupported),25newFN(23previouslyGTsupported);12newFP and12removedFP. Counts demonstrate source swaps, not stable protection.",
+    "Primaryvsofficial:37rescues(31GTsupported,6nonGT),24newFN(all24previouslyGTsupported),33newFP and8removedFP. NonGT does not automatically mean background.",
+    "All64normal and64anomaly sources evaluated across7conditions;384normal and384anomaly nonclean observations are repeats of64sources each, not768independent images.",
+    "Shuffled_top8FP/77FN versusofficial11/95 on sixshifts is an observed control positive, not authorization to relabel the winner or establish correct-pair novelty.",
+    "Oldproxygate failure remains; new user authorization permitted fixed-weight detection diagnosis, not retroactive qualification pass.",
+    "Pairedbootstrap intervals conditional on theseK4references/calibration andhistoricallyexposed cohort; no independent generalization or physical recapture claim.",
+    "Spatial results reuse pinned oldGT grids and quantify overlap, notcausal defect attribution. Bdidnot independently viewRGBcards inthis audit.",
+    "Production timings cover shared all-arm/cache pipeline, notisolated per-method inference speed."
+  ],
+  "resource_closeout": "CPU subprocess exited0; Bhasno running model/GPU/training jobs or pending audit process. Compact artifacts retained forAarchive; temporary synthetic fixture automatically removed."
+}

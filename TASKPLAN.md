@@ -3,11 +3,200 @@
 ## 当前写作任务：最新成果 CVPR 论文（2026-11-20）
 
 - 用户授权：拉取最新结果并完成内容充实的 CVPR 格式 paper PDF；本轮只进行证据审计、写作、图表生成与排版，不启动新模型实验。
-- 分支：`docs/hifusion-paper-current`，基线 `3c1c40f6`；最新科学依据固定为 `origin/main` 的 `c9999789b675ce5d0dba56c97a1d65b0d3fc19c4` 月度归档，包含旧稿之后的全 shot 及 global/local 结果。
+- 分支：`docs/hifusion-paper-current`，基线 `3c1c40f6`；已正常同步 `dev@e9c116d0`；本文完成结果依据固定为 `origin/main` 的 `c9999789b675ce5d0dba56c97a1d65b0d3fc19c4` 月度归档，包含旧稿之后的全 shot 及 global/local 结果。
 - 状态：COMPLETE / NUMERIC_REVIEW_PASS / PDF_QA_PASS；A 完成英文 CVPR 新稿与编译，B 独立核验最新汇总表/正文并编写限定补充材料。正文8页、参考文献及AI使用说明1页、附录34页；43页渲染和字体/引用检查通过；阅读版9页与完整43页PDF已交付至本机 `output/pdf/`。原报告及冻结归档保持字节不变。
 - PR：[Draft #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57)，指向dev，待人工科学审阅；[检查回执](report/hifusion/generated/validation.json)。
 - 唯一写作入口：[报告导航](report/README.md)；新稿 `report/hifusion/HiFusion.tex`。核心结论区分 scorer×geometry 交互、最新多骨干开发结果和正常校准失败，不作独立确认或同成本 SOTA 主张。
 
+## 当前方向：HiCrop 全 shot 与多指标改进
+
+用户指定以 HiCrop 为研究主线：DINOv3 裁块定位与整图判别结合，覆盖 VisA 和 MVTec 的多 shot、多指标；研究进行中，不宣称全指标 SOTA。近期已完成的跨骨干、跨尺度与四档预算结果见 [结果索引](research/outputs/README.md)。最新整图/局部实验仍在其他聊天运行，尚未封存，不将其运行中目录视为本仓库的最终模型。
+
+本次从历史分支选择性导入裁块误报诊断、SubspaceAD 同参考比较及参考影响归因，历史来源 `research/hifusion-next-diagnosis` commit c97a0fe4；没有整合其他探索。历史结果保留其原协议、停止结论和数据暴露限制。快照仍依赖原始模型、数据、服务器路径和其他既有输出，不能仅凭本仓库声称可独立复现。
+
+## 当前：AB-011 正常参考局部收缩校正小试
+
+用户授权针对局部正常外观与校准不匹配设计改进并小规模验证，禁止测试调参。A实现/执行，B baseline_audit 独立预审及结果复核（独立目录/tmp/cv-local-contraction-b-review）。
+
+- 分支research/local-contraction，[draft PR52](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/52)指向dev，基于8549103（依赖未合并PR51），工作树project/robustness-next-plan；不改旧冻结输出/报告，不合并dev/main。
+- 只用原K4正常参考拟合跨来源适配前后距离收缩；各源自身及全部旋转排除。ordinary权重不动；20cal仅各臂原q95，不拟合局部规则或进bank；128历史query含全部64正常×7，不能称独立确认。
+- 主候选local_contraction；ordinary、official、raw_two_layer，及local_density、shuffle_contraction机制对照全部预报；全局缩放作等价自检，不选次要臂救主结论。
+- 预算：0新encoder/训练，仅缓存特征计算；最多1800秒共享GPU检索/6GiB，原2类K4/seed0，不扩数据。冻结公式后执行一次，不根据test扫参。状态COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE，冻结源码9dd41ee / contract6c35397c；CPU8行为门通过、B预审PASS。结果入口research/outputs/local_contraction_v1/README.md。
+- 成功门：六扰动相对ordinary移除至少1FP、无新FP、无新FN，保留全部41既有救回；clean无新FP/FN。另报相对官方及简单双层、来源worst与GT支持。技术通过不等于科学通过，失败即停此固定配方。
+- 主候选六扰动7FP/112FN对ordinary22/54；移除16FP又新增1FP、丢58原TP，41原救回只留8（7有GT支持）；clean0/20对2/9。全部4科学门失败，停止固定配方，不按test改参。205.67秒/889.10MiB，0新encoder/训练。A完成6页15观察审图；B独立299551项/40726276数值PASS，3807输入末尾hash、全部936记录/14阈值/6272行与配对门一致。固定384参考距离及758 query全库NN抽查通过。技术PASS不翻科学NO_GO。
+- 人工授权COVERED_BY_LATEST_USER_INSTRUCTION；A技术验收/B预审覆盖运行，普通任务push已授权。
+
+## 303/272正常参考覆盖与校准缓存定位（已完成）
+
+用户明确要求只用已有缓存区分参考覆盖不足与适配后校准问题，不跑新实验、不拿测试图调参。A直接进行CPU数值/视觉诊断，自检不称独立B审核；沿research/local-increment-frozen-eval / draft PR51。
+
+- 固定两目标已有七条件的official/ordinary top1%并集，比较原K4×8旋转bank及原20cal正常图保留格的最近邻；两池大小不同，仅作覆盖证据，不将cal加入bank、不输出新检测成绩。
+- 重放原ordinary rank8矩阵的NumPy FP64代数以恢复缓存未存的NN索引，核对旧距离；不加载/运行图像encoder，不训练/GPU/新GT解码。权重/阈值/参考身份不变。
+- 同时检查全部64正常来源的448已有观察及40cal的排名/收缩比例；目标test仅用于定位，不用于选择参考或拟合。
+- 状态COMPLETE_CPU_CACHE_SELF_CHECK；[既有唯一入口](research/outputs/local_increment_frozen_eval_v1/README.md)已补全。218格重放最大误差6.86e-7、202绑定输入末尾重hash、5758本地自检；2页固定clean top3共6行AI审图，未派B。CPU24.26秒，0 encoder/训练/GPU。
+- 303的13/15、272的10/10评分格在原/适配空间均有更近cal局部：原K4相对覆盖缺口先已存在。两目标相对cal排名18/20→19/20，分数保留38.75%/40.17%而阈值仅35.66%/36.39%；q95与尾部身份核对无误。303最高格细化为胶囊旁背景暗点，272为正常表面。未证明补覆盖即可无损降FP，不将cal/test加bank，不改阈值或启动新实验。
+
+## 普通增强top1%新增误报缓存分析（已完成）
+
+用户要求保留普通增强的漏检收益，先分析误报集中位置，明确不重跑实验。A直接完成已有CSV/距离图/GT网格诊断与正常案例AI审图，自检不称B独立审核；沿research/local-increment-frozen-eval / draft PR51。
+
+- 范围：原封存936观测（896query、40cal），不新训练/推理/GPU，不改权重/阈值/原预测，不扩样本或恢复旧配方。
+- 分析新增FP来源/条件/评分格、41次救回与所有原成功/正常图；三项只读缓存反事实为去不完整视野格、去最外一圈网格、同20cal最大值阈值。保持top-k分母，不扫参，不作新方法/独立确认主张。
+- 状态COMPLETE_CPU_CACHE_SELF_CHECK；结果补入[既有唯一入口](research/outputs/local_increment_frozen_eval_v1/README.md)。全部936×2分数精确重放，6354本地自检；9页26正常报警观察全AI审图，未独立派B。0模型/训练/GPU/新GT解码。
+- ordinary_top对official六扰动救41、丢0，全部救回有GT格支持；新增12FP仅5来源，9次集中303/272且clean已误报。去不完整格22/54→16/59，max20→2/153，未找到无损降误报规则；保留普通增强收益，后续先核正常参考/校准覆盖，不在5张test正常图上选参，不自动开展新实验。
+
+## AB-010 冻结模型真实检测补评（已完成）
+
+用户明确要求用已冻结模型补做真实检测，不重新训练/调参；保留旧代理STOP。A完成推理、评价、30例AI审图与归档，B baseline_audit完成独立源码和数值复核。状态 **COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。
+
+- 新分支research/local-increment-frozen-eval；[draft PR51](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/51)已创建，冻结7fdd4d5，依赖3109355及draft PR50祖先；不合并dev/main，不改报告/旧冻结证据。[唯一结果入口](research/outputs/local_increment_frozen_eval_v1/README.md)。
+- 两类K4/seed0，128历史query含全部64正常×7条件，40clean cal；8旧checkpoint SHA不变，13预设臂全报，主protected_max/次protected_top不重选。不是独立确认，没有扩到182余集。
+- 真实六扰动FP/FN：protected_max36/82、official11/95、ordinary_max36/64、raw_two_layer17/87；主候选未达少漏检且不增加误报。protected_top24/54对ordinary_top22/54，同样无保护机制额外优势。
+- 主候选对official救回37/新增24FN，31救回有GT格支持、6非GT（其中2背景边缘）；新增33FP/消除8FP。全部正常数值评价，141唯一变化案例生成图册；实际AI审图30例含13正常与所有8含clean非GT，不冒称全图目视审查。
+- 实际772新forward、0优化更新；生产828.30秒/评价40.90秒，峰值allocated780.01MiB，共享A6000已释放。预算800/1500秒/24GiB未超；旧396forward/230.91秒单列。
+- B真实独立504313项/556525506数值PASS，4496输入末尾重hash；全936mask/12168score/11648CSV/96门和固定448token×6全库FP64距离通过，38/96科学子门失败。技术正确不等于方法有效。
+- 停止该固定配方，不重训/调阈值/重选次要读出；旧PROXY_COLLAPSE_STOP原字节保留。用户授权覆盖此次任务分支push；没有待重复运行确认或自动扩大实验。
+
+## AB-010前阶段：局部增量保护训练与代理门停止（保留）
+
+用户最新明确授权按既定方案实现和运行，包含普通增强适配、简单双层与全部正常图；覆盖上一轮仅设计状态。A负责实现、运行、评价与集成，B baseline_audit 在独立目录做协议/源码/结果审核，无用户转交微任务。SPACE/RTC继续USER_STOPPED，不恢复、不合并或修改报告。
+
+- 分支research/local-increment，工作树project/robustness-next-plan，起点0ddbb31；依赖上一方案分支及PR49祖先；[draft PR50](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/50)指向dev，未合并，不假定dev含有最新研究。
+- 范围：两类K4/seed0、128历史query含64正常×7条件、40独立clean cal；只用8正常参考来源训练。不是独立确认，不读182余集来调参。
+- 预算：3000新encoder forward / 1800秒GPU流程 / 24GiB；预计1164 forward，4训练臂×2类×600更新。原四旋转与官方对照从完全相同的封存输入重放，fresh mid/deep检查距离与mask一致。
+- 状态VERIFIED_PROXY_GATE_STOP / REAL_QUERY_EVALUATION_NOT_RUN（冻结bf8d9f8，B预审PASS / 独立CPU27项PASS）；[唯一实验入口](research/outputs/local_increment_v1/README.md)，[已授权上一方案](research/outputs/robustness_next_plan_v1/README.md)。A完成实现后冻结，B预审通过才启动；原始GT只在预测与阈值seal后评价。
+- 主要候选protected_max，protected_top固定次要结果；同表示×读出交叉，normal-only适配、synthetic分类、shuffled增量、官方、rawmax、rawdual与四旋转强对照完整保留。
+- 人工运行授权COVERED_BY_LATEST_USER_INSTRUCTION，无待重复确认；旧冻结材料保持。实际完成396 forward、8checkpoint/4800更新，capsules heldout代理能量比0.46424触发预设0.5门，在query前停止；真实64正常+64异常测试、rawdual等检测对照NOT_RUN。B独立11663项/141782610数值审计PASS（0新模型/GPU/query/GT）；已确认唯一触发capsules heldout。代理改善不稳定跨编辑迁移，真实检出效果未知；归档固定失败，不扫参或自动绕门。
+
+## SPACE对AnomalyDINO的鲁棒性资格复核（历史完成，后续补测已取消）
+
+用户明确优先AnomalyDINO，机制基础模型随后再补。A已直接完成已封存结果的896对源×条件核对，0新模型/训练/GPU/原图或GT解码；未派B、未称新独立审核。[唯一入口](research/outputs/space_rtc_v1/README.md#anomalydino基线鲁棒性复核后续cpu分析)，沿research/space-rtc与draft PR49。
+
+现有协议下SPACE clean FP/FN24/27对AnomalyDINO1/19；六扰动215/121对11/95；各自clean新增FP/FN85/11对9/8。两者clean均正确的39正常+30异常来源上，SPACE79FP/4FN对AnomalyDINO3FP/8FN，仍为误报/漏检取舍，没有整体鲁棒优势证据。
+
+状态COMPLETE_A_CACHE_AUDIT / STRICT_MATCHED_INPUT_COMPARISON_NOT_RUN。原始来源/参考/cal一致，但DINO448保比例float扰动与SPACE256方形uint8扰动不同，不能称严格相同拍摄条件排名。当时拟先共同RGB生成扰动、再各用原预处理比较；用户随后放弃SPACE，现已取消该补测，保持未重训、未追加GPU推理、未重启RTC。原AB-009负结果及完成回执不改判；本轮只维护补充证据与任务分支，不合并或改报告。
+
+## SPACE论文重实现与RTC四臂小试（AB-009，完成、固定配方停止）
+
+用户授权的四臂小试已完成；A实现执行/AI审图，既有B独立审核。状态 **COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**，58/144门失败；完整论文标准性能仍未复现，不将短程few-shot适配冒称官方代码或论文分数复现。
+
+| 项目 | 当前状态 |
+|---|---|
+| 分支 / 依赖 | research/space-rtc、project/space-rtc；冻结源码a5b3525、contract9051c021；[draft PR49](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/49)，依赖PR48，不合并dev/main |
+| 范围 | capsules/cashew，seed0；每类K4训练+8地图归一化+20正常cal；128历史query含64正常×7条件，非独立确认；每臂10k步，共享5k预热 |
+| 结果 | 六扰动FP/FN：SPACE215/121，同增强163/122，同门控增强蒸馏241/81，RTC161/141；RTC少误报但增加漏检，clean保护也失败 |
+| 缺陷支持 | RTC对同增强六扰动新增25FN，其中19原有GT超阈值支持；全部七条件8救回仅1GT支持。15次跨对照NO_GT救回全AI目视单列，不把GT外都叫背景 |
+| 基线边界 | SPACE重实现clean FP/FN24/27，标准性能未建立；后续若继续应先补基线实现/训练/校准资格，当前未新启动 |
+| 核验 / 成本 | B独立92044项/469768635数值PASS，A13页44唯一变化案例AI审图；实际50k优化步、训练5974.24秒，pipeline6356.98秒，GPU已释放；大缓存远端保留 |
+| 交付 / 决定 | [唯一结果、逐图证据和复现入口](research/outputs/space_rtc_v1/README.md)。A技术验收完成，科学NO_GO；停止此配方，不扫参/扩大实验/改报告，既有授权覆盖任务push |
+
+
+## SPACE正文审查与改进设计（历史记录，路线已停止）
+
+用户要求先研究SPACE及可改进点。A已核arXiv v1方法、评分、实施说明与附录伪代码；[唯一结果入口](research/outputs/space_review_v1/README.md)。SPACE本身用max，不套用AnomalyDINO top15失效。提出正常拍摄变化下的师生残差传输一致性，门控单独消融，必须击败同增强普通蒸馏；r0=0时二者等价，正常稳定不保证缺陷保护。
+
+状态PAPER_REVIEW_COMPLETE / OFFICIAL_CODE_NOT_LOCATED / DESIGN_ONLY；有界搜索未定位可核验作者仓库，未称读过官方代码或确认SPACE已出现假设失效。0模型/训练/性能重算；A自检，未派B。保留上一版设计而不直接移植异常特征增量；后续需实现/资产资格及同预算基线，不自动训练、合并或改报告。
+
+## 缺陷增量守恒适配（设计完成，未运行）
+
+用户要求先核对已做工作，再提出解决当前鲁棒性问题的新方法。A直接完成有界历史排重、三个作者摘要核查与[完整方法/消融/停止方案](research/outputs/defect_increment_design_v1/README.md)。冻结DINO后的小适配器拟通过正常/局部编辑×clean/扰动四元组保护局部增量，同时控制正常上尾，使用独立cal重新校准局部max。适配器、合成训练和一致性均有先例，全球原创及效用未建立。
+
+状态DESIGN_ONLY / NOT_RUN；A自检，0模型/训练/性能重算，未派B。拟K4正常来源训练、原128历史query含64正常、强简单对照与完整正常代价；运行超参数/资产预算尚未冻结，未排队，不自动重启旧方案。原AB-008结果与缓存分析保留；当前仍沿research/acquisition-state / draft PR48（依赖47/46/45），不合并dev/main或改报告。
+
+上一阶段：用户授权的新增错误缓存拆分已完成，A直接CPU分析/自检（非B独立审核），[唯一分析入口](research/outputs/acquisition_state_v1/cache_attribution/README.md)。896官方分数精确重放、768配对含64正常来源；9新增FP分为4次边界越界、1次距离×mask交互、4次有效域距离变化；8新增FN的GT均未被mask删去，5次总降分主要来自无GT支持格。保留全部正常代价、旋转投影敏感度和逐例证据；0模型/训练/原图解码，旧阈值及结果不变，不自动运行新方法。
+
+2026-11-04最新指令先分析官方方法再考虑改进：A完成[基线链路与配对失效分析](research/outputs/acquisition_state_v1/baseline_diagnosis.md)，直接重算已封存CSV、自检，不称独立审核。新增9次FP/8次FN涉及8正常/5异常来源；本次0模型forward，AB-008固定版本继续停止，后续先定位边界、mask、距离与聚合的贡献，不自动续跑新方法。
+
+## AB-008：拍摄条件鲁棒性（完成、固定版本停止）
+
+用户2026-11-04授权实验，随后明确主目标为拍摄条件鲁棒性并选择光照、旋转和轻微模糊。A端到端实现/执行，B完成独立协议、源码与数值审核，无用户转交微任务。
+
+| 项目 | 当前状态 |
+|---|---|
+| 分支 / 依赖 | research/acquisition-state、project/acquisition-state；冻结f6ef8a5；[draft PR48](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/48)，依赖PR47/46/45，不自动合并 |
+| 范围 | 两类K4/seed0，128历史query（64正常）×7条件＋40clean cal；各臂clean-only q95跨条件固定；无未见确认资格 |
+| 结果 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；六扰动候选FP/FN16/87，对四旋转score_mean15/99、map_mean17/86；93门中11失败。相对map_mean未建立新增价值，不能只据少12次FN称成功 |
+| 失效 | bright新增FN、+12°相对map_mean新增FN、组合相对score_mean新增FP；cashew074/dim贡献格全无GT支持，非缺陷救回单列 |
+| 成本 | 4092forward、零训练/反传；预测375.75秒含bank/检索/IO、不含load；allocated峰值936MiB，GPU已释放；原6000forward/3600秒/24GiB限额未触发 |
+| 核验 | A CPU10行为检查；B预审209公式检查；独立预测52490、评价763060检查，432全bank FP64距离和28GT几何；判决一致。AI审图范围见唯一结果入口，不冒称人工/全模型重现 |
+| 交付 | [完整结果、方法、失败个案与复现](research/outputs/acquisition_state_v1/README.md)；完整特征/地图大缓存远端保留，本地逐图CSV无损gzip封装 |
+| 决定 / 下一步 | A技术验收完成，科学NO_GO；19张变化卡已由B全部AI审图，正常/非GT证据完整保留。停止固定状态选择，不扩参或自动续跑，不修改报告/提交成果；结果归档到任务分支 |
+
+AB-007内容转移在用户改目标后停止实施：0forward，只建分支及只读检查；旧设计原样保留。本轮实验授权由用户明确新指令覆盖，无待人工审批动作。
+
+## AB-007：从旧失败提出双向局部内容转移（设计完成、未运行）
+
+用户2026-11-04要求继续找值得解决且不重复的问题，先想清方法与验证方案，能由A完成的直接做，明确“先别跑实验”。本次只交付科学设计，覆盖历史自动续题/运行授权；不启动新实验或B微任务。
+
+| 项目 | 当前安排 |
+|---|---|
+| A / B | A直接完成失败证据与先例核查、方法及验证设计、文档自检；未委派B，不称独立科学复核 |
+| 分支 / 起点 | research/evidence-map，project/evidence-map，起点0372821e80c7cc612fc10efe19be5a604867c5d5；沿draft PR47交付，保留PR46/45依赖；不合并dev/main |
+| 授权 / 实际边界 | 既有文档/代码只读与有限公开先例核查，新增一个方案入口及必要导航、任务分支commit/push；0模型/训练/GPU/服务器/新原图或像素GT/性能重算 |
+| 问题 / 假设 | 正常热点也能被替换消除；检验候选内容是否在查询移除与两张正常图插入时同时产生局部响应，并超出单向/均值/错位控制。可转移性可能仍不等于缺陷语义 |
+| 方案 | 两方向四编辑图，固定环带比较，接收图排除自身全部旋转bank；不训练、无GT提案；normal-max20补检OR不变official |
+| 预定验证 | 128历史query（含64正常）＋40cal、两类seed0/K4；全正常评估、GT/非GT/背景救回及原成功丢失，固定强对照；未来计划上限6000 forward/3600秒，当前未执行 |
+| 结果入口 | [完整方法、排重、公式、对照、预算及停止条件](research/outputs/reciprocal_evidence_design_v1/README.md)；DESIGN_ONLY / NOT_RUN，全球原创性与效用未建立 |
+| A决定 / 下一步 | 设计材料交付完成；不是方法GO或执行预检PASS。保持实验NOT_RUN，不自动实现、重启或扩数据；未来实施需按具体用户指令再冻结代码/资产/数值资格 |
+
+## AB-006：允许变化与缺陷区分的问题资格审查（A直接完成）
+
+用户2026-11-04修订协作方式：“这边你可以完成的就先完成……比较大的任务才进行分工……这里的审查你都可以完成”。因此取消本次B交接，普通小任务由A端到端推进；原派发卡可由4b4b644恢复，未启动B或创建B工作区。
+
+| 项目 | 完成情况 |
+|---|---|
+| 范围 / 执行者 | A完成本地证据、3个公开来源和5个论文入口的有界资格审查；其中MMAD正文遇访问验证，仅以作者仓库支持相应结论；未称独立审核 |
+| 分支 / 起点 | research/evidence-map，起点4b4b644；沿PR47交付，保留PR46/45依赖；未合并dev/main |
+| 主要发现 | LogicQA已有正常性定义＋少量正常图；Echo已有领域知识/参考检索；SCAN出版社摘要明确规则驱动检测。LOCO有公开逻辑约束；MMAD知识含异常描述；SCAN/FLAW官方入口未核到可用资产 |
+| 结果 | DUPLICATES_EXISTING_GENERIC_FRAMING / NOT_READY_DATA_FOR_VISA；不以“增加验收规格/语义”作为当前新方法立项，不证明所有相关方法无效 |
+| 交付 | [资格结论及来源](research/outputs/normality_spec_qualification_v1/README.md)，含本地反例、预算边界、最小设计草案与机器来源表 |
+| 验证 / 边界 | A文档/链接/来源hash自检；0模型/训练/GPU/服务器/新原始图像或像素GT/性能重算/新标注；旧冻结证据和报告不变 |
+| 流程修订 | AGENTS、TEAM_WORKFLOW、B提示词明确小任务A直接处理；较大工作包或关键独立复核再委派B，不要求用户逐步转交 |
+| 后续 | 此次有界审查完成；用户后续设计请求已由AB-007接续，原语义规格资格结论保持，不启动实验 |
+
+## AB-005：跨版本方法、失败与证据缺口梳理（完成）
+
+用户2026-11-03要求系统梳理已做方法、失败原因、缺失证据与真正未解决的问题，明确先不重复跑实验。本次最新指令覆盖历史自动续题队列。
+
+| 项目 | 当前安排 |
+|---|---|
+| A / B | A完成19机制家族综合；B（baseline_audit）独立复核PASS，四项措辞/遗漏修正已验收；A技术APPROVED仅指本次证据材料 |
+| 分支 / 依赖 | research/evidence-map，project/evidence-map；固定base 524155a（未合并PR46，继承PR45）；[PR47](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/47)已推送、draft待审；不自动合入dev/main |
+| 授权 / 禁止 | 只读既有本地文档、标量结果和来源哈希；维护本任务文档、提交及push。0新模型/训练/GPU/服务器/新GT/性能重算；不重启旧STOP或新方向 |
+| 范围 | 旧results_audit的94阶段记录＋当前树及已登记worktree的后续证据；目录数量不等于独立方法数量；区分固定配方失败、有限阳性、不确定、工程失效和NOT_RUN |
+| 交付 / 检查 | [跨版本证据图谱](research/outputs/research_evidence_map_v1/README.md)，168目录、94旧审阅、247补充JSON索引；151旧引用与37直接引用hash一致，B复核绑定正文039ff2f4；链接/变更范围检查完成，旧协议/结果/报告原样保留 |
+| 结论 / 下一步 | 保留多尺度/融合/旋转/扩库/压缩/拒判等有限阳性；任务验收语义、动作收益预测及因素身份仍缺证据，不是新方法GO。本轮停止，未来数据资格/实验、dev/main合并另按用户明确授权 |
+
+## AB-004：产品像素敏感性补检（完成、固定配方停止）
+
+用户2026-11-03授权分析正常热点、提出真正不同的新方法并小规模验证，正常图一起评估。本轮已完成，科学NO_GO；下一动作仅复核/人工决定，不重启搜索。
+
+| 项目 | 当前状态 |
+|---|---|
+| A / B | A设计/实现/执行并AI目视19卡；B独立预审、全量数值审计及关键卡复核 |
+| 分支 / 依赖 | research/product-attributed-rescue，project/product-attributed-rescue；依赖未合并PR45 df7bc80；[PR46](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/46)待审、未合并 |
+| 冻结 / 修订 | 原75fc9a8的RMS方向资格STOP保留；57a27d8仅将数值差分方向改单位L2，检测公式/阈值不变；B预审通过，修订资格8/8通过 |
+| 范围 / 成本 | K4 RGB支持、raw top2输入梯度；128历史开发query含64正常＋40cal×3ref；累计248F+1016B=1264≤1280，零训练/新图/182余集访问 |
+| 结果 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：候选FN48/FP7/GT救回3；官方51/4，raw42/4/GT6，简单full位置46/4/GT5；候选新增3GT、丢原6GT、去3背景救回、新增3正常FP |
+| 机制 | 正常产品热点也高梯度归因；真正边界缺陷可能落在F外；top2截断改变cal尾阈值。不能由这轮失败推出特征原则上不可分 |
+| 验证 | CPU250pass7skip+7行为、独立auditor37自测；B116676项/5311022数值核验、2016全bank NN、统计差0；运行GPU已释放 |
+| 交付入口 | [完整结果、逐图归因、原失败与复现](research/outputs/product_attributed_rescue_v1/README.md)；大梯度数组远端保留 |
+| 审批 / 下一步 | A技术APPROVED、科学NO_GO；本次用户指令覆盖小试与任务push。停止本配方不调参/扩确认；dev/main合并仍须单独人工决定 |
+
+## AB-003：双层共享正常组合解释小试（完成、固定配方停止）
+
+2026-11-03用户授权针对真实缺陷证据与正常热点提出新方法，先验证减少漏检且不增加正常误报。本轮已按固定小试完成；不因主指标点增益改判。
+
+| 项目 | 当前状态 |
+|---|---|
+| A / B | A提出候选、实现/执行及22图AI目视；B独立预审、独立审计实现与结果复核 |
+| 分支 / 冻结 | `research/coupled-normal-simplex`，独立`project/coupled-normal-simplex`；科学冻结`b4a8ad7`，base dev `3c1c40f`；[PR #45](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/45)已推送、未合并 |
+| 配方 / 范围 | K4同来源每图一对近邻顶点，双层共享凸组合残差max补检；128历史开发query（64正常/64异常）×3参考、cal20不参与拟合；0新增encoder/训练/图，不读182余集 |
+| 实际结果 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：官方FN51/FP4，rawdual42/4，候选39/5；候选12次救回只有6次GT格支持，另6次非GT；新增Normal303/s1误报 |
+| 机制 / 空间 | 相对rawdual新增4GT救回、丢4GT救回，GT净增0；另增3非GT救回。6非GT含3纯背景、2物体非GT（1邻近GT）、1边界混合。独立/错配simplex37/5，未建立共享约束收益 |
+| 验证 / 成本 | CPU250通过/7跳过，48主优化器及55审计自测通过；独立101881项/5809888数值检查通过、统计差0；预测160.10秒、GPU allocated约195MiB，共享缓存计算非端到端测速 |
+| 交付入口 | [唯一结果、原失败日志与复现](research/outputs/coupled_normal_simplex_v1/README.md)；不修改旧证据或报告 |
+| 下一步 / 人工门槛 | 停止此固定配方，不扫参、不扩确认；保留简单双层作为对照。本任务分支push已授权，后续dev/main合并须单独人工决定，本轮不自动合并 |
 
 ## AB-002：全部PR集成与分支清理（已完成）
 
@@ -223,3 +412,5 @@ CoinDefect有界续传v2因HTTP 504停止于271/565完整分段；失败回执�
 2026-10-27 参考源条件色度结果：[固定筛查](research/outputs/anchor_chroma_residual_v1/README.md)271前向完成，候选FP/FN 3.67/15.00与全局中心相同、四旋转3.00/13.67；粗网格AP 0.557839低于全局中心0.557847，6/19门槛失败。288图/seed决策与全局中心相同；207/2688源组使用预设fallback。672基线精确重放，144网格、108指标、19门槛独立算术通过；固定版本停止，不扫颜色或系数。继续独立机制，Goal ACTIVE。
 
 </details>
+
+2026-11-20 更新：10 月 21 日至 11 月 20 日完成的研究、实验与论文见[月度归档](research/outputs/month_20261120/README.md)。

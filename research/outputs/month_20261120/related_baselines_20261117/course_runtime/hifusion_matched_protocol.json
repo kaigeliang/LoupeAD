@@ -1,0 +1,16 @@
+{
+  "status": "FROZEN_BEFORE_EVALUATION",
+  "manifest_sha256": "b214fb958c41fab37b01c658c7726aa1821e1d425c001011135040753ac32f9c",
+  "grid_seal_sha256": "8f28e99a37ea95a3a7fa7f31e19512c737cb5aa6789c7d7fe3b92a64e47a6570",
+  "reference_budget": "K per class and seed, nested shared references",
+  "additional_fitting_normals": 0,
+  "calibration": "fixed first 20 training normals only to choose q95 threshold; not used for fitting",
+  "pixel_map": "0.5 * whole_cosine_distance_map + 0.5 * high_crop_cosine_distance_map",
+  "image_score": "top 1% mean of fused map (original core.top)",
+  "fusion_weights": [
+    0.5,
+    0.5
+  ],
+  "scale": "fixed 1 for both branches; no fitted IQR",
+  "note": "Modified HiFusion scoring; distinct from earlier fit50-normalized HiFusion. No test labels or masks used in score producer."
+}

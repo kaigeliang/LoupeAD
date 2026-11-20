@@ -1,0 +1,75 @@
+{
+  "classes": [
+    "capsules",
+    "cashew"
+  ],
+  "source_run": "/data/disk1/home/kgliang033/runs/bnm_pilot_v1_20261102",
+  "parent_sha256": {
+    "protocol.json": "b8a9952ef1d55e2a6442d60e78936771c9d1c1c2f1e3c3a2ee3554514acfe7ad",
+    "cohort.json": "3ad6883fafed5e5cd44b7c68dd4eda85019f275e489dbf35e6ea6fdd40238927",
+    "prediction_seal.json": "ba8915f9878895ddbf2cf42d4beaa149db99107edd47b59d3961ebbe31fbb112",
+    "predictions/manifest.json": "15a820b75ae9738f427a8d4a61ad77ef8423a5fdcdac6df0a765dca9a76cae63",
+    "feature_manifest.json": "c93c0641bcad81f2a6308a93da28f5ccc93484669fc0780d82b0a0683239740d",
+    "bank_manifest.json": "b1ec1458503b4fed6a288e8689776172a3e50c78f68fcd50f5f4ce2289a3c55a"
+  },
+  "data_root": "/data/disk1/home/kgliang033/projects/aiaa3201/data/visa_course/raw",
+  "runtime_python": "/data/disk1/home/kgliang033/venvs/aiaa3201-p1p2/bin/python",
+  "status": "FROZEN",
+  "name": "Shared acquisition state robustness",
+  "version": "v1",
+  "seeds": [
+    0
+  ],
+  "forward_cap": 6000,
+  "wall_seconds": 3600,
+  "gpu_bytes": 25769803776,
+  "runner_sha256": "0c337945f5b79113462c2b791cbb305884a3ff3fe02f67b821723a9a5d89291a",
+  "design_sha256": "9094cb2ae7a84e7cfd4306d808cda31e0441f801a1b1d9b02ea0c19a2fd22cca",
+  "reference_states": {
+    "gamma": [
+      1,
+      0.8,
+      1.25
+    ],
+    "gaussian_sigma": [
+      0,
+      0.8,
+      1.6
+    ]
+  },
+  "normal_sources": 8,
+  "query_sources": 128,
+  "cal_sources": 40,
+  "query_conditions": [
+    "clean",
+    "dim_gamma1.18",
+    "bright_gamma.85",
+    "rotate+12",
+    "rotate-12",
+    "blur_sigma1",
+    "combined_gamma1.18_blur1_rotate+12"
+  ],
+  "threshold": "per class and arm clean cal20 linear q95, strict>; frozen across every condition",
+  "qualification": "first two cal paths per class: fresh deep normalized and raw feature vs parent at2e-5; no query GT; clean cached grid parity2e-5 then original FAISS entries retained; exact original image score",
+  "GT_policy": "all predictions and thresholds sealed before evaluator decodes masks; current PCA keep from observed image only",
+  "exposure": "historically exposed development sources; not unseen confirmation",
+  "remote_run": "/data/disk1/home/kgliang033/runs/acquisition_state_v1_20261104",
+  "authorization": "User 2026-11-04: 现在可以跑实验; 我们现在要做鲁棒性方案; selected light/rotation/mild blur",
+  "geometry": "original model.prepare_image short edge448 bicubic, right/bottom patch crop; rotations use current rectangular H,W center((W-1)/2,(H-1)/2)",
+  "primary": "image-level FP/FN robustness at fixed clean thresholds; grid AP/support descriptive only",
+  "stop": "no parameter sweeps or automatic extension; preserve failures",
+  "arms": [
+    "official",
+    "rotation4",
+    "shared_trim",
+    "shared_mean",
+    "union_patch",
+    "bank_mean",
+    "wrong_state",
+    "shared_single",
+    "rotation_score_mean",
+    "union_view_patch"
+  ],
+  "strong_control": "rotation_score_mean; rotation4 also protected per class/condition",
+  "GT_geometry": "native nearest shortedge448, right/bottom crop; nearest mask affine constant0; bilinear float ones valid support must be complete within each interpreted14x14cell"
+}

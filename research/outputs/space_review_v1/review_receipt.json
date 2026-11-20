@@ -1,0 +1,55 @@
+{
+  "status": "PAPER_REVIEW_COMPLETE_CODE_NOT_LOCATED_DESIGN_ONLY",
+  "review": "A self-check, no B independent audit",
+  "model_forwards": 0,
+  "training_updates": 0,
+  "performance_recomputations": 0,
+  "SPACE_source": {
+    "url": "https://arxiv.org/html/2411.05822v1",
+    "sha256_downloaded_html": "99aec385a9d47203204986c5ae698b532a60a461baa1e19d8357dce6ce1a4399",
+    "bytes": 615157,
+    "sections": [
+      "3.1 equations 1-10",
+      "3.2 equations 11-15",
+      "3.3 equations 16-18",
+      "4.2",
+      "4.5",
+      "Algorithm A",
+      "Appendices A/B"
+    ],
+    "official_published_pdf_formula_parity": "NOT_CHECKED"
+  },
+  "code_search": {
+    "paper_links": "No verified author code link located",
+    "github_query": "\"SPAtial-aware Consistency\"",
+    "github_repository_results": 0,
+    "other_checks": "SPACE anomaly; full title and author combinations in public search",
+    "conclusion": "Not located in bounded search, not proof of absence"
+  },
+  "related_primary_sources": [
+    {
+      "url": "https://arxiv.org/html/2608.29112v1",
+      "scope": "abstract and sections 4.1-4.3 matched interventions and residual filtering"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/WACV2025/papers/Kashiani_ROADS_Robust_Prompt-Driven_Multi-Class_Anomaly_Detection_under_Domain_Shift_WACV_2025_paper.pdf",
+      "scope": "retrieved sections 3.4-3.5 style adapter/consistency"
+    }
+  ],
+  "local_sources": [
+    {
+      "file": "research/outputs/defect_increment_design_v1/README.md",
+      "sha256": "d86d91242671065b907b4d8d74a3f717e5b493680abce4d2eb265d67b61b3a96"
+    }
+  ],
+  "proposal": "residual transport consistency, original gate vs same-view gate ablation; compare augmented KD",
+  "key_limits": [
+    "No empirical SPACE failure established",
+    "r0=0 makes proposed loss augmented KD",
+    "No official implementation inspected",
+    "No global novelty established",
+    "Not an AnomalyDINO cache-replay method",
+    "Few-shot budget adaptation separate from standard paper setting"
+  ],
+  "document_sha256": "45c400d71cdf4e3d3974b45d4aebb945e4a3c4ad8702ee872c6a9dc15630a4f4"
+}

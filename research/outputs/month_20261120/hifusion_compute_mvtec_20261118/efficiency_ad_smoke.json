@@ -1,0 +1,73 @@
+{
+  "status": "NORMAL_SMOKE_PASS",
+  "manifest_sha256": "b214fb958c41fab37b01c658c7726aa1821e1d425c001011135040753ac32f9c",
+  "source_sha256": "acef050ab0100eaa9327af7dc84cf68cb0e6c2404eb9c853d18a983edad957ca",
+  "gpu_before": "0, GPU-e22b1366-7f4d-0649-9f1e-851b1e48a672, NVIDIA RTX A6000, 1075 MiB, 49140 MiB, 7 %\n1, GPU-476bf38b-039a-8a92-710e-ee85f58e7446, NVIDIA RTX A6000, 1079 MiB, 49140 MiB, 6 %\n2, GPU-1d1b60ab-704e-860f-1697-acc97aec66b1, NVIDIA RTX A6000, 724 MiB, 49140 MiB, 5 %\n3, GPU-b0deecb6-1145-de38-652d-1eb9508fd03e, NVIDIA RTX A6000, 1139 MiB, 49140 MiB, 4 %",
+  "gpu_after": "0, GPU-e22b1366-7f4d-0649-9f1e-851b1e48a672, NVIDIA RTX A6000, 1075 MiB, 49140 MiB, 7 %\n1, GPU-476bf38b-039a-8a92-710e-ee85f58e7446, NVIDIA RTX A6000, 1079 MiB, 49140 MiB, 7 %\n2, GPU-1d1b60ab-704e-860f-1697-acc97aec66b1, NVIDIA RTX A6000, 724 MiB, 49140 MiB, 5 %\n3, GPU-b0deecb6-1145-de38-652d-1eb9508fd03e, NVIDIA RTX A6000, 1207 MiB, 49140 MiB, 0 %",
+  "timing": "2 warmups, each fresh decode through map and score, batch1, CUDA synchronized; TAI GPU3 and 2 CPU threads; shared system; preprocessing includes generation of whole, high and low views for each HiFusion query",
+  "records": [
+    {
+      "class": "candle",
+      "method": "ad",
+      "refs": [
+        "candle/Data/Images/Normal/0218.JPG",
+        "candle/Data/Images/Normal/0382.JPG",
+        "candle/Data/Images/Normal/0543.JPG",
+        "candle/Data/Images/Normal/0884.JPG"
+      ],
+      "calibration_ids": [
+        "candle/Data/Images/Normal/0000.JPG",
+        "candle/Data/Images/Normal/0001.JPG"
+      ],
+      "build_s": 1.5971391070634127,
+      "bank_tokens": 35840,
+      "parity_error": 7.450580596923828e-08,
+      "times": [
+        {
+          "decode": 0.004466703161597252,
+          "encode_mask": 0.03684184141457081,
+          "retrieval": 1.2362185027450323,
+          "projection_readout": 0.0342103261500597,
+          "total": 1.31173737347126
+        },
+        {
+          "decode": 0.004750248044729233,
+          "encode_mask": 0.03674952872097492,
+          "retrieval": 1.2367611285299063,
+          "projection_readout": 0.03476741909980774,
+          "total": 1.3130283243954182
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.004608475603163242,
+          "median": 0.004608475603163242,
+          "p95": 0.004736070800572634
+        },
+        "encode_mask": {
+          "mean": 0.036795685067772865,
+          "median": 0.036795685067772865,
+          "p95": 0.036837225779891014
+        },
+        "retrieval": {
+          "mean": 1.2364898156374693,
+          "median": 1.2364898156374693,
+          "p95": 1.2367339972406626
+        },
+        "projection_readout": {
+          "mean": 0.03448887262493372,
+          "median": 0.03448887262493372,
+          "p95": 0.034739564452320335
+        },
+        "total": {
+          "mean": 1.3123828489333391,
+          "median": 1.3123828489333391,
+          "p95": 1.3129637768492102
+        }
+      },
+      "peak_allocated": 144093184,
+      "peak_reserved": 171966464
+    }
+  ],
+  "elapsed_seconds": 8.221959536895156
+}

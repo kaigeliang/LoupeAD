@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export CUDA_VISIBLE_DEVICES="$1"
+shift
+export CUDA_DEVICE_ORDER=PCI_BUS_ID OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
+shared=/mnt/data/kaigeliang/hiad_course_20261117
+export PYTHONPATH="$PWD/flow/site_offline:$PWD/flow/site:$PWD/flow/source:/mnt/data/kaigeliang/strong_baselines_20261118/vendor:$shared/extra_site:$shared/compat_site"
+exec /mnt/data/kaigeliang/hiad_course_20261117/.venv/bin/python -u "$@"

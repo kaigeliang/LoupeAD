@@ -1,11 +1,41 @@
 # 实验结果索引
 
+## HiCrop 当前方向与选入历史
+
+- [跨骨干与前景策略](hicrop_current/hicrop_cross_encoder_20261119/RESULTS.md)：VisA/MVTec 1/4-shot 对照；定位 AP 收益与掩码影响按原协议解释。
+- [跨尺度配对检验](hicrop_current/hicrop_cross_scale_visa_20261120/RESULTS.md)：VisA 1/4-shot 三 seed，正确配对未达到扩展条件。
+- [四档参考预算研究](hicrop_current/hicrop_budget_allshots_20261120/README.md)：VisA/MVTec 1/2/4/8-shot，冻结 NN 与 PCA 对照；数据已有开发暴露。
+- [裁块误报诊断](crop_fusion_pilot_v1/README.md)、[SubspaceAD 同参考对照](subspacead_matched_v1/README.md)、[参考图影响](reference_influence_audit_v1/README.md)、[参考贡献归因](reference_contribution_attribution_v1/README.md)：历史开发证据，限制与原回执不变。
+
+以上三份 HiCrop 输出为原始目录快照，其脚本与回执中的绝对路径及跨目录依赖仍指向原实验环境；不表示已完成独立复现。当前正在运行的整图/局部实验不在此快照。
+
+- [局部正常距离收缩校正](local_contraction_v1/README.md)：AB-011 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；仅K4正常参考拟合局部尺度，20cal只取q95，0新encoder/重训。六扰动主候选7FP/112FN对ordinary22/54；移除16FP又新增1FP，丢58原TP，41既有救回仅留8（7有GT支持）。density153/11、shuffle50/39、全局缩放22/54；均不支持目标。B独立299551项PASS，A6页15观察审图，停止固定配方、不按test调参。
+- [冻结局部增量模型真实检测补评](local_increment_frozen_eval_v1/README.md)：AB-010 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；0重训/调参、772新forward，全部64正常+64异常×7条件。六扰动主候选FP/FN36/82，对官方11/95、普通增强36/64、简单双层17/87；次要top24/54对普通top22/54，未达少漏检且不增误报。B独立504313项PASS；全部非GT救回单列，原代理STOP保持。 后续A只读缓存定位ordinary_top：救41/丢0、12新增FP仅5来源；去不完整格16/59仍有代价，保留普通增强收益，0新模型，不升级为无损抑制方法。 后续303/272覆盖定位：13/15与10/10格在原/适配空间均有更近cal局部，K4相对缺口先已存在；非均匀收缩使cal排名18/20→19/20，q95核对无误。仅CPU缓存代数及A自检，无扩库/调参/新实验。
+
+- [局部增量保护受控小试](local_increment_v1/README.md)：AB-010完成8checkpoint/4800更新、396 forward；capsules未训练平滑编辑能量保留46.42%低于预设50%，训练后在query前停止。普通增强同组52.35%；真实正常/异常图FP/FN及官方/双层检测对照NOT_RUN，不将代理门失败冒称实际检出退步。
+
+- [历史复核后的鲁棒性下一步](robustness_next_plan_v1/README.md)：HISTORY_REVIEW_COMPLETE / PLAN_ONLY；已做热点/组合/梯度/合成头与SPACE的负结果保持。建议检验旧草案中未运行的局部增量保护，用表示×读出交叉对照排除普通适配和聚合收益；零新实验、未建立原创性或方法有效性。
+
+- [SPACE论文重实现与残差一致性小试](space_rtc_v1/README.md)：AB-009 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；用户已终止SPACE路线，后续补测取消、原证据保留。六扰动RTC FP/FN161/141，对SPACE215/121、同增强163/122、同门控KD241/81；少误报却增漏检，58/144门失败。B独立92044项核验通过，全部正常图与非GT救回保留；K4/10k短试，标准SPACE性能尚未复现。 后续AnomalyDINO缓存对照完成：SPACE新增FP/FN85/11对9/8；共同clean成功集79/4对3/8，未建立整体鲁棒优势；448保比例float与256方形uint8扰动不同，严格同输入比较尚未运行。
+
+- [SPACE正文核查与残差传输一致性设计](space_review_v1/README.md)：公式/附录审查完成，官方代码未定位；提出检测残差一致性的可证伪候选及同视图蒸馏强对照。DESIGN_ONLY，0实验，不把AnomalyDINO的失败当SPACE已验证问题。
+
+- [缺陷增量守恒适配：方法草案](defect_increment_design_v1/README.md)：DESIGN_ONLY / NOT_RUN；历史排重后提出四元组局部增量保护＋正常上尾控制；明确与既有合成头/一致性/共享状态的区别、强消融及迁移风险。0新实验，全球原创性与效果未建立。
+
+- [拍摄条件鲁棒性：共享参考成像状态](acquisition_state_v1/README.md)：AB-008 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；两类128历史query含64正常、7条件、clean阈值固定。六扰动FP/FN16/87，对四旋转分数均值15/99、热图均值17/86；11门失败，新状态机制未建立。4092forward、两阶段独立数值审核通过，背景/非GT救回单列。 后续[缓存归因](acquisition_state_v1/cache_attribution/README.md)完成：0forward，17次新增错误及全部正常配对、组件交换和插值敏感度保留。
+
+- [双向局部内容转移：方法与验证设计](reciprocal_evidence_design_v1/README.md)：AB-007设计完成，DESIGN_ONLY / NOT_RUN；从正常热点与单向替换失败提出两方向内容交换假设，固定正常校准、来源排除、强对照与停止条件；零新实验，不是已验证结果或全球原创性结论。
+
+- [允许变化/验收规则资格审查](normality_spec_qualification_v1/README.md)：AB-006由A直接完成；LogicQA/Echo/SCAN构成直接先例，公开规则存在但当前VisA规格绑定未资格化，不将通用“增加规则/语义”立项；零新实验。
+
+- [跨版本方法、失败与未完成证据图谱](research_evidence_map_v1/README.md)：AB-005只读综合；覆盖登记工作区168结果目录，保留阳性/固定负结果/不确定/资格未满足的区别，识别重复选题与尚未闭合的问题；本轮零新实验。
+
 - [现代检测器冻结矩阵与独立确认](modern_confirmation_v1/README.md)：22组历史配对及MPDD六类独立确认完成；扩库充分覆盖净增稳健，局部退步对校准敏感，预设风险信号未通过跨类门槛。
 
 - 当前写作入口：[课程收尾报告、先例核查与分析故事](../../report/README.md)。已有完整英文研究稿；600原GT及MVTec全15类既有配准对照补证完成，范围见报告入口。5篇相关正文核查及既有逐图决策复核完成；以受控操作解释组织主线，不将AUPIMO/区域指标/negative flips改名为新贡献；仅CPU缓存复核，无训练/新推理。
 
 - 一次性准入终审：[关闭结论](crossworktree_direction_audit_v1/FACTORIAL_ADMISSION.md)。标签交叉存在，机制控制及CVPR差异性未建立；无训练、不自动续题。
-- 研究收敛首读：[已有证据、失败原因与唯一候选](crossworktree_direction_audit_v1/RESEARCH_RESET.md)。有界资格门，尚无CVPR GO。
+- 历史研究收敛：[当时的证据、失败原因与候选](crossworktree_direction_audit_v1/RESEARCH_RESET.md)。该候选随后在准入阶段关闭；原选择依据保留，不是当前实验队列。
 - 同族迁移定向核查：[结论与证据](crossworktree_direction_audit_v1/SAME_FAMILY_CLOSEOUT.md)。共同困难例4/47联合命中，类型混杂未排除，不晋级CVPR方法方向。
 - 同族异类等预算迁移：[结果与复核](crossworktree_direction_audit_v1/same_family_transfer_audit.json)。诊断阳性6/6，非新方法GO；原停止路线保持。
 - 相位/小波提案先例：[资格记录](crossworktree_direction_audit_v1/frequency_phase_prior_qualification.json)。泛化创新表述不晋级，未做新性能实验。
@@ -17,6 +47,8 @@
 
 | 实验 | 结论边界 | 单一阅读入口 |
 |---|---|---|
+| 产品像素敏感性补检 | COMPLETE_VERIFIED / NO_GO：128历史开发图，候选FN48/FP7/GT救回3，raw42/4/GT6，简单位置46/4/GT5；新增3有效救回但丢原6、新增3正常误报。独立116676项核验通过，正常图完整评价 | [方法、逐图机制与复现](product_attributed_rescue_v1/README.md) |
+| 双层共享正常组合解释 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：128历史开发图，候选FN39/FP5对官方51/4、rawdual42/4；GT支持救回同rawdual为6，新增1正常误报和更多非GT救回。独立101881项核验通过，固定配方停止 | [结果、逐图归因与复现](coupled_normal_simplex_v1/README.md) |
 | 简单双层补检互斥余集验证 | COMPLETE_VERIFIED / PASS_BINARY_COUNTS_ONLY：182历史暴露余集×3参考，FN102→94、FP7不变；8救回/6图均cashew，7次GT格支持、1次背景峰/边界非GT。33,397独立检查通过，不称未见confirmation | [结果、全部变化图与复现](two_layer_disjoint_v1/README.md) |
 | 闭合峰补检小试 | C2PR NO_GO：FN51→43但FP4→7；简单双层对照FN42/FP4，仅开发线索，9次救回中3次由非GT背景峰支持；零新encoder/NN | [方法、对照与结果](closed_peak_rescue_v1/README.md) |
 | 失败逐图与正常对照 | COMPLETE：128 query＋40cal正常＋24参考；官方22张曾漏检、2张曾误报。区分局部证据未报警、正常热点混淆、阈值翻转与弱响应；零新模型调用 | [逐图浏览与结论](per_image_failure_v1/README.md) |
@@ -189,3 +221,5 @@
 - [早期研究归档](../archive/20261021-before-course-review/README.md)、[入口整理前快照](../archive/20261023-doc-navigation/README.md)。旧执行安排不作为当前待办。
 
 </details>
+
+[2026-11-20 月度归档：论文、配对实验与复现基线](month_20261120/README.md)

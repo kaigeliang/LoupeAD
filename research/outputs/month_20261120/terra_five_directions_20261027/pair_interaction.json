@@ -1,0 +1,79 @@
+{
+  "hypothesis": "同预算正常参考确定两个无GT、固定且不相交的角色区域与供体；某些局部正常但组合不正常的输入，其双编辑混合有限差分相对同角色正常编辑分布异常。仅为OUR_HYPOTHESIS，模型反应不等于逻辑缺陷因果。",
+  "mechanism": "I=f(x_AB)-f(x_A)-f(x_B)+f(x)。它衡量给定背景和替换下的非加性；不是交换编辑顺序的commutator，不相交固定像素替换严格交换。它是Shapley–Taylor中的单一背景离散导数，并非一般的跨背景平均Shapley–Taylor index。",
+  "closest_work": [
+    {
+      "title": "Shapley–Taylor Interaction Index",
+      "url": "https://proceedings.mlr.press/v119/sundararajan20a/sundararajan20a.pdf",
+      "version": "ICML 2020",
+      "read_scope": "§2 p2 Eq.2、§2 pp2–3 Eq.4–6",
+      "overlap": "明确提出相同二阶离散差分及跨背景置换平均交互归因；单背景四次评分不是新交互数学。"
+    },
+    {
+      "title": "AR-Pro",
+      "url": "https://arxiv.org/html/2410.24178v1",
+      "version": "arXiv v1 2024-10-31",
+      "read_scope": "§2–3，特别§3.2",
+      "overlap": "正常修复反事实和检测器一致性已有；以受约束、带掩码的引导扩散生成修复，不是本提议的配对像素替换。"
+    },
+    {
+      "title": "LogSAD",
+      "url": "https://arxiv.org/html/2503.18325v1",
+      "version": "arXiv v1 2025-03-24",
+      "read_scope": "§3.1–3.3、§4消融",
+      "overlap": "局部、兴趣、组合匹配与normal validation校准已有；使用canonical normal、规则、GPT-4V及视觉模型等额外预算。"
+    },
+    {
+      "title": "UniVAD",
+      "url": "https://github.com/FantasticGNU/UniVAD",
+      "version": "CVPR 2025官方仓库，访问2026-10-27",
+      "read_scope": "官方README Introduction，未逐行审源码",
+      "overlap": "C3组件聚类、CAPM组件内匹配、GECM图聚合组件关系已有；与本方法预算和操作不同。"
+    },
+    {
+      "title": "PNI",
+      "url": "https://arxiv.org/abs/2211.12634",
+      "version": "ICCV 2023",
+      "read_scope": "本项目anchor_edge_screen_v1文献记录；本轮仅核对原文入口",
+      "overlap": "位置和邻域关系建模已有；不据此声称全面源码审计。"
+    }
+  ],
+  "proposed_delta": "窄增量是同normal角色分层校准的、固定双编辑产生的特征网格层非加性残差，且预先控制选择偏差和接缝；这只是方法组合假设，不足以独立构成创新。若仅为交互归因移植或旧单块多两次前向，创新不足。",
+  "novelty_verdict": "窄差异待验证：交互和修复、关系检测均已重叠；未证明首创、未穷尽查重。",
+  "cheapest_falsifier": "无需真实模型，先以可控合成网格/解析函数构造两角色合法组合与边缘分布相同的错配组合、单独及联合编辑，证明方案能区分而加性函数为零；再用同一组人工加性网格只改变top-1%池化，直接展示伪交互。若关系效应不超过匹配供体/接缝或纯池化伪交互，则停止，不进入真实screen。该测试只能验证机制和实现，不是实际收益。",
+  "controls": [
+    "单块原始干预、原K4和同额外前向预算的四旋转",
+    "同一供体图的角色匹配 vs 同距离、同区域大小的打乱配对；固定选区/供体于四状态并对边缘、位置、几何、距离、颜色及接缝统计分层",
+    "固定网格/线性池化下每位置差分，与四状态各自top-1%重新选择比较；纯加性人工图叠加同池化及固定top-k位置控制",
+    "正常编辑与合成错配分别测单编辑响应、双编辑及未编辑，限制只单块异常即可区分的捷径",
+    "相同预算布局、计数、位置频率等简单统计；无GT的候选选区及固定每图配对上限",
+    "记录配对数、参考和校准图预算，匹配供体相似度，比较均值/符号与幅值；固定冻结决策及允许的总体收益/代价。"
+  ],
+  "experiment_plan": {
+    "status": "PLANNED / NOT_RUN；本次研究未运行GPU、训练或真实模型推理",
+    "normal_split": "以来源身份/采集组去重分离：K=4参考（与原基线同一预算）；额外每类32张normal-fit仅用于角色及分层规则，另32张normal-calibration定阈值，另48张开发正常与48张开发异常仅封存后评估；不足或独立性不明则标明并停止或改预注册预算，禁止用异常GT选择区域。",
+    "cost": "每图每对需原图x 1次及编辑A、B、AB各1次；复用基线原图时增3次encoder forwards/对。固定1对则每48正常+48异常96图增288次，4次基线总384次；32 fit+32 calibration同样每图4次共256次，若原图已缓存则新增192次；总示例上限640次含原图，参考编码另计最多4次/类，旋转四视图同成本比较。不同pair不可共享AB；计实际批次墙钟、显存及选择成本。",
+    "screen": "仅合成机制和阴性控制通过后，冻结选区规则、角色分层、normal校准、融合、主指标及总体FP/FN/AUROC与代价界限，再对历史曝光VisA/MVTec development进行小筛查；分开报告grid与pooling，缺陷标签仅评估，不用于选择；对多seed与数据相关性如实描述。独立confirmation另需合格未暴露数据。"
+  },
+  "risks": [
+    "组合区选取常不具备语义对应，正常K=4不足表示变化；全局attention和边缘接缝引起非局部变化",
+    "top1%活跃集合随编辑切换产生交互；特征距离与最近邻本身亦非线性，线性池化不能完全排除此风险",
+    "打乱可能破坏供体边缘分布；合成捷径和正常失配反事实不一定在真实图像流形上",
+    "每图3次额外forward/对及多对组合复杂度，校准分层样本不足；VisA不必以逻辑缺陷为主"
+  ],
+  "recommendation": "低优先级：先零模型合成否证；如未超过强阴性对照即停止。若合成支持也仅考虑有限真实development screen，须与等成本四旋转和简单统计比较总体收益与代价，不要求每类每指标皆升。没有独立confirmation。",
+  "local_receipts": {
+    "matched_patch": "固定筛查8/16门槛失败；FP/FN 1.33/30.00 vs K4 4.33/15.33，四旋转3.00/13.67；保持停止。",
+    "anchor_edge": "5/12门槛失败，FN及grid AP变差，尽管胜过错配对照；停止。",
+    "cross_depth": "首次导入失败不是性能失败；v1.1固定screen未达资格，FN 22.67 vs K4 16.33；停止。",
+    "neighborhood": "固定筛查未达晋级；配对FN 23 vs baseline 16.33；停止。"
+  },
+  "sources": [
+    "https://proceedings.mlr.press/v119/sundararajan20a/sundararajan20a.pdf",
+    "https://arxiv.org/html/2410.24178v1",
+    "https://arxiv.org/html/2503.18325v1",
+    "https://github.com/FantasticGNU/UniVAD",
+    "https://arxiv.org/abs/2211.12634"
+  ],
+  "limitations": "仅阅读研究，未运行实验；无首创证明，无独立confirmation。历史VisA/MVTec为development，normal模拟不等于真实缺陷验证。"
+}

@@ -1,0 +1,1291 @@
+{
+  "GT_unassessable_observations": 0,
+  "changes": 1623,
+  "gates": {
+    "protected_max_vs_official": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": false,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_max_vs_ordinary_max": {
+      "GT_net_positive": false,
+      "clean_FN": false,
+      "clean_FP": false,
+      "normal_worst": true,
+      "shift_FN_gain": false,
+      "shift_FP": true
+    },
+    "protected_max_vs_raw_max": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": true,
+      "shift_FN_gain": true,
+      "shift_FP": true
+    },
+    "protected_max_vs_raw_two_layer": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": false,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_max_vs_rotation_map_mean": {
+      "GT_net_positive": false,
+      "clean_FN": true,
+      "clean_FP": false,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_max_vs_rotation_score_mean": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": false,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_max_vs_shuffled_max": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_max_vs_synthetic_max": {
+      "GT_net_positive": false,
+      "clean_FN": false,
+      "clean_FP": true,
+      "normal_worst": true,
+      "shift_FN_gain": false,
+      "shift_FP": true
+    },
+    "protected_top_vs_official": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_top_vs_ordinary_top": {
+      "GT_net_positive": false,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": false,
+      "shift_FN_gain": false,
+      "shift_FP": false
+    },
+    "protected_top_vs_raw_max": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": true,
+      "shift_FN_gain": true,
+      "shift_FP": true
+    },
+    "protected_top_vs_raw_two_layer": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": true,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_top_vs_rotation_map_mean": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_top_vs_rotation_score_mean": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_top_vs_shuffled_top": {
+      "GT_net_positive": true,
+      "clean_FN": true,
+      "clean_FP": true,
+      "normal_worst": false,
+      "shift_FN_gain": true,
+      "shift_FP": false
+    },
+    "protected_top_vs_synthetic_top": {
+      "GT_net_positive": false,
+      "clean_FN": false,
+      "clean_FP": true,
+      "normal_worst": true,
+      "shift_FN_gain": false,
+      "shift_FP": true
+    }
+  },
+  "paired_comparisons": [
+    {
+      "GT_supported_losses": 1,
+      "GT_supported_rescues": 12,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "official",
+      "new_FN": 1,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 1,
+      "rescued_FN": 12
+    },
+    {
+      "GT_supported_losses": 10,
+      "GT_supported_rescues": 51,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "official",
+      "new_FN": 10,
+      "new_FP": 17,
+      "nonGT_rescues": 0,
+      "removed_FP": 4,
+      "rescued_FN": 51
+    },
+    {
+      "GT_supported_losses": 11,
+      "GT_supported_rescues": 63,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "official",
+      "new_FN": 11,
+      "new_FP": 18,
+      "nonGT_rescues": 0,
+      "removed_FP": 5,
+      "rescued_FN": 63
+    },
+    {
+      "GT_supported_losses": 1,
+      "GT_supported_rescues": 7,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "raw_max",
+      "new_FN": 1,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 7,
+      "rescued_FN": 7
+    },
+    {
+      "GT_supported_losses": 11,
+      "GT_supported_rescues": 46,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "raw_max",
+      "new_FN": 11,
+      "new_FP": 13,
+      "nonGT_rescues": 0,
+      "removed_FP": 35,
+      "rescued_FN": 46
+    },
+    {
+      "GT_supported_losses": 12,
+      "GT_supported_rescues": 53,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "raw_max",
+      "new_FN": 12,
+      "new_FP": 14,
+      "nonGT_rescues": 0,
+      "removed_FP": 42,
+      "rescued_FN": 53
+    },
+    {
+      "GT_supported_losses": 1,
+      "GT_supported_rescues": 9,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "raw_two_layer",
+      "new_FN": 1,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 1,
+      "rescued_FN": 9
+    },
+    {
+      "GT_supported_losses": 10,
+      "GT_supported_rescues": 43,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "raw_two_layer",
+      "new_FN": 10,
+      "new_FP": 16,
+      "nonGT_rescues": 0,
+      "removed_FP": 9,
+      "rescued_FN": 43
+    },
+    {
+      "GT_supported_losses": 11,
+      "GT_supported_rescues": 52,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "raw_two_layer",
+      "new_FN": 11,
+      "new_FP": 17,
+      "nonGT_rescues": 0,
+      "removed_FP": 10,
+      "rescued_FN": 52
+    },
+    {
+      "GT_supported_losses": 3,
+      "GT_supported_rescues": 10,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "rotation_map_mean",
+      "new_FN": 3,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 3,
+      "rescued_FN": 10
+    },
+    {
+      "GT_supported_losses": 19,
+      "GT_supported_rescues": 51,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "rotation_map_mean",
+      "new_FN": 19,
+      "new_FP": 19,
+      "nonGT_rescues": 0,
+      "removed_FP": 12,
+      "rescued_FN": 51
+    },
+    {
+      "GT_supported_losses": 22,
+      "GT_supported_rescues": 61,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "rotation_map_mean",
+      "new_FN": 22,
+      "new_FP": 20,
+      "nonGT_rescues": 0,
+      "removed_FP": 15,
+      "rescued_FN": 61
+    },
+    {
+      "GT_supported_losses": 3,
+      "GT_supported_rescues": 10,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "rotation_score_mean",
+      "new_FN": 3,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 3,
+      "rescued_FN": 10
+    },
+    {
+      "GT_supported_losses": 17,
+      "GT_supported_rescues": 62,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "rotation_score_mean",
+      "new_FN": 17,
+      "new_FP": 19,
+      "nonGT_rescues": 0,
+      "removed_FP": 10,
+      "rescued_FN": 62
+    },
+    {
+      "GT_supported_losses": 20,
+      "GT_supported_rescues": 72,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "rotation_score_mean",
+      "new_FN": 20,
+      "new_FP": 20,
+      "nonGT_rescues": 0,
+      "removed_FP": 13,
+      "rescued_FN": 72
+    },
+    {
+      "GT_supported_losses": 1,
+      "GT_supported_rescues": 2,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "ordinary_top",
+      "new_FN": 1,
+      "new_FP": 0,
+      "nonGT_rescues": 0,
+      "removed_FP": 1,
+      "rescued_FN": 2
+    },
+    {
+      "GT_supported_losses": 12,
+      "GT_supported_rescues": 12,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "ordinary_top",
+      "new_FN": 12,
+      "new_FP": 11,
+      "nonGT_rescues": 0,
+      "removed_FP": 9,
+      "rescued_FN": 12
+    },
+    {
+      "GT_supported_losses": 13,
+      "GT_supported_rescues": 14,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "ordinary_top",
+      "new_FN": 13,
+      "new_FP": 11,
+      "nonGT_rescues": 0,
+      "removed_FP": 10,
+      "rescued_FN": 14
+    },
+    {
+      "GT_supported_losses": 3,
+      "GT_supported_rescues": 2,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "synthetic_top",
+      "new_FN": 3,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 3,
+      "rescued_FN": 2
+    },
+    {
+      "GT_supported_losses": 24,
+      "GT_supported_rescues": 8,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "synthetic_top",
+      "new_FN": 24,
+      "new_FP": 9,
+      "nonGT_rescues": 0,
+      "removed_FP": 16,
+      "rescued_FN": 8
+    },
+    {
+      "GT_supported_losses": 27,
+      "GT_supported_rescues": 10,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "synthetic_top",
+      "new_FN": 27,
+      "new_FP": 10,
+      "nonGT_rescues": 0,
+      "removed_FP": 19,
+      "rescued_FN": 10
+    },
+    {
+      "GT_supported_losses": 2,
+      "GT_supported_rescues": 6,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "clean",
+      "control": "shuffled_top",
+      "new_FN": 2,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 1,
+      "rescued_FN": 6
+    },
+    {
+      "GT_supported_losses": 9,
+      "GT_supported_rescues": 32,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "nonclean",
+      "control": "shuffled_top",
+      "new_FN": 9,
+      "new_FP": 18,
+      "nonGT_rescues": 0,
+      "removed_FP": 2,
+      "rescued_FN": 32
+    },
+    {
+      "GT_supported_losses": 11,
+      "GT_supported_rescues": 38,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_top",
+      "condition": "all",
+      "control": "shuffled_top",
+      "new_FN": 11,
+      "new_FP": 19,
+      "nonGT_rescues": 0,
+      "removed_FP": 3,
+      "rescued_FN": 38
+    },
+    {
+      "GT_supported_losses": 3,
+      "GT_supported_rescues": 7,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "official",
+      "new_FN": 3,
+      "new_FP": 5,
+      "nonGT_rescues": 2,
+      "removed_FP": 1,
+      "rescued_FN": 9
+    },
+    {
+      "GT_supported_losses": 24,
+      "GT_supported_rescues": 31,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "official",
+      "new_FN": 24,
+      "new_FP": 33,
+      "nonGT_rescues": 6,
+      "removed_FP": 8,
+      "rescued_FN": 37
+    },
+    {
+      "GT_supported_losses": 27,
+      "GT_supported_rescues": 38,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "official",
+      "new_FN": 27,
+      "new_FP": 38,
+      "nonGT_rescues": 8,
+      "removed_FP": 9,
+      "rescued_FN": 46
+    },
+    {
+      "GT_supported_losses": 4,
+      "GT_supported_rescues": 5,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "raw_max",
+      "new_FN": 4,
+      "new_FP": 1,
+      "nonGT_rescues": 0,
+      "removed_FP": 3,
+      "rescued_FN": 5
+    },
+    {
+      "GT_supported_losses": 23,
+      "GT_supported_rescues": 30,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "raw_max",
+      "new_FN": 24,
+      "new_FP": 9,
+      "nonGT_rescues": 1,
+      "removed_FP": 19,
+      "rescued_FN": 31
+    },
+    {
+      "GT_supported_losses": 27,
+      "GT_supported_rescues": 35,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "raw_max",
+      "new_FN": 28,
+      "new_FP": 10,
+      "nonGT_rescues": 1,
+      "removed_FP": 22,
+      "rescued_FN": 36
+    },
+    {
+      "GT_supported_losses": 3,
+      "GT_supported_rescues": 5,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "raw_two_layer",
+      "new_FN": 3,
+      "new_FP": 5,
+      "nonGT_rescues": 1,
+      "removed_FP": 1,
+      "rescued_FN": 6
+    },
+    {
+      "GT_supported_losses": 25,
+      "GT_supported_rescues": 26,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "raw_two_layer",
+      "new_FN": 25,
+      "new_FP": 28,
+      "nonGT_rescues": 4,
+      "removed_FP": 9,
+      "rescued_FN": 30
+    },
+    {
+      "GT_supported_losses": 28,
+      "GT_supported_rescues": 31,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "raw_two_layer",
+      "new_FN": 28,
+      "new_FP": 33,
+      "nonGT_rescues": 5,
+      "removed_FP": 10,
+      "rescued_FN": 36
+    },
+    {
+      "GT_supported_losses": 4,
+      "GT_supported_rescues": 5,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "rotation_map_mean",
+      "new_FN": 5,
+      "new_FP": 4,
+      "nonGT_rescues": 2,
+      "removed_FP": 2,
+      "rescued_FN": 7
+    },
+    {
+      "GT_supported_losses": 30,
+      "GT_supported_rescues": 27,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "rotation_map_mean",
+      "new_FN": 31,
+      "new_FP": 29,
+      "nonGT_rescues": 8,
+      "removed_FP": 10,
+      "rescued_FN": 35
+    },
+    {
+      "GT_supported_losses": 34,
+      "GT_supported_rescues": 32,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "rotation_map_mean",
+      "new_FN": 36,
+      "new_FP": 33,
+      "nonGT_rescues": 10,
+      "removed_FP": 12,
+      "rescued_FN": 42
+    },
+    {
+      "GT_supported_losses": 5,
+      "GT_supported_rescues": 5,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "rotation_score_mean",
+      "new_FN": 5,
+      "new_FP": 4,
+      "nonGT_rescues": 2,
+      "removed_FP": 2,
+      "rescued_FN": 7
+    },
+    {
+      "GT_supported_losses": 26,
+      "GT_supported_rescues": 33,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "rotation_score_mean",
+      "new_FN": 26,
+      "new_FP": 29,
+      "nonGT_rescues": 10,
+      "removed_FP": 8,
+      "rescued_FN": 43
+    },
+    {
+      "GT_supported_losses": 31,
+      "GT_supported_rescues": 38,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "rotation_score_mean",
+      "new_FN": 31,
+      "new_FP": 33,
+      "nonGT_rescues": 12,
+      "removed_FP": 10,
+      "rescued_FN": 50
+    },
+    {
+      "GT_supported_losses": 5,
+      "GT_supported_rescues": 2,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "ordinary_max",
+      "new_FN": 5,
+      "new_FP": 2,
+      "nonGT_rescues": 0,
+      "removed_FP": 1,
+      "rescued_FN": 2
+    },
+    {
+      "GT_supported_losses": 23,
+      "GT_supported_rescues": 7,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "ordinary_max",
+      "new_FN": 25,
+      "new_FP": 12,
+      "nonGT_rescues": 0,
+      "removed_FP": 12,
+      "rescued_FN": 7
+    },
+    {
+      "GT_supported_losses": 28,
+      "GT_supported_rescues": 9,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "ordinary_max",
+      "new_FN": 30,
+      "new_FP": 14,
+      "nonGT_rescues": 0,
+      "removed_FP": 13,
+      "rescued_FN": 9
+    },
+    {
+      "GT_supported_losses": 5,
+      "GT_supported_rescues": 1,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "synthetic_max",
+      "new_FN": 5,
+      "new_FP": 2,
+      "nonGT_rescues": 0,
+      "removed_FP": 4,
+      "rescued_FN": 1
+    },
+    {
+      "GT_supported_losses": 27,
+      "GT_supported_rescues": 3,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "synthetic_max",
+      "new_FN": 29,
+      "new_FP": 10,
+      "nonGT_rescues": 0,
+      "removed_FP": 32,
+      "rescued_FN": 3
+    },
+    {
+      "GT_supported_losses": 32,
+      "GT_supported_rescues": 4,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "synthetic_max",
+      "new_FN": 34,
+      "new_FP": 12,
+      "nonGT_rescues": 0,
+      "removed_FP": 36,
+      "rescued_FN": 4
+    },
+    {
+      "GT_supported_losses": 5,
+      "GT_supported_rescues": 14,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "clean",
+      "control": "shuffled_max",
+      "new_FN": 6,
+      "new_FP": 2,
+      "nonGT_rescues": 0,
+      "removed_FP": 2,
+      "rescued_FN": 14
+    },
+    {
+      "GT_supported_losses": 27,
+      "GT_supported_rescues": 74,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "nonclean",
+      "control": "shuffled_max",
+      "new_FN": 31,
+      "new_FP": 19,
+      "nonGT_rescues": 7,
+      "removed_FP": 10,
+      "rescued_FN": 81
+    },
+    {
+      "GT_supported_losses": 32,
+      "GT_supported_rescues": 88,
+      "GT_unassessable_rescues": 0,
+      "candidate": "protected_max",
+      "condition": "all",
+      "control": "shuffled_max",
+      "new_FN": 37,
+      "new_FP": 21,
+      "nonGT_rescues": 7,
+      "removed_FP": 12,
+      "rescued_FN": 95
+    }
+  ],
+  "paired_count_ci95": {
+    "protected_max_vs_official": [
+      [
+        6.0,
+        -39.0
+      ],
+      [
+        46.0,
+        11.024999999999864
+      ]
+    ],
+    "protected_max_vs_ordinary_max": [
+      [
+        -12.0,
+        0.0
+      ],
+      [
+        11.0,
+        38.0
+      ]
+    ],
+    "protected_max_vs_raw_max": [
+      [
+        -26.0,
+        -32.0
+      ],
+      [
+        5.0,
+        17.0
+      ]
+    ],
+    "protected_max_vs_raw_two_layer": [
+      [
+        3.0,
+        -28.0
+      ],
+      [
+        37.0,
+        18.0
+      ]
+    ],
+    "protected_max_vs_rotation_map_mean": [
+      [
+        1.0,
+        -34.0
+      ],
+      [
+        39.0,
+        26.024999999999864
+      ]
+    ],
+    "protected_max_vs_rotation_score_mean": [
+      [
+        3.0,
+        -47.0
+      ],
+      [
+        41.0,
+        13.0
+      ]
+    ],
+    "protected_max_vs_shuffled_max": [
+      [
+        -6.0,
+        -80.0
+      ],
+      [
+        25.0,
+        -21.975000000000136
+      ]
+    ],
+    "protected_max_vs_synthetic_max": [
+      [
+        -42.0,
+        9.0
+      ],
+      [
+        -5.0,
+        45.0
+      ]
+    ],
+    "protected_top_vs_official": [
+      [
+        2.0,
+        -67.0
+      ],
+      [
+        26.0,
+        -17.0
+      ]
+    ],
+    "protected_top_vs_ordinary_top": [
+      [
+        -10.0,
+        -12.0
+      ],
+      [
+        13.0,
+        12.0
+      ]
+    ],
+    "protected_top_vs_raw_max": [
+      [
+        -44.0,
+        -61.0
+      ],
+      [
+        -1.0,
+        -10.0
+      ]
+    ],
+    "protected_top_vs_raw_two_layer": [
+      [
+        -8.0,
+        -57.0
+      ],
+      [
+        21.0,
+        -10.975000000000136
+      ]
+    ],
+    "protected_top_vs_rotation_map_mean": [
+      [
+        -10.0,
+        -61.0
+      ],
+      [
+        23.0,
+        -3.0
+      ]
+    ],
+    "protected_top_vs_rotation_score_mean": [
+      [
+        -7.0,
+        -76.0
+      ],
+      [
+        25.0,
+        -15.0
+      ]
+    ],
+    "protected_top_vs_shuffled_top": [
+      [
+        4.0,
+        -43.0
+      ],
+      [
+        29.0,
+        -5.0
+      ]
+    ],
+    "protected_top_vs_synthetic_top": [
+      [
+        -19.025,
+        0.0
+      ],
+      [
+        5.0,
+        34.0
+      ]
+    ]
+  },
+  "pooled": [
+    {
+      "FN": 19,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "official",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 0,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 14,
+      "FP": 7,
+      "anomaly": 64,
+      "arm": "raw_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 9,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 16,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "raw_two_layer",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 0,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 15,
+      "FP": 3,
+      "anomaly": 64,
+      "arm": "rotation_map_mean",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 15,
+      "FP": 3,
+      "anomaly": 64,
+      "arm": "rotation_score_mean",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 9,
+      "FP": 2,
+      "anomaly": 64,
+      "arm": "ordinary_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 10,
+      "FP": 4,
+      "anomaly": 64,
+      "arm": "ordinary_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 4,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 8,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "protected_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 13,
+      "FP": 5,
+      "anomaly": 64,
+      "arm": "protected_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 8,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 12,
+      "FP": 1,
+      "anomaly": 64,
+      "arm": "shuffled_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 4,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 21,
+      "FP": 5,
+      "anomaly": 64,
+      "arm": "shuffled_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 15,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 7,
+      "FP": 3,
+      "anomaly": 64,
+      "arm": "synthetic_top",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 2,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 9,
+      "FP": 7,
+      "anomaly": 64,
+      "arm": "synthetic_max",
+      "class_name": "pooled",
+      "condition": "clean",
+      "harm_official_clean_correct": 7,
+      "new_FN": 0,
+      "new_FP": 0,
+      "normal": 64
+    },
+    {
+      "FN": 95,
+      "FP": 11,
+      "anomaly": 384,
+      "arm": "official",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 17,
+      "new_FN": 8,
+      "new_FP": 9,
+      "normal": 384
+    },
+    {
+      "FN": 89,
+      "FP": 46,
+      "anomaly": 384,
+      "arm": "raw_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 64,
+      "new_FN": 22,
+      "new_FP": 19,
+      "normal": 384
+    },
+    {
+      "FN": 87,
+      "FP": 17,
+      "anomaly": 384,
+      "arm": "raw_two_layer",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 23,
+      "new_FN": 15,
+      "new_FP": 15,
+      "normal": 384
+    },
+    {
+      "FN": 86,
+      "FP": 17,
+      "anomaly": 384,
+      "arm": "rotation_map_mean",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 20,
+      "new_FN": 8,
+      "new_FP": 5,
+      "normal": 384
+    },
+    {
+      "FN": 99,
+      "FP": 15,
+      "anomaly": 384,
+      "arm": "rotation_score_mean",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 23,
+      "new_FN": 16,
+      "new_FP": 3,
+      "normal": 384
+    },
+    {
+      "FN": 54,
+      "FP": 22,
+      "anomaly": 384,
+      "arm": "ordinary_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 24,
+      "new_FN": 9,
+      "new_FP": 12,
+      "normal": 384
+    },
+    {
+      "FN": 64,
+      "FP": 36,
+      "anomaly": 384,
+      "arm": "ordinary_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 38,
+      "new_FN": 13,
+      "new_FP": 18,
+      "normal": 384
+    },
+    {
+      "FN": 54,
+      "FP": 24,
+      "anomaly": 384,
+      "arm": "protected_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 38,
+      "new_FN": 19,
+      "new_FP": 19,
+      "normal": 384
+    },
+    {
+      "FN": 82,
+      "FP": 36,
+      "anomaly": 384,
+      "arm": "protected_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 55,
+      "new_FN": 17,
+      "new_FP": 17,
+      "normal": 384
+    },
+    {
+      "FN": 77,
+      "FP": 8,
+      "anomaly": 384,
+      "arm": "shuffled_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 32,
+      "new_FN": 22,
+      "new_FP": 4,
+      "normal": 384
+    },
+    {
+      "FN": 132,
+      "FP": 27,
+      "anomaly": 384,
+      "arm": "shuffled_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 99,
+      "new_FN": 26,
+      "new_FP": 13,
+      "normal": 384
+    },
+    {
+      "FN": 38,
+      "FP": 31,
+      "anomaly": 384,
+      "arm": "synthetic_top",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 29,
+      "new_FN": 6,
+      "new_FP": 21,
+      "normal": 384
+    },
+    {
+      "FN": 56,
+      "FP": 58,
+      "anomaly": 384,
+      "arm": "synthetic_max",
+      "class_name": "pooled",
+      "condition": "nonclean",
+      "harm_official_clean_correct": 59,
+      "new_FN": 10,
+      "new_FP": 25,
+      "normal": 384
+    }
+  ],
+  "status": "NO_GO_FIXED_RECIPE",
+  "worst": {
+    "official": {
+      "FN_sources": 24,
+      "FP_sources": 9
+    },
+    "ordinary_max": {
+      "FN_sources": 16,
+      "FP_sources": 18
+    },
+    "ordinary_top": {
+      "FN_sources": 13,
+      "FP_sources": 11
+    },
+    "protected_max": {
+      "FN_sources": 22,
+      "FP_sources": 17
+    },
+    "protected_top": {
+      "FN_sources": 17,
+      "FP_sources": 12
+    },
+    "raw_max": {
+      "FN_sources": 25,
+      "FP_sources": 18
+    },
+    "raw_two_layer": {
+      "FN_sources": 23,
+      "FP_sources": 12
+    },
+    "rotation_map_mean": {
+      "FN_sources": 20,
+      "FP_sources": 6
+    },
+    "rotation_score_mean": {
+      "FN_sources": 24,
+      "FP_sources": 5
+    },
+    "shuffled_max": {
+      "FN_sources": 33,
+      "FP_sources": 13
+    },
+    "shuffled_top": {
+      "FN_sources": 21,
+      "FP_sources": 3
+    },
+    "synthetic_max": {
+      "FN_sources": 14,
+      "FP_sources": 24
+    },
+    "synthetic_top": {
+      "FN_sources": 10,
+      "FP_sources": 17
+    }
+  }
+}
