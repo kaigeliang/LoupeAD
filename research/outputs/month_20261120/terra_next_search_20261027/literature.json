@@ -1,0 +1,135 @@
+{
+  "status": "PROPOSAL_NOT_RUN",
+  "date": "2026-10-27",
+  "scope": "One bounded candidate, no novelty claim; literature search is preliminary, not exhaustive full-text review.",
+  "candidate": {
+    "name": "normal-fit coordinate residual baseline subtraction",
+    "hypothesis": "persistent position-specific normal high responses make uncorrected top-patch statistics overly sensitive; subtracting a normal-only coordinate baseline may improve separation. This is unverified and can damage small-defect detection.",
+    "formula": "For four rotation views v, inverse-align their patch distance maps to canonical coordinates and average d(x,p)=mean_v d_v(x,p). For each reference seed fit m(p)=median_i d(normal_fit_i,p) on 32 disjoint normal-fit images. Candidate map a(x,p)=d(x,p)-m(p), with no clipping; use the existing foreground mask and top-1-percent map readout. Calibrate the image threshold separately for each arm using max of its 32 independent normal-cal scores, strict >. Freeze exact mask and alignment convention before accessing outcome labels.",
+    "controls": [
+      "same-map unchanged four-view TTA",
+      "subtract scalar pooled median of normal-fit distances (constant shift; rank and calibrated decisions invariant sanity check)",
+      "subtract m at fixed half-grid shifted coordinates (same marginal baseline; spatial specificity control)"
+    ],
+    "budget": "If canonical per-view maps already exist, zero new encoder forward; otherwise at most 4 x (128 normal fit + 128 calibration + 96 development query) + up to 8 x 47 unique reference images = 1784 image forwards; verify exact caching, masks, reference transforms and deduplication before launch. Four exposed development categories, three reference seeds share queries; no new categories, fitting on abnormal labels, or confirmation data. Report all role identities and actual forwards, not just marginal costs.",
+    "gate": "Before any outcomes freeze: macro image AUROC candidate minus TTA >= 0.01, mean FN and FP separately no greater than TTA, and AUROC candidate minus shifted-map control >= 0.01. All four mandatory. Report per-category and seed results, paired decision changes and normal-fit/cal budgets. Any failure stops this fixed candidate; no tuning. Coarse grid AP and small-defect errors are additional protection/diagnostics only if masks/GT are already explicitly authorized and available; do not infer full localization quality.",
+    "limitations": [
+      "per-coordinate calibration assumes canonical alignment and enough independent normal-fit images; ties and boundaries require deterministic handling",
+      "fit and calibration images may have unknown collection-group overlap; this is development not independent confirmation",
+      "pooling maps before scoring is distinct from averaging per-view image scores; report original four-view score average as a separate strong control and score-averaging versus map-averaging difference",
+      "per-position subtraction and normal fit resemble prior methods, not a new method claim"
+    ]
+  },
+  "prior_art": [
+    {
+      "source": "PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization",
+      "url": "https://arxiv.org/abs/2011.08785",
+      "scope": "abstract and linked primary paper; per-patch location normal distribution, pretrained CNN and multilevel features",
+      "difference": "candidate uses normal-only empirical median of existing DINO TTA distance map, rather than position-specific Gaussian embeddings and Mahalanobis distance; overlap substantial, novelty unestablished"
+    },
+    {
+      "source": "Towards Total Recall in Industrial Anomaly Detection (PatchCore)",
+      "url": "https://arxiv.org/abs/2106.08265",
+      "scope": "primary paper abstract/method family, reference bank and nearest-neighbor patch scoring",
+      "difference": "candidate postprocesses normal-calibrated distance maps; PatchCore itself is necessary comparator background"
+    },
+    {
+      "source": "ARES: Locally Adaptive Reconstruction-based Anomaly Detection",
+      "url": "https://arxiv.org/pdf/2206.07604",
+      "scope": "paper section describing locally adaptive reconstruction and density",
+      "difference": "candidate conditions reference response on image coordinate, not neighbor density; mechanism overlaps broader local calibration"
+    }
+  ],
+  "local_duplicate_audit": [
+    {
+      "path": "research/outputs/reference_density_screen_v1/README.md",
+      "result": "LDKNN density subtraction and permutation tested; failed. New candidate uses independently measured per-coordinate prediction residual, not reference-token density."
+    },
+    {
+      "path": "research/outputs/scan_readout_screen_v1/README.md",
+      "result": "fixed 2/4/8-window max normalized with 32 normal-fit failed. New candidate calibrates per-patch median before existing top-1% pooling; both are normal-fit spatial readouts and potentially redundant."
+    },
+    {
+      "path": "research/outputs/rotation_source_consistency_v1/README.md",
+      "result": "cross-view nearest reference identity consistency failed; not repeated."
+    },
+    {
+      "path": "research/outputs/reference_coverage_screen_v1/README.md",
+      "result": "reverse reference coverage failed; not repeated."
+    },
+    {
+      "path": "research/outputs/course_p3_ea_closeout_v1/README.md",
+      "result": "EA50/203 threshold calibration and JOINT203 spatial readout retain failures; separate dataset/system and normal-fit patch correction must not be presented as independent success."
+    },
+    {
+      "path": "research/outputs/patch_nullspace_audit_v1/README.md",
+      "result": "fixed TTA+null204 full-grid negative; not optimized or revived."
+    }
+  ],
+  "open_questions": [
+    "Check actual artifact identities and that per-view distances exist in cache; score-only arrays cannot provide this method.",
+    "Check whether prior outputs contain an already-run per-coordinate normal-fit median residual correction; current text search is not proof of absence.",
+    "Compare original view-score TTA to map-average TTA to avoid calling them identical; freeze primary control before results."
+  ],
+  "phase_followup": {
+    "status": "PROPOSAL_NOT_RUN",
+    "priority": "mechanism gate first, unproven, literature search not exhaustive",
+    "hypothesis": "A defect alters the phase-response signature relative to the particular normal feature correspondence; both query and matched reference phase changes may share nuisance response, so subtraction might isolate relative instability. Position, content, context and interpolation also change; no pure aliasing attribution.",
+    "phase_set_pixels": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "method": "Reflect-pad and offset processed image by each phase, DINO encode independently. Inverse-align normalized feature fields to a fixed processed pixel coordinate grid by bilinear upsampling, crop back; predefine eligible interior and mask common to every arm. At phase 0 choose (r,j) by existing 1NN for query canonical token center p; hold reference image r and physical coordinate j fixed across phases. Let delta_q_v(p)=zq_v(p)-zq_0(p), delta_r_v(j)=zr_v(j)-zr_0(j). Score e(p)=mean_v ||delta_q_v(p)-delta_r_v(j)||², pool top 1% over common valid mask. Image score e is standalone, not an arbitrary fusion with existing distance; fitting normalization and threshold use distinct normal-only sets.",
+    "controls": [
+      "same phase0 1NN baseline",
+      "four phase distance score mean with identical per-phase forward/reference budget and inverse-alignment",
+      "query-only phase response mean squared norm",
+      "fixed random reference-image/location mismatch, same distance and spatial marginal; deterministic mapping recorded",
+      "14-pixel whole-patch translation where possible as position/context negative control, common interior only",
+      "existing four-rotation TTA strong baseline with exactly defined calibration"
+    ],
+    "normal_gate": "Freeze clean-image, file/decoded-pixel-disjoint 32 normal fit and 32 normal calibration per class, plus K4 references and 12 normal development query; acquisition independence unknown. Before real anomaly labels, evaluate correlation between phase responses of fixed matched pairs versus deterministic mismatched pairs and intervention-free normal false alarm counts; require matched response residual median at least 10% lower than mismatch in >=3 of 4 classes and no more normal query false positives than phase-mean baseline. Otherwise stop. This normal closeness gate is necessary, not evidence of improved anomaly detection. No synthetic inverse/reconstruction.",
+    "real_development_gate": "Only if normal gate passes, prefreeze and evaluate same four exposed classes, three seeds, fixed 12 normal and 12 anomaly images per class; apply candidate-specific 32-normal maximum threshold. Require image AUROC >= phase mean +0.01 and >= random-reference control +0.01, FP and FN each <= phase mean, plus AUROC >= existing rotation TTA; all required, no post-hoc tuning. List seed/category and paired errors; pixels only where authorized. If any fails stop. Must predeclare whether images or masks were historically exposed; not independent confirmation.",
+    "minimum_budget": "If no usable caches, K4 unique 47 reference images + 128 normal-fit + 128 normal-cal + 48 normal dev + 48 anomaly dev, four phase encodings each <= 1596 total; same references reused across seeds. Normal gate uses <=1404 encodings; before abnormal images. A 14px shift control adds at most 399 if uncached, for <=1995 total; require prior freeze and exact forward ledger. Original rotation baseline may require additional forwards if unavailable and must be accounted for rather than assumed cached. GPU only kgliang-server.",
+    "limitations": [
+      "Four equal-phase feature encodings do not ensure identical content support; interpolation smooths and changes support; full phase inverse alignment is approximate for patch output.",
+      "Holding a phase0 token anchor fixed avoids matching switches but cannot establish true semantic correspondence.",
+      "Matched-vs-random closeness can reflect nearest-neighbor selection bias; additional unshifted descriptor-distance matching of random alternatives is desirable; report distribution.",
+      "Earlier equal-window phase synthetic failure makes 7px advantage unlikely; retain failure and do not claim this compensates it.",
+      "No guarantee that relative phase discrepancy detects defects, and it may respond more to background, normal texture or context."
+    ],
+    "sources": [
+      {
+        "title": "Phase Marginalization for Patch-Grid Instability in Vision Transformers",
+        "url": "https://arxiv.org/html/2606.08132",
+        "read": "sections 3.1–3.4, 4.2–4.5; uniform half-patch phases, feature variance, learned/local-variance weighting and shift-TTA comparison are prior art. Tasks segmentation, depth, local matching; text search did not find anomaly. Does not establish absence of industrial-specific prior work."
+      },
+      {
+        "title": "Reviving Shift Equivariance in Vision Transformers",
+        "url": "https://arxiv.org/abs/2306.07470",
+        "read": "abstract and section 2; patch embedding, positional encodings and subsampled attention break equivariance; polyphase anchoring addresses it."
+      }
+    ],
+    "prior_local": [
+      "phase_mechanism_v1 initial positive gate confounded by unequal number of support tokens",
+      "phase_equal_window_v1 equal-token follow-up no support, 12/12 negative half-shift vs zero",
+      "normal_response_inverse_v1 normal transfer gate failed, do not repeat inverse localization",
+      "rotation_source_consistency_v1 source identity agreement failed; this proposal compares relative feature phase responses conditional on a fixed match, not source agreement"
+    ],
+    "remaining_difference": "Fixed normal correspondence and its phase response used as a paired nuisance estimate; narrower than phase variance and marginalization, no novelty claim or assertion of unique prior art."
+  }
+}
