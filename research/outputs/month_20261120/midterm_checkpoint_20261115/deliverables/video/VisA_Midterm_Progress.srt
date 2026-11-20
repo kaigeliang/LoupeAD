@@ -1,0 +1,267 @@
+1
+00:00:00,240 --> 00:00:02,080
+Industrial defects are rare,
+
+2
+00:00:02,080 --> 00:00:05,040
+while normal samples are easy to collect.
+
+3
+00:00:05,040 --> 00:00:09,680
+Our project explores few-shot anomaly detection on VisA,
+
+4
+00:00:09,680 --> 00:00:11,840
+finding and locating defects
+
+5
+00:00:11,840 --> 00:00:14,840
+using just a few normal references.
+
+6
+00:00:14,840 --> 00:00:18,960
+Today, we’ll cover our AnomalyDINO baseline,
+
+7
+00:00:18,960 --> 00:00:20,880
+its localization bottlenecks,
+
+8
+00:00:20,880 --> 00:00:23,140
+our local-crop fusion method,
+
+9
+00:00:23,140 --> 00:00:26,300
+and our preliminary results and next steps.
+
+10
+00:00:27,940 --> 00:00:30,400
+Our baseline is AnomalyDINO,
+
+11
+00:00:30,400 --> 00:00:33,840
+which matches frozen DINOv2 patch features
+
+12
+00:00:33,840 --> 00:00:36,360
+against normal references.
+
+13
+00:00:36,360 --> 00:00:40,780
+Looking closely at localization, we found two issues.
+
+14
+00:00:40,780 --> 00:00:44,440
+Qualitatively, in this chewing-gum example,
+
+15
+00:00:44,440 --> 00:00:48,040
+the heatmap bleeds well beyond the actual defect.
+
+16
+00:00:48,880 --> 00:00:52,060
+Quantitatively, across six clean categories,
+
+17
+00:00:52,060 --> 00:00:57,060
+the baseline only hits 46.51% of small defect regions,
+
+18
+00:01:00,100 --> 00:01:05,100
+those under 196 pixels on a 448 grid, compared to 55.07%
+
+19
+00:01:09,640 --> 00:01:12,080
+with our HiFusion method.
+
+20
+00:01:12,080 --> 00:01:15,520
+This motivated us to test local views.
+
+21
+00:01:17,360 --> 00:01:22,360
+We hypothesize that resizing the whole image
+
+22
+00:01:22,640 --> 00:01:24,940
+washes out small defects.
+
+23
+00:01:24,940 --> 00:01:28,520
+So HiFusion pairs the whole-image view
+
+24
+00:01:28,520 --> 00:01:31,240
+with four zoomed-in crops.
+
+25
+00:01:31,240 --> 00:01:34,720
+Both run through the same frozen DINOv2 encoder
+
+26
+00:01:34,720 --> 00:01:36,680
+and patch matching.
+
+27
+00:01:36,680 --> 00:01:41,240
+We then stitch the local maps back into image coordinates
+
+28
+00:01:41,240 --> 00:01:44,400
+and fuse them with the global map.
+
+29
+00:01:44,400 --> 00:01:46,680
+Note that the heatmaps shown here
+
+30
+00:01:46,680 --> 00:01:49,540
+are conceptual illustrations of the pipeline.
+
+31
+00:01:51,480 --> 00:01:54,440
+Across all 12 VisA categories,
+
+32
+00:01:54,440 --> 00:01:58,000
+in the four-shot setting, comparing HiFusion
+
+33
+00:01:58,000 --> 00:02:02,400
+against our controlled “Whole, same readout” baseline
+
+34
+00:02:02,400 --> 00:02:05,600
+shows clear clean-image gains.
+
+35
+00:02:05,600 --> 00:02:10,600
+Adding local crops lifts image AUROC by 2.50 points
+
+36
+00:02:12,640 --> 00:02:16,040
+to 95.05%.
+
+37
+00:02:16,040 --> 00:02:20,840
+At a similar 5.4% false-positive rate,
+
+38
+00:02:20,840 --> 00:02:25,840
+recall jumps by 7.64 points and pixel AP by 6.10 points.
+
+39
+00:02:28,920 --> 00:02:32,800
+The top two rows give context from prior work,
+
+40
+00:02:32,800 --> 00:02:35,860
+though their protocols and backbones differ.
+
+41
+00:02:38,320 --> 00:02:43,320
+Here are two actual Cashew examples under seed 17
+
+42
+00:02:44,040 --> 00:02:46,440
+on a matched color scale.
+
+43
+00:02:46,440 --> 00:02:49,080
+In Cashew 001 on top,
+
+44
+00:02:49,080 --> 00:02:53,200
+the whole-image baseline misses a subtle bottom defect,
+
+45
+00:02:53,200 --> 00:02:56,840
+while HiFusion sharpens the response enough
+
+46
+00:02:56,840 --> 00:02:59,580
+to cross its calibrated threshold.
+
+47
+00:03:00,520 --> 00:03:03,760
+In Cashew 003 below,
+
+48
+00:03:03,760 --> 00:03:07,160
+both methods show a faint warm spot,
+
+49
+00:03:07,160 --> 00:03:09,960
+yet neither clears the threshold,
+
+50
+00:03:09,960 --> 00:03:14,100
+showing that low-contrast defects remain tough.
+
+51
+00:03:16,560 --> 00:03:20,360
+Finally, we tested whether high-resolution detail
+
+52
+00:03:20,360 --> 00:03:22,160
+drives these gains.
+
+53
+00:03:22,160 --> 00:03:26,000
+Our LoFusion ablation downsamples the image first
+
+54
+00:03:26,000 --> 00:03:28,880
+before taking the same four crops,
+
+55
+00:03:28,880 --> 00:03:33,880
+yet it still reaches 94.75% AUROC
+
+56
+00:03:34,560 --> 00:03:38,800
+and 47.07% pixel AP.
+
+57
+00:03:38,800 --> 00:03:42,400
+This means local crop framing itself,
+
+58
+00:03:42,400 --> 00:03:44,440
+not just extra resolution,
+
+59
+00:03:44,440 --> 00:03:47,840
+explains most of the improvement.
+
+60
+00:03:47,840 --> 00:03:50,600
+Currently, some defects are still missed,
+
+61
+00:03:50,600 --> 00:03:54,640
+and our exploratory setup uses 50 fitting
+
+62
+00:03:54,640 --> 00:03:57,320
+plus 50 calibration normals.
+
+63
+00:03:58,200 --> 00:04:01,440
+Next, we’ll complete matched 1-shot
+
+64
+00:04:01,440 --> 00:04:03,280
+and 4-shot runs,
+
+65
+00:04:03,280 --> 00:04:06,400
+align recall at fixed FPR,
+
+66
+00:04:06,400 --> 00:04:09,960
+and further validate small-defect localization.
+
+67
+00:04:09,960 --> 00:04:10,800
+Thank you.
