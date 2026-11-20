@@ -1,0 +1,116 @@
+{
+  "task": "AB-005",
+  "reviewer": "B / baseline_audit",
+  "status": "PASS_INTERPRETATION_AND_SOURCE_IDENTITY_REVIEW",
+  "created_at": "2026-11-03T23:54:53.558832+08:00",
+  "readme_path": "/Users/kaigeliang/course/y3/cv/project/evidence-map/research/outputs/research_evidence_map_v1/README.md",
+  "readme_sha256": "039ff2f4425bb3f35944153f040b0f2b1fa5981ee2549d4257438efea7dc2f40",
+  "base_commit": "524155a0ba9cac4c3fda2fa2586b73b19a6f61a9",
+  "scope": "Local read-only independent interpretation, omission and overlap review; not a rerun or independent numerical reacceptance of every historical experiment.",
+  "operations": {
+    "new_experiments": 0,
+    "model_forward": 0,
+    "training": 0,
+    "new_gt_read": 0,
+    "image_decode_or_visual_review": 0,
+    "server_access": 0,
+    "shared_tree_edits": 0,
+    "new_agents": 0
+  },
+  "blocking_findings": [],
+  "resolved_findings": [
+    {
+      "id": "B1",
+      "location": "README.md:34",
+      "issue": "48/407 FP eligibility was described ambiguously as trigger.",
+      "resolution": "Now explicitly 48 eligible to enter support judgment and all three intervention arms zero withdrawals.",
+      "evidence": [
+        "research/outputs/results_audit_v1/README.md:283",
+        "docs/RESEARCH_SCOPE.md:1806"
+      ]
+    },
+    {
+      "id": "B2",
+      "location": "README.md:40",
+      "issue": "Probe confirmation -0.0105% needed a metric and task label.",
+      "resolution": "Now relative MAE improvement on normal proxy response prediction, explicitly not detection percentage points.",
+      "evidence": [
+        "research/outputs/probe_confirmation_v1/README.md:5"
+      ]
+    },
+    {
+      "id": "B3",
+      "location": "README.md:31,50",
+      "issue": "The 182-image remainder is identity-disjoint but historically exposed; independent wording could overstate it.",
+      "resolution": "Both phrases now identity-disjoint and historical exposure, three-seed reuse and nonzero population risk limits remain explicit.",
+      "evidence": [
+        "research/outputs/two_layer_disjoint_v1/README.md"
+      ]
+    },
+    {
+      "id": "B4",
+      "location": "README.md:41",
+      "issue": "A concrete positive mask-correspondence diagnostic was useful to preserve alongside failed readouts.",
+      "resolution": "Now includes six of six AP gains for correct image-mask correspondence versus reassignment, explicitly diagnostic and method_go=false.",
+      "evidence": [
+        "research/outputs/crossworktree_direction_audit_v1/mask_coupling_result.json"
+      ]
+    }
+  ],
+  "checks": {
+    "entire_readme_reviewed": true,
+    "unique_directory_entries": 168,
+    "base_directory_entries": 147,
+    "direct_source_hashes_verified": 37,
+    "inherited_source_hashes_verified": 151,
+    "saved_status_catalog_hashes_verified": 247,
+    "source_hash_mismatches": 0,
+    "b_inventory_equals_original_bytes": true,
+    "scope_counts_are_directories_or_stages_not_methods": true,
+    "positive_evidence_preserved": [
+      "multi-scale and simple fusion with costs",
+      "rotation and new-reference dependence",
+      "raw dual-layer rescue in development and identity-disjoint historical remainder",
+      "MPDD reference expansion",
+      "PCB4 variant coverage tradeoff",
+      "compression and selective prediction",
+      "supervised locality and mask-correspondence diagnostics"
+    ],
+    "recent_fixed_negative_recipes_separated": [
+      "BNM",
+      "delta memory and settings",
+      "normal context after numerical fix",
+      "C2PR",
+      "coupled simplex",
+      "product attribution",
+      "progressive decision"
+    ],
+    "statuses_separated": [
+      "fixed recipe negative",
+      "inconclusive",
+      "engineering or measurement invalid",
+      "qualification unmet or not run",
+      "diagnostic only",
+      "positive with costs"
+    ],
+    "priority_questions_acknowledge_overlap": true,
+    "new_information_and_data_qualification_required": true,
+    "global_novelty_not_claimed": true,
+    "course_budget_and_setting_not_replaced_by_older_matrices": true
+  },
+  "interpretation_verdict": "The synthesis retains important positives and does not turn failures into a representation-impossibility claim. Its three gaps concern task specification, prospective action value and confounded identities; these are correctly framed as incomplete evidence and prior overlapping problems, not validated or globally novel algorithms. No substantive omission or remaining factual blocker found within the stated local scope.",
+  "nonblocking_suggestions": [],
+  "limits": [
+    "No performance, bootstrap, threshold or GT calculations were rerun in this task.",
+    "Hash agreement establishes source identity only, not scientific validity.",
+    "The 247-entry catalog is metadata indexing; no claim that each nested result was independently reaccepted.",
+    "No new literature novelty search; claims are project-scope and explicitly bounded.",
+    "No exhaustive unregistered-worktree, full-Git-history or remote-only-artifact inventory."
+  ],
+  "bound_metadata_sha256": {
+    "coverage.json": "c3a8d4b90c5668fb5bb32d8065c6cd5bc426d3d3ac304660e1c7d46e55442313",
+    "saved_status_catalog.json": "bb65faa78e2193b41eab2855cd94bd27e00d4d820b7e1e05a0282b57fa62a6cc",
+    "source_manifest.json": "ec7c058dfd1f601f51f9684fa34cd0eaa0772bba6826685f3e85f6baf88914d5",
+    "b_inventory.md": "14936ece83f1291ea18afab72f49cfff343836c55805d77a4193c2e22cda18f3"
+  }
+}
