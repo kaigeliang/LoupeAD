@@ -1,0 +1,34 @@
+{
+  "reviewer": "A / AI visual inspection, not human annotation or independent B review",
+  "scope": "Two fixed clean ordinary top3 cards: six query rows and24 nearest reference/calibration contexts; not all218 tokens. Selection fixed before reviewing matches.",
+  "source_hashes": {
+    "visuals/manifest.json": "80534843b68fd2425e74b5339216434590d90770401714526b976b39a260f15e",
+    "visuals/capsules.jpg": "6caf0bbc6589887f07287cb8ccaf83fb14d35b092654530fc6c2e2375e359038",
+    "visuals/cashew.jpg": "405c1ba94752c5027c21d7411aac1062ab1aa7f0bf4162bd5bb5cfdfe05ace68"
+  },
+  "observations": [
+    {
+      "id": "capsules/Data/Images/Normal/303.JPG",
+      "tokens": [
+        124,
+        1116,
+        810
+      ],
+      "finding": "Top1 red token is on a dark background mark beside a capsule, refining prior coarse contour wording. Top2 and3 are capsule surface/body. Cal005 offers analogous inter-capsule background but not an identical dark mark; cal007 has analogous surface. Numerical NN alone is not semantic coverage proof."
+    },
+    {
+      "id": "cashew/Data/Images/Normal/272.JPG",
+      "tokens": [
+        633,
+        530,
+        598
+      ],
+      "finding": "Normal interior surface/depression textures, with visually analogous cal016/017 patches. Relative reference gap exists before adaptation."
+    }
+  ],
+  "limits": [
+    "Red14px token is not a local-only receptive field.",
+    "Context crops are illustrative, no human defect annotation.",
+    "No patches selected for training or bank inclusion."
+  ]
+}

@@ -1,6 +1,37 @@
 # 当前状态与待办
 
-## 当前：AB-010 局部增量保护小规模实现与验证
+## 当前：303/272正常参考覆盖与校准缓存定位
+
+用户明确要求只用已有缓存区分参考覆盖不足与适配后校准问题，不跑新实验、不拿测试图调参。A直接进行CPU数值/视觉诊断，自检不称独立B审核；沿research/local-increment-frozen-eval / draft PR51。
+
+- 固定两目标已有七条件的official/ordinary top1%并集，比较原K4×8旋转bank及原20cal正常图保留格的最近邻；两池大小不同，仅作覆盖证据，不将cal加入bank、不输出新检测成绩。
+- 重放原ordinary rank8矩阵的NumPy FP64代数以恢复缓存未存的NN索引，核对旧距离；不加载/运行图像encoder，不训练/GPU/新GT解码。权重/阈值/参考身份不变。
+- 同时检查全部64正常来源的448已有观察及40cal的排名/收缩比例；目标test仅用于定位，不用于选择参考或拟合。
+- 状态COMPLETE_CPU_CACHE_SELF_CHECK；[既有唯一入口](research/outputs/local_increment_frozen_eval_v1/README.md)已补全。218格重放最大误差6.86e-7、202绑定输入末尾重hash、5758本地自检；2页固定clean top3共6行AI审图，未派B。CPU24.26秒，0 encoder/训练/GPU。
+- 303的13/15、272的10/10评分格在原/适配空间均有更近cal局部：原K4相对覆盖缺口先已存在。两目标相对cal排名18/20→19/20，分数保留38.75%/40.17%而阈值仅35.66%/36.39%；q95与尾部身份核对无误。303最高格细化为胶囊旁背景暗点，272为正常表面。未证明补覆盖即可无损降FP，不将cal/test加bank，不改阈值或启动新实验。
+
+## 普通增强top1%新增误报缓存分析（已完成）
+
+用户要求保留普通增强的漏检收益，先分析误报集中位置，明确不重跑实验。A直接完成已有CSV/距离图/GT网格诊断与正常案例AI审图，自检不称B独立审核；沿research/local-increment-frozen-eval / draft PR51。
+
+- 范围：原封存936观测（896query、40cal），不新训练/推理/GPU，不改权重/阈值/原预测，不扩样本或恢复旧配方。
+- 分析新增FP来源/条件/评分格、41次救回与所有原成功/正常图；三项只读缓存反事实为去不完整视野格、去最外一圈网格、同20cal最大值阈值。保持top-k分母，不扫参，不作新方法/独立确认主张。
+- 状态COMPLETE_CPU_CACHE_SELF_CHECK；结果补入[既有唯一入口](research/outputs/local_increment_frozen_eval_v1/README.md)。全部936×2分数精确重放，6354本地自检；9页26正常报警观察全AI审图，未独立派B。0模型/训练/GPU/新GT解码。
+- ordinary_top对official六扰动救41、丢0，全部救回有GT格支持；新增12FP仅5来源，9次集中303/272且clean已误报。去不完整格22/54→16/59，max20→2/153，未找到无损降误报规则；保留普通增强收益，后续先核正常参考/校准覆盖，不在5张test正常图上选参，不自动开展新实验。
+
+## AB-010 冻结模型真实检测补评（已完成）
+
+用户明确要求用已冻结模型补做真实检测，不重新训练/调参；保留旧代理STOP。A完成推理、评价、30例AI审图与归档，B baseline_audit完成独立源码和数值复核。状态 **COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE**。
+
+- 新分支research/local-increment-frozen-eval；[draft PR51](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/51)已创建，冻结7fdd4d5，依赖3109355及draft PR50祖先；不合并dev/main，不改报告/旧冻结证据。[唯一结果入口](research/outputs/local_increment_frozen_eval_v1/README.md)。
+- 两类K4/seed0，128历史query含全部64正常×7条件，40clean cal；8旧checkpoint SHA不变，13预设臂全报，主protected_max/次protected_top不重选。不是独立确认，没有扩到182余集。
+- 真实六扰动FP/FN：protected_max36/82、official11/95、ordinary_max36/64、raw_two_layer17/87；主候选未达少漏检且不增加误报。protected_top24/54对ordinary_top22/54，同样无保护机制额外优势。
+- 主候选对official救回37/新增24FN，31救回有GT格支持、6非GT（其中2背景边缘）；新增33FP/消除8FP。全部正常数值评价，141唯一变化案例生成图册；实际AI审图30例含13正常与所有8含clean非GT，不冒称全图目视审查。
+- 实际772新forward、0优化更新；生产828.30秒/评价40.90秒，峰值allocated780.01MiB，共享A6000已释放。预算800/1500秒/24GiB未超；旧396forward/230.91秒单列。
+- B真实独立504313项/556525506数值PASS，4496输入末尾重hash；全936mask/12168score/11648CSV/96门和固定448token×6全库FP64距离通过，38/96科学子门失败。技术正确不等于方法有效。
+- 停止该固定配方，不重训/调阈值/重选次要读出；旧PROXY_COLLAPSE_STOP原字节保留。用户授权覆盖此次任务分支push；没有待重复运行确认或自动扩大实验。
+
+## AB-010前阶段：局部增量保护训练与代理门停止（保留）
 
 用户最新明确授权按既定方案实现和运行，包含普通增强适配、简单双层与全部正常图；覆盖上一轮仅设计状态。A负责实现、运行、评价与集成，B baseline_audit 在独立目录做协议/源码/结果审核，无用户转交微任务。SPACE/RTC继续USER_STOPPED，不恢复、不合并或修改报告。
 
