@@ -1,0 +1,31 @@
+{
+  "status": "PASS_CPU_REDIRECTED_EXACTGPUINDEX_ALGEBRA",
+  "source_sha256": "f38d2514ff05f0ca2435ce288ed07a01737fdd428900d71a65eba6ce6c2cc3da",
+  "cases": [
+    {
+      "bank": 19,
+      "queries": 17,
+      "dim": 8,
+      "max_squared_distance_error": 1.1920928955078125e-07,
+      "zero_vectors_and_duplicates": true
+    },
+    {
+      "bank": 16391,
+      "queries": 517,
+      "dim": 32,
+      "max_squared_distance_error": 3.5762786865234375e-07,
+      "zero_vectors_and_duplicates": true
+    },
+    {
+      "bank": 263,
+      "queries": 301,
+      "dim": 384,
+      "max_squared_distance_error": 2.384185791015625e-07,
+      "zero_vectors_and_duplicates": true
+    }
+  ],
+  "redirected_cuda_to_cpu_calls": 9,
+  "actual_gpu_calls": 0,
+  "models": 0,
+  "caveat": "Executes actual class/chunks on CPU; hardware GPU roundoff qualification remains parent normal-data gate."
+}

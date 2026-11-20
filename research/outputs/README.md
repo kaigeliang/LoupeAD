@@ -1,5 +1,14 @@
 # 实验结果索引
 
+## HiCrop 当前方向与选入历史
+
+- [跨骨干与前景策略](hicrop_current/hicrop_cross_encoder_20261119/RESULTS.md)：VisA/MVTec 1/4-shot 对照；定位 AP 收益与掩码影响按原协议解释。
+- [跨尺度配对检验](hicrop_current/hicrop_cross_scale_visa_20261120/RESULTS.md)：VisA 1/4-shot 三 seed，正确配对未达到扩展条件。
+- [四档参考预算研究](hicrop_current/hicrop_budget_allshots_20261120/README.md)：VisA/MVTec 1/2/4/8-shot，冻结 NN 与 PCA 对照；数据已有开发暴露。
+- [裁块误报诊断](crop_fusion_pilot_v1/README.md)、[SubspaceAD 同参考对照](subspacead_matched_v1/README.md)、[参考图影响](reference_influence_audit_v1/README.md)、[参考贡献归因](reference_contribution_attribution_v1/README.md)：历史开发证据，限制与原回执不变。
+
+以上三份 HiCrop 输出为原始目录快照，其脚本与回执中的绝对路径及跨目录依赖仍指向原实验环境；不表示已完成独立复现。当前正在运行的整图/局部实验不在此快照。
+
 - [局部正常距离收缩校正](local_contraction_v1/README.md)：AB-011 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；仅K4正常参考拟合局部尺度，20cal只取q95，0新encoder/重训。六扰动主候选7FP/112FN对ordinary22/54；移除16FP又新增1FP，丢58原TP，41既有救回仅留8（7有GT支持）。density153/11、shuffle50/39、全局缩放22/54；均不支持目标。B独立299551项PASS，A6页15观察审图，停止固定配方、不按test调参。
 - [冻结局部增量模型真实检测补评](local_increment_frozen_eval_v1/README.md)：AB-010 COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE；0重训/调参、772新forward，全部64正常+64异常×7条件。六扰动主候选FP/FN36/82，对官方11/95、普通增强36/64、简单双层17/87；次要top24/54对普通top22/54，未达少漏检且不增误报。B独立504313项PASS；全部非GT救回单列，原代理STOP保持。 后续A只读缓存定位ordinary_top：救41/丢0、12新增FP仅5来源；去不完整格16/59仍有代价，保留普通增强收益，0新模型，不升级为无损抑制方法。 后续303/272覆盖定位：13/15与10/10格在原/适配空间均有更近cal局部，K4相对缺口先已存在；非均匀收缩使cal排名18/20→19/20，q95核对无误。仅CPU缓存代数及A自检，无扩库/调参/新实验。
 

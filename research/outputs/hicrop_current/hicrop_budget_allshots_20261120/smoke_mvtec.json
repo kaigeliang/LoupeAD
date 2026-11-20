@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "identity": {
+    "dataset": "mvtec",
+    "manifest": "4387fd2a526b34063cc6944af1c93487aefc76948669bfb28b0e4f3c05fdd6eb",
+    "protocol": "f1149bb16fad339d324765ea9cecf966627511da79227c4b37d104b13de2f29b",
+    "producer": "aa2574c816bde519523db2a48cd1adae0e15b41f53ae50efe072e402d58d51aa",
+    "reference_scorer": "e3b6dc45fe78d27b03524e0d1fd8a316b818ff0457cc2b79339bb6e50ff3c703",
+    "scoring_pca": "2887526e353f17380e7bb734415e4b5c1f472d083d8cd0bc42847a1dd372fd57",
+    "host": "78af90bd83deab88975ae2278db257581e99c78c4c0937589b5259dda6ef403e",
+    "original_protocol": "ee075f5459447d0cc3d8fb609fb6fc8deb496e45aa45e403b8c90060ed71563d",
+    "core": "c3c3e5561da845d2847fb21a5b4371bd636cf2dff69ecdbaafada84dabb706d5",
+    "foreground": "424aaf1250198e1cdac8374798fbc46240cba6ff2a64dc1b7a7722407c1a498f",
+    "backbones": "2eabacad58f9fa2295afac29120d27a3143c25fb95e0293fcc3542e4905f6540",
+    "crop_nn_seal": "9fa9cf52ce923bb6e7914fe463a9616181c38f4c566b4215a103b5ec4d0b6be1",
+    "weight": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "checks": [
+    {
+      "image": "bottle/train/good/000.png",
+      "max_abs": {
+        "w840_decomposed_nn": 7.748603820800781e-07,
+        "crop_decomposed_nn": 0.0,
+        "crop_nn_archive": 4.76837158203125e-06
+      }
+    },
+    {
+      "image": "bottle/test/broken_large/000.png",
+      "max_abs": {
+        "w840_decomposed_nn": 6.556510925292969e-07,
+        "w840_nn_K4_archive": 0.0,
+        "w840_pca_K4_archive": 0.0,
+        "crop_decomposed_nn": 0.0,
+        "crop_nn_archive": 5.7220458984375e-06,
+        "crop_nn_K4_archive": 0.0,
+        "crop_pca_K4_archive": 0.0
+      }
+    }
+  ],
+  "gpu": "GPU-33996de9-eec4-e94b-5ce9-97e14150f401",
+  "telemetry": "NVIDIA RTX A6000, GPU-33996de9-eec4-e94b-5ce9-97e14150f401, 31666, 100, 68"
+}

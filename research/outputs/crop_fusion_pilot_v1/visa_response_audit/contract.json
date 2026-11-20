@@ -1,0 +1,13 @@
+{
+  "source_sha256": "af03d231fba6098def4486025487028987b9b724107934dc8f67a9e99fd95e88",
+  "pilot_score_seal": "73846fcf715dfd64e39c168260a5153e66275b8cc09ce4b79cffab34669829f0",
+  "pilot_evaluation_seal": "489e5b253df3d4658495c2d928e7a6f0f3edf8c8f5049a060e0d5fef9a6bcdd5",
+  "old_score_receipt": "ca6eceb8e73732195e75773d5579cfcb0cf26a1c790f2d324331a10be29cb235",
+  "old_image_metrics": "b10f38b76d2759761467bf406b4c970d53290a2a730455746cd213c191c1ba88",
+  "scope": "VisA pilot candle/pcb1 historical K4 seed0, 200 normals/64 anomalies; separately old VisA six-class K4 seeds17/29/43 and four conditions.",
+  "score": "Strict old/new score-by-threshold four cells on shared-unit same-readout pilot arms. Report mutually exclusive sufficiency buckets and score nonincrease. Old-six compare clean\u2192condition within arm at unchanged clean threshold because fitted scores use arm-specific scales.",
+  "spatial": "All 200 sealed pilot normal maps. Use baseline and candidate top1% footprints independently, evaluate both maps at each footprint on same image. Verify exact score change from fixed-footprint change plus hotspot reselection. Report both footprints and overlap with stable TN as descriptive control; no RGB, GT, NN, model, or GPU.",
+  "spatial_epsilon": 1e-12,
+  "resources": "CPU only; remote read-only original pilot assets and temporary working directory; local old-six score tables; no new thresholds or intervention.",
+  "review": "Consider B as method only if a distinct, stable defect-versus-normal design mechanism remains after same-score/threshold controls and strong Lo comparison. Historical evidence does not establish independent confirmation."
+}
