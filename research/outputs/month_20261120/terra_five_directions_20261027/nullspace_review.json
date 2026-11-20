@@ -1,0 +1,81 @@
+{
+  "status": "独立设计与脚本静态审核；未运行代码、模型、GPU或实验；非结果回执",
+  "mathematical_expectation": {
+    "preconditions": "检查实际checkpoint W、bias、conv kernel/stride/padding/dilation/groups、预处理resize/crop、RGB顺序和channel normalization。NCHW patch flatten须与卷积权重的channel,row,column顺序一致；查询和被选择参考均为各自实际预处理后对应patch。不同视图须在各自网格上提取再对齐。",
+    "rank": "若W为384×588，则rank≤384，nullity≥204；只有在实际权重与明确阈值下rank=384才能称204维。full_matrices=True取完整右奇异基；报告全部奇异值、阈值、谱间隙及float64和float32有效秩敏感性。",
+    "projection": "P=I−V_r^T V_r；验证对称、幂等、W P、行/零空间正交。若同一确定性前处理后的全部token在精确算术相同、位置编码和其他输入相同，则确定性下游输出相同；bias抵消。单patch审计本身不验证真实encoder。",
+    "tolerances": "建议 float64 ||WP||F/||W||F、||P²−P||F/||P||F、||P−Pᵀ||F/||P||F ≤1e-10；依赖矩阵规模与条件数，未达应调查而非自动改阈值。float32 conv报告绝对输出差和 ||Δy||2/(||W||2||v||2)，以及基线输出尺度；可先以1e-5作为调查门槛而非硬编码保证，实际后端和取消误差可变；相同范数row扰动应有明显响应。使用多尺度扰动、重复样本，别除以理论零输出。"
+  },
+  "source_scope": [
+    {
+      "url": "https://arxiv.org/html/2403.10476v2",
+      "read": "摘要、引言、§3.1–3.3与§4定位；未完整复核实验或代码",
+      "finding": "作者已论证ViT patch embedding nullspace，并合成近似encoder nullspace噪声做finetuning；现提案正常参考残差检测不同，不能声称nullspace理论新颖。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.08768",
+      "read": "摘要，未读全文或实现",
+      "finding": "N-pad已使用邻近像素对应的normal分布及特征距离；不能仅凭该摘要断定方法充分不同。"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Bae_PNI__Industrial_Anomaly_Detection_using_Position_and_Neighborhood_Information_ICCV_2023_paper.pdf",
+      "read": "检索返回方法摘要；未通读全文",
+      "finding": "位置和邻域条件的正常特征分布是工业AD相关先例。"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf",
+      "read": "检索返回摘要；未通读全文",
+      "finding": "DINO patch NN工业AD是相关基线；并非本方案直接验证。"
+    }
+  ],
+  "blocking_issues": [
+    "checkpoint、实际前处理和baseline匹配坐标尚待实证；不能从形状猜测实际forward。",
+    "原图source分组的reference、fit、calibration、normal holdout必须互斥，所有增强视图继承原图组；K4不能自校并声称独立误报。",
+    "各臂固定同一DINO NN匹配，不以异常标签选择融合权重或阈值；输出匹配索引、校准统计、图像身份与成本。",
+    "正常纹理、局部相位、几何及光照错配能造成巨大高频残差；null维度存在不证明真实缺陷泛化。"
+  ],
+  "implementation_review": {
+    "path": "/Users/kaigeliang/course/y3/cv/project/terra-nullspace-audit/scripts/research/audit_patch_nullspace.py",
+    "status": "已静态阅读，未运行；文件可能被作者后续更改",
+    "findings": [
+      "完整右奇异基、CHW flatten、独立同范数row对照和bias检查合理，单patch conv的限制已有说明。",
+      "trials relative_l2除以基线输出范数，不能单独衡量null泄漏；还需绝对差及以 ||W||·||v|| 归一的差值。",
+      "float64阈值并非float32有效秩；利用已输出谱检查float32阈值敏感性。",
+      "unit stride孤立conv不核实真实配置、网络、预处理或四视图一致性；不要将其表述为encoder实测。"
+    ]
+  },
+  "minimum_experiment": [
+    "先冻结checkpoint身份、预处理、NN配对、视图与数据源组，运行CPU矩阵审计并分别记录float64和实际float32 conv数值。",
+    "正常图按source隔离reference、fit/calibration和holdout；预先固定适合样本量的上分位、正常图误报及置信区间，并做轻微配准、光照扰动和参考错配诊断。",
+    "通过后只做预先指定的小型历史development screen：同四旋转基线、同样normal-only校准和一组固定融合，配对报告固定正常FP工作点的FN变化、图像级和定位指标、按图聚类的不确定性、每类差异及额外成本；历史开发数据不是独立确认。",
+    "同一配对比较204维随机正交子空间（固定seed）、行空间中预先固定的204维子空间、全RGB及LBP；独立normal校准以匹配统计尺度，披露RGB维度差与LBP表达差。相同原图和预算避免不同参考选择混淆；仅随机控制可增加固定多个seed估计投影偶然性，不择优。",
+    "可支持模型特定盲区的证据：null分数在控制正常误报下稳定补救基线错误，并优于随机、行空间、RGB和纹理控制；在独立未暴露确认集保持配对优势，辅以受控同范数null/row扰动验证机制。若与RGB/random相当，仅支持一般低级纹理残差作用。"
+  ],
+  "stop_rules": [
+    "checkpoint或前处理/匹配无法核验、源图泄漏、投影/控制数值不成立即停止。",
+    "正常holdout尾部不可控或极少样本使阈值不可靠，则停止该固定候选而不调参至通过。",
+    "冻结screen若无可辨别的配对收益、正常误报/成本不可接受，或不超过廉价控制，保留负结果并停止该候选；不要求每类每指标均上升。",
+    "明显收益伴宽置信区间时判不确定，不能视为通过；需新预注册独立确认，不能重复扫权重或挑类别。"
+  ],
+  "claim_limits": [
+    "静态W不能证明整个真实encoder对任意原始图像扰动不变；量化、clipping、插值、随机过程与其他输入会破坏条件。",
+    "合成零空间扰动只检验数值机制；不能证明真实缺陷分布或模型对缺陷失明。",
+    "patch标量插值不提供亚patch像素边界证据；不能由小规模screen推断全部类别或正式测试表现。",
+    "有限文献检索不支持首创声明。"
+  ],
+  "fullgrid_implementation_review": {
+    "script_sha256": "fe2fc3c7bb8de9f3abd01926882457126534113b6581084344d58f93e52898b1",
+    "verdict": "CONDITIONAL_GO after protocol pins match this exact script, synthetic CPU self-test passes, and an external hard 1200-second wall-time enforcement is arranged if the budget is strict. No model run or dynamic integration test performed.",
+    "observations": [
+      "Canonical CPU FAISS; sampled GPU distance and anchor impact diagnostics.",
+      "CHW unfold consistent with wrapper; PCA masks path-seeded and explicitly differ potentially from cached TTA.",
+      "Prepared hashes and selection identity checked; score files sealed before label-based evaluation.",
+      "CUDA per-process allocator cap is configured before model creation; context and non-allocator memory excluded.",
+      "Source paths and pinned hashes verified; pretrained=False and local checkpoint in pinned producer.",
+      "Read-only source inspection confirms all 47 references appear in intervention records.",
+      "Time check occurs only around forwards; CPU scoring may exceed 1200 seconds unless separately guarded.",
+      "Old-anchor parity is limited to same cached patch and cannot validate whole-grid retrieval."
+    ],
+    "scope": "Static code review and read-only cohort reference-set inspection; no real image decoding, model forward, GPU use or repository change."
+  }
+}

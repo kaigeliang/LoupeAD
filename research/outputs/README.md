@@ -189,3 +189,5 @@
 - [早期研究归档](../archive/20261021-before-course-review/README.md)、[入口整理前快照](../archive/20261023-doc-navigation/README.md)。旧执行安排不作为当前待办。
 
 </details>
+
+[2026-11-20 月度归档：论文、配对实验与复现基线](month_20261120/README.md)

@@ -1,0 +1,32 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_RUN",
+  "name": "fixed-anchor feature-gradient residual",
+  "motivation": "A single nearest neighbor matches the center token, but may match a reference location whose local changes differ from the query. Test whether anchored directional differences add evidence; this is an exploratory comparison, not a novelty claim.",
+  "prerequisite": "Parent reports active run saves all 271 images including K4 references as phase0\u20133 normalized features [4,N,384], grid and original seeded PCA keep; features_manifest.json maps paths, files, hashes and geometry. Verify these after completion; phase0 is un-interpolated original token grid. If missing or mismatched, BLOCKED; no fresh encoder.",
+  "cohort": "Existing exposed four classes, three K4 seeds, 16 normal fit and 16 separate normal calibration per class, 12 normal and 12 anomaly development queries per class. No GT mask, no anomaly labels for fitting/selection; seal scores before labels and metrics. Same data is not independent confirmation.",
+  "mechanism": "Use phase0 grids only. For each query valid kept center p find its ordinary identity K4 nearest neighbor a over all valid reference tokens using the prior canonical CPU FAISS, retaining reference image and position. For directions d=(0,1),(1,0), retain only centers where p+d and a+d are in bounds and valid. G(p)=mean_d ||(Q[p+d]-Q[p])-(R[a+d]-R[a])||_2, computed in saved normalized feature space. Require both directions, identical center support across every arm. Invalid boundaries excluded, never wrap or pad. Per-image score = mean of highest 1% valid center scores, at least one. This is fixed-anchor directional relation, not rematching each neighbor, not inverse or consensus matching.",
+  "arms": {
+    "identity_nn": "Distance ||Q[p]-R[a]|| on identical supported centers; strongest same-support comparison.",
+    "gradient": "G alone.",
+    "gradient_fusion": "max of fit-normal standardized identity_nn and G image scores; calibrate on independent cal16.",
+    "ordinary_context_mean": "On same centers compare Q[p] with mean of Q[p], Q[p+right], Q[p+down] and analogously reference; score L2 between these two mean descriptors at the same original anchor. This is fixed-anchor simple context aggregation, not concatenated-feature NN; report this limitation.",
+    "wrong_offset": "Use the same reference anchor with swapped right/down reference gradients for G; preserves two gradients, breaks direction correspondence; identical support.",
+    "normal_density": "Reference leave-self-out k=2 Euclidean nearest-neighbor distance at anchor on the same identity bank, score query-center distance divided by max(reference local density, epsilon); epsilon fixed 1e-8. Search excludes the exact anchor index and includes other bank tokens; compute once per bank. Report density degeneracy/ties."
+  },
+  "normalization_and_calibration": "For each class/seed and image-score arm, use median and IQR of fit16 to standardize, epsilon 1e-8, with cal16 maximum as strict > threshold. Fusion uses the same arm-specific fit statistics and maximum of standardized scores before cal16 threshold; never select parameters on query labels.",
+  "decision": "Pre-freeze a single screen: gradient_fusion must improve pooled query AUROC by >=0.002 vs same-support identity_nn and >=0.001 vs each of ordinary_context_mean, wrong_offset and normal_density under the same aggregation/calibration; AP loss vs identity <=0.002, no more than 1 additional false positive or false negative per 48 images averaged over seeds, at least two of three seeds positive AUROC gain, and all numerical/support checks pass. Report separately the old eight-angle/four-view TTA historical baseline, with its unequal support/cost; do not call it matched. If any condition fails stop this version, no parameter sweeps.",
+  "engineering": "CPU only, 0 new forward, no training. Hash saved grids and manifest; verify identity K4 1NN with existing saved fullgrid indices when identical feature and valid support; verify reference boundaries in every arm and masks, finite values, nonempty support per image, score seal prior labels. Phase implementation/arrays may differ in masks or distances: explicitly measure parity and stop on unexpected mismatch, do not silently assert parity. Feature matching Euclidean versus squared L2 must match prior implementation.",
+  "prior": [
+    {
+      "title": "PNI: Industrial Anomaly Detection using Position and Neighborhood Information, ICCV 2023",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Bae_PNI__Industrial_Anomaly_Detection_using_Position_and_Neighborhood_Information_ICCV_2023_paper.pdf",
+      "relation": "Normal feature distribution conditional on local neighborhood and location; learned model and refinement. Shows general neighborhood normality is established, not a novelty basis."
+    },
+    {
+      "title": "Towards Total Recall in Industrial Anomaly Detection (PatchCore), CVPR 2022",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.pdf",
+      "relation": "Locally aggregated patch descriptors and nearest-neighbor reference bank. Context aggregation is established."
+    }
+  ],
+  "limitations": "Targeted, non-exhaustive prior and repository search. Similar correspondence, PNI, graph/registration and density ideas exist; no claim that this exact formula is new or superior. Significant compute remains for the CPU 1NN and density searches; 10-minute implementation estimate is not a runtime guarantee. Rotation, interpolation and repeated reference reuse can confound directional relations. No inference from development screen to holdout or localization."
+}

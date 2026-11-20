@@ -1,0 +1,188 @@
+{
+  "ratings_hidden_at_annotation": true,
+  "method_names_hidden_at_annotation": true,
+  "center_3x3_masked": true,
+  "reviewer": "Codex visual inspection; same agent, not independent human gold; source labels may be inferred from visible defects outside masking.",
+  "criteria": "adequate: same regional structure and broadly aligned boundary relative to the hidden center; questionable: comparable region but uncertain curvature/offset; wrong: incompatible boundary orientation, foreground/background relation or anatomical region. This is coarse visual correspondence, not pixel registration.",
+  "sealed_utc": "2026-10-25T13:48:44.477553+00:00",
+  "blinded_sheet_hashes": {
+    "X01.jpg": "3bc9b8850bc284b8112d8a0d8f84b88da5ed2a48153921f669d9dc5a22c945ce",
+    "X02.jpg": "ef9f953b89076d859563a3f67260ebedef009b9079e2dfb638586cbc9ebe2563",
+    "X03.jpg": "3977508e68853ba99f83c467acad0261d7121cc234a26877a1268e6ec1cd8ca2",
+    "X04.jpg": "d8367458f297bfcf4def5c9f697b30155cb49657fdd125b804164140de8ba8a1",
+    "X05.jpg": "964671e9d04036b144a8d2bf1eb7db7b636570847d9da2514e538fdefc740e62",
+    "X06.jpg": "289369cc4551150440adf6258bed627f75bbe1e98fb683d6001171d68a6a44d7",
+    "X07.jpg": "84572d2656f4cb189363c9a01d10ad96ec926ebb892a04b7bc1217fc6511427c",
+    "X08.jpg": "898b1742a63448bded946f261bbbbb3ecf0be28bc7f1a64928b592f09f704314",
+    "X09.jpg": "9c6f34d88d3bcec2f79c35a8dd30e4b4278789c512239f60a611de06e8c1038b",
+    "X10.jpg": "f75d23527ab1a8c827fbeec2a67a9af1624ee5a417612f8a2bfbeee7c8b694e0",
+    "X11.jpg": "d21bf8f8b4fbf884393463c3d247b54557f62ec38b1fb72d54e1a206b6ea3e3c",
+    "X12.jpg": "0727d8291f60d4867e22a3c71f41371252bd7d38998762cd1707117f2fa8b112",
+    "X13.jpg": "c20556fca3cda339e61ffdd3b79e65474012b0f982973bad2453f7f9fa898b9d",
+    "X14.jpg": "cd0ce00fe129033f1fca9c20feba1eaa33f78664c3ad52dc7f8b27de841c0c39",
+    "X15.jpg": "9765cace319c40d2716364d8ecfc2e6f17266c9a4cfa670b0ee2fc936f57b5c2",
+    "X16.jpg": "849cdab9c69f02e42c9f9fab16bb81c6fcfd54984d914b0eb7035c624b628376"
+  },
+  "cases": [
+    {
+      "opaque_id": "X01",
+      "ratings": {
+        "A": "adequate",
+        "B": "questionable",
+        "C": "questionable",
+        "D": "adequate"
+      },
+      "note": "A/D右缘方向与相对位置接近；B/C仍为右缘，但环内蜡面/背景分界偏移，精确对应存疑。"
+    },
+    {
+      "opaque_id": "X02",
+      "ratings": {
+        "A": "adequate",
+        "B": "adequate",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "四个参照均为右下圆边，邻域的轮廓方向和相对位置基本一致。"
+    },
+    {
+      "opaque_id": "X03",
+      "ratings": {
+        "A": "wrong",
+        "B": "wrong",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "A/B为近竖直右缘，查询为右下斜边，方向不符；C/D为对应的右下轮廓。"
+    },
+    {
+      "opaque_id": "X04",
+      "ratings": {
+        "A": "questionable",
+        "B": "adequate",
+        "C": "questionable",
+        "D": "adequate"
+      },
+      "note": "B/D较接近查询的左上斜边；A/C更接近顶部圆弧，环内分界高度与方向有偏差。"
+    },
+    {
+      "opaque_id": "X05",
+      "ratings": {
+        "A": "questionable",
+        "B": "adequate",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "B/C/D右缘结构基本对应；A曲率和下方边界位置偏移较多。"
+    },
+    {
+      "opaque_id": "X06",
+      "ratings": {
+        "A": "adequate",
+        "B": "adequate",
+        "C": "wrong",
+        "D": "adequate"
+      },
+      "note": "A/B/D为同向右缘；C把右缘配到了左缘，前景背景左右关系相反。"
+    },
+    {
+      "opaque_id": "X07",
+      "ratings": {
+        "A": "adequate",
+        "B": "adequate",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "四个参照均对应右下斜圆边，分界相对遮挡框位置基本一致。"
+    },
+    {
+      "opaque_id": "X08",
+      "ratings": {
+        "A": "adequate",
+        "B": "adequate",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "四个参照均为右下圆边；有轻微曲率变化，未见明显区域或方向错配。"
+    },
+    {
+      "opaque_id": "X09",
+      "ratings": {
+        "A": "wrong",
+        "B": "wrong",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "A/B在下部蜡面内部，环内缺少查询右下斜边；C/D保持右下边缘的外部结构。查询边缘有局部凸起，不能要求参照复制异常形状。"
+    },
+    {
+      "opaque_id": "X10",
+      "ratings": {
+        "A": "adequate",
+        "B": "adequate",
+        "C": "questionable",
+        "D": "questionable"
+      },
+      "note": "A/B为相近左上圆边；C更深入蜡面，D更靠外缘，分界相对中心位置存疑。"
+    },
+    {
+      "opaque_id": "X11",
+      "ratings": {
+        "A": "adequate",
+        "B": "wrong",
+        "C": "adequate",
+        "D": "wrong"
+      },
+      "note": "A/C为左上圆边；B/D为下部蜡面内部，未对应查询环内的左上边界。"
+    },
+    {
+      "opaque_id": "X12",
+      "ratings": {
+        "A": "adequate",
+        "B": "questionable",
+        "C": "wrong",
+        "D": "questionable"
+      },
+      "note": "A右缘最接近；B/D虽同侧但边界倾斜和中心相对位置有偏移；C为左下缘，方向及前景背景关系不同。"
+    },
+    {
+      "opaque_id": "X13",
+      "ratings": {
+        "A": "wrong",
+        "B": "adequate",
+        "C": "adequate",
+        "D": "wrong"
+      },
+      "note": "B/C为右下圆边；A为底部近水平圆边、D为上侧右缘，其边界方向不同。"
+    },
+    {
+      "opaque_id": "X14",
+      "ratings": {
+        "A": "adequate",
+        "B": "adequate",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "均为靠近右上缘的内部蜡面，主要边界方向与所处区域相近。"
+    },
+    {
+      "opaque_id": "X15",
+      "ratings": {
+        "A": "adequate",
+        "B": "adequate",
+        "C": "adequate",
+        "D": "adequate"
+      },
+      "note": "四个参照均为左上边缘，外环轮廓大体对齐。"
+    },
+    {
+      "opaque_id": "X16",
+      "ratings": {
+        "A": "questionable",
+        "B": "questionable",
+        "C": "wrong",
+        "D": "adequate"
+      },
+      "note": "D的上方圆边位置较接近；A/B的圆边距离及曲率存疑；C用烛芯邻域对应查询靠上缘位置，结构错误。查询纹理延伸到遮挡之外。"
+    }
+  ]
+}

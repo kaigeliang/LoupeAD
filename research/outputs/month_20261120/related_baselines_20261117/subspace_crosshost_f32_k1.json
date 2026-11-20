@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "candle K1 seed0, 2 normal calibration queries; float32 TAI vs original server",
+  "score_tolerance": 2e-05,
+  "map_tolerance": 0.001,
+  "results": [
+    {
+      "image": "q00000",
+      "score_abs": 0.0,
+      "map_abs": 3.814697265625e-06,
+      "map_mean_abs": 4.0334938944397436e-07,
+      "map_differing_pixels": 127981
+    },
+    {
+      "image": "q00001",
+      "score_abs": 0.0,
+      "map_abs": 5.7220458984375e-06,
+      "map_mean_abs": 4.2480306206016394e-07,
+      "map_differing_pixels": 125846
+    }
+  ],
+  "note": "This validates float32 map export, not the previously failed float16 exports."
+}

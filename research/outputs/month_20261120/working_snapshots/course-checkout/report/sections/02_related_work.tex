@@ -1,0 +1,95 @@
+\section{Related Work}
+\label{sec:related}
+
+% Evidence: W-MVT-01; W-VISA-01; W-AD2-01.
+\paragraph{Industrial anomaly detection benchmarks.}
+MVTec AD establishes a normal-only training benchmark containing
+object and texture categories, with image-level labels and pixel-level
+defect annotations~\cite{mvtec}. VisA extends the available inspection
+scenarios to 12 object categories, including complex printed circuit
+boards, multiple instances, and variation in object position and
+pose~\cite{visa}. Its originating work also proposes SPot-the-Difference
+pretraining, which uses local synthetic changes in a self-supervised
+learning objective. The dataset and that pretraining method are
+distinct: evaluating on VisA does not imply using SPD-trained features.
+MVTec AD 2 adds scenarios involving transparent or overlapping objects,
+small defects, and changes in illumination~\cite{mvtecad2}. We use it
+to motivate robustness questions; the planned course experiments remain
+centered on VisA.
+
+% Evidence: W-PADIM-01; W-PCORE-01.
+\paragraph{Normality modeling with pretrained features.}
+PaDiM concatenates features from multiple levels of a pretrained CNN
+and models normal embeddings at each spatial location using a
+multivariate Gaussian. At inference, Mahalanobis distance from the
+corresponding distribution provides a patch anomaly
+score~\cite{padim}. PatchCore uses a different representation of
+normality: a memory bank of locally aggregated patch features from
+pretrained intermediate layers. It reduces this bank through coreset
+selection and scores test patches by their distance to normal
+neighbors~\cite{patchcore}. Spatial distribution fitting and feature
+retrieval thus encode normal reference information differently. They
+provide useful context for examining reference budgets and memory
+construction, without presupposing that the same modification will
+benefit both approaches.
+
+% Evidence: W-DRAEM-01; W-CUTPASTE-01.
+\paragraph{Reconstruction and synthetic anomaly learning.}
+DR\AE M combines a reconstructive network with a discriminative
+segmentation network. Synthetic corruptions supply training images and
+masks; the discriminative network receives the original input together
+with its reconstruction and learns to identify anomalous
+regions~\cite{draem}. CutPaste learns representations by distinguishing
+normal images from images containing a relocated patch, then fits a
+one-class density model to the learned normal
+representations~\cite{cutpaste}. Its patch-based formulation also
+supports localization. Both works use generated irregularities to
+learn from normal target images, but their training objectives and
+scoring mechanisms differ. A normal-only autoencoder in our baseline
+study should therefore be distinguished from these methods, which add
+synthetic training signals and further modeling components.
+
+% Evidence: W-DINO-01; W-ADINO-01; W-ADINO-02.
+\paragraph{Frozen foundation features for few-shot retrieval.}
+DINOv2 learns visual representations through large-scale
+self-supervised pretraining, combining image-level and patch-level
+objectives~\cite{dinov2}. AnomalyDINO uses DINOv2 patch features to
+construct a normal reference memory without task-specific feature
+training. Cosine nearest-neighbor distances provide patch anomaly
+scores, which are aggregated for image detection and upsampled for
+localization~\cite{anomalydino}. Its published pipeline also considers
+reference rotations, PCA-based foreground masking, and aggregation of
+the highest patch scores. These are existing components to account for
+when defining a reproduction or intervention. Their inclusion does not
+by itself establish which stage causes an error on a new reference
+selection or target category.
+
+% Evidence: W-CLIP-01; W-CLIP-02. ICLR-era arXiv v8, not v12.
+\paragraph{Vision--language transfer and prompt learning.}
+AnomalyCLIP adapts CLIP using object-agnostic prompts representing
+normality and abnormality~\cite{anomalyclip}. It optimizes prompts with
+global and local supervision on auxiliary anomaly data while keeping
+the CLIP backbone parameters frozen. The method also refines local
+visual features through diagonally prominent attention and combines
+information from multiple intermediate layers. Its zero-shot setting
+concerns transfer to target datasets without target training samples;
+it does not mean that its prompts were obtained without anomaly
+supervision. This distinction matters when comparing AnomalyCLIP with
+AnomalyDINO: auxiliary training data, target reference images, and
+target normal calibration images must be reported separately. A
+variant using target normal calibration should also be identified
+separately from strict target-data-free evaluation.
+
+% Evidence: W-EAD-01; W-EAD-02.
+\paragraph{Efficiency and evaluation scope.}
+EfficientAD combines a lightweight patch description network with
+student--teacher anomaly detection and an autoencoder-based component
+for logical anomaly detection~\cite{efficientad}. It normalizes its
+local and global anomaly maps using held-out normal images before
+combining them. This design illustrates why training, calibration,
+and inference costs need separate accounting. For the planned study,
+we will report feature extraction time, scoring time, peak GPU memory
+where applicable, and memory-bank size alongside detection and
+localization metrics. The methods above establish the background for
+that comparison; choosing the exploration component and identifying
+its closest related work remain subsequent research steps.
