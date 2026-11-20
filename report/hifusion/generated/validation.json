@@ -1,0 +1,127 @@
+{
+  "source_commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+  "total_pages": 43,
+  "main_pages": 8,
+  "references_and_llm_pages": 1,
+  "supplement_pages": 34,
+  "page_size_points": [
+    0.0,
+    0.0,
+    612.0,
+    792.0
+  ],
+  "pdf_sha256": "a409a9438a0ba8942f252e70de6b67de3ee702265033a504c375ff4db22ba892",
+  "fonts": [
+    "CMEX10",
+    "CMMI10",
+    "CMMI6",
+    "CMMI7",
+    "CMMI9",
+    "CMR10",
+    "CMR6",
+    "CMR7",
+    "CMR9",
+    "CMSY10",
+    "CMSY7",
+    "CMSY9",
+    "DejaVuSans",
+    "DejaVuSans-Bold",
+    "NimbusMonL-Regu",
+    "NimbusRomNo9L-Medi",
+    "NimbusRomNo9L-Regu",
+    "NimbusRomNo9L-ReguItal"
+  ],
+  "unresolved_text_pages": [],
+  "out_of_page_text_blocks": [],
+  "rendered_pages": 43,
+  "visual_review": "PASS: all 43 rendered pages inspected in contact sheets; full-size inspection of the new system/interaction figures, calibration table and source/negative-result tables. No clipped text, overlapping panels, or unresolved references observed.",
+  "independent_numeric_checks": {
+    "allshots_rows": 1296,
+    "allshots_unique_cells": 1296,
+    "allshots_macro_checks": 128,
+    "allshots_max_mean_error_pp": 2.842170943040401e-14,
+    "fallback_row_count": 648,
+    "fallback_summary_checks": 176,
+    "fallback_max_mean_error": 2.220446049250313e-16,
+    "fallback_cells": 324,
+    "fallback_full_routes": 60,
+    "fallback_summary_sha_matches_receipt": true
+  },
+  "manuscript_review": {
+    "status": "PASS_SCIENTIFIC_CONTENT_WITH_NONSCIENTIFIC_CROSS_REFERENCE_NOTE",
+    "reviewer": "B audit_delivery_progress",
+    "reviewed_at_utc": "2026-11-20T11:39:49.641013+00:00",
+    "source_commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+    "reviewed_files": {
+      "/private/tmp/aiaa3201-hifusion-paper-20261120/report/hifusion/HiFusion.tex": "5da5147c0c306dc06d929e0e610f5b81da68fe0dd8f478c75d9a9fa45c611acc",
+      "/private/tmp/aiaa3201-hifusion-paper-20261120/report/hifusion/build_current_results.py": "7bd63a2befd5962933ce437befbd346eddd746e9ffb0561e1473ff6cfb3677c9"
+    },
+    "authorship_boundary": "A-authored main text and figure generator independently reviewed by B. B authored appendix_current.tex; checks of that appendix by B are author self-checks, not independent review. A has taken over appendix layout.",
+    "scope": [
+      "Abstract: all-shot scorer-geometry interaction wording; K4 composite visual AUROC/PixelAP and q95 FPR.",
+      "New main Sections 5-6: local/global encoders, 512/672 inputs, frozen-backbone versus normal-subspace fitting, RGB guided map formula, half-background image score and localization-only reference fallback.",
+      "All eight rows of the local/global candidate main table against sealed fallback summary CSV.",
+      "K4 matched-ROC macro FPR/recall and normal-only q95/max20 operating points, distinguishing test-label ROC analysis from deployable calibration.",
+      "Image-prior localization losses at public VisA references with the project 448-pixel evaluator.",
+      "Failed extensions paragraph: geometric alignment, repeated parts, synthetic residual directions, and missing-part restoration against archived experiment reports.",
+      "current_system figure generator text and arrow semantics: separate local/global branches, fixed half-background image head, normal-reference localization fallback, 20-normal alarm threshold, independent pixel evaluation."
+    ],
+    "numeric_and_formula_conclusion": "Checked key numbers agree with saved summary tables. H=(L^2 G)^(1/3) and sqrt(E S)*sqrt(TopMean_1pct(H_half)/RMS(H_half)) agree with the archived protocols. No scientific blocker found in the reviewed additions.",
+    "initial_suggestions": [
+      {
+        "suggestion": "Qualify FoundAD/GATE-AD draw-0 statement as applying to the initial baseline table.",
+        "status": "IMPLEMENTED_AND_READ_BACK"
+      },
+      {
+        "suggestion": "Specify the project 448-pixel evaluator for the 60.44 to 39.80 and 62.35 to 42.39 Pixel AP image-prior comparisons.",
+        "status": "IMPLEMENTED_AND_READ_BACK"
+      },
+      {
+        "suggestion": "Label six-category shift failure as under the historical protocol rather than the current local/global candidate.",
+        "status": "IMPLEMENTED_AND_READ_BACK"
+      }
+    ],
+    "failed_extensions_review": {
+      "status": "PASS",
+      "evidence": "hicrop_global_local_20261120/RESULTS.md sections at archived lines 241,303,354,367 and corresponding saved tables.",
+      "interpretation": "The paragraph preserves a comparison against the unmodified candidate, does not promote a shuffled-control win to detector success, and reports recall/localization tradeoffs. Claims remain about evaluated fixed development variants."
+    },
+    "current_system_review": {
+      "status": "PASS_SCIENTIFIC_TEXT_AND_LOGICAL_STRUCTURE",
+      "evidence": "build_current_results.py lines 92-104; main figure caption and local/global protocols.",
+      "boundary": "No rendered visual review or compilation by B in this final pass. Caption discloses the additional DINOv2-S support encoder. Independent map evaluation does not assert gate-aware end-to-end localization success."
+    },
+    "nonblocking_note": {
+      "issue": "Main references app:current:negative, but inspected appendix has tab:current:negative and app:current:provenance, not that alias.",
+      "owner": "A",
+      "action": "Add alias at the negative-result section or use the existing table label. B informed A and did not edit appendix after handoff.",
+      "status": "REPORTED_TO_A"
+    },
+    "limitations": [
+      "No complete raw-pixel metric recomputation, model inference, training, new scoring, or server-state verification.",
+      "Saved aggregate arithmetic checks do not independently validate every upstream model or external author result.",
+      "No renewed external-paper audit in this final pass; parent handles primary-paper verification.",
+      "No human scientific approval, submission approval, publication approval, or independent-test confirmation is implied."
+    ],
+    "human_approval": false,
+    "repository_edits_this_final_pass": [],
+    "appendix_editing": "FINISHED_HANDOFF_TO_A"
+  },
+  "cross_reference_note_resolution": "A added app:current:negative alias; build_current_results.py --verify and final PDF contain no unresolved references.",
+  "preservation": "Existing report sources, experiment protocols and results remain unchanged. No model runs or new dataset metrics.",
+  "delivery": {
+    "HiFusion_CVPR_paper.pdf": {
+      "pages": 9,
+      "bytes": 2348285,
+      "sha256": "cc9bbb2e0566a928b809309bc93b3ccef51e0c745d52fceae33d36ae718f2925"
+    },
+    "HiFusion_CVPR_full.pdf": {
+      "pages": 43,
+      "bytes": 6703345,
+      "sha256": "a409a9438a0ba8942f252e70de6b67de3ee702265033a504c375ff4db22ba892"
+    }
+  },
+  "cleanup": "Removed obsolete initial compilation PDF/logs from the manuscript source directory; source copies and scientific figure assets retained for rebuilding. Frozen original report and result directories unchanged.",
+  "independent_review_source_sha256": "421621fe6276486fe591e3644d5dd8aaded0bd8b55bc18ff7695ab124b063252",
+  "protection_check": "Before upstream synchronization, diff against writing base 3c1c40f6 contains only TASKPLAN.md, report/README.md and report/hifusion/."
+}

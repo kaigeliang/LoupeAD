@@ -1,6 +1,6 @@
 # 研究论文与课程报告
 
-当前写作入口：[最新成果论文 PDF](hifusion/build/HiFusion.pdf) / [LaTeX](hifusion/HiFusion.tex)，基于 `c9999789` 的 2026-11-20 完成结果。编译命令：`cd report/hifusion && mkdir -p build && python3 build_current_results.py && tectonic HiFusion.tex --outdir build --keep-logs`。论文将全 shot 机制对照、最新多骨干候选、校准与负结果分开；历史原稿及冻结实验保持原件。当前进度只见 [TASKPLAN](../TASKPLAN.md)。
+当前写作入口：[最新成果论文 PDF](hifusion/build/HiFusion.pdf) / [LaTeX](hifusion/HiFusion.tex)，基于 `c9999789` 的 2026-11-20 完成结果。编译命令：`cd report/hifusion && mkdir -p build && python3 build_current_results.py && tectonic HiFusion.tex --outdir build --keep-logs`。正文8页，参考文献及AI使用说明1页，完整附录34页。[来源与独立审查/排版回执](hifusion/generated/validation.json)支持本轮核心数字和PDF检查。论文将全 shot 机制对照、最新多骨干候选、校准与负结果分开；历史原稿及冻结实验保持原件。当前进度只见 [TASKPLAN](../TASKPLAN.md)。
 
 下文为保留的旧课程报告导航，其日期和实验范围不覆盖新稿。
 

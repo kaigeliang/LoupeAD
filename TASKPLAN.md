@@ -4,7 +4,8 @@
 
 - 用户授权：拉取最新结果并完成内容充实的 CVPR 格式 paper PDF；本轮只进行证据审计、写作、图表生成与排版，不启动新模型实验。
 - 分支：`docs/hifusion-paper-current`，基线 `3c1c40f6`；最新科学依据固定为 `origin/main` 的 `c9999789b675ce5d0dba56c97a1d65b0d3fc19c4` 月度归档，包含旧稿之后的全 shot 及 global/local 结果。
-- 状态：DRAFT_COMPILED / NUMERIC_REVIEW_PASS；A 完成英文 CVPR 新稿与编译，B 独立核验最新汇总表/正文并编写限定补充材料。正文8页、参考文献及AI使用说明1页、附录34页；最后视觉QA与交付中。原报告及冻结归档保持字节不变。
+- 状态：COMPLETE / NUMERIC_REVIEW_PASS / PDF_QA_PASS；A 完成英文 CVPR 新稿与编译，B 独立核验最新汇总表/正文并编写限定补充材料。正文8页、参考文献及AI使用说明1页、附录34页；43页渲染和字体/引用检查通过；阅读版9页与完整43页PDF已交付至本机 `output/pdf/`。原报告及冻结归档保持字节不变。
+- PR：[Draft #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57)，指向dev，待人工科学审阅；[检查回执](report/hifusion/generated/validation.json)。
 - 唯一写作入口：[报告导航](report/README.md)；新稿 `report/hifusion/HiFusion.tex`。核心结论区分 scorer×geometry 交互、最新多骨干开发结果和正常校准失败，不作独立确认或同成本 SOTA 主张。
 
 
