@@ -1,5 +1,21 @@
 # 当前状态与待办
 
+## AB-004：产品像素敏感性补检（完成、固定配方停止）
+
+用户2026-11-03授权分析正常热点、提出真正不同的新方法并小规模验证，正常图一起评估。本轮已完成，科学NO_GO；下一动作仅复核/人工决定，不重启搜索。
+
+| 项目 | 当前状态 |
+|---|---|
+| A / B | A设计/实现/执行并AI目视19卡；B独立预审、全量数值审计及关键卡复核 |
+| 分支 / 依赖 | research/product-attributed-rescue，project/product-attributed-rescue；依赖未合并PR45 df7bc80；[PR46](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/46)待审、未合并 |
+| 冻结 / 修订 | 原75fc9a8的RMS方向资格STOP保留；57a27d8仅将数值差分方向改单位L2，检测公式/阈值不变；B预审通过，修订资格8/8通过 |
+| 范围 / 成本 | K4 RGB支持、raw top2输入梯度；128历史开发query含64正常＋40cal×3ref；累计248F+1016B=1264≤1280，零训练/新图/182余集访问 |
+| 结果 | COMPLETE_VERIFIED / NO_GO_FIXED_RECIPE：候选FN48/FP7/GT救回3；官方51/4，raw42/4/GT6，简单full位置46/4/GT5；候选新增3GT、丢原6GT、去3背景救回、新增3正常FP |
+| 机制 | 正常产品热点也高梯度归因；真正边界缺陷可能落在F外；top2截断改变cal尾阈值。不能由这轮失败推出特征原则上不可分 |
+| 验证 | CPU250pass7skip+7行为、独立auditor37自测；B116676项/5311022数值核验、2016全bank NN、统计差0；运行GPU已释放 |
+| 交付入口 | [完整结果、逐图归因、原失败与复现](research/outputs/product_attributed_rescue_v1/README.md)；大梯度数组远端保留 |
+| 审批 / 下一步 | A技术APPROVED、科学NO_GO；本次用户指令覆盖小试与任务push。停止本配方不调参/扩确认；dev/main合并仍须单独人工决定 |
+
 ## AB-003：双层共享正常组合解释小试（完成、固定配方停止）
 
 2026-11-03用户授权针对真实缺陷证据与正常热点提出新方法，先验证减少漏检且不增加正常误报。本轮已按固定小试完成；不因主指标点增益改判。
