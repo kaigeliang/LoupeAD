@@ -1,5 +1,7 @@
 # 实验结果索引
 
+- [基线及同协议比较结果快照](baseline_metrics_20261120/README.md)：GATE-AD、AnomalyDINO、Flownomaly 与 VerdictAD 相关汇总、逐类/seed 指标及验证回执；不含权重和缓存。
+
 ## HiCrop 当前方向与选入历史
 
 - [跨骨干与前景策略](hicrop_current/hicrop_cross_encoder_20261119/RESULTS.md)：VisA/MVTec 1/4-shot 对照；定位 AP 收益与掩码影响按原协议解释。
