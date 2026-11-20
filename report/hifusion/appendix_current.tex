@@ -1,0 +1,252 @@
+% Current-result supplement. Evidence frozen at c9999789b675ce5d0dba56c97a1d65b0d3fc19c4.
+% This file is intended for the existing one-column appendix, before the historical supplements.
+\section{Current evidence: resolution, scoring, and calibration}\label{app:current}
+This supplement incorporates the complete reference-budget comparison and the later global--local experiments archived on 20 November 2026. It distinguishes two systems. The \emph{controlled HiCrop} experiment fixes DINOv2-S/14 descriptors and changes input geometry and anomaly scoring. The \emph{composite visual candidate} uses a DINOv3 local branch, a native SubspaceAD global branch, and RGB-guided localization. Their results answer different questions and do not share a compute budget. All reported datasets have development exposure.
+
+\subsection{Scorer--geometry interaction at every shot}\label{app:current:interaction}\label{app:current-effects}
+The controlled experiment covers all 2,162 VisA images and 1,725 MVTec AD images, with $K\in\{1,2,4,8\}$ and three paired, nested reference draws (seeds 0, 1, and 2). For each geometry, both scores receive the same unit-normalized, final-layer DINOv2-S/14 descriptors and eight rotations of each normal reference. Nearest-neighbor (NN) distance is one minus maximum cosine similarity. PCA uses a centered normal subspace explaining 99\% of the reference-bank variance. Both retain the frozen query support and HiCrop readout. This controlled residual is distinct from native SubspaceAD~\cite{subspacead}, whose backbone, layers, and augmentation differ.
+
+Let $\Delta_s=\mathrm{AP}_{\mathrm{crop},s}-\mathrm{AP}_{840,s}$ for score $s$. The interaction $I=\Delta_{\mathrm{PCA}}-\Delta_{\mathrm{NN}}$ measures how the scoring rule changes the relative value of windows. It is not the direct PCA window deficit. Table~\ref{tab:current:interaction} reports both quantities.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Pixel AP effects in percentage points. Each bracket is a paired 95\% category-bootstrap interval, conditional on the evaluated images and reference draws.}
+\label{tab:current:interaction}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Dataset & $K$ & $\Delta_{\mathrm{NN}}$ & $\Delta_{\mathrm{PCA}}$ & Interaction $I$\\\midrule
+VisA & 1 & $+1.18\;[-1.17,+3.23]$ & $-1.11\;[-2.75,+0.50]$ & $-2.29\;[-3.84,-0.77]$\\
+ & 2 & $+1.04\;[-0.84,+2.76]$ & $-1.97\;[-4.20,+0.12]$ & $-3.00\;[-4.48,-1.67]$\\
+ & 4 & $+0.90\;[-0.73,+2.51]$ & $-2.22\;[-4.35,-0.29]$ & $-3.12\;[-4.69,-1.58]$\\
+ & 8 & $+0.80\;[-0.69,+2.33]$ & $-2.40\;[-4.23,-0.75]$ & $-3.21\;[-4.76,-1.81]$\\\midrule
+MVTec AD & 1 & $+0.31\;[-1.56,+2.31]$ & $-2.23\;[-4.57,+0.10]$ & $-2.54\;[-3.88,-1.31]$\\
+ & 2 & $+0.24\;[-1.62,+2.20]$ & $-2.29\;[-4.84,+0.05]$ & $-2.53\;[-4.08,-1.15]$\\
+ & 4 & $+0.76\;[-0.91,+2.46]$ & $-2.06\;[-4.39,+0.14]$ & $-2.82\;[-4.15,-1.64]$\\
+ & 8 & $+0.85\;[-0.70,+2.43]$ & $-2.11\;[-4.15,-0.07]$ & $-2.96\;[-4.05,-1.86]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+All eight interaction intervals lie below zero. However, only three direct PCA intervals exclude zero, and all direct NN intervals include zero. The evidence therefore supports a repeatable change in the window effect under this scoring intervention, rather than a universal advantage of either geometry. We first average the three seeds within each category, then draw 10,000 paired category bootstrap samples with RNG seed 20261120. The same resamples preserve the pairing across geometries, scores, and shots. These are descriptive intervals on development data, not independent test replications or a correction for the preceding research search.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Directly paired changes in the interaction relative to $K=4$, in percentage points. All six intervals include zero.}
+\label{tab:current:shotinteraction}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Dataset & $I_1-I_4$ & $I_2-I_4$ & $I_8-I_4$\\\midrule
+VisA & $+0.83\;[-0.64,+2.36]$ & $+0.12\;[-0.44,+0.74]$ & $-0.09\;[-0.64,+0.44]$\\
+MVTec AD & $+0.28\;[-0.24,+0.77]$ & $+0.29\;[-0.20,+0.81]$ & $-0.14\;[-0.67,+0.44]$\\\bottomrule
+\end{tabular}
+\end{table}
+Directional consistency across shots does not establish a monotonic shot effect. In particular, significance at one shot and its absence at another do not establish a difference between them. Image AUROC, pixel AUROC, AUPRO, and tiny-region coverage remain separate outcomes in the archived tables; the Pixel AP interaction does not imply equivalent gains in these measures.
+
+\clearpage
+\subsection{A composite visual candidate and its normal-data budget}\label{app:current:visual}
+The later candidate combines local retrieval with a separately fitted global normal subspace. Its local encoder is DINOv3-B/16 at 512 pixels, using the third-from-last and final layers and eight reference rotations. The global branch retains native SubspaceAD: DINOv2-G/14 with registers, 672-pixel inputs, seven intermediate layers, 30 reference rotation augmentations, and a 99\% normal subspace. A separate DINOv2-S foreground pass supplies spatial support. Thus, two detection branches plus the support encoder increase computation and model capacity beyond the controlled DINOv2-S experiment.
+
+Both detection branches use the same $K$ normal reference identities. Another 20 normal images per class supply only the separately reported calibration threshold. They do not enter either reference bank or select the anomaly scores. Frozen encoders still permit normal-reference fitting, including the global subspace. The method should not be described as having no fitting or as using only $K$ normal images for every operational purpose.
+
+\paragraph{Separate image and localization outputs.}
+Let $E$ denote the local image score, $S$ the native global image score, $G$ the projected global residual map, and $L$ the RGB-guided local map. The local map averages the two descriptor-layer distances, reconstructs the four windows on a $448\times448$ canvas, and applies a three-channel guided filter with radius 8 and diagonal regularizer $0.04^2$ for RGB in $[0,1]$. With the fixed half-background support, the map and image score are
+\begin{equation}
+ H=(L^2G)^{1/3},\qquad D=\sqrt{ES},\qquad
+ C(H)=\frac{\operatorname{mean}_{\mathrm{top}\,1\%}(H)}{\sqrt{\operatorname{mean}(H^2)}},\qquad
+ s=D\sqrt{C(H)}.
+\end{equation}
+For an all-zero map, $C=1$. The image head retains this half-background construction. For localization only, the candidate measures foreground reliability from the $K$ normal references, using foreground/background color separation and mask boundary coverage. If mean reliability is below 0.25, it uses full-support local distances before guided filtering and fusion. The threshold was chosen after 1/4-shot development, then held fixed for 2/8-shot evaluation. It is not a newly unseen-test selection procedure.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Composite visual candidate with the normal-reference fallback. Means of three per-seed category macros (\%). I/P denote image/pixel metrics. $R_{\rm match}$ uses matched test-normal false-positive counts; F1$_{\max}$ uses a test-curve optimum. Neither is a normal-calibrated operating point.}
+\label{tab:current:visualmetrics}
+\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+Dataset & $K$ & I-AUROC & I-AP & I-F1$_{\max}$ & $R_{\rm match}$ & P-AUROC & P-AP & AUPRO & P-F1$_{\max}$\\\midrule
+VisA & 1 & 95.97 & 96.32 & 92.38 & 83.03 & 98.84 & 59.30 & 96.81 & 59.44\\
+ & 2 & 96.22 & 96.49 & 92.65 & 82.97 & 98.97 & 61.23 & 97.04 & 61.04\\
+ & 4 & 97.20 & 97.43 & 93.82 & 87.14 & 99.06 & 62.52 & 97.36 & 61.97\\
+ & 8 & 97.60 & 97.79 & 94.30 & 88.53 & 99.11 & 63.09 & 97.48 & 62.49\\\midrule
+MVTec AD & 1 & 96.92 & 98.54 & 96.85 & 91.46 & 97.89 & 68.79 & 94.88 & 65.83\\
+ & 2 & 97.44 & 98.71 & 97.25 & 92.26 & 98.02 & 69.52 & 95.18 & 66.52\\
+ & 4 & 98.50 & 99.15 & 97.56 & 94.16 & 98.22 & 71.64 & 95.61 & 68.10\\
+ & 8 & 98.69 & 99.24 & 97.71 & 94.74 & 98.31 & 72.11 & 95.83 & 68.59\\\bottomrule
+\end{tabular}
+\end{table}
+
+The audit covers 324 category--shot--seed configurations. All 144 VisA configurations retain the fixed map. The 60 full-support routes are exactly the four shots and three seeds for MVTec's carpet, grid, leather, tile, and wood. Relative to the fixed half-background map, the fallback improves MVTec 2/8-shot Pixel AP by 1.48/1.41 points and AUPRO by 0.39/0.37 points. Image scores are unchanged. These results support the specified reference-based routing rule on the evaluated data; they do not establish a generally reliable foreground estimator.
+
+\paragraph{Comparison with trained predictors.}
+On the same VisA reference draws, the three-seed GATE-AD~\cite{gatead} Image AUROCs are 93.58, 94.87, 96.00, and 96.28\% at $K=1,2,4,8$. Its matched recalls are 78.11, 81.75, 85.86, and 86.94\%, giving candidate gains of 4.92, 1.22, 1.28, and 1.58 points. The candidate wins 10 of the 12 seed-level recall comparisons, ties one, and loses one. These are shared-reference comparisons of different full models, not backbone- or compute-matched attribution tests. In particular, the candidate's additional global encoder is part of its cost.
+
+\clearpage
+\subsection{Ranking, calibration, and evidence verification}\label{app:current:calibration}
+For each class, matched recall compares methods at the same attainable number of false alarms among test normals, with a maximum allowed rate of 5\%. The resulting category-macro FPR is 4.6584\% on VisA and 3.5786\% on MVTec AD. This is a test ROC operating-point analysis. It measures ranking under a common error budget and does not show that a threshold learned from normal calibration data will attain that budget.
+
+For a deployable-threshold diagnostic, we instead reserve 20 normal images, use their linear-interpolated 95th percentile, and apply that threshold unchanged to the test set. We also report the largest calibration score, the twentieth order statistic for the finite-sample 5\% rule at this calibration size. Table~\ref{tab:current:calibration} shows a substantial gap between intended and observed false-alarm rates. Even the maximum-score rule does not yield observed FPR below 5\% in every dataset/shot. A nominal finite-sample coverage statement requires exchangeability and does not promise an exact error fraction on a particular finite, shifted test set.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Normal-only calibrated operating points for the composite image head (\%). The localization fallback leaves these numbers unchanged.}
+\label{tab:current:calibration}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+ & & \multicolumn{2}{c}{Linear q95, 20 normals} & \multicolumn{2}{c}{Maximum of 20 normals}\\
+Dataset & $K$ & Recall & FPR & Recall & FPR\\\midrule
+VisA & 1 & 79.39 & 8.52 & 66.36 & 4.22\\
+ & 2 & 77.67 & 8.81 & 68.44 & 5.33\\
+ & 4 & 82.39 & 9.53 & 70.11 & 5.53\\
+ & 8 & 84.86 & 9.37 & 71.69 & 5.78\\\midrule
+MVTec AD & 1 & 90.03 & 13.45 & 88.01 & 10.12\\
+ & 2 & 91.19 & 13.29 & 88.90 & 9.70\\
+ & 4 & 94.22 & 14.44 & 91.69 & 10.05\\
+ & 8 & 94.80 & 14.72 & 92.61 & 9.64\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Numerical and access boundaries.}
+The controlled evaluator uses a $448$-pixel nearest-neighbor ground-truth canvas and 131,072 histogram bins over $[0,2.01]$, except for the preserved historical dynamic-bin VisA K4 NN estimates. One reconstructed query support mask differed at two native grid positions; the recovery restores the same sealed mask for all four scoring arms, while timing retains the online support path. Raw model weights, datasets, original grids, and server environments are external dependencies. The archive's \path{SHA256SUMS} and \path{external_artifacts.tsv} identify stored and external assets. Reproducing a table from saved metrics and reproducing the original model predictions are different operations. No experiment or score was rerun for this manuscript update.
+
+
+\paragraph{What has been checked.}
+The saved all-shot table contains 1,296 unique category--shot--seed--geometry--score cells. A separate arithmetic review reproduced 128 unweighted macro entries from these saved class-level metrics to $2.85\times10^{-14}$ percentage points. It also reproduced 176 candidate summary entries from 648 saved method rows to $2.23\times10^{-16}$ in fractional units and matched the summary SHA-256 to its archived receipt. This is independent aggregate verification, not another encoder run, a raw-pixel metric replication, or an independent statistical confirmation.
+
+
+\clearpage
+\subsection{Cost of the controlled geometry experiment}
+Table~\ref{tab:current:timing} concerns the \emph{DINOv2-S controlled experiment}, not the composite candidate. Each paired run uses the same shared RTX A6000, seed 0, batch size one, and 20 normal images per class. CUDA-synchronized query time includes decoding, support extraction, encoding, scoring, and map/scalar production. Model initialization, bank fitting, and two warmups per arm are excluded. K4 uses historical sweeps with their original host and implementation boundaries; its timing must not be subtracted from the new K1/2/8 measurements to infer a shot-speed curve.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{7pt}
+\caption{Controlled geometry query latency, median/P95 in milliseconds. These are shared-device measurements, not isolated deployment benchmarks.}
+\label{tab:current:timing}
+\begin{tabular}{@{}lllr r@{}}\toprule
+Dataset & $K$ & Score & Whole-840 & Four windows\\\midrule
+VisA & 1 & NN & 134.97 / 154.00 & 125.55 / 175.33\\
+ & 2 & NN & 125.19 / 159.94 & 169.11 / 180.99\\
+ & 8 & NN & 152.96 / 184.61 & 201.32 / 217.83\\
+ & 1 & PCA & 129.69 / 150.14 & 152.02 / 170.32\\
+ & 2 & PCA & 110.90 / 150.66 & 151.27 / 170.93\\
+ & 8 & PCA & 110.43 / 148.50 & 150.27 / 170.76\\\midrule
+MVTec AD & 1 & NN & 164.35 / 220.33 & 182.29 / 244.45\\
+ & 2 & NN & 169.44 / 225.03 & 189.63 / 249.54\\
+ & 8 & NN & 188.57 / 252.99 & 222.61 / 285.06\\
+ & 1 & PCA & 161.22 / 215.71 & 185.85 / 238.14\\
+ & 2 & PCA & 158.30 / 217.11 & 182.81 / 239.53\\
+ & 8 & PCA & 151.06 / 216.25 & 188.60 / 238.14\\\bottomrule
+\end{tabular}
+\end{table}
+The aggregate all-shot receipt records 6,480 timed queries. Production-stage five-second samples observed no SM activity from other compute processes, but this does not convert a shared-device measurement into an exclusive reservation. Full end-to-end latency and peak-memory measurements for the \emph{current composite visual and multimodal candidates} are not established by these tables and remain unknown here. Cached combination time is not a substitute for running all their encoders.
+
+\clearpage
+\subsection{Public reference draws and VerdictAD evaluation}\label{app:current:verdict}\label{app:current-public}
+We separate the course reference draws from those published by VerdictAD. Public VisA experiments use seeds 42/43/44 for 1/2-shot and 42/43/45 for 4-shot, giving 108 category--shot--seed cells. They reuse the same previously exposed test images. Thus, they test transfer to different reference identities, not independence from test-set development. The frozen composite model retains its own augmentation sequences and native visual encoders.
+
+VerdictAD supplies an additional frozen 9B multimodal model through published logits: reference-independent and reference-conditioned image judgments, plus 16 crop and 16 box windows. The full plugin retains the author's image exponent 0.5 and pixel exponent 0.25. The image-only variant uses the same image judgments while retaining the visual map. This variant was selected after the VisA window-weighting ablation. Predictions import logits and window coordinates without truth fields; nevertheless, published inference is additional model evidence and must be disclosed. The source implementation and logs are fixed at \href{https://github.com/sgstq0811/VerdictAD-Jev-AD/tree/a0687b862a93512b53d1c547bfa01318a79201db}{VerdictAD commit a0687b8}.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption{VisA public references with the original VerdictAD 672-pixel evaluator (\%). ``Author best'' is the highest published three-seed mean per metric among four detectors with/without the plugin; its entries need not belong to one detector.}
+\label{tab:current:verdictvisa}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+$K$ & Method & Image AUROC & Image AP & Pixel AUROC & AUPRO\\\midrule
+1 & Composite visual & 96.04 & 96.43 & 98.90 & 96.82\\
+ & + full VerdictAD & 96.76 & 97.19 & 99.07 & 96.74\\
+ & + image judgment only & 96.76 & 97.19 & 98.90 & 96.82\\
+ & Author best & 95.91 & 96.44 & 98.67 & 95.86\\\midrule
+2 & Composite visual & 96.32 & 96.61 & 98.99 & 97.07\\
+ & + full VerdictAD & 97.22 & 97.55 & 99.13 & 97.02\\
+ & + image judgment only & 97.22 & 97.55 & 98.99 & 97.07\\
+ & Author best & 96.52 & 96.92 & 98.72 & 96.18\\\midrule
+4 & Composite visual & 96.72 & 96.93 & 99.06 & 97.12\\
+ & + full VerdictAD & 97.40 & 97.73 & 99.18 & 97.13\\
+ & + image judgment only & 97.40 & 97.73 & 99.06 & 97.12\\
+ & Author best & 96.89 & 97.16 & 98.77 & 96.29\\\bottomrule
+\end{tabular}
+\end{table}
+For this evaluation, the native 448-pixel visual maps are bilinearly resized to 672 and exported as float16. Ground-truth masks use the author's nearest-neighbor, no-center-crop geometry. The original evaluator computes exact AUROC/AP and SubspaceAD's 300-threshold AUPRO at a 0.30 FPR limit. This removes an evaluator mismatch but does not match backbone capacity, inference budget, augmentation randomness, or native encoder resolution.
+
+\begin{table}[!ht]
+\centering\small
+\caption{MVTec public-reference image metrics (\%). The image-only choice was transferred unchanged after VisA development. Published-log maxima are per metric.}
+\label{tab:current:verdictmvtec}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+ & & \multicolumn{2}{c}{Composite + image judgment} & \multicolumn{2}{c}{Best author log}\\
+Dataset & $K$ & Image AUROC & Image AP & Image AUROC & Image AP\\\midrule
+MVTec AD & 1 & 98.09 & 99.25 & 98.12 & 99.27\\
+ & 2 & 98.70 & 99.47 & 98.63 & 99.49\\
+ & 4 & 98.90 & 99.57 & 98.94 & 99.61\\\bottomrule
+\end{tabular}
+\end{table}
+The MVTec experiment covers 135 public-reference cells. Its images also have prior development exposure. The differences of $-0.03,+0.07,-0.04$ points in image AUROC do not support universal superiority. Full window weighting reduces the candidate's MVTec Pixel AP by 1.41/1.91/2.05 points at 1/2/4-shot relative to keeping its visual map, despite improving pixel AUROC and AUPRO. A four-image raw-RGB decision check and two-image complete-entry check confirm limited executable paths; they do not constitute a full independent re-run of the released multimodal predictions. No public 8-shot reference set was supplied.
+
+\clearpage
+\subsection{Flownomaly reference alignment and unsuccessful extensions}\label{app:current:flow}
+The Flownomaly comparison reconstructs ordered references using the author's \texttt{generate\_supports} at \href{https://github.com/b-rbmp/Flownomaly/tree/683a54d09303598f82d39c617e094ad7131edd80}{the published implementation}, fixed in the archive at commit \texttt{683a54d09303598f82d39c617e094ad7131edd80}. The original code and exact alignment files are retained with the experiment. All three seeds match at 1/2-shot; only seeds 42 and 43 match at 4-shot. Hence, the two-seed 4-shot rows below must not be compared as if they reproduced the author's three-seed mean. Flownomaly values are the authors' reported results, not a new model execution in this project. The primary paper is \href{https://arxiv.org/abs/2610.32964}{Flownomaly, arXiv:2610.32964}.
+
+Each composite heatmap is restored from 448 to the original image size by the author's bilinear interpolation with \texttt{align\_corners=False}. Masks use their original nonzero support, including zero masks for normal images. Evaluation calls Flownomaly's original metrics with ADEval 1.1.0, 200 thresholds, and AUPRO up to 0.30 FPR. Image AUPR here integrates that evaluator's precision--recall curve; it is not silently substituted for average precision in the other tables.
+
+\begin{table}[!ht]
+\centering\small\setlength{\tabcolsep}{3.3pt}
+\caption{Original-resolution Flownomaly evaluation (\%). ID denotes image judgment only; its localization remains the visual map. F1 values are test-curve maxima. Four-shot rows have only two aligned seeds.}
+\label{tab:current:flow}
+\begin{tabular}{@{}llclrrrrrr@{}}\toprule
+Dataset & $K$ & Seeds & Method & I-AUROC & I-AUPR & I-F1 & P-AUROC & AUPRO & P-F1\\\midrule
+VisA & 1 & 3 & Visual & 96.03 & 96.41 & 92.34 & 98.90 & 96.79 & 59.90\\
+ & 1 & 3 & Visual + ID & 96.72 & 97.16 & 93.27 & 98.90 & 96.79 & 59.90\\
+ & 1 & 3 & Flownomaly (paper) & 95.30 & 95.60 & 91.70 & 98.70 & 96.30 & 54.00\\
+ & 2 & 3 & Visual & 96.32 & 96.59 & 92.56 & 98.99 & 97.02 & 60.62\\
+ & 2 & 3 & Visual + ID & 97.16 & 97.51 & 93.64 & 98.99 & 97.02 & 60.62\\
+ & 2 & 3 & Flownomaly (paper) & 96.10 & 95.90 & 92.80 & 98.90 & 96.60 & 54.30\\
+ & 4 & 2 & Visual & 96.73 & 96.99 & 93.20 & 99.07 & 97.16 & 61.78\\
+ & 4 & 2 & Visual + ID & 97.35 & 97.68 & 94.15 & 99.07 & 97.16 & 61.78\\\midrule
+MVTec & 1 & 3 & Visual & 97.41 & 98.79 & 97.39 & 97.89 & 94.99 & 66.79\\
+ & 1 & 3 & Visual + ID & 98.10 & 99.26 & 97.71 & 97.89 & 94.99 & 66.79\\
+ & 1 & 3 & Flownomaly (paper) & 97.80 & 99.10 & 97.40 & 98.00 & 95.50 & 65.30\\
+ & 2 & 3 & Visual & 98.01 & 99.09 & 97.60 & 98.09 & 95.41 & 67.60\\
+ & 2 & 3 & Visual + ID & 98.69 & 99.47 & 98.02 & 98.09 & 95.41 & 67.60\\
+ & 2 & 3 & Flownomaly (paper) & 98.40 & 99.40 & 97.70 & 98.30 & 96.00 & 66.20\\
+ & 4 & 2 & Visual & 98.21 & 99.22 & 97.84 & 98.27 & 95.81 & 68.69\\
+ & 4 & 2 & Visual + ID & 98.75 & 99.53 & 98.15 & 98.27 & 95.81 & 68.69\\\bottomrule
+\end{tabular}
+\end{table}
+VisA 1/2-shot comparisons favor the composite plus image judgment on the six reported metrics, but the extra global and multimodal models remain confounds for an efficiency or architecture attribution claim. On MVTec, Flownomaly retains higher pixel AUROC and AUPRO. Neither result licenses a claim of a universally best industrial detector.
+
+\paragraph{Image evidence can harm pixel ranking.}
+Multiplying every pixel by a query-level anomaly probability preserves spatial order \emph{within} that query, but changes rankings \emph{across} images. On public VisA references, the correctly matched image-prior operation reduces Pixel AP from 60.44/62.35 to 39.80/42.39\% at 1/4-shot. It outperforms a shuffled prior while still underperforming the unmodified visual map. Similarly, full VerdictAD window weighting and image-only judgment can share image scores while differing substantially in localization. These findings motivate reporting the two outputs separately, rather than treating improved image ranking as evidence of improved localization.
+
+\clearpage
+\subsection{Negative results, provenance, and reproducibility limits}\label{app:current:provenance}\label{app:current:negative}
+The later archive contains unsuccessful extensions as well as the retained candidate. Table~\ref{tab:current:negative} preserves examples where a plausible mechanism or a successful control comparison did not translate into a better final detector. These are fixed development experiments, not proof that every method in the respective family fails.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Selected non-adopted extensions. Differences use their own frozen protocols and should not be pooled across reference draws or evaluators.}
+\label{tab:current:negative}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.72\linewidth}@{}}\toprule
+Extension & Observed limitation\\\midrule
+Geometric normal-part alignment & SIFT/RANSAC correspondence beats a misregistered control, but VisA 1/4-shot Pixel AP remains 0.76/0.81 points below the fixed visual map; AUPRO also declines.\\
+Missing-part response restoration & MVTec 1/4-shot Pixel AP improves 0.37/0.32 points, while VisA 1-shot Pixel AP and F1 decline 0.05/0.06 points. The predeclared expansion condition fails.\\
+Synthetic residual directions & A head fitted using local color changes, copying, blur, and scratches does not jointly beat the existing image score and shuffled-direction control at VisA 1/4-shot.\\
+Repeated-part alignment & VisA 1/4-shot matched recall increases 0.33/0.28 points, while Pixel AP decreases 0.40/0.49 points. The experiment is not expanded.\\
+Conditional photometric residual & At VisA 1/4-shot, Pixel AP falls from 59.30/62.52 to 51.96/56.13\%, and matched recall also falls.\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fixed source snapshot.}
+All numerical tables in this supplement are read from repository commit
+\texttt{c9999789b675ce5d0dba56c97a1d65b0d3fc19c4}.
+Paths below are relative to \path{research/outputs/month_20261120/}.
+The later all-shot and composite experiments extend the archived earlier manuscript.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Machine-readable sources and the exact interpretation used here.}
+\label{tab:current:sources}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.73\linewidth}@{}}\toprule
+Result & Relative directory and files\\\midrule
+Scorer--geometry effects & \path{hicrop_budget_allshots_20261120/}: \path{protocol.md}, \path{class_seed_metrics.csv}, \path{macro_arms.csv}, \path{paired_effects.csv}, \path{paired_vs_k4.csv}. Select \texttt{metric=pixel\_ap}; \texttt{effect=pca\_minus\_nn} is the interaction.\\
+Timing and recovery & Same directory: \path{timing_raw.csv}, \path{timing_summary.csv}, \path{receipt.json}, \path{mask_recovery_receipt.json}; K4 source boundaries remain in \path{hicrop_budget_study_20261120/RESULTS.md}.\\
+Visual candidate & \path{hicrop_global_local_20261120/}: \path{protocol.md}, \path{boundary_protocol.md}, \path{prominence_protocol.md}, \path{fallback_protocol.md}; \path{metrics/fallback/summary.csv}, selecting \texttt{method=normal\_fallback}.\\
+Normal calibration & Same directory: \path{metrics/calibration_visa/summary.csv} and \path{metrics/calibration_mvtec/summary.csv}. Rules are \texttt{linear\_q95} and \texttt{split\_conformal\_5pct}; both report realized test rates.\\
+Public VerdictAD & Same directory: \path{public/native_metrics/summary.csv}, \path{public/author/per_seed.csv}, \path{public_mvtec/metrics/summary.csv}, and their protocols. Image-only localization retains the corresponding visual map.\\
+Flownomaly alignment & Same directory: \path{flow/visa/alignment.json}, \path{flow/mvtec/alignment.json}, the corresponding \path{summary.csv} files, \path{flow_protocol.md}, and \path{flow/source/flownomaly/metrics.py}.\\
+Non-adopted extensions & Same directory: \path{RESULTS.md} and \path{metrics/registration_visa_1-4/}, \path{metrics/missing_part_1-4/}, \path{metrics/direction_visa_1-4/}, \path{metrics/repeat_visa_1-4/}, \path{metrics/photometric_visa_1-4/}.\\\bottomrule
+\end{tabular}
+\end{table}

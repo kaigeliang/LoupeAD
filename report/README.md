@@ -1,3 +1,9 @@
+# 研究论文与课程报告
+
+当前写作入口：[最新成果论文 PDF](hifusion/build/HiFusion.pdf) / [LaTeX](hifusion/HiFusion.tex)，基于 `c9999789` 的 2026-11-20 完成结果。编译命令：`cd report/hifusion && mkdir -p build && python3 build_current_results.py && tectonic HiFusion.tex --outdir build --keep-logs`。论文将全 shot 机制对照、最新多骨干候选、校准与负结果分开；历史原稿及冻结实验保持原件。当前进度只见 [TASKPLAN](../TASKPLAN.md)。
+
+下文为保留的旧课程报告导航，其日期和实验范围不覆盖新稿。
+
 # 课程收尾报告与研究叙事
 
 本轮使用已有模型输出，完成新的冻结配对评价；未训练或推理。独立确认实验已获授权并冻结，但数据访问门尚未通过。报告定位为十二类 VisA 基线、Part 3 受控改进尝试与失败分析；不宣称新检测器或已具备CVPR贡献。
