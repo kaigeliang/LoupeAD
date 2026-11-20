@@ -1,6 +1,6 @@
 # AIAA 3201 P2 · Few-Shot Industrial Visual Anomaly Detection
 
-**当前阶段：Phase 1（课程必做部分）。尚无任何代码实现或实验结果。**
+**协作入口：** 当前研究、方法说明与实验结果在 [dev 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/dev)；当前论文源稿在 [docs/hifusion-paper-current 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/docs/hifusion-paper-current/report/hifusion)。本 main 分支保留课程项目的早期版本。
 
 仓库：<https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection>（开发期 Private；
 最终交付须公开，发布前单独审查许可证、数据和敏感信息）。
