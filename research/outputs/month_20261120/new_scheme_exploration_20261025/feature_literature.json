@@ -1,0 +1,142 @@
+{
+  "checked_on": "2026-10-25",
+  "status": "DIRECTED_PRIMARY_SOURCE_REVIEW_NOT_EXHAUSTIVE_NOVELTY_SEARCH",
+  "constraints": "只查文献和官方代码；未跑GPU、未安装作者依赖、未修改仓库；方法选择数据仍是development。",
+  "local_scope_read": {
+    "path": "/Users/kaigeliang/course/y3/cv/project/aiaa3201-cvpr-roadmap/docs/RESEARCH_SCOPE.md",
+    "sections": [
+      "§4现有文献表",
+      "§4.1已有校准/分布变化检查"
+    ]
+  },
+  "main_findings": [
+    "轻量adapter、normal-only特征度量学习、冻结DINO特征重建都已有直接先例；不能将这些词本身写成创新。",
+    "DCP-SFR的backbone仍冻结；其保护缺陷信号依赖额外模块和ground-truth图像/像素监督。1-shot正常reference数不等于全部训练只用1张正常图。",
+    "ConceptADapt最贴近当前few-shot DINO路线，但含每个query的test-time更新；应与无query更新版本分别比较。",
+    "新方法先证明特定信息丢失或纠缠机制，再引入adapter；不能把旧的全局正常PCA/子空间压缩换名重跑。"
+  ],
+  "papers": [
+    {
+      "id": "DCP-SFR",
+      "title": "Defect Cue-Preserved Structural Feature Refinement for Few-Shot Anomaly Detection",
+      "venue_status": "CVPR 2026 main，CVF正式条目",
+      "primary_urls": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Defect_Cue-Preserved_Structural_Feature_Refinement_for_Few-Shot_Anomaly_Detection_CVPR_2026_paper.html",
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Jiang_Defect_Cue-Preserved_Structural_Feature_Refinement_for_Few-Shot_Anomaly_Detection_CVPR_2026_paper.pdf"
+      ],
+      "actual_reading": "正式PDF §3.1–3.4全部、§4.1–4.4；Fig.2原图视觉核看；Table1/2。web原PDF返回403，直接从同一CVF URL下载HTTP200，未依赖第三方论文笔记。",
+      "method": "CLIP多层patch与可学习normal/anomaly prompt产生初始图，经卷积非线性放大；cue反向门控DINO query，交叉注意力从正常reference均值重建；残差与正常bank最近余弦距离融合；额外边缘一致性监督。",
+      "backbone": "§4.1明确CLIP ViT-L/14@336和DINOv2都冻结。训练prompt、放大器、cross-attention和分类/聚合小网络；不是直接微调DINO主干。",
+      "data_and_labels": {
+        "normal_support": "1/2/4正常reference",
+        "ground_truth_supervision": "Eq12边缘Dice使用分割GT；Eq14图像CE使用y；Eq15/16 focal/Dice使用像素GT s。§4.1写MVTec训练→VisA测试及反向。",
+        "synthetic_anomalies": "未发现本方法合成异常生成步骤；不要由此推断完整数据权限。",
+        "unresolved": "未充分说明每个训练query具体划分、正常/异常数量及全部训练protocol；不能认作normal-only或独立证明不存在数据泄漏。"
+      },
+      "code_status": "PDF及CVF无官方代码链接；定向标题/GitHub搜索未确认作者仓库或权重。这是未找到，不是证明不存在。",
+      "limitations_for_us": [
+        "额外异常标签预算不同，不能直接充当当前normal-only公平成绩对照。",
+        "放大既有cue不能证明原encoder已恢复丢失信息。",
+        "Table1与Table2的1-shot VisA p-F1/p-AP数值略异，复现前需核对；未将其指标移植为本项目结果。"
+      ],
+      "local_pdf": "sources/DCP-SFR.pdf",
+      "pdf_sha256": "509b97b2673e5aca577a4ff62f0ba05b78aee90c073c514c87331a23138fb266",
+      "evidence_class": "AUTHOR_METHOD_VERIFIED_FROM_PAPER; NOT_REPRODUCED"
+    },
+    {
+      "id": "ReConPatch",
+      "title": "ReConPatch: Contrastive Patch Representation Learning for Industrial Anomaly Detection",
+      "venue_status": "WACV 2024；arXiv v3方法版本未逐项比对正式版",
+      "primary_urls": [
+        "https://openaccess.thecvf.com/content/WACV2024/html/Hyun_ReConPatch_Contrastive_Patch_Representation_Learning_for_Industrial_Anomaly_Detection_WACV_2024_paper.html",
+        "https://arxiv.org/html/2305.16713v3",
+        "https://openaccess.thecvf.com/content/WACV2024/supplemental/Hyun_ReConPatch_Contrastive_Patch_WACV_2024_supplemental.pdf"
+      ],
+      "actual_reading": "arXiv v3 §3.1–3.3，Eq1–10；官方补充A和B的实现设置。",
+      "method": "预训练CNN patch特征后加线性表示层f及投影g；EMA网络的成对距离和共享近邻相似性提供软伪标签，用relaxed contrastive loss拉近/推远；f空间重建coreset并最近邻检测。这里context指特征近邻集合，不是图像外环。",
+      "backbone": "固定预训练CNN；只学习特征后处理线性层，主干不更新。",
+      "data_and_labels": {
+        "normal_support": "正常训练图；原协议是通常全量normal，不等于K=1/2/4 few-shot。",
+        "real_anomaly_labels": "不用于表示训练。",
+        "synthetic_anomalies": "无需输入增强或合成缺陷；伪标签是正常patch之间相似度。"
+      },
+      "code_status": "原文未见作者代码链接；定向搜索仅确认社区实现，未核实官方实现。补充材料给出WRN50/101、120epoch等细节。",
+      "limitations_for_us": [
+        "不能声称normal-only小adapter或相似度伪标签是新想法。",
+        "伪标签继承当前表示的错误；是否保留极小真实缺陷没有结构保证。",
+        "CNN全量normal结果不能直接说明few-shot DINO有效。"
+      ],
+      "evidence_class": "AUTHOR_METHOD_VERIFIED_FROM_PAPER; NOT_REPRODUCED"
+    },
+    {
+      "id": "Dinomaly",
+      "title": "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection",
+      "venue_status": "CVPR 2025 main；方法阅读arXiv v3及正式补充",
+      "primary_urls": [
+        "https://arxiv.org/html/2405.14325v3",
+        "https://openaccess.thecvf.com/content/CVPR2025/papers/Guo_Dinomaly_The_Less_Is_More_Philosophy_in_Multi-Class_Unsupervised_Anomaly_CVPR_2025_paper.pdf",
+        "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Guo_Dinomaly_The_Less_CVPR_2025_supplemental.pdf",
+        "https://github.com/guojiajeremy/Dinomaly",
+        "https://raw.githubusercontent.com/guojiajeremy/Dinomaly/master/dinomaly_mvtec_sep.py"
+      ],
+      "actual_reading": "§3.1–3.4、§4.1数据设置；正式supplementary B实现细节；作者README及dinomaly_mvtec_sep.py训练参数组/数据读取段。未安装运行，未固定git commit。",
+      "method": "冻结DINOv2-R的中间层作teacher；MLP dropout瓶颈、线性注意力decoder和分组宽松重建，避免decoder连缺陷一起复制；encoder–decoder差异给分。",
+      "backbone": "encoder固定，训练bottleneck和8层decoder。官方脚本132/143行trainable/optimizer只含bottleneck、decoder。不是很小的adapter。",
+      "data_and_labels": {
+        "normal_support": "训练只用正常图，主结果用全量多类别normal；通常类别单独版本也非few-shot。",
+        "real_anomaly_labels": "不用于训练损失。",
+        "synthetic_anomalies": "dropout可解释为feature corruption；无带缺陷mask的手工图像合成监督。"
+      },
+      "code_status": "官方仓库及训练脚本可访问，Apache-2.0；有近期Dinomaly2扩展链接，但本笔记没有精读v2，不能据v1排除v2重叠。GitHub连接器报Unknown tool，代码读取用官方raw URL。",
+      "limitations_for_us": [
+        "重建本身会过度泛化，保留异常残差是既有问题。",
+        "全量训练、较大decoder、输入裁切预算不等于课程few-shot基线。",
+        "无需重训backbone也能强提升，不能先验把ContextNormal失败归咎于眼睛。"
+      ],
+      "evidence_class": "AUTHOR_METHOD_AND_CODE_EXCERPTS_VERIFIED; NOT_REPRODUCED"
+    },
+    {
+      "id": "ConceptADapt",
+      "title": "ConceptADapt: Concept-guided Adaptive Feature Reconstruction with Dynamic Attention for Few-Shot Industrial Anomaly Detection",
+      "venue_status": "arXiv 2608.05743v1，2026-08-06预印本；未确认会议录用",
+      "primary_urls": [
+        "https://arxiv.org/abs/2608.05743",
+        "https://arxiv.org/html/2608.05743v1"
+      ],
+      "actual_reading": "Method三部分及Alg1、Eq1–9；Experiments/Implementation Details及Comparison to SOTA；未读完sparsemax理论推导。",
+      "method": "K正常支持的DINO特征学习固定概念及sparsemax交叉注意力autoencoder。测试时概念固定，只适配末端FFN；选择重建误差低的query patch更新，最后重建误差检测。",
+      "backbone": "冻结DINOv2-Reg ViT-B/14（-4/-5层均值）；训练MLP瓶颈、attention、FFN及概念。引言称FFN用LoRA，正文没有充分给出LoRA rank/部署细节；不能称微调DINO attention。",
+      "data_and_labels": {
+        "normal_support": "K=1/2/4正常图，无异常图/标签，训练最多150iteration，45度间隔旋转。",
+        "real_anomaly_labels": "无训练异常标签。",
+        "synthetic_anomalies": "未见合成缺陷训练。",
+        "test_time_exposure": "每张query有5/10/15更新步（依数据集）；按低重建误差patch选择更新，属于无标签query适配，不能与固定推理权限混同。"
+      },
+      "code_status": "本次原文/摘要及定向搜索未确认作者代码/权重；不是确认代码不存在。",
+      "limitations_for_us": [
+        "中心裁切448²、输入支持采样和query优化预算要对齐。",
+        "低初始误差不保证正常，可能把难检异常吸入正常重建；正文策略无异常保留保证。",
+        "同类概念/稀疏重建/LoRA不是空白；当前本地方案若允许query训练需单独标注。"
+      ],
+      "evidence_class": "AUTHOR_METHOD_VERIFIED_FROM_PREPRINT; NOT_REPRODUCED"
+    }
+  ],
+  "candidate_question": {
+    "status": "OUR_HYPOTHESIS_UNVERIFIED; NOVELTY_NOT_ESTABLISHED",
+    "question": "保持中心物理纹理、尺度和坐标完全相同时，外围正常上下文变化是否通过DINO token mixing显著改变中心描述子，并且这个变化是否挤占细小缺陷的可分离信号？若是，能否只约束这种跨上下文敏感性而保留中心局部变化响应？",
+    "proposed_intervention_if_mechanism_survives": "仅在少数后层token mixing处加入低秩残差adapter。normal-only成对视图固定中心和保护环，外围context变化作为训练信号；中心局部外观的对比结构作保持约束。先不选择具体loss或rank，不启动训练。",
+    "difference_from_reviewed_methods": "这里研究同一局部像素的受控上下文干预和局部变化响应的分离；不是DCP的监督cue/重建、ReConPatch的全局patch度量重排、Dinomaly的正常重建或ConceptADapt的query统计适配。只是相对本次4项的设计区别，不等于全领域新颖性。",
+    "not_a_relabel_of_prior_failed_work": "不是全局normal PCA/子空间投影，不把任意旋转/裁块都当无害，不根据测试异常标签训练方向。",
+    "cheapest_counterexample": [
+      "先查是否已有同一图同一物理patch、多层/多context缓存；普通query/reference缓存不构成控制中心不变的因果证据。",
+      "若无缓存，后续最小前向诊断用少数固定normal图的2x2视图：中心保持/局部轻微变化 × 外围保持/正常context替换。保持中心token坐标、尺寸与保护环；另设相同边界处理的sham与无需拼接的自然同区域crop对照，排除接缝/位置效应。可CPU小批量，不需要训练；本任务未运行。",
+      "逐层比较context引起的中心特征位移与中心变化响应。如果只有拼接边缘产生效应，或固定位置/尺度后效应消失，即反证该机制，不应继续adapter。",
+      "合成中心变化只作可控敏感度探针，不能替代真实异常收益。方法一旦固定，再在既有development真实小缺陷图看Recall/AUPRO及normal FPR；不能拿这批反复调loss并称独立验证。"
+    ],
+    "additional_novelty_search_before_algorithm": [
+      "backbone局部性/attention限制、patch位置偏差、上下文泄漏与counterfactual representation learning",
+      "注册器/register tokens、masked autoencoding和自蒸馏局部特征",
+      "Dinomaly2与2025/2026正常only few-shot feature adaptation"
+    ]
+  }
+}

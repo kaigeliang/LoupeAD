@@ -1,0 +1,61 @@
+\section{Introduction}
+\label{sec:introduction}
+% Evidence: W-MVT-01; W-VISA-01. See research/outputs/writing_20261020/.
+Industrial visual inspection requires identifying defective products and
+locating the regions that make them defective. Scratches, contamination,
+and missing components can differ substantially in appearance, even
+within a single product category. Benchmarks such as MVTec AD and
+VisA support research on both image-level anomaly detection and
+pixel-level localization, with defect-free images available for learning
+normality and anomalous images used for evaluation~\cite{mvtec,visa}.
+This setting supports inspection when representative examples of every
+possible defect are unavailable.
+
+% Evidence: W-ADINO-01. Shot grid and budget rules are our planned protocol.
+The few-shot setting further restricts the available normal data. Given
+only $K$ defect-free reference images of a target category, the system
+must assign a test image an anomaly score and produce a spatial map of
+potential defects. AnomalyDINO studies this setting through patch-level
+comparison with a small normal reference set~\cite{anomalydino}.
+In this project, we consider $K\in\{1,2,4,8\}$ and distinguish reference
+images from any additional target normal images used for calibration
+or adaptation. A small reference set is an information constraint:
+using a frozen backbone does not remove the need to specify which
+target images the complete system has accessed.
+
+% Evidence: W-PADIM-01; W-PCORE-01; W-DRAEM-01; W-CLIP-01.
+Existing approaches offer different ways to construct normality or
+recognize abnormality. PaDiM fits spatial distributions of pretrained
+features, while PatchCore compares test patches with a stored collection
+of normal features~\cite{padim,patchcore}. DR\AE M instead learns
+reconstruction and discrimination using simulated
+anomalies~\cite{draem}. AnomalyCLIP learns object-agnostic normal and
+abnormal prompts from auxiliary data and transfers them to unseen
+target datasets~\cite{anomalyclip}. These approaches use different
+forms of supervision and adaptation. In particular, zero-shot access
+to a target dataset must be distinguished from the absence of learning
+on auxiliary datasets.
+
+% Evidence: W-AD2-01 motivates robustness; no VisA failure is asserted.
+Reliability also requires examining the conditions under which a
+prediction is made. MVTec AD 2 explicitly includes lighting changes,
+substantial normal variation, and small defects as inspection
+challenges~\cite{mvtecad2}. These scenarios motivate assessing more
+than an aggregate ranking metric, without assuming that a particular
+failure transfers unchanged to VisA. Our evaluation will separate image
+detection from pixel localization, report false alarms at the selected
+operating point, and examine errors alongside runtime and memory use.
+Operating thresholds will be selected using permitted normal data,
+with no access to final test anomaly labels.
+
+% Planned framing, not a completed contribution or selected method.
+This study uses VisA as its target benchmark and is organized around
+three questions. First, how do classical inspection and reconstruction
+baselines compare with pretrained-feature methods under explicit data
+budgets? Second, how do visual few-shot retrieval and text-guided
+zero-shot transfer differ when evaluated with consistent preprocessing
+and metrics? Third, which observed failure warrants a targeted
+intervention, and what controlled comparison can test its explanation?
+A targeted exploration will be developed from the literature review and
+baseline diagnosis, then assessed through repeated reference selections,
+controlled ablations, and categorized false positives and false negatives.
