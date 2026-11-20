@@ -1,0 +1,62 @@
+{
+  "task": "AB-012 follow-up false-positive diagnosis and posthoc decoupled prototype",
+  "reviewer": "B independent agent; source/receipt/numerical review, not independent human visual labeling",
+  "status": "PASS_SCOPED_CODE_REVIEW_WITH_SCIENTIFIC_LIMITS",
+  "source_sha256": {
+    "scripts/crop_fusion/diagnose.py": "253c1c41c276eb999b414efc40e6451fae5ca931f4f6abb6012d0febdf551aac",
+    "scripts/crop_fusion/decoupled.py": "fb7f3eb752d10c8210163d412ec002d8ea71843fb3de30c2e8e9236e33525ef2",
+    "scripts/crop_fusion/test_contract.py": "c1405457d718044a4daa7a2f4363be8506855f6eda4d58ca0bc065fa6ed11c3c"
+  },
+  "reviewed_baseline_head": "650b3a4 plus explicit uncommitted files identified by SHA",
+  "result_audit": {
+    "status": "PASS_INDEPENDENT_RESULT_AUDIT",
+    "receipt_sha256": "59101f913ad95085881d92f1d12e308454dd4e07380292dec29e534c70ba1efb",
+    "checks": 24559,
+    "cpu_seconds": 531.3366225250065,
+    "normal_images": 251,
+    "anomaly_images": 128,
+    "rgb_final_sha_checks": 475,
+    "gt_mask_final_sha_checks": 128,
+    "prediction_rows": 2274,
+    "paired_changes": 100,
+    "critical_paired_changes_within_4e_minus5": 0,
+    "new_encoder_views": 0,
+    "new_gpu_calls": 0
+  },
+  "findings": [
+    {
+      "component": "diagnose",
+      "conclusion": "No substantive arithmetic bug found. Per-arm20cal q95, same-readout score/threshold deltas, and convex top1 alignment-gap identity agree with the sealed records.",
+      "limitations": "Threshold swapping is a diagnostic counterfactual, not a calibrated detector. Native official vs rendered top1 has a readout confound. Calibration/test differences alone do not prove a physical distribution shift."
+    },
+    {
+      "component": "coverage_probe",
+      "conclusion": "Source correctly uses one representative crop token at each fused peak, and separate frozen reference/calibration pools; calibration is not inserted into deployed banks.",
+      "limitations": "Not exact attribution of bilinear/Gaussian/top1 scores; unequal pool/source/view budgets. Reported cal-closer ratios are20/24 newFP and10/12 unchangedTN, both83.3%, so proximity to calibration is not specific to false positives. B did not repeat these nearest-neighbor probes or independently review contact-sheet pixels."
+    },
+    {
+      "component": "decoupled",
+      "conclusion": "Predict computes top1 from the final LoFusion_K map, compares with its original Lo q95, and returns the unchanged final CropFusion_K heatmap. Parameter names/doc now explicitly require final fused maps. The added replay CLI verifies both original seals, aliases379 existing Lo predictions/thresholds and Hi pixel metrics, and explicitly records chosen_after_test=True; it does not execute a new model or independent validation.",
+      "limitations": "Chosen after pilot outcomes. Replay must remain POSTHOC_ALIAS_REPLAY_NOT_VALIDATION; not an original or independently validated fix.53FP/10FN versus71/7 is18 fewerFP and3 moreFN; versus official51/18 still2 moreFP. Preserving Hi heatmaps does not cancel image-level misses. Live inference needs9 encoder views versus5 for Hi-only fusion, an80% increase in view count; offline zero encoding is not free future inference. test_fitting=False means no numerical fitting, not absence of test-driven method selection."
+    },
+    {
+      "component": "quantile_estimation",
+      "conclusion": "The implemented linear q95 is mathematically correct for20 samples; it lies near the second-largest score.",
+      "limitations": "This does not guarantee5% testFPR. For IID continuous scores, exceedance of the max/second-max has unconditional probability1/21 and2/21; interpolation lies between. This is a finite-sample statistical boundary, not an implementation defect or proof of distribution shift."
+    }
+  ],
+  "independent_numeric_spot_rechecks": {
+    "Hi_vs_Lo_new_fp": 19,
+    "Hi_vs_Lo_removed_fp": 1,
+    "candle_new_fp": 9,
+    "candle_candidate_score_le_lo_threshold": 8,
+    "pcb1_new_fp": 7,
+    "pcb1_candidate_score_le_lo_threshold": 5,
+    "carpet_new_fp": 3,
+    "carpet_removed_fp": 1,
+    "carpet_candidate_score_le_lo_threshold": 0
+  },
+  "actions_after_review": "No additional model, training, test cohort, GPU, threshold fitting or NN probe launched. No A worktree or frozen run output modified. No merge/publication approval implied.",
+  "open_blocking_code_findings": [],
+  "scientific_verdict": "Original fixed HiFusion recipe fails the fewer-misses-without-more-false-alarms goal. Decoupled prototype is an engineering tradeoff requiring separately frozen validation; no repair-success claim."
+}

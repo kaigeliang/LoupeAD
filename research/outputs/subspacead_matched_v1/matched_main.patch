@@ -1,0 +1,54 @@
+--- a/main.py
++++ b/main.py
+@@ -924,6 +924,7 @@
+         logging.info(f"Evaluating on {len(test_paths)} test images...")
+         img_true, img_pred_f1 = [], []
+         img_pred_auroc = []
++        audit_rows = []
+         px_true_all = []
+         px_pred_all_auroc = []
+         px_pred_all_normalized = []
+@@ -1139,6 +1140,7 @@
+ 
+                 img_true.append(1 if is_anomaly else 0)
+                 img_pred_auroc.append(float(img_score))
++                audit_rows.append({"path": str(path), "label": int(is_anomaly), "score": float(img_score)})
+                 if thr_img is not None:
+                     img_pred_f1.append(1 if img_score >= thr_img else 0)
+ 
+@@ -1166,9 +1168,9 @@
+                     )
+                     gt_mask = (np.array(gt_mask_pil) > 0).astype(np.uint8)
+ 
+-                px_true_all.extend(gt_mask.flatten().astype(np.uint8))
+-                px_pred_all_auroc.extend(anomaly_map_final.flatten().astype(np.float32))
+-                px_pred_all_normalized.extend(
++                px_true_all.append(gt_mask.flatten().astype(np.uint8))
++                px_pred_all_auroc.append(anomaly_map_final.flatten().astype(np.float32))
++                px_pred_all_normalized.append(
+                     anomaly_map_normalized.flatten().astype(np.float32)
+                 )
+ 
+@@ -1297,9 +1299,10 @@
+             else np.nan
+         )
+ 
+-        px_true_arr = np.array(px_true_all, dtype=np.uint8)
+-        px_pred_arr_auroc = np.array(px_pred_all_auroc)
+-        px_pred_arr_normalized = np.array(px_pred_all_normalized)
++        pd.DataFrame(audit_rows).to_csv(os.path.join(args.outdir, f"{category}_scores.csv"), index=False)
++        px_true_arr = np.concatenate(px_true_all).astype(np.uint8, copy=False)
++        px_pred_arr_auroc = np.concatenate(px_pred_all_auroc)
++        px_pred_arr_normalized = np.concatenate(px_pred_all_normalized)
+         has_pos = (px_true_arr == 1).any()
+         has_neg = (px_true_arr == 0).any()
+         px_auroc = (
+@@ -1307,6 +1310,8 @@
+             if (has_pos and has_neg)
+             else np.nan
+         )
++        px_ap = average_precision_score(px_true_arr, px_pred_arr_auroc) if has_pos else np.nan
++        logging.info(f"{category} Pixel AP: {px_ap:.8f}")
+         img_f1 = f1_score(img_true, img_pred_f1) if (thr_img is not None) else np.nan
+         if thr_px is not None and has_pos:
+             px_f1 = f1_score(
