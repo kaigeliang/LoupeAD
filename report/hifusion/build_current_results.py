@@ -2,7 +2,7 @@
 
 Run from any directory with Python 3, numpy and matplotlib. This never runs a
 model or writes to an experiment directory. The source commit must be available
-locally (git fetch origin main). --verify compares numerical outputs with the
+locally (git fetch origin main research/hifusion-next-diagnosis). --verify compares numerical outputs with the
 checked-in paper products without changing them.
 """
 import argparse
@@ -17,30 +17,59 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-COMMIT = "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4"
-PREFIX = "research/outputs/month_20261120/"
+COMMIT = "8b422d314f6a783bcb57cd21173a7f2ff1fb044e"
+PREFIX = "research/outputs/hicrop_current/"
 SOURCES = {}
 
 
-def read_csv(path):
+def read_source(path):
     raw = subprocess.check_output(["git", "show", f"{COMMIT}:{PREFIX}{path}"], cwd=ROOT)
     SOURCES[path] = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
-    return list(csv.DictReader(io.StringIO(raw.decode())))
+    return raw
+
+
+def read_csv(path):
+    return list(csv.DictReader(io.StringIO(read_source(path).decode())))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--records-only", action="store_true", help="Refresh source records without redrawing unchanged figures")
     args = parser.parse_args()
     effects = read_csv("hicrop_budget_allshots_20261120/paired_effects.csv")
     effects = [r for r in effects if r["metric"] == "pixel_ap"]
-    candidate = read_csv("hicrop_global_local_20261120/metrics/fallback/summary.csv")
+    candidate = read_csv("global_local_snapshot/metrics/fallback/summary.csv")
     candidate = [r for r in candidate if r["method"] == "normal_fallback"]
+    extensions = {}
+    for experiment in ["appearance_1-4", "vision_agreement_1-4"]:
+        prefix = f"global_local_snapshot/metrics/{experiment}/"
+        rows = read_csv(prefix + "summary.csv")
+        receipt = json.loads(read_source(prefix + "verified.json"))
+        assert SOURCES[prefix + "summary.csv"]["sha256"] == receipt["summary"]
+        assert not receipt["advance"]
+        extensions[experiment] = {"rows": rows, "receipt": receipt}
+    read_source("README.md")
+    read_source("global_local_snapshot/RESULTS.md")
+    read_source("global_local_snapshot/SNAPSHOT_MANIFEST.json")
+    diagnostics = []
+    archive_commit = "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4"
+    for category in ["cable", "transistor"]:
+        source = f"research/outputs/month_20261120/hicrop_global_local_20261120/diagnostics/localization_public_k1s42/{category}.json"
+        raw = subprocess.check_output(["git", "show", f"{archive_commit}:{source}"], cwd=ROOT)
+        record = json.loads(raw)
+        diagnostics.append({"category": category, "commit": archive_commit, "path": source,
+                            "sha256": hashlib.sha256(raw).hexdigest(),
+                            "class_fpr": record["class_fpr"], "k": record["k"],
+                            "seed": record["seed"], "groups": record["groups"]})
     assert len(effects) == 24 and len(candidate) == 8
     print("Effect columns:", ", ".join(effects[0]))
     print("Candidate columns:", ", ".join(candidate[0]))
     output = {"source_commit": COMMIT, "sources": SOURCES,
               "pixel_ap_effects": effects, "visual_candidate": candidate,
+              "extensions": extensions,
+              "archived_typed_diagnostics": diagnostics,
+              "source_status": "Partial working snapshot; original experiment remains active. Missing linked artifacts are not independently verified.",
               "scope": "Existing score summaries only; no new inference or test-label evaluation."}
     content = json.dumps(output, indent=2, ensure_ascii=False) + "\n"
     path = ROOT / "generated/current_results.json"
@@ -63,6 +92,9 @@ def main():
         return
     path.parent.mkdir(exist_ok=True)
     path.write_text(content)
+    if args.records_only:
+        print("Wrote source records; existing figures retained")
+        return
 
     import matplotlib
     matplotlib.use("Agg")

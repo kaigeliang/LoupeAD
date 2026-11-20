@@ -1,13 +1,41 @@
 {
-  "source_commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+  "source_commit": "8b422d314f6a783bcb57cd21173a7f2ff1fb044e",
   "sources": {
     "hicrop_budget_allshots_20261120/paired_effects.csv": {
       "sha256": "ad4787818be2ea717d7f3f1876b7845f4b9eee8c4d12997ec087df5d94d4b35e",
       "bytes": 11221
     },
-    "hicrop_global_local_20261120/metrics/fallback/summary.csv": {
+    "global_local_snapshot/metrics/fallback/summary.csv": {
       "sha256": "6ec5400ea4d90c30ec8575db4efee642e1f06503ef18f417228b7f03243572ea",
       "bytes": 3820
+    },
+    "global_local_snapshot/metrics/appearance_1-4/summary.csv": {
+      "sha256": "09ae3bed48e56b37aad9d7159e40f3ba0594a8baf8fa89cd2e1b38c0d6fdc405",
+      "bytes": 1292
+    },
+    "global_local_snapshot/metrics/appearance_1-4/verified.json": {
+      "sha256": "bfb4f2281dadc4ad1b0a4eac4365097932988a6f4e6cf4140da90787514c67d7",
+      "bytes": 239
+    },
+    "global_local_snapshot/metrics/vision_agreement_1-4/summary.csv": {
+      "sha256": "c18f73e80add395c182731c50a9dfd3b962c33e6cca143e0bfa47730ad462da8",
+      "bytes": 1893
+    },
+    "global_local_snapshot/metrics/vision_agreement_1-4/verified.json": {
+      "sha256": "3509638cc8d56464b993100f53a9880be9d6bfb0bdf59204ad83fba75cd175d0",
+      "bytes": 320
+    },
+    "README.md": {
+      "sha256": "1bf2dcec76b4d5688ca122713451546fb102047fa46e5a5aafc75e0e777902e0",
+      "bytes": 988
+    },
+    "global_local_snapshot/RESULTS.md": {
+      "sha256": "2df0773f21f58c62003da81eac29cf835a4329fd4884f1c9056a59580dce2ce8",
+      "bytes": 39885
+    },
+    "global_local_snapshot/SNAPSHOT_MANIFEST.json": {
+      "sha256": "58b97628cbd202af39c4e6aa07c5df35dd522e4524400eb2d26df334b6531c87",
+      "bytes": 28505
     }
   },
   "pixel_ap_effects": [
@@ -430,5 +458,441 @@
       "pixel_f1_max": "0.6248708060682003"
     }
   ],
+  "extensions": {
+    "appearance_1-4": {
+      "rows": [
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "normal_fallback",
+          "pixel_ap": "0.6878644327216851",
+          "pixel_auroc": "0.978890247817739",
+          "aupro_030": "0.9488016955514279",
+          "pixel_f1_max": "0.6582612922144273"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "shifted_appearance",
+          "pixel_ap": "0.6871858260684327",
+          "pixel_auroc": "0.9787836999991487",
+          "aupro_030": "0.9486121444260114",
+          "pixel_f1_max": "0.657369581003814"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "symmetric_appearance",
+          "pixel_ap": "0.6755896815614415",
+          "pixel_auroc": "0.9785520160834702",
+          "aupro_030": "0.9478392335623759",
+          "pixel_f1_max": "0.648001925353226"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "normal_fallback",
+          "pixel_ap": "0.7163574984642969",
+          "pixel_auroc": "0.982248301002271",
+          "aupro_030": "0.956102431973235",
+          "pixel_f1_max": "0.6809881853588439"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "shifted_appearance",
+          "pixel_ap": "0.7162624361013409",
+          "pixel_auroc": "0.9822373166018571",
+          "aupro_030": "0.9560716528934532",
+          "pixel_f1_max": "0.6808453312563946"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "symmetric_appearance",
+          "pixel_ap": "0.7062683050174936",
+          "pixel_auroc": "0.9820080552642269",
+          "aupro_030": "0.955328511411594",
+          "pixel_f1_max": "0.6705457283284914"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "normal_fallback",
+          "pixel_ap": "0.5930175699071953",
+          "pixel_auroc": "0.9884308716782932",
+          "aupro_030": "0.9680738198608245",
+          "pixel_f1_max": "0.5944262993490553"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "shifted_appearance",
+          "pixel_ap": "0.5932909675571114",
+          "pixel_auroc": "0.9884239329877519",
+          "aupro_030": "0.9680347756400045",
+          "pixel_f1_max": "0.5945940910141418"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "symmetric_appearance",
+          "pixel_ap": "0.6077446988359538",
+          "pixel_auroc": "0.9899912066213292",
+          "aupro_030": "0.968278460358804",
+          "pixel_f1_max": "0.6056664504564809"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "normal_fallback",
+          "pixel_ap": "0.6251420375094643",
+          "pixel_auroc": "0.9905906663153411",
+          "aupro_030": "0.9736212004397329",
+          "pixel_f1_max": "0.6197407994878833"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "shifted_appearance",
+          "pixel_ap": "0.6252713591685533",
+          "pixel_auroc": "0.9905882112967226",
+          "aupro_030": "0.9736098404559227",
+          "pixel_f1_max": "0.619737340182473"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "symmetric_appearance",
+          "pixel_ap": "0.6326071477887608",
+          "pixel_auroc": "0.9913675089208339",
+          "aupro_030": "0.9738441159477208",
+          "pixel_f1_max": "0.6250471422711001"
+        }
+      ],
+      "receipt": {
+        "cells": 162,
+        "advance": false,
+        "seal": "afe3c87f3f8fa9e771c58c4f7d8e3f2c1c0fbd30d05ffa12a669107132944c16",
+        "summary": "09ae3bed48e56b37aad9d7159e40f3ba0594a8baf8fa89cd2e1b38c0d6fdc405",
+        "max_bin_delta": 5.42481332086453e-05
+      }
+    },
+    "vision_agreement_1-4": {
+      "rows": [
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "agreement",
+          "pixel_ap": "0.679531719194562",
+          "pixel_auroc": "0.9786203483407685",
+          "aupro_030": "0.9482756182555856",
+          "pixel_f1_max": "0.6525456278893672"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "base",
+          "pixel_ap": "0.6878512139353664",
+          "pixel_auroc": "0.9788902443524443",
+          "aupro_030": "0.9488017094467552",
+          "pixel_f1_max": "0.6582593668902064"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "combined",
+          "pixel_ap": "0.6832390817878805",
+          "pixel_auroc": "0.9793974132768498",
+          "aupro_030": "0.9501756749567476",
+          "pixel_f1_max": "0.6554968956735"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "missing",
+          "pixel_ap": "0.6915947791584584",
+          "pixel_auroc": "0.9796725909558415",
+          "aupro_030": "0.9507108156409426",
+          "pixel_f1_max": "0.6612108875390518"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "1",
+          "method": "shifted",
+          "pixel_ap": "0.6876915612255835",
+          "pixel_auroc": "0.9788874437667099",
+          "aupro_030": "0.9489712751843915",
+          "pixel_f1_max": "0.6581397364709144"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "agreement",
+          "pixel_ap": "0.7104414333405025",
+          "pixel_auroc": "0.982087662146867",
+          "aupro_030": "0.9557337866766713",
+          "pixel_f1_max": "0.6747553984839652"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "base",
+          "pixel_ap": "0.716344836938848",
+          "pixel_auroc": "0.982248298656487",
+          "aupro_030": "0.9561023799665419",
+          "pixel_f1_max": "0.6809854760876698"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "combined",
+          "pixel_ap": "0.7136226771152825",
+          "pixel_auroc": "0.9827146994886277",
+          "aupro_030": "0.9569623392083436",
+          "pixel_f1_max": "0.6775202686267089"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "missing",
+          "pixel_ap": "0.719544271481412",
+          "pixel_auroc": "0.9828769817202962",
+          "aupro_030": "0.957334442562598",
+          "pixel_f1_max": "0.6837602585698198"
+        },
+        {
+          "dataset": "mvtec",
+          "k": "4",
+          "method": "shifted",
+          "pixel_ap": "0.7161927213137531",
+          "pixel_auroc": "0.9822416730780269",
+          "aupro_030": "0.9561428658253154",
+          "pixel_f1_max": "0.6808763572950257"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "agreement",
+          "pixel_ap": "0.59544296068718",
+          "pixel_auroc": "0.9884969805651215",
+          "aupro_030": "0.9680772752821407",
+          "pixel_f1_max": "0.5963294152570527"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "base",
+          "pixel_ap": "0.593003780443886",
+          "pixel_auroc": "0.988430868065923",
+          "aupro_030": "0.9680738067279395",
+          "pixel_f1_max": "0.5944224433229371"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "combined",
+          "pixel_ap": "0.5949732474025287",
+          "pixel_auroc": "0.988917653558985",
+          "aupro_030": "0.96810364886437",
+          "pixel_f1_max": "0.5957637538896191"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "missing",
+          "pixel_ap": "0.5925081117092273",
+          "pixel_auroc": "0.9888519581393141",
+          "aupro_030": "0.968100146335033",
+          "pixel_f1_max": "0.593853980451629"
+        },
+        {
+          "dataset": "visa",
+          "k": "1",
+          "method": "shifted",
+          "pixel_ap": "0.5929620063330446",
+          "pixel_auroc": "0.9884167360536043",
+          "aupro_030": "0.9680655874715853",
+          "pixel_f1_max": "0.5944046849895073"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "agreement",
+          "pixel_ap": "0.6259830362150689",
+          "pixel_auroc": "0.9906064212110843",
+          "aupro_030": "0.9736219854182782",
+          "pixel_f1_max": "0.620338202625023"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "base",
+          "pixel_ap": "0.6251293424947045",
+          "pixel_auroc": "0.9905906617145736",
+          "aupro_030": "0.9736211677438917",
+          "pixel_f1_max": "0.6197335087628462"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "combined",
+          "pixel_ap": "0.6260783800180639",
+          "pixel_auroc": "0.9910227791129222",
+          "aupro_030": "0.9737227769447719",
+          "pixel_f1_max": "0.6200940209854116"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "missing",
+          "pixel_ap": "0.6252243899278139",
+          "pixel_auroc": "0.9910073528845063",
+          "aupro_030": "0.9737220067190654",
+          "pixel_f1_max": "0.6194891527950902"
+        },
+        {
+          "dataset": "visa",
+          "k": "4",
+          "method": "shifted",
+          "pixel_ap": "0.6251123356382197",
+          "pixel_auroc": "0.9905860942445512",
+          "aupro_030": "0.9736152675373758",
+          "pixel_f1_max": "0.6197042731944977"
+        }
+      ],
+      "receipt": {
+        "cells": 162,
+        "advance": false,
+        "source": "d426744476bdd868098f6697888069f48602464df2deab368532a6ac74b1621f",
+        "seal": "d6b1967edf80e0bc176abef818917f2982c16514baa4aeaa9c234c46fe54f68e",
+        "summary": "c18f73e80add395c182731c50a9dfd3b962c33e6cca143e0bfa47730ad462da8",
+        "max_bin_delta": 5.872187181182875e-05
+      }
+    }
+  },
+  "archived_typed_diagnostics": [
+    {
+      "category": "cable",
+      "commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+      "path": "research/outputs/month_20261120/hicrop_global_local_20261120/diagnostics/localization_public_k1s42/cable.json",
+      "sha256": "f3eef18c2bd8c6cf034c3e2df2cc82cd7e42fc9205a77300cfa41a7924c9ea32",
+      "class_fpr": 0.05000000512959108,
+      "k": 1,
+      "seed": 42,
+      "groups": [
+        {
+          "defect_type": "good",
+          "images": 58,
+          "regions": 0,
+          "mean_region_recall": null,
+          "peak_hit_fraction": null
+        },
+        {
+          "defect_type": "bent_wire",
+          "images": 13,
+          "regions": 17,
+          "mean_region_recall": 0.9998118148885787,
+          "peak_hit_fraction": 0.9230769230769231
+        },
+        {
+          "defect_type": "cable_swap",
+          "images": 12,
+          "regions": 12,
+          "mean_region_recall": 0.06669602823829769,
+          "peak_hit_fraction": 0.16666666666666666
+        },
+        {
+          "defect_type": "combined",
+          "images": 11,
+          "regions": 40,
+          "mean_region_recall": 0.8709794950082348,
+          "peak_hit_fraction": 1.0
+        },
+        {
+          "defect_type": "cut_inner_insulation",
+          "images": 14,
+          "regions": 20,
+          "mean_region_recall": 0.9752679756292286,
+          "peak_hit_fraction": 1.0
+        },
+        {
+          "defect_type": "cut_outer_insulation",
+          "images": 10,
+          "regions": 17,
+          "mean_region_recall": 0.7524541347673314,
+          "peak_hit_fraction": 0.6
+        },
+        {
+          "defect_type": "missing_cable",
+          "images": 12,
+          "regions": 12,
+          "mean_region_recall": 0.9921609341472316,
+          "peak_hit_fraction": 0.8333333333333334
+        },
+        {
+          "defect_type": "missing_wire",
+          "images": 10,
+          "regions": 12,
+          "mean_region_recall": 0.9990387330927836,
+          "peak_hit_fraction": 0.8
+        },
+        {
+          "defect_type": "poke_insulation",
+          "images": 10,
+          "regions": 19,
+          "mean_region_recall": 0.9067621996542342,
+          "peak_hit_fraction": 0.8
+        }
+      ]
+    },
+    {
+      "category": "transistor",
+      "commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+      "path": "research/outputs/month_20261120/hicrop_global_local_20261120/diagnostics/localization_public_k1s42/transistor.json",
+      "sha256": "1860fd32cd1b053be95f5645517edcbcc539fb699a8c4c11682f37ee4cf756f1",
+      "class_fpr": 0.05000001831646274,
+      "k": 1,
+      "seed": 42,
+      "groups": [
+        {
+          "defect_type": "good",
+          "images": 60,
+          "regions": 0,
+          "mean_region_recall": null,
+          "peak_hit_fraction": null
+        },
+        {
+          "defect_type": "bent_lead",
+          "images": 10,
+          "regions": 11,
+          "mean_region_recall": 0.8051280931005461,
+          "peak_hit_fraction": 0.9
+        },
+        {
+          "defect_type": "cut_lead",
+          "images": 10,
+          "regions": 11,
+          "mean_region_recall": 0.1714269592915947,
+          "peak_hit_fraction": 0.8
+        },
+        {
+          "defect_type": "damaged_case",
+          "images": 10,
+          "regions": 12,
+          "mean_region_recall": 0.9676716467612821,
+          "peak_hit_fraction": 1.0
+        },
+        {
+          "defect_type": "misplaced",
+          "images": 10,
+          "regions": 10,
+          "mean_region_recall": 0.6471032325104052,
+          "peak_hit_fraction": 1.0
+        }
+      ]
+    }
+  ],
+  "source_status": "Partial working snapshot; original experiment remains active. Missing linked artifacts are not independently verified.",
   "scope": "Existing score summaries only; no new inference or test-label evaluation."
 }

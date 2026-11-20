@@ -1,7 +1,7 @@
-% Current-result supplement. Evidence frozen at c9999789b675ce5d0dba56c97a1d65b0d3fc19c4.
+% Current supplement: designated branch 8b422d31; previous archive c9999789 retained for older evidence.
 % This file is intended for the existing one-column appendix, before the historical supplements.
 \section{Current evidence: resolution, scoring, and calibration}\label{app:current}
-This supplement incorporates the complete reference-budget comparison and the later global--local experiments archived on 20 November 2026. It distinguishes two systems. The \emph{controlled HiCrop} experiment fixes DINOv2-S/14 descriptors and changes input geometry and anomaly scoring. The \emph{composite visual candidate} uses a DINOv3 local branch, a native SubspaceAD global branch, and RGB-guided localization. Their results answer different questions and do not share a compute budget. All reported datasets have development exposure.
+This supplement is updated from \texttt{research/hifusion-next-diagnosis} at commit \texttt{8b422d31}. Its \path{hicrop_current/global_local_snapshot} is explicitly a partial working snapshot of an active experiment, not a final experimental release. The earlier archive at \texttt{c9999789} remains the source for older material absent from this snapshot. It distinguishes two systems. The \emph{controlled HiCrop} experiment fixes DINOv2-S/14 descriptors and changes input geometry and anomaly scoring. The \emph{composite visual candidate} uses a DINOv3 local branch, a native SubspaceAD global branch, and RGB-guided localization. Their results answer different questions and do not share a compute budget. All reported datasets have development exposure.
 
 \subsection{Scorer--geometry interaction at every shot}\label{app:current:interaction}\label{app:current-effects}
 The controlled experiment covers all 2,162 VisA images and 1,725 MVTec AD images, with $K\in\{1,2,4,8\}$ and three paired, nested reference draws (seeds 0, 1, and 2). For each geometry, both scores receive the same unit-normalized, final-layer DINOv2-S/14 descriptors and eight rotations of each normal reference. Nearest-neighbor (NN) distance is one minus maximum cosine similarity. PCA uses a centered normal subspace explaining 99\% of the reference-bank variance. Both retain the frozen query support and HiCrop readout. This controlled residual is distinct from native SubspaceAD~\cite{subspacead}, whose backbone, layers, and augmentation differ.
@@ -163,18 +163,20 @@ $K$ & Method & Image AUROC & Image AP & Pixel AUROC & AUPRO\\\midrule
 For this evaluation, the native 448-pixel visual maps are bilinearly resized to 672 and exported as float16. Ground-truth masks use the author's nearest-neighbor, no-center-crop geometry. The original evaluator computes exact AUROC/AP and SubspaceAD's 300-threshold AUPRO at a 0.30 FPR limit. This removes an evaluator mismatch but does not match backbone capacity, inference budget, augmentation randomness, or native encoder resolution.
 
 \begin{table}[!ht]
-\centering\small
-\caption{MVTec public-reference image metrics (\%). The image-only choice was transferred unchanged after VisA development. Published-log maxima are per metric.}
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{MVTec public-reference results (\%) under the reported 672-pixel author evaluator. Image metrics were already available in the previous archive. The new pixel columns are transcribed from the branch report; its linked native-metric CSV and verification receipt are not included in either fixed snapshot.}
 \label{tab:current:verdictmvtec}
 \begin{tabular}{@{}llrrrr@{}}\toprule
- & & \multicolumn{2}{c}{Composite + image judgment} & \multicolumn{2}{c}{Best author log}\\
-Dataset & $K$ & Image AUROC & Image AP & Image AUROC & Image AP\\\midrule
-MVTec AD & 1 & 98.09 & 99.25 & 98.12 & 99.27\\
- & 2 & 98.70 & 99.47 & 98.63 & 99.49\\
- & 4 & 98.90 & 99.57 & 98.94 & 99.61\\\bottomrule
+$K$ & Method & Image AUROC & Image AP & Pixel AUROC & AUPRO\\\midrule
+1 & Composite + image judgment & 98.09 & 99.25 & 97.90 & 94.92\\
+ & Best author log, per metric & 98.12 & 99.27 & 97.95 & 95.16\\\midrule
+2 & Composite + image judgment & 98.70 & 99.47 & 98.09 & 95.36\\
+ & Best author log, per metric & 98.63 & 99.49 & 98.04 & 95.41\\\midrule
+4 & Composite + image judgment & 98.90 & 99.57 & 98.26 & 95.72\\
+ & Best author log, per metric & 98.94 & 99.61 & 98.15 & 95.71\\\bottomrule
 \end{tabular}
 \end{table}
-The MVTec experiment covers 135 public-reference cells. Its images also have prior development exposure. The differences of $-0.03,+0.07,-0.04$ points in image AUROC do not support universal superiority. Full window weighting reduces the candidate's MVTec Pixel AP by 1.41/1.91/2.05 points at 1/2/4-shot relative to keeping its visual map, despite improving pixel AUROC and AUPRO. A four-image raw-RGB decision check and two-image complete-entry check confirm limited executable paths; they do not constitute a full independent re-run of the released multimodal predictions. No public 8-shot reference set was supplied.
+Across 135 public-reference cells, the image AUROC differences of $-0.03,+0.07,-0.04$ points do not support universal superiority. These test images have prior development exposure. Full window weighting reduces the candidate's MVTec pixel AP by 1.41/1.91/2.05 points at 1/2/4-shot relative to retaining its visual map, despite improving pixel AUROC and AUPRO. Four raw-RGB decision checks and two complete-entry checks test limited executable paths, not a complete independent re-run of the released multimodal predictions. No public eight-shot references were supplied.
 
 \clearpage
 \subsection{Flownomaly reference alignment and unsuccessful extensions}\label{app:current:flow}
@@ -230,10 +232,7 @@ Conditional photometric residual & At VisA 1/4-shot, Pixel AP falls from 59.30/6
 \end{table}
 
 \paragraph{Fixed source snapshot.}
-All numerical tables in this supplement are read from repository commit
-\texttt{c9999789b675ce5d0dba56c97a1d65b0d3fc19c4}.
-Paths below are relative to \path{research/outputs/month_20261120/}.
-The later all-shot and composite experiments extend the archived earlier manuscript.
+The designated current snapshot is \texttt{8b422d314f6a783bcb57cd21173a7f2ff1fb044e}, under \path{research/outputs/hicrop_current/}. The full-budget effects and core candidate tables match the previous archive byte for byte; their source hashes are recorded with the manuscript. For older public-reference, Flownomaly, calibration and timing artifacts not copied into the partial snapshot, we retain the earlier archive \texttt{c9999789b675ce5d0dba56c97a1d65b0d3fc19c4}. Paths in Table~\ref{tab:current:sources} are relative to that archive's \path{research/outputs/month_20261120/}. New working-snapshot observations and verified extension tables are separated below.
 
 \begin{table}[!ht]
 \centering\small
@@ -250,3 +249,57 @@ Flownomaly alignment & Same directory: \path{flow/visa/alignment.json}, \path{fl
 Non-adopted extensions & Same directory: \path{RESULTS.md} and \path{metrics/registration_visa_1-4/}, \path{metrics/missing_part_1-4/}, \path{metrics/direction_visa_1-4/}, \path{metrics/repeat_visa_1-4/}, \path{metrics/photometric_visa_1-4/}.\\\bottomrule
 \end{tabular}
 \end{table}
+
+\clearpage
+\subsection{Designated-branch update: typed defects and stopped extensions}\label{app:current:update}
+The branch README explicitly states that the original experiment remains active and that large prediction caches, public-baseline outputs, and weights were not copied. Its snapshot manifest verifies file identity, not scientific success. An independent comparison finds 248 unchanged files, two modified files and 21 added files relative to the earlier global--local archive; 235 older files were not copied. The 270 manifest-listed files match their SHA-256 values. The core \texttt{normal\_fallback} summary, model protocol and prediction entry remain unchanged, so the eight-row main table is retained rather than replaced by a post-hoc winning extension.
+
+\paragraph{Reported component coverage by defect type.}
+Table~\ref{tab:current:types} transcribes the new branch report for MVTec public one-shot seed 42. Within each product category, the pixel threshold uses a 5\% false-positive rate on normal-background pixels. Coverage is averaged equally over ground-truth connected components; hotspot hit rate counts abnormal images whose map maximum lies in a defect. These are different denominators. They are not image-alarm recall, and the threshold is a test-label diagnostic rather than a normal-calibrated deployment rule. The branch omits the linked diagnostic panels, but the numerical summaries can be checked against the earlier archive's \path{diagnostics/localization_public_k1s42/cable.json} and \path{transistor.json}. We verify these saved records; we do not recompute raw-pixel coverage or present this single-draw diagnostic as independent confirmation.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Saved typed-defect diagnostic (\%), one public reference draw. Values checked against the archived diagnostic JSON; no new model or raw-pixel evaluation.}\label{tab:current:types}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Category & Defect type & Images & Components & Mean coverage & Hotspot hit\\\midrule
+cable & bent\_wire &13&17&99.98&92.31\\
+ & cable\_swap &12&12&6.67&16.67\\
+ & combined &11&40&87.10&100.00\\
+ & cut\_inner\_insulation &14&20&97.53&100.00\\
+ & cut\_outer\_insulation &10&17&75.25&60.00\\
+ & missing\_cable &12&12&99.22&83.33\\
+ & missing\_wire &10&12&99.90&80.00\\
+ & poke\_insulation &10&19&90.68&80.00\\\midrule
+transistor & bent\_lead &10&11&80.51&90.00\\
+ & cut\_lead &10&11&17.14&80.00\\
+ & damaged\_case &10&12&96.77&100.00\\
+ & misplaced &10&10&64.71&100.00\\\bottomrule
+\end{tabular}\end{table}
+A high hotspot hit rate can coexist with poor defect coverage: the cut-lead row reaches 80\% hotspot hits but only 17.14\% average component coverage. Cable-swap failures also differ sharply from bent-wire failures within the same category. These observations motivate the following controls, without establishing a new causal explanation from a single reference draw.
+
+\paragraph{Additional baseline replay: availability boundary.}
+The updated report describes replaying AnomalyDINO's official \texttt{dists2map} over 4,427 stored files and 324 category--shot--seed configurations, using the common 448-pixel evaluator. Its reported original baseline values are unchanged, including MVTec four-shot pixel AUROC/AP/AUPRO of 81.21/48.04/71.88\%. These are the project's saved configuration, not the authors' headline benchmark. The linked \path{anomalydino/metrics/verified.json} and row-level tables are absent from both fixed sources. We therefore do not count this reported replay as independently verified here. The reported maximum two-histogram difference is 0.125 percentage points.
+
+\clearpage
+\paragraph{Symmetric appearance matching.}
+This extension computes bidirectional query/reference neighborhood distances in two-scale CIELAB appearance after a bounded translation check. It uses only the original $K$ normal references and the current query, with a half-image-shifted evidence map as control. The scalar image score is unchanged. The included \path{appearance_layout.md} fixes the method and requires improvement across both datasets and one/four shots before extension. Table~\ref{tab:current:extensions} reports the actual failure to transfer.
+
+\paragraph{Visual-agreement weighting.}
+After observing the appearance and missing-part experiments, the next protocol weights the appearance increment using its spatial agreement with the existing visual map. With correlation $r$ for aligned evidence and $r_0$ for its shifted control, the weight is $g=\max(0,r-\max(0,r_0))^2$. The combined localization head adds the missing-part increment and this gated appearance increment; the image score remains fixed. The protocol compares the base, missing-part only, appearance only, combined, and shifted-control variants. This is a subsequent development experiment, not an independent confirmation.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{6pt}
+\caption{New included extension tables: pixel AP in percent. Each study has 162 category--shot--seed configurations. Each row uses that study's own baseline and histogram precision; baseline rounding can differ from the main table. Changes use unrounded values. Both recorded expansion gates are false.}\label{tab:current:extensions}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Study & Dataset & $K$ & Base & Candidate & Change (points)\\\midrule
+Symmetric appearance & VisA &1&59.30&60.77&$+1.47$\\
+ & VisA &4&62.51&63.26&$+0.75$\\
+ & MVTec AD &1&68.79&67.56&$-1.23$\\
+ & MVTec AD &4&71.64&70.63&$-1.01$\\\midrule
+Agreement, combined & VisA &1&59.30&59.50&$+0.20$\\
+ & VisA &4&62.51&62.61&$+0.09$\\
+ & MVTec AD &1&68.79&68.32&$-0.46$\\
+ & MVTec AD &4&71.63&71.36&$-0.27$\\\bottomrule
+\end{tabular}\end{table}
+The positive VisA means do not satisfy either protocol's joint extension conditions. MVTec pixel AP decreases in all four candidate comparisons, and its F1 also declines. Both included \texttt{verified.json} files record \texttt{advance=false}; neither method replaces the retained candidate or its public-reference model. The supplied class/seed and macro tables permit aggregate checks, but do not supply a new independent test collection.
+
+\paragraph{Exact inputs and unfinished work.}
+The new CSV and receipts are under \path{research/outputs/hicrop_current/global_local_snapshot/metrics/appearance_1-4/} and \path{metrics/vision_agreement_1-4/} at \texttt{8b422d31}, with \path{appearance_layout.md} and \path{vision_agreement.md}. The snapshot also contains protocols and code for released FoundAD checkpoints and normalized multimodal window contrasts, but no corresponding completed metric tables or receipts. Likewise, conditional report-generator support for a backbone transfer does not prove that it ran. Those items are not promoted to results in this manuscript. Author checkpoints with unconfirmed normal-reference identities must remain separate from the existing matched-reference comparisons.

@@ -1,5 +1,5 @@
 {
-  "source_commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+  "source_commit": "8b422d314f6a783bcb57cd21173a7f2ff1fb044e",
   "writing_base_commit": "3c1c40f6f8aba6db098a912f0b96e906e666b690",
   "date": "2026-11-20",
   "original_manuscript": "research/outputs/month_20261120/hifusion_paper_current/manuscript/HiFusion.tex",
@@ -81,7 +81,37 @@
       "sha256": "2ce91655d86bb00f900b720dd9837edf81ad1b6e59a1528ff8d7aa7202ab3468"
     }
   ],
-  "current_evidence": {
+  "independent_numeric_checks": {
+    "allshots_rows": 1296,
+    "allshots_unique_cells": 1296,
+    "allshots_macro_checks": 128,
+    "allshots_max_mean_error_pp": 2.842170943040401e-14,
+    "fallback_row_count": 648,
+    "fallback_summary_checks": 176,
+    "fallback_max_mean_error": 2.220446049250313e-16,
+    "fallback_cells": 324,
+    "fallback_full_routes": 60,
+    "fallback_summary_sha_matches_receipt": true
+  },
+  "new_work": "English manuscript revision, score-summary audit, scientific plot and PDF typesetting; no training, inference, or new raw-image evaluation.",
+  "format": {
+    "template": "https://github.com/cvpr-org/author-kit",
+    "guidelines": "https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines",
+    "options": "10pt, twocolumn, letterpaper; cvpr pagenumbers; named research draft, not a conference submission",
+    "style_sha256": "2602473285d1a7df2a445ac89b76e1afa0acab78e056f0369d19770245190153",
+    "font_encoding": "T1; embedded Nimbus Roman (Times-compatible), standard CVPR text dimensions unchanged"
+  },
+  "bibliography_scope": "Inherited primary-source bibliography; metadata checked against official sources for DINOv3, SubspaceAD, Guided Image Filtering, FoundAD, GATE-AD and Divide and Conquer. No claim of a fresh full-text review of every inherited source.",
+  "independent_manuscript_review": {
+    "reviewer": "B / audit_delivery_progress",
+    "status": "PASS for latest abstract and main Sections 5–6",
+    "scope": "Verified eight-row candidate table, scorer interaction vs direct effects, K4 calibration and matched ROC values, image-prior losses, and formulas against archived evidence. Three protocol wording clarifications incorporated. Not a fresh model run or human approval."
+  },
+  "archived_source_commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+  "original_manuscript_commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+  "source_branch": "research/hifusion-next-diagnosis",
+  "source_status": "Partial working snapshot; upstream experiments remain active. Per-result evidence availability is explicit.",
+  "archived_evidence": {
     "research/outputs/month_20261120/README.md": {
       "sha256": "e4b813fdcdef9e1c635e16da2bb3c73e0e5fafd891026ecbbf8af4d75c7084b0",
       "bytes": 3716
@@ -175,30 +205,165 @@
       "bytes": 1098
     }
   },
-  "independent_numeric_checks": {
-    "allshots_rows": 1296,
-    "allshots_unique_cells": 1296,
-    "allshots_macro_checks": 128,
-    "allshots_max_mean_error_pp": 2.842170943040401e-14,
-    "fallback_row_count": 648,
-    "fallback_summary_checks": 176,
-    "fallback_max_mean_error": 2.220446049250313e-16,
-    "fallback_cells": 324,
-    "fallback_full_routes": 60,
-    "fallback_summary_sha_matches_receipt": true
+  "current_evidence": {
+    "hicrop_budget_allshots_20261120/paired_effects.csv": {
+      "sha256": "ad4787818be2ea717d7f3f1876b7845f4b9eee8c4d12997ec087df5d94d4b35e",
+      "bytes": 11221
+    },
+    "global_local_snapshot/metrics/fallback/summary.csv": {
+      "sha256": "6ec5400ea4d90c30ec8575db4efee642e1f06503ef18f417228b7f03243572ea",
+      "bytes": 3820
+    },
+    "global_local_snapshot/metrics/appearance_1-4/summary.csv": {
+      "sha256": "09ae3bed48e56b37aad9d7159e40f3ba0594a8baf8fa89cd2e1b38c0d6fdc405",
+      "bytes": 1292
+    },
+    "global_local_snapshot/metrics/appearance_1-4/verified.json": {
+      "sha256": "bfb4f2281dadc4ad1b0a4eac4365097932988a6f4e6cf4140da90787514c67d7",
+      "bytes": 239
+    },
+    "global_local_snapshot/metrics/vision_agreement_1-4/summary.csv": {
+      "sha256": "c18f73e80add395c182731c50a9dfd3b962c33e6cca143e0bfa47730ad462da8",
+      "bytes": 1893
+    },
+    "global_local_snapshot/metrics/vision_agreement_1-4/verified.json": {
+      "sha256": "3509638cc8d56464b993100f53a9880be9d6bfb0bdf59204ad83fba75cd175d0",
+      "bytes": 320
+    },
+    "README.md": {
+      "sha256": "1bf2dcec76b4d5688ca122713451546fb102047fa46e5a5aafc75e0e777902e0",
+      "bytes": 988
+    },
+    "global_local_snapshot/RESULTS.md": {
+      "sha256": "2df0773f21f58c62003da81eac29cf835a4329fd4884f1c9056a59580dce2ce8",
+      "bytes": 39885
+    },
+    "global_local_snapshot/SNAPSHOT_MANIFEST.json": {
+      "sha256": "58b97628cbd202af39c4e6aa07c5df35dd522e4524400eb2d26df334b6531c87",
+      "bytes": 28505
+    }
   },
-  "new_work": "English manuscript revision, score-summary audit, scientific plot and PDF typesetting; no training, inference, or new raw-image evaluation.",
-  "format": {
-    "template": "https://github.com/cvpr-org/author-kit",
-    "guidelines": "https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines",
-    "options": "10pt, twocolumn, letterpaper; cvpr pagenumbers; named research draft, not a conference submission",
-    "style_sha256": "2602473285d1a7df2a445ac89b76e1afa0acab78e056f0369d19770245190153",
-    "font_encoding": "T1; embedded Nimbus Roman (Times-compatible), standard CVPR text dimensions unchanged"
-  },
-  "bibliography_scope": "Inherited primary-source bibliography; metadata checked against official sources for DINOv3, SubspaceAD, Guided Image Filtering, FoundAD, GATE-AD and Divide and Conquer. No claim of a fresh full-text review of every inherited source.",
-  "independent_manuscript_review": {
-    "reviewer": "B / audit_delivery_progress",
-    "status": "PASS for latest abstract and main Sections 5–6",
-    "scope": "Verified eight-row candidate table, scorer interaction vs direct effects, K4 calibration and matched ROC values, image-prior losses, and formulas against archived evidence. Three protocol wording clarifications incorporated. Not a fresh model run or human approval."
-  }
+  "archived_typed_diagnostics": [
+    {
+      "category": "cable",
+      "commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+      "path": "research/outputs/month_20261120/hicrop_global_local_20261120/diagnostics/localization_public_k1s42/cable.json",
+      "sha256": "f3eef18c2bd8c6cf034c3e2df2cc82cd7e42fc9205a77300cfa41a7924c9ea32",
+      "class_fpr": 0.05000000512959108,
+      "k": 1,
+      "seed": 42,
+      "groups": [
+        {
+          "defect_type": "good",
+          "images": 58,
+          "regions": 0,
+          "mean_region_recall": null,
+          "peak_hit_fraction": null
+        },
+        {
+          "defect_type": "bent_wire",
+          "images": 13,
+          "regions": 17,
+          "mean_region_recall": 0.9998118148885787,
+          "peak_hit_fraction": 0.9230769230769231
+        },
+        {
+          "defect_type": "cable_swap",
+          "images": 12,
+          "regions": 12,
+          "mean_region_recall": 0.06669602823829769,
+          "peak_hit_fraction": 0.16666666666666666
+        },
+        {
+          "defect_type": "combined",
+          "images": 11,
+          "regions": 40,
+          "mean_region_recall": 0.8709794950082348,
+          "peak_hit_fraction": 1.0
+        },
+        {
+          "defect_type": "cut_inner_insulation",
+          "images": 14,
+          "regions": 20,
+          "mean_region_recall": 0.9752679756292286,
+          "peak_hit_fraction": 1.0
+        },
+        {
+          "defect_type": "cut_outer_insulation",
+          "images": 10,
+          "regions": 17,
+          "mean_region_recall": 0.7524541347673314,
+          "peak_hit_fraction": 0.6
+        },
+        {
+          "defect_type": "missing_cable",
+          "images": 12,
+          "regions": 12,
+          "mean_region_recall": 0.9921609341472316,
+          "peak_hit_fraction": 0.8333333333333334
+        },
+        {
+          "defect_type": "missing_wire",
+          "images": 10,
+          "regions": 12,
+          "mean_region_recall": 0.9990387330927836,
+          "peak_hit_fraction": 0.8
+        },
+        {
+          "defect_type": "poke_insulation",
+          "images": 10,
+          "regions": 19,
+          "mean_region_recall": 0.9067621996542342,
+          "peak_hit_fraction": 0.8
+        }
+      ]
+    },
+    {
+      "category": "transistor",
+      "commit": "c9999789b675ce5d0dba56c97a1d65b0d3fc19c4",
+      "path": "research/outputs/month_20261120/hicrop_global_local_20261120/diagnostics/localization_public_k1s42/transistor.json",
+      "sha256": "1860fd32cd1b053be95f5645517edcbcc539fb699a8c4c11682f37ee4cf756f1",
+      "class_fpr": 0.05000001831646274,
+      "k": 1,
+      "seed": 42,
+      "groups": [
+        {
+          "defect_type": "good",
+          "images": 60,
+          "regions": 0,
+          "mean_region_recall": null,
+          "peak_hit_fraction": null
+        },
+        {
+          "defect_type": "bent_lead",
+          "images": 10,
+          "regions": 11,
+          "mean_region_recall": 0.8051280931005461,
+          "peak_hit_fraction": 0.9
+        },
+        {
+          "defect_type": "cut_lead",
+          "images": 10,
+          "regions": 11,
+          "mean_region_recall": 0.1714269592915947,
+          "peak_hit_fraction": 0.8
+        },
+        {
+          "defect_type": "damaged_case",
+          "images": 10,
+          "regions": 12,
+          "mean_region_recall": 0.9676716467612821,
+          "peak_hit_fraction": 1.0
+        },
+        {
+          "defect_type": "misplaced",
+          "images": 10,
+          "regions": 10,
+          "mean_region_recall": 0.6471032325104052,
+          "peak_hit_fraction": 1.0
+        }
+      ]
+    }
+  ],
+  "report_readme_protection": "Restored original README bytes matching the immutable 55-file report version manifest; paper navigation is in TASKPLAN only."
 }
