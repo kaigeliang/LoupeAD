@@ -1,0 +1,184 @@
+\clearpage
+\section{Reference-view matches and defect coverage}\label{app:unionarea}
+\paragraph{Candidate sources.} The VisA mixed-bank experiment stores $8{,}192K$ whole-image and $8{,}192K$ downsampled-window descriptors per category in either condition. The restricted condition searches the corresponding view. For unrestricted search we take the smaller of the two cosine distances for each query token before interpolation, stitching, smoothing and equal-weight fusion. Both conditions use the same normal references and masks. The restricted condition reproduces the original matched cell in all 144 category--draw--budget combinations. Scores are category means averaged over three reference draws. Brackets give paired 95\% percentile intervals from 10,000 category resamples.
+\begin{table}[!ht]\centering\small\caption{VisA performance with restricted and mixed candidate sources (\%).}\begin{tabular}{@{}rlrrr@{}}\toprule
+Shots & Metric & Restricted & Mixed & Mixed minus restricted (points)\\\midrule
+1 & Pixel AP & 43.41 & 43.52 & $+0.11\;[-0.28, +0.48]$\\
+1 & Image AUROC & 91.11 & 91.03 & $-0.08\;[-0.56, +0.30]$\\
+2 & Pixel AP & 45.19 & 45.36 & $+0.17\;[-0.16, +0.47]$\\
+2 & Image AUROC & 91.87 & 91.93 & $+0.06\;[-0.17, +0.31]$\\
+4 & Pixel AP & 47.03 & 47.09 & $+0.06\;[-0.18, +0.30]$\\
+4 & Image AUROC & 93.61 & 93.63 & $+0.02\;[-0.09, +0.13]$\\
+8 & Pixel AP & 48.22 & 48.26 & $+0.04\;[-0.22, +0.25]$\\
+8 & Image AUROC & 94.65 & 94.69 & $+0.04\;[-0.06, +0.16]$\\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Counting neighbors.} Shares pool tokens across test images and reference draws. Whole-image counts include foreground tokens. Window counts include all tokens before stitching. A strict win assigns the token to the source with the smaller distance. Exact ties are reported as counts to keep rare events visible. Near ties include exact ties and use an absolute distance tolerance of $2\times10^{-5}$.
+\begin{table}[!ht]\centering\small\caption{Nearest-neighbor sources in the VisA mixed bank.}\begin{tabular}{@{}rlrrrrrr@{}}\toprule
+Shots & Query & Tokens & Whole (\%) & Window (\%) & Exact ties & Near ties (\%)\\\midrule
+1 & Whole & 2,632,407 & 96.08 & 3.92 & 0 & 0.01\\
+1 & Window & 26,566,656 & 14.31 & 85.69 & 10 & 0.03\\
+2 & Whole & 2,632,407 & 97.12 & 2.88 & 0 & 0.01\\
+2 & Window & 26,566,656 & 10.98 & 89.02 & 11 & 0.03\\
+4 & Whole & 2,632,407 & 98.07 & 1.93 & 0 & 0.01\\
+4 & Window & 26,566,656 & 8.92 & 91.08 & 16 & 0.03\\
+8 & Whole & 2,632,407 & 98.51 & 1.49 & 0 & 0.01\\
+8 & Window & 26,566,656 & 7.13 & 92.87 & 9 & 0.02\\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Measuring coverage.} We identify 8-connected defect regions on the $448\times448$ ground-truth grid. Area bins in pixels are tiny (1--200), small (201--1,003), medium (1,004--4,014) and large (4,015 or more). At each pixel FPR, coverage is the fraction of a region's pixels above threshold. All pixels outside marked regions contribute to the FPR, including those on defective images. We evaluate each method, category and draw at the same empirical FPR, interpolate within the boundary histogram bin, average over draws and give every component equal weight. Doubling the histogram resolution from 65,536 to 131,072 bins changed coverage by at most 0.25 points. Each image counts once within an area bin and can contribute to several bins. The paired bootstrap resamples categories and retains component weights within each resample. Intervals are conditional on these evaluation images and reference draws.
+\clearpage\subsection{Region coverage at 1\% pixel FPR}
+\begin{table}[!ht]\centering\small\caption{Mean component coverage (\%) at 1\% pixel FPR.}\begin{tabular}{@{}lrlrrrrrr@{}}\toprule
+Dataset & $K$ & Area & Regions & Images & Whole-448 & HiCrop & HiFusion & Whole-840\\\midrule
+VisA & 1 & Tiny & 3480 & 715 & 62.47 & 72.11 & 70.85 & ---\\
+ &  & Small & 697 & 591 & 70.75 & 77.53 & 77.92 & ---\\
+ &  & Medium & 177 & 168 & 78.37 & 81.79 & 83.11 & ---\\
+ &  & Large & 79 & 75 & 57.73 & 62.40 & 62.70 & ---\\
+VisA & 2 & Tiny & 3480 & 715 & 63.70 & 73.38 & 72.12 & ---\\
+ &  & Small & 697 & 591 & 73.73 & 79.66 & 79.99 & ---\\
+ &  & Medium & 177 & 168 & 80.25 & 83.49 & 84.65 & ---\\
+ &  & Large & 79 & 75 & 61.05 & 66.69 & 66.28 & ---\\
+VisA & 4 & Tiny & 3480 & 715 & 65.79 & 75.65 & 74.22 & 74.24\\
+ &  & Small & 697 & 591 & 76.60 & 82.01 & 82.35 & 82.57\\
+ &  & Medium & 177 & 168 & 82.71 & 85.58 & 86.78 & 85.32\\
+ &  & Large & 79 & 75 & 63.49 & 68.67 & 68.54 & 70.08\\
+VisA & 8 & Tiny & 3480 & 715 & 67.25 & 77.08 & 75.78 & ---\\
+ &  & Small & 697 & 591 & 78.45 & 83.93 & 84.18 & ---\\
+ &  & Medium & 177 & 168 & 84.39 & 86.74 & 87.98 & ---\\
+ &  & Large & 79 & 75 & 66.30 & 70.93 & 71.19 & ---\\
+MVTec AD & 4 & Tiny & 261 & 110 & 65.33 & 70.35 & 71.67 & ---\\
+ &  & Small & 549 & 411 & 57.83 & 63.92 & 63.67 & ---\\
+ &  & Medium & 565 & 473 & 53.59 & 57.66 & 57.62 & ---\\
+ &  & Large & 510 & 486 & 50.94 & 55.50 & 55.20 & ---\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!ht]\centering\small\caption{Paired coverage differences (points) at 1\% pixel FPR, with 95\% intervals.}\begin{tabular}{@{}lrlrrr@{}}\toprule
+Dataset & $K$ & Area & HiCrop $-$ Whole-448 & HiFusion $-$ Whole-448 & HiFusion $-$ HiCrop\\\midrule
+VisA & 1 & Tiny & $+9.65\;[+6.69, +12.60]$ & $+8.38\;[+5.75, +11.28]$ & $-1.27\;[-2.55, -0.12]$\\
+ &  & Small & $+6.78\;[+3.77, +9.63]$ & $+7.16\;[+5.02, +9.13]$ & $+0.38\;[-1.00, +1.86]$\\
+ &  & Medium & $+3.42\;[+0.24, +6.66]$ & $+4.74\;[+2.04, +8.21]$ & $+1.32\;[-0.15, +3.19]$\\
+ &  & Large & $+4.67\;[+0.20, +7.60]$ & $+4.97\;[+1.88, +6.99]$ & $+0.30\;[-1.60, +2.89]$\\
+VisA & 2 & Tiny & $+9.67\;[+6.15, +13.82]$ & $+8.42\;[+5.64, +11.92]$ & $-1.25\;[-2.76, +0.03]$\\
+ &  & Small & $+5.93\;[+3.07, +8.71]$ & $+6.26\;[+4.19, +8.05]$ & $+0.34\;[-1.01, +1.76]$\\
+ &  & Medium & $+3.24\;[+0.02, +6.33]$ & $+4.40\;[+1.82, +7.74]$ & $+1.17\;[-0.16, +3.08]$\\
+ &  & Large & $+5.64\;[+0.30, +9.04]$ & $+5.22\;[+1.81, +7.47]$ & $-0.42\;[-2.13, +1.83]$\\
+VisA & 4 & Tiny & $+9.86\;[+6.75, +13.38]$ & $+8.43\;[+5.79, +11.76]$ & $-1.43\;[-2.99, -0.23]$\\
+ &  & Small & $+5.41\;[+2.81, +7.87]$ & $+5.75\;[+3.88, +7.47]$ & $+0.34\;[-0.71, +1.52]$\\
+ &  & Medium & $+2.88\;[+0.41, +5.27]$ & $+4.07\;[+1.89, +6.92]$ & $+1.19\;[-0.11, +2.71]$\\
+ &  & Large & $+5.18\;[+0.85, +9.12]$ & $+5.05\;[+1.81, +7.64]$ & $-0.13\;[-2.01, +2.21]$\\
+VisA & 8 & Tiny & $+9.82\;[+6.83, +13.31]$ & $+8.52\;[+5.93, +11.84]$ & $-1.30\;[-2.71, -0.14]$\\
+ &  & Small & $+5.48\;[+2.43, +8.38]$ & $+5.73\;[+3.46, +8.10]$ & $+0.25\;[-0.68, +1.33]$\\
+ &  & Medium & $+2.35\;[+0.25, +4.50]$ & $+3.60\;[+1.78, +6.06]$ & $+1.24\;[-0.10, +2.53]$\\
+ &  & Large & $+4.63\;[+0.34, +8.94]$ & $+4.89\;[+1.58, +7.61]$ & $+0.26\;[-1.90, +2.96]$\\
+MVTec AD & 4 & Tiny & $+5.02\;[+1.68, +10.42]$ & $+6.34\;[+4.32, +9.91]$ & $+1.32\;[-1.21, +3.07]$\\
+ &  & Small & $+6.09\;[+2.73, +9.21]$ & $+5.84\;[+3.76, +7.74]$ & $-0.25\;[-1.71, +1.35]$\\
+ &  & Medium & $+4.06\;[+2.21, +5.38]$ & $+4.02\;[+3.20, +4.63]$ & $-0.04\;[-0.92, +1.31]$\\
+ &  & Large & $+4.57\;[+1.85, +8.85]$ & $+4.26\;[+2.95, +6.22]$ & $-0.31\;[-2.72, +1.48]$\\
+\bottomrule\end{tabular}\end{table}
+\clearpage\subsection{Region coverage at 0.5\% pixel FPR}
+\begin{table}[!ht]\centering\small\caption{Mean component coverage (\%) at 0.5\% pixel FPR.}\begin{tabular}{@{}lrlrrrrrr@{}}\toprule
+Dataset & $K$ & Area & Regions & Images & Whole-448 & HiCrop & HiFusion & Whole-840\\\midrule
+VisA & 1 & Tiny & 3480 & 715 & 51.63 & 61.29 & 59.84 & ---\\
+ &  & Small & 697 & 591 & 59.64 & 67.81 & 68.01 & ---\\
+ &  & Medium & 177 & 168 & 69.60 & 73.92 & 74.68 & ---\\
+ &  & Large & 79 & 75 & 44.69 & 50.95 & 49.41 & ---\\
+VisA & 2 & Tiny & 3480 & 715 & 52.17 & 62.05 & 60.53 & ---\\
+ &  & Small & 697 & 591 & 62.36 & 70.01 & 70.10 & ---\\
+ &  & Medium & 177 & 168 & 71.65 & 75.77 & 76.42 & ---\\
+ &  & Large & 79 & 75 & 46.93 & 53.73 & 51.56 & ---\\
+VisA & 4 & Tiny & 3480 & 715 & 53.75 & 64.33 & 62.50 & 62.25\\
+ &  & Small & 697 & 591 & 64.56 & 72.21 & 72.14 & 72.87\\
+ &  & Medium & 177 & 168 & 73.93 & 78.17 & 78.58 & 78.01\\
+ &  & Large & 79 & 75 & 48.71 & 55.39 & 53.14 & 54.61\\
+VisA & 8 & Tiny & 3480 & 715 & 55.04 & 65.70 & 63.72 & ---\\
+ &  & Small & 697 & 591 & 66.92 & 74.24 & 74.18 & ---\\
+ &  & Medium & 177 & 168 & 75.55 & 79.75 & 80.18 & ---\\
+ &  & Large & 79 & 75 & 50.75 & 57.74 & 55.42 & ---\\
+MVTec AD & 4 & Tiny & 261 & 110 & 44.89 & 57.28 & 53.88 & ---\\
+ &  & Small & 549 & 411 & 45.04 & 54.91 & 52.15 & ---\\
+ &  & Medium & 565 & 473 & 42.27 & 48.65 & 47.50 & ---\\
+ &  & Large & 510 & 486 & 39.24 & 44.22 & 43.56 & ---\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!ht]\centering\small\caption{Paired coverage differences (points) at 0.5\% pixel FPR, with 95\% intervals.}\begin{tabular}{@{}lrlrrr@{}}\toprule
+Dataset & $K$ & Area & HiCrop $-$ Whole-448 & HiFusion $-$ Whole-448 & HiFusion $-$ HiCrop\\\midrule
+VisA & 1 & Tiny & $+9.66\;[+6.93, +12.28]$ & $+8.21\;[+5.50, +10.92]$ & $-1.45\;[-2.74, -0.37]$\\
+ &  & Small & $+8.16\;[+6.01, +10.30]$ & $+8.36\;[+6.95, +9.99]$ & $+0.20\;[-1.39, +1.85]$\\
+ &  & Medium & $+4.32\;[+0.64, +8.10]$ & $+5.08\;[+2.50, +8.13]$ & $+0.76\;[-0.83, +3.03]$\\
+ &  & Large & $+6.27\;[+3.16, +8.57]$ & $+4.72\;[+3.05, +6.03]$ & $-1.55\;[-3.22, +0.57]$\\
+VisA & 2 & Tiny & $+9.88\;[+6.41, +14.04]$ & $+8.36\;[+5.15, +12.05]$ & $-1.52\;[-3.07, -0.20]$\\
+ &  & Small & $+7.66\;[+5.24, +9.62]$ & $+7.74\;[+6.19, +9.24]$ & $+0.08\;[-1.60, +1.75]$\\
+ &  & Medium & $+4.12\;[+0.26, +7.89]$ & $+4.77\;[+2.29, +7.81]$ & $+0.64\;[-0.83, +2.87]$\\
+ &  & Large & $+6.80\;[+2.95, +9.32]$ & $+4.63\;[+2.72, +5.82]$ & $-2.17\;[-3.98, +0.26]$\\
+VisA & 4 & Tiny & $+10.58\;[+7.33, +13.92]$ & $+8.75\;[+5.96, +12.02]$ & $-1.83\;[-3.73, -0.31]$\\
+ &  & Small & $+7.65\;[+5.36, +10.10]$ & $+7.59\;[+6.38, +8.96]$ & $-0.06\;[-1.74, +1.62]$\\
+ &  & Medium & $+4.24\;[+1.41, +7.15]$ & $+4.64\;[+2.37, +7.62]$ & $+0.40\;[-0.74, +1.98]$\\
+ &  & Large & $+6.68\;[+2.88, +9.81]$ & $+4.43\;[+2.45, +5.88]$ & $-2.25\;[-4.37, +0.04]$\\
+VisA & 8 & Tiny & $+10.67\;[+7.14, +14.46]$ & $+8.68\;[+5.61, +12.31]$ & $-1.99\;[-3.73, -0.64]$\\
+ &  & Small & $+7.32\;[+4.68, +9.82]$ & $+7.26\;[+6.02, +8.47]$ & $-0.06\;[-1.76, +1.75]$\\
+ &  & Medium & $+4.20\;[+1.96, +6.76]$ & $+4.62\;[+2.66, +7.51]$ & $+0.42\;[-0.86, +1.69]$\\
+ &  & Large & $+6.99\;[+2.60, +11.34]$ & $+4.67\;[+2.53, +6.32]$ & $-2.32\;[-5.41, +0.80]$\\
+MVTec AD & 4 & Tiny & $+12.38\;[+8.28, +15.89]$ & $+8.99\;[+6.05, +10.60]$ & $-3.39\;[-6.54, -1.02]$\\
+ &  & Small & $+9.87\;[+5.68, +13.28]$ & $+7.11\;[+4.44, +9.20]$ & $-2.77\;[-4.75, -0.56]$\\
+ &  & Medium & $+6.38\;[+4.73, +7.72]$ & $+5.23\;[+4.19, +6.42]$ & $-1.15\;[-2.17, +0.05]$\\
+ &  & Large & $+4.98\;[+2.60, +8.84]$ & $+4.32\;[+3.07, +6.11]$ & $-0.67\;[-2.94, +0.83]$\\
+\bottomrule\end{tabular}\end{table}
+\clearpage\subsection{Region coverage at 5\% pixel FPR}
+\begin{table}[!ht]\centering\small\caption{Mean component coverage (\%) at 5\% pixel FPR.}\begin{tabular}{@{}lrlrrrrrr@{}}\toprule
+Dataset & $K$ & Area & Regions & Images & Whole-448 & HiCrop & HiFusion & Whole-840\\\midrule
+VisA & 1 & Tiny & 3480 & 715 & 82.31 & 89.65 & 89.29 & ---\\
+ &  & Small & 697 & 591 & 89.04 & 92.54 & 93.06 & ---\\
+ &  & Medium & 177 & 168 & 92.21 & 92.87 & 93.95 & ---\\
+ &  & Large & 79 & 75 & 84.73 & 85.86 & 87.68 & ---\\
+VisA & 2 & Tiny & 3480 & 715 & 82.99 & 90.83 & 90.19 & ---\\
+ &  & Small & 697 & 591 & 90.67 & 93.38 & 93.95 & ---\\
+ &  & Medium & 177 & 168 & 93.25 & 93.57 & 94.60 & ---\\
+ &  & Large & 79 & 75 & 86.94 & 88.17 & 89.63 & ---\\
+VisA & 4 & Tiny & 3480 & 715 & 85.65 & 92.48 & 92.07 & 91.87\\
+ &  & Small & 697 & 591 & 92.47 & 94.26 & 95.02 & 94.38\\
+ &  & Medium & 177 & 168 & 94.56 & 94.51 & 95.47 & 94.01\\
+ &  & Large & 79 & 75 & 89.65 & 90.42 & 91.84 & 92.09\\
+VisA & 8 & Tiny & 3480 & 715 & 86.87 & 93.19 & 92.57 & ---\\
+ &  & Small & 697 & 591 & 93.42 & 94.77 & 95.51 & ---\\
+ &  & Medium & 177 & 168 & 95.33 & 94.85 & 95.92 & ---\\
+ &  & Large & 79 & 75 & 90.94 & 91.74 & 92.86 & ---\\
+MVTec AD & 4 & Tiny & 261 & 110 & 87.46 & 88.55 & 88.72 & ---\\
+ &  & Small & 549 & 411 & 72.08 & 72.58 & 72.99 & ---\\
+ &  & Medium & 565 & 473 & 65.64 & 66.54 & 66.87 & ---\\
+ &  & Large & 510 & 486 & 68.89 & 70.84 & 71.13 & ---\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!ht]\centering\small\caption{Paired coverage differences (points) at 5\% pixel FPR, with 95\% intervals.}\begin{tabular}{@{}lrlrrr@{}}\toprule
+Dataset & $K$ & Area & HiCrop $-$ Whole-448 & HiFusion $-$ Whole-448 & HiFusion $-$ HiCrop\\\midrule
+VisA & 1 & Tiny & $+7.34\;[+4.10, +10.86]$ & $+6.98\;[+4.34, +9.91]$ & $-0.36\;[-1.32, +0.63]$\\
+ &  & Small & $+3.50\;[+0.04, +6.95]$ & $+4.02\;[+1.12, +7.08]$ & $+0.52\;[-0.19, +1.24]$\\
+ &  & Medium & $+0.67\;[-0.50, +2.10]$ & $+1.74\;[+0.47, +3.19]$ & $+1.08\;[+0.09, +1.92]$\\
+ &  & Large & $+1.13\;[-1.99, +4.15]$ & $+2.95\;[+0.29, +4.95]$ & $+1.82\;[+0.01, +4.30]$\\
+VisA & 2 & Tiny & $+7.83\;[+4.67, +11.33]$ & $+7.20\;[+4.55, +10.30]$ & $-0.63\;[-1.41, +0.12]$\\
+ &  & Small & $+2.71\;[-0.29, +5.68]$ & $+3.28\;[+0.73, +5.90]$ & $+0.57\;[+0.02, +1.14]$\\
+ &  & Medium & $+0.32\;[-0.48, +1.32]$ & $+1.35\;[+0.35, +2.47]$ & $+1.03\;[+0.16, +1.82]$\\
+ &  & Large & $+1.23\;[-1.15, +4.21]$ & $+2.69\;[+0.13, +4.82]$ & $+1.46\;[+0.05, +3.76]$\\
+VisA & 4 & Tiny & $+6.83\;[+4.27, +9.39]$ & $+6.43\;[+4.24, +8.57]$ & $-0.41\;[-1.32, +0.39]$\\
+ &  & Small & $+1.79\;[-0.33, +3.78]$ & $+2.56\;[+0.66, +4.32]$ & $+0.76\;[+0.16, +1.24]$\\
+ &  & Medium & $-0.04\;[-0.46, +0.70]$ & $+0.91\;[+0.26, +1.60]$ & $+0.96\;[+0.12, +1.74]$\\
+ &  & Large & $+0.77\;[-1.72, +3.52]$ & $+2.19\;[+0.09, +4.02]$ & $+1.42\;[+0.07, +3.72]$\\
+VisA & 8 & Tiny & $+6.32\;[+4.10, +8.59]$ & $+5.70\;[+3.82, +7.48]$ & $-0.62\;[-1.44, +0.16]$\\
+ &  & Small & $+1.36\;[-0.32, +3.04]$ & $+2.09\;[+0.61, +3.51]$ & $+0.73\;[+0.23, +1.15]$\\
+ &  & Medium & $-0.48\;[-1.07, +0.33]$ & $+0.58\;[+0.17, +1.01]$ & $+1.07\;[+0.10, +2.01]$\\
+ &  & Large & $+0.80\;[-1.29, +3.23]$ & $+1.92\;[+0.08, +3.66]$ & $+1.12\;[+0.06, +2.85]$\\
+MVTec AD & 4 & Tiny & $+1.09\;[-1.66, +4.17]$ & $+1.26\;[-0.24, +3.23]$ & $+0.17\;[-1.19, +1.89]$\\
+ &  & Small & $+0.51\;[+0.07, +0.96]$ & $+0.91\;[+0.52, +1.37]$ & $+0.41\;[-0.00, +0.88]$\\
+ &  & Medium & $+0.90\;[-0.96, +2.58]$ & $+1.22\;[+0.09, +2.32]$ & $+0.33\;[-0.30, +1.11]$\\
+ &  & Large & $+1.95\;[-0.68, +6.70]$ & $+2.24\;[+0.45, +5.53]$ & $+0.29\;[-1.25, +1.28]$\\
+\bottomrule\end{tabular}\end{table}
+\clearpage\subsection{Whole-image resolution control}
+\begin{table}[!ht]\centering\small\caption{Four-shot VisA coverage differences (points) for Whole-840, with paired 95\% intervals.}\begin{tabular}{@{}rlrrr@{}}\toprule
+Pixel FPR & Area & Whole-840 $-$ Whole-448 & Whole-840 $-$ HiCrop & HiFusion $-$ Whole-840\\\midrule
+0.5\% & Tiny & $+8.50\;[+5.36, +11.48]$ & $-2.08\;[-6.14, +1.27]$ & $+0.25\;[-3.07, +4.42]$\\
+ & Small & $+8.31\;[+5.77, +10.19]$ & $+0.66\;[-2.01, +2.20]$ & $-0.72\;[-2.42, +1.92]$\\
+ & Medium & $+4.08\;[+1.36, +9.24]$ & $-0.16\;[-2.06, +3.33]$ & $+0.57\;[-2.29, +2.17]$\\
+ & Large & $+5.90\;[+1.88, +8.79]$ & $-0.79\;[-5.13, +2.39]$ & $-1.46\;[-3.63, +1.81]$\\
+1\% & Tiny & $+8.45\;[+5.87, +11.22]$ & $-1.40\;[-4.45, +1.24]$ & $-0.03\;[-2.45, +3.12]$\\
+ & Small & $+5.97\;[+2.60, +8.94]$ & $+0.56\;[-1.22, +1.60]$ & $-0.22\;[-1.79, +2.08]$\\
+ & Medium & $+2.61\;[+0.21, +6.40]$ & $-0.27\;[-1.51, +1.88]$ & $+1.46\;[+0.10, +2.35]$\\
+ & Large & $+6.59\;[+1.86, +10.53]$ & $+1.41\;[-1.56, +3.42]$ & $-1.54\;[-4.44, +1.04]$\\
+5\% & Tiny & $+6.23\;[+3.78, +8.95]$ & $-0.61\;[-1.83, +0.67]$ & $+0.20\;[-1.47, +1.70]$\\
+ & Small & $+1.91\;[-0.02, +3.64]$ & $+0.12\;[-0.44, +0.76]$ & $+0.64\;[+0.07, +1.17]$\\
+ & Medium & $-0.54\;[-1.14, +0.19]$ & $-0.50\;[-1.05, +0.03]$ & $+1.46\;[+0.36, +2.66]$\\
+ & Large & $+2.44\;[+0.12, +5.70]$ & $+1.66\;[+0.08, +2.77]$ & $-0.25\;[-1.88, +1.41]$\\
+\bottomrule\end{tabular}\end{table}

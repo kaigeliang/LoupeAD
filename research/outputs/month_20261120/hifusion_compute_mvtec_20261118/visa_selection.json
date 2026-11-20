@@ -1,0 +1,552 @@
+{
+  "status": "FROZEN_BEFORE_TEST_SCORES",
+  "source_sha256": "d4d1dd93a9408ea9c8777921d4239e35518e7fdcd03580f38fe48902c3bf4e33",
+  "normal_only": true,
+  "selection": "minimum absolute difference of pooled median end-to-end query latency versus HiFusion; ties choose smaller size; exclude OOM",
+  "candidates": [
+    672,
+    840,
+    1008,
+    1176
+  ],
+  "classes": [
+    "candle",
+    "cashew"
+  ],
+  "seeds": [
+    0
+  ],
+  "calibration_first_n_per_class": 3,
+  "repeats": 2,
+  "warmup": 1,
+  "target_seconds": 0.1441440712660551,
+  "selected": 840,
+  "selected_seconds": 0.12595413345843554,
+  "relative_error": -0.12619275734237687,
+  "timings": {
+    "hi_448": [
+      {
+        "class": "candle",
+        "ids": [
+          "candle/Data/Images/Normal/0000.JPG",
+          "candle/Data/Images/Normal/0001.JPG",
+          "candle/Data/Images/Normal/0002.JPG"
+        ],
+        "build_s": 1.8563584312796593,
+        "tokens": [
+          32768,
+          131072
+        ],
+        "times": [
+          {
+            "total": 0.14806385338306427,
+            "decode_prepare": 0.05842036008834839,
+            "encode_and_mask": 0.05085202865302563,
+            "match_project": 0.038791464641690254
+          },
+          {
+            "total": 0.14385541900992393,
+            "decode_prepare": 0.05432343669235706,
+            "encode_and_mask": 0.050704350695014,
+            "match_project": 0.03882763162255287
+          },
+          {
+            "total": 0.14633371867239475,
+            "decode_prepare": 0.05670632980763912,
+            "encode_and_mask": 0.05088125355541706,
+            "match_project": 0.03874613530933857
+          },
+          {
+            "total": 0.1476032081991434,
+            "decode_prepare": 0.057475313544273376,
+            "encode_and_mask": 0.05127645097672939,
+            "match_project": 0.03885144367814064
+          },
+          {
+            "total": 0.14389677718281746,
+            "decode_prepare": 0.05422164686024189,
+            "encode_and_mask": 0.05073436535894871,
+            "match_project": 0.03894076496362686
+          },
+          {
+            "total": 0.14363712258636951,
+            "decode_prepare": 0.054485561326146126,
+            "encode_and_mask": 0.050676535815000534,
+            "match_project": 0.038475025445222855
+          }
+        ],
+        "peak_bytes": 513951232
+      },
+      {
+        "class": "cashew",
+        "ids": [
+          "cashew/Data/Images/Normal/000.JPG",
+          "cashew/Data/Images/Normal/001.JPG",
+          "cashew/Data/Images/Normal/002.JPG"
+        ],
+        "build_s": 1.7318621315062046,
+        "tokens": [
+          32768,
+          131072
+        ],
+        "times": [
+          {
+            "total": 0.14375474490225315,
+            "decode_prepare": 0.05552227981388569,
+            "encode_and_mask": 0.04984169639647007,
+            "match_project": 0.03839076869189739
+          },
+          {
+            "total": 0.14428775571286678,
+            "decode_prepare": 0.05570053867995739,
+            "encode_and_mask": 0.049905966967344284,
+            "match_project": 0.03868125006556511
+          },
+          {
+            "total": 0.14429378509521484,
+            "decode_prepare": 0.05561943165957928,
+            "encode_and_mask": 0.0499857421964407,
+            "match_project": 0.03868861123919487
+          },
+          {
+            "total": 0.14394732378423214,
+            "decode_prepare": 0.05570325255393982,
+            "encode_and_mask": 0.04995010606944561,
+            "match_project": 0.03829396516084671
+          },
+          {
+            "total": 0.14400038681924343,
+            "decode_prepare": 0.05567121133208275,
+            "encode_and_mask": 0.0501282624900341,
+            "match_project": 0.03820091299712658
+          },
+          {
+            "total": 0.1444602683186531,
+            "decode_prepare": 0.05606077052652836,
+            "encode_and_mask": 0.04992401413619518,
+            "match_project": 0.038475483655929565
+          }
+        ],
+        "peak_bytes": 513951232
+      }
+    ],
+    "whole_672": [
+      {
+        "class": "candle",
+        "ids": [
+          "candle/Data/Images/Normal/0000.JPG",
+          "candle/Data/Images/Normal/0001.JPG",
+          "candle/Data/Images/Normal/0002.JPG"
+        ],
+        "build_s": 1.109179686754942,
+        "tokens": [
+          73728
+        ],
+        "times": [
+          {
+            "total": 0.08358857035636902,
+            "decode_prepare": 0.024198899045586586,
+            "encode_and_mask": 0.04590470902621746,
+            "match_project": 0.013484962284564972
+          },
+          {
+            "total": 0.08376194350421429,
+            "decode_prepare": 0.024169115349650383,
+            "encode_and_mask": 0.045741746202111244,
+            "match_project": 0.01385108195245266
+          },
+          {
+            "total": 0.08400724269449711,
+            "decode_prepare": 0.02460024505853653,
+            "encode_and_mask": 0.04590653069317341,
+            "match_project": 0.01350046694278717
+          },
+          {
+            "total": 0.0829648207873106,
+            "decode_prepare": 0.02434915117919445,
+            "encode_and_mask": 0.0451502650976181,
+            "match_project": 0.013465404510498047
+          },
+          {
+            "total": 0.08300415426492691,
+            "decode_prepare": 0.02435908280313015,
+            "encode_and_mask": 0.045155324041843414,
+            "match_project": 0.013489747419953346
+          },
+          {
+            "total": 0.08325321041047573,
+            "decode_prepare": 0.024358998984098434,
+            "encode_and_mask": 0.045447537675499916,
+            "match_project": 0.01344667375087738
+          }
+        ],
+        "peak_bytes": 314066432
+      },
+      {
+        "class": "cashew",
+        "ids": [
+          "cashew/Data/Images/Normal/000.JPG",
+          "cashew/Data/Images/Normal/001.JPG",
+          "cashew/Data/Images/Normal/002.JPG"
+        ],
+        "build_s": 1.1221895087510347,
+        "tokens": [
+          73728
+        ],
+        "times": [
+          {
+            "total": 0.08609691262245178,
+            "decode_prepare": 0.027694571763277054,
+            "encode_and_mask": 0.04487312398850918,
+            "match_project": 0.01352921687066555
+          },
+          {
+            "total": 0.0859965905547142,
+            "decode_prepare": 0.027604954317212105,
+            "encode_and_mask": 0.04488519765436649,
+            "match_project": 0.013506438583135605
+          },
+          {
+            "total": 0.08648515865206718,
+            "decode_prepare": 0.027562780305743217,
+            "encode_and_mask": 0.045460281893610954,
+            "match_project": 0.013462096452713013
+          },
+          {
+            "total": 0.08620954491198063,
+            "decode_prepare": 0.0275038443505764,
+            "encode_and_mask": 0.044992875307798386,
+            "match_project": 0.013712825253605843
+          },
+          {
+            "total": 0.08622844703495502,
+            "decode_prepare": 0.027774300426244736,
+            "encode_and_mask": 0.04494910500943661,
+            "match_project": 0.013505041599273682
+          },
+          {
+            "total": 0.08635841123759747,
+            "decode_prepare": 0.027702121064066887,
+            "encode_and_mask": 0.045210324227809906,
+            "match_project": 0.013445965945720673
+          }
+        ],
+        "peak_bytes": 314066432
+      }
+    ],
+    "whole_840": [
+      {
+        "class": "candle",
+        "ids": [
+          "candle/Data/Images/Normal/0000.JPG",
+          "candle/Data/Images/Normal/0001.JPG",
+          "candle/Data/Images/Normal/0002.JPG"
+        ],
+        "build_s": 2.0447663962841034,
+        "tokens": [
+          115200
+        ],
+        "times": [
+          {
+            "total": 0.12761209718883038,
+            "decode_prepare": 0.030201898887753487,
+            "encode_and_mask": 0.07246556878089905,
+            "match_project": 0.02494462952017784
+          },
+          {
+            "total": 0.12275971658527851,
+            "decode_prepare": 0.025831123813986778,
+            "encode_and_mask": 0.0719679705798626,
+            "match_project": 0.024960622191429138
+          },
+          {
+            "total": 0.12295040674507618,
+            "decode_prepare": 0.0260385163128376,
+            "encode_and_mask": 0.07189769670367241,
+            "match_project": 0.02501419372856617
+          },
+          {
+            "total": 0.12244578450918198,
+            "decode_prepare": 0.02587457187473774,
+            "encode_and_mask": 0.07155122794210911,
+            "match_project": 0.02501998469233513
+          },
+          {
+            "total": 0.12275365553796291,
+            "decode_prepare": 0.026212194934487343,
+            "encode_and_mask": 0.07157591171562672,
+            "match_project": 0.024965548887848854
+          },
+          {
+            "total": 0.12263084948062897,
+            "decode_prepare": 0.025946062058210373,
+            "encode_and_mask": 0.07177293114364147,
+            "match_project": 0.024911856278777122
+          }
+        ],
+        "peak_bytes": 422225408
+      },
+      {
+        "class": "cashew",
+        "ids": [
+          "cashew/Data/Images/Normal/000.JPG",
+          "cashew/Data/Images/Normal/001.JPG",
+          "cashew/Data/Images/Normal/002.JPG"
+        ],
+        "build_s": 2.0562612507492304,
+        "tokens": [
+          115200
+        ],
+        "times": [
+          {
+            "total": 0.1293823178857565,
+            "decode_prepare": 0.03227274492383003,
+            "encode_and_mask": 0.07204516977071762,
+            "match_project": 0.02506440319120884
+          },
+          {
+            "total": 0.1261190865188837,
+            "decode_prepare": 0.029254112392663956,
+            "encode_and_mask": 0.0717728789895773,
+            "match_project": 0.025092095136642456
+          },
+          {
+            "total": 0.12578918039798737,
+            "decode_prepare": 0.029203059151768684,
+            "encode_and_mask": 0.07150880247354507,
+            "match_project": 0.025077318772673607
+          },
+          {
+            "total": 0.12683600559830666,
+            "decode_prepare": 0.029388442635536194,
+            "encode_and_mask": 0.07236318103969097,
+            "match_project": 0.02508438192307949
+          },
+          {
+            "total": 0.1269366703927517,
+            "decode_prepare": 0.030004022642970085,
+            "encode_and_mask": 0.0717768743634224,
+            "match_project": 0.025155773386359215
+          },
+          {
+            "total": 0.12655344419181347,
+            "decode_prepare": 0.02947925589978695,
+            "encode_and_mask": 0.07204346917569637,
+            "match_project": 0.025030719116330147
+          }
+        ],
+        "peak_bytes": 422225408
+      }
+    ],
+    "whole_1008": [
+      {
+        "class": "candle",
+        "ids": [
+          "candle/Data/Images/Normal/0000.JPG",
+          "candle/Data/Images/Normal/0001.JPG",
+          "candle/Data/Images/Normal/0002.JPG"
+        ],
+        "build_s": 3.3141957111656666,
+        "tokens": [
+          165888
+        ],
+        "times": [
+          {
+            "total": 0.18299335800111294,
+            "decode_prepare": 0.029562411829829216,
+            "encode_and_mask": 0.10705473832786083,
+            "match_project": 0.04637620784342289
+          },
+          {
+            "total": 0.18263441883027554,
+            "decode_prepare": 0.0293550044298172,
+            "encode_and_mask": 0.10693624801933765,
+            "match_project": 0.04634316638112068
+          },
+          {
+            "total": 0.18274889700114727,
+            "decode_prepare": 0.02935166098177433,
+            "encode_and_mask": 0.10698897205293179,
+            "match_project": 0.046408263966441154
+          },
+          {
+            "total": 0.18296246975660324,
+            "decode_prepare": 0.029271863400936127,
+            "encode_and_mask": 0.10687681473791599,
+            "match_project": 0.04681379161775112
+          },
+          {
+            "total": 0.1852584108710289,
+            "decode_prepare": 0.030968956649303436,
+            "encode_and_mask": 0.107554467394948,
+            "match_project": 0.04673498682677746
+          },
+          {
+            "total": 0.1830464843660593,
+            "decode_prepare": 0.02934424951672554,
+            "encode_and_mask": 0.10708369873464108,
+            "match_project": 0.04661853611469269
+          }
+        ],
+        "peak_bytes": 555468288
+      },
+      {
+        "class": "cashew",
+        "ids": [
+          "cashew/Data/Images/Normal/000.JPG",
+          "cashew/Data/Images/Normal/001.JPG",
+          "cashew/Data/Images/Normal/002.JPG"
+        ],
+        "build_s": 3.332962164655328,
+        "tokens": [
+          165888
+        ],
+        "times": [
+          {
+            "total": 0.189631724730134,
+            "decode_prepare": 0.031215794384479523,
+            "encode_and_mask": 0.10730452090501785,
+            "match_project": 0.051111409440636635
+          },
+          {
+            "total": 0.18631515465676785,
+            "decode_prepare": 0.03224603086709976,
+            "encode_and_mask": 0.10714220441877842,
+            "match_project": 0.046926919370889664
+          },
+          {
+            "total": 0.18476326204836369,
+            "decode_prepare": 0.03099181316792965,
+            "encode_and_mask": 0.10736964456737041,
+            "match_project": 0.04640180431306362
+          },
+          {
+            "total": 0.18624273128807545,
+            "decode_prepare": 0.03247804008424282,
+            "encode_and_mask": 0.10719155892729759,
+            "match_project": 0.046573132276535034
+          },
+          {
+            "total": 0.18842063285410404,
+            "decode_prepare": 0.034374261274933815,
+            "encode_and_mask": 0.10717540048062801,
+            "match_project": 0.04687097109854221
+          },
+          {
+            "total": 0.1850573904812336,
+            "decode_prepare": 0.030990703031420708,
+            "encode_and_mask": 0.10742431692779064,
+            "match_project": 0.04664237052202225
+          }
+        ],
+        "peak_bytes": 555468288
+      }
+    ],
+    "whole_1176": [
+      {
+        "class": "candle",
+        "ids": [
+          "candle/Data/Images/Normal/0000.JPG",
+          "candle/Data/Images/Normal/0001.JPG",
+          "candle/Data/Images/Normal/0002.JPG"
+        ],
+        "build_s": 5.555340999737382,
+        "tokens": [
+          225792
+        ],
+        "times": [
+          {
+            "total": 0.28684912621974945,
+            "decode_prepare": 0.03152615763247013,
+            "encode_and_mask": 0.174029178917408,
+            "match_project": 0.08129378966987133
+          },
+          {
+            "total": 0.28611812368035316,
+            "decode_prepare": 0.029574427753686905,
+            "encode_and_mask": 0.17485079541802406,
+            "match_project": 0.0816929005086422
+          },
+          {
+            "total": 0.2851690910756588,
+            "decode_prepare": 0.029728958383202553,
+            "encode_and_mask": 0.17336449027061462,
+            "match_project": 0.08207564242184162
+          },
+          {
+            "total": 0.2909967862069607,
+            "decode_prepare": 0.031710099428892136,
+            "encode_and_mask": 0.1740624886006117,
+            "match_project": 0.08522419817745686
+          },
+          {
+            "total": 0.28743927367031574,
+            "decode_prepare": 0.03172147832810879,
+            "encode_and_mask": 0.17369877360761166,
+            "match_project": 0.0820190217345953
+          },
+          {
+            "total": 0.28627066500484943,
+            "decode_prepare": 0.030947057530283928,
+            "encode_and_mask": 0.17377736419439316,
+            "match_project": 0.08154624328017235
+          }
+        ],
+        "peak_bytes": 710649344
+      },
+      {
+        "class": "cashew",
+        "ids": [
+          "cashew/Data/Images/Normal/000.JPG",
+          "cashew/Data/Images/Normal/001.JPG",
+          "cashew/Data/Images/Normal/002.JPG"
+        ],
+        "build_s": 5.590851256623864,
+        "tokens": [
+          225792
+        ],
+        "times": [
+          {
+            "total": 0.2913965657353401,
+            "decode_prepare": 0.028874970972537994,
+            "encode_and_mask": 0.1740922722965479,
+            "match_project": 0.08842932246625423
+          },
+          {
+            "total": 0.2849617525935173,
+            "decode_prepare": 0.029551634564995766,
+            "encode_and_mask": 0.17403846979141235,
+            "match_project": 0.08137164823710918
+          },
+          {
+            "total": 0.28373640216886997,
+            "decode_prepare": 0.027485141530632973,
+            "encode_and_mask": 0.17452524788677692,
+            "match_project": 0.08172601275146008
+          },
+          {
+            "total": 0.28393458388745785,
+            "decode_prepare": 0.027841154485940933,
+            "encode_and_mask": 0.174163730815053,
+            "match_project": 0.08192969858646393
+          },
+          {
+            "total": 0.28331593982875347,
+            "decode_prepare": 0.027130059897899628,
+            "encode_and_mask": 0.17395684868097305,
+            "match_project": 0.08222903124988079
+          },
+          {
+            "total": 0.28273483365774155,
+            "decode_prepare": 0.02711544558405876,
+            "encode_and_mask": 0.17406990379095078,
+            "match_project": 0.08154948428273201
+          }
+        ],
+        "peak_bytes": 710649344
+      }
+    ]
+  },
+  "gpu_before": "0, GPU-e22b1366-7f4d-0649-9f1e-851b1e48a672, NVIDIA RTX A6000, 1079 MiB, 49140 MiB, 7 %\n1, GPU-476bf38b-039a-8a92-710e-ee85f58e7446, NVIDIA RTX A6000, 1079 MiB, 49140 MiB, 6 %\n2, GPU-1d1b60ab-704e-860f-1697-acc97aec66b1, NVIDIA RTX A6000, 724 MiB, 49140 MiB, 7 %\n3, GPU-b0deecb6-1145-de38-652d-1eb9508fd03e, NVIDIA RTX A6000, 1139 MiB, 49140 MiB, 3 %",
+  "gpu_after": "0, GPU-e22b1366-7f4d-0649-9f1e-851b1e48a672, NVIDIA RTX A6000, 1079 MiB, 49140 MiB, 7 %\n1, GPU-476bf38b-039a-8a92-710e-ee85f58e7446, NVIDIA RTX A6000, 1079 MiB, 49140 MiB, 7 %\n2, GPU-1d1b60ab-704e-860f-1697-acc97aec66b1, NVIDIA RTX A6000, 724 MiB, 49140 MiB, 7 %\n3, GPU-b0deecb6-1145-de38-652d-1eb9508fd03e, NVIDIA RTX A6000, 1207 MiB, 49140 MiB, 87 %"
+}

@@ -1,0 +1,2519 @@
+{
+  "status": "COMPLETE_SHARED_DEVICE",
+  "manifest_sha256": "b214fb958c41fab37b01c658c7726aa1821e1d425c001011135040753ac32f9c",
+  "source_sha256": "acef050ab0100eaa9327af7dc84cf68cb0e6c2404eb9c853d18a983edad957ca",
+  "gpu_before": "0, GPU-e22b1366-7f4d-0649-9f1e-851b1e48a672, NVIDIA RTX A6000, 1075 MiB, 49140 MiB, 6 %\n1, GPU-476bf38b-039a-8a92-710e-ee85f58e7446, NVIDIA RTX A6000, 1075 MiB, 49140 MiB, 6 %\n2, GPU-1d1b60ab-704e-860f-1697-acc97aec66b1, NVIDIA RTX A6000, 724 MiB, 49140 MiB, 7 %\n3, GPU-b0deecb6-1145-de38-652d-1eb9508fd03e, NVIDIA RTX A6000, 1139 MiB, 49140 MiB, 0 %",
+  "gpu_after": "0, GPU-e22b1366-7f4d-0649-9f1e-851b1e48a672, NVIDIA RTX A6000, 1075 MiB, 49140 MiB, 7 %\n1, GPU-476bf38b-039a-8a92-710e-ee85f58e7446, NVIDIA RTX A6000, 1075 MiB, 49140 MiB, 7 %\n2, GPU-1d1b60ab-704e-860f-1697-acc97aec66b1, NVIDIA RTX A6000, 724 MiB, 49140 MiB, 8 %\n3, GPU-b0deecb6-1145-de38-652d-1eb9508fd03e, NVIDIA RTX A6000, 1207 MiB, 49140 MiB, 51 %",
+  "timing": "2 warmups, each fresh decode through map and score, batch1, CUDA synchronized; TAI GPU3 and 2 CPU threads; shared system; preprocessing includes generation of whole, high and low views for each HiFusion query",
+  "records": [
+    {
+      "class": "candle",
+      "method": "lo",
+      "refs": [
+        "candle/Data/Images/Normal/0218.JPG",
+        "candle/Data/Images/Normal/0382.JPG",
+        "candle/Data/Images/Normal/0543.JPG",
+        "candle/Data/Images/Normal/0884.JPG"
+      ],
+      "calibration_ids": [
+        "candle/Data/Images/Normal/0000.JPG",
+        "candle/Data/Images/Normal/0001.JPG",
+        "candle/Data/Images/Normal/0002.JPG",
+        "candle/Data/Images/Normal/0003.JPG",
+        "candle/Data/Images/Normal/0004.JPG",
+        "candle/Data/Images/Normal/0005.JPG",
+        "candle/Data/Images/Normal/0006.JPG",
+        "candle/Data/Images/Normal/0007.JPG",
+        "candle/Data/Images/Normal/0008.JPG",
+        "candle/Data/Images/Normal/0009.JPG",
+        "candle/Data/Images/Normal/0010.JPG",
+        "candle/Data/Images/Normal/0012.JPG",
+        "candle/Data/Images/Normal/0014.JPG",
+        "candle/Data/Images/Normal/0015.JPG",
+        "candle/Data/Images/Normal/0017.JPG",
+        "candle/Data/Images/Normal/0018.JPG",
+        "candle/Data/Images/Normal/0019.JPG",
+        "candle/Data/Images/Normal/0020.JPG",
+        "candle/Data/Images/Normal/0021.JPG",
+        "candle/Data/Images/Normal/0022.JPG"
+      ],
+      "build_s": 2.4024769570678473,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 2.5206498277530187e-09,
+      "times": [
+        {
+          "decode": 0.05507181957364082,
+          "encode_mask": 0.05009484104812145,
+          "retrieval": 0.028370345011353493,
+          "projection_readout": 0.011001717299222946,
+          "total": 0.14453872293233871
+        },
+        {
+          "decode": 0.05491003021597862,
+          "encode_mask": 0.05017191916704178,
+          "retrieval": 0.028687026351690292,
+          "projection_readout": 0.010978633537888527,
+          "total": 0.14474760927259922
+        },
+        {
+          "decode": 0.055095601826906204,
+          "encode_mask": 0.05015108920633793,
+          "retrieval": 0.028454173356294632,
+          "projection_readout": 0.011001836508512497,
+          "total": 0.14470270089805126
+        },
+        {
+          "decode": 0.05432332679629326,
+          "encode_mask": 0.05008521489799023,
+          "retrieval": 0.02820778638124466,
+          "projection_readout": 0.011068658903241158,
+          "total": 0.1436849869787693
+        },
+        {
+          "decode": 0.0544524360448122,
+          "encode_mask": 0.0501595139503479,
+          "retrieval": 0.028147222474217415,
+          "projection_readout": 0.011232336983084679,
+          "total": 0.1439915094524622
+        },
+        {
+          "decode": 0.054363228380680084,
+          "encode_mask": 0.050175152719020844,
+          "retrieval": 0.028606045991182327,
+          "projection_readout": 0.010986389592289925,
+          "total": 0.14413081668317318
+        },
+        {
+          "decode": 0.05441265553236008,
+          "encode_mask": 0.05020865239202976,
+          "retrieval": 0.02874322608113289,
+          "projection_readout": 0.01114613376557827,
+          "total": 0.144510667771101
+        },
+        {
+          "decode": 0.0545461717993021,
+          "encode_mask": 0.05011223070323467,
+          "retrieval": 0.02834119275212288,
+          "projection_readout": 0.01093156449496746,
+          "total": 0.1439311597496271
+        },
+        {
+          "decode": 0.05422981642186642,
+          "encode_mask": 0.050047051161527634,
+          "retrieval": 0.028210492804646492,
+          "projection_readout": 0.011048588901758194,
+          "total": 0.14353594928979874
+        },
+        {
+          "decode": 0.05413319915533066,
+          "encode_mask": 0.0500456802546978,
+          "retrieval": 0.02819846197962761,
+          "projection_readout": 0.011018473654985428,
+          "total": 0.1433958150446415
+        },
+        {
+          "decode": 0.054588617756962776,
+          "encode_mask": 0.05005769990384579,
+          "retrieval": 0.02853291481733322,
+          "projection_readout": 0.011103792116045952,
+          "total": 0.14428302459418774
+        },
+        {
+          "decode": 0.05425203591585159,
+          "encode_mask": 0.05005871318280697,
+          "retrieval": 0.028712963685393333,
+          "projection_readout": 0.011176200583577156,
+          "total": 0.14419991336762905
+        },
+        {
+          "decode": 0.05422681383788586,
+          "encode_mask": 0.050854047760367393,
+          "retrieval": 0.0284598208963871,
+          "projection_readout": 0.01123468205332756,
+          "total": 0.1447753645479679
+        },
+        {
+          "decode": 0.05460958182811737,
+          "encode_mask": 0.05039435252547264,
+          "retrieval": 0.028147151693701744,
+          "projection_readout": 0.011087745428085327,
+          "total": 0.14423883147537708
+        },
+        {
+          "decode": 0.0541950985789299,
+          "encode_mask": 0.05015276372432709,
+          "retrieval": 0.02836192212998867,
+          "projection_readout": 0.0109043437987566,
+          "total": 0.14361412823200226
+        },
+        {
+          "decode": 0.05408487282693386,
+          "encode_mask": 0.05003025941550732,
+          "retrieval": 0.028655314818024635,
+          "projection_readout": 0.01112016849219799,
+          "total": 0.1438906155526638
+        },
+        {
+          "decode": 0.05421093665063381,
+          "encode_mask": 0.050051651895046234,
+          "retrieval": 0.028668947517871857,
+          "projection_readout": 0.011176742613315582,
+          "total": 0.14410827867686749
+        },
+        {
+          "decode": 0.05540446564555168,
+          "encode_mask": 0.050083255395293236,
+          "retrieval": 0.02824818529188633,
+          "projection_readout": 0.010972974821925163,
+          "total": 0.1447088811546564
+        },
+        {
+          "decode": 0.05498246289789677,
+          "encode_mask": 0.05008150823414326,
+          "retrieval": 0.028166892006993294,
+          "projection_readout": 0.010981997475028038,
+          "total": 0.14421286061406136
+        },
+        {
+          "decode": 0.05511242151260376,
+          "encode_mask": 0.05126292072236538,
+          "retrieval": 0.028695132583379745,
+          "projection_readout": 0.010977452620863914,
+          "total": 0.1460479274392128
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.054560279659926894,
+          "median": 0.05443254578858614,
+          "p95": 0.055127023719251156
+        },
+        "encode_mask": {
+          "mean": 0.050213925912976264,
+          "median": 0.05010353587567806,
+          "p95": 0.050874491408467296
+        },
+        "retrieval": {
+          "mean": 0.028430760931223632,
+          "median": 0.028412259183824062,
+          "p95": 0.02871447680518031
+        },
+        "projection_readout": {
+          "mean": 0.011057521682232618,
+          "median": 0.011033531278371811,
+          "p95": 0.011232454236596823
+        },
+        "total": {
+          "mean": 0.1442624881863594,
+          "median": 0.1442063869908452,
+          "p95": 0.14483899269253014
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "capsules",
+      "method": "lo",
+      "refs": [
+        "capsules/Data/Images/Normal/039.JPG",
+        "capsules/Data/Images/Normal/472.JPG",
+        "capsules/Data/Images/Normal/486.JPG",
+        "capsules/Data/Images/Normal/030.JPG"
+      ],
+      "calibration_ids": [
+        "capsules/Data/Images/Normal/000.JPG",
+        "capsules/Data/Images/Normal/001.JPG",
+        "capsules/Data/Images/Normal/002.JPG",
+        "capsules/Data/Images/Normal/003.JPG",
+        "capsules/Data/Images/Normal/004.JPG",
+        "capsules/Data/Images/Normal/005.JPG",
+        "capsules/Data/Images/Normal/006.JPG",
+        "capsules/Data/Images/Normal/007.JPG",
+        "capsules/Data/Images/Normal/008.JPG",
+        "capsules/Data/Images/Normal/009.JPG",
+        "capsules/Data/Images/Normal/010.JPG",
+        "capsules/Data/Images/Normal/012.JPG",
+        "capsules/Data/Images/Normal/014.JPG",
+        "capsules/Data/Images/Normal/015.JPG",
+        "capsules/Data/Images/Normal/017.JPG",
+        "capsules/Data/Images/Normal/018.JPG",
+        "capsules/Data/Images/Normal/019.JPG",
+        "capsules/Data/Images/Normal/020.JPG",
+        "capsules/Data/Images/Normal/021.JPG",
+        "capsules/Data/Images/Normal/022.JPG"
+      ],
+      "build_s": 2.2887805197387934,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 2.5206498277530187e-09,
+      "times": [
+        {
+          "decode": 0.054405344650149345,
+          "encode_mask": 0.05008076690137386,
+          "retrieval": 0.02852291613817215,
+          "projection_readout": 0.011030809953808784,
+          "total": 0.14403983764350414
+        },
+        {
+          "decode": 0.05365614406764507,
+          "encode_mask": 0.050137726590037346,
+          "retrieval": 0.02873510867357254,
+          "projection_readout": 0.011337582021951675,
+          "total": 0.14386656135320663
+        },
+        {
+          "decode": 0.05481166020035744,
+          "encode_mask": 0.050200650468468666,
+          "retrieval": 0.02845182828605175,
+          "projection_readout": 0.011039827018976212,
+          "total": 0.14450396597385406
+        },
+        {
+          "decode": 0.05364331603050232,
+          "encode_mask": 0.05016702227294445,
+          "retrieval": 0.028227990493178368,
+          "projection_readout": 0.011028936132788658,
+          "total": 0.1430672649294138
+        },
+        {
+          "decode": 0.053768422454595566,
+          "encode_mask": 0.05014129541814327,
+          "retrieval": 0.028252044692635536,
+          "projection_readout": 0.011167988181114197,
+          "total": 0.14332975074648857
+        },
+        {
+          "decode": 0.05458871275186539,
+          "encode_mask": 0.05127004720270634,
+          "retrieval": 0.02875414863228798,
+          "projection_readout": 0.011877816170454025,
+          "total": 0.14649072475731373
+        },
+        {
+          "decode": 0.054426832124590874,
+          "encode_mask": 0.050403617322444916,
+          "retrieval": 0.028599532321095467,
+          "projection_readout": 0.011176371946930885,
+          "total": 0.14460635371506214
+        },
+        {
+          "decode": 0.054818641394376755,
+          "encode_mask": 0.05048274248838425,
+          "retrieval": 0.028275540098547935,
+          "projection_readout": 0.010979704558849335,
+          "total": 0.14455662854015827
+        },
+        {
+          "decode": 0.05355563759803772,
+          "encode_mask": 0.05007964000105858,
+          "retrieval": 0.028274837881326675,
+          "projection_readout": 0.010852301493287086,
+          "total": 0.14276241697371006
+        },
+        {
+          "decode": 0.05483522079885006,
+          "encode_mask": 0.0512990728020668,
+          "retrieval": 0.02869628369808197,
+          "projection_readout": 0.011128988116979599,
+          "total": 0.14595956541597843
+        },
+        {
+          "decode": 0.05362061224877834,
+          "encode_mask": 0.05102808028459549,
+          "retrieval": 0.028769023716449738,
+          "projection_readout": 0.011251388117671013,
+          "total": 0.14466910436749458
+        },
+        {
+          "decode": 0.053558679297566414,
+          "encode_mask": 0.05081081762909889,
+          "retrieval": 0.028396043926477432,
+          "projection_readout": 0.010943008586764336,
+          "total": 0.14370854943990707
+        },
+        {
+          "decode": 0.05483713187277317,
+          "encode_mask": 0.05008901096880436,
+          "retrieval": 0.028274662792682648,
+          "projection_readout": 0.01099335215985775,
+          "total": 0.14419415779411793
+        },
+        {
+          "decode": 0.05419999919831753,
+          "encode_mask": 0.05008289963006973,
+          "retrieval": 0.02840438112616539,
+          "projection_readout": 0.011077024042606354,
+          "total": 0.143764303997159
+        },
+        {
+          "decode": 0.053662173449993134,
+          "encode_mask": 0.0500800684094429,
+          "retrieval": 0.02867240458726883,
+          "projection_readout": 0.011261701583862305,
+          "total": 0.14367634803056717
+        },
+        {
+          "decode": 0.055341266095638275,
+          "encode_mask": 0.050071075558662415,
+          "retrieval": 0.028604848310351372,
+          "projection_readout": 0.010923616588115692,
+          "total": 0.14494080655276775
+        },
+        {
+          "decode": 0.05407038331031799,
+          "encode_mask": 0.050149545073509216,
+          "retrieval": 0.028430558741092682,
+          "projection_readout": 0.011171368882060051,
+          "total": 0.14382185600697994
+        },
+        {
+          "decode": 0.05365600623190403,
+          "encode_mask": 0.050089484080672264,
+          "retrieval": 0.02829386107623577,
+          "projection_readout": 0.011183459311723709,
+          "total": 0.14322281070053577
+        },
+        {
+          "decode": 0.0536072701215744,
+          "encode_mask": 0.050068750977516174,
+          "retrieval": 0.02839229628443718,
+          "projection_readout": 0.011235196143388748,
+          "total": 0.1433035135269165
+        },
+        {
+          "decode": 0.053700581192970276,
+          "encode_mask": 0.050137320533394814,
+          "retrieval": 0.028659652918577194,
+          "projection_readout": 0.011284247040748596,
+          "total": 0.14378180168569088
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.054138201754540205,
+          "median": 0.05391940288245678,
+          "p95": 0.054862338583916426
+        },
+        "encode_mask": {
+          "mean": 0.050343481730669735,
+          "median": 0.05013951100409031,
+          "p95": 0.05127149848267436
+        },
+        "retrieval": {
+          "mean": 0.02848439821973443,
+          "median": 0.028441193513572216,
+          "p95": 0.02875489238649607
+        },
+        "projection_readout": {
+          "mean": 0.011147234402596951,
+          "median": 0.011148488149046898,
+          "p95": 0.011364593729376793
+        },
+        "total": {
+          "mean": 0.14411331610754133,
+          "median": 0.1438442086800933,
+          "p95": 0.1459861233830452
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "cashew",
+      "method": "lo",
+      "refs": [
+        "cashew/Data/Images/Normal/321.JPG",
+        "cashew/Data/Images/Normal/125.JPG",
+        "cashew/Data/Images/Normal/055.JPG",
+        "cashew/Data/Images/Normal/149.JPG"
+      ],
+      "calibration_ids": [
+        "cashew/Data/Images/Normal/000.JPG",
+        "cashew/Data/Images/Normal/001.JPG",
+        "cashew/Data/Images/Normal/002.JPG",
+        "cashew/Data/Images/Normal/003.JPG",
+        "cashew/Data/Images/Normal/004.JPG",
+        "cashew/Data/Images/Normal/005.JPG",
+        "cashew/Data/Images/Normal/007.JPG",
+        "cashew/Data/Images/Normal/008.JPG",
+        "cashew/Data/Images/Normal/009.JPG",
+        "cashew/Data/Images/Normal/010.JPG",
+        "cashew/Data/Images/Normal/011.JPG",
+        "cashew/Data/Images/Normal/014.JPG",
+        "cashew/Data/Images/Normal/015.JPG",
+        "cashew/Data/Images/Normal/016.JPG",
+        "cashew/Data/Images/Normal/017.JPG",
+        "cashew/Data/Images/Normal/018.JPG",
+        "cashew/Data/Images/Normal/019.JPG",
+        "cashew/Data/Images/Normal/020.JPG",
+        "cashew/Data/Images/Normal/021.JPG",
+        "cashew/Data/Images/Normal/022.JPG"
+      ],
+      "build_s": 2.269411588087678,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 2.502088342071218e-09,
+      "times": [
+        {
+          "decode": 0.05595720000565052,
+          "encode_mask": 0.04999745264649391,
+          "retrieval": 0.028752731159329414,
+          "projection_readout": 0.010902265086770058,
+          "total": 0.1456096488982439
+        },
+        {
+          "decode": 0.056112468242645264,
+          "encode_mask": 0.05017215199768543,
+          "retrieval": 0.028454111889004707,
+          "projection_readout": 0.011116256937384605,
+          "total": 0.14585498906672
+        },
+        {
+          "decode": 0.05618969909846783,
+          "encode_mask": 0.050039153546094894,
+          "retrieval": 0.028221633285284042,
+          "projection_readout": 0.011025559157133102,
+          "total": 0.14547604508697987
+        },
+        {
+          "decode": 0.05625554546713829,
+          "encode_mask": 0.05010594055056572,
+          "retrieval": 0.028663136065006256,
+          "projection_readout": 0.010894149541854858,
+          "total": 0.14591877162456512
+        },
+        {
+          "decode": 0.056019555777311325,
+          "encode_mask": 0.05001035891473293,
+          "retrieval": 0.028633037582039833,
+          "projection_readout": 0.010980043560266495,
+          "total": 0.14564299583435059
+        },
+        {
+          "decode": 0.05604507215321064,
+          "encode_mask": 0.050034137442708015,
+          "retrieval": 0.028296738862991333,
+          "projection_readout": 0.01108701154589653,
+          "total": 0.14546296000480652
+        },
+        {
+          "decode": 0.05568598210811615,
+          "encode_mask": 0.050327204167842865,
+          "retrieval": 0.028415584936738014,
+          "projection_readout": 0.01081978902220726,
+          "total": 0.1452485602349043
+        },
+        {
+          "decode": 0.05621647462248802,
+          "encode_mask": 0.05018569715321064,
+          "retrieval": 0.02880268730223179,
+          "projection_readout": 0.010952210053801537,
+          "total": 0.146157069131732
+        },
+        {
+          "decode": 0.05610825680196285,
+          "encode_mask": 0.050567176192998886,
+          "retrieval": 0.028386572375893593,
+          "projection_readout": 0.011046946048736572,
+          "total": 0.1461089514195919
+        },
+        {
+          "decode": 0.05608667805790901,
+          "encode_mask": 0.050094885751605034,
+          "retrieval": 0.028166484087705612,
+          "projection_readout": 0.010814325883984566,
+          "total": 0.14516237378120422
+        },
+        {
+          "decode": 0.05591193586587906,
+          "encode_mask": 0.050041476264595985,
+          "retrieval": 0.028650503605604172,
+          "projection_readout": 0.011196659877896309,
+          "total": 0.14580057561397552
+        },
+        {
+          "decode": 0.056219540536403656,
+          "encode_mask": 0.050055667757987976,
+          "retrieval": 0.028508024290204048,
+          "projection_readout": 0.010962914675474167,
+          "total": 0.14574614726006985
+        },
+        {
+          "decode": 0.05605839937925339,
+          "encode_mask": 0.049998944625258446,
+          "retrieval": 0.028226105496287346,
+          "projection_readout": 0.010687664151191711,
+          "total": 0.1449711136519909
+        },
+        {
+          "decode": 0.05651449225842953,
+          "encode_mask": 0.050012676045298576,
+          "retrieval": 0.028493747115135193,
+          "projection_readout": 0.010957466438412666,
+          "total": 0.14597838185727596
+        },
+        {
+          "decode": 0.05610468424856663,
+          "encode_mask": 0.05008390173316002,
+          "retrieval": 0.029434898868203163,
+          "projection_readout": 0.010844621807336807,
+          "total": 0.14646810665726662
+        },
+        {
+          "decode": 0.05595322512090206,
+          "encode_mask": 0.05004850588738918,
+          "retrieval": 0.02832690067589283,
+          "projection_readout": 0.010896511375904083,
+          "total": 0.14522514306008816
+        },
+        {
+          "decode": 0.056676823645830154,
+          "encode_mask": 0.05008809268474579,
+          "retrieval": 0.02834593690931797,
+          "projection_readout": 0.010941162705421448,
+          "total": 0.14605201594531536
+        },
+        {
+          "decode": 0.05581759475171566,
+          "encode_mask": 0.051297908648848534,
+          "retrieval": 0.02886390872299671,
+          "projection_readout": 0.011011458933353424,
+          "total": 0.14699087105691433
+        },
+        {
+          "decode": 0.055789340287446976,
+          "encode_mask": 0.051296137273311615,
+          "retrieval": 0.028442509472370148,
+          "projection_readout": 0.011022258549928665,
+          "total": 0.1465502455830574
+        },
+        {
+          "decode": 0.05603430233895779,
+          "encode_mask": 0.051830580458045006,
+          "retrieval": 0.02845931239426136,
+          "projection_readout": 0.01094687171280384,
+          "total": 0.147271066904068
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.05608786353841424,
+          "median": 0.0560725387185812,
+          "p95": 0.05652260882779956
+        },
+        "encode_mask": {
+          "mean": 0.05031440248712897,
+          "median": 0.050085997208952904,
+          "p95": 0.05132454223930836
+        },
+        "retrieval": {
+          "mean": 0.028527228254824878,
+          "median": 0.028456712141633034,
+          "p95": 0.028892458230257035
+        },
+        "projection_readout": {
+          "mean": 0.010955307353287935,
+          "median": 0.010954838246107101,
+          "p95": 0.01112027708441019
+        },
+        "total": {
+          "mean": 0.14588480163365602,
+          "median": 0.14582778234034777,
+          "p95": 0.14700488084927202
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "chewinggum",
+      "method": "lo",
+      "refs": [
+        "chewinggum/Data/Images/Normal/139.JPG",
+        "chewinggum/Data/Images/Normal/111.JPG",
+        "chewinggum/Data/Images/Normal/372.JPG",
+        "chewinggum/Data/Images/Normal/271.JPG"
+      ],
+      "calibration_ids": [
+        "chewinggum/Data/Images/Normal/000.JPG",
+        "chewinggum/Data/Images/Normal/001.JPG",
+        "chewinggum/Data/Images/Normal/002.JPG",
+        "chewinggum/Data/Images/Normal/003.JPG",
+        "chewinggum/Data/Images/Normal/004.JPG",
+        "chewinggum/Data/Images/Normal/005.JPG",
+        "chewinggum/Data/Images/Normal/007.JPG",
+        "chewinggum/Data/Images/Normal/008.JPG",
+        "chewinggum/Data/Images/Normal/009.JPG",
+        "chewinggum/Data/Images/Normal/010.JPG",
+        "chewinggum/Data/Images/Normal/011.JPG",
+        "chewinggum/Data/Images/Normal/014.JPG",
+        "chewinggum/Data/Images/Normal/015.JPG",
+        "chewinggum/Data/Images/Normal/016.JPG",
+        "chewinggum/Data/Images/Normal/017.JPG",
+        "chewinggum/Data/Images/Normal/018.JPG",
+        "chewinggum/Data/Images/Normal/019.JPG",
+        "chewinggum/Data/Images/Normal/020.JPG",
+        "chewinggum/Data/Images/Normal/021.JPG",
+        "chewinggum/Data/Images/Normal/022.JPG"
+      ],
+      "build_s": 2.268023394048214,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 3.6566128042148094e-09,
+      "times": [
+        {
+          "decode": 0.05497804470360279,
+          "encode_mask": 0.050053318962454796,
+          "retrieval": 0.02822890318930149,
+          "projection_readout": 0.011012587696313858,
+          "total": 0.14427285455167294
+        },
+        {
+          "decode": 0.054227448999881744,
+          "encode_mask": 0.05013931915163994,
+          "retrieval": 0.028259942308068275,
+          "projection_readout": 0.010789694264531136,
+          "total": 0.1434164047241211
+        },
+        {
+          "decode": 0.053936468437314034,
+          "encode_mask": 0.05008838325738907,
+          "retrieval": 0.028637737035751343,
+          "projection_readout": 0.011069715023040771,
+          "total": 0.14373230375349522
+        },
+        {
+          "decode": 0.05455336719751358,
+          "encode_mask": 0.050308676436543465,
+          "retrieval": 0.02878047525882721,
+          "projection_readout": 0.010997738689184189,
+          "total": 0.14464025758206844
+        },
+        {
+          "decode": 0.054281339049339294,
+          "encode_mask": 0.05013016797602177,
+          "retrieval": 0.028428450226783752,
+          "projection_readout": 0.011069715023040771,
+          "total": 0.14390967227518559
+        },
+        {
+          "decode": 0.054028259590268135,
+          "encode_mask": 0.0501442477107048,
+          "retrieval": 0.028274478390812874,
+          "projection_readout": 0.010954229161143303,
+          "total": 0.14340121485292912
+        },
+        {
+          "decode": 0.054306577891111374,
+          "encode_mask": 0.04998037777841091,
+          "retrieval": 0.028252551332116127,
+          "projection_readout": 0.010978000238537788,
+          "total": 0.1435175072401762
+        },
+        {
+          "decode": 0.054109472781419754,
+          "encode_mask": 0.050118496641516685,
+          "retrieval": 0.028640465810894966,
+          "projection_readout": 0.011067356914281845,
+          "total": 0.14393579214811325
+        },
+        {
+          "decode": 0.05385447479784489,
+          "encode_mask": 0.050038354471325874,
+          "retrieval": 0.028750242665410042,
+          "projection_readout": 0.011029316112399101,
+          "total": 0.1436723880469799
+        },
+        {
+          "decode": 0.05435757525265217,
+          "encode_mask": 0.050165118649601936,
+          "retrieval": 0.02849762886762619,
+          "projection_readout": 0.010988941416144371,
+          "total": 0.14400926418602467
+        },
+        {
+          "decode": 0.054698068648576736,
+          "encode_mask": 0.05007657781243324,
+          "retrieval": 0.028358057141304016,
+          "projection_readout": 0.011017734184861183,
+          "total": 0.14415043778717518
+        },
+        {
+          "decode": 0.05449595861136913,
+          "encode_mask": 0.05011088401079178,
+          "retrieval": 0.02826254814863205,
+          "projection_readout": 0.010978681966662407,
+          "total": 0.14384807273745537
+        },
+        {
+          "decode": 0.054488105699419975,
+          "encode_mask": 0.05027169547975063,
+          "retrieval": 0.028650574386119843,
+          "projection_readout": 0.010888218879699707,
+          "total": 0.14429859444499016
+        },
+        {
+          "decode": 0.05392303876578808,
+          "encode_mask": 0.05004928819835186,
+          "retrieval": 0.028788670897483826,
+          "projection_readout": 0.011158844456076622,
+          "total": 0.14391984231770039
+        },
+        {
+          "decode": 0.05397983640432358,
+          "encode_mask": 0.050172874704003334,
+          "retrieval": 0.02851126901805401,
+          "projection_readout": 0.010991167277097702,
+          "total": 0.14365514740347862
+        },
+        {
+          "decode": 0.05405526049435139,
+          "encode_mask": 0.050083527341485023,
+          "retrieval": 0.028297558426856995,
+          "projection_readout": 0.011145170778036118,
+          "total": 0.14358151704072952
+        },
+        {
+          "decode": 0.05405297875404358,
+          "encode_mask": 0.050255151465535164,
+          "retrieval": 0.02829008176922798,
+          "projection_readout": 0.011029237881302834,
+          "total": 0.14362744987010956
+        },
+        {
+          "decode": 0.05441386438906193,
+          "encode_mask": 0.05019627884030342,
+          "retrieval": 0.02866332419216633,
+          "projection_readout": 0.011019613593816757,
+          "total": 0.14429308101534843
+        },
+        {
+          "decode": 0.05456162430346012,
+          "encode_mask": 0.050279369577765465,
+          "retrieval": 0.028775334358215332,
+          "projection_readout": 0.011043999344110489,
+          "total": 0.1446603275835514
+        },
+        {
+          "decode": 0.054227882996201515,
+          "encode_mask": 0.05053890869021416,
+          "retrieval": 0.028418181464076042,
+          "projection_readout": 0.010971525683999062,
+          "total": 0.14415649883449078
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.05427648238837719,
+          "median": 0.054254611022770405,
+          "p95": 0.05471206745132804
+        },
+        "encode_mask": {
+          "mean": 0.050160050857812166,
+          "median": 0.05013474356383085,
+          "p95": 0.050320188049227
+        },
+        "retrieval": {
+          "mean": 0.028488323744386434,
+          "median": 0.02846303954720497,
+          "p95": 0.02878088504076004
+        },
+        "projection_readout": {
+          "mean": 0.011010074429214001,
+          "median": 0.01101516094058752,
+          "p95": 0.011145854461938142
+        },
+        "total": {
+          "mean": 0.1439349314197898,
+          "median": 0.14391475729644299,
+          "p95": 0.1446412610821426
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "fryum",
+      "method": "lo",
+      "refs": [
+        "fryum/Data/Images/Normal/262.JPG",
+        "fryum/Data/Images/Normal/248.JPG",
+        "fryum/Data/Images/Normal/288.JPG",
+        "fryum/Data/Images/Normal/275.JPG"
+      ],
+      "calibration_ids": [
+        "fryum/Data/Images/Normal/000.JPG",
+        "fryum/Data/Images/Normal/001.JPG",
+        "fryum/Data/Images/Normal/002.JPG",
+        "fryum/Data/Images/Normal/003.JPG",
+        "fryum/Data/Images/Normal/004.JPG",
+        "fryum/Data/Images/Normal/005.JPG",
+        "fryum/Data/Images/Normal/007.JPG",
+        "fryum/Data/Images/Normal/008.JPG",
+        "fryum/Data/Images/Normal/009.JPG",
+        "fryum/Data/Images/Normal/010.JPG",
+        "fryum/Data/Images/Normal/011.JPG",
+        "fryum/Data/Images/Normal/014.JPG",
+        "fryum/Data/Images/Normal/015.JPG",
+        "fryum/Data/Images/Normal/016.JPG",
+        "fryum/Data/Images/Normal/017.JPG",
+        "fryum/Data/Images/Normal/018.JPG",
+        "fryum/Data/Images/Normal/019.JPG",
+        "fryum/Data/Images/Normal/020.JPG",
+        "fryum/Data/Images/Normal/021.JPG",
+        "fryum/Data/Images/Normal/022.JPG"
+      ],
+      "build_s": 2.274002932012081,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 7.0385156036856245e-09,
+      "times": [
+        {
+          "decode": 0.05396588332951069,
+          "encode_mask": 0.04981042072176933,
+          "retrieval": 0.028746744617819786,
+          "projection_readout": 0.010893067345023155,
+          "total": 0.14341611601412296
+        },
+        {
+          "decode": 0.05282098799943924,
+          "encode_mask": 0.05011454597115517,
+          "retrieval": 0.028593311086297035,
+          "projection_readout": 0.010802853852510452,
+          "total": 0.1423316989094019
+        },
+        {
+          "decode": 0.0527636855840683,
+          "encode_mask": 0.05046828091144562,
+          "retrieval": 0.028364405035972595,
+          "projection_readout": 0.010912932455539703,
+          "total": 0.14250930398702621
+        },
+        {
+          "decode": 0.05282045155763626,
+          "encode_mask": 0.05037449859082699,
+          "retrieval": 0.028281867504119873,
+          "projection_readout": 0.010928750038146973,
+          "total": 0.1424055676907301
+        },
+        {
+          "decode": 0.05256812833249569,
+          "encode_mask": 0.04985279403626919,
+          "retrieval": 0.02823292650282383,
+          "projection_readout": 0.011003084480762482,
+          "total": 0.1416569333523512
+        },
+        {
+          "decode": 0.05279862321913242,
+          "encode_mask": 0.050096895545721054,
+          "retrieval": 0.0282271895557642,
+          "projection_readout": 0.010942367836833,
+          "total": 0.14206507615745068
+        },
+        {
+          "decode": 0.05267645977437496,
+          "encode_mask": 0.05006950534880161,
+          "retrieval": 0.02835923433303833,
+          "projection_readout": 0.011086324229836464,
+          "total": 0.14219152368605137
+        },
+        {
+          "decode": 0.05272881127893925,
+          "encode_mask": 0.05047664977610111,
+          "retrieval": 0.028616270050406456,
+          "projection_readout": 0.01101037859916687,
+          "total": 0.14283210970461369
+        },
+        {
+          "decode": 0.05273182690143585,
+          "encode_mask": 0.050135381519794464,
+          "retrieval": 0.0285931508988142,
+          "projection_readout": 0.011071555316448212,
+          "total": 0.14253191463649273
+        },
+        {
+          "decode": 0.05260471627116203,
+          "encode_mask": 0.04984175227582455,
+          "retrieval": 0.028650972992181778,
+          "projection_readout": 0.011171087622642517,
+          "total": 0.14226852916181087
+        },
+        {
+          "decode": 0.0529770702123642,
+          "encode_mask": 0.05010306462645531,
+          "retrieval": 0.028435634449124336,
+          "projection_readout": 0.011104332283139229,
+          "total": 0.14262010157108307
+        },
+        {
+          "decode": 0.052812134847044945,
+          "encode_mask": 0.0502497386187315,
+          "retrieval": 0.028301101177930832,
+          "projection_readout": 0.011052362620830536,
+          "total": 0.1424153372645378
+        },
+        {
+          "decode": 0.0528094582259655,
+          "encode_mask": 0.050202324986457825,
+          "retrieval": 0.028232645243406296,
+          "projection_readout": 0.010989457368850708,
+          "total": 0.14223388582468033
+        },
+        {
+          "decode": 0.05274103581905365,
+          "encode_mask": 0.049936072900891304,
+          "retrieval": 0.028274986892938614,
+          "projection_readout": 0.0109481792896986,
+          "total": 0.14190027490258217
+        },
+        {
+          "decode": 0.05281549505889416,
+          "encode_mask": 0.05005235970020294,
+          "retrieval": 0.028388695791363716,
+          "projection_readout": 0.011172953993082047,
+          "total": 0.14242950454354286
+        },
+        {
+          "decode": 0.05274367518723011,
+          "encode_mask": 0.05054633505642414,
+          "retrieval": 0.028658589348196983,
+          "projection_readout": 0.010893777012825012,
+          "total": 0.14284237660467625
+        },
+        {
+          "decode": 0.052711477503180504,
+          "encode_mask": 0.05020221509039402,
+          "retrieval": 0.028696877881884575,
+          "projection_readout": 0.01088077761232853,
+          "total": 0.14249134808778763
+        },
+        {
+          "decode": 0.0527324415743351,
+          "encode_mask": 0.0498627033084631,
+          "retrieval": 0.028704028576612473,
+          "projection_readout": 0.010899391025304794,
+          "total": 0.14219856448471546
+        },
+        {
+          "decode": 0.0527301412075758,
+          "encode_mask": 0.05003677122294903,
+          "retrieval": 0.02848193049430847,
+          "projection_readout": 0.01100672036409378,
+          "total": 0.14225556328892708
+        },
+        {
+          "decode": 0.05291600339114666,
+          "encode_mask": 0.05051076039671898,
+          "retrieval": 0.028261715546250343,
+          "projection_readout": 0.010906824842095375,
+          "total": 0.14259530417621136
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.05282342536374927,
+          "median": 0.052753680385649204,
+          "p95": 0.05302651086822152
+        },
+        "encode_mask": {
+          "mean": 0.05014715353026986,
+          "median": 0.05010880529880524,
+          "p95": 0.050512539129704236
+        },
+        "retrieval": {
+          "mean": 0.028455113898962735,
+          "median": 0.028412165120244026,
+          "p95": 0.02870616437867284
+        },
+        "projection_readout": {
+          "mean": 0.010983858909457921,
+          "median": 0.010968818329274654,
+          "p95": 0.011171180941164493
+        },
+        "total": {
+          "mean": 0.1424095517024398,
+          "median": 0.14241045247763395,
+          "p95": 0.1428710635751486
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "pipe_fryum",
+      "method": "lo",
+      "refs": [
+        "pipe_fryum/Data/Images/Normal/261.JPG",
+        "pipe_fryum/Data/Images/Normal/026.JPG",
+        "pipe_fryum/Data/Images/Normal/059.JPG",
+        "pipe_fryum/Data/Images/Normal/257.JPG"
+      ],
+      "calibration_ids": [
+        "pipe_fryum/Data/Images/Normal/000.JPG",
+        "pipe_fryum/Data/Images/Normal/001.JPG",
+        "pipe_fryum/Data/Images/Normal/002.JPG",
+        "pipe_fryum/Data/Images/Normal/003.JPG",
+        "pipe_fryum/Data/Images/Normal/004.JPG",
+        "pipe_fryum/Data/Images/Normal/005.JPG",
+        "pipe_fryum/Data/Images/Normal/007.JPG",
+        "pipe_fryum/Data/Images/Normal/008.JPG",
+        "pipe_fryum/Data/Images/Normal/009.JPG",
+        "pipe_fryum/Data/Images/Normal/010.JPG",
+        "pipe_fryum/Data/Images/Normal/011.JPG",
+        "pipe_fryum/Data/Images/Normal/014.JPG",
+        "pipe_fryum/Data/Images/Normal/015.JPG",
+        "pipe_fryum/Data/Images/Normal/016.JPG",
+        "pipe_fryum/Data/Images/Normal/017.JPG",
+        "pipe_fryum/Data/Images/Normal/018.JPG",
+        "pipe_fryum/Data/Images/Normal/019.JPG",
+        "pipe_fryum/Data/Images/Normal/020.JPG",
+        "pipe_fryum/Data/Images/Normal/021.JPG",
+        "pipe_fryum/Data/Images/Normal/022.JPG"
+      ],
+      "build_s": 2.258289786055684,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 4.718329810193822e-09,
+      "times": [
+        {
+          "decode": 0.054505227133631706,
+          "encode_mask": 0.04970259219408035,
+          "retrieval": 0.02822340466082096,
+          "projection_readout": 0.010919887572526932,
+          "total": 0.14335111156105995
+        },
+        {
+          "decode": 0.05458585545420647,
+          "encode_mask": 0.04993719607591629,
+          "retrieval": 0.028255511075258255,
+          "projection_readout": 0.011025682091712952,
+          "total": 0.14380424469709396
+        },
+        {
+          "decode": 0.05495067313313484,
+          "encode_mask": 0.05049893260002136,
+          "retrieval": 0.028637612238526344,
+          "projection_readout": 0.010727379471063614,
+          "total": 0.14481459744274616
+        },
+        {
+          "decode": 0.05488196760416031,
+          "encode_mask": 0.050028951838612556,
+          "retrieval": 0.028670113533735275,
+          "projection_readout": 0.010908139869570732,
+          "total": 0.14448917284607887
+        },
+        {
+          "decode": 0.05468083918094635,
+          "encode_mask": 0.049846939742565155,
+          "retrieval": 0.028333326801657677,
+          "projection_readout": 0.010894188657402992,
+          "total": 0.14375529438257217
+        },
+        {
+          "decode": 0.05483723059296608,
+          "encode_mask": 0.05003206431865692,
+          "retrieval": 0.02820967324078083,
+          "projection_readout": 0.010794907808303833,
+          "total": 0.14387387596070766
+        },
+        {
+          "decode": 0.054126014932990074,
+          "encode_mask": 0.05017252452671528,
+          "retrieval": 0.028527289628982544,
+          "projection_readout": 0.01108715683221817,
+          "total": 0.14391298592090607
+        },
+        {
+          "decode": 0.05589496158063412,
+          "encode_mask": 0.050433799624443054,
+          "retrieval": 0.028731422498822212,
+          "projection_readout": 0.011014943942427635,
+          "total": 0.14607512764632702
+        },
+        {
+          "decode": 0.05360124446451664,
+          "encode_mask": 0.049814995378255844,
+          "retrieval": 0.028508296236395836,
+          "projection_readout": 0.010791152715682983,
+          "total": 0.1427156887948513
+        },
+        {
+          "decode": 0.054684873670339584,
+          "encode_mask": 0.050159746780991554,
+          "retrieval": 0.028277043253183365,
+          "projection_readout": 0.010962460190057755,
+          "total": 0.14408412389457226
+        },
+        {
+          "decode": 0.05389359965920448,
+          "encode_mask": 0.0512971356511116,
+          "retrieval": 0.028319956734776497,
+          "projection_readout": 0.010936135426163673,
+          "total": 0.14444682747125626
+        },
+        {
+          "decode": 0.05455685406923294,
+          "encode_mask": 0.05386694706976414,
+          "retrieval": 0.028671035543084145,
+          "projection_readout": 0.01094120368361473,
+          "total": 0.14803604036569595
+        },
+        {
+          "decode": 0.054797250777482986,
+          "encode_mask": 0.050936147570610046,
+          "retrieval": 0.028349848464131355,
+          "projection_readout": 0.010860519483685493,
+          "total": 0.14494376629590988
+        },
+        {
+          "decode": 0.055048009380698204,
+          "encode_mask": 0.051116084679961205,
+          "retrieval": 0.028336938470602036,
+          "projection_readout": 0.010977059602737427,
+          "total": 0.14547809213399887
+        },
+        {
+          "decode": 0.05466380901634693,
+          "encode_mask": 0.05133500322699547,
+          "retrieval": 0.028501257300376892,
+          "projection_readout": 0.010947069153189659,
+          "total": 0.14544713869690895
+        },
+        {
+          "decode": 0.05417141504585743,
+          "encode_mask": 0.05182533524930477,
+          "retrieval": 0.028611069545149803,
+          "projection_readout": 0.01104501448571682,
+          "total": 0.14565283432602882
+        },
+        {
+          "decode": 0.05494832433760166,
+          "encode_mask": 0.05246881581842899,
+          "retrieval": 0.028259065002202988,
+          "projection_readout": 0.010999543592333794,
+          "total": 0.14667574875056744
+        },
+        {
+          "decode": 0.05471199378371239,
+          "encode_mask": 0.05211091227829456,
+          "retrieval": 0.028549419716000557,
+          "projection_readout": 0.01101815328001976,
+          "total": 0.14639047905802727
+        },
+        {
+          "decode": 0.05460423044860363,
+          "encode_mask": 0.05285477451980114,
+          "retrieval": 0.028626417741179466,
+          "projection_readout": 0.010919889435172081,
+          "total": 0.14700531214475632
+        },
+        {
+          "decode": 0.05492619425058365,
+          "encode_mask": 0.05295716039836407,
+          "retrieval": 0.02825920097529888,
+          "projection_readout": 0.010805955156683922,
+          "total": 0.14694851078093052
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.05465352842584252,
+          "median": 0.05468285642564297,
+          "p95": 0.055090356990695
+        },
+        "encode_mask": {
+          "mean": 0.05106980297714472,
+          "median": 0.050717540085315704,
+          "p95": 0.05300264973193407
+        },
+        "retrieval": {
+          "mean": 0.028442895133048297,
+          "median": 0.028425552882254124,
+          "p95": 0.028674054890871048
+        },
+        "projection_readout": {
+          "mean": 0.010928822122514248,
+          "median": 0.010938669554889202,
+          "p95": 0.011047121603041887
+        },
+        "total": {
+          "mean": 0.14509504865854977,
+          "median": 0.14487918186932802,
+          "p95": 0.1470568485558033
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "macaroni1",
+      "method": "lo",
+      "refs": [
+        "macaroni1/Data/Images/Normal/0877.JPG",
+        "macaroni1/Data/Images/Normal/0936.JPG",
+        "macaroni1/Data/Images/Normal/0744.JPG",
+        "macaroni1/Data/Images/Normal/0198.JPG"
+      ],
+      "calibration_ids": [
+        "macaroni1/Data/Images/Normal/0000.JPG",
+        "macaroni1/Data/Images/Normal/0001.JPG",
+        "macaroni1/Data/Images/Normal/0002.JPG",
+        "macaroni1/Data/Images/Normal/0003.JPG",
+        "macaroni1/Data/Images/Normal/0004.JPG",
+        "macaroni1/Data/Images/Normal/0005.JPG",
+        "macaroni1/Data/Images/Normal/0006.JPG",
+        "macaroni1/Data/Images/Normal/0007.JPG",
+        "macaroni1/Data/Images/Normal/0008.JPG",
+        "macaroni1/Data/Images/Normal/0009.JPG",
+        "macaroni1/Data/Images/Normal/0010.JPG",
+        "macaroni1/Data/Images/Normal/0012.JPG",
+        "macaroni1/Data/Images/Normal/0014.JPG",
+        "macaroni1/Data/Images/Normal/0015.JPG",
+        "macaroni1/Data/Images/Normal/0017.JPG",
+        "macaroni1/Data/Images/Normal/0018.JPG",
+        "macaroni1/Data/Images/Normal/0019.JPG",
+        "macaroni1/Data/Images/Normal/0020.JPG",
+        "macaroni1/Data/Images/Normal/0021.JPG",
+        "macaroni1/Data/Images/Normal/0022.JPG"
+      ],
+      "build_s": 2.3493097815662622,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 4.0426917091718195e-09,
+      "times": [
+        {
+          "decode": 0.059876229614019394,
+          "encode_mask": 0.05415992625057697,
+          "retrieval": 0.029459089040756226,
+          "projection_readout": 0.012337718158960342,
+          "total": 0.15583296306431293
+        },
+        {
+          "decode": 0.05939889885485172,
+          "encode_mask": 0.05251992680132389,
+          "retrieval": 0.029445085674524307,
+          "projection_readout": 0.012326184660196304,
+          "total": 0.15369009599089622
+        },
+        {
+          "decode": 0.059359146282076836,
+          "encode_mask": 0.05542726814746857,
+          "retrieval": 0.029520872980356216,
+          "projection_readout": 0.011926082894206047,
+          "total": 0.15623337030410767
+        },
+        {
+          "decode": 0.059116074815392494,
+          "encode_mask": 0.05284052714705467,
+          "retrieval": 0.02903992310166359,
+          "projection_readout": 0.012188760563731194,
+          "total": 0.15318528562784195
+        },
+        {
+          "decode": 0.05911795794963837,
+          "encode_mask": 0.05497540906071663,
+          "retrieval": 0.02942212112247944,
+          "projection_readout": 0.012034006416797638,
+          "total": 0.15554949454963207
+        },
+        {
+          "decode": 0.05928390100598335,
+          "encode_mask": 0.05210493132472038,
+          "retrieval": 0.029360972344875336,
+          "projection_readout": 0.012324614450335503,
+          "total": 0.15307441912591457
+        },
+        {
+          "decode": 0.05924860201776028,
+          "encode_mask": 0.05380974896252155,
+          "retrieval": 0.029154274612665176,
+          "projection_readout": 0.012669244781136513,
+          "total": 0.15488187037408352
+        },
+        {
+          "decode": 0.05917179584503174,
+          "encode_mask": 0.052723353728652,
+          "retrieval": 0.02933146432042122,
+          "projection_readout": 0.012364869937300682,
+          "total": 0.15359148383140564
+        },
+        {
+          "decode": 0.059231847524642944,
+          "encode_mask": 0.05260923132300377,
+          "retrieval": 0.02951676957309246,
+          "projection_readout": 0.012956811115145683,
+          "total": 0.15431465953588486
+        },
+        {
+          "decode": 0.05889617279171944,
+          "encode_mask": 0.05389595590531826,
+          "retrieval": 0.029193660244345665,
+          "projection_readout": 0.012516411021351814,
+          "total": 0.15450219996273518
+        },
+        {
+          "decode": 0.07429284788668156,
+          "encode_mask": 0.05487059988081455,
+          "retrieval": 0.02925589494407177,
+          "projection_readout": 0.015049947425723076,
+          "total": 0.17346929013729095
+        },
+        {
+          "decode": 0.07342798262834549,
+          "encode_mask": 0.054869046434760094,
+          "retrieval": 0.02950926311314106,
+          "projection_readout": 0.014708040282130241,
+          "total": 0.17251433245837688
+        },
+        {
+          "decode": 0.0692459549754858,
+          "encode_mask": 0.05283667892217636,
+          "retrieval": 0.028499197214841843,
+          "projection_readout": 0.010925708338618279,
+          "total": 0.16150753945112228
+        },
+        {
+          "decode": 0.05237322673201561,
+          "encode_mask": 0.05120116099715233,
+          "retrieval": 0.02833695523440838,
+          "projection_readout": 0.010720152407884598,
+          "total": 0.14263149537146091
+        },
+        {
+          "decode": 0.05221244692802429,
+          "encode_mask": 0.05094728246331215,
+          "retrieval": 0.02824050560593605,
+          "projection_readout": 0.010832775384187698,
+          "total": 0.1422330103814602
+        },
+        {
+          "decode": 0.05224218964576721,
+          "encode_mask": 0.05187981575727463,
+          "retrieval": 0.028271205723285675,
+          "projection_readout": 0.010786719620227814,
+          "total": 0.14317993074655533
+        },
+        {
+          "decode": 0.052034998312592506,
+          "encode_mask": 0.05235367827117443,
+          "retrieval": 0.02861756458878517,
+          "projection_readout": 0.011026710271835327,
+          "total": 0.14403295144438744
+        },
+        {
+          "decode": 0.05216735787689686,
+          "encode_mask": 0.053242847323417664,
+          "retrieval": 0.028710685670375824,
+          "projection_readout": 0.010816086083650589,
+          "total": 0.14493697695434093
+        },
+        {
+          "decode": 0.0522544477134943,
+          "encode_mask": 0.051027778536081314,
+          "retrieval": 0.028422748669981956,
+          "projection_readout": 0.011040089651942253,
+          "total": 0.14274506457149982
+        },
+        {
+          "decode": 0.05231538787484169,
+          "encode_mask": 0.0510530024766922,
+          "retrieval": 0.028283873572945595,
+          "projection_readout": 0.010942487046122551,
+          "total": 0.14259475097060204
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.0587633733637631,
+          "median": 0.05914487689733505,
+          "p95": 0.07347122589126229
+        },
+        "encode_mask": {
+          "mean": 0.05296740848571062,
+          "median": 0.05278001632541418,
+          "p95": 0.054998002015054226
+        },
+        "retrieval": {
+          "mean": 0.028979606367647646,
+          "median": 0.02917396742850542,
+          "p95": 0.02951697474345565
+        },
+        "projection_readout": {
+          "mean": 0.012024671025574207,
+          "median": 0.012111383490264416,
+          "p95": 0.014725135639309883
+        },
+        "total": {
+          "mean": 0.15273505924269556,
+          "median": 0.15364078991115093,
+          "p95": 0.1725620803423226
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "macaroni2",
+      "method": "lo",
+      "refs": [
+        "macaroni2/Data/Images/Normal/0332.JPG",
+        "macaroni2/Data/Images/Normal/0060.JPG",
+        "macaroni2/Data/Images/Normal/0810.JPG",
+        "macaroni2/Data/Images/Normal/0807.JPG"
+      ],
+      "calibration_ids": [
+        "macaroni2/Data/Images/Normal/0000.JPG",
+        "macaroni2/Data/Images/Normal/0001.JPG",
+        "macaroni2/Data/Images/Normal/0002.JPG",
+        "macaroni2/Data/Images/Normal/0003.JPG",
+        "macaroni2/Data/Images/Normal/0004.JPG",
+        "macaroni2/Data/Images/Normal/0005.JPG",
+        "macaroni2/Data/Images/Normal/0006.JPG",
+        "macaroni2/Data/Images/Normal/0007.JPG",
+        "macaroni2/Data/Images/Normal/0008.JPG",
+        "macaroni2/Data/Images/Normal/0009.JPG",
+        "macaroni2/Data/Images/Normal/0010.JPG",
+        "macaroni2/Data/Images/Normal/0012.JPG",
+        "macaroni2/Data/Images/Normal/0014.JPG",
+        "macaroni2/Data/Images/Normal/0015.JPG",
+        "macaroni2/Data/Images/Normal/0017.JPG",
+        "macaroni2/Data/Images/Normal/0018.JPG",
+        "macaroni2/Data/Images/Normal/0019.JPG",
+        "macaroni2/Data/Images/Normal/0020.JPG",
+        "macaroni2/Data/Images/Normal/0021.JPG",
+        "macaroni2/Data/Images/Normal/0022.JPG"
+      ],
+      "build_s": 2.267138659954071,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 7.45429289128463e-09,
+      "times": [
+        {
+          "decode": 0.05252302438020706,
+          "encode_mask": 0.05272233858704567,
+          "retrieval": 0.028568992391228676,
+          "projection_readout": 0.010858500376343727,
+          "total": 0.14467285573482513
+        },
+        {
+          "decode": 0.05229511298239231,
+          "encode_mask": 0.05328818038105965,
+          "retrieval": 0.02875116653740406,
+          "projection_readout": 0.010908497497439384,
+          "total": 0.1452429573982954
+        },
+        {
+          "decode": 0.052409153431653976,
+          "encode_mask": 0.05258229002356529,
+          "retrieval": 0.028403988108038902,
+          "projection_readout": 0.011059768497943878,
+          "total": 0.14445520006120205
+        },
+        {
+          "decode": 0.05242716148495674,
+          "encode_mask": 0.05311961658298969,
+          "retrieval": 0.028255240991711617,
+          "projection_readout": 0.010847318917512894,
+          "total": 0.14464933797717094
+        },
+        {
+          "decode": 0.05241888388991356,
+          "encode_mask": 0.053153468295931816,
+          "retrieval": 0.028580280020833015,
+          "projection_readout": 0.011015625670552254,
+          "total": 0.14516825787723064
+        },
+        {
+          "decode": 0.05255861394107342,
+          "encode_mask": 0.050681913271546364,
+          "retrieval": 0.028664972633123398,
+          "projection_readout": 0.010999726131558418,
+          "total": 0.1429052259773016
+        },
+        {
+          "decode": 0.05446084588766098,
+          "encode_mask": 0.05098835937678814,
+          "retrieval": 0.028525501489639282,
+          "projection_readout": 0.011037316173315048,
+          "total": 0.14501202292740345
+        },
+        {
+          "decode": 0.052889928221702576,
+          "encode_mask": 0.05314175225794315,
+          "retrieval": 0.028256049379706383,
+          "projection_readout": 0.011216279119253159,
+          "total": 0.14550400897860527
+        },
+        {
+          "decode": 0.0523414071649313,
+          "encode_mask": 0.0510743074119091,
+          "retrieval": 0.028333835303783417,
+          "projection_readout": 0.010952064767479897,
+          "total": 0.14270161464810371
+        },
+        {
+          "decode": 0.05375375971198082,
+          "encode_mask": 0.05075898393988609,
+          "retrieval": 0.028675468638539314,
+          "projection_readout": 0.010871317237615585,
+          "total": 0.1440595295280218
+        },
+        {
+          "decode": 0.052523259073495865,
+          "encode_mask": 0.05284482426941395,
+          "retrieval": 0.02864520438015461,
+          "projection_readout": 0.01096787117421627,
+          "total": 0.1449811588972807
+        },
+        {
+          "decode": 0.05267319269478321,
+          "encode_mask": 0.05237550102174282,
+          "retrieval": 0.02837188169360161,
+          "projection_readout": 0.011123325675725937,
+          "total": 0.14454390108585358
+        },
+        {
+          "decode": 0.05263462848961353,
+          "encode_mask": 0.051009610295295715,
+          "retrieval": 0.02822546660900116,
+          "projection_readout": 0.011104710400104523,
+          "total": 0.14297441579401493
+        },
+        {
+          "decode": 0.052633870393037796,
+          "encode_mask": 0.05301019921898842,
+          "retrieval": 0.0284714438021183,
+          "projection_readout": 0.010831626132130623,
+          "total": 0.14494713954627514
+        },
+        {
+          "decode": 0.052551090717315674,
+          "encode_mask": 0.05278696492314339,
+          "retrieval": 0.028780095279216766,
+          "projection_readout": 0.010945908725261688,
+          "total": 0.14506405964493752
+        },
+        {
+          "decode": 0.052512405440211296,
+          "encode_mask": 0.05099136382341385,
+          "retrieval": 0.02856830321252346,
+          "projection_readout": 0.010855715721845627,
+          "total": 0.14292778819799423
+        },
+        {
+          "decode": 0.05271484516561031,
+          "encode_mask": 0.052588777616620064,
+          "retrieval": 0.02832905761897564,
+          "projection_readout": 0.011094866320490837,
+          "total": 0.14472754672169685
+        },
+        {
+          "decode": 0.05262432433664799,
+          "encode_mask": 0.05310840345919132,
+          "retrieval": 0.028366204351186752,
+          "projection_readout": 0.010939152911305428,
+          "total": 0.1450380850583315
+        },
+        {
+          "decode": 0.052144017070531845,
+          "encode_mask": 0.05166914127767086,
+          "retrieval": 0.028657661750912666,
+          "projection_readout": 0.01085205189883709,
+          "total": 0.14332287199795246
+        },
+        {
+          "decode": 0.05271948501467705,
+          "encode_mask": 0.050916241481900215,
+          "retrieval": 0.028787076473236084,
+          "projection_readout": 0.010910162702202797,
+          "total": 0.14333296567201614
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.052690450474619864,
+          "median": 0.052554852329194546,
+          "p95": 0.053789114020764826
+        },
+        "encode_mask": {
+          "mean": 0.05214061187580228,
+          "median": 0.05258553382009268,
+          "p95": 0.053160203900188205
+        },
+        "retrieval": {
+          "mean": 0.028510894533246754,
+          "median": 0.02854690235108137,
+          "p95": 0.028780444338917733
+        },
+        "projection_readout": {
+          "mean": 0.010969590302556754,
+          "median": 0.010948986746370792,
+          "p95": 0.011127973347902298
+        },
+        "total": {
+          "mean": 0.14431154718622566,
+          "median": 0.14466109685599804,
+          "p95": 0.1452560099773109
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "pcb1",
+      "method": "lo",
+      "refs": [
+        "pcb1/Data/Images/Normal/0369.JPG",
+        "pcb1/Data/Images/Normal/0340.JPG",
+        "pcb1/Data/Images/Normal/0292.JPG",
+        "pcb1/Data/Images/Normal/0775.JPG"
+      ],
+      "calibration_ids": [
+        "pcb1/Data/Images/Normal/0000.JPG",
+        "pcb1/Data/Images/Normal/0001.JPG",
+        "pcb1/Data/Images/Normal/0002.JPG",
+        "pcb1/Data/Images/Normal/0003.JPG",
+        "pcb1/Data/Images/Normal/0004.JPG",
+        "pcb1/Data/Images/Normal/0005.JPG",
+        "pcb1/Data/Images/Normal/0006.JPG",
+        "pcb1/Data/Images/Normal/0007.JPG",
+        "pcb1/Data/Images/Normal/0008.JPG",
+        "pcb1/Data/Images/Normal/0009.JPG",
+        "pcb1/Data/Images/Normal/0010.JPG",
+        "pcb1/Data/Images/Normal/0012.JPG",
+        "pcb1/Data/Images/Normal/0014.JPG",
+        "pcb1/Data/Images/Normal/0015.JPG",
+        "pcb1/Data/Images/Normal/0017.JPG",
+        "pcb1/Data/Images/Normal/0018.JPG",
+        "pcb1/Data/Images/Normal/0019.JPG",
+        "pcb1/Data/Images/Normal/0020.JPG",
+        "pcb1/Data/Images/Normal/0021.JPG",
+        "pcb1/Data/Images/Normal/0022.JPG"
+      ],
+      "build_s": 2.267380015924573,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 1.150812153905001e-09,
+      "times": [
+        {
+          "decode": 0.05462166108191013,
+          "encode_mask": 0.053228847682476044,
+          "retrieval": 0.028574051335453987,
+          "projection_readout": 0.01082906685769558,
+          "total": 0.14725362695753574
+        },
+        {
+          "decode": 0.056168531998991966,
+          "encode_mask": 0.052177563309669495,
+          "retrieval": 0.028262656182050705,
+          "projection_readout": 0.010899627581238747,
+          "total": 0.1475083790719509
+        },
+        {
+          "decode": 0.05511202663183212,
+          "encode_mask": 0.05217846296727657,
+          "retrieval": 0.02872222103178501,
+          "projection_readout": 0.01086105965077877,
+          "total": 0.14687377028167248
+        },
+        {
+          "decode": 0.054954806342720985,
+          "encode_mask": 0.05353812128305435,
+          "retrieval": 0.028492948040366173,
+          "projection_readout": 0.01082126796245575,
+          "total": 0.14780714362859726
+        },
+        {
+          "decode": 0.05470656603574753,
+          "encode_mask": 0.05296826362609863,
+          "retrieval": 0.02831129916012287,
+          "projection_readout": 0.010925684124231339,
+          "total": 0.14691181294620037
+        },
+        {
+          "decode": 0.054751429706811905,
+          "encode_mask": 0.05244184285402298,
+          "retrieval": 0.028697490692138672,
+          "projection_readout": 0.01083129458129406,
+          "total": 0.14672205783426762
+        },
+        {
+          "decode": 0.054585205391049385,
+          "encode_mask": 0.05282954126596451,
+          "retrieval": 0.028545230627059937,
+          "projection_readout": 0.010803688317537308,
+          "total": 0.14676366560161114
+        },
+        {
+          "decode": 0.05458739399909973,
+          "encode_mask": 0.052746403962373734,
+          "retrieval": 0.028339870274066925,
+          "projection_readout": 0.011200612410902977,
+          "total": 0.14687428064644337
+        },
+        {
+          "decode": 0.05495535582304001,
+          "encode_mask": 0.05233742296695709,
+          "retrieval": 0.028735965490341187,
+          "projection_readout": 0.01093296892940998,
+          "total": 0.14696171320974827
+        },
+        {
+          "decode": 0.05505358800292015,
+          "encode_mask": 0.052576323971152306,
+          "retrieval": 0.028281431645154953,
+          "projection_readout": 0.010910196229815483,
+          "total": 0.1468215398490429
+        },
+        {
+          "decode": 0.05478339456021786,
+          "encode_mask": 0.051872801035642624,
+          "retrieval": 0.028385549783706665,
+          "projection_readout": 0.010977383702993393,
+          "total": 0.14601912908256054
+        },
+        {
+          "decode": 0.05483327992260456,
+          "encode_mask": 0.05263170041143894,
+          "retrieval": 0.028747834265232086,
+          "projection_readout": 0.011033326387405396,
+          "total": 0.14724614098668098
+        },
+        {
+          "decode": 0.05475863628089428,
+          "encode_mask": 0.053283391520380974,
+          "retrieval": 0.028348427265882492,
+          "projection_readout": 0.010843073949217796,
+          "total": 0.14723352901637554
+        },
+        {
+          "decode": 0.054954083636403084,
+          "encode_mask": 0.050938019528985023,
+          "retrieval": 0.028396528214216232,
+          "projection_readout": 0.010902944952249527,
+          "total": 0.14519157633185387
+        },
+        {
+          "decode": 0.05455722473561764,
+          "encode_mask": 0.05264816805720329,
+          "retrieval": 0.028784073889255524,
+          "projection_readout": 0.010831225663423538,
+          "total": 0.1468206923455
+        },
+        {
+          "decode": 0.05511440522968769,
+          "encode_mask": 0.05175086110830307,
+          "retrieval": 0.028451452031731606,
+          "projection_readout": 0.01091979444026947,
+          "total": 0.14623651280999184
+        },
+        {
+          "decode": 0.055280059576034546,
+          "encode_mask": 0.052049191668629646,
+          "retrieval": 0.028425848111510277,
+          "projection_readout": 0.011071408167481422,
+          "total": 0.1468265075236559
+        },
+        {
+          "decode": 0.055019330233335495,
+          "encode_mask": 0.05366284213960171,
+          "retrieval": 0.028767544776201248,
+          "projection_readout": 0.010919839143753052,
+          "total": 0.1483695562928915
+        },
+        {
+          "decode": 0.054821282625198364,
+          "encode_mask": 0.053670719265937805,
+          "retrieval": 0.028392884880304337,
+          "projection_readout": 0.010975895449519157,
+          "total": 0.14786078222095966
+        },
+        {
+          "decode": 0.054886143654584885,
+          "encode_mask": 0.05204102210700512,
+          "retrieval": 0.02870950661599636,
+          "projection_readout": 0.011023042723536491,
+          "total": 0.14665971510112286
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.05492522027343512,
+          "median": 0.05485971178859472,
+          "p95": 0.05532448319718242
+        },
+        "encode_mask": {
+          "mean": 0.0525785755366087,
+          "median": 0.052604012191295624,
+          "p95": 0.05366323599591851
+        },
+        "retrieval": {
+          "mean": 0.028518640715628863,
+          "median": 0.02847220003604889,
+          "p95": 0.02876837123185396
+        },
+        "projection_readout": {
+          "mean": 0.010925670061260462,
+          "median": 0.010914995335042477,
+          "p95": 0.0110778683796525
+        },
+        "total": {
+          "mean": 0.14694810658693314,
+          "median": 0.14687402546405792,
+          "p95": 0.14788622092455625
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "pcb2",
+      "method": "lo",
+      "refs": [
+        "pcb2/Data/Images/Normal/0189.JPG",
+        "pcb2/Data/Images/Normal/0546.JPG",
+        "pcb2/Data/Images/Normal/0077.JPG",
+        "pcb2/Data/Images/Normal/0701.JPG"
+      ],
+      "calibration_ids": [
+        "pcb2/Data/Images/Normal/0000.JPG",
+        "pcb2/Data/Images/Normal/0001.JPG",
+        "pcb2/Data/Images/Normal/0002.JPG",
+        "pcb2/Data/Images/Normal/0003.JPG",
+        "pcb2/Data/Images/Normal/0004.JPG",
+        "pcb2/Data/Images/Normal/0005.JPG",
+        "pcb2/Data/Images/Normal/0006.JPG",
+        "pcb2/Data/Images/Normal/0007.JPG",
+        "pcb2/Data/Images/Normal/0008.JPG",
+        "pcb2/Data/Images/Normal/0009.JPG",
+        "pcb2/Data/Images/Normal/0010.JPG",
+        "pcb2/Data/Images/Normal/0012.JPG",
+        "pcb2/Data/Images/Normal/0014.JPG",
+        "pcb2/Data/Images/Normal/0015.JPG",
+        "pcb2/Data/Images/Normal/0017.JPG",
+        "pcb2/Data/Images/Normal/0018.JPG",
+        "pcb2/Data/Images/Normal/0019.JPG",
+        "pcb2/Data/Images/Normal/0020.JPG",
+        "pcb2/Data/Images/Normal/0021.JPG",
+        "pcb2/Data/Images/Normal/0022.JPG"
+      ],
+      "build_s": 2.2753277458250523,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 3.3262183424254133e-09,
+      "times": [
+        {
+          "decode": 0.05489359609782696,
+          "encode_mask": 0.053730856627225876,
+          "retrieval": 0.028408151119947433,
+          "projection_readout": 0.010857732966542244,
+          "total": 0.1478903368115425
+        },
+        {
+          "decode": 0.05451191030442715,
+          "encode_mask": 0.05114501900970936,
+          "retrieval": 0.02839094027876854,
+          "projection_readout": 0.010781710967421532,
+          "total": 0.14482958056032658
+        },
+        {
+          "decode": 0.05451819486916065,
+          "encode_mask": 0.05127363093197346,
+          "retrieval": 0.028883064165711403,
+          "projection_readout": 0.010932670906186104,
+          "total": 0.14560756087303162
+        },
+        {
+          "decode": 0.054511187598109245,
+          "encode_mask": 0.052791777998209,
+          "retrieval": 0.02858753874897957,
+          "projection_readout": 0.010807627812027931,
+          "total": 0.14669813215732574
+        },
+        {
+          "decode": 0.054676810279488564,
+          "encode_mask": 0.0513796154409647,
+          "retrieval": 0.028323952108621597,
+          "projection_readout": 0.01092522032558918,
+          "total": 0.14530559815466404
+        },
+        {
+          "decode": 0.05460256151854992,
+          "encode_mask": 0.05258381552994251,
+          "retrieval": 0.028671711683273315,
+          "projection_readout": 0.010995084419846535,
+          "total": 0.14685317315161228
+        },
+        {
+          "decode": 0.05494392104446888,
+          "encode_mask": 0.05335040204226971,
+          "retrieval": 0.02852596528828144,
+          "projection_readout": 0.010890703648328781,
+          "total": 0.1477109920233488
+        },
+        {
+          "decode": 0.054495444521307945,
+          "encode_mask": 0.05118289776146412,
+          "retrieval": 0.028339779004454613,
+          "projection_readout": 0.01095484383404255,
+          "total": 0.14497296512126923
+        },
+        {
+          "decode": 0.05445394478738308,
+          "encode_mask": 0.05265221372246742,
+          "retrieval": 0.028744688257575035,
+          "projection_readout": 0.01095336303114891,
+          "total": 0.14680420979857445
+        },
+        {
+          "decode": 0.0545458048582077,
+          "encode_mask": 0.05325002409517765,
+          "retrieval": 0.02855285257101059,
+          "projection_readout": 0.010589910671114922,
+          "total": 0.14693859219551086
+        },
+        {
+          "decode": 0.05478656478226185,
+          "encode_mask": 0.052673375234007835,
+          "retrieval": 0.028374772518873215,
+          "projection_readout": 0.010950904339551926,
+          "total": 0.14678561687469482
+        },
+        {
+          "decode": 0.054767778143286705,
+          "encode_mask": 0.053456591442227364,
+          "retrieval": 0.02876896969974041,
+          "projection_readout": 0.01092950813472271,
+          "total": 0.1479228474199772
+        },
+        {
+          "decode": 0.05508672073483467,
+          "encode_mask": 0.05449915677309036,
+          "retrieval": 0.028845416381955147,
+          "projection_readout": 0.012543616816401482,
+          "total": 0.15097491070628166
+        },
+        {
+          "decode": 0.05674455687403679,
+          "encode_mask": 0.054211558774113655,
+          "retrieval": 0.028832104057073593,
+          "projection_readout": 0.010928412899374962,
+          "total": 0.150716632604599
+        },
+        {
+          "decode": 0.05496557429432869,
+          "encode_mask": 0.05275849439203739,
+          "retrieval": 0.028380611911416054,
+          "projection_readout": 0.010926660150289536,
+          "total": 0.14703134074807167
+        },
+        {
+          "decode": 0.0544001255184412,
+          "encode_mask": 0.05113711580634117,
+          "retrieval": 0.028554365038871765,
+          "projection_readout": 0.01087656244635582,
+          "total": 0.14496816881000996
+        },
+        {
+          "decode": 0.05511227250099182,
+          "encode_mask": 0.051218025386333466,
+          "retrieval": 0.029041126370429993,
+          "projection_readout": 0.011206857860088348,
+          "total": 0.14657828211784363
+        },
+        {
+          "decode": 0.05561448074877262,
+          "encode_mask": 0.05137172155082226,
+          "retrieval": 0.028449401259422302,
+          "projection_readout": 0.01105254516005516,
+          "total": 0.14648814871907234
+        },
+        {
+          "decode": 0.054624758660793304,
+          "encode_mask": 0.050955021753907204,
+          "retrieval": 0.028394345194101334,
+          "projection_readout": 0.010870039463043213,
+          "total": 0.14484416507184505
+        },
+        {
+          "decode": 0.05465342290699482,
+          "encode_mask": 0.05268251150846481,
+          "retrieval": 0.028813935816287994,
+          "projection_readout": 0.011069780215620995,
+          "total": 0.14721965044736862
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.05484548155218363,
+          "median": 0.05466511659324169,
+          "p95": 0.05567098455503583
+        },
+        "encode_mask": {
+          "mean": 0.05241519128903747,
+          "median": 0.05266279447823763,
+          "p95": 0.05422593867406249
+        },
+        "retrieval": {
+          "mean": 0.028594184573739766,
+          "median": 0.028553608804941177,
+          "p95": 0.02889096727594733
+        },
+        "projection_readout": {
+          "mean": 0.011002187803387641,
+          "median": 0.010928960517048836,
+          "p95": 0.011273695807904006
+        },
+        "total": {
+          "mean": 0.1468570452183485,
+          "median": 0.14679491333663464,
+          "p95": 0.15072954650968312
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "pcb3",
+      "method": "lo",
+      "refs": [
+        "pcb3/Data/Images/Normal/0818.JPG",
+        "pcb3/Data/Images/Normal/0753.JPG",
+        "pcb3/Data/Images/Normal/0317.JPG",
+        "pcb3/Data/Images/Normal/0321.JPG"
+      ],
+      "calibration_ids": [
+        "pcb3/Data/Images/Normal/0000.JPG",
+        "pcb3/Data/Images/Normal/0001.JPG",
+        "pcb3/Data/Images/Normal/0002.JPG",
+        "pcb3/Data/Images/Normal/0003.JPG",
+        "pcb3/Data/Images/Normal/0004.JPG",
+        "pcb3/Data/Images/Normal/0005.JPG",
+        "pcb3/Data/Images/Normal/0006.JPG",
+        "pcb3/Data/Images/Normal/0007.JPG",
+        "pcb3/Data/Images/Normal/0008.JPG",
+        "pcb3/Data/Images/Normal/0009.JPG",
+        "pcb3/Data/Images/Normal/0010.JPG",
+        "pcb3/Data/Images/Normal/0012.JPG",
+        "pcb3/Data/Images/Normal/0014.JPG",
+        "pcb3/Data/Images/Normal/0015.JPG",
+        "pcb3/Data/Images/Normal/0017.JPG",
+        "pcb3/Data/Images/Normal/0018.JPG",
+        "pcb3/Data/Images/Normal/0019.JPG",
+        "pcb3/Data/Images/Normal/0020.JPG",
+        "pcb3/Data/Images/Normal/0021.JPG",
+        "pcb3/Data/Images/Normal/0022.JPG"
+      ],
+      "build_s": 2.2697341442108154,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 1.9341068607792167e-09,
+      "times": [
+        {
+          "decode": 0.053978634998202324,
+          "encode_mask": 0.052530255168676376,
+          "retrieval": 0.02874968945980072,
+          "projection_readout": 0.010746724903583527,
+          "total": 0.14600530453026295
+        },
+        {
+          "decode": 0.05257822014391422,
+          "encode_mask": 0.052751319482922554,
+          "retrieval": 0.028778184205293655,
+          "projection_readout": 0.011749984696507454,
+          "total": 0.14585770852863789
+        },
+        {
+          "decode": 0.052949173375964165,
+          "encode_mask": 0.05391569808125496,
+          "retrieval": 0.02837570384144783,
+          "projection_readout": 0.010871324688196182,
+          "total": 0.14611189998686314
+        },
+        {
+          "decode": 0.05286853946745396,
+          "encode_mask": 0.05230383947491646,
+          "retrieval": 0.028687093406915665,
+          "projection_readout": 0.010856201872229576,
+          "total": 0.14471567422151566
+        },
+        {
+          "decode": 0.05226672440767288,
+          "encode_mask": 0.05172119103372097,
+          "retrieval": 0.028832264244556427,
+          "projection_readout": 0.010808620601892471,
+          "total": 0.14362880028784275
+        },
+        {
+          "decode": 0.052295295521616936,
+          "encode_mask": 0.051823101937770844,
+          "retrieval": 0.028872381895780563,
+          "projection_readout": 0.010852387174963951,
+          "total": 0.1438431665301323
+        },
+        {
+          "decode": 0.05236978456377983,
+          "encode_mask": 0.052424633875489235,
+          "retrieval": 0.028522605076432228,
+          "projection_readout": 0.010938268154859543,
+          "total": 0.14425529167056084
+        },
+        {
+          "decode": 0.0524978693574667,
+          "encode_mask": 0.052870726212859154,
+          "retrieval": 0.028363101184368134,
+          "projection_readout": 0.010803384706377983,
+          "total": 0.14453508146107197
+        },
+        {
+          "decode": 0.05261468328535557,
+          "encode_mask": 0.05321396887302399,
+          "retrieval": 0.028725307434797287,
+          "projection_readout": 0.011004475876688957,
+          "total": 0.1455584354698658
+        },
+        {
+          "decode": 0.052222512662410736,
+          "encode_mask": 0.05113292299211025,
+          "retrieval": 0.0287453792989254,
+          "projection_readout": 0.010921204462647438,
+          "total": 0.14302201941609383
+        },
+        {
+          "decode": 0.052806613966822624,
+          "encode_mask": 0.053029268980026245,
+          "retrieval": 0.028532303869724274,
+          "projection_readout": 0.01105913519859314,
+          "total": 0.14542732201516628
+        },
+        {
+          "decode": 0.052248911932110786,
+          "encode_mask": 0.052724871784448624,
+          "retrieval": 0.028432555496692657,
+          "projection_readout": 0.010808199644088745,
+          "total": 0.1442145388573408
+        },
+        {
+          "decode": 0.05223037116229534,
+          "encode_mask": 0.054213179275393486,
+          "retrieval": 0.028642889112234116,
+          "projection_readout": 0.011169198900461197,
+          "total": 0.14625563845038414
+        },
+        {
+          "decode": 0.052307214587926865,
+          "encode_mask": 0.05393682233989239,
+          "retrieval": 0.02879597805440426,
+          "projection_readout": 0.010859286412596703,
+          "total": 0.1458993013948202
+        },
+        {
+          "decode": 0.052273426204919815,
+          "encode_mask": 0.05139722488820553,
+          "retrieval": 0.0285781342536211,
+          "projection_readout": 0.010919418185949326,
+          "total": 0.14316820353269577
+        },
+        {
+          "decode": 0.05306021496653557,
+          "encode_mask": 0.053198810666799545,
+          "retrieval": 0.028430549427866936,
+          "projection_readout": 0.010991347953677177,
+          "total": 0.14568092301487923
+        },
+        {
+          "decode": 0.0529436320066452,
+          "encode_mask": 0.05335763655602932,
+          "retrieval": 0.0286874882876873,
+          "projection_readout": 0.010947450995445251,
+          "total": 0.14593620784580708
+        },
+        {
+          "decode": 0.0529563594609499,
+          "encode_mask": 0.05281946808099747,
+          "retrieval": 0.02879851683974266,
+          "projection_readout": 0.010880965739488602,
+          "total": 0.14545531012117863
+        },
+        {
+          "decode": 0.05271203629672527,
+          "encode_mask": 0.05136539228260517,
+          "retrieval": 0.02854105271399021,
+          "projection_readout": 0.010868506506085396,
+          "total": 0.14348698779940605
+        },
+        {
+          "decode": 0.05224786698818207,
+          "encode_mask": 0.05310220271348953,
+          "retrieval": 0.028430500999093056,
+          "projection_readout": 0.011038430035114288,
+          "total": 0.14481900073587894
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.05262140426784754,
+          "median": 0.05253804475069046,
+          "p95": 0.0531061359681189
+        },
+        "encode_mask": {
+          "mean": 0.0526916267350316,
+          "median": 0.05278539378196001,
+          "p95": 0.05395064018666744
+        },
+        "retrieval": {
+          "mean": 0.028626083955168725,
+          "median": 0.02866499125957489,
+          "p95": 0.028834270127117635
+        },
+        "projection_readout": {
+          "mean": 0.010954725835472346,
+          "median": 0.010900191962718964,
+          "p95": 0.01119823819026351
+        },
+        "total": {
+          "mean": 0.14489384079352022,
+          "median": 0.1451231613755226,
+          "p95": 0.1461190869100392
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    },
+    {
+      "class": "pcb4",
+      "method": "lo",
+      "refs": [
+        "pcb4/Data/Images/Normal/0081.JPG",
+        "pcb4/Data/Images/Normal/0927.JPG",
+        "pcb4/Data/Images/Normal/0478.JPG",
+        "pcb4/Data/Images/Normal/0163.JPG"
+      ],
+      "calibration_ids": [
+        "pcb4/Data/Images/Normal/0000.JPG",
+        "pcb4/Data/Images/Normal/0001.JPG",
+        "pcb4/Data/Images/Normal/0002.JPG",
+        "pcb4/Data/Images/Normal/0003.JPG",
+        "pcb4/Data/Images/Normal/0004.JPG",
+        "pcb4/Data/Images/Normal/0005.JPG",
+        "pcb4/Data/Images/Normal/0006.JPG",
+        "pcb4/Data/Images/Normal/0007.JPG",
+        "pcb4/Data/Images/Normal/0008.JPG",
+        "pcb4/Data/Images/Normal/0009.JPG",
+        "pcb4/Data/Images/Normal/0010.JPG",
+        "pcb4/Data/Images/Normal/0012.JPG",
+        "pcb4/Data/Images/Normal/0014.JPG",
+        "pcb4/Data/Images/Normal/0015.JPG",
+        "pcb4/Data/Images/Normal/0017.JPG",
+        "pcb4/Data/Images/Normal/0018.JPG",
+        "pcb4/Data/Images/Normal/0019.JPG",
+        "pcb4/Data/Images/Normal/0020.JPG",
+        "pcb4/Data/Images/Normal/0021.JPG",
+        "pcb4/Data/Images/Normal/0022.JPG"
+      ],
+      "build_s": 2.306201133877039,
+      "bank_tokens": [
+        32768,
+        131072
+      ],
+      "parity_error": 2.071461863151214e-09,
+      "times": [
+        {
+          "decode": 0.05438121780753136,
+          "encode_mask": 0.053556889295578,
+          "retrieval": 0.02878609672188759,
+          "projection_readout": 0.011301400139927864,
+          "total": 0.1480256039649248
+        },
+        {
+          "decode": 0.054871099069714546,
+          "encode_mask": 0.05312761478126049,
+          "retrieval": 0.028780320659279823,
+          "projection_readout": 0.011041766032576561,
+          "total": 0.14782080054283142
+        },
+        {
+          "decode": 0.054518019780516624,
+          "encode_mask": 0.052952058613300323,
+          "retrieval": 0.02844712883234024,
+          "projection_readout": 0.010844577103853226,
+          "total": 0.14676178433001041
+        },
+        {
+          "decode": 0.05462435632944107,
+          "encode_mask": 0.05298453941941261,
+          "retrieval": 0.028881410136818886,
+          "projection_readout": 0.01101299561560154,
+          "total": 0.1475033015012741
+        },
+        {
+          "decode": 0.05510903708636761,
+          "encode_mask": 0.05376814305782318,
+          "retrieval": 0.028520599007606506,
+          "projection_readout": 0.011446688324213028,
+          "total": 0.14884446747601032
+        },
+        {
+          "decode": 0.0554162934422493,
+          "encode_mask": 0.053600143641233444,
+          "retrieval": 0.02888358384370804,
+          "projection_readout": 0.011253155767917633,
+          "total": 0.1491531766951084
+        },
+        {
+          "decode": 0.05624600872397423,
+          "encode_mask": 0.053195783868432045,
+          "retrieval": 0.028645755723118782,
+          "projection_readout": 0.011077720671892166,
+          "total": 0.14916526898741722
+        },
+        {
+          "decode": 0.054632462561130524,
+          "encode_mask": 0.05332866683602333,
+          "retrieval": 0.02861597016453743,
+          "projection_readout": 0.010999307036399841,
+          "total": 0.14757640659809113
+        },
+        {
+          "decode": 0.05463746376335621,
+          "encode_mask": 0.05149557255208492,
+          "retrieval": 0.028938034549355507,
+          "projection_readout": 0.010799728333950043,
+          "total": 0.14587079919874668
+        },
+        {
+          "decode": 0.054563386365771294,
+          "encode_mask": 0.05313245952129364,
+          "retrieval": 0.028499532490968704,
+          "projection_readout": 0.010807665064930916,
+          "total": 0.14700304344296455
+        },
+        {
+          "decode": 0.054395103827118874,
+          "encode_mask": 0.05497175268828869,
+          "retrieval": 0.02877637930214405,
+          "projection_readout": 0.01122346892952919,
+          "total": 0.1493667047470808
+        },
+        {
+          "decode": 0.05439295619726181,
+          "encode_mask": 0.05104929581284523,
+          "retrieval": 0.02891901135444641,
+          "projection_readout": 0.010824944823980331,
+          "total": 0.14518620818853378
+        },
+        {
+          "decode": 0.05478112772107124,
+          "encode_mask": 0.051118748262524605,
+          "retrieval": 0.028510617092251778,
+          "projection_readout": 0.010989774018526077,
+          "total": 0.1454002670943737
+        },
+        {
+          "decode": 0.05458945967257023,
+          "encode_mask": 0.050511620938777924,
+          "retrieval": 0.0285741426050663,
+          "projection_readout": 0.01075071468949318,
+          "total": 0.14442593790590763
+        },
+        {
+          "decode": 0.05418851412832737,
+          "encode_mask": 0.051502471789717674,
+          "retrieval": 0.028833357617259026,
+          "projection_readout": 0.010876337066292763,
+          "total": 0.14540068060159683
+        },
+        {
+          "decode": 0.05434391275048256,
+          "encode_mask": 0.05138375982642174,
+          "retrieval": 0.028818078339099884,
+          "projection_readout": 0.010988432914018631,
+          "total": 0.1455341838300228
+        },
+        {
+          "decode": 0.05469890497624874,
+          "encode_mask": 0.05130467005074024,
+          "retrieval": 0.02850344032049179,
+          "projection_readout": 0.010835351422429085,
+          "total": 0.14534236676990986
+        },
+        {
+          "decode": 0.05428247153759003,
+          "encode_mask": 0.05043010413646698,
+          "retrieval": 0.028536822646856308,
+          "projection_readout": 0.010870508849620819,
+          "total": 0.14411990717053413
+        },
+        {
+          "decode": 0.05447206646203995,
+          "encode_mask": 0.050280820578336716,
+          "retrieval": 0.028956718742847443,
+          "projection_readout": 0.01094488613307476,
+          "total": 0.14465449191629887
+        },
+        {
+          "decode": 0.05402434431016445,
+          "encode_mask": 0.05050563998520374,
+          "retrieval": 0.02888271026313305,
+          "projection_readout": 0.011023033410310745,
+          "total": 0.144435727968812
+        }
+      ],
+      "summary": {
+        "decode": {
+          "mean": 0.0546584103256464,
+          "median": 0.05457642301917076,
+          "p95": 0.055457779206335545
+        },
+        "encode_mask": {
+          "mean": 0.05221003778278828,
+          "median": 0.052227265201509,
+          "p95": 0.05382832353934646
+        },
+        "retrieval": {
+          "mean": 0.028715485520660878,
+          "median": 0.028778349980711937,
+          "p95": 0.028938968759030105
+        },
+        "projection_readout": {
+          "mean": 0.01099562281742692,
+          "median": 0.010989103466272354,
+          "p95": 0.011308664549142122
+        },
+        "total": {
+          "mean": 0.14657955644652249,
+          "median": 0.14631629176437855,
+          "p95": 0.1491753407754004
+        }
+      },
+      "peak_allocated": 513951232,
+      "peak_reserved": 708837376
+    }
+  ],
+  "elapsed_seconds": 68.12790470384061
+}

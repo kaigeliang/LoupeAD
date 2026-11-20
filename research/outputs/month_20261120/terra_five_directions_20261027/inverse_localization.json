@@ -1,0 +1,70 @@
+{
+  "hypothesis": "正常图已知局部干预产生的输入位置到输出token响应，若跨来源和编辑族稳定并在实际重检索评分路径保留，可用于反推异常源的粗网格位置；这是OUR_HYPOTHESIS，不预设 e=Ka。",
+  "mechanism": "正常fit估经验K[p,j]；先看signed feature delta和固定clean anchor的signed距离变化，再看实际re-matched 1NN距离变化。query只输入原始异常证据，不以替换后降分重打异常分。干预族、幅度、位置、内容不同可能导致非线性、响应符号变化与NN切换；非负距离不能等同signed feature，单独校验每个量。",
+  "closest_work": "RISE随机mask输入输出归因；SPDL DINO亲和图传播CLIP异常图；PatchGuard局部对抗鲁棒检测与定位；PCU用扰动训练敏感度并标定无监督异常不确定性，以表格为主要例子，并非视觉反演。扰动影响分解、逆问题和反卷积均已有先例；未见充分证据证明全部等价，也未穷尽检索。",
+  "proposed_delta": "仅针对冻结DINOv2-S/14 K4 1NN，以额外正常图干预校准跨图跨干预族的空间传递，再从原生异常证据估计源位置；不训练合成异常分类，不做普通锐化或DINO affinity正向传播。实际现有固定版本已做过该窄门。",
+  "novelty_verdict": "窄差异待验证：旧组件组合与相关文献有明显重叠；既有固定版本已完成NORMAL_TRANSFER_GATE_NOT_MET，不支持贡献或无证据改造重启，不能推广为所有反演失败。",
+  "cheapest_falsifier": "无需新实验：normal_response_inverse_v1四类128个held-out编辑，固定anchor inverse和raw均99.22%，重检索均97.66%，无类严格提高；Gaussian分别100%和99.22%，11门7项失败，9×9窗口仅覆盖固定28.13–52.98%、重检索21.80–41.31%。原样止步；编辑本身易定位造成天花板，并不证明真实异常机制无效。",
+  "controls": [
+    "原始map/raw argmax",
+    "普通固定Gaussian或锐化，预冻结",
+    "matched filter",
+    "列范数及其他相关统计匹配的位置打乱核；已有简单位移对照太容易，仅作基本实现检查",
+    "固定anchor和实际重检索并列，记录索引切换、符号与非线性交互",
+    "无异常正常图及多点干预检验假定位、重建残差、稳定性与先验诱导伪热点"
+  ],
+  "experiment_plan": "现有固定版本停止，不用真实GT调参或继续扩扫。若未来有独立新假说，先预登记来源组分离normal-only方案（已知原始字节及像素分离，物理采集组未知），额外fit正常图预算另计；覆盖留出干预族、强度、位置及来源，核矩阵奇异值、列相似度、条件数和噪声传播，验证单源/多源响应与重建残差、对内容/幅度的稳定性；必须超越强简单对照并在重检索路径过门。通过后才另立冻结真实开发screen，以同样上采样比较native粗网格、Pixel AP/AUPRO、小缺陷组件及受损案例，真实GT不用于调参；image score保持则不称检测提升。历史VisA/MVTec均development。",
+  "risks": [
+    "K列高度相关或低秩会使源不可识别，稀疏先验可能制造漂亮但不真实的热点；报告等价解、置信/扰动稳定性和残差，不以视觉清晰作为证据。",
+    "局部编辑类型和自然缺陷不匹配；背景内容改变核，窗口之外响应大；NN切换及距离非线性使固定anchor结果不等于实际路径。",
+    "locality_intervention远处context影响局部表征是正常合成观察，并未证明真实FN原因；末两层候选NO_GO。",
+    "matched_patch intervention image AUROC 0.85359低于原K4 0.90220，不证明该反演方法失败；AnyUp D027当前接法AUPRO@5 88.11到75.00，不泛化至所有上采样。",
+    "已完成反演实验核验未独立重编码、未确认采集组独立；原始响应接近天花板，不能说明反演在较难情形的普遍效用。"
+  ],
+  "recommendation": "优先级最低/暂停；最可能失败原因是原图响应已近乎正确定位且经验核只捕获局部一部分，跨图和实际距离路径不足以提供超出简单读出的信息。不要用现有结果启动真实缺陷评估；仅在预先提出与已失败版本可区分的独立机制后重审。",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1806.07421",
+      "version": "arXiv v3 2018-09-25",
+      "read": "本次联网摘要与版本；未审代码",
+      "claim": "随机输入mask与输出关联的黑盒解释"
+    },
+    {
+      "url": "https://www.mdpi.com/2079-9292/15/15/3309",
+      "version": "Electronics 15(15) 3309, 2026",
+      "read": "本次出版社429；项目已有原论文审读记录 §3 pp5–7、§5 p18、附录E；未核验官方代码",
+      "claim": "DINO图传播和CLIP-gated正常memory残差；作者披露小异常稀释/边界泄漏"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Nafez_PatchGuard_Adversarially_Robust_Anomaly_Detection_and_Localization_through_Vision_Transformers_CVPR_2025_paper.pdf",
+      "version": "CVPR 2025",
+      "read": "本次CVF页面403，项目现有protocol/README标注；正文及代码本次未核验",
+      "claim": "对抗鲁棒异常检测定位相关，具体机制本次不作细节断言"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v337/allaoui26a.html",
+      "version": "UAI 2026 PMLR 337",
+      "read": "本次PMLR摘要；未审正文代码",
+      "claim": "扰动标定无监督异常不确定性，不能称为视觉响应反演"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v130/reing21a.html",
+      "version": "AISTATS 2021 PMLR 130",
+      "read": "本次摘要及论文方法片段；未审代码",
+      "claim": "神经网络扰动影响分解，高阶相互作用未被单变量响应完全捕获"
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Xu_Attribution_in_Scale_and_Space_CVPR_2020_paper.pdf",
+      "version": "CVPR 2020",
+      "read": "本次检索论文方法节片段；未审代码",
+      "claim": "多尺度梯度和模糊的空间归因；扰动生成信息可能误导归因"
+    }
+  ],
+  "local_evidence": [
+    "research/outputs/normal_response_inverse_v1/README.md",
+    "research/outputs/locality_intervention_v1/README.md",
+    "research/outputs/matched_patch_intervention_v1/README.md",
+    "research/outputs/ad_upsampling_d027/README.md"
+  ],
+  "execution": "本次仅文献及本地只读审查；无GPU、训练或模型推理。"
+}

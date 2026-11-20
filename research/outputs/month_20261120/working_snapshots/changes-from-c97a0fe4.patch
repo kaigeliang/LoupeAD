@@ -1,0 +1,219 @@
+diff --git a/docs/P3_VISA12_COMPARISON_PROTOCOL.md b/docs/P3_VISA12_COMPARISON_PROTOCOL.md
+index 93e50420..b0c285ff 100644
+--- a/docs/P3_VISA12_COMPARISON_PROTOCOL.md
++++ b/docs/P3_VISA12_COMPARISON_PROTOCOL.md
+@@ -1,5 +1,33 @@
+ # VisA 十二类 P3：共同对比协议与已有证据
+ 
++## 当前主线与统一评价（2026-11-17）
++
++当前主线为 **HiFusion 少样本异常检测**，研究全图与局部高细节融合的检出、定位及其在位置/光照变化下的稳定性。AnomalyDINO 是课程要求的主要参照；WinCLIP+、HiAD + PatchCore、D&C + PatchCore 和相关消融用于解释和比较，不作为另起一条主方法线。增强鲁棒性是待验证问题，不能将已有干净集收益或旧设置下的位移现象写成新协议下已证实的因果结论。
++
++本节适用于之后统一整理或补测；**下文是2026-10-23的历史协议和证据，不覆盖历史冻结文件，也不将历史50-fit/50-cal结果改标为当前预算。** 每轮仍须冻结模型、数据、算力及失败停止条件。具体结果先检查当前状态和结果回执。
++
++### 数据、预算与输出
++
++- VisA 官方1cls，完整12类及课程必需的六类分别报告；K=1/2/4/8，seeds=0/1/2。同一类别、seed、K的参考图身份一致，跨K嵌套，测试集合及标签身份一致。固定每类文件名排序前20张正常训练图作为校准，排除参考选择；仅用于其方法的阈值，不进入参考库、融合尺度或模型拟合。
++- 明确逐方法披露额外正常图、适配数据、辅助训练、预训练权重、文本提示、增强、分辨率和推理视角。当前预算对齐HiFusion为固定等权全图/局部融合、无额外fit图、融合图top 1%均值读出；它与既有额外50图尺度拟合版不是同一评分配方。各方法特征和预处理不完全相同，不能把参考预算对齐写成算力/算法完全一致。
++- 输入按图像/掩码身份与哈希检查；分数封存后读取测试标签/GT计算指标。保留按类别×K×seed的原始分数或可复算产物、参考清单、阈值、计数及评测实现版本。已有VisA测试集存在开发暴露，不称作未见独立验证。
++
++### 检测、定位与统计
++
++1. **Image AUROC**：使用阈值前的原始图像异常分数，按类别计算；ties按统一实现处理并自检。
++2. **Pixel AUROC、Pixel AP、AUPRO@0.30**：各类包含全部正常和异常测试图，正常图GT全零；主比较在448×448网格，披露各方法原始输入几何及热图重建/插值。AUPRO按8连通异常区域等权，FPR积分上限0.30并归一化。
++3. **Recall、FPR**：每个方法、类别、K、seed分别从固定20正常校准分数计算95%分位数（本轮为NumPy linear插值），严格`score > threshold`判异常；报告阈值、TP/FN/FP/TN及实际测试Recall/FPR。小样本和分布变化下实际FPR不保证5%；Image AUROC不依赖该阈值。
++4. **Mean ± Std**：先在每个seed内按类等权平均，再对3个seed计算均值和样本标准差（ddof=1）；六类、12类分开，并保留逐类/逐seed。三个seed复用测试图，标准差不是独立测试集的置信区间。
++5. **数值质量**：当前像素指标为65536/131072双bins直方图近似，记录最大差及超过0.001（fraction）的单元；超阈值先复核/必要时采用更精确计算，不能把近似误差当作方法增益。WinCLIP既有地图为float16，需注明；像素插值和方法差异单独披露。
++
++### 时间与显存：后续统一补测
++
++- **当前状态：NOT_YET_COMPARABLE。** 现有日志中的共享GPU总耗时、缓存评分耗时、累计峰值或不同设备测量不能直接填入同条件效率主表；TAI HiAD矩阵根据用户要求已暂停，完整评测尚未完成。
++- 在同一台机器/同一型号GPU、记录软件版本和实际并发的条件下，固定batch size 1；优先安排无其他GPU作业的可核验时段。预热后按图像计时，记录mean和分布（至少p50/p95），GPU计算计时前后同步；说明图片是否来自缓存。
++- 主推理延迟范围固定为单张图像解码、预处理、全部query特征提取、检索、融合、图像分数和热图生成；不含测试标签读取及离线指标统计。参考库构建/适配作为单独冷启动开销，记录时间、输入张数及GPU/CPU内存；不以离线缓存重评分速度冒充端到端推理。
++- 分别记录PyTorch `max_memory_allocated`、`max_memory_reserved`与进程/设备GPU显存观察方法和采样间隔；覆盖FAISS等非PyTorch分配，说明采样可能漏掉短峰，不能把PyTorch allocated称为总显存。按方法重置峰值并记录加载前基线、模型/参考库是否驻留、并发和测量失败。
++- 已保存的分数和热图只有在源码、权重、清单、输出完整性和指标实现一致时复用；效率需补测，受影响或身份不合格的组合才重跑。任何结果应区分实际完成、运行中、未测与独立复现状态。
++
+ 2026-10-23，成员 A。本文件交付共同规则与历史证据整理，**候选尚未选定，十二类 P3 尚未运行**。DPM v1 已完成固定 S0，结论为 **NO_GO / CONSTRAINT_AUDIT_FAILED**，本协议不再等待其结束，也不将其列为十二类候选。本轮仅做旧证据核对与协议准备，没有模型 forward、GPU、训练或新图像/GT 解码。
+ 
+ 当前任务进度只在 [TASKPLAN](../TASKPLAN.md) 维护；成员 B 的十二类数据协议先行。本文不会替代或修改 D050 六类实验的冻结定义，也不授权提前读取新增类别结果来选方法。
+diff --git a/report/main.tex b/report/main.tex
+index a8459b09..85081d06 100644
+--- a/report/main.tex
++++ b/report/main.tex
+@@ -16,7 +16,7 @@ Calibration, Failure Analysis, and Controlled Negative Results}
+ \maketitle
+ \begingroup
+ \renewcommand\thefootnote{}
+-\footnotetext{Course closeout, 2 November 2026. Existing results only; no new experiments. Not submitted to CVPR, arXiv, or Canvas.}
++\footnotetext{Course report draft, updated 18 November 2026. Historical results and the later few-shot comparison use distinct protocols. Not submitted to CVPR, arXiv, or Canvas.}
+ \endgroup
+ \input{sections/00_abstract}
+ \input{sections/01_introduction}
+diff --git a/report/references.bib b/report/references.bib
+index 330ea0b7..da99a192 100644
+--- a/report/references.bib
++++ b/report/references.bib
+@@ -96,3 +96,18 @@ year = {2019},
+  booktitle={European Conference on Computer Vision}, year={2022},
+  url={https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136900389.pdf}
+ }
++
++@inproceedings{winclip,
++  author = {Jeong, Jongheon and Zou, Yang and Kim, Taewan and Zhang, Dongqing and Ravichandran, Avinash and Dabeer, Onkar},
++  title = {WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation},
++  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
++  pages = {19606--19616},
++  year = {2023}
++}
++
++@inproceedings{subspacead,
++  author = {Lendering, Camile and Akdag, Erkut and Bondarev, Egor},
++  title = {SubspaceAD: Training-Free Few-Shot Anomaly Detection via Subspace Modeling},
++  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
++  year = {2026}
++}
+diff --git a/report/sections/00_abstract.tex b/report/sections/00_abstract.tex
+index 7203b5bc..3c7e9425 100644
+--- a/report/sections/00_abstract.tex
++++ b/report/sections/00_abstract.tex
+@@ -1,3 +1,3 @@
+ \begin{abstract}
+-Few-shot anomaly detection must recognize defects while limiting false alarms, despite using very few normal reference images. We evaluate template matching, a normal-only autoencoder, AnomalyDINO, and AnomalyCLIP on all twelve VisA categories, with explicit separation of reference, validation, and calibration budgets. The experiment contains 348 class--configuration evaluations; AnomalyDINO uses four shot budgets and three reference seeds under common and native preprocessing. At four shots, native AnomalyDINO achieves 92.61\% image AUROC and 73.00\% recall, with 6.33\% macro false-positive rate at a threshold calibrated for nominal 5\% false alarms. Thus, a strong ranking score does not establish operational reliability. A separate six-category development study investigates original-resolution crop fusion and boundary-conditioned fallback. Crop fusion improves recall and localization but raises false alarms; a low-detail control explains most of its image-detection gain. Boundary fallback reduces some shifted-image false positives while losing edge-defect coverage. We report these negative controls rather than claim a generally improved detector. Later development diagnostics find useful auxiliary-supervised signals, but same-family transfer remains confounded with defect-type coverage and does not establish a general repair of common misses. Numerical checks and bounded efficiency measurements are complete for the baseline extension; human review and external course delivery remain separate. The contribution is a reproducible comparison and failure analysis, not a newly validated detector. Code and evidence: \url{https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection}.
++Few-shot anomaly detection must recognize defects while limiting false alarms, despite using very few normal reference images. We evaluate template matching, a normal-only autoencoder, AnomalyDINO, and AnomalyCLIP on all twelve VisA categories, with explicit separation of reference, validation, and calibration budgets. The experiment contains 348 class--configuration evaluations; AnomalyDINO uses four shot budgets and three reference seeds under common and native preprocessing. At four shots, native AnomalyDINO achieves 92.61\% image AUROC and 73.00\% recall, with 6.33\% macro false-positive rate at a threshold calibrated for nominal 5\% false alarms. Thus, a strong ranking score does not establish operational reliability. A separate six-category development study investigates original-resolution crop fusion and boundary-conditioned fallback. Crop fusion improves recall and localization but raises false alarms; a low-detail control explains most of its image-detection gain. Boundary fallback reduces some shifted-image false positives while losing edge-defect coverage. We report these negative controls rather than claim a generally improved detector. Later development diagnostics find useful auxiliary-supervised signals, but same-family transfer remains confounded with defect-type coverage and does not establish a general repair of common misses. A later, separately calibrated VisA comparison adds HiFusion, SubspaceAD, and a WinCLIP adaptation; these results use a distinct normal-data budget. Numerical checks and bounded efficiency measurements are complete for the historical baseline extension; human review and external course delivery remain separate. The contribution is a reproducible comparison and failure analysis, not a newly validated detector. Code and evidence: \url{https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection}.
+ \end{abstract}
+diff --git a/report/sections/04_experiments.tex b/report/sections/04_experiments.tex
+index 6e84abff..0b2f68af 100644
+--- a/report/sections/04_experiments.tex
++++ b/report/sections/04_experiments.tex
+@@ -26,7 +26,7 @@ requires additional binning review. These are numerical approximations,
+ not exact full-resolution pixel rankings. The old-six audit recomputed
+ 174 full-test pixel rows with maximum metric difference zero. The added-six closeout also completed 42 exact-oracle subsets, with maximum absolute metric error $4.80\times10^{-5}$. Its 32,436 nested-map/score checks found zero monotonicity violations and image-metric recomputation error was zero.
+ 
+-All averages are equal-class macros. For AnomalyDINO, each seed is first
++For the historical baseline study, averages are equal-class macros. For AnomalyDINO, each seed is first
+ averaged across classes, then the three seed values are summarized as
+ mean and sample standard deviation ($\mathrm{ddof}=1$). Seeds are
+ 17, 29, and 43; references are nested across $K=1,2,4,8$. They measure
+@@ -43,6 +43,102 @@ track/shot/seed combinations. The manuscript generator independently checks hash
+ FP/FN counts, and split disjointness. Old prediction-file byte continuity
+ remains unknown; current numerical equivalence is verified.
+ 
++\subsection{Updated Few-Shot Comparison}
++\label{sec:updated-baselines}
++The following comparison uses a later protocol than the historical
++experiments in the rest of this report. All twelve VisA categories use
++$K\in\{1,2,4,8\}$ nested normal references and seeds 0, 1, and 2;
++20 disjoint normal training images per category are used only to set the
++image threshold. The official test set is evaluated after scores are
++sealed. For each seed, we average categories equally, and report the
++three-seed mean and sample standard deviation. The test set has prior
++development exposure, so these results are not independent confirmation.
++
++The HiFusion row is the fixed no-extra-fit variant: its pixel map is
++an equal-weight average of whole-image and high-detail crop maps, and
++the image score averages the top 1\% of the fused map. It is distinct
++from the earlier HiFusion configuration that fits scales using 50
++additional normal images. SubspaceAD~\cite{subspacead} uses its author
++implementation with DINOv2-G registers, 672-pixel input, rotations and
++PCA fitted on the selected normal references; $K=8$ extends the author
++benchmark scripts' listed $K=1,2,4$ settings. AnomalyDINO uses DINOv2-S
++at short-edge 448, and our few-shot WinCLIP~\cite{winclip} result uses
++the Anomalib 2.1 adaptation with its native centre crop. The template
++uses nearest-reference RGB differences without alignment. The same
++reference identities do not make the architectures, resolutions,
++preprocessing, or fitting costs equal.
++
++\begin{table*}[t]
++\centering\small
++\caption{Updated VisA12 image AUROC (\%), mean (sample SD) over
++three reference seeds, for each normal reference budget $K$. The methods
++share reference and calibration identities but differ in architecture
++and input geometry. WinCLIP is an Anomalib adaptation; HiFusion is the
++no-extra-fit variant.}
++\label{tab:updated-shots}
++\begin{tabular}{lrrrr}\toprule
++Method & $K=1$ & $K=2$ & $K=4$ & $K=8$\\\midrule
++Template & 60.30 (1.14) & 61.36 (1.57) & 62.39 (1.14) & 63.43 (1.12)\\
++AnomalyDINO & 88.81 (0.81) & 90.63 (0.72) & 92.28 (0.46) & 93.67 (0.33)\\
++WinCLIP adaptation & 82.19 (1.36) & 83.88 (2.01) & 86.79 (0.15) & 87.85 (0.77)\\
++SubspaceAD & 93.45 (0.57) & 93.67 (0.20) & 94.97 (0.47) & 95.63 (0.26)\\
++HiFusion, no-extra-fit & 91.46 (0.94) & 92.24 (0.21) & 94.01 (0.22) & 94.94 (0.21)\\
++\bottomrule\end{tabular}
++\end{table*}
++
++\begin{table*}[t]
++\centering\small
++\caption{Updated VisA12 $K=4$ performance (\%), mean (sample SD)
++over three reference seeds. Recall and FPR use each method's normal-only
++20-image q95 threshold with strict $>$, not a common realized FPR.
++Pixel metrics use a 448 grid and histogram approximation.}
++\label{tab:updated-k4}
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{lrrrrrr}\toprule
++Method & Image AUROC & Pixel AUROC & Pixel AP & AUPRO .30 & Recall & FPR\\\midrule
++Template & 62.39 (1.14) & 83.77 (0.35) & 6.91 (0.26) & 51.77 (0.23) & 23.78 (2.20) & 12.66 (1.70)\\
++AnomalyDINO & 92.28 (0.46) & 97.93 (0.03) & 40.02 (0.89) & 92.87 (0.16) & 71.36 (1.41) & 11.49 (1.52)\\
++WinCLIP adaptation & 86.79 (0.15) & 94.54 (0.10) & 22.20 (1.43) & 82.34 (0.40) & 64.72 (1.68) & 10.58 (0.39)\\
++SubspaceAD & 94.97 (0.47) & 98.45 (0.02) & 41.53 (0.33) & 96.13 (0.09) & 72.78 (1.92) & 9.16 (1.78)\\
++HiFusion, no-extra-fit & 94.01 (0.22) & 98.56 (0.04) & 47.83 (0.85) & 95.23 (0.12) & 74.14 (0.87) & 11.06 (1.92)\\
++\bottomrule\end{tabular}
++\end{table*}
++
++In Tables~\ref{tab:updated-shots} and~\ref{tab:updated-k4}, SubspaceAD
++has higher image AUROC at each $K$, whereas HiFusion has higher pixel
++AP. At $K=4$ the respective differences are 0.96 and 6.31 percentage
++points. HiFusion has greater recall at its calibrated threshold but
++also a greater realized FPR; this is not a fixed-FPR recall comparison.
++These numbers cannot isolate an architectural effect because backbone,
++resolution, and normal-data fitting differ. The author SubspaceAD entry
++was checked on a small set of normal images, and AnomalyDINO was
++checked against its author entry on sampled configurations; neither
++check establishes full test-set identity to the official implementation.
++
++For pixel evaluation, normal test images have zero masks; anomalous
++masks are resized to 448 using nearest-neighbour interpolation.
++SubspaceAD's 672 map is projected to 448 in float32. WinCLIP sees a
++centre-cropped view; its map is projected back to the full canvas with
++zero outside the crop. Mean coverage is 76.52\% of original image area,
++so the pixel comparison also reflects unobserved regions. Histograms
++with 65,536 and 131,072 bins provide a sensitivity check rather than
++exact pixel sorting. These qualifications apply to this updated protocol,
++not to the distinct historical tables below.
++
++\paragraph{MVTec AD interim image results.}
++As a second, previously used development dataset, MVTec AD has 15
++categories and 1,725 test images. The same $K$ and seed settings and
++20 normal calibration images are used, with separate dataset-specific
++reference identities. At $K=4$, image AUROC is 65.89 (3.24) for the
++unaligned template, 97.59 (0.23) for AnomalyDINO, and 97.58 (0.17)
++for the no-extra-fit HiFusion variant. These are interim results, not
++an untouched holdout. The preliminary HiFusion pixel evaluation gives
++82.57 (0.02) pixel AUROC, 53.48 (0.16) pixel AP, and 73.20 (0.06)
++AUPRO .30, but remains marked for self-check. AnomalyDINO pixel metrics
++also require additional binning review. WinCLIP was running at this
++snapshot; we do not use these incomplete or provisional results to claim
++a cross-dataset localization advantage.
++
+ \subsection{Twelve-Category Baseline Results}
+ \begin{table*}[t]
+ \centering\small
+@@ -276,4 +372,4 @@ Tables are regenerated from sealed rows.
+ 
+ The added-six isolated efficiency closeout covers 78 class--configuration groups and 624 measured queries; replayed score error is zero. These measurements complement, rather than replace or pool with, the historical old-six timings in Table~\ref{tab:cost}. The first non-isolated timing attempt remains archived and is superseded for this claim. Pixel-oracle, nested-reference, and model visual checks are complete; independent human review remains outstanding. Historical old-six file-byte continuity is still unknown.
+ 
+-No full twelve-category P3 validation or MVTec AD 2 model evaluation is claimed. A separate completed MVTec AD baseline and its shared-resource timing are indexed in the companion evidence ledger; they are not MVTec AD 2 results. Collaborator metadata, demo packaging, and external submission remain separate delivery items. This closeout uses existing artifacts only and starts no new experiments.
++The historical robustness study does not establish full twelve-category P3 validation; no MVTec AD 2 model evaluation is claimed. A separate completed MVTec AD baseline and its shared-resource timing are indexed in the companion evidence ledger; they are not MVTec AD 2 results. Collaborator metadata, demo packaging, and external submission remain separate delivery items. The updated comparison in Section~\ref{sec:updated-baselines} reports subsequent experiments under a different protocol.
+diff --git a/report/sections/05_conclusion.tex b/report/sections/05_conclusion.tex
+index 9df82c3e..8d70927d 100644
+--- a/report/sections/05_conclusion.tex
++++ b/report/sections/05_conclusion.tex
+@@ -12,5 +12,7 @@ confounded with defect coverage and do not generalize across the hard
+ cases. The project provides reproducible baselines, implemented
+ improvement attempts, and controlled negative results. It does not
+ establish a generally reliable improved detector, absence of all useful
+-feature information, or a new CVPR contribution. Existing evidence is
+-closed out here; new experiments are paused.
++feature information, or a new CVPR contribution. In the updated
++few-shot comparison, SubspaceAD leads image AUROC while the no-extra-fit
++HiFusion variant leads pixel AP. Further controlled comparisons are
++needed to distinguish the effects of backbone, resolution, and method.
