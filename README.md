@@ -1,7 +1,5 @@
 # AIAA 3201 P2 · Few-Shot Industrial Visual Anomaly Detection
 
-[进入 10 月 21 日至 11 月 20 日研究归档](research/outputs/month_20261120/README.md)，包括论文、VisA / MVTec AD 全 shot 结果和复现材料。
-
 **当前阶段：Phase 1（课程必做部分）。尚无任何代码实现或实验结果。**
 
 仓库：<https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection>（开发期 Private；
