@@ -2,7 +2,7 @@
 
 ## 技术讲解 Markdown 整理（2026-11-23）
 
-用户要求合并两次技术讲解为详细Markdown。A在独立分支 `docs/hicrop-technical-explanation`（base `3ae28756`）整理[唯一讲解文档](docs/HICROP_TECHNICAL_EXPLANATION.md)，并接入既有协作导航；区分历史PPT、受控实验、fine crop与多骨干版本。状态：COMPLETE_SELF_CHECKED；已合并去重，28组展示公式/14张表、目录锚点、固定Git来源路径及PDF/PPT哈希自检通过，课程保护/导航检查PASS。仅文档与格式整理，无新模型/数据评价，不称本次独立科学审核；临时处理未留仓，旧报告和原件保持不变。
+用户要求合并两次技术讲解为详细Markdown。A在独立分支 `docs/hicrop-technical-explanation`（base `3ae28756`）整理[唯一讲解文档](docs/HICROP_TECHNICAL_EXPLANATION.md)，并接入既有协作导航；区分历史PPT、受控实验、fine crop与多骨干版本。状态：COMPLETE_SELF_CHECKED；已合并去重，28组展示公式/14张表、目录锚点、固定Git来源路径及PDF/PPT哈希自检通过，课程保护/导航检查PASS。仅文档与格式整理，无新模型/数据评价，不称本次独立科学审核；临时处理未留仓，旧报告和原件保持不变。 [Draft PR #63](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/63) 指向dev，未合并。
 
 ## 当前方向：HiCrop 全 shot 与多指标改进
 
