@@ -8,17 +8,17 @@
 \title{When Do Crops Help? Resolution, Scoring, and Calibration\\for Few-Shot Industrial Anomaly Detection}
 \author{Kaige Liang\\The Hong Kong University of Science and Technology (Guangzhou)}
 \newcommand{\fusionrow}{HiFusion (+ whole)}
-\hypersetup{pdftitle={When Do Crops Help? Resolution, Scoring, and Calibration for Few-Shot Industrial Anomaly Detection},pdfauthor={Kaige Liang},pdfsubject={Research draft updated from hifusion-next-diagnosis 8b422d31, a partial working snapshot},pdfkeywords={few-shot anomaly detection, HiCrop, HiFusion, VisA, MVTec AD}}
+\hypersetup{pdftitle={When Do Crops Help? Resolution, Scoring, and Calibration for Few-Shot Industrial Anomaly Detection},pdfauthor={Kaige Liang},pdfsubject={Window geometry, single-encoder fine crops and local/global anomaly scoring},pdfkeywords={few-shot anomaly detection, HiCrop, HiFusion, VisA, MVTec AD}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Few-shot industrial inspection must detect defective products and localize faults from very few normal references. Enlarging local windows is a natural response to small defects, but it changes context, memory coverage, and computational cost together. We study these factors with controlled whole-image and four-window retrieval on twelve VisA and fifteen MVTec AD categories, using one, two, four, or eight normal references. A higher-resolution whole image recovers most of the tiny-defect coverage gained by cropping. More importantly, the value of cropping depends on the anomaly score: replacing nearest-neighbor distance with a normal-subspace residual shifts the crop-versus-whole pixel AP contrast by $-2.29$ to $-3.21$ points across the eight dataset--budget settings. Equal-capacity query/reference experiments reveal a further interaction between their encoding views. We then report a development snapshot of a stronger, heterogeneous local/global system with separate image and localization heads. At four shots it reaches 97.20\% image AUROC and 62.52\% pixel AP on VisA, and 98.50\% and 71.64\% on MVTec AD. These development results require additional encoders and do not establish equal-cost superiority. Twenty-normal calibration still yields 9.53\% and 14.44\% test false-positive rates. Together, the experiments show why image resolution, normality modeling, localization, and alarm calibration must be evaluated jointly.
+A small defect can disappear when a product photograph is resized, yet a crop can also hide the context that identifies the defect. We study this trade-off on twelve VisA and fifteen MVTec AD categories with one, two, four or eight normal references per product. A higher-resolution whole image recovers most of the tiny-defect coverage of four windows. Replacing nearest-neighbor distance with a normal-subspace residual shifts the crop-versus-whole pixel AP contrast by $-2.29$ to $-3.21$ points across the eight dataset--budget settings. For image detection, HiCrop revisits the strongest of the four-window responses with one finer crop and the same frozen encoder. On VisA, this training-free step raises mean image AUROC from 95.55\% to 96.18\% and recall at matched false-positive counts from 81.34\% to 84.51\%. A seven-coefficient head fitted on the normal references brings these to 96.32\% and 85.58\%. A multi-encoder local/global detector gives the highest mean image AUROC among the visual configurations compared, 96.74\% on VisA and 97.89\% on MVTec AD.
 \end{abstract}
 
 \section{Introduction}
 A small scratch can disappear when a camera image is reduced to the input size of a vision transformer. Two familiar remedies spend computation differently. A higher-resolution whole image preserves the surrounding product. Four overlapping windows give each surface detail more tokens, but a solder joint near a window edge may lose the board layout that identifies it. With only a few normal photographs, which use of the inference budget helps an inspector detect a defective product and locate the fault?
 
-AnomalyDINO studies input resolution in patch retrieval~\cite{anomalydino}. WinCLIP+ matches several scales against normal memories~\cite{winclip}, while Divide and Conquer compares whole images and tile ensembles at matched effective resolution~\cite{tiles}. We study the few-shot decision at two levels: how much coverage a larger whole image recovers at measured inference costs, and how the encoding of the reference photographs contributes to what remains.
+AnomalyDINO studies input resolution in patch retrieval~\cite{anomalydino}. WinCLIP+ matches several scales against normal memories~\cite{winclip}, while Divide and Conquer compares whole images and tile ensembles at matched effective resolution~\cite{tiles}. We measure how much fault coverage a larger whole image recovers at measured inference costs and how the encoding of the normal references affects the comparison. We also test a different use of one extra view. HiCrop uses its first four windows to decide where to inspect the photograph at higher resolution.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{2pt}
 \caption{Four-shot nearest-neighbor retrieval with DINOv2-S/14. Tiny coverage uses 1\% pixel FPR. Times are medians.}\label{tab:resolution_cost}
@@ -50,7 +50,7 @@ $K$ & VisA & MVTec AD\\\midrule
 8 & $-3.21\;[-4.76,-1.81]$ & $-2.96\;[-4.05,-1.86]$\\
 \bottomrule\end{tabular*}\end{table}
 
-Our contributions are three controlled findings rather than a claim that more crops always help. First, whole-image resolution and the scoring rule materially change the apparent benefit of a window bank. Second, crossing query and reference views at equal reference capacity exposes a reproducible view interaction. Third, a separate local/global system improves development-set rankings, while explicit alarm and failure analyses identify what those rankings do not establish. We preserve unsuccessful variants and disclose prior development exposure throughout.
+The results link three choices in a few-shot detector. The scoring rule changes the value of cropping, and a query's preferred reference view depends on its own field of view. For image decisions, one extra crop at the strongest response improves VisA ranking at every reference budget with a single encoder. A paired comparison with a multi-encoder system shows how the preferred image score changes between overall ranking and recall at low false-positive rates.
 
 \section{Related Work}
 \paragraph{Inspection by comparison with normal examples.}
@@ -65,7 +65,7 @@ Divide and Conquer compares a higher-resolution whole image, a shared tile model
 \section{Controlled window retrieval}
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{figures/hicrop_method.pdf}
-\caption{HiCrop on a one-shot VisA cashew query. The four distance grids come from the pictured reference and query. Overlapping distances are averaged, masked and smoothed to produce the final map~\cite{visa}.}
+\caption{Controlled DINOv2-S/14 HiCrop on a one-shot VisA cashew query. The four distance grids come from the pictured reference and query. Overlapping distances are averaged, masked and smoothed to produce the final map~\cite{visa}.}
 \label{fig:method}
 \end{figure*}
 \paragraph{Inspection setting.}
@@ -93,7 +93,7 @@ We independently choose whole or downsampled-window features for query and refer
 
 \section{Experiments}
 \subsection{Data, metrics and comparisons}
-VisA~\cite{visa} supplies twelve product categories, from food items to printed circuit boards. We use the original one-class split and all 2,162 test images. We report a separate six-category comparison for the course benchmark. On MVTec AD~\cite{mvtec} we evaluate all fifteen categories and 1,725 test images. The transfer experiments here use the original MVTec AD. Both evaluation collections have been used in development. The latest additions use the partial working snapshot at research branch commit \texttt{8b422d31}; its original experiment remains active. Previously archived controls are retained separately.
+VisA~\cite{visa} supplies twelve product categories, from food items to printed circuit boards. We use the original one-class split and all 2,162 test images. We report a separate six-category comparison for the course benchmark. On MVTec AD~\cite{mvtec} we evaluate all fifteen categories and 1,725 test images. The transfer experiments here use the original MVTec AD. Both evaluation collections have been used in development. The image-readout comparison uses all four budgets on both collections. Table~\ref{tab:current-main} reports each budget and their unweighted mean.
 
 Our three-draw VisA comparison evaluates $K\in\{1,2,4,8\}$ with three fixed reference draws (seeds 0, 1 and 2). Compared systems receive identical reference filenames. We first reserve each class's first twenty normal training images in filename order for alarm calibration. We use their 95th percentile image score as the threshold for that method and reference draw. These images do not enter the reference bank or affect AP or AUROC. We compute pixel metrics on all test images, including all-zero masks for normal images, using nearest-neighbor mask projection to $448\times448$. A pixel's rank is computed against pixels from other images in its class. Per-image normalization would alter that rank. We average categories equally within each draw. In the initial baseline table, FoundAD and GATE-AD use draw 0, paired with HiCrop and HiFusion on that draw.
 
@@ -235,11 +235,23 @@ This is an interaction, not eight individually established crop deficits. All ei
 \label{fig:current-system}
 \end{figure*}
 
-\section{Separate image decisions and pixel localization}\label{sec:current}
-The preceding controls use a common DINOv2-S encoder to study geometry. We next report a separate, stronger system (Fig.~\ref{fig:current-system}) that combines local nearest-neighbor novelty with a whole-image normal-subspace residual. It uses the same $K$ normal reference identities in both branches, but changes the encoder family, feature dimension and input resolution. We call it the \emph{local/global candidate} to distinguish it from the controlled HiCrop and HiFusion variants above. Its gains cannot be attributed to geometry alone.
+\section{Image decisions from local and global evidence}\label{sec:current}
+\paragraph{One extra crop with the same encoder.}
+HiCrop encodes four overlapping query windows at $512\times512$ with frozen DINOv3-B/16~\cite{dinov3}. On the stitched $56\times56$ grid of third-to-last-layer nearest-neighbor distances, the mean of the highest 31 cells gives the four-window score $b$. We center the follow-up as close as possible to the highest cell, choosing among nine windows spanning 40\% of each image dimension. We encode the selected window once. For each reference, the mean query descriptor selects four of its 72 fine-scale views by cosine similarity. Each query patch retrieves its single closest normal patch across those views and references. Let $f$ be the mean of the ten largest distances on the resulting $32\times32$ grid. The training-free image score is
+\begin{equation}
+  s_{\rm fine}=b^{3/4}f^{1/4}.
+  \label{eq:fine-readout}
+\end{equation}
+Each query uses five windows. The two scales require $32+72=104$ precomputed views per normal photograph.
+
+\paragraph{Seven-coefficient image head.}
+An optional head multiplies $s_{\rm fine}$ by $\exp[0.2\tanh(w^\top z)]$. The seven inputs summarize peak strength, spatial concentration and agreement with the last-layer map. We fit $w$ to rank synthetic defects above paired normal views using the $K$ designated photographs per product, pooled across the 12 or 15 products within one dataset, shot and draw. Retrieval remains product-specific. Appendix~\ref{app:fine} gives the features, training pairs and input weighting. The fifth crop and the head affect image scores. Pixel localization still uses the four-window map.
+
+\paragraph{Multi-encoder detector.}
+Figure~\ref{fig:current-system} shows the alternative with a whole-image normal subspace. Its branches share the $K$ reference identities but differ in encoder family, input size and training of the normal representation.
 
 \paragraph{Local and global evidence.}
-The local branch uses frozen DINOv3-B/16~\cite{dinov3} features at 512 pixels, four source-image windows, and eight reference rotations. Nearest-neighbor distances from the third-to-last and last layers supply a two-layer local map. The global branch is native SubspaceAD~\cite{subspacead}: DINOv2-G/14 with registers, a 672-pixel whole image, seven intermediate layers and a 99\%-variance normal subspace. A DINOv2-S pass supplies foreground support. Frozen encoders do not mean that no fitting occurs: the subspace is estimated from the reference images.
+The local branch uses frozen DINOv3-B/16 features at 512 pixels, four source-image windows, and eight reference rotations. Nearest-neighbor distances from the third-to-last and last layers supply a two-layer local map. The global branch is native SubspaceAD~\cite{subspacead}: DINOv2-G/14 with registers, a 672-pixel whole image, seven intermediate layers and a 99\%-variance normal subspace. A DINOv2-S pass supplies foreground support. Frozen encoders do not mean that no fitting occurs: the subspace is estimated from the reference images.
 
 \paragraph{Localization head.}
 Let $L$ be the local map after RGB-guided upsampling, and let $G$ be the nonnegative whole-image residual projected to the 448-pixel evaluation grid. A guided filter~\cite{guidedfilter} uses radius 8 and covariance regularization $0.04^2$ for RGB in $[0,1]$. The map is
@@ -257,43 +269,30 @@ Let $E$ be the third-to-last-layer local image score and $S$ the native whole-im
 \end{equation}
 For an all-zero map the ratio is defined as one. This query-relative prominence factor discounts a diffuse increase in response. It may also discount diffuse defects; an image ranking improvement is not a guarantee of lesion coverage. Parameters are shared across categories and shots, without fitting a transformation across test queries.
 
-\begin{table}[t]\centering\small\setlength{\tabcolsep}{2.7pt}
-\caption{Local/global candidate, three reference draws (\%). This multi-encoder system is not compute-matched to Tables~\ref{tab:shots}--\ref{tab:mv_shots}. FPR is observed at the 20-normal q95 threshold.}\label{tab:current-main}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
-Dataset & $K$ & I-AUC & P-AP & AUPRO & FPR\\\midrule
-VisA & 1 &95.97&59.30&96.81&8.52\\
-&2&96.22&61.23&97.04&8.81\\
-&4&97.20&62.52&97.36&9.53\\
-&8&97.60&63.09&97.48&9.37\\\midrule
-MVTec &1&96.92&68.79&94.88&13.45\\
-&2&97.44&69.52&95.18&13.29\\
-&4&98.50&71.64&95.61&14.44\\
-&8&98.69&72.11&95.83&14.72\\\bottomrule
-\end{tabular*}\end{table}
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2.2pt}
+\caption{Image ranking on the four reference budgets (\%). AUC is image AUROC. $R$ is recall at matched per-product false-positive counts, totaling 46 VisA or 18 MVTec AD images per draw. The fine crop adds one query window. The head fits seven coefficients. The last three columns give pixel AP, AUPRO and image FPR for the multi-encoder system, with FPR measured at the 95th percentile of 20 reserved normal scores. Results average products and three draws equally.}
+\label{tab:current-main}
+\input{generated/image_readouts}
+\end{table*}
 
-\paragraph{Development results and strong comparisons.}
-Table~\ref{tab:current-main} reports all reference budgets. At four shots, image AUROC is 97.20\% on VisA and 98.50\% on MVTec AD, while pixel AP is 62.52\% and 71.64\%. The VisA seed-0 comparison uses the same references as FoundAD and GATE-AD: the candidate reaches 97.25\% image AUROC and 62.56\% pixel AP, compared with 94.59/46.47 and 96.21/38.97, respectively. These are complete-system comparisons with different encoders and fitting costs, not isolated method effects. The candidate's complete inference latency and memory budget have not been established by the earlier single-encoder timing sweeps.
+\paragraph{Image ranking across budgets.}
+On VisA the training-free fine crop improves both image AUROC and matched recall at all four budgets (Table~\ref{tab:current-main}). Mean gains over the four windows are 0.63 AUROC points and 3.17 recall points. With the head, mean AUROC reaches 96.32\% and recall 85.58\%. At four and eight shots this single-encoder version recovers 88.39\% and 89.75\% of defects at the matched alarm count, compared with 87.14\% and 88.53\% for the multi-encoder detector. The latter leads on AUROC at every budget on both datasets. On MVTec AD the four-window head is the highest-AUROC single-encoder configuration in the table (97.52\% across budgets).
+
+On the same three VisA draws, the fine crop with seven coefficients exceeds our GATE-AD~\cite{gatead} reproduction in image AUROC by 1.46, 0.94, 1.00 and 1.16 points at the four budgets. At four shots the multi-encoder detector reaches 62.52\% pixel AP on VisA and 71.64\% on MVTec AD. On VisA draw 0 its image AUROC and pixel AP are 97.25/62.56, compared with 94.59/46.47 for FoundAD and 96.21/38.97 for GATE-AD on the same references. The systems differ in encoder and fitting cost.
 
 \paragraph{Rankings versus deployed alarms.}
 A separate test-ROC analysis matches false-positive counts within each category, at macro FPR 4.66\% for VisA and 3.58\% for MVTec. At four shots, recalls are 87.14\% and 94.16\%. This operating-point comparison uses test-normal labels and is not a deployable threshold. When the threshold is instead the interpolated 95th percentile of twenty reserved normal scores, observed test FPR rises to 9.53\% and 14.44\%, with recall 82.39\% and 94.22\%. Using the maximum of the twenty calibration scores lowers FPR to 5.53\% and 10.05\%, but also lowers recall to 70.11\% and 91.69\%. A nominal calibration quantile therefore does not establish an observed 5\% false-alarm rate, particularly with deterministic calibration selection and distribution shift.
 
-\paragraph{Why image evidence should not automatically modify a map.}
-On public VisA reference draws under the project's 448-pixel evaluator, multiplying the visual map by a matched image prior reduces pixel AP from 60.44\% to 39.80\% at one shot, and from 62.35\% to 42.39\% at four shots. An image-only decision plugin preserves the independent visual map, but its output still requires end-to-end assessment if maps are suppressed after image rejection. Preserved pixel rankings alone do not prove better operational localization. The plugin adds external multimodal-model information and cost; Appendix~\ref{app:current-public} separates it from visual-only results and from author-reported comparisons.
-
-\paragraph{Failed extensions constrain the explanation.}
-The later development experiments retain simple negative controls. SIFT/RANSAC alignment improves on an intentionally misregistered map, yet remains 0.76/0.81 pixel AP points below the unmodified candidate at one/four shots. Aligning repeated parts raises matched image recall by 0.33/0.28 points while reducing pixel AP by 0.40/0.49 points. A residual-direction head learned from synthetic defects fails to beat both the existing image score and a shuffled-direction control. Restoring apparently missing parts helps MVTec but reduces one-shot VisA pixel AP and F1. These outcomes reject a general rule that better geometric correspondence or more structured residual modeling must improve inspection. They also motivate retaining separate image and pixel acceptance criteria, rather than selecting a module on a single favorable metric. Appendix~\ref{app:current:negative} records the frozen comparisons and stopped extensions.
-
-\paragraph{Defect types expose remaining gaps.}
-The later snapshot reports only 6.67\% mean component coverage for cable swaps, despite 99.98\% for bent wires at the same 5\% background-pixel FPR. For cut transistor leads, hotspot hit rate is 80.00\% but component coverage is only 17.14\%. These single-draw observations are recoverable from earlier archived diagnostic JSON, but are not multi-draw confirmation. The included multi-draw extensions provide a stronger check. Symmetric appearance matching gains 1.47/0.75 pixel AP points on VisA at one/four shots, but loses 1.23/1.01 on MVTec. A subsequent visual-agreement combination still loses 0.46/0.27 points on MVTec. Both expansion gates remain false (Appendix~\ref{app:current:update}).
+\paragraph{Keeping a separate localization map.}
+On public VisA references, multiplying the visual map by an image prior changes pixel AP from 60.44\% to 39.80\% at one shot and from 62.35\% to 42.39\% at four. Appendix~\ref{app:current-public} gives the full operating points. The appearance and geometric controls in Appendix~\ref{app:current:update} assess which local signals support additional changes to the map.
 
 \section{Limitations and conclusion}
-A higher-resolution whole image recovers most of the tiny-defect coverage gained by cropping a low-resolution input. At matched reference identity, the scorer changes the crop-versus-whole pixel AP contrast by roughly three points; equal-capacity reference-view experiments reveal an additional query/reference interaction. These findings motivate evaluating geometry with the scoring rule actually used, rather than treating windows as an encoder-independent improvement.
-
-The multi-encoder local/global candidate improves development-set rankings and localization, but calibration remains inadequate and efficiency is unmeasured for this complete system. Both datasets have prior development exposure; new reference draws are not new test collections. Category-bootstrap intervals are descriptive and do not correct for iterative method selection. Shift experiments under the historical protocol also show that better pixel AP can coexist with worse alarms: a source-window variant raises shifted six-category FPR from 6.00\% to 18.06\% while improving pixel AP (Appendix~\ref{app:legacy}). Geometry-based repairs, synthetic direction heads and repeated-part evidence have further mixed or negative outcomes. The evidence supports a practical design lesson---evaluate resolution, normality scoring, localization and calibrated alarms separately and together---rather than a universal or independent-test superiority claim.
+A larger whole image recovers most of the tiny-defect coverage of four windows, while matched-capacity retrieval shows that the most useful reference view depends on the query and the scoring rule. For image decisions on VisA, revisiting one hotspot raises recall at a fixed false-alarm budget. Seven fitted coefficients improve the same five-window score further. The multi-encoder detector ranks images highest overall, and the four-window head uses fewer views on MVTec AD. Both datasets informed development. Category-bootstrap intervals describe variation across their products, and the normal-calibration experiments quantify the observed false-alarm rates on their test images.
 
 \clearpage
 \section*{LLM Usage Statement}
-OpenAI Codex agents assisted with literature triage, experimental implementation and result auditing during the project, and with the synthesis, LaTeX editing, table checks and plotting code for this draft. The current revision uses committed experimental outputs and explicitly labeled report-only observations from a partial working snapshot; no new model inference was performed during manuscript assembly. Scientific plots are generated from recorded measurements, and qualitative panels reuse archived experimental images. AI assistance does not constitute independent human review or validation of the scientific conclusions.
+OpenAI Codex agents assisted with literature triage, experimental implementation and result auditing during the project, and with the synthesis, LaTeX editing, table checks and plotting code for this draft. The tables use archived experimental outputs. We verified the single-encoder aggregates against the per-product results. Scientific plots are generated from recorded measurements, and qualitative panels reuse archived experimental images. AI assistance does not constitute independent human review or validation of the scientific conclusions.
 
 {\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
 \clearpage\onecolumn

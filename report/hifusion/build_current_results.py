@@ -1,9 +1,9 @@
 """Rebuild paper-only tables/plots from immutable, committed experiment summaries.
 
 Run from any directory with Python 3, numpy and matplotlib. This never runs a
-model or writes to an experiment directory. The source commit must be available
-locally (git fetch origin main research/hifusion-next-diagnosis). --verify compares numerical outputs with the
-checked-in paper products without changing them.
+model or writes to an experiment directory. Fetch the source histories with
+`git fetch origin main research/hifusion-next-diagnosis` before rebuilding.
+--verify compares the checked-in LaTeX table with the pinned product-level results.
 """
 import argparse
 import csv
@@ -15,6 +15,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+from readout_table import render as render_readout_table
 
 ROOT = Path(__file__).resolve().parent
 COMMIT = "8b422d314f6a783bcb57cd21173a7f2ff1fb044e"
@@ -73,13 +74,13 @@ def main():
               "scope": "Existing score summaries only; no new inference or test-label evaluation."}
     content = json.dumps(output, indent=2, ensure_ascii=False) + "\n"
     path = ROOT / "generated/current_results.json"
+    readout_path = ROOT / "generated/image_readouts.tex"
+    readouts = render_readout_table(candidate)
     if args.verify:
         assert path.read_text() == content, "Paper evidence differs from pinned summaries"
         main_text = (ROOT / "HiFusion.tex").read_text()
-        current_table = main_text.split("\\label{tab:current-main}", 1)[1].split("\\end{table}", 1)[0]
-        for row in candidate:
-            values = "&".join(f"{100*float(row[k]):.2f}" for k in ["image_auroc", "pixel_ap", "aupro_030", "q95_fpr"])
-            assert values in current_table.replace(" ", ""), f"Main candidate row does not match: {row['dataset']} K={row['k']}"
+        assert readout_path.read_text() == readouts, "Main table differs from the product-level results"
+        assert r"\input{generated/image_readouts}" in main_text
         tex = "\n".join(p.read_text() for p in sorted(ROOT.glob("*.tex")))
         labels = re.findall(r"\\label\{([^}]+)\}", tex)
         refs = re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", tex)
@@ -92,6 +93,7 @@ def main():
         return
     path.parent.mkdir(exist_ok=True)
     path.write_text(content)
+    readout_path.write_text(readouts)
     if args.records_only:
         print("Wrote source records; existing figures retained")
         return

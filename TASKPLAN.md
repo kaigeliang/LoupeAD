@@ -1,16 +1,14 @@
 # 当前状态与待办
 
-## 当前写作任务：最新成果 CVPR 论文（2026-11-20）
+## 当前写作任务 · HiCrop 单骨干与多骨干比较（2026-11-23）
 
-- 用户授权：拉取最新结果并完成内容充实的 CVPR 格式 paper PDF；本轮只进行证据审计、写作、图表生成与排版，不启动新模型实验。
-- 分支：`docs/hifusion-paper-current`，基线 `3c1c40f6`；已正常同步 `dev@e9c116d0`；用户指定最新来源为 `research/hifusion-next-diagnosis@8b422d314f6a783bcb57cd21173a7f2ff1fb044e`；已按该分支工作快照更新论文，旧 `main@c9999789` 仅作已归档证据和差异基线。
-- 状态：COMPLETE_WORKING_SNAPSHOT_UPDATE；A 完成英文 CVPR 稿更新与编译，B 独立核验本轮新增汇总表、缺陷类型数值及正文。核心8行性能表不变；新增两项未通过扩展条件的定位实验和类型诊断，缺回执的复核明确标注。正文8页、参考文献及AI使用说明1页、附录36页；45页渲染和字体/引用检查通过；阅读版9页与完整45页PDF已更新至本机 `output/pdf/`。上游仍在研究，不宣称最终封存；原报告及冻结归档保持字节不变。
-- PR：[Draft #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57)，指向dev，待人工科学审阅；[检查回执](report/hifusion/generated/validation.json)。
-- 唯一写作入口：[论文 LaTeX](report/hifusion/HiFusion.tex)；完整 PDF 为本地编译产物 `report/hifusion/build/HiFusion.pdf`。旧 `report/README.md` 受55文件哈希保护，已恢复原字节；不修改冻结校验。核心结论区分 scorer×geometry 交互、最新多骨干开发结果和正常校准失败，不作独立确认或同成本 SOTA 主张。
+- [当前英文论文](report/hifusion/HiFusion.tex) 与 [Draft PR #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57) 使用论文分支 `docs/hifusion-paper-current`，基于 `fa5303d2` 更新。
+- [单骨干实验与配对指标](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122) 固定到研究分支 `cc049a7a`。多骨干表沿用 `8b422d31`，同参考 GATE-AD 复现来自 `2188ba4c`。摘要、方法、正文主表及附录覆盖 VisA 和 MVTec AD 的四档与三个参考 seed。
+- [主表数值](report/hifusion/generated/image_readouts.tex) 可用 `python3 report/hifusion/build_current_results.py --verify` 从已提交的逐产品结果复核。完整 PDF 的本地编译位置为 `report/hifusion/build/HiFusion.pdf`。本轮编译与数值自检见[论文检查记录](report/hifusion/generated/readout_validation.json)。
 
 ## 当前方向：HiCrop 全 shot 与多指标改进
 
-用户指定以 HiCrop 为研究主线：DINOv3 裁块定位与整图判别结合，覆盖 VisA 和 MVTec 的多 shot、多指标；研究进行中，不宣称全指标 SOTA。近期已完成的跨骨干、跨尺度与四档预算结果见 [结果索引](research/outputs/README.md)。最新整图/局部实验仍在其他聊天运行，尚未封存，不将其运行中目录视为本仓库的最终模型。
+用户指定以 HiCrop 为研究主线：DINOv3 裁块定位与整图判别结合，覆盖 VisA 和 MVTec 的多 shot、多指标；研究进行中，不宣称全指标 SOTA。近期已完成的跨骨干、跨尺度与四档预算结果见 [结果索引](research/outputs/README.md)。两套基准均有开发暴露。分类别的误报预算与部署阈值的实测误报率分别报告。
 
 本次从历史分支选择性导入裁块误报诊断、SubspaceAD 同参考比较及参考影响归因，历史来源 `research/hifusion-next-diagnosis` commit c97a0fe4；没有整合其他探索。历史结果保留其原协议、停止结论和数据暴露限制。快照仍依赖原始模型、数据、服务器路径和其他既有输出，不能仅凭本仓库声称可独立复现。
 
