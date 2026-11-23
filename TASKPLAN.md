@@ -1,8 +1,8 @@
 # 当前状态与待办
 
-## 当前写作任务 · HiCrop 单骨干与多骨干比较（2026-11-23）
+## 当前写作任务 · HiCrop 的缺陷定位与图像排序（2026-11-23）
 
-- [当前英文论文](report/hifusion/HiFusion.tex) 与 [Draft PR #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57) 使用论文分支 `docs/hifusion-paper-current`，基于 `fa5303d2` 更新。
+- [当前英文论文](report/hifusion/HiFusion.tex) 与 [Draft PR #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57) 使用论文分支 `docs/hifusion-paper-current`。这一稿在 `c79954a4` 上调整叙事。表 1 并列四档 VisA 的 Pixel AP 和图像 AUROC，区分同骨干 HiFusion 与外部 SubspaceAD 对照。MVTec AD 的结果及单骨干细窗的图像排序单独讨论。
 - [单骨干实验与配对指标](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122) 固定到研究分支 `cc049a7a`。多骨干表沿用 `8b422d31`，同参考 GATE-AD 复现来自 `2188ba4c`。摘要、方法、正文主表及附录覆盖 VisA 和 MVTec AD 的四档与三个参考 seed。
 - [主表数值](report/hifusion/generated/image_readouts.tex) 可用 `python3 report/hifusion/build_current_results.py --verify` 从已提交的逐产品结果复核。完整 PDF 的本地编译位置为 `report/hifusion/build/HiFusion.pdf`。本轮编译与数值自检见[论文检查记录](report/hifusion/generated/readout_validation.json)。
 

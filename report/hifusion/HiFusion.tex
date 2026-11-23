@@ -5,40 +5,41 @@
 \definecolor{linkblue}{rgb}{0.12,0.35,0.48}
 \usepackage[breaklinks,colorlinks,allcolors=linkblue]{hyperref}
 \def\confName{AIAA3201}\def\confYear{2026}
-\title{When Do Crops Help? Resolution, Scoring, and Calibration\\for Few-Shot Industrial Anomaly Detection}
+\title{Localizing Defects and Ranking Images with HiCrop\\in Few-Shot Industrial Inspection}
 \author{Kaige Liang\\The Hong Kong University of Science and Technology (Guangzhou)}
 \newcommand{\fusionrow}{HiFusion (+ whole)}
-\hypersetup{pdftitle={When Do Crops Help? Resolution, Scoring, and Calibration for Few-Shot Industrial Anomaly Detection},pdfauthor={Kaige Liang},pdfsubject={Window geometry, single-encoder fine crops and local/global anomaly scoring},pdfkeywords={few-shot anomaly detection, HiCrop, HiFusion, VisA, MVTec AD}}
+\hypersetup{pdftitle={Localizing Defects and Ranking Images with HiCrop in Few-Shot Industrial Inspection},pdfauthor={Kaige Liang},pdfsubject={Few-shot defect localization and image ranking with normal reference windows},pdfkeywords={few-shot anomaly detection, HiCrop, HiFusion, VisA, MVTec AD}}
 \begin{document}
 \maketitle
 \begin{abstract}
-A small defect can disappear when a product photograph is resized, yet a crop can also hide the context that identifies the defect. We study this trade-off on twelve VisA and fifteen MVTec AD categories with one, two, four or eight normal references per product. A higher-resolution whole image recovers most of the tiny-defect coverage of four windows. Replacing nearest-neighbor distance with a normal-subspace residual shifts the crop-versus-whole pixel AP contrast by $-2.29$ to $-3.21$ points across the eight dataset--budget settings. For image detection, HiCrop revisits the strongest of the four-window responses with one finer crop and the same frozen encoder. On VisA, this training-free step raises mean image AUROC from 95.55\% to 96.18\% and recall at matched false-positive counts from 81.34\% to 84.51\%. A seven-coefficient head fitted on the normal references brings these to 96.32\% and 85.58\%. A multi-encoder local/global detector gives the highest mean image AUROC among the visual configurations compared, 96.74\% on VisA and 97.89\% on MVTec AD.
+HiCrop locates defects by matching patches from four overlapping windows to patches from normal reference photographs. With a frozen DINOv2-S/14 encoder, it achieves the highest pixel average precision (AP) of the nine detectors in our shared-reference VisA comparison at one, two, four and eight shots. Adding a whole-image retrieval branch gains 0.14--0.43 points in image AUROC and reduces pixel AP by 0.52--1.01 points. At fixed reference-bank capacity, cropped queries benefit more from cropped references than whole-image queries on both VisA and MVTec AD. A DINOv3-B/16 version revisits the strongest response with one finer crop for image ranking and retains the four-window map for localization. On VisA this training-free step raises mean image AUROC from 95.55\% to 96.18\% and recall from 81.34\% to 84.51\% at matched false-positive counts.
 \end{abstract}
 
 \section{Introduction}
-A small scratch can disappear when a camera image is reduced to the input size of a vision transformer. Two familiar remedies spend computation differently. A higher-resolution whole image preserves the surrounding product. Four overlapping windows give each surface detail more tokens, but a solder joint near a window edge may lose the board layout that identifies it. With only a few normal photographs, which use of the inference budget helps an inspector detect a defective product and locate the fault?
+An inspector uses an image score to choose which product to examine and a defect map to find the fault. A small scratch can disappear when a product photograph is resized to the input of a vision transformer. Cropping preserves the detail of the scratch, but a crop around a solder joint may omit the board layout that identifies it. How much image-level context does an inspector need to retain the localization benefit of a closer view?
 
-AnomalyDINO studies input resolution in patch retrieval~\cite{anomalydino}. WinCLIP+ matches several scales against normal memories~\cite{winclip}, while Divide and Conquer compares whole images and tile ensembles at matched effective resolution~\cite{tiles}. We measure how much fault coverage a larger whole image recovers at measured inference costs and how the encoding of the normal references affects the comparison. We also test a different use of one extra view. HiCrop uses its first four windows to decide where to inspect the photograph at higher resolution.
+HiCrop builds a normal reference bank from four windows per photograph and scores each query patch by its distance to its nearest normal neighbor. On VisA, the resulting defect map leads the three-draw detector comparison in pixel AP at all four reference budgets (Table~\ref{tab:all_visa}). At four shots it gains 7.25 pixel AP points over SubspaceAD, which leads by 1.17 points in image AUROC. Adding a whole-image bank to HiCrop gives HiFusion a small ranking advantage at each budget, while HiCrop's four-window distance map locates defects more precisely (Table~\ref{tab:budget}).
 
-\begin{table}[t]\centering\small\setlength{\tabcolsep}{2pt}
-\caption{Four-shot nearest-neighbor retrieval with DINOv2-S/14. Tiny coverage uses 1\% pixel FPR. Times are medians.}\label{tab:resolution_cost}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{VisA localization and ranking, averaged over twelve products and three shared reference draws. HiFusion adds whole-image retrieval to HiCrop's DINOv2-S/14 encoder. SubspaceAD uses DINOv2-G/14.}\label{tab:budget}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
-Input & Image AUROC & Pixel AP & Tiny (\%) & ms\\\midrule
-\multicolumn{5}{l}{\itshape VisA}\\
-Whole-448 & 91.76 & 41.78 & 65.79 & 79.2\\
-Whole-840 & 92.44 & 47.88 & 74.24 & 131.2\\
-Whole-1008 & 92.67 & 49.15 & --- & 185.7\\
-HiCrop & 93.80 & 48.78 & 75.65 & 122.8\\
+References per product & 1 & 2 & 4 & 8\\\midrule
+\multicolumn{5}{l}{\itshape Pixel AP (\%)}\\
+Whole-448 & 37.97 & 39.85 & 41.78 & 43.12\\
+Whole + low-res. crops & 44.02 & 45.72 & 47.48 & 48.63\\
+HiCrop & \textbf{44.79} & \textbf{46.78} & \textbf{48.78} & \textbf{50.00}\\
+\fusionrow & 44.27 & 46.03 & 47.83 & 48.99\\
+SubspaceAD & 37.49 & 39.39 & 41.53 & 42.36\\
 \midrule
-\multicolumn{5}{l}{\itshape MVTec AD}\\
-Whole-448 & 97.29 & 49.22 & 65.33 & 118.5\\
-Whole-840 & 97.39 & 53.27 & 72.23 & 253.2\\
-HiCrop & 96.40 & 54.03 & 70.35 & 256.9\\
+\multicolumn{5}{l}{\itshape Image AUROC (\%)}\\
+HiCrop & 91.15 & 92.10 & 93.80 & 94.51\\
+\fusionrow & 91.46 & 92.24 & 94.01 & 94.94\\
+SubspaceAD & \textbf{93.45} & \textbf{93.67} & \textbf{94.97} & \textbf{95.63}\\
 \bottomrule\end{tabular*}\end{table}
 
-A whole image at 840 pixels recovers most of the tiny-defect coverage gained by moving from Whole-448 to HiCrop (Table~\ref{tab:resolution_cost}). Their pixel AP difference varies across categories, while windows give higher image AUROC in nine of twelve. The whole-image timings come from one sweep on normal queries. HiCrop was timed separately against HiFusion on the same shared GPU model (Appendices~\ref{app:cost} and~\ref{app:pairedcost}). We selected 840 pixels on normal VisA images by proximity to HiFusion latency and carried that resolution to MVTec AD. There, a fresh timing sweep gave 253 ms for Whole-840 and 257 ms for the four windows.
+What produces the localization gain? A higher-resolution whole image also preserves small defects~\cite{anomalydino,tiles}. On four-shot VisA, an 840-pixel whole image recovers most of the tiny-defect coverage that HiCrop gains over a 448-pixel image (Table~\ref{tab:resolution_cost}). To isolate the role of the reference view, we hold bank capacity fixed and vary whether each side of a patch match sees the whole product or a window. On both datasets, switching to window references helps window queries and hurts whole-image queries at four shots. Replacing nearest-neighbor distance with a normal-subspace residual also shifts the pixel AP comparison toward the larger whole image (Table~\ref{tab:scoreeffect}).
 
-To examine the role of context, we remove fine source detail before window extraction and cross the query and reference views while holding bank capacity fixed. At four shots on MVTec AD, whole-to-whole retrieval has higher image AUROC than window-to-window retrieval (97.29 vs.\ 96.13), while the window pairing has higher pixel AP (53.27 vs.\ 49.21). HiCrop implements window retrieval with one normal bank (Fig.~\ref{fig:method}). HiFusion adds a whole-image bank to measure the contribution of global context. The same windows also behave differently under two ways of modeling normal appearance. Replacing distance to the nearest exemplar with distance to a fitted normal subspace shifts the pixel AP comparison toward the larger whole image on both datasets (Table~\ref{tab:scoreeffect}).
+The map also identifies a useful place to inspect again. Our DINOv3-B/16 version centers one finer crop on the strongest four-window response and uses that extra evidence to rank the image. The original four windows still supply its defect map. This training-free readout improves VisA image AUROC and recall at matched false-positive counts at every shot (Table~\ref{tab:current-main}).
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Scorer--geometry interaction in pixel AP (points): $(C-W)_{\mathrm{residual}}-(C-W)_{\mathrm{NN}}$, where $W$ is Whole-840. Brackets are paired 95\% category-bootstrap intervals.}\label{tab:scoreeffect}
@@ -49,8 +50,6 @@ $K$ & VisA & MVTec AD\\\midrule
 4 & $-3.12\;[-4.69,-1.58]$ & $-2.82\;[-4.15,-1.64]$\\
 8 & $-3.21\;[-4.76,-1.81]$ & $-2.96\;[-4.05,-1.86]$\\
 \bottomrule\end{tabular*}\end{table}
-
-The results link three choices in a few-shot detector. The scoring rule changes the value of cropping, and a query's preferred reference view depends on its own field of view. For image decisions, one extra crop at the strongest response improves VisA ranking at every reference budget with a single encoder. A paired comparison with a multi-encoder system shows how the preferred image score changes between overall ranking and recall at low false-positive rates.
 
 \section{Related Work}
 \paragraph{Inspection by comparison with normal examples.}
@@ -103,7 +102,7 @@ Pixel AP measures precision as increasingly many defective pixels are recovered.
 \paragraph{Baselines.}
 Table~\ref{tab:shots} compares complete detectors on shared reference identities, test images and a common 448-pixel evaluation grid. Each retains its native input geometry and backbone. AnomalyDINO shares HiCrop's DINOv2 encoder. HiCrop selects the reference bank by product category. FoundAD trains one projector jointly across categories. FoundAD and GATE-AD use DINOv3-B features to train a projector and a spatial predictor, respectively. Table~\ref{tab:cross} tests the effect of pairing within a fixed retrieval pipeline.
 
-\paragraph{VisA.} At four shots, HiCrop reaches 93.80\% image AUROC and 48.78\% pixel AP. SubspaceAD ranks defective images higher on average (94.97\% AUROC), while HiCrop retrieves defect pixels more precisely (41.53\% pixel AP for SubspaceAD). The feature extractors differ across these systems. Tables~\ref{tab:all_visa} and~\ref{tab:seed_all} give all four budgets.
+\paragraph{VisA.} SubspaceAD is the strongest external detector on pixel AP in the three-draw comparison. Across the four budgets, HiCrop gains 7.25--7.64 pixel AP points over SubspaceAD, whose image AUROC is 1.12--2.30 points higher (Table~\ref{tab:all_visa}). These are complete detectors with different encoders. On the same DINOv2-S/14 backbone as HiCrop, AnomalyDINO reaches 40.02\% pixel AP and 92.28\% image AUROC at four shots, compared with 48.78\% and 93.80\% for HiCrop. Table~\ref{tab:seed_all} gives the single-draw comparisons with FoundAD and GATE-AD.
 
 \begin{table}[t]\centering\small\setlength{\tabcolsep}{2pt}
 \caption{VisA detection and localization (\%). Each block uses the same normal references within a shot.}\label{tab:shots}
@@ -150,21 +149,8 @@ HiCrop & 94.19 & 51.67 & 96.40 & 54.03\\
 \label{fig:joint_localization}
 \end{figure*}
 
-\subsection{What does fusion add to HiCrop?}
-\begin{table}[t]
-\caption{VisA pixel AP (\%) by readout, averaged over three reference draws.}
-\label{tab:budget}\centering\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrr@{}}\toprule
-&\multicolumn{4}{c}{Reference images per category}\\\cmidrule(l){2-5}
-Representation &1&2&4&8\\\midrule
-Whole & 37.97 & 39.85 & 41.78 & 43.12 \\
-Whole + Lo crops & 44.02 & 45.72 & 47.48 & 48.63 \\
-HiCrop & \textbf{44.79} & \textbf{46.78} & \textbf{48.78} & \textbf{50.00} \\
-\fusionrow & 44.27 & 46.03 & 47.83 & 48.99 \\
-\bottomrule\end{tabular}
-\end{table}
-
-HiCrop gains 0.52--1.01 pixel AP points over the fusion ablation on VisA (Table~\ref{tab:budget}). The paired 95\% intervals exclude zero at four and eight shots. The image-level ranking favors fusion in all eight dataset--budget settings (Appendix~\ref{app:bench}). Figure~\ref{fig:joint_localization} shows the first defective test image in filename order for each of four categories. On PCB1, HiCrop concentrates its highest response on an annotated pin. On the bottle, both maps respond strongly along the rim and weakly inside the broken region.
+\subsection{What does whole-image fusion add to HiCrop?}
+Using the same DINOv2-S/14 encoder, HiCrop gains 0.52--1.01 pixel AP points over HiFusion on VisA. The paired 95\% intervals exclude zero at four and eight shots. HiFusion gains 0.14--0.43 image AUROC points across the four budgets (Table~\ref{tab:budget}). On MVTec AD the ranking benefit of fusion is larger. At four shots it raises image AUROC from 96.40\% to 97.58\% (Table~\ref{tab:mv_shots}). Figure~\ref{fig:joint_localization} shows the first defective test image in filename order for each of four categories. On PCB1, HiCrop concentrates its highest response on an annotated pin. On the bottle, both maps respond strongly along the rim and weakly inside the broken region.
 
 \subsection{How much gain survives downsampling?}
 \begin{figure}[t]
@@ -212,9 +198,24 @@ We repeat all four VisA pairings on the same photographs and reference draws usi
 Averaging each pairing with $W$ attenuates the four-shot interaction to 4.15 points on VisA (95\% interval 2.38 to 6.12) and 1.25 on MVTec AD (0.28 to 2.46). Appendix~\ref{app:four} gives the fused cells.
 
 \subsection{Resolution, inference time and defect size}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Four-shot nearest-neighbor retrieval with DINOv2-S/14. Tiny coverage uses 1\% pixel FPR. Times are medians.}\label{tab:resolution_cost}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Input & Image AUROC & Pixel AP & Tiny (\%) & ms\\\midrule
+\multicolumn{5}{l}{\itshape VisA}\\
+Whole-448 & 91.76 & 41.78 & 65.79 & 79.2\\
+Whole-840 & 92.44 & 47.88 & 74.24 & 131.2\\
+Whole-1008 & 92.67 & 49.15 & --- & 185.7\\
+HiCrop & 93.80 & 48.78 & 75.65 & 122.8\\
+\midrule
+\multicolumn{5}{l}{\itshape MVTec AD}\\
+Whole-448 & 97.29 & 49.22 & 65.33 & 118.5\\
+Whole-840 & 97.39 & 53.27 & 72.23 & 253.2\\
+HiCrop & 96.40 & 54.03 & 70.35 & 256.9\\
+\bottomrule\end{tabular*}\end{table}
 At a common pixel false-positive rate (FPR) within each category, we measure the fraction of each annotated defect covered by the anomaly map and average defects equally. Tiny defects occupy at most 0.1\% of the $448\times448$ mask (200 pixels). On VisA, HiCrop gains 9.65--9.86 coverage points over Whole-448 on tiny defects across one to eight references. Category composition varies across size bins.
 
-
+We chose Whole-840 on normal VisA images for its proximity to HiFusion latency and carried it over to MVTec AD. Four-window HiCrop gives higher image AUROC than Whole-840 in nine of twelve VisA categories. The whole-image configurations were timed in one sweep on normal queries and HiCrop in a separate comparison with HiFusion on the same shared GPU model (Appendices~\ref{app:cost} and~\ref{app:pairedcost}).
 
 At four shots, we evaluate 3,480 tiny VisA defects and 261 on MVTec AD. Relative to Whole-840, HiCrop covers 1.40 points more of each tiny defect on VisA (95\% interval $-1.24$ to $+4.45$) and 1.88 points less on MVTec AD ($-5.01$ to $+3.85$ for windows minus whole). On VisA, Whole-1008 reaches 49.15\% pixel AP at 185.7\,ms, compared with 48.78\% for HiCrop. Appendix~\ref{app:unionarea} reports all area bins.
 
@@ -235,7 +236,7 @@ This is an interaction, not eight individually established crop deficits. All ei
 \label{fig:current-system}
 \end{figure*}
 
-\section{Image decisions from local and global evidence}\label{sec:current}
+\section{Using the defect map to rank images}\label{sec:current}
 \paragraph{One extra crop with the same encoder.}
 HiCrop encodes four overlapping query windows at $512\times512$ with frozen DINOv3-B/16~\cite{dinov3}. On the stitched $56\times56$ grid of third-to-last-layer nearest-neighbor distances, the mean of the highest 31 cells gives the four-window score $b$. We center the follow-up as close as possible to the highest cell, choosing among nine windows spanning 40\% of each image dimension. We encode the selected window once. For each reference, the mean query descriptor selects four of its 72 fine-scale views by cosine similarity. Each query patch retrieves its single closest normal patch across those views and references. Let $f$ be the mean of the ten largest distances on the resulting $32\times32$ grid. The training-free image score is
 \begin{equation}
@@ -277,7 +278,7 @@ For an all-zero map the ratio is defined as one. This query-relative prominence 
 \end{table*}
 
 \paragraph{Image ranking across budgets.}
-On VisA the training-free fine crop improves both image AUROC and matched recall at all four budgets (Table~\ref{tab:current-main}). Mean gains over the four windows are 0.63 AUROC points and 3.17 recall points. With the head, mean AUROC reaches 96.32\% and recall 85.58\%. At four and eight shots this single-encoder version recovers 88.39\% and 89.75\% of defects at the matched alarm count, compared with 87.14\% and 88.53\% for the multi-encoder detector. The latter leads on AUROC at every budget on both datasets. On MVTec AD the four-window head is the highest-AUROC single-encoder configuration in the table (97.52\% across budgets).
+On VisA the training-free fine crop improves image AUROC and matched recall at all four budgets (Table~\ref{tab:current-main}). Mean image AUROC reaches 96.18\% with the single encoder and 96.74\% with the multi-encoder detector. The seven-coefficient head brings single-encoder AUROC to 96.32\% and matched recall to 85.58\%. At four and eight shots this version recovers 88.39\% and 89.75\% of defective images at the matched alarm count, compared with 87.14\% and 88.53\% for the multi-encoder detector. The multi-encoder detector leads on AUROC at every budget on both datasets. On MVTec AD the four-window head gives the highest single-encoder mean AUROC in the table (97.52\%).
 
 On the same three VisA draws, the fine crop with seven coefficients exceeds our GATE-AD~\cite{gatead} reproduction in image AUROC by 1.46, 0.94, 1.00 and 1.16 points at the four budgets. At four shots the multi-encoder detector reaches 62.52\% pixel AP on VisA and 71.64\% on MVTec AD. On VisA draw 0 its image AUROC and pixel AP are 97.25/62.56, compared with 94.59/46.47 for FoundAD and 96.21/38.97 for GATE-AD on the same references. The systems differ in encoder and fitting cost.
 
@@ -288,7 +289,7 @@ A separate test-ROC analysis matches false-positive counts within each category,
 On public VisA references, multiplying the visual map by an image prior changes pixel AP from 60.44\% to 39.80\% at one shot and from 62.35\% to 42.39\% at four. Appendix~\ref{app:current-public} gives the full operating points. The appearance and geometric controls in Appendix~\ref{app:current:update} assess which local signals support additional changes to the map.
 
 \section{Limitations and conclusion}
-A larger whole image recovers most of the tiny-defect coverage of four windows, while matched-capacity retrieval shows that the most useful reference view depends on the query and the scoring rule. For image decisions on VisA, revisiting one hotspot raises recall at a fixed false-alarm budget. Seven fitted coefficients improve the same five-window score further. The multi-encoder detector ranks images highest overall, and the four-window head uses fewer views on MVTec AD. Both datasets informed development. Category-bootstrap intervals describe variation across their products, and the normal-calibration experiments quantify the observed false-alarm rates on their test images.
+On VisA, four-window HiCrop leads our shared-reference detector comparison in pixel AP at every shot. Whole-image fusion gains less than half a point of image AUROC at each budget. On MVTec AD, fusion yields a larger ranking gain and the paired pixel AP intervals span zero. Both datasets informed development. At fixed bank capacity, window queries on both datasets benefit from matching against windows of the normal product. The defect map can also guide a second look. Revisiting one hotspot with a single frozen encoder improves VisA recall at every shot and preserves the four-window localization map.
 
 \clearpage
 \section*{LLM Usage Statement}

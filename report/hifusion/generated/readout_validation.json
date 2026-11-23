@@ -1,6 +1,6 @@
 {
   "date": "2026-11-23",
-  "writing_base_commit": "fa5303d22abea1b532f713bfe57504b998b8cdee",
+  "writing_base_commit": "c79954a4ea8f2a416f8b699c448b570b1c0ae9cf",
   "source_commit": "cc049a7a47ea92cd1f8f7d9290527a79987a0dbf",
   "composite_source_commit": "8b422d314f6a783bcb57cd21173a7f2ff1fb044e",
   "gate_ad_source_commit": "2188ba4c9d95581577be93b1b25f80ebfc48d805",
@@ -14,7 +14,7 @@
     612,
     792
   ],
-  "pdf_sha256": "dc515234dfb76b5ca5841bd5903a8f8c6088a9c8673012dcc0acb2299f44de49",
+  "pdf_sha256": "bb67899e03846a3625069d2980857e92668cd344086e1513ff598bcfa0a10943",
   "fonts": [
     "CMEX10",
     "CMMI10",
@@ -38,7 +38,7 @@
   "unresolved_text_pages": [],
   "out_of_page_text_blocks": [],
   "rendered_pages": 46,
-  "visual_review": "Manuscript author checked every page on rendered contact sheets and inspected the main readout table and new method passages at higher resolution.",
+  "visual_review": "Self-check of all 46 rendered pages on contact sheets, with the front-page comparison and the image-ranking table inspected at larger size. The nine pages in the short PDF match the corresponding full-PDF page renders.",
   "numeric_checks": {
     "product_shot_draws": 324,
     "single_encoder_scores_by_product_shot_draw_and_method": 2916,
@@ -52,21 +52,63 @@
       1.0,
       1.16
     ],
-    "method": "Recompute the printed cells directly from the two pinned per-product tables and compare with text extracted from the compiled PDF. The new revision received author self-checks."
+    "table1_comparator_cells_recomputed": 24,
+    "visa_table1_shots": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "visa_three_draw_pixel_ap_detectors": 9,
+    "visa_hicrop_minus_comparator_pp": {
+      "pixel_ap minus HiFusion": [
+        0.52,
+        0.75,
+        0.95,
+        1.01
+      ],
+      "pixel_ap minus SubspaceAD": [
+        7.3,
+        7.39,
+        7.25,
+        7.64
+      ],
+      "image_auroc minus HiFusion": [
+        -0.31,
+        -0.14,
+        -0.21,
+        -0.43
+      ],
+      "image_auroc minus SubspaceAD": [
+        -2.3,
+        -1.57,
+        -1.17,
+        -1.12
+      ]
+    },
+    "visa_mean_multi_minus_training_free_fine_image_auroc_pp": 0.56579,
+    "method": "Compared the compiled Table 1 with the archived DINOv2 category-by-draw scores and the SubspaceAD comparison. Recomputed the compiled Table 8 from pinned product-by-draw results. Verified the four Pixel AP rankings in the nine-detector panel."
   },
   "delivery": {
     "HiFusion_CVPR_paper.pdf": {
       "pages": 9,
-      "bytes": 2512899,
-      "sha256": "90d4d1bfb60b662ed281b0d9bc8f2311c6a9e594f0d91bfefebdb540584495a8"
+      "bytes": 2512982,
+      "sha256": "6f77ed0ca81b8238247f9a575a6a3ed44786115a6894bff4add5e1878c5c52a3"
     },
     "HiFusion_CVPR_full.pdf": {
       "pages": 46,
-      "bytes": 7352341,
-      "sha256": "dc515234dfb76b5ca5841bd5903a8f8c6088a9c8673012dcc0acb2299f44de49"
+      "bytes": 7352275,
+      "sha256": "bb67899e03846a3625069d2980857e92668cd344086e1513ff598bcfa0a10943"
     }
   },
-  "manuscript_sha256": "61dd00b85cf53b03d82f7214cfeb07d5e800be694e1904787b2d383cc6752d23",
+  "manuscript_sha256": "1dd6a7e261870da26ae8ee3f40a2f76554f8e57f2e0183c440cd140d1fff82d4",
   "table_sha256": "c427baf22dc7a3b70870950e3c0564fb87f50362b9689307568761ddc9821a64",
-  "prior_revision_validation": "https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/fa5303d22abea1b532f713bfe57504b998b8cdee/report/hifusion/generated/validation.json"
+  "prior_revision_validation": "https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/c79954a4ea8f2a416f8b699c448b570b1c0ae9cf/report/hifusion/generated/readout_validation.json",
+  "localization_comparison_sources": {
+    "base_commit": "c79954a4ea8f2a416f8b699c448b570b1c0ae9cf",
+    "hicrop_and_hifusion": "research/outputs/month_20261120/hicrop_query_router_20261119/class_seed.csv",
+    "subspacead": "research/outputs/month_20261120/related_baselines_20261117/visa12_clean_hifusion_vs_baselines.csv",
+    "nine_detector_table": "report/hifusion/appendix_experiments.tex",
+    "nine_detector_table_label": "tab:all_visa"
+  }
 }
