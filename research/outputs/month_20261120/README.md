@@ -11,12 +11,14 @@
 | HiCrop 的边界与成本 | [骨干和前景支持](hicrop_cross_encoder_20261119/RESULTS.md)、[逐图路由](hicrop_query_router_20261119/README.md)、[同机计时](hicrop_paired_timing_20261119/README.md) |
 | Whole-840 对照 | [四样本协议与结果](hicrop_budget_study_20261120/RESULTS.md)、[全 shot 的配对区间](hicrop_budget_allshots_20261120/paired_effects.csv)、[跨 shot 直接比较](hicrop_budget_allshots_20261120/paired_vs_k4.csv)、[核验回执](hicrop_budget_allshots_20261120/receipt.json) |
 | 11 月 20 日后续全局、局部实验 | [实验报告及逐类结果](hicrop_global_local_20261120/RESULTS.md)。其中包含不同模型与评估设置，各表按报告中的口径解读。 |
-| 论文 | [PDF](hifusion_paper_current/manuscript/HiFusion.pdf) · [LaTeX](hifusion_paper_current/manuscript/HiFusion.tex)。这是 11 月 20 日 03:01 的 34 页版本，正文含参考文献 8 页。09:27 完成的全 shot 对照及当日晚间结果收在上面两行。 |
+| 论文 | 当前主稿在 [docs/hifusion-paper-current 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/docs/hifusion-paper-current/report/hifusion)。旧 11 月 20 日 03:01 论文从当前树移除，可从 Git 提交 `e9c116d0` 的原路径恢复。 |
 
 ## 核验与重建
 
-保留各实验原目录名以支持相邻目录之间的依赖。全 shot 表可在本目录下用 Python 3.11+ 与 NumPy 运行 `python3 hicrop_budget_allshots_20261120/summarize.py` 重算。脚本会重写该目录中的汇总表。论文可在 `hifusion_paper_current/manuscript/` 执行 `latexmk -pdf HiFusion.tex` 重建。原始训练和特征提取还需要各实验协议指定的数据集、模型及服务器上的原始网格。
+保留各实验原目录名以支持相邻目录之间的依赖。全 shot 表可在本目录下用 Python 3.11+ 与 NumPy 运行 `python3 hicrop_budget_allshots_20261120/summarize.py` 重算。脚本会重写该目录中的汇总表。主论文的源码和编译方式以论文分支为准。原始训练和特征提取还需要各实验协议指定的数据集、模型及服务器上的原始网格。
 
 [目录覆盖](coverage.tsv)说明工作区各输出目录的归档范围。[文件校验清单](SHA256SUMS)记录归档文件的内容摘要。[外置产物清单](external_artifacts.tsv)标识部分早期距离网格和演示视频。大体积模型、原始数据、服务运行环境及中间缓存保留在各自原存储。数据集和第三方实现沿用原许可，报告中引用的论文图与演示图保持作者版。
 
-[工作区补充](working_snapshots/)保存此前未提交的实验材料。`changes-from-c97a0fe4.patch` 是针对 [11 月 18 日研究提交](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/commit/c97a0fe43da95cd2774476855140d96ca14d0c17) 的早期课程稿修订，可在该版本检出后用 `git apply` 恢复。当前论文以上表的 PDF 为准。
+[工作区补充](working_snapshots/)保存此前未提交的实验材料。`changes-from-c97a0fe4.patch` 是针对 [11 月 18 日研究提交](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/commit/c97a0fe43da95cd2774476855140d96ca14d0c17) 的早期课程稿修订，可在该版本检出后用 `git apply` 恢复。当前论文以论文分支为准。
+
+`SHA256SUMS` 是归档时的历史清单，保留原字节；其中旧论文目录的条目对应已移出当前树的文件，可从上述 Git 提交恢复后校验。

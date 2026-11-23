@@ -8,6 +8,8 @@
 
 ## 当前方向：HiCrop 全 shot 与多指标改进
 
+主论文以 [docs/hifusion-paper-current 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/docs/hifusion-paper-current/report/hifusion) 为准；旧归档论文已从当前树撤出，历史提交保留。
+
 用户指定以 HiCrop 为研究主线：DINOv3 裁块定位与整图判别结合，覆盖 VisA 和 MVTec 的多 shot、多指标；研究进行中，不宣称全指标 SOTA。近期已完成的跨骨干、跨尺度与四档预算结果见 [结果索引](research/outputs/README.md)。两套基准均有开发暴露。分类别的误报预算与部署阈值的实测误报率分别报告。
 
 本次从历史分支选择性导入裁块误报诊断、SubspaceAD 同参考比较及参考影响归因，历史来源 `research/hifusion-next-diagnosis` commit c97a0fe4；没有整合其他探索。历史结果保留其原协议、停止结论和数据暴露限制。快照仍依赖原始模型、数据、服务器路径和其他既有输出，不能仅凭本仓库声称可独立复现。
