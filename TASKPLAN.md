@@ -2,7 +2,7 @@
 
 ## 技术讲解 Markdown（2026-11-24 修订）
 
-用户指定以 14 页 `HiFusion_CVPR_full.pdf` 更新[中文技术详解](docs/HICROP_TECHNICAL_EXPLANATION.md)。A 在 `docs/hicrop-route-technical-explanation` 承接前稿 `46750338`。状态 `COMPLETE_SELF_CHECKED`。B 对照原文独立核读关键图表、路由归属和证据边界，A 核对公式、源 PDF 哈希、19 张 Markdown 表、14 个目录锚点和固定源码路径；课程保护/导航检查 PASS。核读限于文献与实现，没有独立重跑实验。原 [PR #63](https://github.com/kaigeliang/HiCrop-Route/pull/63) 已关闭且未合并。
+用户指定以 14 页 `HiFusion_CVPR_full.pdf` 更新[中文技术详解](docs/HICROP_TECHNICAL_EXPLANATION.md)。A 在 `docs/hicrop-route-technical-explanation` 承接前稿 `46750338`。状态 `COMPLETE_SELF_CHECKED`。B 对照原文独立核读关键图表、路由归属和证据边界，A 核对公式、源 PDF 哈希、19 张 Markdown 表、14 个目录锚点和固定源码路径；课程保护/导航检查 PASS。核读限于文献与实现，没有独立重跑实验。当前 [Draft PR #64](https://github.com/kaigeliang/HiCrop-Route/pull/64) 指向 dev，接续已关闭且未合并的 [PR #63](https://github.com/kaigeliang/HiCrop-Route/pull/63)。
 
 ## 当前方向：HiCrop 全 shot 与多指标改进
 
