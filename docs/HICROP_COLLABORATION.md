@@ -2,7 +2,7 @@
 
 ## Start here
 
-For a Chinese teaching explanation of the course, six-slide midterm deck and versioned research mechanisms, read [HiFusion 与 HiCrop 技术详解](HICROP_TECHNICAL_EXPLANATION.md). It separates the historical 50-fit/50-threshold fusion from later controlled and fine-crop results.
+For a Chinese teaching explanation of the course, six-slide midterm deck and versioned research mechanisms, read [HiFusion 与 HiCrop 技术详解](HICROP_TECHNICAL_EXPLANATION.md). It explains the November 24 HiCrop-Route paper, from scale-matched retrieval to concentration gating, RGB-guided localization and blind Real-IAD transfer, and identifies the earlier midterm results separately.
 
 Use `dev` for the integrated research archive and baseline summaries. The [designated paper branch](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/docs/hifusion-paper-current/report/hifusion) contains `HiFusion.tex`, appendices, figures and references; the source is the current writing entry. The locally generated PDF is not committed. The manuscript is under active review in [PR #57](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/57).
 

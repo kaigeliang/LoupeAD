@@ -1,12 +1,12 @@
 # 当前状态与待办
 
-## 技术讲解 Markdown 整理（2026-11-23）
+## 技术讲解 Markdown（2026-11-24 修订）
 
-用户要求合并两次技术讲解为详细Markdown。A在独立分支 `docs/hicrop-technical-explanation`（base `3ae28756`）整理[唯一讲解文档](docs/HICROP_TECHNICAL_EXPLANATION.md)，并接入既有协作导航；区分历史PPT、受控实验、fine crop与多骨干版本。状态：COMPLETE_SELF_CHECKED；已合并去重，28组展示公式/14张表、目录锚点、固定Git来源路径及PDF/PPT哈希自检通过，课程保护/导航检查PASS。仅文档与格式整理，无新模型/数据评价，不称本次独立科学审核；临时处理未留仓，旧报告和原件保持不变。 [Draft PR #63](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/pull/63) 指向dev，未合并。
+用户指定以 14 页 `HiFusion_CVPR_full.pdf` 更新[中文技术详解](docs/HICROP_TECHNICAL_EXPLANATION.md)。A 在 `docs/hicrop-route-technical-explanation` 承接前稿 `46750338`。状态 `COMPLETE_SELF_CHECKED`。B 对照原文独立核读关键图表、路由归属和证据边界，A 核对公式、源 PDF 哈希、19 张 Markdown 表、14 个目录锚点和固定源码路径；课程保护/导航检查 PASS。核读限于文献与实现，没有独立重跑实验。原 [PR #63](https://github.com/kaigeliang/HiCrop-Route/pull/63) 已关闭且未合并。
 
 ## 当前方向：HiCrop 全 shot 与多指标改进
 
-主论文以 [docs/hifusion-paper-current 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/docs/hifusion-paper-current/report/hifusion) 为准；旧归档论文已从当前树撤出，历史提交保留。
+前一版论文见 [docs/hifusion-paper-current 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/364fc80d732a0bdbeecf0274af7f368c30a5bedf/report/hifusion)；旧归档论文已从当前树撤出，历史提交保留。
 
 用户指定以 HiCrop 为研究主线：DINOv3 裁块定位与整图判别结合，覆盖 VisA 和 MVTec 的多 shot、多指标；研究进行中，不宣称全指标 SOTA。近期已完成的跨骨干、跨尺度与四档预算结果见 [结果索引](research/outputs/README.md)。最新整图/局部实验仍在其他聊天运行，尚未封存，不将其运行中目录视为本仓库的最终模型。
 

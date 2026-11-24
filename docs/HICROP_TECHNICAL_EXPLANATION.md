@@ -1,12 +1,10 @@
-# HiFusion 与 HiCrop：从课程要求、中期展示到当前研究的技术详解
+# 从 HiFusion 到 HiCrop-Route：少样本工业异常检测技术详解
 
-这项研究的核心可以概括为：**利用少量正常参考图，把“局部看起来是否异常”“整张产品图是否应该报警”“异常区域在哪里”分开建模，再通过受控实验判断裁块、特征和评分规则分别贡献了什么。**
+一块电路板上只有一根引脚可疑，放大引脚可以帮助判断。若整块板的结构都有偏差，只看一个角落却可能丢掉关键证据。**同一张产品图，应该再看一个更细的窗口，还是保留较大的视野？** 2026 年 11 月 24 日版论文给出的答案是先用少量正常参考作四窗检索，再依据粗异常图上高响应的集中程度，为细窗和同一骨干的末层分数分配权重。与此同时，另一条路径用原图 RGB 边缘细化缺陷轮廓。
 
-目前的研究已经从早期 **HiFusion 的整图与裁块融合**，发展到 **HiCrop 的局部检索定位，以及根据热点再看一眼的 fine-crop 图像读出**。真正值得理解的，是这条变化背后的证据，而不只是最后一张性能表。
+本文以 Kaige Liang、Zhongqi Zhang 的 14 页论文 *Scale-Consistent Window Retrieval and Concentration-Gated Routing for Few-Shot Industrial Anomaly Detection* 为据。**先读第 7 节可看懂一次完整推理；第 5–6 节解释为什么采用尺度一致的最近邻；第 10 节解释论文分数怎样换成现场报警。** 第 4 节保留六页中期展示的独立口径，供课程讲解和复盘。
 
-> 阅读用途：课程复习、组内讲解和研究 review。本文将两次技术说明整合为同一叙事，保留公式、实验口径、版本差异与负结果。证据截点为 **2026-11-23**，不作为实时任务状态入口。
->
-> 本文整理既有材料，不新增模型实验。课程要求是任务约束；示意图是解释工具；实验结果与机制假说分别标明。当前任务状态仍以 `TASKPLAN.md` 为准。
+摘要中的三项 Image AUROC 分属三个设置。VisA 的 **96.36%** 来自只门控细窗的 Conc-Zoom；MVTec AD 的 **97.68%** 来自带连续折线门控的 HiCrop-Route-Hinge；Real-IAD 的 **90.71%** 来自无 hinge 的固定 HiCrop-Route，且只平均 1、4-shot。横跨三个数据集始终使用同一规则时，对应点估计依次为 **96.23%、97.65%、90.71%**。详见论文 pp. 6–8、12，表 5–7、13。
 
 ## 阅读导航
 
@@ -17,9 +15,9 @@
 - [4. 六页中期 slides 的问题、结果与消融](#slides)
 - [5. 用受控实验拆解裁块收益](#controls)
 - [6. 最近邻与正常子空间：评分规则的影响](#scoring)
-- [7. 热点引导的单次 fine crop](#fine)
-- [8. 可选七系数图像评分头](#head)
-- [9. 另一条路线：多骨干 local/global 系统](#composite)
+- [7. HiCrop-Route 完整推理、单骨干定位与盲迁移](#fine)
+- [8. 对照实验中的七系数训练头](#head)
+- [9. 1.2B 多骨干参照系统](#composite)
 - [10. 校准、指标与端到端定位](#calibration)
 - [11. 历史失败实验的技术教训](#failures)
 - [12. 研究主张、review 问题与术语](#review)
@@ -31,17 +29,19 @@
 
 课程依据是用户提供的五页 `Project_2__Few_Shot_Industrial_Visual_Anomaly_Detection.pdf`，slides 是六页 `VisA_Midterm_Progress.pptx`。两份文件已全文/逐页读取，slides 的演讲备注和全部图表也已检查。课程文件与之前已核验版本的核心技术及评估要求一致，但文件字节不同；不能称其哈希相同。文件哈希见文末。
 
-研究源码与数据表固定到 `research/hifusion-next-diagnosis@cc049a7a`；论文解释固定到 `docs/hifusion-paper-current@364fc80d`。旧多骨干快照仍对应 `8b422d31`，`cc049a7a` 新增的是 fine-crop 读出归档，没有把旧系统整体改成新模型。
+11 月 24 日论文的页码、图表号和结果均指用户提供的 `HiFusion_CVPR_full.pdf`（文件身份见文末）。`364fc80d` 是前稿，`cc049a7a` 记录固定细窗和训练头，`8b422d31` 保存多骨干快照。本文用这些材料追溯方法沿革，另以 `4474b223` 核对新版路由函数和滤波器。数值核验范围是论文所报结果与对照口径，本次未独立复现实验。
 
 | 版本 | 核心结构 | 正常数据与拟合 | 本文中的作用 |
 |---|---|---|---|
 | 中期 PPT 的历史 HiFusion | DINOv2 整图＋四裁块；正常尺度校正后融合 | K 张参考，另50张正常 fit＋50张正常 threshold；展示含seed17历史例 | 解释最初动机、clean收益及Lo消融 |
 | 后来的受控 HiCrop / HiFusion | 固定 DINOv2-S/14；四窗，或整图与四窗原始距离平均 | 同参考、K1/2/4/8、seeds0/1/2；另20张正常校准 | 分离分辨率、视野、库容量和评分规则 |
-| 单骨干 fine crop | DINOv3-B/16四窗＋热点引导的第五窗 | 固定公式不训练；每产品K张参考＋20张校准 | 改进 image ranking，原四窗定位图保留 |
-| fine crop＋七系数头 | 上一读出乘以有界学习修正 | 每dataset/shot/seed汇总12K或15K正常原图生成合成训练对 | 轻量学习的扩展，不能称全套training-free |
+| 固定细窗对照（Fixed fine） | DINOv3-B/16四窗＋热点引导的第五窗 | 固定公式不训练；每产品K张参考＋20张校准 | 改进 image ranking，原四窗定位图保留 |
+| 合成监督消融：fine crop＋七系数头 | 上一读出乘以有界学习修正 | 每dataset/shot/seed汇总12K或15K正常原图生成合成训练对 | 轻量学习的扩展，不能称全套training-free |
 | 多骨干 local/global | DINOv3局部＋DINOv2-G SubspaceAD整图＋DINOv2-S支持 | 同K参考；拟合正常子空间，另20张校准 | 较强完整系统对照，非单骨干同成本比较 |
+| 论文主方法 Conc-Zoom / HiCrop-Route | 单个冻结 DINOv3-B/16；集中度控制细窗和末层，RGB 引导像素输出 | K 张正常参考建库，另 20 张正常图校准报警；路由不训练 | 无 hinge 评估排序，加 hinge 评估按图省一次编码的代价 |
+| Real-IAD 盲迁移 | 冻结路由用于单视角新产品，mask-free | 六类，seed 0，K=1/4，4,050 张测试图；评价图像排序、匹配召回 | 跨数据集验证，范围限于预注册子集 |
 
-**文中“VERIFIED”表示引用的数值/实现有已核验记录，不等于独立复现、未见数据确认或方法普适有效。** 机制解释若没有独立隔离对照，仍属 `OUR_HYPOTHESIS`；已完成研究结果属 `OUR_EXPERIMENT`。所有“当前”均限定于上述固定版本。
+正文将结果作为项目实验（`OUR_EXPERIMENT`）引用，机制推断和作者明示的限制另行注明。文内“核对”指能在指定来源定位主张。分支和任务状态仍从 `TASKPLAN.md` 查看。
 
 ---
 
@@ -59,7 +59,7 @@ $$
 
 - $M(I)$：像素级 anomaly map，回答“可疑位置在哪里”。
 - $s(I)$：image anomaly score，回答“这张图整体有多可疑”。
-- $\hat y(I)=\mathbf 1[s(I)>\tau]$：经过阈值后的 OK/NG 判断。
+- $\hat y(I)=\mathbf 1[s(I)>\theta_{\rm alarm}]$：经过阈值后的 OK/NG 判断。
 
 **这三个东西相关，但并不等价。**
 
@@ -189,7 +189,7 @@ $$
 
 来源：[历史融合与IQR](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/3ae28756219daf3ae14626a502606c5614fe5f44/research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/pilot_core.py#L184)、[历史分数和阈值](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/3ae28756219daf3ae14626a502606c5614fe5f44/research/outputs/p3_crop_boundary_v1/evidence/crop6_v1/run.py#L135)。
 
-这两个名字的区别很重要：**HiFusion 多了整图检索融合；HiCrop 更强调四窗本身的定位能力。** 当前论文 Section 3 明确记录了窗口、旋转、拼接及评分规则。[当前方法说明](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/364fc80d732a0bdbeecf0274af7f368c30a5bedf/report/hifusion/HiFusion.tex)
+这两个名字的区别很重要：**HiFusion 多了整图检索融合；HiCrop 更强调四窗本身的定位能力。** 11 月 24 日论文 p. 3 §3.1 将这两个读出用于受控比较。[前稿的几何与融合实现说明](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/364fc80d732a0bdbeecf0274af7f368c30a5bedf/report/hifusion/HiFusion.tex)
 
 ---
 
@@ -342,7 +342,7 @@ $$
 | Whole-840 | 47.88% | 74.24% |
 | HiCrop | 48.78% | 75.65% |
 
-表中的小缺陷覆盖率采用该研究的 tiny-defect 分组和 1% pixel FPR 工作点；它不是 PPT 的“面积≤196像素的区域命中率”，不能直接比较数值。
+论文表 8、11（pp. 8、11）在 448×448 的标注网格上把面积 ≤200 像素的连通缺陷归入 tiny，按 1% pixel FPR 计算组件覆盖。VisA 有 3,480 个 tiny 组件；MVTec AD 有 261 个，Whole-448、Whole-840、HiCrop 的四参考覆盖分别为 65.33%、72.23%、70.35%。较大的整图在后一组覆盖更多。中期 PPT 按 ≤196 像素和正常校准像素阈值统计区域命中，分组与工作点均不同。
 
 提高整图分辨率已经恢复了大部分小缺陷覆盖。HiCrop 与 Whole-840 的直接差异也不能一概说成统计显著。
 
@@ -367,6 +367,8 @@ $$
 - 对裁块查询，上升 7.26 个百分点。
 
 这说明，**参考库并非越“丰富”就一定越好；正常特征以什么视野编码，会影响它能否解释查询特征。**
+
+四参考 VisA 的交互量是 $7.26-(-5.50)=12.76$ 个 Pixel AP 点，类别 bootstrap 95% 区间 [8.24, 18.11]；MVTec AD 为 +4.56 [2.41, 7.31]。两种参考库各保留 $8192K$ 个描述符。再将两库混合、允许自由检索，VisA 整图查询 token 有 96.1%–98.5% 选择同视野邻居，窗口查询为 85.7%–92.9%。同视野偏好和等容量交互相互印证，比从一张好看的热图猜测原因更有辨别力。降采样对照也有骨干差异，DINOv2-S/14 在 VisA、MVTec AD 分别保留 94.3%、94.0% 的增益，MVTec AD 的 WRN-50-2 为 71.7%。详见论文 p. 3 表 1–2、p. 10 表 9–10 及附录 A。
 
 **机制解释（OUR_HYPOTHESIS，未单独隔离因果）**：裁块改变了放大比例和上下文，查询与参考采用相近视野时，特征比较更一致。实验支持这种视野交互，但尚未把“放大比例”和“上下文范围”完全分离为两个独立原因。[受控实验及其限制](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/364fc80d732a0bdbeecf0274af7f368c30a5bedf/report/hifusion/HiFusion.tex)
 
@@ -424,84 +426,132 @@ $$
 
 前者是支持区域处理，后者是异常评分模型。保留正常方差的 99%，也不等于“异常识别准确率 99%”。[评分交互实验，Appendix A.1](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/364fc80d732a0bdbeecf0274af7f368c30a5bedf/report/hifusion/appendix_current.tex)
 
+### 6.1 正常库的谱为什么与裁块有关
+
+在 K=4、seed 0、每参考八个旋转下，研究者对归一化 DINOv2-S/14 正常 token 计算 $384\times384$ 协方差矩阵。设 $p_i$ 为每个特征值占总方差的比例。有效秩 $\exp(-\sum_i p_i\log p_i)$ 描述方差分散到多少个方向；$d_{99}$ 是累计覆盖 99% 正常方差所需的最少主成分数。即使总维度固定，两者也会随正常特征分布改变。（论文 pp. 3–4，表 3–4、图 3；附录 B，表 12。）
+
+| 数据集 | 有效秩，Whole-840 → 四窗 | 有效秩上升类别 | $d_{99}$，Whole-840 → 四窗 | $d_{99}$ 上升类别 |
+|---|---:|---:|---:|---:|
+| VisA | 32.2 → 37.7 | 12/12 | 188.5 → 231.9 | 12/12 |
+| MVTec AD | 30.1 → 35.4 | 13/15 | 178.6 → 217.5 | 15/15 |
+
+裁块让正常库的方差分布更分散。PCA 要覆盖同样的 99% 方差，就要多保留约 39–43 个方向。如果缺陷信号也沿这些方向变化，投影重建会解释掉部分异常，残差变小。1-NN 仍要求找到一个真实存在的相似正常 patch。VisA 跨类别的秩增量与评分交互量相关（Spearman $\rho=-0.741$，$p=0.006$）。图 3 显示所有 27 类的 $d_{99}$ 都上升；表 12 显示两数据集乘四档 shot 的八个**交互量**区间均低于零。论文的配对区间以类别为重抽样单位，使用 10,000 次 bootstrap。谱的实测变化和相关性支持作者的机制解释，实验未测量每个缺陷被投影吸收的能量；个别单项几何差值的置信区间仍跨零。
+
 ---
 
 <a id="fine"></a>
 
-## 7. 热点引导的单次 fine crop
+## 7. HiCrop-Route 如何判断何时细看
 
-该结果来自 2026 年 11 月 23 日归档的 `cc049a7a`；它不在中期 PPT 中。
-
-当前单骨干版本使用 DINOv3-B/16，窗口输入为 $512\times512$。整体过程可以这样看：
+以一张待检 PCB 照片为例。系统先在四个重叠视窗内逐 patch 寻找正常邻居。它利用同一次编码取得两个层次的距离图，输出两个独立结果。**图像分数**决定产品在检查队列中的可疑程度；**像素图**说明原照片上哪些部位与正常参考不同。论文图 4（p. 5）的上半部画定位，下半部画图像评分。
 
 ```mermaid
-flowchart LR
-    A["K 张正常参考"] --> B["粗窗与细窗特征库"]
-    C["查询图像"] --> D["四个重叠窗口"]
-    D --> E["正常最近邻距离与粗热图"]
-    B --> E
-    E --> F["保留四窗定位地图"]
-    E --> G["最强响应位置"]
-    G --> H["选择并编码一个更细窗口"]
-    B --> I["细尺度正常检索"]
-    H --> I
-    E --> J["组合图像分数"]
-    I --> J
-    J --> K["正常校准阈值 → OK / NG"]
+flowchart TD
+    A["K 张正常参考，预编码窗口与旋转"] --> B["四窗正常特征库"]
+    A --> F["细尺度正常特征库"]
+    I["查询 RGB 照片"] --> C["四个 4/7 窗，同一 DINOv3-B/16"]
+    B --> D["倒数第三层和末层各生成四窗距离网格"]
+    C --> D
+    D --> G["早层网格的集中度 g"]
+    G --> H{"是否执行 40% 细窗"}
+    H -->|执行| Z["在粗网格峰值附近编码一个细窗"]
+    F --> X["patch 最近邻，得到细窗分数 f"]
+    Z --> X
+    H -->|跳过| S["由早层、末层和可用细窗分数组合图像分数"]
+    X --> S
+    D --> S
+    S --> T["每类正常校准阈值 → 报警"]
+    D --> M["两层地图取平均，恢复至 448 × 448"]
+    I --> P["原图 RGB 引导滤波"]
+    M --> P
+    P --> L["像素异常图"]
 ```
 
-具体做法如下。
+### 7.1 一次查询会计算哪些量
 
-四窗距离先拼接为 $56\times56$ 网格，取最高 31 格的均值：
+1. **粗检索。** 四个角窗各覆盖原图宽、高的 $4/7$，缩放到 $512\times512$，送入冻结 DINOv3-B/16（86M 参数）。对正常库做 patch 级余弦 1-NN，按原坐标拼成 $56\times56$ 网格。倒数第三层的图记为 $C$，其最高 31 格均值是 $b_{\rm early}$；末层同样读出 $b_{\rm late}$。末层复用同一批窗口的前向传播，无需额外编码。论文附录 C（p. 11）还说明，VisA 的 CIELAB 边框颜色权重可将边界相连的背景响应最多减半，MVTec AD 使用单位权重。两数据集共享路由公式，前景处理则有此差异。
+2. **可选细检索。** 在原图选九个候选中心中最接近 $C$ 峰值的一个，仅对该位置裁一个 $0.4W\times0.4H$ 窗并编码。每张正常参考已按九个位置、八个旋转预存 72 个细尺度视图。用查询细窗的池化描述符为**每张参考**选出最相似的四个视图，然后每个查询 patch 在所选正常 token 中取一个最近邻。细距离图的最高十格均值为 $f$。九个候选中心无需在每张查询上全部编码。
+3. **判断何种证据更有用。** Fixed fine 始终使用 $s_{\rm fixed}=b_{\rm early}^{3/4}f^{1/4}$。这在 VisA 上有助于发现小缺陷，却可能把大片结构性异常切碎。新版让细窗和末层的权重随当前查询的粗图变化。同一相机、同一产品类别的两张照片仍可以采用不同权重。（论文 pp. 4–5，§4.1–4.2，式 2–3。）
 
-$$
-b=\operatorname{TopMean}_{31}(D_{\mathrm{coarse}})
-$$
+### 7.2 集中度、连续门控与图像读出
 
-然后找到粗网格的最大响应位置，在九宫格候选窗口中，选择中心最接近该位置的**一个**细窗口。
-
-细窗口的宽高为原图的 40%，仍编码成 512，因此它比原来的 $4/7$ 窗口看得更细。
-
-正常参考预先准备：
+记 $T_k(C)$ 为粗图中最大的 $k$ 个格子的均值。用两个不同大小的高响应集合计算
 
 $$
-9\text{ 个位置}\times8\text{ 个旋转}=72\text{ 个细尺度视图}
+g(C)=1-\frac{T_{125}(C)}{T_4(C)},\qquad
+h(g;\tau)=\mathrm{clip}\!\left(\frac{g-\tau}{1-\tau},0,1\right).
 $$
 
-对每张参考图，用平均特征挑选四个最相似视图，再在它们的 token 中做最近邻检索。**选四个视图不等于对四个最近邻求平均；每个查询 token 最终仍取一个最近邻。**
-
-细网格为 $32\times32$，取最高十格均值作为 $f$。最终免训练分数是：
+如果只有少数格特别亮，$T_4$ 明显大于 $T_{125}$，$g$ 较高；若大片区域的强度近似，两个均值相近，$g$ 较低。**这里的“集中”描述响应值分布。** 保持各格的数值不变、仅打乱它们的位置，$g$ 仍相同。因此四个分离的亮点也可能得到高 $g$；实际细窗位置由 $\arg\max C$ 决定。实现对全零图取 $g=0$。[路由实现](https://github.com/kaigeliang/HiCrop-Route/blob/4474b223f53e23ef4a2c2a470b46987e4c0c765c/hicrop_route/routing.py)
 
 $$
-\boxed{s_{\mathrm{fine}}=b^{3/4}f^{1/4}}
+s_{\rm route}=b_{\rm early}
+\left(\frac{f}{b_{\rm early}}\right)^{\gamma_f h(g;\tau)}
+\left(\frac{b_{\rm late}}{b_{\rm early}}\right)^{\gamma_l(1-g)}.
 $$
 
-写成对数更容易理解：
+两个比值都以粗分数为基准。高 $g$ 时更重视局部细看；若细窗发现该处其实能匹配正常样本，$f<b_{\rm early}$ 仍会**降低**整图分数。低 $g$ 时末层对较广范围结构的判断占比增加。取 $\tau>0$ 后，在 $g\le\tau$ 的样本上细窗指数为零，可以直接跳过第五次编码；刚越过 $\tau$ 时指数从零连续增长。此处 $\tau$ 决定是否花计算细看，报警阈值另由正常图校准。
 
-$$
-\log s_{\mathrm{fine}}
-=\frac34\log b+\frac14\log f
-$$
+| 表 13 中的设置 | 细窗指数 | 末层指数 | 用途 |
+|---|---:|---:|---|
+| Four-window direct | 0 | 0 | 四窗粗读出基线 |
+| Fixed fine | 0.25 | 0 | 衡量无条件细看的收益和代价 |
+| Conc-Zoom | $0.50g$ | 0 | 随响应集中度调整细看权重 |
+| HiCrop-Route | $0.50g$ | $0.25(1-g)$ | 跨三数据集固定配置；表 13 另报 $\gamma_l=0.15$ |
+| Hinge，$\tau=0.30$ | $0.50h(g;0.30)$ | 按变体取 0 或 $0.25(1-g)$ | 有效细窗权重为零时跳过编码 |
 
-粗尺度仍主导判断，细尺度提供有限修正：
+将细看权重反过来给 $1-g$，VisA 平均 AUROC 为 95.734%，低于正向 Conc-Zoom 的 96.357%。在四档 shot × 三次抽样的 12 个 VisA 单元里，Conc-Zoom 的 AUROC 都高于 Fixed fine，平均差 +0.179 个百分点，配对 95% 区间 [0.017, 0.439]。这项对照支持门控方向；它无法仅凭一个 $g$ 值判断亮点是否确为缺陷。（论文 pp. 11–12，附录 C、表 13。）
 
-- 当细尺度分数 $f>b$ 时，组合分数高于粗尺度分数；
-- 当 $f<b$ 时，组合分数降低；
-- “细看后仍有响应”本身不保证增分，变化方向取决于两个数值的相对大小。
+### 7.3 RGB 为什么能改善像素定位
 
-这不是把整张图都提高分辨率，而是把额外计算集中到一个候选热点。每张查询需要五个窗口；每张正常参考预计算 $32+72=104$ 个视图。
+倒数第三层和末层的四窗距离图各有 $56\times56$ 格，平均、上采样至 $448\times448$ 后，边界仍受 patch 间距限制。作者以原查询照片作引导，在局部窗口内拟合 RGB 与距离响应之间的线性关系。局部颜色边界因而可以约束响应向哪里扩散。滤波半径 $r=8$，RGB 归一化至 $[0,1]$，正则项 $\epsilon=(0.04)^2=0.0016$。图 5 在同一行使用相同色标：PCB2、PCB4 将正确对齐的 RGB 引导与双线性上采样、错位 RGB 对照；PCB1 展示细窗观察，Macaroni2 展示与 GATE-AD 的定性比较。图中青色为真值轮廓。数值证据来自全测试集，下表为四参考结果。（论文 pp. 5、7、13，§4.3、图 5、附录 D。）[滤波实现](https://github.com/kaigeliang/HiCrop-Route/blob/4474b223f53e23ef4a2c2a470b46987e4c0c765c/hicrop_route/guided_filter.py)
 
-**第五窗只改变 image score，没有回写像素定位图。** 因此当前证据支持的是图像排序改进，不能直接称为新的像素定位提升。[直接推理实现](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/hicrop_peak_neighbors_20261121/predict_zoom.py#L21-L58)
+| 数据集 | 引导前 Pixel AP | RGB 引导后 Pixel AP | 配对增益及 95% 区间（百分点） | 1.2B 多骨干 Pixel AP |
+|---|---:|---:|---:|---:|
+| VisA | 57.65% | 62.57% | +4.92 [2.84, 7.21] | 62.52% |
+| MVTec AD | 71.21% | 72.37% | +1.16 [0.71, 1.66] | 71.64% |
 
-还有一个版本差异：这里 VisA 使用基于边框颜色相似性和连通性的 RGB 背景权重，最多把背景响应减半；MVTec 使用全支持。**它不是旧版 DINOv2 PCA 前景掩码。**
+同一像素图可搭配多种图像读出，表 5 因而在这些行重复同一组 Pixel AP。四参考 VisA 单骨干 AUPRO 为 96.23%，多骨干为 97.36%，可见 Pixel AP 排序未延伸到所有定位指标。附录 D 还给出一项**独立抽样口径的消融**：在公开参考抽样（四参考 seeds 42/43/45）上，每张图的像素分数再乘该图异常先验，Pixel AP 从 62.35% 降至 42.39%。同一图内像素排序可以保持，而正常图与异常图之间的像素顺序会被改变。62.35% 和上表 62.57% 来自不同抽样，不能连成一条消融链。
+
+### 7.4 哪些设置在哪些数据上有效
+
+VisA 为 12 类、2,162 张测试图，MVTec AD 为 15 类、1,725 张测试图。四档 $K=1,2,4,8$，共享参考抽样 seeds 0/1/2，在每类预留正常校准图后取参考。下表报告**类别宏平均、四档 shot 与三次抽样的平均值**；每格为 Image AUROC / matched recall（%）。单个数字与相邻读出比较时须保持数据集和指标相同。（论文 pp. 6–7、12，表 5–6、13。）
+
+| 图像读出 | VisA | MVTec AD |
+|---|---:|---:|
+| Four-window direct | 95.55 / 81.34 | 97.42 / 90.69 |
+| Fixed fine | 96.18 / 84.51 | 97.39 / 90.49 |
+| 七系数训练头＋细窗 | 96.32 / 85.58 | 97.46 / 90.83 |
+| Conc-Zoom，$\gamma_f=0.50$ | **96.36** / 85.44 | 97.41 / 90.50 |
+| HiCrop-Route，$\gamma_l=0.25$，无 hinge | 96.23 / 85.18 | 97.65 / 90.75 |
+| $\tau=0.30$，VisA 用 Conc-Zoom-Hinge，MVTec AD 用 Route-Hinge | 96.18 / 84.90 | **97.68** / 90.76 |
+| 1.2B 多骨干参照 | 96.74 / 85.42 | 97.89 / 93.16 |
+
+**VisA。** Conc-Zoom 的 1/2/4/8-shot AUROC 依次为 95.12、95.89、96.99、97.43%。它超过表 5 三抽样 GATE-AD 的均值 95.18%；按同一表，以 $\gamma_l=0.15$ 的 Route 对 GATE-AD 是 96.32% 对 95.18%。官方 FoundAD 只在同参考的 draw 0 对齐，Conc-Zoom 在该抽样为 96.41%，FoundAD 为 94.20%。表 5 和表 18 的 draw 0 区块为本方法列出的四档 Pixel AP 与三抽样列逐项相同，本文仅据该区块比较图像 AUROC，未另行核验逐抽样像素记录。七系数训练头的 VisA matched recall（85.58%）仍高于 Conc-Zoom（85.44%）。若重视召回，须看相应的列。
+
+**MVTec AD。** 无条件细看的平均 AUROC 略低于四窗；低集中度时保留末层证据后，Route-Hinge 的四档为 96.57、97.05、98.43、98.66%。它相对四窗的平均增益为 +0.263 pp，95% 类别 bootstrap 区间 [−0.065, +0.785]。四档点估计改善，同时仍有类别间不确定性。$\tau=0.30$ 时跳过 29.6% 的 MVTec AD **第五窗**，VisA 的 Conc-Zoom-Hinge 跳过 12.3%。前四个窗口和参考检索仍有成本，跳过率须与设备实测耗时分别报告。
+
+### 7.5 冻结后的 Real-IAD 盲迁移
+
+作者将原设置用于预注册的六个 Real-IAD 1024 单视角类别（pcb、audiojack、button_battery、bottle_cap、mounts、zipper）。共 4,050 张测试图、seed 0、K=1/4，未针对这些类别调整超参数。这里的 matched recall 取 5% 测试正常 FPR；表 7、14 给出图像指标，未报告这批样本的像素定位或 q95 部署结果。（论文 pp. 8、12。）
+
+| 方法 | 1-shot AUROC / matched recall | 4-shot AUROC / matched recall | 两档平均 AUROC / matched recall |
+|---|---:|---:|---:|
+| Whole-512 | 89.02 / 60.07 | 90.92 / 69.02 | 89.97 / 64.55 |
+| Four-window direct | 87.17 / 54.53 | 88.69 / 61.73 | 87.93 / 58.13 |
+| Fixed fine | 88.90 / 59.26 | 90.99 / 71.03 | 89.94 / 65.14 |
+| Hinge-Route，$\tau=0.30$ | 89.08 / 61.39 | 91.31 / 72.34 | 90.19 / 66.87 |
+| HiCrop-Route，$\gamma_l=0.25$，无 hinge | 89.60 / 62.79 | **91.83 / 73.40** | **90.71 / 68.09** |
+
+四参考时，固定 Route 对 Fixed fine 的 AUROC 提高 0.84 pp，matched recall 提高 2.37 pp；对四窗直接读出，两项分别提高 3.14、11.67 pp。分项能说明平均值的边界：四参考 zipper 的 Route 为 98.67%，低于四窗的 98.91%；audiojack 的 Route 为 76.52%，高于四窗的 68.76%，仍低于 Whole-512 的 80.88%。均值最高的 Route 每张都执行细窗；触发率 86.2% 对应表中另一行 Hinge-Route。这次迁移为冻结配方提供了跨数据集证据，覆盖范围限于上述六类、单视角和一次抽样。
 
 ---
 
 <a id="head"></a>
 
-## 8. 可选七系数图像评分头
+## 8. 对照实验中的七系数训练头
 
-基础距离只表达“离正常参考远不远”。七系数头进一步读取：
+论文把这个历史读出放入受监督消融（pp. 7、12，表 6、13）。基础距离只表达“离正常参考远不远”。七系数头进一步读取：
 
 - 峰值是否特别尖锐；
 - 高响应尾部是否较宽；
@@ -538,26 +588,15 @@ $$
 
 因此，**固定 fine-crop 公式可以称为 training-free；加七系数头的版本有训练，也不属于完全独立的单产品 $K$-shot 拟合。**[特征定义与评分](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/hicrop_defect_rank_20261121/rank.py#L42-L72)、[正常参考训练协议](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/hicrop_visa_support_head_20261121/protocol.md)
 
-最新结果如下，均为类别、三次参考抽样和四档 shot 等权平均：
-
-| 图像读出 | VisA AUROC / matched recall | MVTec AUROC / matched recall |
-|---|---:|---:|
-| 四窗 | 95.55 / 81.34 | 97.42 / 90.69 |
-| 四窗＋七系数 | 95.96 / 83.85 | 97.52 / 91.04 |
-| 四窗＋细窗，免训练 | 96.18 / 84.51 | 97.39 / 90.49 |
-| 四窗＋细窗＋七系数 | 96.32 / 85.58 | 97.46 / 90.83 |
-
-这张表说明：
-
-**细看热点在 VisA 上有稳定的平均收益，但 MVTec 没有相同收益。** 不能把它解释为普适的“多看一次就更准”。新细窗的统一设备延迟和峰值显存表也还不完整，不能套用旧四窗的效率数字。[四档完整结果](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/README.md)
+分离“有无细窗”和“有无训练”的历史矩阵还包含仅四窗＋七系数一臂，VisA 为 95.96% AUROC / 83.85% matched recall，MVTec AD 为 97.52% / 91.04%。论文表 13 用“七系数＋细窗”与同骨干免训练路由比较，分数已汇入第 7.4 节。该对照回答的是是否需要学习整图读出；像素定位的证据来自第 7.3 节。[历史四档读出实验](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/README.md)
 
 ---
 
 <a id="composite"></a>
 
-## 9. 另一条路线：多骨干 local/global 系统
+## 9. 1.2B 多骨干参照系统
 
-它不是上述单骨干 fine crop 的同义名称。
+论文附录 D（p. 13，表 15）保留了计算预算更高的参照。它在四档平均图像排序上仍领先，可帮助判断单骨干在哪些指标上已经接近这一水平。
 
 这个系统包含：
 
@@ -613,19 +652,24 @@ AUROC 衡量的是异常图是否总体排在正常图前面。它不直接回�
 课程规定每类留出按文件名排序的前 20 张正常训练图，使用其分数的第 95 百分位作为阈值：
 
 $$
-\tau=Q_{0.95}\{s(I_1^{cal}),\ldots,s(I_{20}^{cal})\}
+\theta_{\rm alarm}=Q_{0.95}\{s(I_1^{cal}),\ldots,s(I_{20}^{cal})\}
 $$
 
 这些校准图必须与正常参考分开。
 
 然而，校准图的第 95 百分位，**不保证实际测试或部署 FPR 等于 5%**。原因包括样本少、按文件名确定性抽样，以及参考、校准与实际查询的外观分布不同。
 
-最新 fine-crop 版本的跨 shot 宏平均 q95 测试 FPR，约为：
+论文 §5.1 的 **matched recall** 使用测试正常图来匹配误报数，VisA 对应 4.66% FPR、MVTec AD 对应 3.58%。此工作点适合比较相同误报负担下谁能多捉住缺陷。实际报警用预留 20 张正常图的 q95；同一个模型因此有第二组 recall 和 FPR。下表按 p. 12 表 13 逐行转录，数字顺序为 **实际 FPR / recall（%）**。
 
-- VisA：8.40%；
-- MVTec：14.21%。
+| 图像读出 | VisA q95 | MVTec AD q95 |
+|---|---:|---:|
+| Four-window direct | 8.31 / 76.97 | 14.65 / 92.34 |
+| Fixed fine | 8.40 / 81.10 | 14.21 / 92.56 |
+| Conc-Zoom，无 hinge，$\gamma_f=0.50$ | 8.21 / 81.85 | 13.67 / 92.30 |
+| HiCrop-Route，无 hinge，$\gamma_l=0.25$ | 8.28 / 81.42 | 13.85 / 92.38 |
+| $\tau=0.30$，VisA 为 Conc-Zoom-Hinge，MVTec AD 为 Route-Hinge | 7.82 / 80.40 | 13.84 / 92.27 |
 
-而前表里的 matched recall，是利用测试正常标签，把不同方法调到相同误报数量后比较召回。这是评估用的 ROC 工作点，**不是直接可部署的阈值规则**。[评价代码](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/hicrop_peak_neighbors_20261121/project_zoom_eval.py#L29-L47)
+VisA 从 Fixed fine 到带 hinge 的 Conc-Zoom 少报了正常图（8.40% → 7.82%），也少检出了部分异常（81.10% → 80.40%）。MVTec AD 的 **13.67% / 92.30%** 属于无 hinge 的 Conc-Zoom；最高 AUROC 的 Route-Hinge 在 q95 下是 **13.84% / 92.27%**。论文 p. 8 同一段讨论多个变体，查部署值应以表 13 的完整行名为准。
 
 评价指标还需要按问题分开：
 
@@ -644,10 +688,14 @@ $$
 
 $$
 M_{\mathrm{end\text{-}to\text{-}end}}(I)
-=\mathbf1[s(I)>\tau]M(I)
+=\mathbf1[s(I)>\theta_{\rm alarm}]M(I)
 $$
 
 即使 $M(I)$ 原封不动，改动 $s(I)$ 造成新的漏检，端到端定位仍会退步。这正是早期“边界检测分数＋原 HiFusion 热图”不能仅凭保留原地图就宣布成功的原因。
+
+### 10.1 成本数字如何换算
+
+论文表 8、16（pp. 8、13）的毫秒数测自 RTX A6000 上的 **DINOv2-S/14 四参考**。四窗 HiCrop 在 VisA 建一个类别的库平均用 1.518 秒；对 240 张查询计时，中位数为 122.8 ms，增加整图的历史 HiFusion 为 143.0 ms。另一个分辨率对照的 Whole-840 为 131.2 ms。DINOv3 路由的 29.6% 描述被跳过的细窗比例。按每个窗口计一次查询编码，MVTec AD 每张由 5 个视窗降到平均 $4+0.704=4.704$ 个，约少 5.92%。批处理、两层特征检索和 RGB 滤波都会影响墙钟时间；表 16 的 122.8 ms 无法直接换算成 DINOv3 Route 的端到端延迟。
 
 ---
 
@@ -661,7 +709,7 @@ $$
 普通增强适配在 capsules/cashew、K4、seed0 的小试中，将64个正常来源及64个异常来源各做六种扰动（各384次判断，来源间条件相关），把官方方法的 11 FP / 95 FN 改为 22 FP / 54 FN：少漏检，但多误报。后续局部收缩校正得到 7 FP / 112 FN，误报更少，却失去大量真实检出。它学到了正常距离的局部尺度，不是“这个热点为假的概率”。[局部校正结果及解释](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/3ae28756219daf3ae14626a502606c5614fe5f44/research/outputs/local_contraction_v1/README.md)
 
 **跨窗口一致，也不等于真实异常。**
-最新边缘实验中，正常误报的强边缘响应跨窗重复比例约为 96.6%，真实缺陷为 98.7%。两者都很稳定。因此，“在多个窗口重复出现就可信”不足以区分它们；按跨窗不一致衰减边缘，也没有改善总体排序。[边缘控制实验](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/hicrop_edge_overlap_20261122/protocol.md)
+前期边缘消融中，正常误报的强边缘响应跨窗重复比例约为 96.6%，真实缺陷为 98.7%。两者都很稳定。因此，“在多个窗口重复出现就可信”不足以区分它们；按跨窗不一致衰减边缘，也没有改善总体排序。[边缘控制实验](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122/hicrop_edge_overlap_20261122/protocol.md)
 
 **正常前景定位准确，也不等于异常检测有效。**
 chewinggum 的正常前景定位可以通过光照与位移几何检查，但移动裁块会改变 token 上下文、参考匹配、边界覆盖和校准分布。几何门通过，只说明“坐标变换可以工作”；不能替代真实缺陷与正常误报评价。[原图裁块及边界研究](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/3ae28756219daf3ae14626a502606c5614fe5f44/research/outputs/p3_crop_boundary_v1/README.md)
@@ -674,26 +722,20 @@ chewinggum 的正常前景定位可以通过光照与位移几何检查，但移
 
 ## 12. 研究主张、review 问题与术语
 
-理解或讲解这项研究时，应当检查下面这条完整技术链：
+可以用一个问题串起整篇论文：**正常参考在什么视野下能解释查询，留下的异常响应又应怎样用于报警和定位？** 第一步靠 query/reference 同尺度配对改善局部匹配；第二步选用不会因扩大正常子空间而改变判据的 1-NN；第三步依据响应集中度分配细看和末层证据；最后分别验证图像排序、正常阈值报警和像素轮廓。
 
-**少量正常参考定义允许的外观 → 裁块改变细节与上下文 → 查询和参考的编码视野影响匹配 → 评分模型决定什么算偏离正常 → 图像读出决定哪些局部证据触发报警 → 独立正常校准决定实际工作点。**
+### 12.1 证据支持到哪里
 
-目前最有依据的技术主张是：四窗检索具有明确的定位价值；其收益依赖视野配对和评分规则；热点引导的一次细看在 VisA 上改善了图像排序。仍未解决的是跨数据集普适收益、稳定的实际误报控制、完整成本评价，以及在未参与开发的数据上确认结论。三次 seed、更多类别和 bootstrap 能描述已有结果的稳定性，但不能把已经反复研究过的测试集重新变成独立确认集。
-
-### 12.1 当前证据支持哪些主张
-
-| 主张 | 证据状态与限制 |
+| 主张 | 依据与边界 |
 |---|---|
-| 历史HiFusion在当时clean设置优于Whole同读出 | OUR_EXPERIMENT / VERIFIED；历史预算与seed，不替代新协议 |
-| 原始细节不能解释全部裁块收益 | 由Hi/Lo控制支持；不能据此把全部剩余收益归因于上下文 |
-| 查询与参考视野存在交互 | 等参考容量实验支持；尺度、上下文和覆盖仍未完全独立拆开 |
-| 评分规则改变裁块相对收益 | 受控NN/PCA交互支持；不能称所有直接几何差异都显著 |
-| 单骨干fine crop改善VisA排序 | 固定四档开发结果支持；MVTec无同样平均收益 |
-| 七系数头不需要训练 | CONTRADICTED；存在合成缺陷ranking训练与训练统计量 |
-| 20张正常图q95确保部署FPR≤5% | CONTRADICTED；已有实际测试FPR高于5%的结果 |
-| 保留定位地图就保证端到端定位不退步 | CONTRADICTED；image gate可以隐藏原本有用的地图 |
-| 多骨干组合与单DINOv2-S同成本 | UNVERIFIED，结构与计算预算实际不同 |
-| 已建立未见数据上的普适方法成功 | UNVERIFIED；本文引用数据曾参与开发 |
+| 原始分辨率只能解释部分定位收益 | 中期 PPT 的 LoFusion 增益保留率是 90%，论文 DINOv2 VisA 控制为 94.3%。等容量视野交叉实验进一步支持尺度配对；它仍未单独隔离表观尺度与语境 |
+| 裁块的作用依赖评分规则 | 两数据集四档 shot 的评分交互区间均低于零。谱统计来自 DINOv2、K=4、seed 0；DINOv3 检索复核见附录 A，尚无同等范围的 DINOv3 谱表 |
+| 集中度有助于决定是否细看 | 正向与反向门控及固定细窗有直接对照。MVTec AD 还受益于末层；最高平均 AUROC 的提升区间相对四窗跨零 |
+| 单骨干像素定位得到改善 | 四参考 RGB 引导的 Pixel AP 在两个数据集都提高；1.2B 参照仍保有更高的四参考 VisA AUPRO。单看导出的热图无法说明报警后隐藏热图的端到端表现 |
+| 固定参数有跨数据集证据 | Real-IAD 六类盲迁移支持该子集上的图像排序与匹配召回。VisA、MVTec AD 的开发使用记录依然有效，Real-IAD 全数据集、更多 seed 和像素定位不在这项结果的覆盖范围内 |
+| 数据预算与报警可靠度需单独披露 | 正常参考以外使用 20 张正常图校准；七系数对照还使用合成监督。实际测试 q95 FPR 可高于 5%，设备性能也不能从跳过率推断 |
+
+作者在 §6（p. 8）指出，冻结特征检索依赖 K 张正常图能覆盖合理的姿态和照明。极端光照、非刚性变形，以及局部外观都正常但装配关系错误的**逻辑缺陷**仍是开放问题。对这类样本，继续放大最亮 patch 未必能提供判断所缺的全局信息。
 
 ### 12.2 讨论和review时的检查问题
 
@@ -730,12 +772,13 @@ chewinggum 的正常前景定位可以通过光照与位移几何检查，但移
 
 ## 来源与版本
 
-### 用户提供的课程材料
+### 用户提供的论文与课程材料
 
-原PDF与slides不纳入Git。名称和哈希用于定位同一版本；PDF页码、slides页码已在正文注明。
+11 月 24 日版本的论文数字以本地 PDF 页码为准。正文 pp. 1–8，参考文献 p. 9，附录 A–E 在 pp. 10–14。图 3 看评分与谱，图 4 看数据流，图 5 看定位，图 6 看路由与计算。表 5 看外部比较，表 13 查具体路由、触发率与报警，表 14 查迁移的逐类差异，表 16 核对计时骨干。
 
 | 材料 | 阅读范围 | SHA256 |
 |---|---|---|
+| HiFusion_CVPR_full.pdf | Liang、Zhang，*Scale-Consistent Window Retrieval and Concentration-Gated Routing for Few-Shot Industrial Anomaly Detection*，14 页 | `ad104a18341672450f1035450f5f65f6348d8e17de3f48699faaaeeec9d50ec1` |
 | Project_2__Few_Shot_Industrial_Visual_Anomaly_Detection.pdf | 全文5页，全部页面视觉核对；核心约束在pp.2–4 | `5b3c81449e2eb5cb277e1a936adb6198d490b70eec4dab4d77e5bc6066968deb` |
 | VisA_Midterm_Progress.pptx | 全部6页、全部图表与演讲备注；第3页热图为模拟示意 | `f68b6b56177eec512f7e98e8c8c54b4d554a22fd444d91b090a91d135156f56a` |
 
@@ -743,9 +786,9 @@ chewinggum 的正常前景定位可以通过光照与位移几何检查，但移
 
 - [课程要求摘记](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/blob/3ae28756219daf3ae14626a502606c5614fe5f44/docs/COURSE_REQUIREMENTS.md)：对PDF约束的导航，历史符合性判断不能覆盖更新后的实验回执。
 - [历史HiFusion源码](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/3ae28756219daf3ae14626a502606c5614fe5f44/research/outputs/p3_crop_boundary_v1)：解释50-fit/50-threshold、边界保护和正常前景研究。
-- [受控研究与当前论文](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/364fc80d732a0bdbeecf0274af7f368c30a5bedf/report/hifusion)：Section3–5及Appendix A提供几何、评分、细裁块与组合模型的版本定义。
+- [11 月 23 日前稿与受控研究](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/364fc80d732a0bdbeecf0274af7f368c30a5bedf/report/hifusion)。供追溯前稿中的几何、评分、固定细窗及组合模型。
 - [fine-crop协议、源码与表格](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/cc049a7a47ea92cd1f8f7d9290527a79987a0dbf/research/outputs/hicrop_current/fine_crop_20261122)：四预算读出与边缘控制，归档仍依赖原运行环境。
 - [多骨干工作快照](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/8b422d314f6a783bcb57cd21173a7f2ff1fb044e/research/outputs/hicrop_current/global_local_snapshot)：旧local/global组合；不是fine-crop的新像素评价。
 - [AnomalyDINO官方实现](https://github.com/dammsi/AnomalyDINO)、[DINOv2官方模型说明](https://github.com/facebookresearch/dinov2/blob/main/MODEL_CARD.md)：用于区分detector与backbone；作者实现与本项目受控修改不可混称。
 
-本文合并讲解材料并修正版本混用，不改变冻结代码、实验数据、原始结果或停止结论。机器审计通过、方法有效、人工批准和课程提交是不同状态。
+验证范围为本版论文的公式、表格归属、关键图和已有实现。表 5 的外部方法在监督、参数量及预算上各异，表 13 的同骨干消融更适合回答路由本身贡献了多少。
