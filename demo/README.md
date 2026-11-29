@@ -14,9 +14,8 @@ Outputs in `demo/out/`:
 - `00_cashew_000_NG.png`, `01_pcb2_032_NG.png`, `02_macaroni2_0208_OK.png`, `03_macaroni2_051_OK.png`
 - `loupead_demo_summary.png`
 
-## 2. Recorded Walkthrough Video & Interactive Browser Viewer
-- **Recorded Video**: open `demo/loupead_demo_walkthrough.mp4` (20-second H.264 walkthrough showing 4-window framing, q95 calibration, OK/NG verdicts, and RGB-guided edge localization).
-- **Interactive HTML Viewer**: open `demo/loupead_demo_viewer.html` in any browser to inspect all 4 VisA cases, toggle RGB / $56\times56$ / $448^2$ RGB-Guided / GT contour overlays, and sweep the calibration threshold interactively.
+## 2. Animated Walkthrough Video
+- **Recorded Video**: open `demo/loupead_demo_walkthrough.mp4` (35-second, 1080p @ 30fps H.264 animated walkthrough covering four-window 4/7 loupe retrieval, 20-normal $q_{95}$ calibration on `cashew/000`, `56\times56` / bilinear vs. $448^2$ RGB-guided edge localization on `pcb2/032`, 1-shot false-alarm & hard-limit analysis on `macaroni2`, and CLI replay).
 
 ## 3. Live Inference on Your Own Images (RTX GPU or CPU)
 ```bash

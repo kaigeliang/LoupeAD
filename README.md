@@ -32,7 +32,7 @@ LoupeAD is a training-free, dataset-agnostic few-shot anomaly detector and local
 │   ├── eval_spectral_mechanism.py# Controlled eigenspectrum (erank / d99) & 1-NN vs. 99%-PCA audit
 │   ├── p1/ & course/             # Part 1 (Template Difference, ECC, Conv-AE) & Part 2 (AnomalyDINO) scripts
 │   ├── visa12/ & mvtec_ad/       # Official 1cls VisA & MVTec AD data preparation scripts
-├── demo/                         # Runnable offline/live OK/NG demo, interactive HTML viewer & MP4 walkthrough
+├── demo/                         # Runnable offline/live OK/NG demo, 1080p animated MP4 & sample outputs
 ├── anomaly_demo.zip              # Self-contained deliverable demo bundle
 ├── benchmarks/                   # Frozen K={1,2,4,8} x seeds 0/1/2 split manifests & protocol notes
 ├── report/loupead/               # CVPR LaTeX source, figures, ledger builder, and compiled main.pdf (14 pp.)
@@ -78,7 +78,7 @@ python demo/run_loupead_demo.py \
     --output-dir demo/out_live
 ```
 
-Visual demo deliverables in `demo/`: `demo/loupead_demo_walkthrough.mp4` (recorded walkthrough), `demo/loupead_demo_viewer.html` (browser interactive viewer), and `anomaly_demo.zip`.
+Visual demo deliverables in `demo/`: `demo/loupead_demo_walkthrough.mp4` (35s 1080p animated walkthrough), `demo/sample_outputs/`, and `anomaly_demo.zip`.
 
 ## 4. Reproduction Commands (Part 1 $\to$ Part 2 $\to$ Part 3)
 
