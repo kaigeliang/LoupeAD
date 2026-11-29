@@ -1,3 +1,0 @@
-# Frozen development-only roster policy
-
-The policy was frozen before the archive was verified or inventoried. It uses the [publisher's reported](https://zenodo.org/records/18773634) split sizes and filename taxonomy as strict gates, reserves disjoint normal references, fitting and calibration roles, and designates all public test images as development queries. It does not create a confirmation set or assert independent physical items. A verified archive and a safe inventory are prerequisites. Further frozen protocols are required for materialization, byte/decoded-pixel overlap audit and all model work. No images have been accessed by this selection preparation.

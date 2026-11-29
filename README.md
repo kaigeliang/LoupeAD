@@ -28,15 +28,16 @@ LoupeAD is a training-free, dataset-agnostic few-shot anomaly detector and local
 ├── hicrop_route/                 # Core LoupeAD package (default mode="direct") + optional routed ablations
 ├── scripts/
 │   ├── predict_loupead.py        # Standalone LoupeAD CLI (fit + 20-normal q95 calibration + OK/NG + 448^2 maps)
-│   ├── eval_benchmark.py         # End-to-end benchmark evaluation
-│   ├── eval_spectral_mechanism.py# Controlled eigenspectrum (erank / d99) & 1-NN vs. 99%-PCA audit
-│   ├── p1/ & course/             # Part 1 (Template Difference, ECC, Conv-AE) & Part 2 (AnomalyDINO) scripts
-│   ├── visa12/ & mvtec_ad/       # Official 1cls VisA & MVTec AD data preparation scripts
+│   ├── eval_benchmark.py         # End-to-end VisA / MVTec benchmark evaluator (--mode direct | hicrop_route)
+│   ├── eval_part1_template.py    # Part 1 Classical Template Difference (+ optional --ecc) evaluator
+│   └── eval_spectral_mechanism.py# Controlled eigenspectrum (erank / d99) mechanism audit on DINOv2-S/14
 ├── demo/                         # Runnable offline/live OK/NG demo, 1080p animated MP4 & sample outputs
 ├── anomaly_demo.zip              # Self-contained deliverable demo bundle
-├── benchmarks/                   # Frozen K={1,2,4,8} x seeds 0/1/2 split manifests & protocol notes
-├── report/loupead/               # CVPR LaTeX source, figures, ledger builder, and compiled main.pdf (14 pp.)
-├── tests/                        # Unit & end-to-end tests (pytest)
+├── benchmarks/                   # Frozen split manifests (visa.json, mvtec.json, realiad.json) & protocol notes
+├── report/loupead/               # CVPR LaTeX source, figures, pre-generated ledger/tables, and main.pdf (14 pp.)
+├── assets/                       # README preview figures
+├── tests/                        # Unit & end-to-end CPU tests (pytest)
+├── LICENSE                       # MIT License
 └── requirements.txt / pyproject.toml
 ```
 
@@ -46,18 +47,18 @@ LoupeAD is a training-free, dataset-agnostic few-shot anomaly detector and local
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e '.[dev,timm]'
-pytest tests/test_loupead.py -q
+pytest tests/test_loupead.py -v
 ```
 
-- Core packages: `torch`, `torchvision`, `numpy`, `scipy`, `scikit-learn`, `opencv-python`, `Pillow`, `timm` (or Meta's `dinov3` local hub repo + LVD-1689M `dinov3_vitb16` weights).
+- Core packages: `torch`, `torchvision`, `numpy`, `scipy`, `opencv-python-headless`, `Pillow`, `timm` (or Meta's `dinov3` local hub repo + LVD-1689M `dinov3_vitb16` weights).
 
 ## 2. Dataset & Model Preparation
 
-1. **VisA (official 1cls split; required Core-6 + All-12):** Download VisA and prepare the deterministic 1-class splits/manifests using `scripts/p1/prepare_data.py` or `scripts/visa12/prepare.py`, matching the frozen manifests in `benchmarks/splits/visa.json`.
-2. **MVTec AD (15 categories):** Extract to `<MVTEC_ROOT>` and verify splits against `benchmarks/splits/mvtec.json` (`scripts/mvtec_ad/prepare_dataset.py`).
+1. **VisA (official 1cls split; required Core-6 + All-12):** Download VisA and prepare the standard folder layout (`<DATA_ROOT>/<category>/{train/good, test/{good,bad}, ground_truth/bad}`) following `benchmarks/splits/visa.json` and `benchmarks/README.md`.
+2. **MVTec AD (15 categories):** Extract to `<MVTEC_ROOT>` (`<category>/{train/good, test/*, ground_truth/*}`); see `benchmarks/splits/mvtec.json`.
 3. **Frozen Backbones:**
-   - **Part 2 & Part 3a (`v2-S`):** `dinov2_vits14` loaded at $448^2$ in `agnostic` foreground mode.
-   - **Part 3b (`LoupeAD v3-B`):** `vit_base_patch16_dinov3.lvd1689m` via `--timm-name` or Meta DINOv3 checkpoint via `--dinov3-repo ... --weights ...` (see `benchmarks/README.md`).
+   - **Part 2 & Part 3a (`v2-S`):** `dinov2_vits14` loaded via `torch.hub` at $448^2$ (`agnostic` foreground mode).
+   - **Part 3b (`LoupeAD v3-B`):** `vit_base_patch16_dinov3.lvd1689m` via `--timm-name`, or Meta DINOv3 checkpoint via `--dinov3-repo ... --weights ...` (see `benchmarks/README.md`).
 
 ## 3. Instant Runnable & Recorded Demo (`anomaly_demo.zip`)
 
@@ -91,20 +92,30 @@ Visual demo deliverables in `demo/`: `demo/loupead_demo_walkthrough.mp4` (35s 10
       --timm-name vit_base_patch16_dinov3.lvd1689m \
       --save-maps --output-dir outputs/loupead_eval
   ```
-- **Dataset benchmark evaluation (`LoupeAD` + optional Sec. 5.3 `--mode hicrop_route` ablation):**
+- **Dataset benchmark evaluation (`LoupeAD` `mode="direct"` + optional `--mode hicrop_route` ablation):**
   ```bash
-  python scripts/eval_benchmark.py --mode direct --dataset visa --data-root /path/to/VisA
+  python scripts/eval_benchmark.py \
+      --mode direct \
+      --data-root /path/to/VisA_pytorch/1cls \
+      --eval-pixel \
+      --timm-name vit_base_patch16_dinov3.lvd1689m \
+      --output-csv outputs/loupead_visa.csv
   ```
-- **Part 1 (Template Difference) & Part 2 (official AnomalyDINO) frozen course audit:**
+- **Part 1 baseline evaluation (`Template Difference` + optional `--ecc`):**
   ```bash
-  python scripts/course/prepare.py && python scripts/course/evaluate.py && python scripts/course/benchmark.py
+  python scripts/eval_part1_template.py \
+      --data-root /path/to/VisA_pytorch/1cls \
+      --eval-pixel \
+      --output-csv outputs/part1_template_visa.csv
   ```
 - **Mechanistic covariance & 1-NN vs. 99\%-PCA audit:**
   ```bash
-  python scripts/eval_spectral_mechanism.py --dataset visa --data-root /path/to/VisA
+  python scripts/eval_spectral_mechanism.py \
+      --data-root /path/to/VisA_pytorch/1cls \
+      --dataset-name visa \
+      --output-dir outputs/spectral_visa
   ```
-- **Rebuild paper numerical ledger & compile report (`report/loupead/main.pdf`):**
+- **Compile paper report (`report/loupead/main.pdf`, pre-populated with verified `loupead_ledger.json` & `tables/*.tex`):**
   ```bash
-  python report/loupead/scripts/build_loupead_ledger.py
   (cd report/loupead && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex)
   ```

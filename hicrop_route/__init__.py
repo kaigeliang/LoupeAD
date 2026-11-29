@@ -16,7 +16,7 @@ from .geometry import (
     stitch_four_windows,
 )
 from .guided_filter import FastColorGuide, render_rgb_guided_map
-from .metrics import bootstrap_ci, compute_image_metrics, compute_pixel_ap
+from .metrics import bootstrap_ci, compute_image_metrics, compute_pixel_ap, compute_pixel_metrics
 from .routing import (
     OPERATING_MODES,
     adaptive_zoom_weight,
@@ -41,6 +41,7 @@ __all__ = [
     "bootstrap_ci",
     "compute_image_metrics",
     "compute_pixel_ap",
+    "compute_pixel_metrics",
     "concentration_index",
     "fine_boxes",
     "fine_centers",

@@ -1,3 +1,0 @@
-# Recovery from malformed publisher-checksum transcription
-
-The original acquisition protocol and live [Zenodo record](https://zenodo.org/records/18773634) give a 32-character MD5. Later ranged protocols inadvertently omitted one character and held an invalid 31-character string. The v3 continuation correctly failed its frozen comparison; that failure remains unchanged. A separate recovery protocol verifies the correctly published 32-character MD5, full length and independent local SHA-256, then copies the complete file to a fresh location and hashes the copy. It does not open ZIP members. This correction is an integrity-gate repair, not a result from the archive or proof of independent confirmation.

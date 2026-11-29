@@ -1,8 +1,0 @@
-{
-  "reason": "Audit-only top-score float32 summation ordering: sorted reduction differs from producer partition reduction by 1.4901161193847656e-08 (one float32 ULP); not a scientific protocol or producer change.",
-  "old_auditor_sha256": "46fa6efc7920595bf505f2c3b540d3b854745e2d5ed49775baecae5315ce5a81",
-  "new_auditor_sha256": "36142ecfc0d4d8dee5303135462d5fbf1fea31bf9faa64834e1206c2356b2ab8",
-  "failed_receipt": "receipt_01.json",
-  "change": "Independent float64 top-10 arithmetic mean checked against (n+1)*float32_eps*mean(abs(top)) conservative rounding error bound. All other checks unchanged.",
-  "original_sources_unchanged": true
-}

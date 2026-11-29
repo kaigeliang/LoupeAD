@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPORT_DIR = Path(__file__).resolve().parent.parent
 PAPER_REPO = REPORT_DIR.parents[1]
-CV_ROOT = PAPER_REPO.parents[2]  # /Users/kaigeliang/Workspace/course/y3/cv
+CV_ROOT = PAPER_REPO.parents[2]  # parent workspace root containing archived outputs/
 OUTPUTS = CV_ROOT / "outputs"
 BM20 = PAPER_REPO / "research" / "outputs" / "baseline_metrics_20261120"
 P1P2 = PAPER_REPO / "research" / "outputs" / "course_p1p2"

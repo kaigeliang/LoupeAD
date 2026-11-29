@@ -134,3 +134,23 @@ def test_predict_loupead_cli_end_to_end(tmp_path: Path, monkeypatch):
     assert summary["queries"][1]["verdict"] == "NG"
     assert (out_dir / "query_00000_overlay.png").exists()
     assert (out_dir / "query_00001_heatmap.png").exists()
+
+
+def test_part1_template_and_cli_entrypoints(tmp_path: Path):
+    import subprocess
+    from scripts.eval_part1_template import score_template_query
+
+    ref = np.full((448, 448, 3), 0.45, dtype=np.float32)
+    normal_q = np.full((448, 448, 3), 0.46, dtype=np.float32)
+    defect_q = normal_q.copy()
+    defect_q[180:220, 180:220] = [0.95, 0.1, 0.1]
+
+    s_ok, map_ok = score_template_query(normal_q, [ref], use_ecc=False)
+    s_ng, map_ng = score_template_query(defect_q, [ref], use_ecc=False)
+    assert map_ok.shape == (448, 448) and map_ng.shape == (448, 448)
+    assert s_ng > s_ok
+
+    repo_root = Path(__file__).resolve().parent.parent
+    for script in ["predict_loupead.py", "eval_benchmark.py", "eval_part1_template.py", "eval_spectral_mechanism.py"]:
+        proc = subprocess.run([sys.executable, str(repo_root / "scripts" / script), "--help"], capture_output=True, text=True, check=False)
+        assert proc.returncode == 0, f"{script} --help failed: {proc.stderr}"
