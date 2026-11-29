@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from hicrop_route import compute_image_metrics, compute_pixel_metrics, top_mean
+from loupead import compute_image_metrics, compute_pixel_metrics, top_mean
 from scripts.eval_benchmark import _deterministic_seed, load_binary_mask, load_category_split
 
 

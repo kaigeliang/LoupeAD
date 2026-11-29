@@ -11,7 +11,7 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from hicrop_route import (
+from loupead import (
     LoupeADDetector,
     OKNGPrediction,
     four_corner_boxes,

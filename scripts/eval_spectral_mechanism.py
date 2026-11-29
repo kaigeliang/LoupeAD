@@ -22,9 +22,9 @@ from PIL import Image
 import torch
 import torch.nn.functional as F
 
-from hicrop_route.backbone import pil_to_normalized_tensor
-from hicrop_route.geometry import four_corner_windows, rotate8
-from hicrop_route.spectral import spectral_stats
+from loupead.backbone import pil_to_normalized_tensor
+from loupead.geometry import four_corner_windows, rotate8
+from loupead.spectral import spectral_stats
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
 

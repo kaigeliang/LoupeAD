@@ -27,8 +27,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from hicrop_route.guided_filter import render_rgb_guided_map
-from hicrop_route.routing import top_mean
+from loupead.guided_filter import render_rgb_guided_map
+from loupead.routing import top_mean
 
 
 def _render_card(
@@ -130,7 +130,7 @@ def run_offline_bundle(bundle_path: Path, output_dir: Path) -> dict:
 
 
 def run_live(args: argparse.Namespace) -> dict:
-    from hicrop_route import DINOv3Backbone, LoupeADDetector
+    from loupead import DINOv3Backbone, LoupeADDetector
 
     refs = [p.resolve(strict=True) for p in args.references]
     cal = [p.resolve(strict=True) for p in args.calibration_normals]

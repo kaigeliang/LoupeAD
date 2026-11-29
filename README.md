@@ -25,7 +25,7 @@ LoupeAD is a training-free, dataset-agnostic few-shot anomaly detector and local
 ## Repository Structure
 
 ```text
-├── hicrop_route/                 # Core LoupeAD package (default mode="direct") + optional routed ablations
+├── loupead/                      # Core LoupeAD package (default mode="direct") + optional routed ablations
 ├── scripts/
 │   ├── predict_loupead.py        # Standalone LoupeAD CLI (fit + 20-normal q95 calibration + OK/NG + 448^2 maps)
 │   ├── eval_benchmark.py         # End-to-end VisA / MVTec benchmark evaluator (--mode direct | hicrop_route)

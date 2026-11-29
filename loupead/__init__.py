@@ -1,6 +1,6 @@
 """LoupeAD: View-Compatible Four-Window Retrieval for Training-Free Few-Shot Anomaly Detection.
 
-Also retains the multi-stage routed ablation module (`HiCropRouteDetector` modes) for Section 5.3 comparisons.
+Also retains the multi-stage routed ablation module (`HiCropRouteDetector` alias) for Section 5.3 comparisons.
 """
 from __future__ import annotations
 

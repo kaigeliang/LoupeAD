@@ -1,4 +1,4 @@
-"""End-to-end training-free HiCrop-Route detector (image scoring + RGB-guided localization)."""
+"""End-to-end training-free LoupeAD detector (image scoring + RGB-guided localization)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -78,11 +78,11 @@ def _distance_to_banks(query: torch.Tensor, banks: torch.Tensor) -> np.ndarray:
     return torch.cat(distances).float().cpu().numpy()
 
 
-class HiCropRouteDetector:
-    """Training-free, single-backbone HiCrop-Route anomaly detector and localizer.
+class LoupeADDetector:
+    """Training-free, single-backbone LoupeAD anomaly detector and localizer.
 
     Operating modes (matching the paper):
-      - `direct`:             4-window early-layer score only (no fine crop)
+      - `direct`:             4-window early-layer score only (no fine crop; default LoupeAD)
       - `fixed_0.25`:         fixed geometric fusion b_early^0.75 * f_fine^0.25
       - `conc_zoom`:          concentration-gated fine crop (gamma_f=0.50, gamma_l=0)
       - `hicrop_route`:       symmetric scale-semantic routing (gamma_f=0.50, gamma_l=0.25)
@@ -136,7 +136,7 @@ class HiCropRouteDetector:
             (self.window_size, self.window_size), Image.Resampling.BILINEAR
         )
 
-    def fit(self, reference_images: Sequence[Image.Image | str | Path]) -> HiCropRouteDetector:
+    def fit(self, reference_images: Sequence[Image.Image | str | Path]) -> LoupeADDetector:
         """Index K normal reference images (zero gradient updates, zero training)."""
         if not reference_images:
             raise ValueError("fit() requires at least one normal reference image")
@@ -147,7 +147,7 @@ class HiCropRouteDetector:
         self,
         reference_images: Sequence[Image.Image | str | Path],
         reference_sets: Sequence[Sequence[int]],
-    ) -> HiCropRouteDetector:
+    ) -> LoupeADDetector:
         """Encode unique references once for multiple frozen draws of the same category."""
         sets = [np.asarray(indices, dtype=np.intp) for indices in reference_sets]
         for indices in sets:
@@ -312,4 +312,4 @@ class HiCropRouteDetector:
         )
 
 
-LoupeADDetector = HiCropRouteDetector
+HiCropRouteDetector = LoupeADDetector

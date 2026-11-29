@@ -25,7 +25,7 @@ import numpy as np
 from PIL import Image
 import torch
 
-from hicrop_route import DINOv3Backbone, LoupeADDetector, OPERATING_MODES
+from loupead import DINOv3Backbone, LoupeADDetector, OPERATING_MODES
 
 
 def save_heatmap_and_overlay(image_path: Path, anomaly_map: np.ndarray, heat_path: Path, overlay_path: Path) -> None:

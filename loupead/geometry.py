@@ -1,4 +1,4 @@
-"""Window geometry, view augmentation, and 56x56 grid stitching for HiCrop-Route."""
+"""Window geometry, view augmentation, and 56x56 grid stitching for LoupeAD."""
 from __future__ import annotations
 
 import numpy as np

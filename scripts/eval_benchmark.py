@@ -34,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from hicrop_route import (
+from loupead import (
     DINOv3Backbone,
     LoupeADDetector,
     compute_image_metrics,
