@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hicrop-route"
+version = "1.0.0"
+description = "LoupeAD: View-Compatible Four-Window Retrieval for Training-Free Few-Shot Industrial Anomaly Detection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "pillow>=10.0.0",
+    "opencv-python-headless>=4.8.0",
+]
+
+[project.optional-dependencies]
+timm = ["timm>=1.0.20"]
+dev = ["pytest>=8.0.0"]
+hub = ["torchmetrics>=1.6", "termcolor>=2.0"]
+
+[tool.setuptools.packages.find]
+include = ["hicrop_route*"]

@@ -1,0 +1,136 @@
+"""Unit and end-to-end verification tests for LoupeAD (single-pass direct detector + q95 calibration + CLI)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+from PIL import Image
+import pytest
+import torch
+import torch.nn.functional as F
+
+from hicrop_route import (
+    LoupeADDetector,
+    OKNGPrediction,
+    four_corner_boxes,
+    render_rgb_guided_map,
+    rotate8,
+    stitch_four_windows,
+    top_mean,
+)
+from scripts import predict_loupead
+
+
+class MockPatchEncoder:
+    """Deterministic lightweight ViT-like encoder returning (N, 1024, 16) unit tokens."""
+
+    def __init__(self, dim: int = 16):
+        self.device = torch.device("cpu")
+        self.dim = dim
+        self.calls = 0
+
+    def encode_early_late(self, images, batch_size: int = 16):
+        self.calls += 1
+        early_list, late_list = [], []
+        yy, xx = torch.meshgrid(
+            torch.linspace(0.0, 1.0, 32), torch.linspace(0.0, 1.0, 32), indexing="ij"
+        )
+        coords = torch.stack([yy.ravel(), xx.ravel()], dim=-1)
+        for im in images:
+            arr = np.asarray(im.resize((32, 32), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
+            base = torch.cat([torch.from_numpy(arr.reshape(1024, 3)), coords], dim=-1)
+            e = F.normalize(torch.cat([base, torch.zeros(1024, self.dim - 5)], dim=-1) + 1e-4, dim=-1)
+            l = F.normalize(torch.cat([base * 0.5, torch.full((1024, self.dim - 5), 0.25)], dim=-1) + 1e-4, dim=-1)
+            early_list.append(e)
+            late_list.append(l)
+        return torch.stack(early_list, dim=0), torch.stack(late_list, dim=0)
+
+
+def _save_img(path: Path, arr: np.ndarray) -> Path:
+    Image.fromarray(arr.astype(np.uint8)).save(path)
+    return path
+
+
+def test_loupead_defaults_q95_and_ok_ng():
+    enc = MockPatchEncoder()
+    det = LoupeADDetector(encoder=enc)
+    assert det.mode == "direct"
+    assert det.needs_fine_bank is False
+    assert det.use_rgb_guide is True
+
+    rng = np.random.default_rng(7)
+    base = np.full((112, 112, 3), 120, dtype=np.uint8)
+    refs = [Image.fromarray(np.clip(base + rng.integers(-3, 4, base.shape), 0, 255).astype(np.uint8)) for _ in range(4)]
+    det.fit(refs)
+    assert det._fine_banks is None
+    assert det._coarse_early_bank.shape[0] == 4
+    assert det._coarse_early_bank.shape[1] == 32 * 1024  # 32*K views = 128 views for K=4
+
+    cals = [Image.fromarray(np.clip(base + rng.integers(-4, 5, base.shape), 0, 255).astype(np.uint8)) for _ in range(20)]
+    thr = det.calibrate_q95(cals)
+    assert thr >= 0.0
+
+    # Normal image close to bank vs. localized bright defect
+    ok_res = det.predict_ok_ng(refs[0], thr, return_map=True)
+    assert isinstance(ok_res, OKNGPrediction)
+    assert ok_res.anomaly_map.shape == (448, 448)
+
+    ng_arr = base.copy()
+    ng_arr[42:66, 42:66] = [250, 20, 20]
+    ng_res = det.predict_ok_ng(Image.fromarray(ng_arr), thr, return_map=True)
+    assert ng_res.image_score > ok_res.image_score
+    assert ng_res.verdict == "NG"
+    assert ng_res.anomaly_map.shape == (448, 448)
+
+
+def test_geometry_and_stitching_parity():
+    boxes = four_corner_boxes(700, 700)
+    assert boxes == [(0, 0, 400, 400), (300, 0, 700, 400), (0, 300, 400, 700), (300, 300, 700, 700)]
+    stitched = stitch_four_windows(np.full((4, 32, 32), 0.31, dtype=np.float64))
+    assert stitched.shape == (56, 56)
+    assert top_mean(stitched, 31) == pytest.approx(0.31)
+    assert len(rotate8(Image.new("RGB", (64, 64)))) == 8
+
+    guided = render_rgb_guided_map(Image.new("RGB", (128, 128), (50, 80, 120)), stitched, stitched, output_size=448)
+    assert guided.shape == (448, 448)
+
+
+def test_predict_loupead_cli_end_to_end(tmp_path: Path, monkeypatch):
+    refs_dir = tmp_path / "refs"
+    cal_dir = tmp_path / "cal"
+    q_dir = tmp_path / "q"
+    out_dir = tmp_path / "out"
+    for d in (refs_dir, cal_dir, q_dir):
+        d.mkdir()
+
+    base = np.full((112, 112, 3), 100, dtype=np.uint8)
+    ref_paths = [_save_img(refs_dir / f"r{i}.png", base) for i in range(4)]
+    cal_paths = [_save_img(cal_dir / f"c{i}.png", np.clip(base + (i % 3), 0, 255)) for i in range(6)]
+    q_ok = _save_img(q_dir / "ok.png", base)
+    ng = base.copy()
+    ng[40:68, 40:68] = [255, 10, 10]
+    q_ng = _save_img(q_dir / "ng.png", ng)
+
+    monkeypatch.setattr(predict_loupead, "DINOv3Backbone", lambda **kwargs: MockPatchEncoder())
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "predict_loupead.py",
+            "--references", *[str(p) for p in ref_paths],
+            "--calibration-normals", *[str(p) for p in cal_paths],
+            "--queries", str(q_ok), str(q_ng),
+            "--save-maps",
+            "--output-dir", str(out_dir),
+        ],
+    )
+    predict_loupead.main()
+
+    summary = json.loads((out_dir / "predictions.json").read_text())
+    assert summary["method"] == "LoupeAD"
+    assert summary["mode"] == "direct"
+    assert summary["queries"][1]["verdict"] == "NG"
+    assert (out_dir / "query_00000_overlay.png").exists()
+    assert (out_dir / "query_00001_heatmap.png").exists()
