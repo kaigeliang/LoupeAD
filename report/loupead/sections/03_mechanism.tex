@@ -1,0 +1,34 @@
+\section{Baselines and Mechanism Diagnosis}\label{sec:mechanism}
+\subsection{Part~1 and Part~2 baseline implementations}\label{sec:p1p2}
+All methods share identical VisA official 1cls splits (all test images and official GT masks), identical $K\in\{1,2,4,8\}$ normal reference draws (seeds 0, 1, 2), and the course 20-normal q95 calibration rule (first 20 sorted normal training images per class, strictly excluded from reference banks and used solely for OK/NG thresholding).
+\begin{itemize}\itemsep=1pt\parskip=0pt\topsep=2pt
+\item \textbf{Part~1 --- Classical Template Difference:} Each $448\times448$ RGB query is compared against its nearest normal reference among the $K$ shots via pixel-wise intensity residual (no alignment in the primary shared-draw protocol; ECC registration and a compact 348k-parameter normal-only convolutional autoencoder are audited as controlled Part~1 extensions in Appendix~\ref{app:p1p2}). As quantified in Sec.~\ref{sec:experiments}, raw pixel subtraction fails whenever normal parts shift slightly or exhibit illumination gradients (62.81\% Core-6 / 61.87\% VisA-12 Image AUROC).
+\item \textbf{Part~2 --- Official AnomalyDINO:} Following the course specification, we run official AnomalyDINO~\cite{anomalydino} with frozen \texttt{dinov2\_vits14} resized to square $448\times448$ (\texttt{common448}) in \texttt{agnostic} mode over $K\in\{1,2,4,8\}$ and seeds 0/1/2 (rotation-augmented normal patch bank, cosine 1-NN scoring; native aspect-ratio runtime is also audited in Table~\ref{tab:eff}). AnomalyDINO leaps to 96.06\% Core-6 / 91.35\% VisA-12 Image AUROC, yet misses tiny sub-patch faults (39.14\% VisA-12 Pixel AP) and suffers severe MVTec AD Pixel AUROC degradation (81.08\%) because its PCA foreground mask zeroes out valid pixels on full-frame textures (\texttt{leather} 44.0\%, \texttt{tile} 56.6\%, \texttt{wood} 64.9\%).
+\end{itemize}
+
+\subsection{Why windowing works---and requires 1-NN, not PCA}\label{sec:controlled}
+To isolate why local windowing improves tiny-defect localization, we evaluate overlapping four-window retrieval on the \emph{unchanged} Part~2 backbone (frozen DINOv2-S/14, 4-shot, 3 shared seeds) before modifying anything else. Extracting four overlapping corner windows ($4/7$ image width and height, resized to $448^2$, 8 rotations per reference) under cosine 1-NN lifts 4-shot VisA-12 Pixel AP from 40.02\% to 48.78\% ($+8.76$ pts) and MVTec AD from 48.04\% to 54.03\% ($+5.99$ pts). Two controlled diagnostics explain this behavior:
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_spectral.pdf}\vspace{-5pt}
+\caption{\textbf{Controlled mechanism diagnosis on unchanged DINOv2-S/14.} (a) Four-window minus Whole-840 pixel AP under cosine 1-NN vs.\ 99\%-PCA across $K\in\{1,2,4,8\}$: cropping consistently helps 1-NN but degrades PCA. (b--c) Cropping removes global layout regularity, inflating 99\%-variance dimension $d_{99}$ in \textbf{27/27} VisA and MVTec AD categories and effective rank $\operatorname{erank}$ in 25/27. (d) On VisA, rank inflation $\Delta\operatorname{erank}$ strongly predicts the negative scorer--geometry interaction $I_c$ ($\rho=-0.741, p=0.006$).}
+\label{fig:spectral}
+\vspace{-6pt}
+\end{figure*}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{\textbf{Scorer $\times$ geometry interaction} ($I=\Delta_{\mathrm{PCA}}-\Delta_{\mathrm{NN}}$ for Four-Window minus Whole-840 Pixel AP, pts, 95\% bootstrap CI, frozen DINOv2-S/14). Cropping hurts 99\%-PCA relative to 1-NN across every budget.}\label{tab:scoreeffect}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+$K$ & VisA (12 categories) & MVTec AD (15 categories)\\\midrule
+1 & $-2.29\;[-3.84,-0.77]$ & $-2.54\;[-3.88,-1.31]$\\
+2 & $-3.00\;[-4.48,-1.67]$ & $-2.53\;[-4.08,-1.15]$\\
+4 & $-3.12\;[-4.69,-1.58]$ & $-2.82\;[-4.15,-1.64]$\\
+8 & $-3.21\;[-4.76,-1.81]$ & $-2.96\;[-4.05,-1.86]$\\\bottomrule
+\end{tabular*}\vspace{-5pt}\end{table}
+
+\paragraph{View-compatible local framing dominates raw source pixels.}
+Bilinearly downsampling full photographs to $448\times448$ \emph{before} extracting the four windows (\emph{Down-4W}) retains \textbf{94.3\%} (VisA) and \textbf{94.0\%} (MVTec AD) of the source-resolution window gain (\emph{Src-4W}; 71.7\% on WRN-50-2). Furthermore, an equal-capacity $2\times2$ view-crossing factorial ($8{,}192K$ tokens) shows a strongly positive framing interaction ($I=+12.76$ AP on VisA, $+4.56$ on MVTec AD; Appendix~\ref{app:single}): matching cropped queries against cropped references succeeds primarily because query and reference patches share compatible local context and scale.
+
+\paragraph{Cropping inflates reference spectra and breaks 99\%-PCA.}
+Holding frozen DINOv2-S/14 descriptors, rotations, and masks identical, we compare Four-Window (4,096 tokens) against Whole-840 (3,600 tokens) under cosine 1-NN versus 99\%-variance PCA residuals~\cite{subspacead}. Across all eight dataset--budget cells, $\Delta_{\mathrm{NN}}>0$ ($+0.24$ to $+1.18$ AP) while $\Delta_{\mathrm{PCA}}<0$ ($-1.11$ to $-2.40$ AP), yielding a strictly negative interaction $I=\Delta_{\mathrm{PCA}}-\Delta_{\mathrm{NN}}$ with every 95\% CI below zero (Table~\ref{tab:scoreeffect}, Fig.~\ref{fig:spectral}a). Reference covariance analysis (4-shot, seed 0) reveals why: cropping breaks global layout regularity and diversifies local patch distributions, inflating effective rank $\operatorname{erank}$ in 25/27 categories ($32.2\to37.7$ VisA; $30.1\to35.4$ MVTec) and $d_{99}$ in \textbf{all 27/27} categories ($188.5\to231.9$ VisA; $178.6\to217.5$ MVTec; Fig.~\ref{fig:spectral}b--d). Clamping cropped PCA to Whole-840's exact rank recovers only $+0.27$ of the $-3.14$ AP drop (Appendix~\ref{app:spectral}), confirming that rank inflation and non-nested distribution shifts jointly penalize linear subspaces. The exact same gap persists on frozen DINOv3-B/16, where Whole-512 99\%-PCA trails Four-Window 1-NN by $-9.40/-9.58$ AP at 1/4-shot on VisA and $-6.83/-9.10$ on MVTec AD.

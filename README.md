@@ -1,51 +1,121 @@
-# AIAA 3201 P2 · Few-Shot Industrial Visual Anomaly Detection
+# LoupeAD: View-Compatible Four-Window Retrieval for Training-Free Few-Shot Industrial Anomaly Detection
 
-**协作入口：** 当前研究、方法说明与实验结果在 [dev 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/dev)；当前论文源稿在 [docs/hifusion-paper-current 分支](https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection/tree/docs/hifusion-paper-current/report/hifusion)。本 main 分支保留课程项目的早期版本。
+**AIAA3201 Project 2** — Kaige Liang, Zhongqi Zhang  
+The Hong Kong University of Science and Technology (Guangzhou)
 
-仓库：<https://github.com/kaigeliang/aiaa3201-few-shot-anomaly-detection>（开发期 Private；
-最终交付须公开，发布前单独审查许可证、数据和敏感信息）。
-截止：**2026-12-11 23:59**（报告、公开代码与 Demo）。进度展示：11/18、11/25。
+LoupeAD is a training-free, dataset-agnostic few-shot anomaly detector and localizer ($K \in \{1,2,4,8\}$ normal references). Guided by our controlled finding that cropping preserves view-compatible framing ($>$94\% window gain retained) while inflating reference covariance spectra ($d_{99}$ increases across all 27/27 VisA and MVTec AD categories, favoring nonparametric 1-NN over 99\%-PCA), LoupeAD encodes four overlapping $4/7$ corner windows in a single frozen ViT forward pass, matches against a compact $32K$-view rotated normal bank via cosine 1-NN, stitches distances onto a shared $56\times56$ canvas, and reads out both calibrated image OK/NG verdicts ($s(I)=\mathrm{TopMean}_{31}(M^{(10)})$ with 20-normal $q_{95}$) and $448\times448$ RGB-guided pixel heatmaps ($M_{\mathrm{pix}}=\frac{1}{2}(M^{(10)}+M^{(12)})$, Guided Image Filter $r=8, \epsilon=0.04^2$).
 
-## 工作顺序（D006）
+<p align="center">
+  <img src="assets/fig3_loupead_method.png" width="96%" alt="LoupeAD pipeline diagram"/>
+</p>
 
-先完成课程要求的内容，拿到基线数字并看清失败在哪，再确定 Part 3 扩展。
+## Headline Quantitative & Qualitative Results
 
-1. **Phase 1 · 必做**
-   - Part 1 经典方法：图像配准/手工差分；正常图训练的 convolutional autoencoder。
-   - 统一 VisA 评估：image AUROC/AP/在 normal-only 阈值处的 FPR；pixel AUROC/AP/AUPRO；效率。
-   - Part 2：AnomalyDINO + DINOv2 复现，6 个共同类别 × 1/2/4/8-shot × 3 次参考抽样；
-     AnomalyCLIP zero-shot 对照。
-2. **Phase 2 · Part 3 扩展（基线出来后再定）**
-   - 主候选：小缺陷诊断——信号丢在 patch 分辨率还是打分/聚合阶段；
-     多尺度匹配 + 聚合方式改动；按缺陷面积分组的 recall/PRO；
-     与“参考图翻倍”的公平对照；计算成本。
-   - 备选：只用正常图、参考数量固定的参考图选择。
-   - 约 **11/11** 依据基线失败分析定方向（见 TASKPLAN 的 Gate P3）。
+| Benchmark (All-Shot Mean, $K\in\{1,2,4,8\}\times 3$ seeds) | Backbone / Mode | Image AUROC | Pixel AUROC | Pixel AP | AUPRO@0.30 |
+|---|---|---:|---:|---:|---:|
+| **VisA Core-6 (required)** | DINOv3-B/16 (mask-free, 32K) | **97.43** | **99.19** | **69.58** | **97.24** |
+| **VisA All-12** | DINOv3-B/16 (mask-free, 32K) | **95.09** | **98.95** | **61.02** | **95.84** |
+| **MVTec AD-15** | DINOv3-B/16 (mask-free, 32K) | **97.42** | **97.99** | **71.04** | **95.75** |
 
-## 算力
+<p align="center">
+  <img src="assets/fig1_teaser.png" width="48%" alt="Why local windowing requires 1-NN over PCA"/>
+  <img src="assets/fig4_failure_analysis.png" width="48%" alt="Representative difficult and failure cases on VisA"/>
+</p>
 
-已通过 TA 申请在线算力额度，**尚待批复**。当前工作机只有 CPU，
-所以先在 CPU 上做小规模 smoke run（少量类别/图片），算力到位后再跑完整实验。
+## Repository Structure
 
-## 文件
+```text
+├── loupead/                      # Core LoupeAD package (default mode="direct") + optional routed ablations
+├── scripts/
+│   ├── predict_loupead.py        # Standalone LoupeAD CLI (fit + 20-normal q95 calibration + OK/NG + 448^2 maps)
+│   ├── eval_benchmark.py         # End-to-end VisA / MVTec benchmark evaluator (--mode direct | hicrop_route)
+│   ├── eval_part1_template.py    # Part 1 Classical Template Difference (+ optional --ecc) evaluator
+│   └── eval_spectral_mechanism.py# Controlled eigenspectrum (erank / d99) mechanism audit on DINOv2-S/14
+├── demo/                         # Runnable offline/live OK/NG demo, 1080p animated MP4 & sample outputs
+├── anomaly_demo.zip              # Self-contained deliverable demo bundle
+├── benchmarks/                   # Frozen split manifests (visa.json, mvtec.json, realiad.json) & protocol notes
+├── report/loupead/               # CVPR LaTeX source, figures, pre-generated ledger/tables, and main.pdf (14 pp.)
+├── assets/                       # README preview figures
+├── tests/                        # Unit & end-to-end CPU tests (pytest)
+├── LICENSE                       # MIT License
+└── requirements.txt / pyproject.toml
+```
 
-| 文件 | 用途 |
-|---|---|
-| [TASKPLAN.md](TASKPLAN.md) | 任务、逐周时间表、验收条件 |
-| [研究范围](docs/RESEARCH_SCOPE.md) | Phase 1/2 范围、诊断问题、公平性规则 |
-| [课程约束](docs/COURSE_REQUIREMENTS.md) | P2 任务书摘记 |
-| [决策记录](docs/DECISIONS.md) | 已决定与尚未决定的事项 |
-| [AGENTS.md](AGENTS.md) | 研究助手工作约束与证据标准 |
-| [文献入口](research/papers.json) | 核心论文与官方代码入口 |
+## 1. Environment & Dependencies
 
-## 最终交付（12/11）
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e '.[dev,timm]'
+pytest tests/test_loupead.py -v
+```
 
-- CVPR 格式报告，正文 6–8 页（不含参考文献），上传 arXiv。
-- 公开 GitHub 仓库（README、依赖、数据准备、评估命令、代表性结果）。
-- `anomaly_demo.zip`：Demo 视频与代表性输出（anomaly score、OK/NG、heatmap）。
+- Core packages: `torch`, `torchvision`, `numpy`, `scipy`, `opencv-python-headless`, `Pillow`, `timm` (or Meta's `dinov3` local hub repo + LVD-1689M `dinov3_vitb16` weights).
 
-## 开发约定
+## 2. Dataset & Model Preparation
 
-`main` 保持可审查的稳定状态；`dev` 集成；功能用独立分支。最终用 tag/Release 固定版本。
-禁止提交数据集、模型权重、令牌、账号配置和无权再分发的课程/论文 PDF。
-LICENSE 尚未决定；引用第三方代码前先检查原许可证。
+1. **VisA (official 1cls split; required Core-6 + All-12):** Download VisA and prepare the standard folder layout (`<DATA_ROOT>/<category>/{train/good, test/{good,bad}, ground_truth/bad}`) following `benchmarks/splits/visa.json` and `benchmarks/README.md`.
+2. **MVTec AD (15 categories):** Extract to `<MVTEC_ROOT>` (`<category>/{train/good, test/*, ground_truth/*}`); see `benchmarks/splits/mvtec.json`.
+3. **Frozen Backbones:**
+   - **Part 2 & Part 3a (`v2-S`):** `dinov2_vits14` loaded via `torch.hub` at $448^2$ (`agnostic` foreground mode).
+   - **Part 3b (`LoupeAD v3-B`):** `vit_base_patch16_dinov3.lvd1689m` via `--timm-name`, or Meta DINOv3 checkpoint via `--dinov3-repo ... --weights ...` (see `benchmarks/README.md`).
+
+## 3. Instant Runnable & Recorded Demo (`anomaly_demo.zip`)
+
+Run the zero-download verified VisA OK/NG replay (computes $s(I)$, 20-normal $q_{95}$, `OK`/`NG` verdicts, and $448^2$ RGB-guided overlays):
+
+```bash
+python demo/run_loupead_demo.py --sample-bundle demo/sample_visa_cases.npz --output-dir demo/out
+```
+
+Live inference on custom images with $K$ normal references + 20 calibration normals:
+
+```bash
+python demo/run_loupead_demo.py \
+    --references ref1.png ref2.png ref3.png ref4.png \
+    --calibration-normals cal_01.png ... cal_20.png \
+    --queries test_ok.png test_ng.png \
+    --timm-name vit_base_patch16_dinov3.lvd1689m \
+    --output-dir demo/out_live
+```
+
+Visual demo deliverables in `demo/`: `demo/loupead_demo_walkthrough.mp4` (35s 1080p animated walkthrough), `demo/sample_outputs/`, and `anomaly_demo.zip`.
+
+## 4. Reproduction Commands (Part 1 $\to$ Part 2 $\to$ Part 3)
+
+- **LoupeAD CLI inference (`mode="direct"`, default):**
+  ```bash
+  python scripts/predict_loupead.py \
+      --references ref1.png ref2.png ref3.png ref4.png \
+      --calibration-normals cal_01.png ... cal_20.png \
+      --queries test1.png test2.png \
+      --timm-name vit_base_patch16_dinov3.lvd1689m \
+      --save-maps --output-dir outputs/loupead_eval
+  ```
+- **Dataset benchmark evaluation (`LoupeAD` `mode="direct"` + optional `--mode hicrop_route` ablation):**
+  ```bash
+  python scripts/eval_benchmark.py \
+      --mode direct \
+      --data-root /path/to/VisA_pytorch/1cls \
+      --eval-pixel \
+      --timm-name vit_base_patch16_dinov3.lvd1689m \
+      --output-csv outputs/loupead_visa.csv
+  ```
+- **Part 1 baseline evaluation (`Template Difference` + optional `--ecc`):**
+  ```bash
+  python scripts/eval_part1_template.py \
+      --data-root /path/to/VisA_pytorch/1cls \
+      --eval-pixel \
+      --output-csv outputs/part1_template_visa.csv
+  ```
+- **Mechanistic covariance & 1-NN vs. 99\%-PCA audit:**
+  ```bash
+  python scripts/eval_spectral_mechanism.py \
+      --data-root /path/to/VisA_pytorch/1cls \
+      --dataset-name visa \
+      --output-dir outputs/spectral_visa
+  ```
+- **Compile paper report (`report/loupead/main.pdf`, pre-populated with verified `loupead_ledger.json` & `tables/*.tex`):**
+  ```bash
+  (cd report/loupead && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex)
+  ```

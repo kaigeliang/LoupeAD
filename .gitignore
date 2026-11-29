@@ -1,11 +1,3 @@
-# Credentials and local configuration
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-.netrc
-credentials*
 # Python and tooling
 __pycache__/
 *.py[cod]
@@ -15,25 +7,44 @@ venv/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
-# Datasets, downloaded papers, third-party working copies and checkpoints
+.DS_Store
+Thumbs.db
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netrc
+credentials*
+
+# Datasets, checkpoints, and local outputs
 /data/
 /datasets/
 /checkpoints/
 /weights/
-/third_party/
-/papers_downloaded/
+/outputs/
+/cache/
+/runs/
 *.pt
 *.pth
 *.ckpt
 *.safetensors
-# Raw experiment artifacts: track summaries explicitly under research/outputs instead
-/cache/
-/runs/
-/wandb/
-# Local files and course documents (redistribution not presumed)
+
+# LaTeX build artifacts
+report/loupead/*.aux
+report/loupead/*.bbl
+report/loupead/*.blg
+report/loupead/*.log
+report/loupead/*.out
+report/loupead/*.fls
+report/loupead/*.fdb_latexmk
+report/loupead/*.synctex.gz
+
+# Keep published report PDF, figures, and demo zip tracked; ignore scratch archives
 *.pdf
+!report/loupead/main.pdf
+!report/loupead/figures/*.pdf
 *.zip
-*.tar
-*.tar.gz
-.DS_Store
-Thumbs.db
+!anomaly_demo.zip

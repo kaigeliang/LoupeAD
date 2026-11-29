@@ -1,0 +1,97 @@
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{0.95}
+\caption{\textbf{Complete all-shot results on VisA Core-6 course categories} (\%, 3-seed mean $\pm$ sample SD over seeds 0/1/2 under identical reference draws).}
+\label{tab:app:c6}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+Metric & Method & 1-shot & 2-shot & 4-shot & 8-shot\\\midrule
+Image AUROC & Template Difference (Part~1) & 61.36$\pm$0.58 & 62.78$\pm$1.01 & 62.71$\pm$1.91 & 64.38$\pm$0.84\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 94.55$\pm$0.90 & 96.20$\pm$0.37 & 96.51$\pm$0.16 & 96.97$\pm$0.18\\
+ & GATE-AD (trained DINOv3-B/16) & 97.37$\pm$0.34 & 98.24$\pm$0.12 & 98.54$\pm$0.02 & 98.68$\pm$0.03\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 95.85$\pm$0.68 & 96.77$\pm$0.24 & 97.00$\pm$0.08 & 97.35$\pm$0.17\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16, unchanged by pixel filtering)} & 96.86$\pm$0.22 & 97.42$\pm$0.02 & 97.60$\pm$0.24 & 97.82$\pm$0.11\\
+\midrule
+Pixel AUROC & Template Difference (Part~1) & 77.74$\pm$0.90 & 78.45$\pm$0.89 & 78.63$\pm$0.57 & 78.84$\pm$0.39\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 97.67$\pm$0.14 & 97.95$\pm$0.04 & 98.08$\pm$0.04 & 98.20$\pm$0.01\\
+ & GATE-AD (trained DINOv3-B/16) & 97.71$\pm$0.08 & 98.15$\pm$0.03 & 98.49$\pm$0.05 & 98.55$\pm$0.04\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 98.25$\pm$0.13 & 98.49$\pm$0.03 & 98.62$\pm$0.04 & 98.70$\pm$0.02\\
+ & LoupeAD (Part~3b, DINOv3-B/16, Bilin.+$\sigma{=}4$) & 98.89$\pm$0.11 & 99.09$\pm$0.02 & 99.18$\pm$0.03 & 99.23$\pm$0.01\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16 + RGB-Guided)} & 99.00$\pm$0.10 & 99.18$\pm$0.02 & 99.26$\pm$0.03 & 99.31$\pm$0.01\\
+\midrule
+Pixel AP & Template Difference (Part~1) & 6.30$\pm$0.95 & 9.26$\pm$0.35 & 11.12$\pm$0.58 & 12.90$\pm$0.27\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 43.02$\pm$1.84 & 46.19$\pm$0.48 & 46.87$\pm$0.60 & 47.91$\pm$0.25\\
+ & GATE-AD (trained DINOv3-B/16) & 37.91$\pm$1.12 & 40.80$\pm$0.75 & 42.56$\pm$1.58 & 43.17$\pm$1.18\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 50.92$\pm$2.39 & 53.88$\pm$1.07 & 55.68$\pm$0.81 & 56.59$\pm$0.19\\
+ & LoupeAD (Part~3b, DINOv3-B/16, Bilin.+$\sigma{=}4$) & 62.22$\pm$2.57 & 65.96$\pm$0.97 & 67.04$\pm$0.47 & 67.73$\pm$0.46\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16 + RGB-Guided)} & 66.02$\pm$2.59 & 69.87$\pm$0.91 & 70.91$\pm$0.43 & 71.54$\pm$0.41\\
+\midrule
+AUPRO@0.30 & Template Difference (Part~1) & 48.01$\pm$1.78 & 49.09$\pm$0.81 & 48.77$\pm$1.01 & 47.52$\pm$0.59\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 95.07$\pm$0.17 & 95.41$\pm$0.12 & 95.54$\pm$0.04 & 95.70$\pm$0.09\\
+ & GATE-AD (trained DINOv3-B/16) & 96.56$\pm$0.14 & 96.92$\pm$0.06 & 97.12$\pm$0.06 & 97.16$\pm$0.04\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 96.33$\pm$0.54 & 96.69$\pm$0.20 & 96.87$\pm$0.18 & 96.98$\pm$0.07\\
+ & LoupeAD (Part~3b, DINOv3-B/16, Bilin.+$\sigma{=}4$) & 96.89$\pm$0.11 & 97.10$\pm$0.11 & 97.34$\pm$0.10 & 97.41$\pm$0.01\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16 + RGB-Guided)} & 96.90$\pm$0.09 & 97.18$\pm$0.10 & 97.41$\pm$0.09 & 97.48$\pm$0.03\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{0.95}
+\caption{\textbf{Complete all-shot results on VisA All-12 categories} (\%, 3-seed mean $\pm$ sample SD over seeds 0/1/2 under identical reference draws).}
+\label{tab:app:v12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+Metric & Method & 1-shot & 2-shot & 4-shot & 8-shot\\\midrule
+Image AUROC & Template Difference (Part~1) & 60.30$\pm$1.14 & 61.36$\pm$1.57 & 62.39$\pm$1.14 & 63.43$\pm$1.12\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 88.81$\pm$0.81 & 90.63$\pm$0.72 & 92.28$\pm$0.46 & 93.67$\pm$0.33\\
+ & GATE-AD (trained DINOv3-B/16) & 93.58$\pm$1.02 & 94.87$\pm$0.53 & 96.00$\pm$0.20 & 96.28$\pm$0.08\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 91.15$\pm$0.85 & 92.10$\pm$0.64 & 93.80$\pm$0.21 & 94.51$\pm$0.41\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16, unchanged by pixel filtering)} & 93.83$\pm$0.42 & 94.59$\pm$0.39 & 95.73$\pm$0.20 & 96.22$\pm$0.24\\
+\midrule
+Pixel AUROC & Template Difference (Part~1) & 82.63$\pm$0.56 & 83.27$\pm$0.37 & 83.77$\pm$0.35 & 84.16$\pm$0.31\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 97.39$\pm$0.16 & 97.67$\pm$0.11 & 97.93$\pm$0.03 & 98.09$\pm$0.02\\
+ & GATE-AD (trained DINOv3-B/16) & 97.35$\pm$0.10 & 97.75$\pm$0.08 & 98.12$\pm$0.08 & 98.18$\pm$0.08\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 98.02$\pm$0.10 & 98.24$\pm$0.02 & 98.42$\pm$0.05 & 98.52$\pm$0.04\\
+ & LoupeAD (Part~3b, DINOv3-B/16, Bilin.+$\sigma{=}4$) & 98.56$\pm$0.05 & 98.80$\pm$0.02 & 98.98$\pm$0.02 & 99.10$\pm$0.02\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16 + RGB-Guided)} & 98.67$\pm$0.04 & 98.89$\pm$0.02 & 99.06$\pm$0.02 & 99.17$\pm$0.02\\
+\midrule
+Pixel AP & Template Difference (Part~1) & 4.16$\pm$0.62 & 5.78$\pm$0.13 & 6.91$\pm$0.26 & 7.92$\pm$0.14\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 36.55$\pm$0.78 & 38.45$\pm$0.09 & 40.02$\pm$0.89 & 41.54$\pm$0.58\\
+ & GATE-AD (trained DINOv3-B/16) & 34.70$\pm$0.24 & 37.54$\pm$0.69 & 39.81$\pm$1.06 & 40.41$\pm$0.74\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 44.79$\pm$1.52 & 46.78$\pm$0.97 & 48.78$\pm$1.09 & 50.00$\pm$0.46\\
+ & LoupeAD (Part~3b, DINOv3-B/16, Bilin.+$\sigma{=}4$) & 53.21$\pm$1.16 & 55.89$\pm$0.41 & 57.66$\pm$0.37 & 58.53$\pm$0.21\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16 + RGB-Guided)} & 57.52$\pm$1.13 & 60.48$\pm$0.59 & 62.56$\pm$0.30 & 63.54$\pm$0.09\\
+\midrule
+AUPRO@0.30 & Template Difference (Part~1) & 50.11$\pm$0.67 & 51.37$\pm$0.29 & 51.77$\pm$0.23 & 51.81$\pm$0.42\\
+ & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 91.21$\pm$0.38 & 91.97$\pm$0.62 & 92.87$\pm$0.16 & 93.49$\pm$0.08\\
+ & GATE-AD (trained DINOv3-B/16) & 92.94$\pm$0.42 & 93.96$\pm$0.28 & 94.81$\pm$0.11 & 94.96$\pm$0.08\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 94.03$\pm$0.37 & 94.64$\pm$0.10 & 95.32$\pm$0.07 & 95.66$\pm$0.14\\
+ & LoupeAD (Part~3b, DINOv3-B/16, Bilin.+$\sigma{=}4$) & 94.50$\pm$0.27 & 95.13$\pm$0.19 & 95.87$\pm$0.03 & 96.26$\pm$0.06\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16 + RGB-Guided)} & 94.98$\pm$0.20 & 95.58$\pm$0.16 & 96.23$\pm$0.01 & 96.57$\pm$0.07\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{0.95}
+\caption{\textbf{Complete all-shot results on MVTec AD (15 categories)} (\%, 3-seed mean $\pm$ sample SD over seeds 0/1/2 under identical reference draws).}
+\label{tab:app:mv15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+Metric & Method & 1-shot & 2-shot & 4-shot & 8-shot\\\midrule
+Image AUROC & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 95.64$\pm$0.42 & 96.63$\pm$0.44 & 97.59$\pm$0.23 & 98.05$\pm$0.05\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 94.19$\pm$0.97 & 94.87$\pm$0.57 & 96.40$\pm$0.22 & 97.04$\pm$0.07\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16, mask-free, unchanged by pixel filtering)} & 96.37$\pm$0.18 & 96.83$\pm$0.47 & 98.15$\pm$0.40 & 98.33$\pm$0.37\\
+\midrule
+Pixel AUROC & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 80.77$\pm$0.08 & 80.96$\pm$0.04 & 81.21$\pm$0.02 & 81.36$\pm$0.01\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 81.81$\pm$0.13 & 81.94$\pm$0.05 & 82.19$\pm$0.03 & 82.31$\pm$0.04\\
+ & LoupeAD (Part~3b, DINOv3-B/16, mask-free Bilin.+$\sigma{=}4$) & 97.62$\pm$0.12 & 97.76$\pm$0.08 & 98.07$\pm$0.04 & 98.20$\pm$0.06\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16, mask-free + RGB-Guided)} & 97.70$\pm$0.12 & 97.83$\pm$0.09 & 98.15$\pm$0.04 & 98.27$\pm$0.07\\
+\midrule
+Pixel AP & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 46.30$\pm$0.30 & 46.82$\pm$0.37 & 48.04$\pm$0.20 & 48.71$\pm$0.18\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 51.67$\pm$0.57 & 52.24$\pm$0.35 & 54.03$\pm$0.21 & 54.53$\pm$0.43\\
+ & LoupeAD (Part~3b, DINOv3-B/16, mask-free Bilin.+$\sigma{=}4$) & 67.81$\pm$0.13 & 68.72$\pm$0.97 & 71.25$\pm$0.10 & 71.98$\pm$0.41\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16, mask-free + RGB-Guided)} & 68.83$\pm$0.11 & 69.77$\pm$1.01 & 72.40$\pm$0.11 & 73.14$\pm$0.44\\
+\midrule
+AUPRO@0.30 & AnomalyDINO (Part~2, DINOv2-S/14, agnostic) & 71.02$\pm$0.13 & 71.40$\pm$0.09 & 71.88$\pm$0.07 & 72.13$\pm$0.02\\
+ & LoupeAD (Part~3a, DINOv2-S/14, agnostic) & 72.05$\pm$0.35 & 72.29$\pm$0.14 & 72.81$\pm$0.04 & 73.02$\pm$0.04\\
+ & LoupeAD (Part~3b, DINOv3-B/16, mask-free Bilin.+$\sigma{=}4$) & 94.86$\pm$0.48 & 95.20$\pm$0.29 & 95.97$\pm$0.04 & 96.31$\pm$0.12\\
+\rowcolor{oursrow} & \textbf{LoupeAD (Part~3b, DINOv3-B/16, mask-free + RGB-Guided)} & 95.05$\pm$0.46 & 95.37$\pm$0.30 & 96.13$\pm$0.04 & 96.45$\pm$0.12\\
+\bottomrule\end{tabular*}
+\vspace{1pt}{\scriptsize Strictly single-backbone, mask-free DINOv3-B/16 (zero SubspaceAD fusion) across all $K{\in}\{1,2,4,8\}\times3$ shared seeds (0/1/2).}
+\end{table}

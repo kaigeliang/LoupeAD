@@ -1,0 +1,38 @@
+# LoupeAD Benchmark Splits & Protocol
+
+LoupeAD evaluates under identical $K \in \{1, 2, 4, 8\}$ normal reference draws across seeds `0, 1, 2`, reserving each category's first `20` sorted normal training images exclusively for 20-normal linear $q_{95}$ OK/NG calibration (never entering the memory bank).
+
+- **`benchmarks/splits/visa.json`** — Official VisA 1cls splits (`VisA Core-6`: `candle, capsules, cashew, chewinggum, fryum, pipe_fryum`, 1,062 test images; `VisA All-12`, 2,162 test images).
+- **`benchmarks/splits/mvtec.json`** — MVTec AD 15-category splits (1,725 test images).
+- **`benchmarks/splits/realiad.json`** — Real-IAD 1024 single-view zero-tuning transfer split (`audiojack, bottle_cap, button_battery, mounts, pcb, zipper`, 4,050 test images, seed `0`).
+
+## Pretrained Backbones
+
+- **Part 2 & Part 3a (`v2-S`):** Frozen `dinov2_vits14` at $448 \times 448$ with `agnostic` foreground PCA masking.
+- **Part 3b (`LoupeAD v3-B`, primary):** Frozen `vit_base_patch16_dinov3.lvd1689m` (86M parameters) at $512 \times 512$ per corner window (unit weights, mask-free, extracting layers 10 and 12 in one forward pass). Weights can be loaded automatically via `--timm-name vit_base_patch16_dinov3.lvd1689m` or via Meta's local `dinov3` repository + `.pth` checkpoint (`--dinov3-repo ... --weights ...`; SHA-256 `c0089e8b5c02c67223cf517cb80fe8459d4382b82b44b9edf6f5d01ab48b4998`).
+
+## Running Benchmark Evaluations
+
+```bash
+# LoupeAD (Part 3b, mode="direct", 32K bank, 448^2 RGB-guided pixel evaluation)
+python scripts/eval_benchmark.py \
+    --mode direct \
+    --data-root /path/to/VisA_pytorch/1cls \
+    --shots 1 2 4 8 --seeds 0 1 2 \
+    --eval-pixel \
+    --timm-name vit_base_patch16_dinov3.lvd1689m \
+    --output-csv outputs/loupead_visa.csv
+
+# Part 1 Baseline (Template Difference; add --ecc for Euclidean registration)
+python scripts/eval_part1_template.py \
+    --data-root /path/to/VisA_pytorch/1cls \
+    --shots 1 2 4 8 --seeds 0 1 2 \
+    --eval-pixel \
+    --output-csv outputs/part1_template_visa.csv
+
+# Covariance Eigenspectrum Mechanism Audit (d_99 / erank on DINOv2-S/14)
+python scripts/eval_spectral_mechanism.py \
+    --data-root /path/to/VisA_pytorch/1cls \
+    --dataset-name visa \
+    --output-dir outputs/spectral_visa
+```

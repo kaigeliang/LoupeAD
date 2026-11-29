@@ -1,0 +1,54 @@
+\pdfminorversion=7
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{graphicx,booktabs,amsmath,amssymb,microtype,colortbl,placeins}
+\definecolor{linkblue}{rgb}{0.12,0.35,0.48}
+\definecolor{vlmrow}{HTML}{FDF6E7}
+\definecolor{subrow}{HTML}{F4F0FA}
+\definecolor{trainrow}{HTML}{FCEEEB}
+\definecolor{mbrow}{HTML}{EDF5F0}
+\definecolor{ourslight}{HTML}{EEF7FD}
+\definecolor{oursrow}{HTML}{D6ECFA}
+\usepackage[breaklinks,colorlinks,allcolors=linkblue]{hyperref}
+\input{figures_preamble}
+\def\confName{AIAA3201}\def\confYear{2026}
+\title{LoupeAD: View-Compatible Four-Window Retrieval\\for Training-Free Few-Shot Industrial Anomaly Detection}
+\author{Kaige Liang\textsuperscript{1}\qquad Zhongqi Zhang\textsuperscript{1}\\
+\textsuperscript{1}The Hong Kong University of Science and Technology (Guangzhou)}
+\hypersetup{
+  pdftitle={LoupeAD: View-Compatible Four-Window Retrieval for Training-Free Few-Shot Industrial Anomaly Detection},
+  pdfauthor={Kaige Liang, Zhongqi Zhang},
+  pdfsubject={Few-shot industrial visual anomaly detection and localization},
+  pdfkeywords={few-shot anomaly detection, LoupeAD, VisA, MVTec AD, DINOv2, DINOv3}
+}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+Few-shot industrial visual anomaly detection compares a test photograph against $K\in\{1,2,4,8\}$ defect-free normal references to predict an image-level OK/NG alarm score and a pixel-level defect heatmap. Across industrial benchmarks, classical pixel matching (Template Difference, Part~1) breaks under minor pose and lighting shifts, while whole-image frozen-ViT retrieval (AnomalyDINO on DINOv2-S/14, Part~2) blurs tiny surface faults under fixed $448^2$ resizing and degrades full-frame textures via its PCA foreground mask. Controlled experiments on unchanged DINOv2-S/14 establish two mechanistic laws behind local window retrieval: (i) view-compatible local framing---not raw pixel retention alone---accounts for over 94\% of the localization gain, and (ii) cropping removes global layout regularity and inflates reference covariance spectra ($d_{99}$ rises in 27/27 VisA and MVTec AD categories), degrading linear 99\%-PCA subspaces across all budgets while nonparametric 1-NN remains immune. Guided directly by this diagnosis, we propose \textbf{LoupeAD} (Part~3): a single, training-free, dataset-agnostic pipeline inspired by an optical inspection loupe, with zero routing hyperparameters and zero dataset-specific heuristics. Four overlapping $4/7$ corner windows are matched via single-pass cosine 1-NN against a compact $32K$-view rotated reference bank and stitched in one forward pass onto a shared $56\times56$ patch-distance canvas (layer-10 $M^{(10)}$ for sharp image ranking with $s=\operatorname{TopMean}_{1\%}(M^{(10)})$ and 20-normal q95 OK/NG calibration; layers $10{+}12$ average $M_{\mathrm{pix}}$ for $448^2$ pixel localization with parameter-free RGB-guided edge transfer). On unchanged DINOv2-S/14 (\texttt{agnostic}), LoupeAD improves AnomalyDINO across every metric on VisA Core-6 ($96.06\%\to96.74\%$ Image AUROC, $97.98\%\to98.52\%$ Pixel AUROC, $46.00\%\to54.27\%$ Pixel AP) and VisA-12 ($+1.54$ I-AUROC, $+8.45$ P-AP). Upgraded to frozen DINOv3-B/16 (86M) under the exact same unit-weight, mask-free recipe, LoupeAD reaches \textbf{97.43\%} I-AUROC / \textbf{99.19\%} P-AUROC / \textbf{69.58\%} P-AP / \textbf{97.24\%} AUPRO@0.30 on VisA Core-6, \textbf{95.09\% / 98.95\% / 61.02\%} on VisA-12, and \textbf{97.42\% / 97.99\% / 71.04\% / 95.75\%} on MVTec AD---outperforming 1.1B SubspaceAD and trained FoundAD/GATE-AD in localization with zero training, zero dataset-specific heuristics, and $3.25\times$ fewer views ($2.13\times$ smaller FP16 bank) than multi-stage routed baselines. Code, reproduction scripts, and demo are publicly available at \url{https://github.com/kaigeliang/LoupeAD}.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_mechanism}
+\input{sections/04_method}
+\input{sections/05_experiments}
+\input{sections/06_conclusion}
+
+\vspace{-8pt}
+\paragraph{LLM Usage Statement.}
+AI coding agents assisted with literature triage, code scaffolding, audit checks, and LaTeX drafting; all metrics, figures, and failure cases derive directly from verified archived experiment receipts and were checked by human inspection.
+
+\clearpage
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
+\clearpage\onecolumn
+\appendix
+\input{sections/appendix}
+\end{document}
