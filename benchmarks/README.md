@@ -2,7 +2,7 @@
 
 LoupeAD evaluates under identical $K \in \{1, 2, 4, 8\}$ normal reference draws across seeds `0, 1, 2`, reserving each category's first `20` sorted normal training images exclusively for 20-normal linear $q_{95}$ OK/NG calibration (never entering the memory bank).
 
-- **`benchmarks/splits/visa.json`** — Official VisA 1cls splits (`VisA Core-6`: `candle, capsules, cashew, chewinggum, fryum, pipe_fryum`, 1,062 test images; `VisA All-12`, 2,162 test images).
+- **`benchmarks/splits/visa.json`** — Official VisA 1cls splits (`VisA Core-6`: `candle, capsules, cashew, chewinggum, fryum, pipe_fryum`, 1,062 test images; `VisA All-12`, 2,162 test images). Prepare via official [`spot-diff`](https://github.com/amazon-science/spot-diff): `python utils/prepare_data.py --split-type 1cls --data-folder ./VisA --save-folder ./VisA_pytorch --split-file ./split_csv/1cls.csv`.
 - **`benchmarks/splits/mvtec.json`** — MVTec AD 15-category splits (1,725 test images).
 - **`benchmarks/splits/realiad.json`** — Real-IAD 1024 single-view zero-tuning transfer split (`audiojack, bottle_cap, button_battery, mounts, pcb, zipper`, 4,050 test images, seed `0`).
 
