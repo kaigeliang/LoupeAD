@@ -50,7 +50,7 @@ def compute_image_metrics(
     rec = tps / n_pos
     drec = np.diff(np.r_[0.0, rec])
     ap = float(np.sum(prec * drec))
-    f1 = np.where((prec + rec) > 0, 2.0 * prec * rec / (prec + rec), 0.0)
+    f1 = np.divide(2.0 * prec * rec, prec + rec, out=np.zeros_like(rec), where=(prec + rec) > 0)
     f1_max = float(np.max(f1))
 
     result = {

@@ -1,6 +1,7 @@
 """Window geometry, view augmentation, and 56x56 grid stitching for LoupeAD."""
 from __future__ import annotations
 
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -64,9 +65,25 @@ def select_peak_fine_index(
     return int(np.sum((centers - peak_yx) ** 2, axis=1).argmin())
 
 
-def rotate8(img: Image.Image) -> list[Image.Image]:
-    """Generate eight rotated views in 45-degree increments (0..315 deg)."""
-    return [img.rotate(angle, resample=Image.Resampling.BILINEAR) for angle in range(0, 360, 45)]
+def rotate8(img: Image.Image, *, rotation: str = "pillow_black") -> list[Image.Image]:
+    """Build the eight reference views with the specified benchmark rotation."""
+    if rotation == "pillow_black":
+        return [img.rotate(angle, resample=Image.Resampling.BILINEAR) for angle in range(0, 360, 45)]
+    if rotation != "opencv_reflect":
+        raise ValueError(f"Unknown reference rotation: {rotation!r}")
+    width, height = img.size
+    center = (width / 2, height / 2)
+    rgb = img.convert("RGB")
+    pixels = np.asarray(rgb)
+    views = [rgb]
+    for angle in range(45, 360, 45):
+        matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
+        rotated = cv2.warpAffine(
+            pixels, matrix, (width, height), flags=cv2.INTER_LINEAR,
+            borderMode=cv2.BORDER_REFLECT_101,
+        )
+        views.append(Image.fromarray(rotated))
+    return views
 
 
 def stitch_four_windows(dists_4: np.ndarray) -> np.ndarray:

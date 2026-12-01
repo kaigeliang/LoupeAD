@@ -51,7 +51,11 @@ class DINOv3Backbone:
         timm_name: str | None = None,
         hub_repo: str = "facebookresearch/dinov3",
         arch: str = "dinov3_vitb16",
+        precision: str = "mixed",
     ):
+        if precision not in ("fp32", "mixed"):
+            raise ValueError("precision must be fp32 or mixed")
+        self.precision = precision
         if device is None:
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         else:
@@ -88,6 +92,8 @@ class DINOv3Backbone:
             self.model = torch.hub.load(hub_repo, arch, **kwargs)
 
         self.model.eval().requires_grad_(False).to(self.device)
+        if self.precision == "fp32":
+            self.model.float()
         self.n_blocks = len(self.model.blocks)
         self.early_idx = self.n_blocks - 3
         self.late_idx = self.n_blocks - 1
@@ -103,7 +109,7 @@ class DINOv3Backbone:
             raise ValueError("Expected at least one image to encode")
         early_chunks: list[torch.Tensor] = []
         late_chunks: list[torch.Tensor] = []
-        use_amp = self.device.type == "cuda"
+        use_amp = self.precision == "mixed" and self.device.type == "cuda"
         layers = [self.early_idx, self.late_idx]
 
         for start in range(0, len(images), batch_size):
@@ -111,7 +117,7 @@ class DINOv3Backbone:
                 [pil_to_normalized_tensor(im) for im in images[start : start + batch_size]],
                 dim=0,
             ).to(self.device, non_blocking=True)
-            with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_amp):
+            with torch.autocast(device_type=self.device.type, dtype=torch.bfloat16, enabled=use_amp):
                 if self._backend == "timm":
                     feats = self.model.forward_intermediates(
                         batch,

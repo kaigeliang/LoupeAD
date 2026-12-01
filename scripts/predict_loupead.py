@@ -49,13 +49,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--queries", nargs="+", type=Path, required=True, help="Query image paths to score")
     parser.add_argument("--output-dir", type=Path, required=True, help="Directory for predictions.json and optional heatmaps/overlays")
     parser.add_argument("--mode", choices=sorted(OPERATING_MODES), default="direct", help="Operating mode (default: direct = LoupeAD)")
-    parser.add_argument("--no-rgb-guide", action="store_true", help="Use Bilinear+sigma=4 instead of RGB-guided 448x448 filtering")
+    parser.add_argument("--precision", choices=("fp32", "mixed"), default="mixed")
+    parser.add_argument("--rotation-border", choices=("opencv_reflect", "pillow_black"), default="pillow_black")
+    parser.add_argument("--bank-batch-size", type=int, default=16, help="Reference encoder batch size (4 for the recorded 4-shot examples)")
+    parser.add_argument("--no-rgb-guide", action="store_true", help="Use bilinear upsampling instead of RGB-guided 448x448 filtering")
     parser.add_argument("--save-maps", action="store_true", help="Save 448x448 anomaly maps (.npz, heatmap .png, overlay .png)")
     parser.add_argument("--device", type=str, default=None, help="Torch device (e.g. cuda:0, cpu)")
     parser.add_argument("--dinov3-repo", type=Path, default=None, help="Local facebookresearch/dinov3 repository path")
     parser.add_argument("--weights", type=Path, default=None, help="Local DINOv3-B/16 checkpoint path")
     parser.add_argument("--timm-name", type=str, default=None, help="Load backbone via timm (e.g. vit_base_patch16_dinov3.lvd1689m)")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.bank_batch_size < 1:
+        parser.error("--bank-batch-size must be positive")
+    return args
 
 
 def main() -> None:
@@ -76,10 +82,13 @@ def main() -> None:
         repo_dir=args.dinov3_repo,
         weights_path=args.weights,
         timm_name=args.timm_name,
+        precision=args.precision,
     )
     detector = LoupeADDetector(
         encoder=encoder,
         mode=args.mode,
+        rotation=args.rotation_border,
+        batch_size=args.bank_batch_size,
         use_rgb_guide=not args.no_rgb_guide,
     )
 
@@ -137,6 +146,9 @@ def main() -> None:
     summary = {
         "method": "LoupeAD",
         "mode": args.mode,
+        "precision": args.precision,
+        "rotation_border": args.rotation_border,
+        "bank_batch_size": args.bank_batch_size,
         "use_rgb_guide": detector.use_rgb_guide,
         "references": [str(p) for p in refs],
         "calibration_normals_count": len(cal),

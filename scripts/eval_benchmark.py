@@ -1,8 +1,8 @@
 """End-to-end benchmark evaluation for LoupeAD (mode=direct) and routed ablations on VisA / MVTec AD.
 
 Evaluates standard folder-layout datasets across configurable K-shot budgets
-and deterministic random reference draws (reserving the first 20 sorted normal
-training images for q95 alarm-threshold calibration, matching the paper protocol).
+and the published reference draws for VisA and MVTec AD (excluding the 20
+calibration images from each bank). Other datasets use deterministic sampling.
 
 Expected directory layouts:
   MVTec AD:
@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 from pathlib import Path
 import sys
 import time
@@ -38,9 +37,11 @@ from loupead import (
     DINOv3Backbone,
     LoupeADDetector,
     compute_image_metrics,
-    compute_pixel_metrics,
     route_scale_semantic,
 )
+
+from loupead.pixel_metrics import PixelHistogram, mask_regions
+from scripts.benchmark_splits import reference_draws, validate_test_split
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
 
@@ -49,11 +50,6 @@ def _list_images(directory: Path) -> list[Path]:
     if not directory.is_dir():
         return []
     return sorted(p for p in directory.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS)
-
-
-def _deterministic_seed(base_seed: int, category: str) -> int:
-    digest = hashlib.sha256(f"{base_seed}:{category}".encode("utf-8")).digest()
-    return int.from_bytes(digest[:4], "little")
 
 
 def load_category_split(
@@ -104,19 +100,35 @@ def load_binary_mask(mask_path: Path | None, size: int = 448) -> np.ndarray:
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data-root", type=Path, required=True, help="Root directory containing category folders")
+    ap.add_argument("--dataset", choices=("auto", "visa", "mvtec", "custom"), default="auto",
+                    help="Auto uses the published split for recognized classes. Use custom to draw new references.")
     ap.add_argument("--categories", nargs="+", default=None, help="Subset of categories (default: all subdirectories)")
     ap.add_argument("--mode", choices=["direct", "hicrop_route"], default="direct", help="direct = LoupeAD 32K single-pass (default)")
-    ap.add_argument("--no-rgb-guide", action="store_true", help="Use Bilinear+sigma=4 instead of RGB-guided 448x448 localization")
+    ap.add_argument("--precision", choices=("fp32", "mixed"),
+                    help="Feature and retrieval precision (default: fp32 for direct, mixed for routing)")
+    ap.add_argument("--rotation-border", choices=("opencv_reflect", "pillow_black"),
+                    help="Reference rotations (default: opencv_reflect for direct, pillow_black for routing)")
+    ap.add_argument("--bank-batch-size", type=int, default=16, help="Number of reference views per encoder batch")
+    ap.add_argument("--no-rgb-guide", action="store_true", help="Use bilinear upsampling instead of RGB-guided 448x448 localization")
     ap.add_argument("--shots", nargs="+", type=int, default=[1, 2, 4, 8])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--n-cal", type=int, default=20, help="Reserved normal images for q95 calibration")
-    ap.add_argument("--eval-pixel", "--eval-pixel-ap", dest="eval_pixel", action="store_true", help="Also compute 448x448 Pixel AUROC & Pixel AP")
+    ap.add_argument("--eval-pixel", "--eval-pixel-ap", dest="eval_pixel", action="store_true", help="Compute 448x448 pixel AUROC, AP and 8-connected AUPRO@0.30")
     ap.add_argument("--output-csv", type=Path, required=True)
     ap.add_argument("--device", type=str, default=None)
     ap.add_argument("--dinov3-repo", type=Path, default=None)
     ap.add_argument("--weights", type=Path, default=None)
-    ap.add_argument("--timm-name", type=str, default="vit_base_patch16_dinov3.lvd1689m")
-    return ap.parse_args()
+    ap.add_argument("--timm-name", type=str, help="timm backbone name (default loader when no local repo is supplied)")
+    args = ap.parse_args()
+    if args.bank_batch_size < 1:
+        ap.error("--bank-batch-size must be positive")
+    if args.precision is None:
+        args.precision = "fp32" if args.mode == "direct" else "mixed"
+    if args.rotation_border is None:
+        args.rotation_border = "opencv_reflect" if args.mode == "direct" else "pillow_black"
+    if args.timm_name is None and args.dinov3_repo is None:
+        args.timm_name = "vit_base_patch16_dinov3.lvd1689m"
+    return args
 
 
 def main() -> None:
@@ -132,6 +144,7 @@ def main() -> None:
         repo_dir=args.dinov3_repo,
         weights_path=args.weights,
         timm_name=args.timm_name,
+        precision=args.precision,
     )
 
     if args.mode == "direct":
@@ -154,6 +167,7 @@ def main() -> None:
         cal_normals, ref_pool, test_images, y_test, gt_masks = load_category_split(
             args.data_root, cat, n_cal=args.n_cal
         )
+        validate_test_split(cat, test_images, y_test, args.dataset)
         if args.eval_pixel:
             missing = [image for image, bad, mask in zip(test_images, y_test, gt_masks, strict=True) if bad and mask is None]
             if missing:
@@ -161,59 +175,57 @@ def main() -> None:
         all_queries = cal_normals + test_images
         n_cal = len(cal_normals)
 
-        for seed in args.seeds:
-            rng = np.random.default_rng(_deterministic_seed(seed, cat))
-            max_k = max(args.shots)
-            if len(ref_pool) < max_k:
-                raise ValueError(f"{cat}: only {len(ref_pool)} refs available for {max_k}-shot")
-            nested_refs = [ref_pool[int(i)] for i in rng.choice(len(ref_pool), size=max_k, replace=False)]
+        draws = reference_draws(cat, cal_normals, ref_pool, args.shots, args.seeds, args.dataset)
+        for (k, seed), references in draws.items():
+            detector = LoupeADDetector(
+                encoder=encoder, mode=args.mode, use_rgb_guide=not args.no_rgb_guide,
+                rotation=args.rotation_border, batch_size=args.bank_batch_size,
+            )
+            detector.fit(references)
 
-            for k in args.shots:
-                detector = LoupeADDetector(encoder=encoder, mode=args.mode, use_rgb_guide=not args.no_rgb_guide)
-                detector.fit(nested_refs[:k])
+            components = np.empty((len(all_queries), 4), dtype=np.float64)
+            pixel_hist = PixelHistogram(65536, 2.0001) if args.eval_pixel else None
+            for i, query in enumerate(all_queries):
+                score_pixels = pixel_hist is not None and i >= n_cal
+                prediction = detector.predict(query, return_map=score_pixels)
+                fine = prediction.b_early if prediction.f_fine is None else prediction.f_fine
+                components[i] = prediction.b_early, prediction.b_late, fine, prediction.concentration_g
+                if score_pixels:
+                    pixel_hist.add(prediction.anomaly_map, *mask_regions(gt_masks[i - n_cal]))
+            b_e, b_l, f_f, g_v = components.T
+            pixel_metrics = dict(pixel_auroc=float("nan"), pixel_ap=float("nan"), aupro_030=float("nan"))
+            if pixel_hist is not None and pixel_hist.regions:
+                pixel_metrics = pixel_hist.metrics()
 
-                preds = [detector.predict(q, return_map=args.eval_pixel) for q in all_queries]
-                b_e = np.array([p.b_early for p in preds], dtype=np.float64)
-                b_l = np.array([p.b_late for p in preds], dtype=np.float64)
-                f_f = np.array([p.b_early if p.f_fine is None else p.f_fine for p in preds], dtype=np.float64)
-                g_v = np.array([p.concentration_g for p in preds], dtype=np.float64)
-
-                pixel_ap = float("nan")
-                pixel_auroc = float("nan")
-                if args.eval_pixel and any(m is not None for m in gt_masks):
-                    gt_arr = np.stack([load_binary_mask(m, 448) for m in gt_masks], axis=0)
-                    map_arr = np.stack([p.anomaly_map for p in preds[n_cal:]], axis=0)
-                    pm = compute_pixel_metrics(gt_arr, map_arr)
-                    pixel_ap = pm["pixel_ap"]
-                    pixel_auroc = pm["pixel_auroc"]
-
-                for arm_name, (gf, gl, tau, is_fixed) in arm_specs.items():
-                    if is_fixed:
-                        scores = b_e * np.exp(gf * np.log(np.maximum(f_f, 1e-12) / np.maximum(b_e, 1e-12)))
-                        trig_pct = 100.0
-                    elif gf == 0.0 and gl == 0.0:
-                        scores = b_e
-                        trig_pct = 0.0
-                    else:
-                        scores = np.asarray(
-                            route_scale_semantic(b_e, f_f, b_l, g_v, gamma_f=gf, gamma_l=gl, tau=tau),
-                            dtype=np.float64,
-                        )
-                        trig_pct = float((g_v[n_cal:] > tau).mean() * 100.0) if tau > 0.0 else 100.0
-
-                    m = compute_image_metrics(y_test, scores[n_cal:], cal_normal_scores=scores[:n_cal])
-                    rows.append(
-                        {
-                            "category": cat,
-                            "k": k,
-                            "seed": seed,
-                            "arm": arm_name,
-                            **m,
-                            "pixel_auroc": pixel_auroc,
-                            "pixel_ap": pixel_ap,
-                            "fine_trigger_pct": trig_pct,
-                        }
+            for arm_name, (gf, gl, tau, is_fixed) in arm_specs.items():
+                if is_fixed:
+                    scores = b_e * np.exp(gf * np.log(np.maximum(f_f, 1e-12) / np.maximum(b_e, 1e-12)))
+                    trig_pct = 100.0
+                elif gf == 0.0 and gl == 0.0:
+                    scores = b_e
+                    trig_pct = 0.0
+                else:
+                    scores = np.asarray(
+                        route_scale_semantic(b_e, f_f, b_l, g_v, gamma_f=gf, gamma_l=gl, tau=tau),
+                        dtype=np.float64,
                     )
+                    trig_pct = float((g_v[n_cal:] > tau).mean() * 100.0) if tau > 0.0 else 100.0
+
+                m = compute_image_metrics(y_test, scores[n_cal:], cal_normal_scores=scores[:n_cal])
+                rows.append(
+                    {
+                        "category": cat,
+                        "k": k,
+                        "seed": seed,
+                        "arm": arm_name,
+                        **m,
+                        **pixel_metrics,
+                        "fine_trigger_pct": trig_pct,
+                        "precision": args.precision,
+                        "rotation_border": args.rotation_border,
+                        "bank_batch_size": args.bank_batch_size,
+                    }
+                )
 
         with open(args.output_csv, "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))

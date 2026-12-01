@@ -1,8 +1,6 @@
-"""Standalone Part 1 Classical Template Difference evaluator (optional ECC alignment).
+"""Part 1 course baseline: native short-edge 448 RGB, 56x56 MSE template selection.
 
-Evaluates 448x448 mean absolute RGB residuals against the closest normal reference
-across K-shot draws and reserves the first n_cal sorted normal training images for
-q95 threshold calibration, matching the exact split protocol of eval_benchmark.py.
+The optional --ecc experiment retains its square-448 registration and scoring.
 """
 from __future__ import annotations
 
@@ -15,13 +13,17 @@ import time
 import cv2
 import numpy as np
 from PIL import Image
+from scipy.ndimage import gaussian_filter
+from torchvision.transforms import InterpolationMode, Resize
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from loupead import compute_image_metrics, compute_pixel_metrics, top_mean
-from scripts.eval_benchmark import _deterministic_seed, load_binary_mask, load_category_split
+from loupead.pixel_metrics import mask_regions, summarize_pixel_histogram
+from scripts.eval_benchmark import load_binary_mask, load_category_split
+from scripts.benchmark_splits import reference_draws, validate_test_split
 
 
 def _load_rgb_448(path: Path) -> np.ndarray:
@@ -53,7 +55,7 @@ def score_template_query(
     refs_rgb: list[np.ndarray],
     use_ecc: bool = False,
 ) -> tuple[float, np.ndarray]:
-    """Compare query against K normal references; return (TopMean_1% score, 448^2 map)."""
+    """Score preprocessed square [0,1] RGB arrays for the separate registration experiment."""
     best_map: np.ndarray | None = None
     best_mean = float("inf")
     for ref in refs_rgb:
@@ -69,15 +71,106 @@ def score_template_query(
     return float(top_mean(blurred, k_top)), blurred
 
 
+_short_edge_resize = Resize(448, interpolation=InterpolationMode.BICUBIC, antialias=True)
+
+
+def load_template_image(path: Path) -> np.ndarray:
+    with Image.open(path) as im:
+        native = np.asarray(_short_edge_resize(im.convert("RGB")))
+    h, w = native.shape[:2]
+    return native[:h - h % 14, :w - w % 14]
+
+
+def template_descriptor(rgb: np.ndarray) -> np.ndarray:
+    return cv2.resize(rgb, (56, 56), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+
+
+def score_template_pair(query: np.ndarray, ref: np.ndarray) -> tuple[float, np.ndarray]:
+    if ref.shape != query.shape:
+        h, w = query.shape[:2]
+        ref = cv2.resize(ref, (w, h), interpolation=cv2.INTER_LINEAR)
+    residual = np.abs(query.astype(np.float32) - ref.astype(np.float32)).mean(axis=2) / 255
+    residual = cv2.resize(residual, (448, 448), interpolation=cv2.INTER_LINEAR)
+    anomaly_map = gaussian_filter(residual, 4)
+    flat = anomaly_map.ravel()
+    n = max(1, flat.size // 100)
+    score = float(np.partition(flat, flat.size - n)[-n:].mean())
+    return score, anomaly_map.astype(np.float16)
+
+
+def evaluate_template_draws(cal, tests, labels, masks, draws, eval_pixel):
+    """Reuse shared query/reference matches across the fixed shot/seed cells."""
+    refs = {path: load_template_image(path) for paths in draws.values() for path in paths}
+    descriptors = {path: template_descriptor(im) for path, im in refs.items()}
+    scores = {cell: [] for cell in draws}
+    # Rows accumulate positive pixels, negative pixels and equally weighted 8-connected regions.
+    hist = {cell: np.zeros((3, 65536), dtype=np.float64) for cell in draws} if eval_pixel else {}
+    total_regions = 0
+    for i, query_path in enumerate(cal + tests):
+        query = load_template_image(query_path)
+        q_desc = template_descriptor(query)
+        distances = {path: float(np.mean((q_desc - desc) ** 2)) for path, desc in descriptors.items()}
+        selected = {cell: min(paths, key=distances.__getitem__) for cell, paths in draws.items()}
+        matched_cells = {}
+        for cell, path in selected.items():
+            matched_cells.setdefault(path, []).append(cell)
+        measure_pixels = eval_pixel and i >= len(cal)
+        if measure_pixels:
+            gt, weights, n_regions = mask_regions(masks[i - len(cal)])
+            total_regions += n_regions
+        for ref, cells in matched_cells.items():
+            score, anomaly_map = score_template_pair(query, refs[ref])
+            if measure_pixels:
+                # Match the archived evaluation of FP16 maps in 65,536 bins over [0, 1.0001].
+                bins = (anomaly_map.astype(np.float64) * (65535 / 1.0001)).astype(np.int32)
+                positive = bins[gt]
+                counts = np.stack((np.bincount(positive, minlength=65536),
+                                   np.bincount(bins[~gt], minlength=65536),
+                                   np.bincount(positive, weights=weights, minlength=65536)))
+            for cell in cells:
+                scores[cell].append(score)
+                if measure_pixels:
+                    hist[cell] += counts
+
+    results = {}
+    for cell, raw in scores.items():
+        image_scores = np.asarray(raw)
+        result = compute_image_metrics(labels, image_scores[len(cal):], image_scores[:len(cal)])
+        result.update(pixel_auroc=float("nan"), pixel_ap=float("nan"), aupro_030=float("nan"))
+        if eval_pixel and total_regions:
+            result.update(summarize_pixel_histogram(hist[cell], total_regions))
+        results[cell] = result
+    return results
+
+
+def evaluate_ecc_draws(cal, tests, labels, masks, draws, eval_pixel):
+    queries = [_load_rgb_448(path) for path in cal + tests]
+    gt = np.stack([load_binary_mask(path) for path in masks]) if eval_pixel else None
+    refs = {path: _load_rgb_448(path) for paths in draws.values() for path in paths}
+    results = {}
+    for cell, paths in draws.items():
+        bank = [refs[path] for path in paths]
+        scored = [score_template_query(query, bank, use_ecc=True) for query in queries]
+        scores = np.array([s for s, _ in scored])
+        result = compute_image_metrics(labels, scores[len(cal):], scores[:len(cal)])
+        result.update(pixel_auroc=float("nan"), pixel_ap=float("nan"))
+        if gt is not None and gt.any():
+            result.update(compute_pixel_metrics(gt, np.stack([m for _, m in scored[len(cal):]])))
+        results[cell] = result
+    return results
+
+
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data-root", type=Path, required=True, help="Root directory containing category folders")
+    ap.add_argument("--dataset", choices=("auto", "visa", "mvtec", "custom"), default="auto",
+                    help="Recognized categories use published reference filenames unless custom is selected.")
     ap.add_argument("--categories", nargs="+", default=None, help="Subset of categories (default: all subdirectories)")
     ap.add_argument("--shots", nargs="+", type=int, default=[1, 2, 4, 8])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--n-cal", type=int, default=20, help="Reserved normal images for q95 calibration")
-    ap.add_argument("--ecc", action="store_true", help="Enable Euclidean ECC registration before pixel residual")
-    ap.add_argument("--eval-pixel", action="store_true", help="Also compute 448x448 Pixel AUROC & Pixel AP")
+    ap.add_argument("--ecc", action="store_true", help="Run the separate square-448 Euclidean ECC variant")
+    ap.add_argument("--eval-pixel", action="store_true", help="Compute pixel metrics on the 448x448 evaluation grid")
     ap.add_argument("--output-csv", type=Path, required=True)
     return ap.parse_args()
 
@@ -99,36 +192,16 @@ def main() -> None:
         cal_normals, ref_pool, test_images, y_test, gt_masks = load_category_split(
             args.data_root, cat, n_cal=args.n_cal
         )
-        all_queries = [_load_rgb_448(p) for p in (cal_normals + test_images)]
-        n_cal = len(cal_normals)
-        gt_arr = np.stack([load_binary_mask(m, 448) for m in gt_masks], axis=0) if args.eval_pixel else None
-
-        for seed in args.seeds:
-            rng = np.random.default_rng(_deterministic_seed(seed, cat))
-            max_k = max(args.shots)
-            nested_refs = [_load_rgb_448(ref_pool[int(i)]) for i in rng.choice(len(ref_pool), size=max_k, replace=False)]
-
-            for k in args.shots:
-                refs_k = nested_refs[:k]
-                scored = [score_template_query(q, refs_k, use_ecc=args.ecc) for q in all_queries]
-                scores = np.array([s for s, _ in scored], dtype=np.float64)
-                m = compute_image_metrics(y_test, scores[n_cal:], cal_normal_scores=scores[:n_cal])
-                pixel_auroc = float("nan")
-                pixel_ap = float("nan")
-                if gt_arr is not None and gt_arr.any():
-                    maps = np.stack([amap for _, amap in scored[n_cal:]], axis=0)
-                    pm = compute_pixel_metrics(gt_arr, maps)
-                    pixel_auroc = pm["pixel_auroc"]
-                    pixel_ap = pm["pixel_ap"]
-                rows.append({
-                    "category": cat,
-                    "k": k,
-                    "seed": seed,
-                    "variant": variant,
-                    **m,
-                    "pixel_auroc": pixel_auroc,
-                    "pixel_ap": pixel_ap,
-                })
+        validate_test_split(cat, test_images, y_test, args.dataset)
+        draws = reference_draws(cat, cal_normals, ref_pool, args.shots, args.seeds, args.dataset)
+        if args.eval_pixel:
+            for image, bad, mask in zip(test_images, y_test, gt_masks, strict=True):
+                if bad and mask is None:
+                    raise FileNotFoundError(f"Missing anomaly mask for {image}")
+        evaluate = evaluate_ecc_draws if args.ecc else evaluate_template_draws
+        metrics = evaluate(cal_normals, test_images, y_test, gt_masks, draws, args.eval_pixel)
+        for (k, seed), values in metrics.items():
+            rows.append({"category": cat, "k": k, "seed": seed, "variant": variant, **values})
 
         with open(args.output_csv, "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))

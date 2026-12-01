@@ -72,7 +72,9 @@ def _distance_to_banks(query: torch.Tensor, banks: torch.Tensor) -> np.ndarray:
         bank_t = group.transpose(1, 2)
         chunks = []
         for part in query.split(512):
-            similarities = torch.bmm(part.expand(len(group), -1, -1), bank_t)
+            # Honor the bank precision even when a caller wraps prediction in autocast.
+            with torch.autocast(device_type=banks.device.type, enabled=False):
+                similarities = torch.bmm(part.expand(len(group), -1, -1), bank_t)
             chunks.append((1 - similarities.amax(dim=-1)).clamp_min_(0))
         distances.append(torch.cat(chunks, dim=-1))
     return torch.cat(distances).float().cpu().numpy()
@@ -104,6 +106,7 @@ class LoupeADDetector:
         use_rgb_guide: bool = True,
         output_size: int = 448,
         batch_size: int = 16,
+        rotation: str = "pillow_black",
     ):
         if mode not in OPERATING_MODES:
             raise ValueError(f"Unknown mode '{mode}'. Choose from {sorted(OPERATING_MODES)}")
@@ -120,6 +123,7 @@ class LoupeADDetector:
         self.use_rgb_guide = bool(use_rgb_guide)
         self.output_size = int(output_size)
         self.batch_size = int(batch_size)
+        self.rotation = rotation
 
         self._coarse_early_bank: torch.Tensor | None = None
         self._coarse_late_bank: torch.Tensor | None = None
@@ -163,17 +167,20 @@ class LoupeADDetector:
             raise ValueError("At least one reference draw is required")
 
         device = self.encoder.device
-        dtype = torch.float16 if device.type == "cuda" else torch.float32
+        mixed_cuda = device.type == "cuda" and getattr(self.encoder, "precision", "mixed") == "mixed"
+        dtype = torch.float16 if mixed_cuda else torch.float32
         early_banks, late_banks, fine_banks, fine_summaries = [], [], [], []
         for item in reference_images:
             img = _open_rgb(item)
-            views = [rot for win in four_corner_windows(img, self.window_size) for rot in rotate8(win)]
+            views = [rot for win in four_corner_windows(img, self.window_size)
+                     for rot in rotate8(win, rotation=self.rotation)]
             early, late = self.encoder.encode_early_late(views, batch_size=self.batch_size)
             early_banks.append(early.flatten(0, 1).to(device=device, dtype=dtype))
             late_banks.append(late.flatten(0, 1).to(device=device, dtype=dtype))
             if self.needs_fine_bank:
                 boxes = fine_boxes(*img.size, ratio=self.fine_ratio)
-                views = [rot for box in boxes for rot in rotate8(self._fine_window(img, box))]
+                views = [rot for box in boxes
+                         for rot in rotate8(self._fine_window(img, box), rotation=self.rotation)]
                 fine, _ = self.encoder.encode_early_late(views, batch_size=self.batch_size)
                 fine_summaries.append(F.normalize(fine.mean(dim=1), dim=-1))
                 fine_banks.append(fine.to(device=device, dtype=dtype))
