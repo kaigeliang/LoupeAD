@@ -1,0 +1,37 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netrc
+credentials*
+
+# Datasets, checkpoints, and local outputs
+/data/
+/datasets/
+/checkpoints/
+/weights/
+/outputs/
+/cache/
+/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Ignore large binary documents and scratch archives
+*.pdf
+*.zip
