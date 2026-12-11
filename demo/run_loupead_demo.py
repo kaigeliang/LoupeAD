@@ -86,7 +86,9 @@ def run_offline_bundle(bundle_path: Path, output_dir: Path) -> dict:
             ms = (time.perf_counter() - t0) * 1000.0
 
             card = _render_card(rec["label"], rgb, amap, score, q95, verdict, gt_mask=gt)
-            out_png = output_dir / f"{idx:02d}_{cid}_{verdict}.png"
+            ground_truth_verdict = rec["ground_truth"].split()[0]
+            missed = "_missed" if ground_truth_verdict == "NG" and verdict == "OK" else ""
+            out_png = output_dir / f"{idx:02d}_{cid}_{verdict}{missed}.png"
             out_npz = output_dir / f"{idx:02d}_{cid}.npz"
             cv2.imwrite(str(out_png), card)
             np.savez_compressed(out_npz, anomaly_map=amap.astype(np.float32))
