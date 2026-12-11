@@ -8,7 +8,7 @@
 **AIAA3201 Project 2** — **Kaige Liang**, **Zhongqi Zhang**  
 The Hong Kong University of Science and Technology (Guangzhou)
 
-The course comparison starts with Template Difference (Part 1), official AnomalyDINO (Part 2), and **AnomalyDINO + windows** on the same DINOv2-S/14 backbone (Part 3a). The paper also studies a DINOv3-B/16 implementation (Part 3b). [Reference draws, results and metric definitions](benchmarks/README.md)
+The course comparison starts with Template Difference (Part 1), official AnomalyDINO (Part 2), and **AnomalyDINO + windows (Part 3a)** on the same DINOv2-S/14 backbone. The paper also studies a DINOv3-B/16 implementation (Part 3b). [Reference draws, results and metric definitions](benchmarks/README.md)
 
 **LoupeAD** uses frozen DINOv3-B/16 for few-shot industrial anomaly detection with $K \in \{1, 2, 4, 8\}$ normal references. Both operating points retrieve cosine nearest neighbors for four overlapping $4/7$ corner windows and stitch block-10 and block-12 patch distances into $56\times56$ canvases.
 
@@ -34,7 +34,7 @@ We ran the baselines and computed the reported metrics from their predictions. T
 |---|---|---|---:|---:|---:|---:|---:|
 | **VisA Core-6 (required)** | Template Difference (Part 1) | Pixel L1 (Free) | 62.81 | 75.19 | 78.41 | 9.89 | 48.35 |
 | **VisA Core-6 (required)** | AnomalyDINO (Part 2) | DINOv2-S/14 (`agnostic`) | 96.06 | 97.59 | 97.98 | 46.00 | 95.43 |
-| **VisA Core-6 (required)** | LoupeAD-DINOv2 (Part 3a) | DINOv2-S/14 (`agnostic`, 32K) | 96.74 | 98.14 | 98.52 | 54.27 | 96.72 |
+| **VisA Core-6 (required)** | AnomalyDINO + windows (Part 3a) | DINOv2-S/14 (`agnostic`, 32K) | 96.74 | 98.14 | 98.52 | 54.27 | 96.72 |
 | **VisA Core-6 (required)** | LoupeAD-Fast | DINOv3-B/16 (mask-free, 32K) | 97.43 | 98.38 | 99.19 | 69.58 | 97.24 |
 | **VisA Core-6 (required)** | **LoupeAD (Foveated)** | DINOv3-B/16 (mask-free, 104K) | **98.30** | **98.87** | **99.19** | **69.58** | **97.24** |
 | **VisA All-12** | AnomalyDINO (Part 2) | DINOv2-S/14 (`agnostic`) | 91.35 | 92.30 | 97.77 | 39.14 | 92.38 |
@@ -82,7 +82,7 @@ On the six required VisA categories, the historical Conv-AE run reached 84.86% I
 │   ├── benchmark_splits.py           # Published split loading and validation helpers
 │   ├── predict_loupead.py            # Live OK/NG inference and 448^2 heatmaps (--mode foveated or fast)
 │   ├── eval_benchmark.py             # VisA / MVTec evaluator for both modes and the legacy routing sweep
-│   ├── eval_course_dinov2.py         # Official AnomalyDINO (Part 2) and DINOv2 four-window retrieval (Part 3a)
+│   ├── eval_course_dinov2.py         # Official AnomalyDINO (Part 2) and AnomalyDINO + windows (Part 3a)
 │   ├── eval_part1_template.py        # Part 1 Classical Template Difference (+ optional --ecc) evaluator
 │   ├── eval_part1_convae.py          # Part 1.2 normal-only autoencoder training and evaluation
 │   ├── eval_part2_anomalyclip.py     # Part 2.2 zero-reference AnomalyCLIP evaluation
@@ -117,7 +117,7 @@ python -m pip install -e '.[dev,timm]'
 python -m pytest tests -q
 ```
 
-Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scipy>=1.10.0`, `pillow>=10.0.0`, `opencv-python-headless>=4.8.0`, and `timm>=1.0.20` (or Meta's local `dinov3` repository + weights).
+Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scipy>=1.10.0`, `pillow>=10.0.0`, `opencv-python-headless>=4.8.0,<5`, and `timm>=1.0.20` (or Meta's local `dinov3` repository + weights).
 
 <a id="data-and-weights"></a>
 
@@ -204,7 +204,7 @@ Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scip
       --image-size 448 --eval-pixel --output-csv outputs/part2_anomalyclip_448.csv
   ```
   The authors’ [training command](https://github.com/zqhang/AnomalyCLIP/blob/3911738c0867544f545a076ad78f3f11d9ecbfdf/train.sh#L30-L35) learns this prompt from MVTec AD image labels and defect masks. Their [test command](https://github.com/zqhang/AnomalyCLIP/blob/3911738c0867544f545a076ad78f3f11d9ecbfdf/test.sh#L30-L35) uses it on VisA. The loader verifies SHA-256 for the backbone (`3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02`) and the prompt in `checkpoints/9_12_4_multiscale_visa/epoch_15.pth` (`415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4`). For the native-input track, use `--image-size 518` and a separate output CSV. Both tracks use the global abnormal-text probability for image ranking and evaluate layer-24 patch maps at 448×448. `--n-cal` controls only the alarm threshold and defaults to 20.
-- **Part 3a — Four-window DINOv2-S/14 on the same draws.** Each crop spans 4/7 of the source width and height. The four 32 × 32 distance grids are resized onto a common 448 × 448 canvas and averaged in overlapping regions. The whole-image foreground mask and Gaussian smoothing precede top-1% image scoring.
+- **AnomalyDINO + windows (Part 3a).** This method uses the same DINOv2-S/14 backbone and reference draws as Part 2. Each crop spans 4/7 of the source width and height. The four 32 × 32 distance grids are resized onto a common 448 × 448 canvas and averaged in overlapping regions. The whole-image foreground mask and Gaussian smoothing precede top-1% image scoring.
   ```bash
   python scripts/eval_course_dinov2.py --part 3a \
       --anomalydino-repo outputs/AnomalyDINO --data-root /path/to/VisA_pytorch/1cls \

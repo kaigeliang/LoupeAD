@@ -36,6 +36,12 @@ def test_walkthrough_command_reproduces_course_examples(tmp_path):
     }
     assert len(records) == len(expected)
     assert actual == expected
+    assert [r["card_png"] for r in records] == [
+        "00_cashew_000_NG.png",
+        "01_pcb2_032_NG.png",
+        "02_macaroni2_0208_OK.png",
+        "03_macaroni2_051_OK_missed.png",
+    ]
     for record in records:
         assert (tmp_path / record["card_png"]).is_file()
         with np.load(tmp_path / record["map_npz"], allow_pickle=False) as maps:
