@@ -2,16 +2,18 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Training-Free](https://img.shields.io/badge/Method-Training--Free-1F7A8C)](#4-training--evaluation-commands-part-1--part-2--part-3)
+[![Training-Free](https://img.shields.io/badge/Method-Training--Free-1F7A8C)](#course-evaluation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **AIAA3201 Project 2** — **Kaige Liang**, **Zhongqi Zhang**  
 The Hong Kong University of Science and Technology (Guangzhou)
 
+The course comparison starts with Template Difference (Part 1), official AnomalyDINO (Part 2), and **AnomalyDINO + windows** on the same DINOv2-S/14 backbone (Part 3a). The paper also studies a DINOv3-B/16 implementation (Part 3b). [Reference draws, results and metric definitions](benchmarks/README.md)
+
 **LoupeAD** uses frozen DINOv3-B/16 for few-shot industrial anomaly detection with $K \in \{1, 2, 4, 8\}$ normal references. Both operating points retrieve cosine nearest neighbors for four overlapping $4/7$ corner windows and stitch block-10 and block-12 patch distances into $56\times56$ canvases.
 
 - **LoupeAD-Fast (`--mode fast` or `--mode direct`).** Scores a query from the top 1% of the block-10 canvas, $b_{10} = T_{1\%}(M^{(10)})$, in a single four-window pass. The bank has $32K$ rotated views and occupies 384 MiB in FP16 at $K=4$. In the 120-image VisA Core-6 benchmark on an RTX A6000 with mixed precision, the four-shot bank builds in 3.32 s per class with 1.34 GiB peak setup GPU allocation. End-to-end queries average 211.7 ms (212.6 ms P50) at 0.96 GiB peak GPU allocation. Alarm-only queries average 166.9 ms.
-- **LoupeAD (Foveated, `--mode foveated`).** Adds one 40% query crop at the anchor nearest the block-10 peak. A $3\times3$ grid of 40%-span anchors and eight rotations adds $72K$ block-10 reference views, for $104K$ total and an 816 MiB FP16 token bank at $K=4$. On the same RTX A6000 benchmark, the four-shot bank builds in 10.04 s per class with 1.75 GiB peak setup GPU allocation. End-to-end queries average 226.1 ms (226.7 ms P50), 14.4 ms longer than Fast, at 1.38 GiB peak GPU allocation. Alarm-only queries average 186.0 ms. The foveal score $f$ takes the top 1% of distances retrieved from the four most similar foveal views per reference. Spatial concentration $g = 1 - T_{4\%}(M^{(10)})/T_{0.1\%}(M^{(10)})$ sets the balance in the nested geometric mean $s(I) = \sqrt{b_{10}\,(f^g\,\bar{b}^{1-g})}$, with $\bar{b} = \sqrt{b_{10}b_{12}}$ and $b_{12} = T_{1\%}(M^{(12)})$. The scoring rule has no tuned fusion weights.
+- **LoupeAD (Foveated, `--mode foveated`).** Adds one 40% query crop at the anchor nearest the block-10 peak. A $3\times3$ grid of 40%-span anchors and eight rotations adds $72K$ block-10 reference views, for $104K$ total and an 816 MiB FP16 token bank at $K=4$. On the same RTX A6000 benchmark, the four-shot bank builds in 10.04 s per class with 1.75 GiB peak setup GPU allocation. End-to-end queries average 226.1 ms (226.7 ms P50), 14.4 ms longer than Fast, at 1.38 GiB peak GPU allocation. Alarm-only queries average 186.0 ms. The foveal score $f$ takes the top 1% of distances retrieved from the four most similar foveal views per reference. Spatial concentration $g = 1 - T_{4\%}(M^{(10)})/T_{0.1\%}(M^{(10)})$ sets the balance in the nested geometric mean $s(I) = \sqrt{b_{10}\,(f^g\,\bar{b}^{1-g})}$, with $\bar{b} = \sqrt{b_{10}b_{12}}$ and $b_{12} = T_{1\%}(M^{(12)})$. Equation (3) fixes the fusion exponents. The term “w/o crop” in the report refers to Fast: both modes retain the four corner windows, and only the full mode adds the fifth inspection.
 
 Both modes use the same $448\times448$ pixel map. The detector upsamples the mean of the block-10 and block-12 canvases by nearest neighbor and applies RGB-guided filtering ($r=8$, $\epsilon=0.04^2$). For OK/NG decisions, each mode calibrates its own $q_{95}$ threshold from 20 held-out normal scores.
 
@@ -26,7 +28,7 @@ The frozen DINOv2-S/14 controls measure how local framing changes retrieval.
 
 ## Benchmark Results
 
-We ran the baselines and computed the reported metrics from their predictions. The table below gives category macro-averages (%) across the four shot budgets $K \in \{1, 2, 4, 8\}$ and three shared reference seeds (`0, 1, 2`) on the published split manifests. Official VisA and MVTec test results informed the windowing, spatial weighting and pixel refinement comparisons during development. Image AUROC and Image AP use raw scores before thresholding. Image AP integrates precision over the recall increases at distinct score thresholds.
+We ran the baselines and computed the reported metrics from their predictions. The table below gives category macro-averages (%) across the four shot budgets $K \in \{1, 2, 4, 8\}$ and three shared reference seeds (`0, 1, 2`) on the published split manifests. The historical window geometry, spatial weighting and pixel refinement were informed by official VisA and MVTec AD test results (§5.1). Treat these benchmarks as development results. The report separately evaluates a fixed configuration on six single-view Real-IAD classes at one and four shots (seed 0). Image AUROC and Image AP use raw scores before thresholding. Image AP integrates precision over the recall increases at distinct score thresholds.
 
 | Benchmark | Method / Stage | Backbone / Mode | Image AUROC | Image AP | Pixel AUROC | Pixel AP | AUPRO@0.30 |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -46,7 +48,7 @@ We ran the baselines and computed the reported metrics from their predictions. T
 
 ### Supplementary course baselines
 
-The historical VisA audit reserved 100 normal images per category for alarm calibration. Conv-AE also held out 64 normal images for checkpoint selection. AnomalyCLIP ranked images with zero target references and a frozen MVTec-trained prompt. The values below are category means (%). See `benchmarks/splits/visa.json` and the report appendix (Table S2) for the historical VisA-12 protocol and baseline results.
+The historical VisA audit reserved 100 normal images per category for alarm calibration. Conv-AE also held out 64 normal images for checkpoint selection. AnomalyCLIP ranked images with zero target references and a frozen MVTec-trained prompt. The values below are category means (%). Each template uses four normal references from seed 17. Historical square-448 AnomalyDINO uses four references at seeds 17/29/43. The normal-only Conv-AE uses 286–741 training photos and 64 separate validation normals per product. Report Table 1 can be reconstructed from these [historical per-category rows](benchmarks/results/table1_visa12_historical.csv). Table 3 uses the separate [20-normal manifests](benchmarks/splits/visa.json).
 
 | VisA All-12 | Input | Image AUROC | Image AP | Pixel AUROC | Pixel AP | AUPRO@0.30 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -86,10 +88,12 @@ On the six required VisA categories, the historical Conv-AE run reached 84.86% I
 │   ├── eval_part2_anomalyclip.py     # Part 2.2 zero-reference AnomalyCLIP evaluation
 │   └── eval_spectral_mechanism.py    # Controlled eigenspectrum (erank / d99) mechanism audit on DINOv2-S/14
 ├── demo/
-│   └── loupead_demo_walkthrough.mp4  # 98s 1080p walkthrough with English narration and subtitles
+│   ├── loupead_demo_walkthrough.mp4  # Recorded walkthrough
+│   └── run_loupead_demo.py           # Offline replay of the bundled four cases
 ├── benchmarks/
 │   ├── README.md                     # Protocol, backbone weights, and split documentation
-│   └── splits/{visa,mvtec,realiad}.json  # Frozen K={1,2,4,8} x 3 seeds + 20-normal calibration manifests
+│   ├── splits/                       # VisA/MVTec shared draws and the separate Real-IAD transfer split
+│   └── results/                      # Core-6 Table 3 and historical VisA-12 Table 1 CSVs
 ├── assets/                           # Representative figures for README visualization
 ├── tests/
 │   ├── test_loupead.py               # CPU score, localization, calibration and CLI tests
@@ -104,23 +108,29 @@ On the six required VisA categories, the historical Conv-AE run reached 84.86% I
 ## 1. Environment & Dependencies
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e '.[dev,timm]'
+git clone https://github.com/kaigeliang/LoupeAD.git
+cd LoupeAD
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e '.[dev,timm]'
 python -m pytest tests -q
 ```
 
 Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scipy>=1.10.0`, `pillow>=10.0.0`, `opencv-python-headless>=4.8.0`, and `timm>=1.0.20` (or Meta's local `dinov3` repository + weights).
 
+<a id="data-and-weights"></a>
+
 ## 2. Dataset Preparation & Model Weights
 
-1. **VisA (official 1cls split; Core-6 required + All-12):** Download the VisA archive and prepare the official 1cls directory layout using [spot-diff](https://github.com/amazon-science/spot-diff):
+1. **VisA (official 1cls split; Core-6 required + All-12):** Extract the [official VisA archive](https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar). In the command below, `/path/to/VisA` is the extracted directory containing `candle/` and `capsules/`. From the LoupeAD repository root:
    ```bash
-   python utils/prepare_data.py \
+   git clone https://github.com/amazon-science/spot-diff.git outputs/spot-diff
+   python outputs/spot-diff/utils/prepare_data.py \
        --split-type 1cls \
-       --data-folder ./VisA \
-       --save-folder ./VisA_pytorch \
-       --split-file ./split_csv/1cls.csv
+       --data-folder /path/to/VisA \
+       --save-folder /path/to/VisA_pytorch \
+       --split-file outputs/spot-diff/split_csv/1cls.csv
    ```
    Frozen reference selections (`K ∈ {1,2,4,8}`, seeds `0/1/2`) and the reserved 20 sorted normal calibration images per category are pinned in [`benchmarks/splits/visa.json`](benchmarks/splits/visa.json). See [`benchmarks/README.md`](benchmarks/README.md) for MVTec AD-15 (`benchmarks/splits/mvtec.json`) and Real-IAD (`benchmarks/splits/realiad.json`).
 2. **Pretrained Backbones (Frozen):**
@@ -129,8 +139,14 @@ Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scip
 
 ## 3. Demo Video & Live OK/NG Inference
 
-- **[Watch the 98-second walkthrough](demo/loupead_demo_walkthrough.mp4)** (1920 × 1080, 30 fps, H.264 with English AI narration and subtitles). Four overlapping 4/7 windows locate a cashew defect. A fifth crop, selected from the block-10 peak and spanning 40% of each axis, refines the image score. The film shows the OK/NG verdict, RGB-guided localization on a PCB trace, and a missed one-shot macaroni chip. The bundled CLI command replays Fast measurements. The paired FP32 comparisons use a separate threshold for each mode, calibrated on 20 normal images. Flow-generated footage illustrates the opening, the PCB macro and the closing.
+- **[Watch the 98-second walkthrough](demo/loupead_demo_walkthrough.mp4)** (1920 × 1080, 30 fps, H.264 with English AI narration and subtitles). Four overlapping 4/7 windows locate a cashew defect. A fifth crop, selected from the block-10 peak and spanning 40% of each axis, refines the image score. The film shows the OK/NG verdict, RGB-guided localization on a PCB trace, and a missed one-shot macaroni chip. The four saved cases use Fast (`direct`). The paired FP32 comparisons use a separate threshold for each mode, calibrated on 20 normal images. Flow-generated footage illustrates the opening, the PCB macro and the closing.
   - 0 s Opening · 7.25 s Inspection lens · 17.75 s Four-window scan · 30.25 s Peak-selected fifth crop · 45.45 s Dense circuit traces · 49.65 s PCB localization · 64.65 s One-shot glint and rim chip · 76.65 s Demo CLI and benchmark · 90.85 s Closing
+- **Replay the four recorded cases** from the repository root. This reads bundled outputs without downloading the dataset or encoder weights. It includes a 4-shot PCB defect scoring 1.1354 times its alarm threshold (NG), a normal 1-shot macaroni glint at 0.9313 (OK), and a rim defect missed by the image-level alarm. [Demo files and interpretation](demo/README.md)
+
+  ```bash
+  python demo/run_loupead_demo.py --sample-bundle demo/sample_visa_cases.npz
+  ```
+
 - **Live Inference CLI:** Score arbitrary query images against $K$ normal references and 20 normal calibration images:
   ```bash
   python scripts/predict_loupead.py \
@@ -143,6 +159,8 @@ Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scip
       --output-dir outputs/loupead_live
   ```
   Use `--mode fast` for LoupeAD-Fast. `predictions.json` records the selected mode, raw image scores, the $q_{95}$ threshold, and `OK`/`NG` verdicts. With `--save-maps` the command also saves the raw maps, heatmaps and overlays. The Python detector defaults to `mode="foveated"`. Both CLIs default to `--mode direct`, the original name for the single-pass operating point.
+
+<a id="course-evaluation"></a>
 
 ## 4. Training & Evaluation Commands (`Part 1 -> Part 2 -> Part 3`)
 
@@ -157,14 +175,14 @@ Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scip
       --eval-pixel \
       --output-csv outputs/part1_template_visa.csv
   ```
-- **Part 1.2 — Normal-only Conv-AE.** Train a 348,139-parameter autoencoder on square 448×448 RGB images. The evaluator reserves the first 20 sorted training normals for calibration, selects 64 validation normals from the remaining pool with seed 17, and fits on the rest. Adam minimizes RGB MSE for up to 150 epochs. Validation MSE selects the checkpoint, and the top 1% of the smoothed reconstruction error gives the image score.
+- **Optional Part 1 extension — Normal-only Conv-AE.** Train a 348,139-parameter autoencoder on square 448×448 RGB images. The evaluator reserves the first 20 sorted training normals for calibration, selects 64 validation normals from the remaining pool with seed 17, and fits on the rest. Adam minimizes RGB MSE for up to 150 epochs. Validation MSE selects the checkpoint, and the top 1% of the smoothed reconstruction error gives the image score.
   ```bash
   python scripts/eval_part1_convae.py \
       --data-root /path/to/VisA_pytorch/1cls --dataset visa \
       --categories candle capsules cashew chewinggum fryum pipe_fryum \
       --eval-pixel --checkpoint-dir outputs/convae --output-csv outputs/part1_convae_visa.csv
   ```
-  `--n-cal 100 --n-val 64` matches the historical split sizes. The command creates a seeded split from the local files. Exact historical assignments are recorded in the linked manifest above.
+  `--n-cal 100 --n-val 64` matches the historical pool sizes. Recreating a seeded split from local filenames may give different assignments. Use the historical CSV above to audit the published Table 1 values.
 - **Part 2.1 — AnomalyDINO on the fixed VisA Core-6 draws.** Run from the LoupeAD repository root. The pinned AnomalyDINO source supplies the native short-edge 448 preprocessing, eight reference rotations, query foreground mask and original-resolution map rendering. The image score averages the top 1% of the masked native patch grid.
   ```bash
   python -m pip install scikit-learn matplotlib faiss-cpu
@@ -174,7 +192,7 @@ Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scip
       --anomalydino-repo outputs/AnomalyDINO --data-root /path/to/VisA_pytorch/1cls \
       --shots 1 2 4 8 --seeds 0 1 2 --output-csv outputs/part2_visa.csv
   ```
-- **Part 2.2 — Zero-shot AnomalyCLIP on VisA.** Use the official ViT-L/14@336px backbone and MVTec-trained prompt. Install the tokenizer and model import dependencies, check out the pinned source, and place the OpenAI backbone in `outputs/ViT-L-14-336px.pt`. [OpenAI backbone download](https://openaipublic.azureedge.net/clip/models/3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02/ViT-L-14-336px.pt)
+- **Optional Part 2 extension — Zero-shot AnomalyCLIP on VisA.** Use the official ViT-L/14@336px backbone and MVTec-trained prompt. Install the tokenizer and model import dependencies, check out the pinned source, and place the OpenAI backbone in `outputs/ViT-L-14-336px.pt`. [OpenAI backbone download](https://openaipublic.azureedge.net/clip/models/3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02/ViT-L-14-336px.pt)
   ```bash
   python -m pip install 'setuptools==75.6.0' packaging ftfy regex tqdm thop
   git clone https://github.com/zqhang/AnomalyCLIP.git outputs/AnomalyCLIP
@@ -185,14 +203,14 @@ Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scip
       --categories candle capsules cashew chewinggum fryum pipe_fryum \
       --image-size 448 --eval-pixel --output-csv outputs/part2_anomalyclip_448.csv
   ```
-  The loader verifies SHA-256 for the backbone (`3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02`) and the prompt in `checkpoints/9_12_4_multiscale_visa/epoch_15.pth` (`415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4`). For the native-input track, use `--image-size 518` and a separate output CSV. Both tracks use the global abnormal-text probability for image ranking and evaluate layer-24 patch maps at 448×448. `--n-cal` controls only the alarm threshold and defaults to 20.
+  The authors’ [training command](https://github.com/zqhang/AnomalyCLIP/blob/3911738c0867544f545a076ad78f3f11d9ecbfdf/train.sh#L30-L35) learns this prompt from MVTec AD image labels and defect masks. Their [test command](https://github.com/zqhang/AnomalyCLIP/blob/3911738c0867544f545a076ad78f3f11d9ecbfdf/test.sh#L30-L35) uses it on VisA. The loader verifies SHA-256 for the backbone (`3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02`) and the prompt in `checkpoints/9_12_4_multiscale_visa/epoch_15.pth` (`415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4`). For the native-input track, use `--image-size 518` and a separate output CSV. Both tracks use the global abnormal-text probability for image ranking and evaluate layer-24 patch maps at 448×448. `--n-cal` controls only the alarm threshold and defaults to 20.
 - **Part 3a — Four-window DINOv2-S/14 on the same draws.** Each crop spans 4/7 of the source width and height. The four 32 × 32 distance grids are resized onto a common 448 × 448 canvas and averaged in overlapping regions. The whole-image foreground mask and Gaussian smoothing precede top-1% image scoring.
   ```bash
   python scripts/eval_course_dinov2.py --part 3a \
       --anomalydino-repo outputs/AnomalyDINO --data-root /path/to/VisA_pytorch/1cls \
       --shots 1 2 4 8 --seeds 0 1 2 --output-csv outputs/part3a_visa.csv
   ```
-  The Part 2.1 and Part 3a commands default to the six required categories, verify calibration files, reference draws and test membership, and produce one row per category, shot and seed. For an offline run, add `--dinov2-repo /path/to/dinov2 --weights /path/to/dinov2_vits14_pretrain.pth` to either command. The model checkpoint SHA-256 is `b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9`. The archived per-draw results use fractions and the filters `dataset=visa, method=anomalydino` and `dataset=visa, geometry=crop, rule=nn`, respectively. Archived per-category Part 2 and Part 3a numbers are reported in the report tables.
+  The Part 2.1 and Part 3a commands default to the six required categories, verify calibration files, reference draws and test membership, and produce one row per category, shot and seed. For an offline run, add `--dinov2-repo /path/to/dinov2 --weights /path/to/dinov2_vits14_pretrain.pth` to either command. The model checkpoint SHA-256 is `b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9`. The [public DINOv2 per-draw CSV](benchmarks/results/table3_core6_dinov2_per_draw.csv) uses the same percentage units as the evaluator. The [Core-6 summary for all five rows](benchmarks/results/table3_core6_reported.csv) records the published mean and sample SD at each shot.
 - **Part 3b — DINOv3 LoupeAD evaluation.** Run `--mode foveated` for full LoupeAD or `--mode fast` for LoupeAD-Fast. The legacy `--mode hicrop_route` command runs the routing ablation sweep.
   ```bash
   python scripts/eval_benchmark.py \
@@ -213,7 +231,7 @@ Core dependencies: `torch>=2.1.0`, `torchvision>=0.16.0`, `numpy>=1.24.0`, `scip
       --eval-pixel --output-csv outputs/loupead_mvtec.csv
   ```
 
-  The reported LoupeAD efficiency benchmarks use mixed precision (BF16 encoding and FP16 GPU banks) with Pillow black rotation borders. To reproduce the two recorded 4-shot single-pass examples (cashew/000 and pcb2/032), run the Section 3 live command with `--mode fast --precision mixed --rotation-border pillow_black --bank-batch-size 4` and the corresponding references and calibration normals. On CUDA, `mixed` uses BF16 encoder autocast and FP16 reference banks and matching. On CPU, it uses FP32. The `foveated`, `fast` and `direct` benchmark modes default to the VisA accuracy settings across datasets. Legacy routing benchmarks default to mixed precision and Pillow black borders. The DINOv3 CSV records the precision, rotation mode and reference batch size. Its pixel metrics use Pillow nearest-neighbor masks at 448×448 and 65,536 bins over [0, 2.0001].
+  The reported LoupeAD efficiency benchmarks use mixed precision (BF16 encoding and FP16 GPU banks) with Pillow black rotation borders. To reproduce the two recorded 4-shot single-pass examples (cashew/000 and pcb2/032), run the Section 3 live command with `--mode fast --precision mixed --rotation-border pillow_black --bank-batch-size 4` and the corresponding references and calibration normals. On CUDA, `mixed` uses BF16 encoder autocast and FP16 reference banks and matching. On CPU, it uses FP32. The efficiency figures in Tables S7/S8 use measured A6000 latency including decoding, encoding, retrieval, and map construction, with setup timed separately. These runs use a different precision/border profile from the VisA accuracy run. The `foveated`, `fast` and `direct` benchmark modes default to the VisA accuracy settings across datasets. Legacy routing benchmarks default to mixed precision and Pillow black borders. The DINOv3 CSV records the precision, rotation mode and reference batch size. Its pixel metrics use Pillow nearest-neighbor masks at 448×448 and 65,536 bins over [0, 2.0001].
 
   For template matching and the DINOv3 Part 3 benchmark, each shot/seed pair uses the exact filenames in the published split and verifies the 20 reserved calibration normals. The commands above select the six course categories. Omit `--categories` for VisA-12. By default the evaluator recognizes published categories automatically. Use `--dataset custom` for new random draws or private data with overlapping category names.
 
@@ -239,4 +257,4 @@ The Part 1–3 evaluators report `image_auroc` and `image_ap` from raw test scor
 }
 ```
 
-Built upon open-source contributions from [DINOv2](https://github.com/facebookresearch/dinov2), [DINOv3](https://github.com/facebookresearch/dinov3), [AnomalyDINO](https://github.com/dammsi/AnomalyDINO), [AnomalyCLIP](https://github.com/zqhang/AnomalyCLIP), [OpenAI CLIP](https://github.com/openai/CLIP), [VisA (`spot-diff`)](https://github.com/amazon-science/spot-diff), MVTec AD, and Real-IAD. Released under the [MIT License](LICENSE).
+This project uses pretrained models, released code and benchmark datasets from [DINOv2](https://github.com/facebookresearch/dinov2), [DINOv3](https://github.com/facebookresearch/dinov3), [AnomalyDINO](https://github.com/dammsi/AnomalyDINO), [AnomalyCLIP](https://github.com/zqhang/AnomalyCLIP), [OpenAI CLIP](https://github.com/openai/CLIP), [VisA (`spot-diff`)](https://github.com/amazon-science/spot-diff), [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad), and [Real-IAD](https://realiad4ad.github.io/Real-IAD/). The LoupeAD source uses the [MIT License](LICENSE). Upstream datasets and model weights retain their own terms.
