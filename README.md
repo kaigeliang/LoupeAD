@@ -4,6 +4,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Training-Free](https://img.shields.io/badge/Method-Training--Free-1F7A8C)](#course-evaluation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.35470-b31b1b.svg)](https://arxiv.org/abs/2612.35470)
 
 **AIAA3201 Project 2** — **Kaige Liang**, **Zhongqi Zhang**  
 The Hong Kong University of Science and Technology (Guangzhou)
@@ -249,11 +250,14 @@ The Part 1–3 evaluators report `image_auroc` and `image_ap` from raw test scor
 
 ```bibtex
 @misc{liang2026loupead,
-  title  = {LoupeAD: Training-Free Matched-Window Retrieval for Few-Shot Industrial Anomaly Detection},
-  author = {Kaige Liang and Zhongqi Zhang},
-  year   = {2026},
-  note   = {AIAA3201 Course Project, HKUST(GZ)},
-  url    = {https://github.com/kaigeliang/LoupeAD}
+  title         = {LoupeAD: Training-Free Matched-Window Retrieval for Few-Shot Industrial Anomaly Detection},
+  author        = {Kaige Liang and Zhongqi Zhang},
+  year          = {2026},
+  eprint        = {2612.35470},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note          = {AIAA3201 Course Project, HKUST(GZ)},
+  url           = {https://arxiv.org/abs/2612.35470}
 }
 ```
 
